@@ -21,6 +21,11 @@ To pull edits: `ArtifactData` list `edits`, apply each `new` one to `docs/` (the
 
 Comments sent to Claude also reach the session: act on them the same way and resolve the threads you addressed.
 
+## Whiteboard
+
+The game dev board is a Whiteboard artifact: https://claude.ai/artifact/GMqzCPcfJaA986sEkYCFmw
+It shows the core loop, the task board (Now, Next, Later) and Claude's calls to check first. Its content lives in the board's own store (`board/meta` and `elements/*`, written with `ArtifactData`). Read it fresh before changing it, and keep its task notes in step with `docs/data/backlog.js`.
+
 ## Working rules
 
 - Plain, clear language. No themed jargon in labels or navigation.
