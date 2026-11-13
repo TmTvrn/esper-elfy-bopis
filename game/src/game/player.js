@@ -1,9 +1,9 @@
 // First-person gray box player: a 0.5 x 1.8 m box with eyes at 1.65 m.
-// Mouse looks, WASD or arrows move, Shift runs, Tab toggles the top-down view,
-// T starts and stops a stopwatch for timing walks.
+// Moves at walking or running speed and slides along anything solid.
 
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three';
-import { LAYER_CEILING, LAYER_PLAYER, LAYER_WORLD, setGray } from './builder.js';
+import { setGray } from '../world/builder.js';
+import { LAYER_CEILING, LAYER_PLAYER, LAYER_WORLD } from '../world/layers.js';
 
 const WALK_SPEED = 3.5;
 const RUN_SPEED = 6.0;
@@ -13,23 +13,13 @@ const HEIGHT = 1.8;
 const EYE_HEIGHT = 1.65;
 const STEP_HEIGHT = 0.05; // lower than this is floor markings, not a wall
 const SKIN = 0.001;
-
-const KEYS = {
-  forward: ['KeyW', 'ArrowUp'],
-  back: ['KeyS', 'ArrowDown'],
-  left: ['KeyA', 'ArrowLeft'],
-  right: ['KeyD', 'ArrowRight'],
-  run: ['ShiftLeft', 'ShiftRight'],
-};
+const UP = new Vector3(0, 1, 0);
 
 export class Player {
-  constructor({ spawn, facingDegrees, colliders, overview }) {
+  constructor({ spawn, facingDegrees, colliders, grayValue }) {
     this.colliders = colliders.filter((c) => c.max.y > STEP_HEIGHT);
-    this.overview = overview;
     this.timing = false;
     this.timer = 0;
-    this.pressed = new Set();
-    this.dragLook = false; // used when the browser won't lock the pointer
 
     this.object = new Group();
     this.object.name = 'Player';
@@ -37,18 +27,16 @@ export class Player {
     this.object.rotation.y = (facingDegrees * Math.PI) / 180;
 
     const body = new Mesh(new BoxGeometry(HALF_WIDTH * 2, HEIGHT, HALF_WIDTH * 2), new MeshStandardMaterial({ roughness: 1 }));
-    setGray(body.material.color, 0.97);
+    setGray(body.material.color, grayValue);
     body.position.y = HEIGHT / 2;
     body.layers.set(LAYER_PLAYER); // seen by the overview camera, not by your own eyes
     this.object.add(body);
 
-    this.camera = new PerspectiveCamera(75, 1, 0.1, 400);
+    this.camera = new PerspectiveCamera(75, 1, 0.1, 500);
     this.camera.position.y = EYE_HEIGHT;
     this.camera.layers.enable(LAYER_WORLD);
     this.camera.layers.enable(LAYER_CEILING);
     this.object.add(this.camera);
-
-    this.activeCamera = this.camera;
   }
 
   get position() {
@@ -60,32 +48,23 @@ export class Player {
     this.camera.rotation.x = Math.min(Math.max(this.camera.rotation.x - dy * MOUSE_SENSITIVITY, -1.45), 1.45);
   }
 
-  toggleView() {
-    this.activeCamera = this.activeCamera === this.camera ? this.overview : this.camera;
-  }
-
   toggleStopwatch() {
     if (!this.timing) this.timer = 0;
     this.timing = !this.timing;
   }
 
-  isDown(action) {
-    return KEYS[action].some((code) => this.pressed.has(code));
-  }
-
-  update(dt) {
-    const x = (this.isDown('right') ? 1 : 0) - (this.isDown('left') ? 1 : 0);
-    const z = (this.isDown('back') ? 1 : 0) - (this.isDown('forward') ? 1 : 0);
-    if (x !== 0 || z !== 0) {
-      const dir = new Vector3(x, 0, z).normalize().applyAxisAngle(new Vector3(0, 1, 0), this.object.rotation.y);
-      const speed = this.isDown('run') ? RUN_SPEED : WALK_SPEED;
-      this.move(dir.x * speed * dt, dir.z * speed * dt);
+  /** `move` is { x, z } from the input (right and back are positive); `run` picks the speed. */
+  update(dt, move, run) {
+    if (move.x !== 0 || move.z !== 0) {
+      const dir = new Vector3(move.x, 0, move.z).normalize().applyAxisAngle(UP, this.object.rotation.y);
+      const speed = run ? RUN_SPEED : WALK_SPEED;
+      this.slide(dir.x * speed * dt, dir.z * speed * dt);
     }
     if (this.timing) this.timer += dt;
   }
 
   /** Slide along walls: resolve x, then z, against every solid box. */
-  move(dx, dz) {
+  slide(dx, dz) {
     const p = this.object.position;
     p.x += dx;
     for (const c of this.colliders) {

@@ -1,1294 +1,333 @@
 {
- "note": "Gray box layout in meters. x runs west to east, z runs from the front of the store (0) to the back (40). Boxes are corner to corner. Edit numbers here, then reload the scene.",
+ "note": "Gray box layout in meters. x runs west to east (0 to 80), z runs from the front of the store (0) to the back wall (60); the sales floor ends at z 50. Boxes are corner to corner [x, y, z]. Gray values are numbers from 0 (black) to 1 (white) or names from the palette. Edit numbers here; the dev server reloads.",
  "seed": 417,
- "environment": {
-  "background": 0.8,
-  "ambient": 0.55,
-  "sun": 0.6
+
+ "palette": {
+  "sky": 0.80, "ground": 0.12, "asphalt": 0.20, "paint": 0.80, "tire": 0.08, "cars": [0.26, 0.32, 0.38, 0.44, 0.50, 0.56],
+  "mountain_near": 0.46, "mountain_far": 0.60,
+  "staff_floor": 0.27, "staff_wall": 0.36, "staff_prop": 0.42, "stock_rack": 0.31,
+  "floor": 0.50, "tint_dark": 0.45, "tint_light": 0.55, "cafe_floor": 0.42, "path": 0.63,
+  "wall": 0.74, "partition": 0.68, "ceiling": 0.84, "glass": 0.90,
+  "fixture_back": 0.22, "fixture_shelf": 0.28, "fixture_base": 0.34, "counter": 0.40, "furniture": 0.38, "tube": 0.70,
+  "sign": 0.94, "display": 0.96, "landmark": 0.99, "staging": 0.92, "staging_shelf": 0.70, "player": 0.97
  },
- "player": {
-  "spawn": [
-   12,
-   0.1,
-   -8.5
-  ],
-  "facing_degrees": 180
+
+ "environment": { "ambient": 0.78, "sun": 0.22, "sun_angle_degrees": [-50, 30], "fill": 0.1, "fill_angle_degrees": [-25, 200], "ceiling_height": 8 },
+ "player": { "spawn": [15, 0, -8], "facing_degrees": 180 },
+ "overview": { "center": [36, 0, 12], "size": 135, "height": 150 },
+
+ "views": {
+  "parking": { "from": [10, 1.65, -14], "to": [30, 3, 6] },
+  "entrance": { "from": [15, 1.65, 1.5], "to": [30, 1.6, 24] },
+  "front_aisle": { "from": [3, 1.65, 10.7], "to": [60, 1.6, 10.9] },
+  "aisle": { "from": [22.45, 1.65, 13.2], "to": [22.45, 1.3, 30] },
+  "shelf_close": { "from": [15.4, 1.5, 17], "to": [13.9, 1.2, 19.5] },
+  "pegs_close": { "from": [22.6, 1.5, 15.6], "to": [21.2, 1.3, 17.6] },
+  "court": { "from": [40, 1.65, 14], "to": [40, 3.2, 27] },
+  "plush": { "from": [8.5, 1.65, 9.6], "to": [3, 1.2, 16] },
+  "back_wall": { "from": [20, 1.65, 43], "to": [26, 1.5, 50] },
+  "video_games": { "from": [63.8, 1.65, 14.7], "to": [76, 1.4, 13] },
+  "cafeteria": { "from": [63.5, 1.65, 31], "to": [73, 2, 46] },
+  "checkout": { "from": [45.5, 1.65, 10.5], "to": [38, 1.8, -20] },
+  "staging": { "from": [63, 1.65, 6], "to": [75, 1, 3] },
+  "stockroom": { "from": [35.5, 1.65, 50.8], "to": [46, 1.6, 58] },
+  "from_above": { "from": [-6, 26, -22], "to": [38, 0, 26] }
  },
- "overview": {
-  "center": [
-   16,
-   0,
-   4
-  ],
-  "size": 130,
-  "height": 120
- },
+
  "shelving": {
-  "bay": 1.2,
-  "bays": 14,
-  "depth": 1.2,
-  "aisle": 2.2,
-  "height": 2.1,
-  "levels": [
-   0.15,
-   0.55,
-   0.95,
-   1.35,
-   1.75
-  ],
-  "shelf_depth": 0.55,
-  "peg_fraction": 0.3,
-  "peg_rows": [
-   0.85,
-   1.2,
-   1.55,
-   1.9
-  ],
-  "endcap_depth": 0.6,
-  "endcap_height": 1.75,
-  "endcap_levels": [
-   0.15,
-   0.55,
-   0.95,
-   1.35
-  ],
-  "gondola_value": 0.28,
-  "shelf_value": 0.33,
-  "endcap_value": 0.38,
-  "header_value": 0.9
+  "bay": 1.2, "bays": 7, "depth": 1.2, "aisle": 2.4, "height": 2.1,
+  "wall_height": 2.4, "wall_depth": 0.6,
+  "peg_rows": [0.85, 1.2, 1.55, 1.9, 2.25],
+  "endcap_depth": 0.6, "endcap_height": 1.75, "header_height": 0.45
  },
- "aisle_blocks": [
-  {
-   "name": "Block A",
-   "x": 1.5,
-   "z": 12.2,
-   "gondolas": 4,
-   "product_value": 0.62
-  },
-  {
-   "name": "Block B",
-   "x": 16.9,
-   "z": 12.2,
-   "gondolas": 4,
-   "product_value": 0.74
-  },
-  {
-   "name": "Block C",
-   "x": 32.3,
-   "z": 12.2,
-   "gondolas": 4,
-   "product_value": 0.86
-  }
+
+ "profiles": {
+  "mixed":     { "levels": [0.15, 0.55, 0.95, 1.35, 1.75], "w": [0.12, 0.5], "h": [0.1, 0.34], "d": [0.08, 0.45], "gap": 0.04, "full": 0.7, "peg": 0.25, "jitter": 0.06 },
+  "carded":    { "levels": [0.15, 0.55, 0.95, 1.35, 1.75], "w": [0.1, 0.3], "h": [0.1, 0.3], "d": [0.06, 0.3], "gap": 0.05, "full": 0.6, "peg": 0.75, "jitter": 0.07 },
+  "small":     { "levels": [0.15, 0.45, 0.75, 1.05, 1.35, 1.65], "w": [0.06, 0.2], "h": [0.08, 0.24], "d": [0.06, 0.2], "gap": 0.05, "full": 0.7, "peg": 0.4, "jitter": 0.08 },
+  "large":     { "levels": [0.15, 0.8, 1.45], "w": [0.4, 0.9], "h": [0.3, 0.58], "d": [0.25, 0.55], "gap": 0.06, "full": 0.8, "peg": 0, "jitter": 0.05 },
+  "flat":      { "levels": [0.15, 0.5, 0.85, 1.2, 1.55, 1.85], "w": [0.25, 0.5], "h": [0.05, 0.3], "d": [0.25, 0.5], "gap": 0.03, "full": 0.9, "peg": 0.05, "jitter": 0.07 },
+  "plush":     { "levels": [0.15, 0.7, 1.25, 1.8], "w": [0.18, 0.45], "h": [0.18, 0.45], "d": [0.18, 0.4], "gap": 0.1, "full": 0.5, "peg": 0.1, "jitter": 0.1 },
+  "media":     { "levels": [0.3, 0.6, 0.9, 1.2, 1.5, 1.8], "w": [0.135, 0.15], "h": [0.19, 0.2], "d": [0.02, 0.05], "gap": 0.08, "full": 0.6, "peg": 0, "jitter": 0.09 },
+  "overstock": { "levels": [], "w": [0.3, 0.6], "h": [0.2, 0.42], "d": [0.3, 0.5], "gap": 0.3, "full": 1, "peg": 0, "jitter": 0.04 }
+ },
+
+ "areas": [
+  { "name": "Outside", "kind": "outside", "boxes": [
+   { "name": "Ground", "from": [-160, -0.2, -150], "to": [220, 0, 110], "value": "ground" },
+   { "name": "Parking lot", "from": [-6, 0, -46], "to": [92, 0.005, -0.3], "value": "asphalt", "collide": false },
+   { "name": "Employee lot", "from": [-21, 0, 28], "to": [-6, 0.005, 62], "value": "asphalt", "collide": false },
+   { "name": "Staff entrance path", "from": [-6, 0.005, 53.8], "to": [-0.3, 0.01, 55.7], "value": 0.45, "collide": false },
+   { "name": "Employee parking sign post", "from": [-5.6, 0, 28.4], "to": [-5.45, 2.2, 28.55], "value": "sign" },
+   { "name": "Employee parking sign", "from": [-6.2, 2.2, 28.42], "to": [-4.85, 2.8, 28.53], "value": "sign", "collide": false },
+   { "name": "Pickup canopy", "from": [56, 4.2, -8], "to": [80.3, 4.5, -0.3], "value": "partition", "collide": false, "layer": "ceiling" },
+   { "name": "Delivery truck", "from": [67.5, 0, 61], "to": [72.5, 4.2, 74], "value": 0.4 },
+   { "name": "Mountain near 1", "from": [-100, 0, -120], "to": [-70, 30, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 2", "from": [-70, 0, -120], "to": [-45, 48, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 3", "from": [-45, 0, -120], "to": [-20, 36, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 4", "from": [-20, 0, -120], "to": [5, 58, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 5", "from": [5, 0, -120], "to": [30, 40, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 6", "from": [30, 0, -120], "to": [55, 66, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 7", "from": [55, 0, -120], "to": [80, 44, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 8", "from": [80, 0, -120], "to": [110, 54, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain near 9", "from": [110, 0, -120], "to": [150, 34, -100], "value": "mountain_near", "collide": false },
+   { "name": "Mountain far 1", "from": [-110, 0, -148], "to": [-60, 70, -128], "value": "mountain_far", "collide": false },
+   { "name": "Mountain far 2", "from": [-60, 0, -148], "to": [-10, 88, -128], "value": "mountain_far", "collide": false },
+   { "name": "Mountain far 3", "from": [-10, 0, -148], "to": [40, 76, -128], "value": "mountain_far", "collide": false },
+   { "name": "Mountain far 4", "from": [40, 0, -148], "to": [90, 96, -128], "value": "mountain_far", "collide": false },
+   { "name": "Mountain far 5", "from": [90, 0, -148], "to": [160, 72, -128], "value": "mountain_far", "collide": false }
+  ], "fixtures": [
+   { "type": "row", "from": [57.4, 0, -7.4], "size": [0.2, 1.4, 0.2], "step": [3, 0], "count": 8, "value": "sign" }
+  ] },
+
+  { "name": "Building", "kind": "shell", "boxes": [
+   { "name": "Sales floor", "from": [0, 0, 0], "to": [80, 0.005, 50], "value": "floor", "collide": false },
+   { "name": "Staff floor", "from": [0, 0, 50], "to": [80, 0.005, 60], "value": "staff_floor", "collide": false },
+   { "name": "Entrance walkway", "from": [12, 0.008, 0], "to": [18, 0.012, 9], "value": "path", "collide": false },
+   { "name": "Front aisle", "from": [0.5, 0.008, 9], "to": [63, 0.012, 12.5], "value": "path", "collide": false },
+   { "name": "West aisle", "from": [8, 0.008, 12.5], "to": [11, 0.012, 41.5], "value": "path", "collide": false },
+   { "name": "East aisle", "from": [60, 0.008, 12.5], "to": [63, 0.012, 45], "value": "path", "collide": false },
+   { "name": "Back aisle", "from": [8, 0.008, 41.5], "to": [60, 0.012, 45], "value": "path", "collide": false },
+   { "name": "Center aisle front", "from": [37.5, 0.008, 12.5], "to": [42.5, 0.012, 24.5], "value": "path", "collide": false },
+   { "name": "Center aisle back", "from": [37.5, 0.008, 29.5], "to": [42.5, 0.012, 41.5], "value": "path", "collide": false },
+   { "name": "Center court", "from": [11, 0.008, 24.5], "to": [60, 0.012, 29.5], "value": "path", "collide": false },
+   { "name": "Front wall west", "from": [-0.3, 0, -0.3], "to": [12, 8, 0], "value": "wall" },
+   { "name": "Entrance header", "from": [12, 3.2, -0.3], "to": [18, 8, 0], "value": "wall" },
+   { "name": "Front wall by entrance", "from": [18, 0, -0.3], "to": [26, 8, 0], "value": "wall" },
+   { "name": "Window sill", "from": [26, 0, -0.3], "to": [52, 1, 0], "value": "wall" },
+   { "name": "Windows", "from": [26, 1, -0.2], "to": [52, 6.5, -0.1], "value": "glass", "alpha": 0.25 },
+   { "name": "Window header", "from": [26, 6.5, -0.3], "to": [52, 8, 0], "value": "wall" },
+   { "name": "Front wall east", "from": [52, 0, -0.3], "to": [70, 8, 0], "value": "wall" },
+   { "name": "Pickup door header", "from": [70, 3, -0.3], "to": [73, 8, 0], "value": "wall" },
+   { "name": "Front wall corner", "from": [73, 0, -0.3], "to": [80.3, 8, 0], "value": "wall" },
+   { "name": "East wall", "from": [80, 0, -0.3], "to": [80.3, 8, 60.3], "value": "wall" },
+   { "name": "West wall", "from": [-0.3, 0, -0.3], "to": [0, 8, 54], "value": "wall" },
+   { "name": "Staff entrance header", "from": [-0.3, 2.4, 54], "to": [0, 8, 55.5], "value": "wall" },
+   { "name": "West wall back", "from": [-0.3, 0, 55.5], "to": [0, 8, 60.3], "value": "wall" },
+   { "name": "Back wall west", "from": [-0.3, 0, 60], "to": [68, 8, 60.3], "value": "staff_wall" },
+   { "name": "Dock door header", "from": [68, 4.5, 60], "to": [72, 8, 60.3], "value": "staff_wall" },
+   { "name": "Back wall east", "from": [72, 0, 60], "to": [80.3, 8, 60.3], "value": "staff_wall" },
+   { "name": "Staff wall west", "from": [0, 0, 50], "to": [12, 8, 50.3], "value": "partition" },
+   { "name": "Staff door header", "from": [12, 2.4, 50], "to": [14, 8, 50.3], "value": "partition" },
+   { "name": "Staff wall middle", "from": [14, 0, 50], "to": [34, 8, 50.3], "value": "partition" },
+   { "name": "Stock doors header", "from": [34, 3, 50], "to": [37, 8, 50.3], "value": "partition" },
+   { "name": "Staff wall east", "from": [37, 0, 50], "to": [80, 8, 50.3], "value": "partition" },
+   { "name": "Ceiling", "from": [0, 8, 0], "to": [80, 8.2, 60], "value": "ceiling", "collide": false, "layer": "ceiling" }
+  ] },
+
+  { "name": "Main Aisles", "kind": "path", "zone": [0, 0, 80, 50] },
+  { "name": "Staff Corridor", "kind": "staff", "zone": [0, 50.3, 80, 60] },
+
+  { "name": "Center Court", "kind": "feature", "zone": [37.5, 24.5, 42.5, 29.5], "boxes": [
+   { "name": "Landmark plinth", "from": [38.5, 0, 25.5], "to": [41.5, 0.5, 28.5], "value": "fixture_base" },
+   { "name": "Landmark tower", "from": [39.2, 0.5, 26.2], "to": [40.8, 5.6, 27.8], "value": "landmark", "collide": false },
+   { "name": "Landmark head", "from": [38.7, 5.6, 25.7], "to": [41.3, 7.3, 28.3], "value": "landmark", "collide": false },
+   { "name": "Sample station court", "from": [43.2, 0, 24.8], "to": [44.2, 1, 25.8], "value": 0.88 }
+  ], "fixtures": [
+   { "type": "display", "from": [39.1, 17.6], "to": [40.9, 19.4], "height": 3.8 },
+   { "type": "display", "from": [39.1, 34.6], "to": [40.9, 36.4], "height": 3.8, "tiers": 2 }
+  ] },
+
+  { "name": "Front Features", "kind": "feature", "zone": [0.5, 0.5, 11.5, 8.8], "floor": "tint_light", "product_value": 0.84, "profile": "mixed", "fixtures": [
+   { "type": "wall_run", "from": [0, 1], "length": 7.2, "facing": "+x" },
+   { "type": "table", "from": [3, 1.5], "to": [6, 3.5] },
+   { "type": "table", "from": [3, 5.5], "to": [6, 7.5], "value": 0.74 },
+   { "type": "pallet", "from": [7.2, 1.5], "to": [8.4, 2.7], "value": 0.66 },
+   { "type": "pallet", "from": [9.2, 1.5], "to": [10.4, 2.7], "value": 0.78 },
+   { "type": "tower", "from": [7.4, 4.3], "to": [9.6, 6.5] },
+   { "type": "bin", "from": [10.2, 7.4], "to": [11.2, 8.4], "value": 0.7 },
+   { "type": "bin", "from": [7.2, 7.6], "to": [8.2, 8.6] }
+  ] },
+
+  { "name": "Candy", "kind": "feature", "zone": [19.5, 0.3, 25.5, 8.8], "floor": "tint_dark", "product_value": 0.88, "profile": "small", "boxes": [
+   { "name": "Sample station front", "from": [24.3, 0, 7.5], "to": [25.3, 1, 8.5], "value": 0.88 }
+  ], "fixtures": [
+   { "type": "wall_run", "from": [19.8, 0], "length": 4.8, "facing": "+z", "height": 1.8 },
+   { "type": "gondola", "x": 21.9, "z": 3.2, "bays": 2, "height": 1.4 },
+   { "type": "bin", "from": [19.9, 7.5], "to": [20.9, 8.5] }
+  ] },
+
+  { "name": "Checkout", "kind": "service", "zone": [26.5, 0.3, 52, 8.8], "product_value": 0.86, "boxes": [
+   { "name": "Service desk", "from": [54, 0, 2.2], "to": [60, 1.1, 3.2], "value": "counter" },
+   { "name": "Service desk back shelf", "from": [54, 0, 0.05], "to": [60, 2.2, 0.6], "value": "fixture_back" },
+   { "name": "Service desk sign", "from": [54.5, 3, 0.05], "to": [59.5, 3.8, 0.15], "value": "sign", "collide": false }
+  ], "fixtures": [
+   { "type": "checkout_row", "x": 28, "z": 2.2, "count": 8, "pitch": 3 }
+  ] },
+
+  { "name": "Order Staging", "kind": "staff", "zone": [62.3, 0.3, 79.9, 8.7], "floor": "staging", "boxes": [
+   { "name": "Staging wall south", "from": [62, 0, 0], "to": [62.3, 3.5, 5], "value": "partition" },
+   { "name": "Staging door header", "from": [62, 2.4, 5], "to": [62.3, 3.5, 7], "value": "partition" },
+   { "name": "Staging wall north", "from": [62, 0, 7], "to": [62.3, 3.5, 9], "value": "partition" },
+   { "name": "Staging back wall", "from": [62.3, 0, 8.7], "to": [80, 3.5, 9], "value": "partition" }
+  ], "fixtures": [
+   { "type": "row", "from": [64, 0, 1.4], "size": [5.5, 2, 0.6], "step": [0, 1.8], "count": 4, "value": "staging_shelf" },
+   { "type": "row", "from": [73.8, 0, 1.4], "size": [5.5, 2, 0.6], "step": [0, 1.8], "count": 4, "value": "staging_shelf" }
+  ] },
+
+  { "name": "Action Figures", "kind": "department", "floor": "tint_dark", "product_value": 0.66, "profile": "carded", "fixtures": [
+   { "type": "gondola_row", "x": 12.85, "z": 14.3, "count": 2 } ] },
+  { "name": "Die-cast & Racing", "kind": "department", "floor": "tint_light", "product_value": 0.80, "profile": "carded", "boxes": [
+   { "name": "Overhead track front", "from": [20.2, 2.9, 13.8], "to": [25.0, 3.05, 14.4], "value": "display", "collide": false },
+   { "name": "Overhead track back", "from": [20.2, 2.9, 22.6], "to": [25.0, 3.05, 23.2], "value": "display", "collide": false },
+   { "name": "Overhead track west", "from": [20.2, 2.9, 13.8], "to": [20.8, 3.05, 23.2], "value": "display", "collide": false },
+   { "name": "Overhead track east", "from": [24.4, 2.9, 13.8], "to": [25.0, 3.05, 23.2], "value": "display", "collide": false }
+  ], "fixtures": [
+   { "type": "gondola_row", "x": 20.05, "z": 14.3, "count": 2, "peg": 0.9 } ] },
+  { "name": "Fashion Dolls & Dollhouses", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 27.25, "z": 14.3, "count": 2, "profiles": ["mixed", "large"] } ] },
+  { "name": "Fantasy & Magic", "kind": "department", "floor": "tint_light", "product_value": 0.62, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 34.45, "z": 14.3, "count": 1 } ] },
+
+  { "name": "Building & Contraptions", "kind": "department", "floor": "tint_light", "product_value": 0.78, "profile": "large", "fixtures": [
+   { "type": "gondola_row", "x": 43.45, "z": 14.3, "count": 2 } ] },
+  { "name": "Trains", "kind": "department", "floor": "tint_dark", "product_value": 0.64, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 50.65, "z": 14.3, "count": 1 } ] },
+  { "name": "Construction Vehicles", "kind": "department", "floor": "tint_light", "product_value": 0.84, "profile": "large", "fixtures": [
+   { "type": "gondola_row", "x": 54.25, "z": 14.3, "count": 1 } ] },
+  { "name": "Workshop", "kind": "department", "floor": "tint_dark", "product_value": 0.70, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 57.85, "z": 14.3, "count": 1 } ] },
+
+  { "name": "Games & Puzzles", "kind": "department", "floor": "tint_light", "product_value": 0.74, "profile": "flat", "fixtures": [
+   { "type": "gondola_row", "x": 12.85, "z": 31.3, "count": 2 } ] },
+  { "name": "Arts & Crafts", "kind": "department", "floor": "tint_dark", "product_value": 0.86, "profile": "small", "fixtures": [
+   { "type": "gondola_row", "x": 20.05, "z": 31.3, "count": 1 } ] },
+  { "name": "Music", "kind": "department", "floor": "tint_light", "product_value": 0.60, "profile": "large", "fixtures": [
+   { "type": "gondola_row", "x": 23.65, "z": 31.3, "count": 1 } ] },
+  { "name": "Science & Weather", "kind": "department", "floor": "tint_dark", "product_value": 0.80, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 27.25, "z": 31.3, "count": 1 } ] },
+  { "name": "Mystery & Spy", "kind": "department", "floor": "tint_light", "product_value": 0.58, "profile": "small", "fixtures": [
+   { "type": "gondola_row", "x": 30.85, "z": 31.3, "count": 1 } ] },
+  { "name": "Gloop Lab", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "small", "fixtures": [
+   { "type": "gondola_row", "x": 34.45, "z": 31.3, "count": 1 } ] },
+
+  { "name": "Dinosaurs & Fossils", "kind": "department", "floor": "tint_dark", "product_value": 0.68, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 43.45, "z": 31.3, "count": 1 } ] },
+  { "name": "Deep Glow", "kind": "department", "floor": "tint_light", "product_value": 0.84, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 47.05, "z": 31.3, "count": 1 } ] },
+  { "name": "Ocean & Bath", "kind": "department", "floor": "tint_dark", "product_value": 0.74, "profile": "mixed", "fixtures": [
+   { "type": "gondola_row", "x": 50.65, "z": 31.3, "count": 1 } ] },
+  { "name": "Bugs & Gardens", "kind": "department", "floor": "tint_light", "product_value": 0.62, "profile": "small", "fixtures": [
+   { "type": "gondola_row", "x": 54.25, "z": 31.3, "count": 1 } ] },
+  { "name": "Sky & Space", "kind": "department", "floor": "tint_dark", "product_value": 0.82, "profile": "large", "fixtures": [
+   { "type": "gondola_row", "x": 57.85, "z": 31.3, "count": 1 },
+   { "type": "hanging", "from": [56.6, 32.5], "to": [58.6, 34.5], "y": [4.6, 5.4] },
+   { "type": "hanging", "from": [58.2, 36], "to": [59.8, 37.6], "y": [5.2, 5.8] },
+   { "type": "hanging", "from": [56, 37.8], "to": [57.4, 39.2], "y": [4.0, 4.6] } ] },
+
+  { "name": "Plush", "kind": "department", "zone": [0.5, 9, 8, 20.5], "floor": "tint_light", "product_value": 0.86, "profile": "plush", "fixtures": [
+   { "type": "wall_run", "from": [0, 9.6], "length": 10.8, "facing": "+x" },
+   { "type": "display", "from": [3.2, 12.4], "to": [6.8, 16], "height": 3.4, "tiers": 4 },
+   { "type": "bin", "from": [3.4, 9.8], "to": [4.6, 11] },
+   { "type": "bin", "from": [5.4, 9.8], "to": [6.6, 11], "value": 0.74 },
+   { "type": "bin", "from": [3.4, 17.6], "to": [4.6, 18.8], "value": 0.78 },
+   { "type": "bin", "from": [5.4, 17.6], "to": [6.6, 18.8] },
+   { "type": "sign", "at": [7.6, 14.8], "width": 5, "facing": "+x" } ] },
+  { "name": "Baby & Toddler", "kind": "department", "zone": [0.5, 20.5, 8, 32.5], "floor": "tint_dark", "product_value": 0.76, "profile": "large", "fixtures": [
+   { "type": "wall_run", "from": [0, 21], "length": 10.8, "facing": "+x", "height": 1.8 },
+   { "type": "gondola", "x": 4.2, "z": 22.6, "bays": 5, "height": 1.4, "profile": "mixed" },
+   { "type": "tower", "from": [3.6, 30.2], "to": [5.8, 32.2] },
+   { "type": "sign", "at": [7.6, 26.5], "width": 5, "facing": "+x" } ] },
+  { "name": "Pretend Play", "kind": "department", "zone": [0.5, 32.5, 8, 45], "floor": "tint_light", "product_value": 0.68, "profile": "large", "fixtures": [
+   { "type": "wall_run", "from": [0, 33], "length": 10.8, "facing": "+x" },
+   { "type": "row", "from": [3.6, 0, 34], "size": [1.4, 1.3, 0.7], "step": [0, 2.2], "count": 4, "value": 0.82 },
+   { "type": "table", "from": [3.4, 42.8], "to": [6.4, 44.6] },
+   { "type": "sign", "at": [7.6, 38.5], "width": 5, "facing": "+x" } ] },
+
+  { "name": "Costumes & Masks", "kind": "department", "zone": [0.5, 45, 12, 49.9], "floor": "tint_dark", "product_value": 0.60, "profile": "carded", "fixtures": [
+   { "type": "wall_run", "from": [0.8, 50], "length": 10.8, "facing": "-z" },
+   { "type": "row", "from": [2.4, 0, 46], "size": [0.5, 1.8, 0.5], "step": [1.8, 0], "count": 5, "value": 0.84 },
+   { "type": "sign", "at": [6.2, 45.3], "width": 5 } ] },
+  { "name": "Wheels & Sports", "kind": "department", "zone": [14, 45, 34, 49.9], "floor": "tint_light", "product_value": 0.72, "profile": "large", "boxes": [
+   { "name": "Ride-on platform", "from": [27.4, 0, 47.4], "to": [33.6, 0.3, 49.9], "value": "fixture_base" }
+  ], "fixtures": [
+   { "type": "bike_rack", "from": [14.4, 50], "length": 12.4, "facing": "-z" },
+   { "type": "row", "from": [27.9, 0.3, 47.9], "size": [1.0, 0.75, 1.5], "step": [1.45, 0], "count": 4, "value": 0.8, "collide": false },
+   { "type": "bin", "from": [15, 45.3], "to": [16.2, 46.5], "value": 0.84 },
+   { "type": "bin", "from": [17.4, 45.3], "to": [18.6, 46.5], "value": 0.64 },
+   { "type": "sign", "at": [24, 45.3], "width": 6 } ] },
+  { "name": "Outdoor & Blasters", "kind": "department", "zone": [37, 45, 48, 49.9], "floor": "tint_dark", "product_value": 0.82, "profile": "large", "fixtures": [
+   { "type": "wall_run", "from": [37.6, 50], "length": 9.6, "facing": "-z" },
+   { "type": "pallet", "from": [38.2, 45.4], "to": [39.4, 46.6] },
+   { "type": "pallet", "from": [40.4, 45.4], "to": [41.6, 46.6], "value": 0.7 },
+   { "type": "bin", "from": [43.4, 45.4], "to": [44.6, 46.6] },
+   { "type": "sign", "at": [42.4, 45.3], "width": 5 } ] },
+  { "name": "Explorers", "kind": "department", "zone": [48, 45, 60, 49.9], "floor": "tint_light", "product_value": 0.66, "profile": "mixed", "fixtures": [
+   { "type": "wall_run", "from": [48.4, 50], "length": 10.8, "facing": "-z" },
+   { "type": "table", "from": [50, 45.4], "to": [53, 47] },
+   { "type": "tower", "from": [55.2, 45.3], "to": [57.2, 47.1] },
+   { "type": "sign", "at": [54, 45.3], "width": 5 } ] },
+
+  { "name": "Video Games", "kind": "department", "zone": [63, 9, 80, 20.5], "floor": "tint_dark", "product_value": 0.78, "profile": "media", "boxes": [
+   { "name": "Video games wall front", "from": [63, 0, 9], "to": [63.3, 3.5, 12.5], "value": "partition" },
+   { "name": "Video games entrance header", "from": [63, 2.7, 12.5], "to": [63.3, 3.5, 17], "value": "sign" },
+   { "name": "Video games wall back", "from": [63, 0, 17], "to": [63.3, 3.5, 20.2], "value": "partition" },
+   { "name": "Video games wall north", "from": [63, 0, 20.2], "to": [80, 3.5, 20.5], "value": "partition" }
+  ], "fixtures": [
+   { "type": "wall_run", "from": [63.8, 9], "length": 15.6, "facing": "+z", "height": 2.2, "depth": 0.35, "top_stock": false },
+   { "type": "wall_run", "from": [80, 9.8], "length": 8.4, "facing": "-x", "height": 2.2, "depth": 0.35, "top_stock": false },
+   { "type": "wall_run", "from": [64, 20.2], "length": 9.6, "facing": "-z", "height": 2.2, "profile": "carded", "value": 0.66, "top_stock": false },
+   { "type": "row", "from": [66.5, 0, 13.6], "size": [2.4, 1.0, 0.8], "step": [3.2, 0], "count": 3, "value": "counter" },
+   { "type": "row", "from": [75.2, 0, 18.6], "size": [0.8, 1.9, 0.9], "step": [1.1, 0], "count": 4, "value": "display" } ] },
+  { "name": "Bedroom Showroom", "kind": "feature", "zone": [63, 20.5, 80, 30], "floor": "tint_light", "product_value": 0.84, "profile": "plush", "boxes": [
+   { "name": "Showroom rail", "from": [63.5, 0, 29.9], "to": [80, 1.2, 30.1], "value": "partition" }
+  ], "fixtures": [
+   { "type": "wall_run", "from": [80, 21.2], "length": 8.4, "facing": "-x" },
+   { "type": "row", "from": [65, 0, 21.8], "size": [1.6, 0.55, 2.1], "step": [3.2, 0], "count": 4, "value": 0.8 },
+   { "type": "row", "from": [65.2, 0.55, 21.9], "size": [1.2, 0.15, 0.45], "step": [3.2, 0], "count": 4, "value": 0.92, "collide": false },
+   { "type": "row", "from": [65, 0, 26.2], "size": [1.6, 0.55, 2.1], "step": [3.2, 0], "count": 4, "value": 0.72 },
+   { "type": "row", "from": [65.2, 0.55, 26.3], "size": [1.2, 0.15, 0.45], "step": [3.2, 0], "count": 4, "value": 0.92, "collide": false },
+   { "type": "sign", "at": [63.4, 25.2], "width": 5, "facing": "-x" } ] },
+  { "name": "Cafeteria", "kind": "feature", "zone": [63, 30, 80, 50], "floor": "cafe_floor", "boxes": [
+   { "name": "Cafe counter", "from": [76.4, 0, 31.5], "to": [77.4, 1.1, 39.5], "value": "counter" },
+   { "name": "Cafe kitchen", "from": [79, 0, 31.5], "to": [80, 2.2, 39.5], "value": "fixture_back" },
+   { "name": "Menu board", "from": [79.7, 2.6, 31.5], "to": [79.95, 4, 39.5], "value": "sign", "collide": false },
+   { "name": "Sample station cafe", "from": [63.3, 0, 30.6], "to": [64.3, 1, 31.6], "value": 0.88 }
+  ], "fixtures": [
+   { "type": "seating", "from": [65.2, 32.2], "cols": 4, "rows": 4 },
+   { "type": "stage", "from": [63.8, 46.4], "to": [71, 49.9], "band": 3 },
+   { "type": "play_tubes", "from": [72.6, 42], "to": [79.5, 48.9] },
+   { "type": "sign", "at": [63.4, 38], "width": 6, "facing": "-x" } ] },
+
+  { "name": "Break Room", "kind": "staff", "zone": [0, 50.3, 12, 60], "boxes": [
+   { "name": "Break room wall south", "from": [12, 0, 50.3], "to": [12.2, 3, 50.6], "value": "staff_wall" },
+   { "name": "Break room wall", "from": [12, 0, 52.2], "to": [12.2, 3, 60], "value": "staff_wall" },
+   { "name": "Break table", "from": [4, 0, 53], "to": [7, 0.75, 55], "value": "staff_prop" },
+   { "name": "Lockers", "from": [0.2, 0, 58.6], "to": [7, 2, 59.8], "value": "staff_prop" },
+   { "name": "Microwave counter", "from": [7.5, 0, 50.4], "to": [11, 0.9, 51], "value": "staff_prop" },
+   { "name": "Time clock", "from": [11.7, 1.2, 53], "to": [11.95, 1.7, 53.5], "value": 0.6, "collide": false }
+  ] },
+  { "name": "HR & Offices", "kind": "staff", "zone": [14.5, 50.3, 26, 58], "boxes": [
+   { "name": "Office wall west", "from": [14.5, 0, 50.3], "to": [14.7, 3, 58], "value": "staff_wall" },
+   { "name": "Office divider", "from": [14.7, 0, 54.4], "to": [26, 3, 54.6], "value": "staff_wall" },
+   { "name": "Office wall east", "from": [26, 0, 50.3], "to": [26.2, 3, 58], "value": "staff_wall" },
+   { "name": "Office wall north west", "from": [14.7, 0, 57.8], "to": [19, 3, 58], "value": "staff_wall" },
+   { "name": "Office wall north east", "from": [20.5, 0, 57.8], "to": [26, 3, 58], "value": "staff_wall" },
+   { "name": "Desk 1", "from": [16, 0, 51.4], "to": [18, 0.75, 52.4], "value": "staff_prop" },
+   { "name": "Desk 2", "from": [21.5, 0, 51.4], "to": [23.5, 0.75, 52.4], "value": "staff_prop" },
+   { "name": "Desk 3", "from": [16, 0, 55.4], "to": [19, 0.75, 56.4], "value": "staff_prop" }
+  ] },
+  { "name": "Stockroom", "kind": "staff", "zone": [26.2, 50.3, 64, 60], "fixtures": [
+   { "type": "row", "from": [27.5, 0, 52.2], "size": [5.5, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack" },
+   { "type": "row", "from": [38, 0, 52.2], "size": [12, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack" },
+   { "type": "row", "from": [51.5, 0, 52.2], "size": [11, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack" }
+  ] },
+  { "name": "Receiving", "kind": "staff", "zone": [64, 50.3, 80, 60], "boxes": [
+   { "name": "Receiving wall", "from": [64, 0, 50.3], "to": [64.2, 3, 55], "value": "staff_wall" }
+  ], "fixtures": [
+   { "type": "row", "from": [65.5, 0, 52], "size": [1.2, 1.4, 1.0], "step": [2, 0], "count": 5, "value": "staff_prop" },
+   { "type": "row", "from": [75, 0, 56.5], "size": [1.2, 1.1, 1.0], "step": [2, 0], "count": 2, "value": "staff_prop" }
+  ] }
  ],
- "boxes": [
-  {
-   "name": "Ground",
-   "from": [
-    -150,
-    -0.2,
-    -140
-   ],
-   "to": [
-    200,
-    0,
-    90
-   ],
-   "value": 0.14
-  },
-  {
-   "name": "Parking lot",
-   "from": [
-    -5,
-    0,
-    -40
-   ],
-   "to": [
-    60,
-    0.005,
-    -0.3
-   ],
-   "value": 0.2,
-   "collide": false
-  },
-  {
-   "name": "Store floor",
-   "from": [
-    0,
-    0,
-    0
-   ],
-   "to": [
-    50,
-    0.005,
-    32
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Main aisle",
-   "from": [
-    0,
-    0.005,
-    7.6
-   ],
-   "to": [
-    50,
-    0.01,
-    11.4
-   ],
-   "value": 0.58,
-   "collide": false
-  },
-  {
-   "name": "Staff floor",
-   "from": [
-    0,
-    0,
-    32
-   ],
-   "to": [
-    50,
-    0.005,
-    40
-   ],
-   "value": 0.3,
-   "collide": false
-  },
-  {
-   "name": "Order staging floor",
-   "from": [
-    37,
-    0.005,
-    0.5
-   ],
-   "to": [
-    49,
-    0.01,
-    7
-   ],
-   "value": 0.92,
-   "collide": false
-  },
-  {
-   "name": "Front wall west",
-   "from": [
-    -0.3,
-    0,
-    -0.3
-   ],
-   "to": [
-    10,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Entrance header",
-   "from": [
-    10,
-    3,
-    -0.3
-   ],
-   "to": [
-    14,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Front wall middle",
-   "from": [
-    14,
-    0,
-    -0.3
-   ],
-   "to": [
-    18,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Window sill",
-   "from": [
-    18,
-    0,
-    -0.3
-   ],
-   "to": [
-    36,
-    1,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Windows",
-   "from": [
-    18,
-    1,
-    -0.2
-   ],
-   "to": [
-    36,
-    6,
-    -0.1
-   ],
-   "value": 0.9,
-   "alpha": 0.25
-  },
-  {
-   "name": "Window header",
-   "from": [
-    18,
-    6,
-    -0.3
-   ],
-   "to": [
-    36,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Front wall east",
-   "from": [
-    36,
-    0,
-    -0.3
-   ],
-   "to": [
-    44,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Pickup door header",
-   "from": [
-    44,
-    3,
-    -0.3
-   ],
-   "to": [
-    47,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Front wall corner",
-   "from": [
-    47,
-    0,
-    -0.3
-   ],
-   "to": [
-    50.3,
-    7,
-    0
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "East wall",
-   "from": [
-    50,
-    0,
-    -0.3
-   ],
-   "to": [
-    50.3,
-    7,
-    40.3
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Back wall west",
-   "from": [
-    -0.3,
-    0,
-    40
-   ],
-   "to": [
-    20,
-    7,
-    40.3
-   ],
-   "value": 0.38
-  },
-  {
-   "name": "Dock door header",
-   "from": [
-    20,
-    4,
-    40
-   ],
-   "to": [
-    24,
-    7,
-    40.3
-   ],
-   "value": 0.38
-  },
-  {
-   "name": "Back wall east",
-   "from": [
-    24,
-    0,
-    40
-   ],
-   "to": [
-    50.3,
-    7,
-    40.3
-   ],
-   "value": 0.38
-  },
-  {
-   "name": "Staff wall west",
-   "from": [
-    0,
-    0,
-    32
-   ],
-   "to": [
-    3,
-    7,
-    32.2
-   ],
-   "value": 0.6
-  },
-  {
-   "name": "Staff door header",
-   "from": [
-    3,
-    2.4,
-    32
-   ],
-   "to": [
-    5,
-    7,
-    32.2
-   ],
-   "value": 0.6
-  },
-  {
-   "name": "Staff wall middle",
-   "from": [
-    5,
-    0,
-    32
-   ],
-   "to": [
-    24,
-    7,
-    32.2
-   ],
-   "value": 0.6
-  },
-  {
-   "name": "Stock doors header",
-   "from": [
-    24,
-    2.8,
-    32
-   ],
-   "to": [
-    27,
-    7,
-    32.2
-   ],
-   "value": 0.6
-  },
-  {
-   "name": "Staff wall east",
-   "from": [
-    27,
-    0,
-    32
-   ],
-   "to": [
-    50,
-    7,
-    32.2
-   ],
-   "value": 0.6
-  },
-  {
-   "name": "Break room wall south",
-   "from": [
-    9,
-    0,
-    32.2
-   ],
-   "to": [
-    9.2,
-    3,
-    34
-   ],
-   "value": 0.38
-  },
-  {
-   "name": "Break room wall north",
-   "from": [
-    9,
-    0,
-    35.5
-   ],
-   "to": [
-    9.2,
-    3,
-    40
-   ],
-   "value": 0.38
-  },
-  {
-   "name": "Ceiling",
-   "from": [
-    0,
-    7,
-    0
-   ],
-   "to": [
-    50,
-    7.2,
-    40
-   ],
-   "value": 0.82,
-   "collide": false,
-   "layer": 3
-  },
-  {
-   "name": "Checkout 1",
-   "from": [
-    20,
-    0,
-    2.5
-   ],
-   "to": [
-    21,
-    1,
-    5.5
-   ],
-   "value": 0.4
-  },
-  {
-   "name": "Checkout 2",
-   "from": [
-    23,
-    0,
-    2.5
-   ],
-   "to": [
-    24,
-    1,
-    5.5
-   ],
-   "value": 0.4
-  },
-  {
-   "name": "Checkout 3",
-   "from": [
-    26,
-    0,
-    2.5
-   ],
-   "to": [
-    27,
-    1,
-    5.5
-   ],
-   "value": 0.4
-  },
-  {
-   "name": "Checkout 4",
-   "from": [
-    29,
-    0,
-    2.5
-   ],
-   "to": [
-    30,
-    1,
-    5.5
-   ],
-   "value": 0.4
-  },
-  {
-   "name": "Staging shelf 1",
-   "from": [
-    39,
-    0,
-    1.6
-   ],
-   "to": [
-    48,
-    2,
-    2.2
-   ],
-   "value": 0.7
-  },
-  {
-   "name": "Staging shelf 2",
-   "from": [
-    39,
-    0,
-    3.4
-   ],
-   "to": [
-    48,
-    2,
-    4.0
-   ],
-   "value": 0.7
-  },
-  {
-   "name": "Staging shelf 3",
-   "from": [
-    39,
-    0,
-    5.2
-   ],
-   "to": [
-    48,
-    2,
-    5.8
-   ],
-   "value": 0.7
-  },
-  {
-   "name": "Landmark",
-   "from": [
-    13.9,
-    0,
-    12.5
-   ],
-   "to": [
-    15.9,
-    6.5,
-    14.5
-   ],
-   "value": 0.97
-  },
-  {
-   "name": "Break table",
-   "from": [
-    3,
-    0,
-    35
-   ],
-   "to": [
-    6,
-    0.75,
-    37
-   ],
-   "value": 0.45
-  },
-  {
-   "name": "Lockers",
-   "from": [
-    0.2,
-    0,
-    38.6
-   ],
-   "to": [
-    6,
-    2,
-    39.8
-   ],
-   "value": 0.45
-  },
-  {
-   "name": "Stock rack 1",
-   "from": [
-    12,
-    0,
-    34
-   ],
-   "to": [
-    19,
-    2.6,
-    35
-   ],
-   "value": 0.34
-  },
-  {
-   "name": "Stock rack 2",
-   "from": [
-    12,
-    0,
-    37
-   ],
-   "to": [
-    19,
-    2.6,
-    38
-   ],
-   "value": 0.34
-  },
-  {
-   "name": "Stock rack 3",
-   "from": [
-    28,
-    0,
-    34
-   ],
-   "to": [
-    46,
-    2.6,
-    35
-   ],
-   "value": 0.34
-  },
-  {
-   "name": "Stock rack 4",
-   "from": [
-    28,
-    0,
-    37
-   ],
-   "to": [
-    46,
-    2.6,
-    38
-   ],
-   "value": 0.34
-  },
-  {
-   "name": "Delivery truck",
-   "from": [
-    19.5,
-    0,
-    41
-   ],
-   "to": [
-    24.5,
-    4,
-    54
-   ],
-   "value": 0.4
-  },
-  {
-   "name": "Pickup canopy",
-   "from": [
-    26,
-    4,
-    -8
-   ],
-   "to": [
-    50,
-    4.3,
-    -0.3
-   ],
-   "value": 0.6,
-   "collide": false,
-   "layer": 3
-  },
-  {
-   "name": "Stall sign 1",
-   "from": [
-    27.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    27.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 2",
-   "from": [
-    30.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    30.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 3",
-   "from": [
-    33.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    33.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 4",
-   "from": [
-    36.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    36.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 5",
-   "from": [
-    39.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    39.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 6",
-   "from": [
-    42.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    42.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 7",
-   "from": [
-    45.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    45.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Stall sign 8",
-   "from": [
-    48.4,
-    0,
-    -7.4
-   ],
-   "to": [
-    48.6,
-    1.4,
-    -7.2
-   ],
-   "value": 0.95
-  },
-  {
-   "name": "Mountain near 1",
-   "from": [
-    -100,
-    0,
-    -110
-   ],
-   "to": [
-    -70,
-    30,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 2",
-   "from": [
-    -70,
-    0,
-    -110
-   ],
-   "to": [
-    -45,
-    48,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 3",
-   "from": [
-    -45,
-    0,
-    -110
-   ],
-   "to": [
-    -20,
-    36,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 4",
-   "from": [
-    -20,
-    0,
-    -110
-   ],
-   "to": [
-    5,
-    58,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 5",
-   "from": [
-    5,
-    0,
-    -110
-   ],
-   "to": [
-    30,
-    40,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 6",
-   "from": [
-    30,
-    0,
-    -110
-   ],
-   "to": [
-    55,
-    66,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 7",
-   "from": [
-    55,
-    0,
-    -110
-   ],
-   "to": [
-    80,
-    44,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 8",
-   "from": [
-    80,
-    0,
-    -110
-   ],
-   "to": [
-    110,
-    54,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain near 9",
-   "from": [
-    110,
-    0,
-    -110
-   ],
-   "to": [
-    150,
-    34,
-    -90
-   ],
-   "value": 0.5,
-   "collide": false
-  },
-  {
-   "name": "Mountain far 1",
-   "from": [
-    -110,
-    0,
-    -138
-   ],
-   "to": [
-    -60,
-    70,
-    -118
-   ],
-   "value": 0.62,
-   "collide": false
-  },
-  {
-   "name": "Mountain far 2",
-   "from": [
-    -60,
-    0,
-    -138
-   ],
-   "to": [
-    -10,
-    88,
-    -118
-   ],
-   "value": 0.62,
-   "collide": false
-  },
-  {
-   "name": "Mountain far 3",
-   "from": [
-    -10,
-    0,
-    -138
-   ],
-   "to": [
-    40,
-    76,
-    -118
-   ],
-   "value": 0.62,
-   "collide": false
-  },
-  {
-   "name": "Mountain far 4",
-   "from": [
-    40,
-    0,
-    -138
-   ],
-   "to": [
-    90,
-    96,
-    -118
-   ],
-   "value": 0.62,
-   "collide": false
-  },
-  {
-   "name": "Mountain far 5",
-   "from": [
-    90,
-    0,
-    -138
-   ],
-   "to": [
-    150,
-    72,
-    -118
-   ],
-   "value": 0.62,
-   "collide": false
-  },
-  {
-   "name": "West wall",
-   "from": [
-    -0.3,
-    0,
-    -0.3
-   ],
-   "to": [
-    0,
-    7,
-    36
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Staff entrance header",
-   "from": [
-    -0.3,
-    2.4,
-    36
-   ],
-   "to": [
-    0,
-    7,
-    37.5
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "West wall back",
-   "from": [
-    -0.3,
-    0,
-    37.5
-   ],
-   "to": [
-    0,
-    7,
-    40.3
-   ],
-   "value": 0.72
-  },
-  {
-   "name": "Employee lot",
-   "from": [
-    -19,
-    0,
-    -0.3
-   ],
-   "to": [
-    -5,
-    0.005,
-    38
-   ],
-   "value": 0.2,
-   "collide": false
-  },
-  {
-   "name": "Employee parking sign post",
-   "from": [
-    -5.6,
-    0,
-    0.2
-   ],
-   "to": [
-    -5.45,
-    2.2,
-    0.35
-   ],
-   "value": 0.9
-  },
-  {
-   "name": "Employee parking sign",
-   "from": [
-    -6.2,
-    2.2,
-    0.22
-   ],
-   "to": [
-    -4.85,
-    2.8,
-    0.33
-   ],
-   "value": 0.9
-  },
-  {
-   "name": "Staff entrance path",
-   "from": [
-    -5,
-    0.005,
-    35.8
-   ],
-   "to": [
-    -0.3,
-    0.01,
-    37.7
-   ],
-   "value": 0.45,
-   "collide": false
-  }
- ],
- "islands": [
-  {
-   "name": "Front table",
-   "type": "table",
-   "from": [
-    2.5,
-    2
-   ],
-   "to": [
-    5.5,
-    4
-   ],
-   "product_value": 0.8
-  },
-  {
-   "name": "Front pallet",
-   "type": "pallet",
-   "from": [
-    6.5,
-    2
-   ],
-   "to": [
-    7.7,
-    3.2
-   ],
-   "product_value": 0.66
-  },
-  {
-   "name": "Front bin",
-   "type": "bin",
-   "from": [
-    2.8,
-    5
-   ],
-   "to": [
-    3.8,
-    6
-   ],
-   "product_value": 0.84
-  },
-  {
-   "name": "Front tower",
-   "type": "tower",
-   "from": [
-    5.5,
-    4.8
-   ],
-   "to": [
-    7.5,
-    6.6
-   ],
-   "product_value": 0.78
-  },
-  {
-   "name": "Side island shelving",
-   "type": "gondola",
-   "from": [
-    45.4,
-    13
-   ],
-   "to": [
-    46.6,
-    20.2
-   ],
-   "product_value": 0.7
-  },
-  {
-   "name": "Side table",
-   "type": "table",
-   "from": [
-    45,
-    22.5
-   ],
-   "to": [
-    47,
-    25
-   ],
-   "product_value": 0.82
-  },
-  {
-   "name": "Side pallet",
-   "type": "pallet",
-   "from": [
-    45.4,
-    26.5
-   ],
-   "to": [
-    46.6,
-    27.7
-   ],
-   "product_value": 0.6
-  },
-  {
-   "name": "Side bin",
-   "type": "bin",
-   "from": [
-    45.5,
-    29
-   ],
-   "to": [
-    46.5,
-    29.8
-   ],
-   "product_value": 0.88
-  }
- ],
+
  "parking": [
-  {
-   "name": "Pickup stalls",
-   "origin": [
-    26,
-    -1
-   ],
-   "along": "x",
-   "count": 8,
-   "depth_dir": -1,
-   "stall_depth": 6,
-   "fill": 0.4
-  },
-  {
-   "name": "Customer row 1",
-   "origin": [
-    -2,
-    -11
-   ],
-   "along": "x",
-   "count": 10,
-   "depth_dir": -1,
-   "fill": 0.6
-  },
-  {
-   "name": "Customer row 2",
-   "origin": [
-    -2,
-    -22
-   ],
-   "along": "x",
-   "count": 10,
-   "depth_dir": 1,
-   "fill": 0.5
-  },
-  {
-   "name": "Customer row 3",
-   "origin": [
-    -2,
-    -29
-   ],
-   "along": "x",
-   "count": 10,
-   "depth_dir": -1,
-   "fill": 0.35
-  },
-  {
-   "name": "Employee row 1",
-   "origin": [
-    -6.5,
-    3
-   ],
-   "along": "z",
-   "count": 12,
-   "depth_dir": -1,
-   "fill": 0.75
-  },
-  {
-   "name": "Employee row 2",
-   "origin": [
-    -17.5,
-    3
-   ],
-   "along": "z",
-   "count": 12,
-   "depth_dir": 1,
-   "fill": 0.6
-  }
+  { "name": "Pickup stalls", "origin": [56, -1], "along": "x", "count": 8, "stall_width": 3, "stall_depth": 6, "depth_dir": -1, "fill": 0.4 },
+  { "name": "Customer row 1", "origin": [0, -12], "along": "x", "count": 19, "depth_dir": -1, "fill": 0.65 },
+  { "name": "Customer row 2", "origin": [0, -23], "along": "x", "count": 19, "depth_dir": 1, "fill": 0.55 },
+  { "name": "Customer row 3", "origin": [0, -30], "along": "x", "count": 19, "depth_dir": -1, "fill": 0.4 },
+  { "name": "Customer row 4", "origin": [0, -41], "along": "x", "count": 19, "depth_dir": 1, "fill": 0.25 },
+  { "name": "Customer row east", "origin": [56, -23], "along": "x", "count": 12, "depth_dir": 1, "fill": 0.45 },
+  { "name": "Employee row 1", "origin": [-6.5, 30], "along": "z", "count": 10, "depth_dir": -1, "fill": 0.75 },
+  { "name": "Employee row 2", "origin": [-20.5, 30], "along": "z", "count": 10, "depth_dir": 1, "fill": 0.6 }
  ]
 }

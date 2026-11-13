@@ -15,5 +15,6 @@ export function makeRng(seed) {
     range: (min, max) => min + next() * (max - min),
     /** Integer in [min, max], both included. */
     int: (min, max) => min + Math.floor(next() * (max - min + 1)),
+    pick: (list) => list[Math.floor(next() * list.length)],
   };
 }
