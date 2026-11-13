@@ -110,4 +110,5 @@ BOPIS.decisions = [
   { id: 'D-103', date: '2026-11-12', page: 'tech',       replaces: 'D-101', title: 'The gray box is built from layout files.', detail: 'game/data/layout/ holds the layout in meters as small JSON files. game/src/world/ turns it into plain data, and game/src/render/ draws it. Blender comes in later for real assets.' },
   { id: 'D-104', date: '2026-11-12', page: 'tech',       title: 'WebGPU first, WebGL 2 as the fallback.', detail: 'The game renders with WebGPU where the browser has it and falls back to WebGL 2 on its own.' },
   { id: 'D-105', date: '2026-11-12', page: 'tech',       title: 'Small single-purpose code files in layers.', detail: 'World data, rendering, game rules, input and UI are separate layers. The world and game layers do not depend on the renderer. New fixtures and mechanics are added without editing existing ones.' },
+  { id: 'D-106', date: '2026-11-13', page: 'world',      title: 'One fridge and freezer aisle.', detail: 'The Target touch: a single aisle of fridge and freezer items kids love, like chocolate milk and ice cream in the shape of the mascot.' },
 ];

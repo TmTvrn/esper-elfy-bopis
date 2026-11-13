@@ -1,6 +1,6 @@
 // Pages of the bible, in sidebar order.
 window.BOPIS = window.BOPIS || {};
-BOPIS.updated = '2026-11-12';
+BOPIS.updated = '2026-11-13';
 BOPIS.phase = 'Pre-production';
 BOPIS.groups = [
   { id: 'start',   title: '' },

@@ -11,7 +11,6 @@ BOPIS.questions = [
 
   // World & Store
 
-  { id: 'Q-067', page: 'world', section: 'store', priority: 'later', q: 'Does Target still contribute anything?', hint: 'Its food and clothing role is gone.' },
 
   // Toys & Departments
   { id: 'Q-047', page: 'toys', section: 'departments', priority: 'blocking', fp: true, q: 'Which departments make the final list?', hint: 'The 27 proposed departments are the numbered cards at the top of the Toys & Departments page.', proposal: 'The 27 departments proposed on the Toys & Departments page, grouped from your idea pool.' },
