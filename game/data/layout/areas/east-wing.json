@@ -6,6 +6,11 @@
    {"name": "Video games wall back", "from": [63, 0, 17], "to": [63.3, 3.5, 20.2], "value": "partition"},
    {"name": "Video games wall north", "from": [63, 0, 20.2], "to": [80, 3.5, 20.5], "value": "partition"}
   ],
+  "shapes": [
+   {"shape": "box", "at": [68, 3.3, 9.5], "size": [1.6, 1.2, 0.3], "value": 0.12},
+   {"shape": "box", "at": [71.2, 3.3, 9.5], "size": [1.6, 1.2, 0.3], "value": 0.12},
+   {"shape": "box", "at": [74.4, 3.3, 9.5], "size": [1.6, 1.2, 0.3], "value": 0.12}
+  ],
   "fixtures": [
    {"type": "wall_run", "from": [63.8, 9], "length": 15.6, "facing": "+z", "height": 2.2, "depth": 0.35, "top_stock": false},
    {"type": "wall_run", "from": [80, 9.8], "length": 8.4, "facing": "-x", "height": 2.2, "depth": 0.35, "top_stock": false},

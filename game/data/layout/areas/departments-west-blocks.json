@@ -1,5 +1,15 @@
 [
  { "name": "Action Figures", "kind": "department", "floor": "tint_dark", "product_value": 0.66, "profile": "carded",
+  "shapes": [
+   {"shape": "box", "at": [15.25, 3.0, 13.6], "size": [2.6, 0.8, 1.4], "value": 0.35},
+   {"shape": "box", "at": [14.8, 4.2, 13.6], "size": [0.6, 1.6, 0.7]},
+   {"shape": "box", "at": [15.7, 4.2, 13.6], "size": [0.6, 1.6, 0.7]},
+   {"shape": "box", "at": [15.25, 5.7, 13.6], "size": [1.9, 1.5, 1.0], "value": "landmark"},
+   {"shape": "box", "at": [15.25, 6.800000000000001, 13.6], "size": [0.8, 0.7, 0.7]},
+   {"shape": "box", "at": [14.0, 5.800000000000001, 13.6], "size": [0.5, 1.7, 0.6], "rotate": [0, 0, -18]},
+   {"shape": "box", "at": [16.6, 6.2, 13.6], "size": [0.5, 1.7, 0.6], "rotate": [0, 0, 150]},
+   {"shape": "cylinder", "at": [17.1, 6.0, 13.6], "size": [0.12, 4.2, 0.12], "value": 0.3}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 12.85, "z": 14.3, "count": 2}
   ] },
@@ -11,21 +21,48 @@
    {"name": "Overhead track west", "from": [20.2, 2.9, 13.8], "to": [20.8, 3.05, 23.2], "value": "display", "collide": false},
    {"name": "Overhead track east", "from": [24.4, 2.9, 13.8], "to": [25.0, 3.05, 23.2], "value": "display", "collide": false}
   ],
+  "shapes": [
+   {"shape": "cylinder", "at": [22.45, 4.800000000000001, 23.4], "size": [0.5, 4.4, 0.5], "value": 0.5},
+   {"shape": "torus", "at": [22.45, 3.1, 23.4], "size": [3.6, 3.6, 1.6], "rotate": [84, 0, 0]},
+   {"shape": "torus", "at": [22.45, 3.85, 23.4], "size": [3.25, 3.25, 1.6], "value": "landmark", "rotate": [96, 0, 0]},
+   {"shape": "torus", "at": [22.45, 4.6, 23.4], "size": [2.9000000000000004, 2.9000000000000004, 1.6], "rotate": [84, 0, 0]},
+   {"shape": "torus", "at": [22.45, 5.35, 23.4], "size": [2.5500000000000003, 2.5500000000000003, 1.6], "value": "landmark", "rotate": [96, 0, 0]},
+   {"shape": "torus", "at": [22.45, 6.1, 23.4], "size": [2.2, 2.2, 1.6], "rotate": [84, 0, 0]}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 20.05, "z": 14.3, "count": 2, "peg": 0.9}
   ] },
 
  { "name": "Fashion Dolls & Dollhouses", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "mixed",
+  "shapes": [
+   {"shape": "box", "at": [29.65, 3.4000000000000004, 13.6], "size": [4, 1.6, 1.3], "value": 0.9},
+   {"shape": "box", "at": [29.65, 4.9, 13.6], "size": [3, 1.4, 1.3], "value": "landmark"},
+   {"shape": "box", "at": [29.65, 5.95, 13.6], "size": [1.7, 1.7, 1.3], "value": 0.8, "rotate": [0, 0, 45]},
+   {"shape": "cylinder", "at": [31.2, 4.800000000000001, 13.6], "size": [0.5, 1.2, 0.5], "value": 0.8},
+   {"shape": "cone", "at": [31.2, 5.800000000000001, 13.6], "size": [0.8, 0.9, 0.8], "value": 0.6}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 27.25, "z": 14.3, "count": 2, "profiles": ["mixed", "large"]}
   ] },
 
  { "name": "Fantasy & Dragons", "kind": "department", "floor": "tint_light", "product_value": 0.62, "profile": "mixed",
+  "shapes": [
+   {"shape": "box", "at": [35.05, 3.4000000000000004, 23.4], "size": [2.6, 1.6, 1.3], "value": 0.6},
+   {"shape": "cylinder", "at": [34.1, 4.1, 23.4], "size": [0.8, 3, 0.8], "value": 0.7},
+   {"shape": "cone", "at": [34.1, 6.1, 23.4], "size": [1.1, 1.2, 1.1], "value": 0.5},
+   {"shape": "cylinder", "at": [36, 3.8, 23.4], "size": [0.8, 2.4, 0.8], "value": 0.7},
+   {"shape": "cone", "at": [36, 5.5, 23.4], "size": [1.1, 1.2, 1.1], "value": 0.5}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 34.45, "z": 14.3, "count": 1}
   ] },
 
  { "name": "Games & Puzzles", "kind": "department", "floor": "tint_light", "product_value": 0.74, "profile": "flat",
+  "shapes": [
+   {"shape": "box", "at": [14.4, 3.5, 30.6], "size": [1.6, 1.6, 1.6], "value": "landmark", "rotate": [0, 25, 0]},
+   {"shape": "box", "at": [16.2, 3.3, 30.6], "size": [1.2, 1.2, 1.2], "rotate": [0, -15, 0]},
+   {"shape": "cylinder", "at": [15.3, 5.2, 30.6], "size": [1.6, 0.3, 1.6], "value": 0.5, "rotate": [90, 0, 0]}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 12.85, "z": 31.3, "count": 2}
   ] },
@@ -36,6 +73,10 @@
   ] },
 
  { "name": "Science & Weather", "kind": "department", "floor": "tint_dark", "product_value": 0.8, "profile": "mixed",
+  "shapes": [
+   {"shape": "cone", "at": [27.85, 4.2, 30.6], "size": [2.2, 3.2, 2.2], "value": "glass", "rotate": [180, 0, 0], "alpha": 0.45},
+   {"shape": "cylinder", "at": [27.85, 2.75, 30.6], "size": [1.4, 0.3, 1.4], "value": 0.4}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 27.25, "z": 31.3, "count": 1}
   ] },
@@ -46,6 +87,11 @@
   ] },
 
  { "name": "Gloop Lab", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "small",
+  "shapes": [
+   {"shape": "sphere", "at": [35.05, 3.3, 30.6], "size": [2.4, 1.4, 1.4], "value": "landmark"},
+   {"shape": "sphere", "at": [34.5, 4.1, 30.6], "size": [1.2, 1.1, 1.0], "value": "landmark"},
+   {"shape": "sphere", "at": [35.8, 2.2, 30.3], "size": [0.6, 1.2, 0.5], "value": "landmark"}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 34.45, "z": 31.3, "count": 1}
   ] }

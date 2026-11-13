@@ -5,6 +5,16 @@
   ] },
 
  { "name": "Trains", "kind": "department", "floor": "tint_dark", "product_value": 0.64, "profile": "mixed",
+  "shapes": [
+   {"shape": "cylinder", "at": [52.6, 3.6, 13.6], "size": [1.3, 2.8, 1.3], "value": 0.4, "rotate": [0, 0, 90]},
+   {"shape": "box", "at": [54.6, 3.9000000000000004, 13.6], "size": [1.4, 2, 1.4], "value": 0.45},
+   {"shape": "cylinder", "at": [51.7, 4.6, 13.6], "size": [0.5, 0.9, 0.5], "value": 0.3},
+   {"shape": "box", "at": [53, 2.8000000000000003, 13.6], "size": [5, 0.3, 1.4], "value": 0.7},
+   {"shape": "cylinder", "at": [51.6, 3.1, 13.0], "size": [0.8, 0.2, 0.8], "value": 0.2, "rotate": [90, 0, 0]},
+   {"shape": "cylinder", "at": [52.7, 3.1, 13.0], "size": [0.8, 0.2, 0.8], "value": 0.2, "rotate": [90, 0, 0]},
+   {"shape": "cylinder", "at": [53.800000000000004, 3.1, 13.0], "size": [0.8, 0.2, 0.8], "value": 0.2, "rotate": [90, 0, 0]},
+   {"shape": "cylinder", "at": [54.9, 3.1, 13.0], "size": [0.8, 0.2, 0.8], "value": 0.2, "rotate": [90, 0, 0]}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 50.65, "z": 14.3, "count": 2}
   ] },
@@ -15,16 +25,27 @@
   ] },
 
  { "name": "Seasonal", "kind": "department", "floor": "tint_light", "product_value": 0.84, "profile": "mixed",
+  "shapes": [
+   {"shape": "cone", "at": [45.2, 4.6, 30.6], "size": [2.6, 4, 2.6], "value": 0.5},
+   {"shape": "sphere", "at": [45.2, 6.800000000000001, 30.6], "size": [0.6, 0.6, 0.6], "value": "landmark"}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 43.45, "z": 31.3, "count": 2}
   ] },
 
  { "name": "Collectibles & Cards", "kind": "department", "floor": "tint_dark", "product_value": 0.66, "profile": "carded",
+  "shapes": [
+   {"shape": "box", "at": [51.85, 3.7, 30.6], "size": [1.5, 2.2, 0.15], "value": "landmark", "rotate": [0, 0, 10]},
+   {"shape": "box", "at": [52.4, 3.6, 30.7], "size": [1.5, 2.2, 0.15], "rotate": [0, 0, -12]}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 50.65, "z": 31.3, "count": 1, "peg": 0.9}
   ] },
 
  { "name": "Clearance", "kind": "department", "floor": "tint_light", "product_value": 0.74, "profile": "mixed",
+  "shapes": [
+   {"shape": "box", "at": [56, 3.5, 30.6], "size": [3.4, 1.4, 0.2], "value": "sign"}
+  ],
   "fixtures": [
    {"type": "gondola_row", "x": 54.25, "z": 31.3, "count": 2}
   ] }
