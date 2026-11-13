@@ -36,7 +36,7 @@
     </div>
     <p class="not">Not in the store: <s>food aisles</s> <s>clothing</s> <s>jerky wall</s></p>
     <div class="grid">
-      <article class="fact"><h3>BOPIS Toys</h3><p>Toys fill the store: about 3,000 products, as big and as packed as a Safeway. The mascot is Bo the Bobcat.</p><div class="meta"><a class="ref" href="decisions.html#D-090">D-090</a><a class="ref" href="decisions.html#D-091">D-091</a><a class="ref" href="decisions.html#D-047">D-047</a><a class="ref" href="decisions.html#D-048">D-048</a><a class="ref" href="decisions.html#D-011">D-011</a></div></article>
+      <article class="fact"><h3>BOPIS Toys</h3><p>Toys fill the store: about 3,000 products. Far bigger than a Safeway: about 21,000 m². The mascot is Bo the Bobcat.</p><div class="meta"><a class="ref" href="decisions.html#D-090">D-090</a><a class="ref" href="decisions.html#D-091">D-091</a><a class="ref" href="decisions.html#D-047">D-047</a><a class="ref" href="decisions.html#D-141">D-141</a><a class="ref" href="decisions.html#D-011">D-011</a></div></article>
       <article class="fact"><h3>About 50 years old</h3><p>Opened around 1949 as Pennywhistle’s Toy Lodge, a roadside stop by the train line run by a toymaker family. A retail chain bought it recently and rebranded it, bringing the metrics, the managers and the drive-up program.</p><div class="meta"><a class="ref" href="decisions.html#D-092">D-092</a><a class="ref" href="decisions.html#D-117">D-117</a><span class="chip chip--proposed">Claude’s call</span></div></article>
     </div>
     <div class="slots" data-section="store"></div>
@@ -45,92 +45,139 @@
   <section class="sec" id="floor-plan">
     <div class="sec-head"><h2>Floor plan</h2><span class="chip chip--agreed">Decided</span></div>
     <figure class="figure">
-      <svg viewBox="-10 -10 820 700" role="img" aria-label="Floor plan of the store, drawn from the gray box." style="width:100%;height:auto;font:500 11px var(--f-body)">
-      <rect x="0" y="0" width="800" height="600" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="3"/>
-      <rect x="375" y="305" width="50" height="50" rx="3" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
-      <circle cx="400" cy="330" r="14" fill="var(--ink)"/><text x="400" y="364" text-anchor="middle" fill="var(--ink)">Clock tower</text>
-      <rect x="5" y="512" width="110" height="83" rx="3" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
-      <text x="60" y="558" text-anchor="middle" fill="var(--ink)">Front Features</text>
-      <rect x="195" y="512" width="60" height="85" rx="3" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
-      <text x="225" y="558" text-anchor="middle" fill="var(--ink)">Candy</text>
-      <rect x="265" y="512" width="255" height="85" rx="3" fill="color-mix(in srgb, var(--c-blue) 22%, transparent)" stroke="var(--c-blue)" stroke-opacity=".7"/>
-      <text x="392" y="558" text-anchor="middle" fill="var(--ink)">Checkout</text>
-      <rect x="623" y="513" width="176" height="84" rx="3" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
-      <text x="711" y="559" text-anchor="middle" fill="var(--ink)">Order Staging</text>
-      <rect x="116" y="361" width="72" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(156 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Action Figures</text>
-      <rect x="188" y="361" width="72" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(228 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Die-cast &amp; Racing</text>
-      <rect x="260" y="361" width="72" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(300 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Dolls &amp; Dollhouses</text>
-      <rect x="332" y="361" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(355 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Fantasy &amp; Magic</text>
-      <rect x="116" y="191" width="72" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(156 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Games &amp; Puzzles</text>
-      <rect x="188" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(210 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Arts &amp; Crafts</text>
-      <rect x="224" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(246 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Music</text>
-      <rect x="260" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(282 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Science</text>
-      <rect x="296" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(318 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Mystery &amp; Spy</text>
-      <rect x="332" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(355 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Gloop Lab</text>
-      <rect x="422" y="361" width="72" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="459" y="419" text-anchor="middle" fill="var(--ink)">Building</text>
-      <rect x="494" y="361" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(516 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Trains</text>
-      <rect x="530" y="361" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(552 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Construction</text>
-      <rect x="566" y="361" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(588 415) rotate(-90)" text-anchor="middle" fill="var(--ink)">Workshop</text>
-      <rect x="422" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(445 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Dinosaurs</text>
-      <rect x="458" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(480 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Deep Glow</text>
-      <rect x="494" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(516 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Ocean &amp; Bath</text>
-      <rect x="530" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(552 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Bugs &amp; Gardens</text>
-      <rect x="566" y="191" width="36" height="108" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(588 245) rotate(-90)" text-anchor="middle" fill="var(--ink)">Sky &amp; Space</text>
-      <rect x="5" y="395" width="75" height="115" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="42" y="456" text-anchor="middle" fill="var(--ink)">Plush</text>
-      <rect x="5" y="275" width="75" height="120" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(46 335) rotate(-90)" text-anchor="middle" fill="var(--ink)">Baby &amp; Toddler</text>
-      <rect x="5" y="150" width="75" height="125" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text transform="translate(46 212) rotate(-90)" text-anchor="middle" fill="var(--ink)">Pretend Play</text>
-      <rect x="5" y="101" width="115" height="49" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="62" y="130" text-anchor="middle" fill="var(--ink)">Costumes &amp; Masks</text>
-      <rect x="140" y="101" width="200" height="49" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="240" y="130" text-anchor="middle" fill="var(--ink)">Wheels &amp; Sports</text>
-      <rect x="370" y="101" width="110" height="49" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="425" y="130" text-anchor="middle" fill="var(--ink)">Outdoor &amp; Blasters</text>
-      <rect x="480" y="101" width="120" height="49" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="540" y="130" text-anchor="middle" fill="var(--ink)">Explorers</text>
-      <rect x="630" y="395" width="170" height="115" rx="3" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
-      <text x="715" y="456" text-anchor="middle" fill="var(--ink)">Video Games</text>
-      <rect x="630" y="300" width="170" height="95" rx="3" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
-      <text x="715" y="352" text-anchor="middle" fill="var(--ink)">Bedroom Showroom</text>
-      <rect x="630" y="100" width="170" height="200" rx="3" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
-      <text x="715" y="204" text-anchor="middle" fill="var(--ink)">Cafeteria</text>
-      <rect x="0" y="0" width="120" height="97" rx="3" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
-      <text x="60" y="53" text-anchor="middle" fill="var(--ink)">Break Room</text>
-      <rect x="145" y="20" width="115" height="77" rx="3" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
-      <text x="202" y="63" text-anchor="middle" fill="var(--ink)">HR &amp; Offices</text>
-      <rect x="262" y="0" width="378" height="97" rx="3" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
-      <text x="451" y="53" text-anchor="middle" fill="var(--ink)">Stockroom</text>
-      <rect x="640" y="0" width="160" height="97" rx="3" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
-      <text x="720" y="53" text-anchor="middle" fill="var(--ink)">Receiving</text>
-      <rect x="560" y="610" width="240" height="60" rx="3" fill="none" stroke="var(--c-blue)" stroke-dasharray="5 4"/><text x="680" y="644" text-anchor="middle" fill="var(--ink)">8 curbside stalls, under a canopy</text>
-      <text x="150" y="622" text-anchor="middle" fill="var(--ink-2)">▲ Entrance</text><text x="350" y="644" text-anchor="middle" fill="var(--ink-2)">Parking lot, facing the peaks</text>
-      <text x="250" y="492" text-anchor="middle" fill="var(--ink-2)">Loop aisle</text>
+      <svg viewBox="-6 -6 812 880" role="img" aria-label="Floor plan of the store, drawn from the gray box." style="width:100%;height:auto;font:500 9.5px var(--f-body)">
+      <path d="M0 0H800V590H600V840H200V590H0Z" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2.5"/>
+      <rect x="388" y="692" width="25" height="25" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <circle cx="400" cy="705" r="7" fill="var(--ink)"/>
+      <rect x="202" y="796" width="55" height="42" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <text x="230" y="820" text-anchor="middle" fill="var(--ink)">Features</text>
+      <rect x="298" y="796" width="30" height="42" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <text x="312" y="820" text-anchor="middle" fill="var(--ink)">Candy</text>
+      <rect x="332" y="796" width="128" height="42" rx="2" fill="color-mix(in srgb, var(--c-blue) 22%, transparent)" stroke="var(--c-blue)" stroke-opacity=".7"/>
+      <text x="396" y="820" text-anchor="middle" fill="var(--ink)">Checkout</text>
+      <rect x="512" y="796" width="88" height="42" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="556" y="820" text-anchor="middle" fill="var(--ink)">Staging</text>
+      <rect x="258" y="720" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(279 748) rotate(-90)" text-anchor="middle" fill="var(--ink)">Figures</text>
+      <rect x="294" y="720" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(315 748) rotate(-90)" text-anchor="middle" fill="var(--ink)">Die-cast</text>
+      <rect x="330" y="720" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="348" y="750" text-anchor="middle" fill="var(--ink)">Dolls</text>
+      <rect x="366" y="720" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(378 748) rotate(-90)" text-anchor="middle" fill="var(--ink)">Fantasy</text>
+      <rect x="258" y="636" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="276" y="666" text-anchor="middle" fill="var(--ink)">Games</text>
+      <rect x="294" y="636" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="312" y="666" text-anchor="middle" fill="var(--ink)">Crafts</text>
+      <rect x="330" y="636" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(342 662) rotate(-90)" text-anchor="middle" fill="var(--ink)">Science</text>
+      <rect x="348" y="636" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="357" y="666" text-anchor="middle" fill="var(--ink)">Spy</text>
+      <rect x="366" y="636" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(378 662) rotate(-90)" text-anchor="middle" fill="var(--ink)">Gloop Lab</text>
+      <rect x="411" y="720" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(432 748) rotate(-90)" text-anchor="middle" fill="var(--ink)">Model Kits</text>
+      <rect x="447" y="720" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="465" y="750" text-anchor="middle" fill="var(--ink)">Trains</text>
+      <rect x="483" y="720" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(495 748) rotate(-90)" text-anchor="middle" fill="var(--ink)">Puppets</text>
+      <rect x="411" y="636" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(432 662) rotate(-90)" text-anchor="middle" fill="var(--ink)">Seasonal</text>
+      <rect x="447" y="636" width="18" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(459 662) rotate(-90)" text-anchor="middle" fill="var(--ink)">Cards</text>
+      <rect x="465" y="636" width="36" height="54" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(486 662) rotate(-90)" text-anchor="middle" fill="var(--ink)">Clearance</text>
+      <rect x="202" y="738" width="38" height="58" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="221" y="769" text-anchor="middle" fill="var(--ink)">Plush</text>
+      <rect x="202" y="678" width="38" height="60" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="221" y="710" text-anchor="middle" fill="var(--ink)">Baby</text>
+      <rect x="202" y="615" width="38" height="62" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="221" y="649" text-anchor="middle" fill="var(--ink)">Books</text>
+      <rect x="202" y="590" width="58" height="24" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="231" y="606" text-anchor="middle" fill="var(--ink)">Party</text>
+      <rect x="270" y="590" width="100" height="24" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text transform="translate(323 603) rotate(-90)" text-anchor="middle" fill="var(--ink)">Wheels &amp; Sports</text>
+      <rect x="418" y="590" width="40" height="24" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="438" y="606" text-anchor="middle" fill="var(--ink)">Outdoor</text>
+      <rect x="458" y="590" width="42" height="24" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="479" y="606" text-anchor="middle" fill="var(--ink)">Kites</text>
+      <rect x="515" y="738" width="85" height="58" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="558" y="769" text-anchor="middle" fill="var(--ink)">Video Games</text>
+      <rect x="515" y="690" width="85" height="48" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <text x="558" y="717" text-anchor="middle" fill="var(--ink)">Bedroom</text>
+      <rect x="515" y="590" width="85" height="100" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <text x="558" y="643" text-anchor="middle" fill="var(--ink)">Cafeteria</text>
+      <rect x="272" y="482" width="255" height="90" rx="2" fill="color-mix(in srgb, var(--c-teal) 22%, transparent)" stroke="var(--c-teal)" stroke-opacity=".7"/>
+      <text x="400" y="530" text-anchor="middle" fill="var(--ink)">Worlds Plaza</text>
+      <rect x="2" y="482" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="62" y="530" text-anchor="middle" fill="var(--ink)">Presto Parlor</text>
+      <rect x="138" y="482" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="198" y="530" text-anchor="middle" fill="var(--ink)">Otherself</text>
+      <rect x="542" y="482" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="602" y="530" text-anchor="middle" fill="var(--ink)">Tidebright</text>
+      <rect x="678" y="482" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="738" y="530" text-anchor="middle" fill="var(--ink)">Abyss Club</text>
+      <rect x="2" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="62" y="426" text-anchor="middle" fill="var(--ink)">Noise Parade</text>
+      <rect x="138" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="198" y="426" text-anchor="middle" fill="var(--ink)">Windwonder</text>
+      <rect x="272" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="332" y="426" text-anchor="middle" fill="var(--ink)">Loopworks</text>
+      <rect x="408" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="468" y="426" text-anchor="middle" fill="var(--ink)">Block Party</text>
+      <rect x="542" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="602" y="426" text-anchor="middle" fill="var(--ink)">Splashworks</text>
+      <rect x="678" y="378" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="738" y="426" text-anchor="middle" fill="var(--ink)">Deep Glow</text>
+      <rect x="2" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="62" y="320" text-anchor="middle" fill="var(--ink)">Oddle</text>
+      <rect x="138" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="198" y="320" text-anchor="middle" fill="var(--ink)">Cozy Construct</text>
+      <rect x="272" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="332" y="320" text-anchor="middle" fill="var(--ink)">Little Wild</text>
+      <rect x="408" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="468" y="320" text-anchor="middle" fill="var(--ink)">Moss &amp; Moon</text>
+      <rect x="542" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="602" y="320" text-anchor="middle" fill="var(--ink)">Trail Tales</text>
+      <rect x="678" y="272" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="738" y="320" text-anchor="middle" fill="var(--ink)">Bone &amp; Stone</text>
+      <rect x="2" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="62" y="216" text-anchor="middle" fill="var(--ink)">Tiny Batch</text>
+      <rect x="138" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="198" y="216" text-anchor="middle" fill="var(--ink)">Cosmic Sprout</text>
+      <rect x="272" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="332" y="216" text-anchor="middle" fill="var(--ink)">Prism Play</text>
+      <rect x="408" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="468" y="216" text-anchor="middle" fill="var(--ink)">Bubbleform</text>
+      <rect x="542" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="602" y="216" text-anchor="middle" fill="var(--ink)">Relic Road</text>
+      <rect x="678" y="168" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="738" y="216" text-anchor="middle" fill="var(--ink)">Ready Crew</text>
+      <rect x="138" y="62" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="198" y="110" text-anchor="middle" fill="var(--ink)">Orbit League</text>
+      <rect x="272" y="62" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="332" y="110" text-anchor="middle" fill="var(--ink)">Skypost</text>
+      <rect x="408" y="62" width="120" height="90" rx="2" fill="color-mix(in srgb, var(--c-yellow) 22%, transparent)" stroke="var(--c-yellow)" stroke-opacity=".7"/>
+      <text x="468" y="110" text-anchor="middle" fill="var(--ink)">Bolt Crew</text>
+      <rect x="200" y="0" width="60" height="48" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="230" y="27" text-anchor="middle" fill="var(--ink)">Break Room</text>
+      <rect x="272" y="10" width="58" height="38" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text transform="translate(304 29) rotate(-90)" text-anchor="middle" fill="var(--ink)">HR &amp; Offices</text>
+      <rect x="331" y="0" width="189" height="48" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="426" y="27" text-anchor="middle" fill="var(--ink)">Stockroom</text>
+      <rect x="520" y="0" width="80" height="48" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="560" y="27" text-anchor="middle" fill="var(--ink)">Receiving</text>
+      <rect x="0" y="0" width="200" height="48" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="100" y="27" text-anchor="middle" fill="var(--ink)">Stockroom West</text>
+      <rect x="600" y="0" width="200" height="48" rx="2" fill="color-mix(in srgb, var(--muted) 22%, transparent)" stroke="var(--muted)" stroke-opacity=".7"/>
+      <text x="700" y="27" text-anchor="middle" fill="var(--ink)">Stockroom East</text>
+      <rect x="480" y="845" width="120" height="26" rx="2" fill="none" stroke="var(--c-blue)" stroke-dasharray="4 3"/><text x="540" y="861" text-anchor="middle" fill="var(--ink)">8 curbside stalls</text>
+      <text x="275" y="856" text-anchor="middle" fill="var(--ink-2)">▲ Entrance</text><text x="400" y="868" text-anchor="middle" fill="var(--ink-2)">Parking lot</text>
       </svg>
-      <figcaption>Drawn from the gray box, 80 × 60 m. Yellow: toy departments. Teal: features. Blue: checkout and pickup. Gray: staff only. The front of the store is at the bottom.</figcaption>
+      <figcaption>Drawn from the gray box. The front store is 80 × 50 m; the Worlds hall behind it is 160 × 108 m. Yellow: departments and brand worlds. Teal: features. Blue: checkout and pickup. Gray: staff only. The front of the store is at the bottom.</figcaption>
     </figure>
     <div class="grid">
-      <article class="fact"><h3>The gray box is the plan</h3><p>A loop aisle around four blocks of gondolas, with departments along the west and back walls. <code>game/data/layout/</code> is the master copy.</p><div class="meta"><a class="ref" href="decisions.html#D-111">D-111</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Two halls</h3><p>The front store is a loop aisle around four blocks of gondolas. A grand portal at the back leads into the Worlds hall: a grid of 25 brand worlds around a plaza, each with big set pieces. <code>game/data/layout/</code> is the master copy.</p><div class="meta"><a class="ref" href="decisions.html#D-141">D-141</a><a class="ref" href="decisions.html#D-142">D-142</a></div></article>
       <article class="fact"><h3>Bo’s clock tower</h3><p>A giant mascot clock tower in the center court shows over every shelf. Each centerpiece is a local landmark.</p><div class="meta"><a class="ref" href="decisions.html#D-110">D-110</a><span class="chip chip--proposed">Claude’s call</span></div></article>
       <article class="fact"><h3>East wing</h3><p>Video games with the arcade kiosk, the bedroom showroom, and the cafeteria. The fridge and freezer aisle sits beside the cafeteria.</p><div class="meta"><a class="ref" href="decisions.html#D-014">D-014</a><a class="ref" href="decisions.html#D-094">D-094</a><a class="ref" href="decisions.html#D-112">D-112</a><a class="ref" href="decisions.html#D-106">D-106</a><span class="chip chip--proposed">Claude’s call</span></div></article>
       <article class="fact"><h3>Cafeteria</h3><p>Shares one area with the play tubes and a cute animatronic band. The signature food is huckleberry soft serve.</p><div class="meta"><a class="ref" href="decisions.html#D-063">D-063</a><a class="ref" href="decisions.html#D-060">D-060</a><a class="ref" href="decisions.html#D-115">D-115</a><span class="chip chip--proposed">Claude’s call</span></div></article>

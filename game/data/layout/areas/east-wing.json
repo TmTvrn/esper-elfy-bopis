@@ -36,7 +36,7 @@
   ],
   "fixtures": [
    {"type": "seating", "from": [65.2, 32.2], "cols": 4, "rows": 4},
-   {"type": "stage", "from": [63.8, 46.4], "to": [71, 49.9], "band": 3},
+   {"type": "stage", "from": [63.8, 46.4], "to": [71, 49.9], "band": 4},
    {"type": "play_tubes", "from": [72.6, 42], "to": [79.5, 48.9]},
    {"type": "sign", "at": [63.4, 38], "width": 6, "facing": "-x"}
   ] }

@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node tools/check-layout.mjs",
-    "bench": "node tools/bench.mjs"
+    "bench": "node tools/bench.mjs",
+    "demo": "vite build && node tools/make-demo.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

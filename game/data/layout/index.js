@@ -13,6 +13,11 @@ import departmentsWestBlocks from './areas/departments-west-blocks.json' with { 
 import departmentsEastBlocks from './areas/departments-east-blocks.json' with { type: 'json' };
 import departmentsWalls from './areas/departments-walls.json' with { type: 'json' };
 import eastWing from './areas/east-wing.json' with { type: 'json' };
+import worldsRow1 from './areas/worlds-row-1.json' with { type: 'json' };
+import worldsRow2 from './areas/worlds-row-2.json' with { type: 'json' };
+import worldsRow3 from './areas/worlds-row-3.json' with { type: 'json' };
+import worldsRow4 from './areas/worlds-row-4.json' with { type: 'json' };
+import worldsRow5 from './areas/worlds-row-5.json' with { type: 'json' };
 import staff from './areas/staff.json' with { type: 'json' };
 
 export const layout = {
@@ -24,5 +29,5 @@ export const layout = {
   shelving,
   profiles,
   views,
-  areas: [...outside, ...building, ...front, ...departmentsWestBlocks, ...departmentsEastBlocks, ...departmentsWalls, ...eastWing, ...staff],
+  areas: [...outside, ...building, ...front, ...departmentsWestBlocks, ...departmentsEastBlocks, ...departmentsWalls, ...eastWing, ...worldsRow1, ...worldsRow2, ...worldsRow3, ...worldsRow4, ...worldsRow5, ...staff],
 };

@@ -15,6 +15,7 @@ import { parkingRow } from './parking-row.js';
 import { playTubes } from './play-tubes.js';
 import { row } from './row.js';
 import { seating } from './seating.js';
+import { showcase } from './showcase.js';
 import { stage } from './stage.js';
 import { table } from './table.js';
 import { tower } from './tower.js';
@@ -35,6 +36,7 @@ export function createFixtureRegistry() {
     .register('bike_rack', bikeRack)
     .register('seating', seating)
     .register('stage', stage)
+    .register('showcase', showcase)
     .register('play_tubes', playTubes)
     .register('sign', hangingSign)
     .register('hanging', hanging)

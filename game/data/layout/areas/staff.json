@@ -1,39 +1,51 @@
 [
- { "name": "Break Room", "kind": "staff", "zone": [0, 50.3, 12, 60],
+ { "name": "Break Room", "kind": "staff", "zone": [0, 158.3, 12, 168],
   "boxes": [
-   {"name": "Break room wall south", "from": [12, 0, 50.3], "to": [12.2, 3, 50.6], "value": "staff_wall"},
-   {"name": "Break room wall", "from": [12, 0, 52.2], "to": [12.2, 3, 60], "value": "staff_wall"},
-   {"name": "Break table", "from": [4, 0, 53], "to": [7, 0.75, 55], "value": "staff_prop"},
-   {"name": "Lockers", "from": [0.2, 0, 58.6], "to": [7, 2, 59.8], "value": "staff_prop"},
-   {"name": "Microwave counter", "from": [7.5, 0, 50.4], "to": [11, 0.9, 51], "value": "staff_prop"},
-   {"name": "Time clock", "from": [11.7, 1.2, 53], "to": [11.95, 1.7, 53.5], "value": 0.6, "collide": false}
+   {"name": "Break room wall south", "from": [12, 0, 158.3], "to": [12.2, 3, 158.6], "value": "staff_wall"},
+   {"name": "Break room wall", "from": [12, 0, 160.2], "to": [12.2, 3, 168], "value": "staff_wall"},
+   {"name": "Break table", "from": [4, 0, 161], "to": [7, 0.75, 163], "value": "staff_prop"},
+   {"name": "Lockers", "from": [0.2, 0, 166.6], "to": [7, 2, 167.8], "value": "staff_prop"},
+   {"name": "Microwave counter", "from": [7.5, 0, 158.4], "to": [11, 0.9, 159], "value": "staff_prop"},
+   {"name": "Time clock", "from": [11.7, 1.2, 161], "to": [11.95, 1.7, 161.5], "value": 0.6, "collide": false}
   ] },
 
- { "name": "HR & Offices", "kind": "staff", "zone": [14.5, 50.3, 26, 58],
+ { "name": "HR & Offices", "kind": "staff", "zone": [14.5, 158.3, 26, 166],
   "boxes": [
-   {"name": "Office wall west", "from": [14.5, 0, 50.3], "to": [14.7, 3, 58], "value": "staff_wall"},
-   {"name": "Office divider", "from": [14.7, 0, 54.4], "to": [26, 3, 54.6], "value": "staff_wall"},
-   {"name": "Office wall east", "from": [26, 0, 50.3], "to": [26.2, 3, 58], "value": "staff_wall"},
-   {"name": "Office wall north west", "from": [14.7, 0, 57.8], "to": [19, 3, 58], "value": "staff_wall"},
-   {"name": "Office wall north east", "from": [20.5, 0, 57.8], "to": [26, 3, 58], "value": "staff_wall"},
-   {"name": "Desk 1", "from": [16, 0, 51.4], "to": [18, 0.75, 52.4], "value": "staff_prop"},
-   {"name": "Desk 2", "from": [21.5, 0, 51.4], "to": [23.5, 0.75, 52.4], "value": "staff_prop"},
-   {"name": "Desk 3", "from": [16, 0, 55.4], "to": [19, 0.75, 56.4], "value": "staff_prop"}
+   {"name": "Office wall west", "from": [14.5, 0, 158.3], "to": [14.7, 3, 166], "value": "staff_wall"},
+   {"name": "Office divider", "from": [14.7, 0, 162.4], "to": [26, 3, 162.6], "value": "staff_wall"},
+   {"name": "Office wall east", "from": [26, 0, 158.3], "to": [26.2, 3, 166], "value": "staff_wall"},
+   {"name": "Office wall north west", "from": [14.7, 0, 165.8], "to": [19, 3, 166], "value": "staff_wall"},
+   {"name": "Office wall north east", "from": [20.5, 0, 165.8], "to": [26, 3, 166], "value": "staff_wall"},
+   {"name": "Desk 1", "from": [16, 0, 159.4], "to": [18, 0.75, 160.4], "value": "staff_prop"},
+   {"name": "Desk 2", "from": [21.5, 0, 159.4], "to": [23.5, 0.75, 160.4], "value": "staff_prop"},
+   {"name": "Desk 3", "from": [16, 0, 163.4], "to": [19, 0.75, 164.4], "value": "staff_prop"}
   ] },
 
- { "name": "Stockroom", "kind": "staff", "zone": [26.2, 50.3, 64, 60],
+ { "name": "Stockroom", "kind": "staff", "zone": [26.2, 158.3, 64, 168],
   "fixtures": [
-   {"type": "row", "from": [27.5, 0, 52.2], "size": [5.5, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"},
-   {"type": "row", "from": [38, 0, 52.2], "size": [12, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"},
-   {"type": "row", "from": [51.5, 0, 52.2], "size": [11, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"}
+   {"type": "row", "from": [27.5, 0, 160.2], "size": [5.5, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"},
+   {"type": "row", "from": [38, 0, 160.2], "size": [12, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"},
+   {"type": "row", "from": [51.5, 0, 160.2], "size": [11, 3.2, 1.0], "step": [0, 2.6], "count": 3, "value": "stock_rack"}
   ] },
 
- { "name": "Receiving", "kind": "staff", "zone": [64, 50.3, 80, 60],
+ { "name": "Receiving", "kind": "staff", "zone": [64, 158.3, 80, 168],
   "boxes": [
-   {"name": "Receiving wall", "from": [64, 0, 50.3], "to": [64.2, 3, 55], "value": "staff_wall"}
+   {"name": "Receiving wall", "from": [64, 0, 158.3], "to": [64.2, 3, 163], "value": "staff_wall"}
   ],
   "fixtures": [
-   {"type": "row", "from": [65.5, 0, 52], "size": [1.2, 1.4, 1.0], "step": [2, 0], "count": 5, "value": "staff_prop"},
-   {"type": "row", "from": [75, 0, 56.5], "size": [1.2, 1.1, 1.0], "step": [2, 0], "count": 2, "value": "staff_prop"}
+   {"type": "row", "from": [65.5, 0, 160], "size": [1.2, 1.4, 1.0], "step": [2, 0], "count": 5, "value": "staff_prop"},
+   {"type": "row", "from": [75, 0, 164.5], "size": [1.2, 1.1, 1.0], "step": [2, 0], "count": 2, "value": "staff_prop"}
+  ] },
+
+ { "name": "Stockroom West", "kind": "staff", "zone": [-40, 158.3, 0, 168.0],
+  "fixtures": [
+   {"type": "row", "from": [-38, 0, 160.2], "size": [11, 3.2, 1.0], "step": [12.5, 0], "count": 3, "value": "stock_rack"},
+   {"type": "row", "from": [-38, 0, 163.6], "size": [11, 3.2, 1.0], "step": [12.5, 0], "count": 3, "value": "stock_rack"}
+  ] },
+
+ { "name": "Stockroom East", "kind": "staff", "zone": [80, 158.3, 120, 168.0],
+  "fixtures": [
+   {"type": "row", "from": [82, 0, 160.2], "size": [11, 3.2, 1.0], "step": [12.5, 0], "count": 3, "value": "stock_rack"},
+   {"type": "row", "from": [82, 0, 163.6], "size": [11, 3.2, 1.0], "step": [12.5, 0], "count": 3, "value": "stock_rack"}
   ] }
 ]

@@ -8,6 +8,9 @@ export function buildArea(ctx, area) {
   const { b } = ctx;
   b.area = area.name;
   for (const box of area.boxes ?? []) addBox(b, box);
+  // Set pieces are made of simple shapes that nobody bumps into; `solids` are what bodies stop at.
+  for (const s of area.shapes ?? []) b.shape(s.shape, s.at, s.size, s.value ?? 'display', { rotate: s.rotate, alpha: s.alpha });
+  for (const [x0, z0, x1, z1, height = 3] of area.solids ?? []) b.solid(x0, 0, z0, x1, height, z1);
 
   // Every fixture gets the area's product value and profile unless it sets its own.
   const profile = ctx.profiles[area.profile ?? 'mixed'];

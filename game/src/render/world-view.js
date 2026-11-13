@@ -5,6 +5,7 @@ import { Group, MeshLambertMaterial, Scene } from 'three';
 import { grayColor } from './gray.js';
 import { createInstancedBoxes } from './instanced-boxes.js';
 import { createLights } from './lights.js';
+import { createShapes } from './shapes.js';
 import { createSpecialBoxes } from './special-boxes.js';
 
 export function createWorldScene(model) {
@@ -20,6 +21,7 @@ export function createWorldScene(model) {
     createInstancedBoxes(model.fixtures, material, { name: 'Fixtures' }),
     createInstancedBoxes(model.products, material, { name: 'Products' }),
     createSpecialBoxes(model.specials),
+    createShapes(model.shapes, material),
   );
   scene.add(world);
   return scene;

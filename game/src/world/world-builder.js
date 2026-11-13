@@ -32,6 +32,11 @@ export class WorldBuilder {
     this.model.specials.push({ name, from, to, gray: this.palette.gray(gray), alpha, ceiling });
   }
 
+  /** A simple shape for a set piece: sphere, cylinder, cone, torus or box, centered on `at`, turned by `rotate` degrees. */
+  shape(kind, at, size, gray, { rotate = [0, 0, 0], alpha = 1 } = {}) {
+    this.model.shapes.push({ kind, at, size, rotate, gray: this.palette.gray(gray), alpha });
+  }
+
   /** A named floor rectangle. */
   zone(name, kind, [x0, z0, x1, z1]) {
     this.model.zones.push({ name, kind, x0: Math.min(x0, x1), z0: Math.min(z0, z1), x1: Math.max(x0, x1), z1: Math.max(z0, z1) });

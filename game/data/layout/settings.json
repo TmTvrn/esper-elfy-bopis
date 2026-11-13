@@ -1,7 +1,7 @@
 {
- "note": "Meters. x runs west to east (0 to 80), z runs from the front of the store (0) to the back wall (60); the sales floor ends at z 50.",
+ "note": "Meters. x runs west to east (the front store is 0 to 80, the Worlds hall behind it is -40 to 120), z runs from the front of the store (0) to the back wall (168). The front store ends at z 50, the Worlds hall runs from 50 to 158, and staff areas are behind it.",
  "seed": 417,
  "environment": {"ambient": 0.78, "sun": 0.22, "sun_angle_degrees": [-50, 30], "fill": 0.1, "fill_angle_degrees": [-25, 200], "ceiling_height": 8},
  "player": {"spawn": [15, 0, -8], "facing_degrees": 180},
- "overview": {"center": [36, 0, 12], "size": 135, "height": 150}
+ "overview": {"center": [40, 0, 62], "size": 250, "height": 150}
 }

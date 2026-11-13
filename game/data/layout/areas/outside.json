@@ -1,14 +1,14 @@
 [
  { "name": "Outside", "kind": "outside",
   "boxes": [
-   {"name": "Ground", "from": [-160, -0.2, -150], "to": [220, 0, 110], "value": "ground"},
+   {"name": "Ground", "from": [-200, -0.2, -150], "to": [260, 0, 240], "value": "ground"},
    {"name": "Parking lot", "from": [-6, 0, -46], "to": [92, 0.005, -0.3], "value": "asphalt", "collide": false},
-   {"name": "Employee lot", "from": [-21, 0, 28], "to": [-6, 0.005, 62], "value": "asphalt", "collide": false},
-   {"name": "Staff entrance path", "from": [-6, 0.005, 53.8], "to": [-0.3, 0.01, 55.7], "value": 0.45, "collide": false},
-   {"name": "Employee parking sign post", "from": [-5.6, 0, 28.4], "to": [-5.45, 2.2, 28.55], "value": "sign"},
-   {"name": "Employee parking sign", "from": [-6.2, 2.2, 28.42], "to": [-4.85, 2.8, 28.53], "value": "sign", "collide": false},
+   {"name": "Employee lot", "from": [-58, 0, 124], "to": [-43, 0.005, 160], "value": "asphalt", "collide": false},
+   {"name": "Staff entrance path", "from": [-43, 0.005, 161.8], "to": [-40.3, 0.01, 163.7], "value": 0.45, "collide": false},
+   {"name": "Employee parking sign post", "from": [-42.6, 0, 124.4], "to": [-42.45, 2.2, 124.55], "value": "sign"},
+   {"name": "Employee parking sign", "from": [-43.2, 2.2, 124.42], "to": [-41.85, 2.8, 124.53], "value": "sign", "collide": false},
    {"name": "Pickup canopy", "from": [56, 4.2, -8], "to": [80.3, 4.5, -0.3], "value": "partition", "collide": false, "layer": "ceiling"},
-   {"name": "Delivery truck", "from": [67.5, 0, 61], "to": [72.5, 4.2, 74], "value": 0.4},
+   {"name": "Delivery truck", "from": [67.5, 0, 169.0], "to": [72.5, 4.2, 182.0], "value": 0.4},
    {"name": "Mountain near 1", "from": [-100, 0, -120], "to": [-70, 30, -100], "value": "mountain_near", "collide": false},
    {"name": "Mountain near 2", "from": [-70, 0, -120], "to": [-45, 48, -100], "value": "mountain_near", "collide": false},
    {"name": "Mountain near 3", "from": [-45, 0, -120], "to": [-20, 36, -100], "value": "mountain_near", "collide": false},
@@ -36,7 +36,7 @@
    {"type": "parking_row", "name": "Customer row 3", "origin": [0, -30], "along": "x", "count": 19, "depth_dir": -1, "fill": 0.4},
    {"type": "parking_row", "name": "Customer row 4", "origin": [0, -41], "along": "x", "count": 19, "depth_dir": 1, "fill": 0.25},
    {"type": "parking_row", "name": "Customer row east", "origin": [56, -23], "along": "x", "count": 12, "depth_dir": 1, "fill": 0.45},
-   {"type": "parking_row", "name": "Employee row 1", "origin": [-6.5, 30], "along": "z", "count": 10, "depth_dir": -1, "fill": 0.75},
-   {"type": "parking_row", "name": "Employee row 2", "origin": [-20.5, 30], "along": "z", "count": 10, "depth_dir": 1, "fill": 0.6}
+   {"type": "parking_row", "name": "Employee row 1", "origin": [-43.5, 126], "along": "z", "count": 10, "depth_dir": -1, "fill": 0.75},
+   {"type": "parking_row", "name": "Employee row 2", "origin": [-57.5, 126], "along": "z", "count": 10, "depth_dir": 1, "fill": 0.6}
   ] }
 ]
