@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="audio">
+<main>
+
+  <div class="summary">
+    <p class="label">Summary</p>
+    <ul>
+      <li>No voice acting: babble, tuned per character.</li>
+      <li>The Elf Girls soundtrack plays over the store speakers.</li>
+      <li>Cheesy parody ads and PA announcements, on repeat.</li>
+      <li>A walkie-talkie for your manager and coworkers.</li>
+      <li>Every signature sound gets made: scanner, cart, handheld pings, time clock and more.</li>
+    </ul>
+  </div>
+
+  <section class="sec" id="voices">
+    <div class="sec-head"><h2>Voices</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="figure">
+      <div class="voicebox" id="voicebox">
+        <div data-face class="blink" data-skin="#B9A6F2"></div>
+        <div class="vb-controls">
+          <p class="label">Rough sketch · type a line and play it</p>
+          <div class="vb-input">
+            <input type="text" value="Hi! Is my order ready yet?" aria-label="Line to babble" maxlength="140">
+            <button class="btn btn--accent vb-play" type="button">Play</button>
+          </div>
+          <div class="vb-row"><label class="label" for="vb-pitch">Pitch</label><input id="vb-pitch" type="range" min="110" max="620" value="300"></div>
+          <div class="vb-row"><span class="label">Presets</span>
+            <button class="btn vb-preset" type="button" data-pitch="140">Low</button>
+            <button class="btn vb-preset" type="button" data-pitch="300">Medium</button>
+            <button class="btn vb-preset" type="button" data-pitch="560">High</button>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Not the real voice system, just the idea: each letter is a pitched blip, and the mouth swaps frames on every syllable.</p>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <article class="fact"><h3>Babble, not actors</h3><p>Animal Crossing–style voices, tuned to fit each character.</p><div class="meta"><a class="ref" href="decisions.html#D-007">D-007</a><a class="ref" href="decisions.html#D-073">D-073</a></div></article>
+      <article class="fact is-proposed"><h3>Mouths follow the babble</h3><p>Each voice syllable switches the mouth frame, so lip sync comes for free.</p><div class="meta"><span class="chip chip--proposed">Proposed</span></div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="music">
+    <div class="sec-head"><h2>Music and announcements</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Elf Girls over the PA</h3><p>About 8 hours of existing music, processed to sound like it plays through the store’s speakers.</p><div class="meta"><a class="ref" href="decisions.html#D-070">D-070</a></div></article>
+      <article class="fact"><h3>Parody ads</h3><p>Purposely cheesy and annoying, repeated like real store radio. The stuff employees hear over and over.</p><div class="meta"><a class="ref" href="decisions.html#D-071">D-071</a></div></article>
+      <article class="fact"><h3>PA announcements</h3><p>Store-wide calls and messages over the loudspeakers.</p><div class="meta"><a class="ref" href="decisions.html#D-071">D-071</a></div></article>
+      <article class="fact"><h3>Walkie-talkie</h3><p>Your manager and coworkers call you with requests.</p><div class="meta"><a class="ref" href="decisions.html#D-072">D-072</a></div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="sounds">
+    <div class="sec-head"><h2>Signature sounds</h2><span class="chip chip--agreed">Decided</span></div>
+    <p class="sec-lede">A starter list. Every prop on the <a href="pipeline.html#props">props checklist</a> may need its own sound too.</p>
+    <div class="tags">
+      <span class="tag">Scanner beep, right item</span><span class="tag">Scanner buzz, wrong item</span><span class="tag">Handheld ping</span><span class="tag">Customer arrival alert</span>
+      <span class="tag">Walkie-talkie chirp</span><span class="tag">PA chime</span><span class="tag">Time clock punch</span><span class="tag">Cart rattle, heavier when full</span>
+      <span class="tag">Bag rustle</span><span class="tag">Price gun</span><span class="tag">Box cutter</span><span class="tag">Tape gun</span>
+      <span class="tag">Dock door</span><span class="tag">Microwave beep</span><span class="tag">Vending machine</span><span class="tag">Printer</span>
+    </div>
+  </section>
+
+  <section class="sec" id="principles">
+    <div class="sec-head"><h2>Principles</h2><span class="chip chip--ref">Reference</span></div>
+    <div class="grid">
+      <article class="card"><p class="src">Film sound</p><h3>Room tone and walla</h3><p>Every space has a background hum. Background crowd murmur is called walla.</p><p class="try"><b>Try:</b>Fluorescent hum in staff areas, shopper murmur on the floor.</p></article>
+      <article class="card"><p class="src">UI sound design</p><h3>Earcons</h3><p>Short sounds that carry meaning, so you don’t have to look.</p><p class="try"><b>Try:</b>Right item vs. wrong item, by sound alone.</p></article>
+      <article class="card"><p class="src">Game audio mixing</p><h3>Ducking</h3><p>Important sounds push everything else down.</p><p class="try"><b>Try:</b>The walkie-talkie cuts through the store music.</p></article>
+      <article class="card"><p class="src">Film and games</p><h3>In-world music</h3><p>Music the characters can hear, versus a score only the player hears.</p><p class="try"><b>Try:</b>Already the plan: the store speakers are the soundtrack.</p></article>
+    </div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

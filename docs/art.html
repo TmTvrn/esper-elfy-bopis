@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Direction · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="art">
+<main>
+
+  <div class="summary">
+    <p class="label">Summary</p>
+    <ul>
+      <li>Mega Man Legends–style low poly at PS1-level budgets. Performance comes first.</li>
+      <li>Packaging graphics are crisp and highly detailed, on simple models.</li>
+      <li>Staff areas are dreary and grimy; the store floor is full of color and wonder.</li>
+      <li>Faces are swapped frames with exaggerated key poses.</li>
+      <li>Palettes are worked out as products are designed.</li>
+    </ul>
+  </div>
+
+  <section class="sec" id="style">
+    <div class="sec-head"><h2>Style</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Mega Man Legends low poly</h3><p>PS1-level polygon and texture budgets, clean modeling, clean UVs. Performance comes first.</p><div class="meta"><a class="ref" href="decisions.html#D-005">D-005</a><a class="ref" href="decisions.html#D-065">D-065</a></div></article>
+      <article class="fact"><h3>Detailed packaging</h3><p>Simple product models carry crisp, near-photoreal graphic design. Every kind of package.</p><div class="meta"><a class="ref" href="decisions.html#D-066">D-066</a></div></article>
+      <article class="fact"><h3>Swapped faces</h3><p>Eye and mouth frames with strong key poses and exaggerated expressions. See <a href="cast.html#faces">Characters</a>.</p><div class="meta"><a class="ref" href="decisions.html#D-006">D-006</a><a class="ref" href="decisions.html#D-068">D-068</a></div></article>
+      <article class="fact"><h3>AI-assisted art</h3><p>GPT Image 2.5 for packaging and character textures, Blender for the models. See <a href="pipeline.html">Pipeline &amp; Tools</a>.</p><div class="meta"><a class="ref" href="decisions.html#D-029">D-029</a><a class="ref" href="decisions.html#D-069">D-069</a></div></article>
+      <article class="fact"><h3>Palettes as we go</h3><p>Colors are worked out product by product, not planned up front.</p><div class="meta"><a class="ref" href="decisions.html#D-067">D-067</a></div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="two-looks">
+    <div class="sec-head"><h2>Two looks</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="split">
+      <div class="split-staff">
+        <span class="label">Staff areas</span>
+        <h3>Dreary and grimy</h3>
+        <ul>
+          <li>Posters hung off-kilter</li>
+          <li>A microwave caked in spills</li>
+          <li>Where you clock in, eat and read the catalog</li>
+        </ul>
+        <div class="poster" aria-hidden="true"><i></i>Wash your hands</div>
+      </div>
+      <div class="split-floor">
+        <div class="confetti" aria-hidden="true">
+          <i class="ci" style="--c:#F5C13A;left:72%;top:14%;--s:22px;--t:6s"></i>
+          <i style="--c:#36A9E8;left:86%;top:38%;--s:18px;--t:8s;--dl:-2s"></i>
+          <i class="tr" style="--c:#34B56E;left:64%;top:62%;--s:26px;--t:7s;--dl:-1s"></i>
+          <i class="ci" style="--c:#F0574B;left:90%;top:78%;--s:14px;--t:5s;--dl:-3s"></i>
+          <i class="tr" style="--c:#F58A3A;left:78%;top:88%;--s:16px;--t:9s;--dl:-4s"></i>
+          <i style="--c:#FFFFFF;left:56%;top:24%;--s:10px;--t:6.5s;--dl:-2.5s"></i>
+        </div>
+        <span class="label">Store floor</span>
+        <h3>Color and wonder</h3>
+        <ul>
+          <li>A Willy Wonka–like Toys R Us</li>
+          <li>Packed shelves, thousands of toys</li>
+          <li>Huge kiosks</li>
+          <li>Play tubes and an animatronic show</li>
+        </ul>
+      </div>
+    </div>
+    <div class="refs"><a class="ref" href="decisions.html#D-024">D-024</a><a class="ref" href="decisions.html#D-009">D-009</a><a class="ref" href="decisions.html#D-015">D-015</a><a class="ref" href="decisions.html#D-060">D-060</a></div>
+  </section>
+
+  <section class="sec" id="principles">
+    <div class="sec-head"><h2>Principles</h2><span class="chip chip--ref">Reference</span></div>
+    <p class="sec-lede">How professional art teams make things readable. Tools to apply, not decisions.</p>
+    <p class="sub-h label">Shape language</p>
+    <div class="shapes">
+      <div class="shape"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="s-circle" cx="40" cy="40" r="32" fill="var(--c-yellow)" stroke="#0A0A0C" stroke-width="3"/></svg><b>Circle</b><span>Friendly, soft, safe</span></div>
+      <div class="shape"><svg viewBox="0 0 80 80" aria-hidden="true"><rect class="s-square" x="10" y="10" width="60" height="60" rx="4" fill="var(--c-blue)" stroke="#0A0A0C" stroke-width="3"/></svg><b>Square</b><span>Sturdy, stubborn, reliable</span></div>
+      <div class="shape"><svg viewBox="0 0 80 80" aria-hidden="true"><polygon class="s-tri" points="40,6 76,72 4,72" fill="var(--c-red)" stroke="#0A0A0C" stroke-width="3" stroke-linejoin="round"/></svg><b>Triangle</b><span>Dangerous, sharp, energetic</span></div>
+    </div>
+    <p class="sub-h label">Readability</p>
+    <div class="grid">
+      <article class="card"><p class="src">Character design</p><h3>Silhouette test</h3><p>Fill a character solid black. It should still be recognizable.</p><p class="try"><b>Try:</b>Every species passes at thumbnail size.</p></article>
+      <article class="card"><p class="src">Painting</p><h3>Value before hue</h3><p>Squint until only light and dark remain. The image should still read.</p><p class="try"><b>Try:</b>Check each area in grayscale first.</p></article>
+      <article class="card"><p class="src">Color theory</p><h3>Saturation draws the eye</h3><p>The most saturated thing gets looked at first. Spend it on what players should want.</p><p class="try"><b>Try:</b>Toys get the most saturated colors in the game.</p></article>
+      <article class="card"><p class="src">Interior design</p><h3>60-30-10</h3><p>Dominant, secondary and accent color in those proportions.</p><p class="try"><b>Try:</b>A palette rule for each department.</p></article>
+      <article class="card"><p class="src">Signage and packaging</p><h3>Read at three distances</h3><p>Shape and color from far away, logo from mid range, details up close.</p><p class="try"><b>Try:</b>The rule for all 3,000 packages.</p></article>
+      <article class="card"><p class="src">Asset budgeting</p><h3>Hero, mid, background</h3><p>Spend detail where the camera looks.</p><p class="try"><b>Try:</b>Most products are background quality.</p></article>
+    </div>
+    <p class="sec-lede" style="margin:14px 0 0;font-size:14.5px">More in <a href="craft.html">Craft Reference</a>.</p>
+  </section>
+
+  <section class="sec" id="specs">
+    <div class="sec-head"><h2>Specs</h2><span class="chip chip--open">Open</span></div>
+    <div class="slots" data-section="specs"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

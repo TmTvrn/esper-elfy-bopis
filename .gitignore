@@ -1,0 +1,12 @@
+.DS_Store
+
+# Blender
+*.blend1
+*.blend2
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Web game
+game/node_modules/
+game/dist/

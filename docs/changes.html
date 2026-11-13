@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Log · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="changes">
+<main>
+
+  <div class="summary">
+    <p class="label">How editing works</p>
+    <ul>
+      <li>Every block in the bible has an Edit button. Questions have Answer, Approve and Reject.</li>
+      <li>Every page has a Your notes section at the bottom.</li>
+      <li>Each change is logged here and shows on its page as “not yet applied”.</li>
+      <li>Claude folds your changes into the bible, then marks them Applied.</li>
+    </ul>
+  </div>
+
+  <section class="sec" id="log">
+    <div class="sec-head"><h2>Your changes</h2></div>
+    <div id="change-log"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

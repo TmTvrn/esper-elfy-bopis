@@ -1,0 +1,91 @@
+// Craft Library: insider techniques. Reference material, not decisions.
+// "try" lines are ideas for BOPIS, open until we decide them.
+window.BOPIS = window.BOPIS || {};
+BOPIS.craftCategories = [
+  { id: 'space',  name: 'Space & wayfinding',  color: 'magenta' },
+  { id: 'retail', name: 'Retail science',      color: 'yellow' },
+  { id: 'visual', name: 'Visual design',       color: 'cyan' },
+  { id: 'anim',   name: 'Character & animation', color: 'green' },
+  { id: 'feel',   name: 'Feel & UX',           color: 'orange' },
+  { id: 'system', name: 'Systems & pacing',    color: 'blue' },
+  { id: 'story',  name: 'Story & world',       color: 'violet' },
+  { id: 'sound',  name: 'Sound',               color: 'teal' },
+  { id: 'prod',   name: 'Production',          color: 'red' },
+];
+BOPIS.craft = [
+  { cat: 'space', name: 'Weenie', src: 'Walt Disney', what: 'A big landmark visible from far away that pulls people forward, like Cinderella Castle.', try: 'One landmark that rises above every shelf, so you can always orient.' },
+  { cat: 'space', name: "Lynch's five elements", src: 'Kevin Lynch, The Image of the City (1960)', what: 'People map places as paths, edges, districts, nodes and landmarks.', try: 'Give each department a district identity: floor color, ceiling, light.' },
+  { cat: 'space', name: 'Compression & release', src: 'Frank Lloyd Wright', what: 'A low, tight space makes the next big space feel enormous.', try: 'The cramped back hallway bursting through swinging doors onto the sales floor.' },
+  { cat: 'space', name: 'Forced perspective', src: "Disneyland's Main Street, U.S.A.", what: 'Upper floors are built smaller so buildings feel taller.', try: 'Shelving towers and kiosks that taper upward to feel huge.' },
+  { cat: 'space', name: 'Berms & sightlines', src: 'Disneyland', what: 'Hide what comes next to control reveals and keep the outside world out.', try: 'Shelf heights decide what you can see, and when.' },
+  { cat: 'space', name: 'Transition zones', src: 'Walt Disney Imagineering', what: 'Paving, planting and music shift gradually between lands, never at a hard line.', try: 'Crossfade floor color and music between departments.' },
+  { cat: 'space', name: 'Kinetics', src: 'Walt Disney Imagineering', what: 'Things moving in the background make a place feel alive.', try: 'Ceiling trains, spinning displays, flapping banners, idling animatronics.' },
+
+  { cat: 'retail', name: 'The Gruen transfer', src: 'Named for mall architect Victor Gruen', what: 'Disorienting layouts make shoppers forget why they came in.', try: 'The store is built to make customers wander. You are the one who can’t.' },
+  { cat: 'retail', name: 'Decompression zone', src: 'Paco Underhill, Why We Buy (1999)', what: 'Shoppers ignore the first few meters inside the door while they adjust.', try: 'Keep the entrance a stage, not a shelf.' },
+  { cat: 'retail', name: 'Butt-brush effect', src: 'Paco Underhill', what: 'Shoppers abandon a shelf when they get bumped in a narrow aisle.', try: 'Crowded aisles change where NPCs browse, and your route.' },
+  { cat: 'retail', name: 'Invariant right', src: 'Paco Underhill', what: 'Most shoppers turn right when they enter a store.', try: 'Crowd flow a veteran picker learns to route around.' },
+  { cat: 'retail', name: 'First Moment of Truth', src: 'Procter & Gamble', what: 'The few seconds a shopper decides at the shelf.', try: 'Packaging has to read in that window, and so does the player.' },
+  { cat: 'retail', name: 'Eye level is buy level', src: 'Retail merchandising', what: 'Premium products sit at adult eye level; kids’ products at kid height.', try: 'Customers of different heights see, and grab from, different shelves.' },
+
+  { cat: 'visual', name: 'Shape language', src: 'Character design', what: 'Circles read friendly, squares sturdy, triangles dangerous.', try: 'Give every species and NPC a dominant shape.' },
+  { cat: 'visual', name: 'Silhouette test', src: 'Character design', what: 'Fill a character solid black. It should still be recognizable.', try: 'Every species passes at thumbnail size.' },
+  { cat: 'visual', name: 'Squint test', src: 'Painting', what: 'Squint and only values remain. The read has to survive.', try: 'Check every area in grayscale before color.' },
+  { cat: 'visual', name: 'Color script', src: 'Pixar (Ralph Eggleston)', what: 'A strip of color keys across a whole film, so mood follows story.', try: 'One color key per hour of the shift.' },
+  { cat: 'visual', name: '60-30-10', src: 'Interior design', what: 'Dominant, secondary and accent color in those proportions.', try: 'A palette rule for each department.' },
+  { cat: 'visual', name: 'Read at three distances', src: 'Signage & packaging design', what: 'Shape and color from far away, logo from mid range, detail in hand.', try: 'The rule for all 3,000 packages.' },
+  { cat: 'visual', name: 'Trim sheets & modular kits', src: 'AAA environment art', what: 'One texture strip and snap-together pieces build whole buildings.', try: 'Shelving, ceilings and back-of-house walls.' },
+  { cat: 'visual', name: 'Hero, mid, background', src: 'AAA asset budgeting', what: 'Spend detail where the camera looks; keep the rest cheap.', try: 'Most of the 3,000 products are background tier.' },
+
+  { cat: 'anim', name: 'Replacement animation', src: 'Laika (Coraline)', what: 'Swap whole printed faces instead of deforming one.', try: 'Our face sheets work exactly this way.' },
+  { cat: 'anim', name: 'Preston Blair mouth chart', src: 'Classic cartoon lip sync', what: 'A handful of mouth shapes covers all speech.', try: 'Three or four mouths per character is plenty with babble.' },
+  { cat: 'anim', name: 'Animating on twos', src: 'Spider-Verse, classic 2D', what: 'Hold each pose for two frames for snap and style.', try: 'Stepped motion that matches the low-poly look.' },
+  { cat: 'anim', name: 'Anticipation', src: "Disney's 12 principles", what: 'A small wind-up before an action tells you it’s coming.', try: 'Customers wind up before they complain.' },
+  { cat: 'anim', name: 'Want vs. need', src: 'Pixar story practice', what: 'Every character wants something; what they need is different.', try: 'Even regular customers get a want.' },
+
+  { cat: 'feel', name: 'Diegetic UI', src: 'Dead Space, Alien: Isolation', what: 'The interface lives in the world. Isolation blurs the room when you focus on the tracker.', try: 'Looking at the device costs you your view of the aisle.' },
+  { cat: 'feel', name: 'Juice', src: '“Juice it or lose it”, Jonasson & Purho (2012)', what: 'Layered feedback makes simple actions feel great.', try: 'The scan beep, the bag rustle, the cart rattle.' },
+  { cat: 'feel', name: 'Coyote time & buffering', src: 'Platformer design', what: 'Quietly forgive inputs that are a few frames off.', try: 'Grabs and scans that forgive a near miss.' },
+  { cat: 'feel', name: "Fitts's & Hick's laws", src: 'Human-computer interaction', what: 'Big, near targets are faster. More choices mean slower decisions.', try: 'Device screens with few, big options.' },
+  { cat: 'feel', name: 'Verbs first', src: 'Game design practice', what: 'List the player’s verbs. Depth comes from how they combine.', try: 'Grab, scan, bag, push, stage, ask.' },
+  { cat: 'feel', name: 'Procedural friction', src: 'Papers, Please; truck sims', what: 'Deliberate, tactile steps that turn satisfying with mastery.', try: 'The coiled cord, the trigger, the beep.' },
+
+  { cat: 'system', name: 'AI Director', src: 'Left 4 Dead (Valve)', what: 'A system watches player stress and paces peaks and valleys.', try: 'Schedule rushes and lulls across the 8-hour shift.' },
+  { cat: 'system', name: 'Schedules make stories', src: "Oblivion's Radiant AI, RimWorld", what: 'NPCs living routines generate stories nobody wrote.', try: 'Every coworker works a real shift.' },
+  { cat: 'system', name: 'Kishōtenketsu', src: 'Nintendo (Super Mario 3D World)', what: 'Introduce, develop, twist, conclude: each idea in four beats.', try: 'A new wrinkle each shift, twisted by the end of the week.' },
+  { cat: 'system', name: 'Feedback loops', src: 'Systems design', what: 'Positive loops snowball, negative loops stabilize.', try: 'Running late makes you rush, rushing makes mistakes. Break the spiral on purpose.' },
+
+  { cat: 'story', name: 'Environmental storytelling', src: 'Harvey Smith & Matthias Worch, GDC 2010', what: 'Let the space tell what happened here.', try: 'Lockers, sticky notes, the microwave.' },
+  { cat: 'story', name: 'Barks & dynamic dialog', src: 'Elan Ruskin (Valve), GDC 2012', what: 'Short lines picked by rules that match the moment.', try: 'Babble that reacts to what’s in your cart.' },
+  { cat: 'story', name: 'Kayfabe', src: 'Pro wrestling', what: 'Never break character.', try: 'In-world commercials, catalogs, and a 90s VHS training video as the tutorial.' },
+  { cat: 'story', name: 'Iceberg theory', src: 'Ernest Hemingway', what: 'Show the tip, imply the rest.', try: 'Store lore hinted by products and posters, never explained.' },
+  { cat: 'story', name: "Chekhov's gun", src: 'Anton Chekhov', what: 'Whatever you show early must pay off.', try: 'Plant the cliffhanger on day one.' },
+
+  { cat: 'sound', name: 'Room tone & walla', src: 'Film sound', what: 'Every space has a bed of hum; background crowd murmur is “walla”.', try: 'Fluorescent hum in back, shopper walla on the floor.' },
+  { cat: 'sound', name: 'Earcons', src: 'UI sound design', what: 'Short sounds that carry meaning without looking.', try: 'Right item vs. wrong item, by ear alone.' },
+  { cat: 'sound', name: 'Ducking', src: 'Game audio mixing', what: 'Important sounds push everything else down.', try: 'The pager cuts through the store music.' },
+
+  { cat: 'prod', name: 'Find the fun', src: 'Industry practice', what: 'Prove the mechanic in grey boxes before any art.', try: 'One aisle, one order, the device.' },
+  { cat: 'prod', name: 'Kleenex testers', src: 'Valve', what: 'Playtesters who see the game once, then never again.', try: 'Fresh eyes on the first ten minutes.' },
+  { cat: 'prod', name: 'Plussing', src: 'Walt Disney', what: 'Keep improving something that already works.', try: 'A budgeted polish pass for every area.' },
+  { cat: 'prod', name: 'Golden path', src: 'Industry practice', what: 'Polish the route most players take first.', try: 'Day one gets the most polish.' },
+  { cat: 'prod', name: "Mickey's Ten Commandments", src: 'Marty Sklar, Imagineering', what: 'Ten rules for guest experience, including “for every ounce of treatment, provide a ton of treat.”', try: 'A grimy job, but every aisle pays you back in wonder.' },
+  { cat: 'prod', name: 'Pillars as filters', src: 'Industry practice', what: 'A feature that serves no pillar gets cut.', try: 'Run every idea in this library through our pillars.' },
+];
+BOPIS.lingo = [
+  ['Go-backs', 'Items customers abandoned that need to go back to their home.'],
+  ['Zoning', 'Pulling products to the shelf edge so shelves look full. Also called facing.'],
+  ['Recovery', 'Putting the whole store back together after close.'],
+  ['Shrink', 'Inventory lost to theft, damage or error.'],
+  ['Planogram', 'The diagram of exactly what goes where on a shelf.'],
+  ['Endcap', 'The display at the end of an aisle. Prime real estate.'],
+  ['Gondola', 'A freestanding run of shelving.'],
+  ['Power aisle', 'The wide main aisle that carries the most traffic.'],
+  ['Wobbler', 'A small sign on a plastic arm that jiggles off the shelf.'],
+  ['Top stock', 'Overstock kept on the top shelf, above the sales shelf.'],
+  ['OOS / INF', 'Out of stock / item not found.'],
+  ['Sub', 'A substitute offered for an unavailable item.'],
+  ['Pick path', 'The route through the store for a list of items.'],
+  ['Batch pick', 'Picking several orders in one trip.'],
+  ['Dwell time', 'How long a curbside customer waits.'],
+];

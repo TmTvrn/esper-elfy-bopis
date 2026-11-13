@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Plan · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="production">
+<main>
+
+  <div class="summary">
+    <p class="label">Summary</p>
+    <ul>
+      <li>Phase: pre-production.</li>
+      <li>No separate vertical slice: we build the whole game.</li>
+      <li>Now: answering the open questions.</li>
+      <li>Done: a first cube gray box, playable in the browser. Next: walk it, adjust it, then draw the floor plan from it.</li>
+    </ul>
+  </div>
+
+  <section class="sec" id="milestones">
+    <div class="sec-head"><h2>Milestones</h2><span class="chip chip--ref">Industry standard</span></div>
+    <ol class="miles">
+      <li class="done"><b>Concept</b><span>The idea and its hooks</span></li>
+      <li class="now"><b>Pre-production</b><span>Bible, decisions, floor plan</span><em>Current</em></li>
+      <li><b>Prototype</b><span>The cube gray box</span></li>
+      <li><b>Production</b><span>Build the whole game</span></li>
+      <li><b>Alpha</b><span>Every feature in</span></li>
+      <li><b>Beta</b><span>All content in</span></li>
+      <li><b>Release candidate</b><span>Bug fixes only</span></li>
+      <li><b>Launch</b><span>Week One ships</span></li>
+    </ol>
+    <div class="refs"><a class="ref" href="decisions.html#D-078">D-078</a><a class="ref" href="decisions.html#D-096">D-096</a></div>
+  </section>
+
+  <section class="sec" id="tasks">
+    <div class="sec-head"><h2>Tasks</h2></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="sec" id="product-tracker">
+    <div class="sec-head"><h2>Product tracker</h2><span class="chip chip--proposed">Proposed</span></div>
+    <div class="tracker-bar">0 of about 3,000 products</div>
+    <div class="stages"><span>Listed</span><span>Art</span><span>Model</span><span>In engine</span><span>Final</span></div>
+  </section>
+
+  <section class="sec" id="risks">
+    <div class="sec-head"><h2>Risks</h2></div>
+    <p class="sec-lede">The hardest parts of what we’ve decided. Plans for each are still open.</p>
+    <div class="grid">
+      <article class="card"><p class="src">Scope</p><h3>A lot of game</h3><p>3,000 products, a whole-store simulation, and a full week of real-time shifts.</p></article>
+      <article class="card"><p class="src">Pacing</p><h3>Eight real hours</h3><p>Each shift needs a rhythm of rushes and quiet stretches.</p></article>
+      <article class="card"><p class="src">Performance</p><h3>Thousands of items and a full staff</h3><p>All on screen and simulated at a steady frame rate.</p></article>
+      <article class="card"><p class="src">Readability</p><h3>One item among thousands</h3><p>Finding things has to be hard at first and learnable over time.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="production-questions">
+    <div class="sec-head"><h2>Production questions</h2><span class="chip chip--open">Open</span></div>
+    <div class="slots" data-section="production"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

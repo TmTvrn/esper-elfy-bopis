@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="index">
+<main>
+
+  <div class="hero">
+    <p class="label">Design bible · Pre-production</p>
+    <h1 class="wordmark" aria-label="BOPIS"><span style="--c:var(--c-red);--i:0">B</span><span style="--c:var(--c-yellow);--i:1">O</span><span style="--c:var(--c-green);--i:2">P</span><span style="--c:var(--c-blue);--i:3">I</span><span style="--c:var(--c-magenta);--i:4">S</span></h1>
+    <p class="lede">A first-person job sim about picking drive-up orders in a huge 1990s toy store in the mountains. Shifts run in real time. Run late too often and you get fired.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section class="sec" id="next-steps">
+    <div class="sec-head"><h2>Next steps</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="sec" id="blocking-questions">
+    <div class="sec-head"><h2>Blocking questions</h2><a class="chip chip--open" href="questions.html">All open questions</a></div>
+    <p class="sec-lede">Other work waits on these.</p>
+    <div id="blocking"></div>
+  </section>
+
+  <section class="sec" id="pages">
+    <div class="sec-head"><h2>Pages</h2></div>
+    <table class="table table--stack" id="page-table"></table>
+  </section>
+
+  <section class="sec" id="how-to-read">
+    <div class="sec-head"><h2>How to read this bible</h2></div>
+    <div class="legend">
+      <div><span class="chip chip--agreed">Decided</span><p>Agreed. Logged with a number and date in the Decision Log.</p></div>
+      <div><span class="chip chip--open">Open</span><p>Not decided yet. Every open question is also listed on the Open Questions page.</p></div>
+      <div><span class="chip chip--proposed">Proposed</span><p>A suggestion waiting for a yes or no.</p></div>
+      <div><span class="chip chip--ref">Reference</span><p>Techniques and principles to draw on. Never a decision by itself.</p></div>
+    </div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

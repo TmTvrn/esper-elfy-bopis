@@ -1,0 +1,1294 @@
+{
+ "note": "Gray box layout in meters. x runs west to east, z runs from the front of the store (0) to the back (40). Boxes are corner to corner. Edit numbers here, then reload the scene.",
+ "seed": 417,
+ "environment": {
+  "background": 0.8,
+  "ambient": 0.55,
+  "sun": 0.6
+ },
+ "player": {
+  "spawn": [
+   12,
+   0.1,
+   -8.5
+  ],
+  "facing_degrees": 180
+ },
+ "overview": {
+  "center": [
+   16,
+   0,
+   4
+  ],
+  "size": 130,
+  "height": 120
+ },
+ "shelving": {
+  "bay": 1.2,
+  "bays": 14,
+  "depth": 1.2,
+  "aisle": 2.2,
+  "height": 2.1,
+  "levels": [
+   0.15,
+   0.55,
+   0.95,
+   1.35,
+   1.75
+  ],
+  "shelf_depth": 0.55,
+  "peg_fraction": 0.3,
+  "peg_rows": [
+   0.85,
+   1.2,
+   1.55,
+   1.9
+  ],
+  "endcap_depth": 0.6,
+  "endcap_height": 1.75,
+  "endcap_levels": [
+   0.15,
+   0.55,
+   0.95,
+   1.35
+  ],
+  "gondola_value": 0.28,
+  "shelf_value": 0.33,
+  "endcap_value": 0.38,
+  "header_value": 0.9
+ },
+ "aisle_blocks": [
+  {
+   "name": "Block A",
+   "x": 1.5,
+   "z": 12.2,
+   "gondolas": 4,
+   "product_value": 0.62
+  },
+  {
+   "name": "Block B",
+   "x": 16.9,
+   "z": 12.2,
+   "gondolas": 4,
+   "product_value": 0.74
+  },
+  {
+   "name": "Block C",
+   "x": 32.3,
+   "z": 12.2,
+   "gondolas": 4,
+   "product_value": 0.86
+  }
+ ],
+ "boxes": [
+  {
+   "name": "Ground",
+   "from": [
+    -150,
+    -0.2,
+    -140
+   ],
+   "to": [
+    200,
+    0,
+    90
+   ],
+   "value": 0.14
+  },
+  {
+   "name": "Parking lot",
+   "from": [
+    -5,
+    0,
+    -40
+   ],
+   "to": [
+    60,
+    0.005,
+    -0.3
+   ],
+   "value": 0.2,
+   "collide": false
+  },
+  {
+   "name": "Store floor",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    50,
+    0.005,
+    32
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Main aisle",
+   "from": [
+    0,
+    0.005,
+    7.6
+   ],
+   "to": [
+    50,
+    0.01,
+    11.4
+   ],
+   "value": 0.58,
+   "collide": false
+  },
+  {
+   "name": "Staff floor",
+   "from": [
+    0,
+    0,
+    32
+   ],
+   "to": [
+    50,
+    0.005,
+    40
+   ],
+   "value": 0.3,
+   "collide": false
+  },
+  {
+   "name": "Order staging floor",
+   "from": [
+    37,
+    0.005,
+    0.5
+   ],
+   "to": [
+    49,
+    0.01,
+    7
+   ],
+   "value": 0.92,
+   "collide": false
+  },
+  {
+   "name": "Front wall west",
+   "from": [
+    -0.3,
+    0,
+    -0.3
+   ],
+   "to": [
+    10,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Entrance header",
+   "from": [
+    10,
+    3,
+    -0.3
+   ],
+   "to": [
+    14,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Front wall middle",
+   "from": [
+    14,
+    0,
+    -0.3
+   ],
+   "to": [
+    18,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Window sill",
+   "from": [
+    18,
+    0,
+    -0.3
+   ],
+   "to": [
+    36,
+    1,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Windows",
+   "from": [
+    18,
+    1,
+    -0.2
+   ],
+   "to": [
+    36,
+    6,
+    -0.1
+   ],
+   "value": 0.9,
+   "alpha": 0.25
+  },
+  {
+   "name": "Window header",
+   "from": [
+    18,
+    6,
+    -0.3
+   ],
+   "to": [
+    36,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Front wall east",
+   "from": [
+    36,
+    0,
+    -0.3
+   ],
+   "to": [
+    44,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Pickup door header",
+   "from": [
+    44,
+    3,
+    -0.3
+   ],
+   "to": [
+    47,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Front wall corner",
+   "from": [
+    47,
+    0,
+    -0.3
+   ],
+   "to": [
+    50.3,
+    7,
+    0
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "East wall",
+   "from": [
+    50,
+    0,
+    -0.3
+   ],
+   "to": [
+    50.3,
+    7,
+    40.3
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Back wall west",
+   "from": [
+    -0.3,
+    0,
+    40
+   ],
+   "to": [
+    20,
+    7,
+    40.3
+   ],
+   "value": 0.38
+  },
+  {
+   "name": "Dock door header",
+   "from": [
+    20,
+    4,
+    40
+   ],
+   "to": [
+    24,
+    7,
+    40.3
+   ],
+   "value": 0.38
+  },
+  {
+   "name": "Back wall east",
+   "from": [
+    24,
+    0,
+    40
+   ],
+   "to": [
+    50.3,
+    7,
+    40.3
+   ],
+   "value": 0.38
+  },
+  {
+   "name": "Staff wall west",
+   "from": [
+    0,
+    0,
+    32
+   ],
+   "to": [
+    3,
+    7,
+    32.2
+   ],
+   "value": 0.6
+  },
+  {
+   "name": "Staff door header",
+   "from": [
+    3,
+    2.4,
+    32
+   ],
+   "to": [
+    5,
+    7,
+    32.2
+   ],
+   "value": 0.6
+  },
+  {
+   "name": "Staff wall middle",
+   "from": [
+    5,
+    0,
+    32
+   ],
+   "to": [
+    24,
+    7,
+    32.2
+   ],
+   "value": 0.6
+  },
+  {
+   "name": "Stock doors header",
+   "from": [
+    24,
+    2.8,
+    32
+   ],
+   "to": [
+    27,
+    7,
+    32.2
+   ],
+   "value": 0.6
+  },
+  {
+   "name": "Staff wall east",
+   "from": [
+    27,
+    0,
+    32
+   ],
+   "to": [
+    50,
+    7,
+    32.2
+   ],
+   "value": 0.6
+  },
+  {
+   "name": "Break room wall south",
+   "from": [
+    9,
+    0,
+    32.2
+   ],
+   "to": [
+    9.2,
+    3,
+    34
+   ],
+   "value": 0.38
+  },
+  {
+   "name": "Break room wall north",
+   "from": [
+    9,
+    0,
+    35.5
+   ],
+   "to": [
+    9.2,
+    3,
+    40
+   ],
+   "value": 0.38
+  },
+  {
+   "name": "Ceiling",
+   "from": [
+    0,
+    7,
+    0
+   ],
+   "to": [
+    50,
+    7.2,
+    40
+   ],
+   "value": 0.82,
+   "collide": false,
+   "layer": 3
+  },
+  {
+   "name": "Checkout 1",
+   "from": [
+    20,
+    0,
+    2.5
+   ],
+   "to": [
+    21,
+    1,
+    5.5
+   ],
+   "value": 0.4
+  },
+  {
+   "name": "Checkout 2",
+   "from": [
+    23,
+    0,
+    2.5
+   ],
+   "to": [
+    24,
+    1,
+    5.5
+   ],
+   "value": 0.4
+  },
+  {
+   "name": "Checkout 3",
+   "from": [
+    26,
+    0,
+    2.5
+   ],
+   "to": [
+    27,
+    1,
+    5.5
+   ],
+   "value": 0.4
+  },
+  {
+   "name": "Checkout 4",
+   "from": [
+    29,
+    0,
+    2.5
+   ],
+   "to": [
+    30,
+    1,
+    5.5
+   ],
+   "value": 0.4
+  },
+  {
+   "name": "Staging shelf 1",
+   "from": [
+    39,
+    0,
+    1.6
+   ],
+   "to": [
+    48,
+    2,
+    2.2
+   ],
+   "value": 0.7
+  },
+  {
+   "name": "Staging shelf 2",
+   "from": [
+    39,
+    0,
+    3.4
+   ],
+   "to": [
+    48,
+    2,
+    4.0
+   ],
+   "value": 0.7
+  },
+  {
+   "name": "Staging shelf 3",
+   "from": [
+    39,
+    0,
+    5.2
+   ],
+   "to": [
+    48,
+    2,
+    5.8
+   ],
+   "value": 0.7
+  },
+  {
+   "name": "Landmark",
+   "from": [
+    13.9,
+    0,
+    12.5
+   ],
+   "to": [
+    15.9,
+    6.5,
+    14.5
+   ],
+   "value": 0.97
+  },
+  {
+   "name": "Break table",
+   "from": [
+    3,
+    0,
+    35
+   ],
+   "to": [
+    6,
+    0.75,
+    37
+   ],
+   "value": 0.45
+  },
+  {
+   "name": "Lockers",
+   "from": [
+    0.2,
+    0,
+    38.6
+   ],
+   "to": [
+    6,
+    2,
+    39.8
+   ],
+   "value": 0.45
+  },
+  {
+   "name": "Stock rack 1",
+   "from": [
+    12,
+    0,
+    34
+   ],
+   "to": [
+    19,
+    2.6,
+    35
+   ],
+   "value": 0.34
+  },
+  {
+   "name": "Stock rack 2",
+   "from": [
+    12,
+    0,
+    37
+   ],
+   "to": [
+    19,
+    2.6,
+    38
+   ],
+   "value": 0.34
+  },
+  {
+   "name": "Stock rack 3",
+   "from": [
+    28,
+    0,
+    34
+   ],
+   "to": [
+    46,
+    2.6,
+    35
+   ],
+   "value": 0.34
+  },
+  {
+   "name": "Stock rack 4",
+   "from": [
+    28,
+    0,
+    37
+   ],
+   "to": [
+    46,
+    2.6,
+    38
+   ],
+   "value": 0.34
+  },
+  {
+   "name": "Delivery truck",
+   "from": [
+    19.5,
+    0,
+    41
+   ],
+   "to": [
+    24.5,
+    4,
+    54
+   ],
+   "value": 0.4
+  },
+  {
+   "name": "Pickup canopy",
+   "from": [
+    26,
+    4,
+    -8
+   ],
+   "to": [
+    50,
+    4.3,
+    -0.3
+   ],
+   "value": 0.6,
+   "collide": false,
+   "layer": 3
+  },
+  {
+   "name": "Stall sign 1",
+   "from": [
+    27.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    27.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 2",
+   "from": [
+    30.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    30.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 3",
+   "from": [
+    33.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    33.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 4",
+   "from": [
+    36.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    36.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 5",
+   "from": [
+    39.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    39.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 6",
+   "from": [
+    42.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    42.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 7",
+   "from": [
+    45.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    45.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Stall sign 8",
+   "from": [
+    48.4,
+    0,
+    -7.4
+   ],
+   "to": [
+    48.6,
+    1.4,
+    -7.2
+   ],
+   "value": 0.95
+  },
+  {
+   "name": "Mountain near 1",
+   "from": [
+    -100,
+    0,
+    -110
+   ],
+   "to": [
+    -70,
+    30,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 2",
+   "from": [
+    -70,
+    0,
+    -110
+   ],
+   "to": [
+    -45,
+    48,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 3",
+   "from": [
+    -45,
+    0,
+    -110
+   ],
+   "to": [
+    -20,
+    36,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 4",
+   "from": [
+    -20,
+    0,
+    -110
+   ],
+   "to": [
+    5,
+    58,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 5",
+   "from": [
+    5,
+    0,
+    -110
+   ],
+   "to": [
+    30,
+    40,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 6",
+   "from": [
+    30,
+    0,
+    -110
+   ],
+   "to": [
+    55,
+    66,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 7",
+   "from": [
+    55,
+    0,
+    -110
+   ],
+   "to": [
+    80,
+    44,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 8",
+   "from": [
+    80,
+    0,
+    -110
+   ],
+   "to": [
+    110,
+    54,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain near 9",
+   "from": [
+    110,
+    0,
+    -110
+   ],
+   "to": [
+    150,
+    34,
+    -90
+   ],
+   "value": 0.5,
+   "collide": false
+  },
+  {
+   "name": "Mountain far 1",
+   "from": [
+    -110,
+    0,
+    -138
+   ],
+   "to": [
+    -60,
+    70,
+    -118
+   ],
+   "value": 0.62,
+   "collide": false
+  },
+  {
+   "name": "Mountain far 2",
+   "from": [
+    -60,
+    0,
+    -138
+   ],
+   "to": [
+    -10,
+    88,
+    -118
+   ],
+   "value": 0.62,
+   "collide": false
+  },
+  {
+   "name": "Mountain far 3",
+   "from": [
+    -10,
+    0,
+    -138
+   ],
+   "to": [
+    40,
+    76,
+    -118
+   ],
+   "value": 0.62,
+   "collide": false
+  },
+  {
+   "name": "Mountain far 4",
+   "from": [
+    40,
+    0,
+    -138
+   ],
+   "to": [
+    90,
+    96,
+    -118
+   ],
+   "value": 0.62,
+   "collide": false
+  },
+  {
+   "name": "Mountain far 5",
+   "from": [
+    90,
+    0,
+    -138
+   ],
+   "to": [
+    150,
+    72,
+    -118
+   ],
+   "value": 0.62,
+   "collide": false
+  },
+  {
+   "name": "West wall",
+   "from": [
+    -0.3,
+    0,
+    -0.3
+   ],
+   "to": [
+    0,
+    7,
+    36
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Staff entrance header",
+   "from": [
+    -0.3,
+    2.4,
+    36
+   ],
+   "to": [
+    0,
+    7,
+    37.5
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "West wall back",
+   "from": [
+    -0.3,
+    0,
+    37.5
+   ],
+   "to": [
+    0,
+    7,
+    40.3
+   ],
+   "value": 0.72
+  },
+  {
+   "name": "Employee lot",
+   "from": [
+    -19,
+    0,
+    -0.3
+   ],
+   "to": [
+    -5,
+    0.005,
+    38
+   ],
+   "value": 0.2,
+   "collide": false
+  },
+  {
+   "name": "Employee parking sign post",
+   "from": [
+    -5.6,
+    0,
+    0.2
+   ],
+   "to": [
+    -5.45,
+    2.2,
+    0.35
+   ],
+   "value": 0.9
+  },
+  {
+   "name": "Employee parking sign",
+   "from": [
+    -6.2,
+    2.2,
+    0.22
+   ],
+   "to": [
+    -4.85,
+    2.8,
+    0.33
+   ],
+   "value": 0.9
+  },
+  {
+   "name": "Staff entrance path",
+   "from": [
+    -5,
+    0.005,
+    35.8
+   ],
+   "to": [
+    -0.3,
+    0.01,
+    37.7
+   ],
+   "value": 0.45,
+   "collide": false
+  }
+ ],
+ "islands": [
+  {
+   "name": "Front table",
+   "type": "table",
+   "from": [
+    2.5,
+    2
+   ],
+   "to": [
+    5.5,
+    4
+   ],
+   "product_value": 0.8
+  },
+  {
+   "name": "Front pallet",
+   "type": "pallet",
+   "from": [
+    6.5,
+    2
+   ],
+   "to": [
+    7.7,
+    3.2
+   ],
+   "product_value": 0.66
+  },
+  {
+   "name": "Front bin",
+   "type": "bin",
+   "from": [
+    2.8,
+    5
+   ],
+   "to": [
+    3.8,
+    6
+   ],
+   "product_value": 0.84
+  },
+  {
+   "name": "Front tower",
+   "type": "tower",
+   "from": [
+    5.5,
+    4.8
+   ],
+   "to": [
+    7.5,
+    6.6
+   ],
+   "product_value": 0.78
+  },
+  {
+   "name": "Side island shelving",
+   "type": "gondola",
+   "from": [
+    45.4,
+    13
+   ],
+   "to": [
+    46.6,
+    20.2
+   ],
+   "product_value": 0.7
+  },
+  {
+   "name": "Side table",
+   "type": "table",
+   "from": [
+    45,
+    22.5
+   ],
+   "to": [
+    47,
+    25
+   ],
+   "product_value": 0.82
+  },
+  {
+   "name": "Side pallet",
+   "type": "pallet",
+   "from": [
+    45.4,
+    26.5
+   ],
+   "to": [
+    46.6,
+    27.7
+   ],
+   "product_value": 0.6
+  },
+  {
+   "name": "Side bin",
+   "type": "bin",
+   "from": [
+    45.5,
+    29
+   ],
+   "to": [
+    46.5,
+    29.8
+   ],
+   "product_value": 0.88
+  }
+ ],
+ "parking": [
+  {
+   "name": "Pickup stalls",
+   "origin": [
+    26,
+    -1
+   ],
+   "along": "x",
+   "count": 8,
+   "depth_dir": -1,
+   "stall_depth": 6,
+   "fill": 0.4
+  },
+  {
+   "name": "Customer row 1",
+   "origin": [
+    -2,
+    -11
+   ],
+   "along": "x",
+   "count": 10,
+   "depth_dir": -1,
+   "fill": 0.6
+  },
+  {
+   "name": "Customer row 2",
+   "origin": [
+    -2,
+    -22
+   ],
+   "along": "x",
+   "count": 10,
+   "depth_dir": 1,
+   "fill": 0.5
+  },
+  {
+   "name": "Customer row 3",
+   "origin": [
+    -2,
+    -29
+   ],
+   "along": "x",
+   "count": 10,
+   "depth_dir": -1,
+   "fill": 0.35
+  },
+  {
+   "name": "Employee row 1",
+   "origin": [
+    -6.5,
+    3
+   ],
+   "along": "z",
+   "count": 12,
+   "depth_dir": -1,
+   "fill": 0.75
+  },
+  {
+   "name": "Employee row 2",
+   "origin": [
+    -17.5,
+    3
+   ],
+   "along": "z",
+   "count": 12,
+   "depth_dir": 1,
+   "fill": 0.6
+  }
+ ]
+}
