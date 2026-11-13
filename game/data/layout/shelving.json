@@ -1,0 +1,13 @@
+{
+ "bay": 1.2,
+ "bays": 7,
+ "depth": 1.2,
+ "aisle": 2.4,
+ "height": 2.1,
+ "wall_height": 2.4,
+ "wall_depth": 0.6,
+ "peg_rows": [0.85, 1.2, 1.55, 1.9, 2.25],
+ "endcap_depth": 0.6,
+ "endcap_height": 1.75,
+ "header_height": 0.45
+}

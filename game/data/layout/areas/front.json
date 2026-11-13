@@ -1,0 +1,45 @@
+[
+ { "name": "Front Features", "kind": "feature", "zone": [0.5, 0.5, 11.5, 8.8], "floor": "tint_light", "product_value": 0.84, "profile": "mixed",
+  "fixtures": [
+   {"type": "wall_run", "from": [0, 1], "length": 7.2, "facing": "+x"},
+   {"type": "table", "from": [3, 1.5], "to": [6, 3.5]},
+   {"type": "table", "from": [3, 5.5], "to": [6, 7.5], "value": 0.74},
+   {"type": "pallet", "from": [7.2, 1.5], "to": [8.4, 2.7], "value": 0.66},
+   {"type": "pallet", "from": [9.2, 1.5], "to": [10.4, 2.7], "value": 0.78},
+   {"type": "tower", "from": [7.4, 4.3], "to": [9.6, 6.5]},
+   {"type": "bin", "from": [10.2, 7.4], "to": [11.2, 8.4], "value": 0.7},
+   {"type": "bin", "from": [7.2, 7.6], "to": [8.2, 8.6]}
+  ] },
+
+ { "name": "Candy", "kind": "feature", "zone": [19.5, 0.3, 25.5, 8.8], "floor": "tint_dark", "product_value": 0.88, "profile": "small",
+  "boxes": [
+   {"name": "Sample station front", "from": [24.3, 0, 7.5], "to": [25.3, 1, 8.5], "value": 0.88}
+  ],
+  "fixtures": [
+   {"type": "wall_run", "from": [19.8, 0], "length": 4.8, "facing": "+z", "height": 1.8},
+   {"type": "gondola", "x": 21.9, "z": 3.2, "bays": 2, "height": 1.4},
+   {"type": "bin", "from": [19.9, 7.5], "to": [20.9, 8.5]}
+  ] },
+
+ { "name": "Checkout", "kind": "service", "zone": [26.5, 0.3, 52, 8.8], "product_value": 0.86,
+  "boxes": [
+   {"name": "Service desk", "from": [54, 0, 2.2], "to": [60, 1.1, 3.2], "value": "counter"},
+   {"name": "Service desk back shelf", "from": [54, 0, 0.05], "to": [60, 2.2, 0.6], "value": "fixture_back"},
+   {"name": "Service desk sign", "from": [54.5, 3, 0.05], "to": [59.5, 3.8, 0.15], "value": "sign", "collide": false}
+  ],
+  "fixtures": [
+   {"type": "checkout_row", "x": 28, "z": 2.2, "count": 8, "pitch": 3}
+  ] },
+
+ { "name": "Order Staging", "kind": "staff", "zone": [62.3, 0.3, 79.9, 8.7], "floor": "staging",
+  "boxes": [
+   {"name": "Staging wall south", "from": [62, 0, 0], "to": [62.3, 3.5, 5], "value": "partition"},
+   {"name": "Staging door header", "from": [62, 2.4, 5], "to": [62.3, 3.5, 7], "value": "partition"},
+   {"name": "Staging wall north", "from": [62, 0, 7], "to": [62.3, 3.5, 9], "value": "partition"},
+   {"name": "Staging back wall", "from": [62.3, 0, 8.7], "to": [80, 3.5, 9], "value": "partition"}
+  ],
+  "fixtures": [
+   {"type": "row", "from": [64, 0, 1.4], "size": [5.5, 2, 0.6], "step": [0, 1.8], "count": 4, "value": "staging_shelf"},
+   {"type": "row", "from": [73.8, 0, 1.4], "size": [5.5, 2, 0.6], "step": [0, 1.8], "count": 4, "value": "staging_shelf"}
+  ] }
+]

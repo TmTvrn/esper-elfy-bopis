@@ -1,65 +1,81 @@
-// Starts the gray box: build the world from the layout file, then run the walk-around loop.
+// Where everything is put together. Each piece is built here and handed what it needs; nothing
+// below this file reaches out for its own dependencies.
 
-import { Scene, WebGLRenderer } from 'three';
-import layout from '../data/graybox_layout.json';
-import { Hud } from './game/hud.js';
-import { Input } from './game/input.js';
-import { Player } from './game/player.js';
-import { makeOverview, makeShot, resizeCamera } from './game/views.js';
-import { buildStore } from './world/store.js';
+import { layout } from '../data/layout/index.js';
+import { FixedLoop } from './app/loop.js';
+import { EventBus } from './core/events.js';
+import { CollisionWorld } from './game/collision-world.js';
+import { PlayerState } from './game/player-state.js';
+import { Stopwatch } from './game/stopwatch.js';
+import { AreaSystem } from './game/systems/area-system.js';
+import { HudSystem } from './game/systems/hud-system.js';
+import { MovementSystem } from './game/systems/movement-system.js';
+import { RenderSystem } from './game/systems/render-system.js';
+import { StopwatchSystem } from './game/systems/stopwatch-system.js';
+import { ZoneMap } from './game/zone-map.js';
+import { BINDINGS } from './input/bindings.js';
+import { Controls } from './input/controls.js';
+import { Keyboard } from './input/keyboard.js';
+import { PointerLook } from './input/pointer-look.js';
+import { createRenderer } from './render/backend.js';
+import { CameraDirector } from './render/camera-director.js';
+import { makeOverviewCamera, makeShotCamera } from './render/cameras.js';
+import { PlayerView } from './render/player-view.js';
+import { createWorldScene } from './render/world-view.js';
+import { Hud } from './ui/hud.js';
+import { StartScreen } from './ui/start-screen.js';
+import { fitToWindow } from './ui/viewport.js';
+import { buildWorld } from './world/build-world.js';
 
-const canvas = document.getElementById('view');
-const startScreen = document.getElementById('start');
+async function start() {
+  const query = new URLSearchParams(location.search);
+  const canvas = document.getElementById('view');
+  const bus = new EventBus();
 
-const renderer = new WebGLRenderer({ canvas, antialias: true, reverseDepthBuffer: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // The world: data first, then something to draw it with.
+  const world = buildWorld(layout);
+  const { renderer, backendName } = await createRenderer(canvas, { forceWebGL: query.get('renderer') === 'webgl' });
+  const scene = createWorldScene(world);
 
-const store = buildStore(layout);
-const scene = new Scene();
-scene.background = store.background;
-scene.add(store.root);
-const { departments, fixtures, products, solids } = store.stats;
-console.log(`Gray box built: ${departments} departments, ${fixtures} fixture boxes, ${products} product boxes, ${solids} solids.`);
+  // The player and the cameras.
+  const player = new PlayerState(layout.player);
+  const playerView = new PlayerView(layout.palette.player);
+  scene.add(playerView.object);
+  const overview = makeOverviewCamera(layout.overview);
+  const shotName = query.get('shot');
+  const fixed = shotName === 'overview' ? overview : makeShotCamera(layout.views, shotName);
+  const cameras = new CameraDirector({ eyes: playerView.camera, overview, fixed });
+  fitToWindow(renderer, cameras);
 
-const player = new Player({
-  spawn: layout.player.spawn,
-  facingDegrees: layout.player.facing_degrees,
-  colliders: store.colliders,
-  grayValue: layout.palette.player,
-});
-scene.add(player.object);
+  // Input and on-screen text.
+  const keyboard = new Keyboard(window, BINDINGS, bus);
+  const pointerLook = new PointerLook(canvas, bus);
+  const controls = new Controls(keyboard, pointerLook);
+  const startScreen = new StartScreen(document.getElementById('start'), pointerLook, bus);
+  if (fixed) {
+    pointerLook.enabled = false;
+    startScreen.setHidden(true);
+  }
 
-const overview = makeOverview(layout.overview);
-const shot = makeShot(layout.views, new URLSearchParams(location.search).get('shot'), overview);
-let camera = shot ?? player.camera;
+  // The systems, in the order they run each step and each frame.
+  const stopwatch = new Stopwatch();
+  const areas = new AreaSystem({ player, zoneMap: new ZoneMap(world.zones), bus });
+  const loop = new FixedLoop().add(
+    new MovementSystem({ player, controls, collision: new CollisionWorld(world.solids), bus }),
+    new StopwatchSystem({ stopwatch, bus }),
+    areas,
+    new RenderSystem({ renderer, scene, cameras, player, playerView, bus }),
+    new HudSystem({ hud: new Hud(document.getElementById('hud')), player, areas, stopwatch, backendName }),
+  );
+  renderer.setAnimationLoop((now) => loop.tick(now));
 
-const hud = new Hud(document.getElementById('hud'), store.zones);
-const input = new Input(canvas, startScreen, {
-  look: (dx, dy) => player.look(dx, dy),
-  toggleView: () => { if (!shot) camera = camera === overview ? player.camera : overview; },
-  toggleStopwatch: () => player.toggleStopwatch(),
-});
-if (shot) {
-  input.enabled = false;
-  startScreen.classList.add('hidden');
+  const s = world.stats;
+  console.log(`Gray box built on ${backendName}: ${s.departments} departments, ${s.fixtures} fixture boxes, ${s.products} product boxes, ${s.solids} solids.`);
+  // For scripted checks from the browser console.
+  window.bopis = { layout, world, scene, player, controls, cameras, renderer, bus, loop };
 }
 
-function resize() {
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
-  const aspect = window.innerWidth / window.innerHeight;
-  for (const cam of new Set([player.camera, overview, camera])) resizeCamera(cam, aspect);
-}
-window.addEventListener('resize', resize);
-resize();
-
-let last = performance.now();
-renderer.setAnimationLoop((now) => {
-  const dt = Math.min((now - last) / 1000, 1 / 20);
-  last = now;
-  if (input.enabled && input.active) player.update(dt, input.move, input.isDown('run'));
-  renderer.render(scene, camera);
-  hud.update(now, dt, player);
+start().catch((error) => {
+  console.error(error);
+  document.getElementById('hud').textContent = `The gray box could not start: ${error.message}`;
 });
-
-// For scripted checks from the browser console.
-window.bopis = { layout, store, scene, player, input, renderer };

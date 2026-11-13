@@ -8,6 +8,7 @@ BOPIS.backlog = [
   { id: 'T-004', status: 'done',    title: 'Set up the web game project in /game (three.js and Vite)' },
   { id: 'T-010', status: 'done',    title: 'First cube gray box: 3 aisle blocks, front of store, staff areas, parking lot' },
   { id: 'T-013', status: 'done',    title: 'Rebuild the gray box at full size: loop aisle, 27 proposed departments, east wing, staff areas' },
+  { id: 'T-014', status: 'done',    title: 'Restructure the game code into layers and move to the WebGPU renderer' },
   { id: 'T-003', status: 'doing',   title: 'Answer the open questions' },
   { id: 'T-012', status: 'next',    title: 'Walk the gray box and adjust the layout' },
   { id: 'T-009', status: 'next',    title: 'Draft the floor plan from the gray box' },

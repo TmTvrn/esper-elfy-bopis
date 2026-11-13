@@ -36,19 +36,23 @@ Comments sent to Claude also reach the session: act on them the same way and res
 
 ## Gray box (game/)
 
-Plain JavaScript on three.js, bundled with Vite. Run it with the `game` server in `.claude/launch.json` (`preview_start`), or `npm --prefix game run dev` (http://localhost:5173). `npm --prefix game run build` writes `game/dist/`.
+Plain JavaScript on three.js (WebGPU renderer, WebGL 2 fallback), bundled with Vite. Run it with the `game` server in `.claude/launch.json` (`preview_start`), or `npm --prefix game run dev` (http://localhost:5173). `npm --prefix game run build` writes `game/dist/`.
 
 The store is 80 x 60 m (about a Safeway): a loop aisle around four blocks of gondolas, a center court with the landmark, departments along the walls, an east wing (video games, bedroom showroom, cafeteria) and staff areas across the back.
 
-- `game/data/graybox_layout.json` is the whole layout, in meters. Edit numbers here; the dev server reloads.
-  - `palette`: every gray value by name. Change the value hierarchy here, not in code.
-  - `areas`: each department, feature or staff area, with its `zone`, floor tint, `product_value`, product `profile`, plain `boxes` and `fixtures`.
-  - `profiles`: how a department's stock looks (package sizes, shelf spacing, share of peg hooks, how full).
-  - `shelving`: gondola and wall shelving sizes. `views`: named camera viewpoints. `parking`: rows of stalls.
-- `game/src/world/`: `store.js` builds everything from the layout and lists the fixture types; `builder.js` batches boxes into two InstancedMeshes (fixtures, products) and collects solids; `frame.js` lets a fixture be written once and face any direction; `stocking.js` fills shelves and peg hooks; `fixtures/` has shelving, islands, features and signs; `parking.js` has stalls and cars.
-- `game/src/game/`: `player.js` (first-person box with box collision), `input.js`, `hud.js`, `views.js` (top-down view and fixed viewpoints). `game/src/main.js` wires it together.
-- To add a fixture type: write a function `(ctx, options)` in `fixtures/`, add it to `FIXTURES` in `store.js`, then use its `type` in the layout. Non-product pieces take `tone` for their gray; `value` is always the product value.
-- Check a layout with `npm --prefix game run check` (counts boxes, reports fixtures that overlap), then look at it: add `?shot=<name>` to the URL using a name from `views` (or `overview`) and screenshot the page. `window.bopis` exposes the layout, store, player and renderer for scripted checks.
+- `game/data/layout/` is the whole layout, in meters, as small JSON files put together by `index.js`. Edit numbers here; the dev server reloads.
+  - `palette.json`: every gray value by name. Change the value hierarchy here, not in code.
+  - `areas/*.json`: each department, feature or staff area, with its `zone`, floor tint, `product_value`, product `profile`, plain `boxes` and `fixtures`. One file per part of the store.
+  - `profiles.json`: how a department's stock looks. `shelving.json`: shelving sizes. `views.json`: named camera viewpoints. `settings.json`: seed, lights, player spawn, overview.
+- The code is in layers, and each file does one job (none is over about 100 lines):
+  - `src/world/`: turns the layout into a `WorldModel` (boxes, solids, zones, stock locations). Plain data, no three.js, so tools and future mechanics can use it without drawing anything. `fixtures/` has one file per fixture type.
+  - `src/render/`: the only place that uses three.js. `backend.js` creates the renderer (WebGPU, falling back to WebGL 2; `?renderer=webgl` forces WebGL). `instanced-boxes.js` draws boxes as instanced meshes in 20 m chunks so chunks out of view are skipped.
+  - `src/game/`: the player as plain numbers, collision on a spatial grid, zones, and `systems/` (movement, stopwatch, area tracking, HUD, rendering).
+  - `src/input/`: key bindings map keys to actions; the game only asks about actions. `src/ui/`: HUD and start screen. `src/app/loop.js`: fixed 60 Hz simulation steps with smooth drawing in between. `src/core/`: event bus, spatial grid, seeded random.
+  - `src/main.js` is the only file that knows about everything: it builds each piece and hands it what it needs.
+- To add a fixture type: write `(ctx, options)` in its own file in `src/world/fixtures/`, register it in `fixtures/index.js`, then use its `type` in an area file. Non-product pieces take `tone` for their gray; `value` is always the product value.
+- To add a mechanic: write a system with `fixedUpdate(dt)` and/or `frame(alpha, dt, now)`, add it to the loop in `main.js`, and talk to other parts through the event bus (`action`, `look`, `control:active`, `area:changed`).
+- Check a layout with `npm --prefix game run check` (counts boxes, reports fixtures that overlap), then look at it: add `?shot=<name>` to the URL using a name from `views.json` (or `overview`) and screenshot the page. `window.bopis` exposes the layout, world, player and renderer for scripted checks.
 - Grayscale value only, no color. Order from dark to light: outside ground and asphalt, staff areas, shelving, sales floor, walkways, walls, ceiling, products (0.58 to 0.88 by department), then signs, big displays, order staging and the landmark near white.
 - Controls: click to capture the mouse, WASD or arrows, Shift run, Tab top-down view, T stopwatch, Esc frees the mouse. The HUD names the area you are standing in.
 

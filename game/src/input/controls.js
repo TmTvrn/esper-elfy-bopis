@@ -1,0 +1,24 @@
+// What the player is asking for right now, whatever device it came from. Movement reads this,
+// so a gamepad or touch stick can be added later without changing the game.
+
+export class Controls {
+  constructor(keyboard, pointerLook) {
+    this.keyboard = keyboard;
+    this.pointerLook = pointerLook;
+    this.current = { x: 0, z: 0, run: false };
+  }
+
+  /** True while the player is in control (mouse captured or dragging). */
+  get active() {
+    return this.pointerLook.enabled && this.pointerLook.active;
+  }
+
+  /** Movement as x (right is positive) and z (back is positive), plus whether to run. */
+  intent() {
+    const k = this.keyboard;
+    this.current.x = (k.isHeld('right') ? 1 : 0) - (k.isHeld('left') ? 1 : 0);
+    this.current.z = (k.isHeld('back') ? 1 : 0) - (k.isHeld('forward') ? 1 : 0);
+    this.current.run = k.isHeld('run');
+    return this.current;
+  }
+}

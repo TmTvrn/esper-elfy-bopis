@@ -1,0 +1,43 @@
+[
+ { "name": "Video Games", "kind": "department", "zone": [63, 9, 80, 20.5], "floor": "tint_dark", "product_value": 0.78, "profile": "media",
+  "boxes": [
+   {"name": "Video games wall front", "from": [63, 0, 9], "to": [63.3, 3.5, 12.5], "value": "partition"},
+   {"name": "Video games entrance header", "from": [63, 2.7, 12.5], "to": [63.3, 3.5, 17], "value": "sign"},
+   {"name": "Video games wall back", "from": [63, 0, 17], "to": [63.3, 3.5, 20.2], "value": "partition"},
+   {"name": "Video games wall north", "from": [63, 0, 20.2], "to": [80, 3.5, 20.5], "value": "partition"}
+  ],
+  "fixtures": [
+   {"type": "wall_run", "from": [63.8, 9], "length": 15.6, "facing": "+z", "height": 2.2, "depth": 0.35, "top_stock": false},
+   {"type": "wall_run", "from": [80, 9.8], "length": 8.4, "facing": "-x", "height": 2.2, "depth": 0.35, "top_stock": false},
+   {"type": "wall_run", "from": [64, 20.2], "length": 9.6, "facing": "-z", "height": 2.2, "profile": "carded", "value": 0.66, "top_stock": false},
+   {"type": "row", "from": [66.5, 0, 13.6], "size": [2.4, 1.0, 0.8], "step": [3.2, 0], "count": 3, "value": "counter"},
+   {"type": "row", "from": [75.2, 0, 18.6], "size": [0.8, 1.9, 0.9], "step": [1.1, 0], "count": 4, "value": "display"}
+  ] },
+
+ { "name": "Bedroom Showroom", "kind": "feature", "zone": [63, 20.5, 80, 30], "floor": "tint_light", "product_value": 0.84, "profile": "plush",
+  "boxes": [
+   {"name": "Showroom rail", "from": [63.5, 0, 29.9], "to": [80, 1.2, 30.1], "value": "partition"}
+  ],
+  "fixtures": [
+   {"type": "wall_run", "from": [80, 21.2], "length": 8.4, "facing": "-x"},
+   {"type": "row", "from": [65, 0, 21.8], "size": [1.6, 0.55, 2.1], "step": [3.2, 0], "count": 4, "value": 0.8},
+   {"type": "row", "from": [65.2, 0.55, 21.9], "size": [1.2, 0.15, 0.45], "step": [3.2, 0], "count": 4, "value": 0.92, "collide": false},
+   {"type": "row", "from": [65, 0, 26.2], "size": [1.6, 0.55, 2.1], "step": [3.2, 0], "count": 4, "value": 0.72},
+   {"type": "row", "from": [65.2, 0.55, 26.3], "size": [1.2, 0.15, 0.45], "step": [3.2, 0], "count": 4, "value": 0.92, "collide": false},
+   {"type": "sign", "at": [63.4, 25.2], "width": 5, "facing": "-x"}
+  ] },
+
+ { "name": "Cafeteria", "kind": "feature", "zone": [63, 30, 80, 50], "floor": "cafe_floor",
+  "boxes": [
+   {"name": "Cafe counter", "from": [76.4, 0, 31.5], "to": [77.4, 1.1, 39.5], "value": "counter"},
+   {"name": "Cafe kitchen", "from": [79, 0, 31.5], "to": [80, 2.2, 39.5], "value": "fixture_back"},
+   {"name": "Menu board", "from": [79.7, 2.6, 31.5], "to": [79.95, 4, 39.5], "value": "sign", "collide": false},
+   {"name": "Sample station cafe", "from": [63.3, 0, 30.6], "to": [64.3, 1, 31.6], "value": 0.88}
+  ],
+  "fixtures": [
+   {"type": "seating", "from": [65.2, 32.2], "cols": 4, "rows": 4},
+   {"type": "stage", "from": [63.8, 46.4], "to": [71, 49.9], "band": 3},
+   {"type": "play_tubes", "from": [72.6, 42], "to": [79.5, 48.9]},
+   {"type": "sign", "at": [63.4, 38], "width": 6, "facing": "-x"}
+  ] }
+]

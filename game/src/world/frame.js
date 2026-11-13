@@ -32,16 +32,20 @@ export class Frame {
   x(a, b) { return this.ox + this.ux * a + this.vx * b; }
   z(a, b) { return this.oz + this.uz * a + this.vz * b; }
 
-  box(a0, y0, b0, a1, y1, b1, value) {
-    this.builder.box(this.x(a0, b0), y0, this.z(a0, b0), this.x(a1, b1), y1, this.z(a1, b1), value);
+  box(a0, y0, b0, a1, y1, b1, gray) {
+    this.builder.box(this.x(a0, b0), y0, this.z(a0, b0), this.x(a1, b1), y1, this.z(a1, b1), gray);
   }
 
-  product(a0, y0, b0, a1, y1, b1, value) {
-    this.builder.product(this.x(a0, b0), y0, this.z(a0, b0), this.x(a1, b1), y1, this.z(a1, b1), value);
+  product(a0, y0, b0, a1, y1, b1, gray) {
+    this.builder.product(this.x(a0, b0), y0, this.z(a0, b0), this.x(a1, b1), y1, this.z(a1, b1), gray);
   }
 
   solid(a0, y0, b0, a1, y1, b1) {
     this.builder.solid(this.x(a0, b0), y0, this.z(a0, b0), this.x(a1, b1), y1, this.z(a1, b1));
+  }
+
+  location(a, b, kind) {
+    this.builder.location(this.x(a, b), this.z(a, b), kind);
   }
 
   /** A new frame at (a, b), turned a quarter turn. 'left' makes the new `a` run along this `b`. */

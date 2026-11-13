@@ -1,0 +1,57 @@
+[
+ { "name": "Action Figures", "kind": "department", "floor": "tint_dark", "product_value": 0.66, "profile": "carded",
+  "fixtures": [
+   {"type": "gondola_row", "x": 12.85, "z": 14.3, "count": 2}
+  ] },
+
+ { "name": "Die-cast & Racing", "kind": "department", "floor": "tint_light", "product_value": 0.8, "profile": "carded",
+  "boxes": [
+   {"name": "Overhead track front", "from": [20.2, 2.9, 13.8], "to": [25.0, 3.05, 14.4], "value": "display", "collide": false},
+   {"name": "Overhead track back", "from": [20.2, 2.9, 22.6], "to": [25.0, 3.05, 23.2], "value": "display", "collide": false},
+   {"name": "Overhead track west", "from": [20.2, 2.9, 13.8], "to": [20.8, 3.05, 23.2], "value": "display", "collide": false},
+   {"name": "Overhead track east", "from": [24.4, 2.9, 13.8], "to": [25.0, 3.05, 23.2], "value": "display", "collide": false}
+  ],
+  "fixtures": [
+   {"type": "gondola_row", "x": 20.05, "z": 14.3, "count": 2, "peg": 0.9}
+  ] },
+
+ { "name": "Fashion Dolls & Dollhouses", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 27.25, "z": 14.3, "count": 2, "profiles": ["mixed", "large"]}
+  ] },
+
+ { "name": "Fantasy & Magic", "kind": "department", "floor": "tint_light", "product_value": 0.62, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 34.45, "z": 14.3, "count": 1}
+  ] },
+
+ { "name": "Games & Puzzles", "kind": "department", "floor": "tint_light", "product_value": 0.74, "profile": "flat",
+  "fixtures": [
+   {"type": "gondola_row", "x": 12.85, "z": 31.3, "count": 2}
+  ] },
+
+ { "name": "Arts & Crafts", "kind": "department", "floor": "tint_dark", "product_value": 0.86, "profile": "small",
+  "fixtures": [
+   {"type": "gondola_row", "x": 20.05, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Music", "kind": "department", "floor": "tint_light", "product_value": 0.6, "profile": "large",
+  "fixtures": [
+   {"type": "gondola_row", "x": 23.65, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Science & Weather", "kind": "department", "floor": "tint_dark", "product_value": 0.8, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 27.25, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Mystery & Spy", "kind": "department", "floor": "tint_light", "product_value": 0.58, "profile": "small",
+  "fixtures": [
+   {"type": "gondola_row", "x": 30.85, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Gloop Lab", "kind": "department", "floor": "tint_dark", "product_value": 0.88, "profile": "small",
+  "fixtures": [
+   {"type": "gondola_row", "x": 34.45, "z": 31.3, "count": 1}
+  ] }
+]

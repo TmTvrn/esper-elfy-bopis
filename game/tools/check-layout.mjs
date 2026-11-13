@@ -1,29 +1,28 @@
 // Builds the gray box without drawing it and reports problems: fixtures that overlap each other,
 // and how many boxes the layout makes. Run with: npm run check
-import { readFileSync } from 'node:fs';
-import { buildStore } from '../src/world/store.js';
+import { layout } from '../data/layout/index.js';
+import { buildWorld } from '../src/world/build-world.js';
 
-const layout = JSON.parse(readFileSync(new URL('../data/graybox_layout.json', import.meta.url), 'utf8'));
-const store = buildStore(layout);
-const { departments, fixtures, products, solids } = store.stats;
-console.log(`${departments} departments, ${fixtures} fixture boxes, ${products} product boxes, ${solids} solids`);
+const model = buildWorld(layout);
+const s = model.stats;
+console.log(`${s.departments} departments, ${s.fixtures} fixture boxes, ${s.products} product boxes, ${s.solids} solids, ${s.locations} stock locations`);
 
 // Walls are allowed to touch each other; everything else should stand clear.
-const ignore = new Set(['Building', 'Outside']);
-const solidsToCheck = store.colliders.filter((c) => c.max.y > 0.05);
+const shell = new Set(['Building', 'Outside']);
+const solids = model.solids.filter((solid) => solid.maxY > 0.05);
 let problems = 0;
-for (let i = 0; i < solidsToCheck.length; i++) {
-  for (let j = i + 1; j < solidsToCheck.length; j++) {
-    const a = solidsToCheck[i];
-    const b = solidsToCheck[j];
-    if (ignore.has(a.label) && ignore.has(b.label)) continue;
-    const dx = Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x);
-    const dy = Math.min(a.max.y, b.max.y) - Math.max(a.min.y, b.min.y);
-    const dz = Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z);
+for (let i = 0; i < solids.length; i++) {
+  for (let j = i + 1; j < solids.length; j++) {
+    const a = solids[i];
+    const b = solids[j];
+    if (shell.has(a.area) && shell.has(b.area)) continue;
+    const dx = Math.min(a.maxX, b.maxX) - Math.max(a.minX, b.minX);
+    const dy = Math.min(a.maxY, b.maxY) - Math.max(a.minY, b.minY);
+    const dz = Math.min(a.maxZ, b.maxZ) - Math.max(a.minZ, b.minZ);
     if (dx > 0.02 && dy > 0.02 && dz > 0.02) {
       problems++;
-      const at = `x ${Math.max(a.min.x, b.min.x).toFixed(1)}, z ${Math.max(a.min.z, b.min.z).toFixed(1)}`;
-      console.log(`Overlap: ${a.label} and ${b.label} at ${at} (${dx.toFixed(2)} x ${dz.toFixed(2)} m)`);
+      const at = `x ${Math.max(a.minX, b.minX).toFixed(1)}, z ${Math.max(a.minZ, b.minZ).toFixed(1)}`;
+      console.log(`Overlap: ${a.area} and ${b.area} at ${at} (${dx.toFixed(2)} x ${dz.toFixed(2)} m)`);
     }
   }
 }

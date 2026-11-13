@@ -1,0 +1,49 @@
+[
+ { "name": "Building & Contraptions", "kind": "department", "floor": "tint_light", "product_value": 0.78, "profile": "large",
+  "fixtures": [
+   {"type": "gondola_row", "x": 43.45, "z": 14.3, "count": 2}
+  ] },
+
+ { "name": "Trains", "kind": "department", "floor": "tint_dark", "product_value": 0.64, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 50.65, "z": 14.3, "count": 1}
+  ] },
+
+ { "name": "Construction Vehicles", "kind": "department", "floor": "tint_light", "product_value": 0.84, "profile": "large",
+  "fixtures": [
+   {"type": "gondola_row", "x": 54.25, "z": 14.3, "count": 1}
+  ] },
+
+ { "name": "Workshop", "kind": "department", "floor": "tint_dark", "product_value": 0.7, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 57.85, "z": 14.3, "count": 1}
+  ] },
+
+ { "name": "Dinosaurs & Fossils", "kind": "department", "floor": "tint_dark", "product_value": 0.68, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 43.45, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Deep Glow", "kind": "department", "floor": "tint_light", "product_value": 0.84, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 47.05, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Ocean & Bath", "kind": "department", "floor": "tint_dark", "product_value": 0.74, "profile": "mixed",
+  "fixtures": [
+   {"type": "gondola_row", "x": 50.65, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Bugs & Gardens", "kind": "department", "floor": "tint_light", "product_value": 0.62, "profile": "small",
+  "fixtures": [
+   {"type": "gondola_row", "x": 54.25, "z": 31.3, "count": 1}
+  ] },
+
+ { "name": "Sky & Space", "kind": "department", "floor": "tint_dark", "product_value": 0.82, "profile": "large",
+  "fixtures": [
+   {"type": "gondola_row", "x": 57.85, "z": 31.3, "count": 1},
+   {"type": "hanging", "from": [56.6, 32.5], "to": [58.6, 34.5], "y": [4.6, 5.4]},
+   {"type": "hanging", "from": [58.2, 36], "to": [59.8, 37.6], "y": [5.2, 5.8]},
+   {"type": "hanging", "from": [56, 37.8], "to": [57.4, 39.2], "y": [4.0, 4.6]}
+  ] }
+]
