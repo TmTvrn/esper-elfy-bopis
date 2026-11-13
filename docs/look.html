@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look & Sound · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="look">
+<main>
+
+  <section class="sec" id="style">
+    <div class="sec-head"><h2>Art style</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Mega Man Legends low poly</h3><p>Clean models and clean UVs at PS1-level budgets. No vertex jitter or texture warping. Performance comes first.</p><div class="meta"><a class="ref" href="decisions.html#D-005">D-005</a><a class="ref" href="decisions.html#D-065">D-065</a><a class="ref" href="decisions.html#D-127">D-127</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Detailed packaging</h3><p>Simple product models carry crisp, near-photoreal graphic design, in every kind of package. Smooth filtering on packaging, pixel-sharp everywhere else.</p><div class="meta"><a class="ref" href="decisions.html#D-066">D-066</a><a class="ref" href="decisions.html#D-127">D-127</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Two looks</h3><p>The store floor is color and wonder. Staff areas are dreary and grimy: off-kilter posters, a microwave caked in spills.</p><div class="meta"><a class="ref" href="decisions.html#D-009">D-009</a><a class="ref" href="decisions.html#D-024">D-024</a></div></article>
+      <article class="fact"><h3>Lighting</h3><p>Mostly baked. Bright, slightly green fluorescents, warm accent light on centerpieces, daylight through the front windows that follows the time of day. Blob shadows under characters.</p><div class="meta"><a class="ref" href="decisions.html#D-128">D-128</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Budgets</h3><p>Characters 600–1,200 triangles, products 12–200. Textures 128–256 px, with packaging on 512–1,024 px atlases.</p><div class="meta"><a class="ref" href="decisions.html#D-126">D-126</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Screens</h3><p>The handheld’s green screen is the main UI. Menus and the training computer look like late-90s corporate software.</p><div class="meta"><a class="ref" href="decisions.html#D-129">D-129</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Color comes later</h3><p>The gray box uses gray values only. Palettes are worked out as products are designed.</p><div class="meta"><a class="ref" href="decisions.html#D-098">D-098</a><a class="ref" href="decisions.html#D-067">D-067</a></div></article>
+    </div>
+    <div class="slots" data-section="style"></div>
+  </section>
+
+  <section class="sec" id="voices">
+    <div class="sec-head"><h2>Voices</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="figure">
+      <div class="voicebox" id="voicebox">
+        <div data-face class="blink" data-skin="#B9A6F2"></div>
+        <div class="vb-controls">
+          <p class="label">Rough sketch · type a line and play it</p>
+          <div class="vb-input">
+            <input type="text" value="Hi! Is my order ready yet?" aria-label="Line to babble" maxlength="140">
+            <button class="btn btn--accent vb-play" type="button">Play</button>
+          </div>
+          <div class="vb-row"><label class="label" for="vb-pitch">Pitch</label><input id="vb-pitch" type="range" min="110" max="620" value="300"></div>
+          <div class="vb-row"><span class="label">Presets</span>
+            <button class="btn vb-preset" type="button" data-pitch="140">Low</button>
+            <button class="btn vb-preset" type="button" data-pitch="300">Medium</button>
+            <button class="btn vb-preset" type="button" data-pitch="560">High</button>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Not the real voice system, just the idea: each letter is a pitched blip, and the mouth swaps frames on every syllable.</p>
+    </div></p>
+    </div>
+    <div class="grid">
+      <article class="fact"><h3>Babble, not actors</h3><p>Animal Crossing–style voices, tuned to fit each character. Each syllable switches the mouth frame.</p><div class="meta"><a class="ref" href="decisions.html#D-007">D-007</a><a class="ref" href="decisions.html#D-073">D-073</a><a class="ref" href="decisions.html#D-131">D-131</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="voices"></div>
+  </section>
+
+  <section class="sec" id="sound">
+    <div class="sec-head"><h2>Music and sound</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Elf Girls over the PA</h3><p>About 8 hours of existing music, processed to sound like the store’s speakers.</p><div class="meta"><a class="ref" href="decisions.html#D-070">D-070</a></div></article>
+      <article class="fact"><h3>Ads and announcements</h3><p>Parody ads, cheesy and annoying on purpose, repeated like real store radio. Store-wide PA calls.</p><div class="meta"><a class="ref" href="decisions.html#D-071">D-071</a></div></article>
+      <article class="fact"><h3>Walkie-talkie</h3><p>Your manager and coworkers call you with requests.</p><div class="meta"><a class="ref" href="decisions.html#D-072">D-072</a></div></article>
+    </div>
+    <p class="sub-h label">Signature sounds</p>
+    <div class="tags">
+      <span class="tag">Scanner beep, right item</span><span class="tag">Scanner buzz, wrong item</span><span class="tag">Handheld ping</span><span class="tag">Customer arrival alert</span>
+      <span class="tag">Walkie-talkie chirp</span><span class="tag">PA chime</span><span class="tag">Time clock punch</span><span class="tag">Cart rattle, heavier when full</span>
+      <span class="tag">Bag rustle</span><span class="tag">Price gun</span><span class="tag">Box cutter</span><span class="tag">Tape gun</span>
+      <span class="tag">Dock door</span><span class="tag">Microwave beep</span><span class="tag">Vending machine</span><span class="tag">Printer</span>
+    </div>
+    <div class="slots" data-section="sound"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

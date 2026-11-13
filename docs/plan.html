@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="plan">
+<main>
+
+  <section class="sec" id="milestones">
+    <div class="sec-head"><h2>Milestones</h2></div>
+    <p class="sec-lede">Each is passed by meeting its goal, not by a date. No separate vertical slice: we build the whole game.</p>
+    <ol class="miles">
+      <li class="done"><b>Concept</b><span>The idea and its hooks</span></li>
+      <li class="done"><b>Pre-production</b><span>Bible, decisions, floor plan</span></li>
+      <li class="now"><b>Prototype</b><span>The pick loop, playable in the gray box</span><em>Current</em></li>
+      <li><b>Production</b><span>Build the whole game</span></li>
+      <li><b>Alpha</b><span>Every feature in</span></li>
+      <li><b>Beta</b><span>All content in</span></li>
+      <li><b>Release candidate</b><span>Bug fixes only</span></li>
+      <li><b>Launch</b><span>Week One ships</span></li>
+    </ol>
+    <div class="refs"><a class="ref" href="decisions.html#D-139">D-139</a><a class="ref" href="decisions.html#D-078">D-078</a><a class="ref" href="decisions.html#D-102">D-102</a><span class="chip chip--proposed">Claude’s call</span></div>
+    <div class="slots" data-section="milestones"></div>
+  </section>
+
+  <section class="sec" id="tasks">
+    <div class="sec-head"><h2>Tasks</h2></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="sec" id="risks">
+    <div class="sec-head"><h2>Risks</h2></div>
+    <div class="grid">
+      <article class="card"><p class="src">Scope</p><h3>3,000 products and a whole store</h3><p>Product Forge makes products in batches, and most are background quality.</p></article>
+      <article class="card"><p class="src">Pacing</p><h3>Eight real hours</h3><p>Scripted events and the director give each shift rushes and quiet stretches. You can quit and resume any time.</p></article>
+      <article class="card"><p class="src">Performance</p><h3>Thousands of items and a full staff</h3><p>Instanced shelves, a data-only unseen store, and budgets counted on every build.</p></article>
+      <article class="card"><p class="src">Readability</p><h3>One item among thousands</h3><p>The clock tower, a centerpiece per area, and location codes make the store learnable.</p></article>
+    </div>
+    <div class="slots" data-section="risks"></div>
+  </section>
+
+  <section class="sec" id="working">
+    <div class="sec-head"><h2>How we work</h2></div>
+    <div class="grid">
+      <article class="fact"><h3>The bible is the source of truth</h3><p>A dark wiki in plain language, kept in the project as HTML and published as a private page.</p><div class="meta"><a class="ref" href="decisions.html#D-031">D-031</a><a class="ref" href="decisions.html#D-032">D-032</a></div></article>
+      <article class="fact"><h3>You edit, Claude applies</h3><p>Edit any block or leave a note on the published bible. Claude folds it into the files and republishes.</p><div class="meta"><a class="ref" href="decisions.html#D-079">D-079</a></div></article>
+      <article class="fact"><h3>Claude fills the gaps</h3><p>Claude decides what you have not. Every such call is marked “Claude’s call”, and you can overturn any of them.</p><div class="meta"><a class="ref" href="decisions.html#D-140">D-140</a></div></article>
+    </div>
+    <div class="slots" data-section="working"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

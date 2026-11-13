@@ -4,10 +4,10 @@ A browser game (three.js): drive-up order picking (Safeway Drive Up & Go) in a W
 
 ## The design bible is the source of truth
 
-`docs/` is a dark-theme HTML wiki. Open `docs/index.html` in a browser (works from `file://`).
+`docs/` is a dark-theme HTML wiki of 12 pages. Open `docs/index.html` in a browser (works from `file://`). The design pages are Game, Store, Toys, People & Story, Look & Sound, Tech & Pipeline and Plan; Reference holds techniques, glossaries and the props checklist.
 
 - `docs/data/manifest.js`: the pages, their sidebar groups and colors. Update `updated` when the bible changes.
-- `docs/data/decisions.js`: every decision (D-###). Append only. To change one, add a new decision with `replaces: 'D-###'`; the old one shows as replaced and stops counting.
+- `docs/data/decisions.js`: every decision (D-###). Append only. To change one, add a new decision with `replaces: 'D-###'`; the old one shows as replaced and stops counting. `by: 'Claude'` marks a call Claude made for the developer (D-140); it shows as "Claude's call" and the developer can overturn it.
 - `docs/data/questions.js`: open questions (Q-###). Each is placed by `page` + `section` into a `<div class="slots" data-section="...">` on that page, and all of them show on `questions.html`. `fp: true` marks questions the floor plan depends on; `proposal` holds Claude's suggested answer awaiting a yes or no.
 - `docs/data/backlog.js`: task board. `docs/data/craft.js`: Craft Reference (ideas, not decisions).
 - Pages hold decided content as HTML (`.fact` cards citing `decisions.html#D-###`). The sidebar, page headers and lists render from the data files via `docs/assets/bible.js`; styles are in `docs/assets/bible.css`.
@@ -24,15 +24,16 @@ Comments sent to Claude also reach the session: act on them the same way and res
 ## Working rules
 
 - Plain, clear language. No themed jargon in labels or navigation.
-- Never fill the bible with undecided content. Undecided things are open questions; suggestions are marked Proposed.
+- When something the work needs is undecided, Claude decides it, records it as a decision with `by: 'Claude'`, and cites it on the page. Things that can wait stay open questions.
+- Say each thing once, on the page it belongs to. Other pages link to it.
 - When a question is answered: remove it from `questions.js`, add the decision to `decisions.js`, then fill in the page.
 - Keep page text short and scannable.
 
 ## Order of work
 
-1. Gray-box the store with grayscale cubes and walk it (done: first pass).
-2. Draw the floor plan from what works in the gray box.
-3. Keep answering the open questions alongside.
+1. Gray-box the store with grayscale cubes and walk it (done).
+2. The gray box layout is the floor plan (D-111); the Store page has a plan drawn from the layout zones; redraw it when the layout changes.
+3. Next: add the fridge and freezer aisle, canopy and clock tower to the gray box, then prototype the pick loop.
 
 ## Gray box (game/)
 

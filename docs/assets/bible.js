@@ -76,17 +76,16 @@
     $('#stats').innerHTML = [
       [active.length, 'Decisions in effect', 'decisions.html'],
       [questions.length, 'Open questions', 'questions.html'],
-      [blocking.length, 'Blocking', 'questions.html#blocking'],
-      [fp.length, 'Needed for the floor plan', 'questions.html#fp'],
+      [active.filter((d) => d.by).length, 'Claude’s calls to review', 'decisions.html#claude'],
     ].map(([n, l, href]) => `<a class="stat" href="${href}"><b>${n}</b><span>${l}</span></a>`).join('');
 
     const steps = (B.backlog || []).filter((t) => t.status === 'doing' || t.status === 'next');
     $('#steps').innerHTML = steps.map((t) => `<li class="${t.status === 'doing' ? 'is-doing' : ''}">${esc(t.title)}<small>${t.status === 'doing' ? 'Now' : 'Next'}</small></li>`).join('');
 
-    $('#blocking').innerHTML = `<ul class="q-list">${blocking.map((q) => qItem(q, true)).join('')}</ul>`;
+    if ($('#blocking')) $('#blocking').innerHTML = blocking.length ? `<ul class="q-list">${blocking.map((q) => qItem(q, true)).join('')}</ul>` : '<p class="sec-lede">Nothing is blocking.</p>';
 
     $('#page-table').innerHTML = `<thead><tr><th>Page</th><th>Covers</th><th>Decided</th><th>Open</th></tr></thead><tbody>${pages
-      .filter((p) => !['index', 'questions', 'decisions', 'craft'].includes(p.id))
+      .filter((p) => !['index', 'questions', 'decisions', 'craft', 'changes'].includes(p.id))
       .map((p) => { const c = counts(p.id); return `<tr style="${accent(p)}"><td><a class="pg" href="${p.file}">${esc(p.title)}</a></td><td>${esc(p.blurb)}</td><td class="num">${c.decided}<span class="mini-meter"><i style="--p:${pct(c)}%"></i></span></td><td class="num">${c.open}</td></tr>`; })
       .join('')}</tbody>`;
   }
@@ -96,6 +95,7 @@
     const root = $('#all-questions');
     if (!root) return;
     const withQs = pages.filter((p) => questions.some((q) => q.page === p.id));
+    if (!questions.length) { root.innerHTML = '<p class="sec-lede">No open questions. Everything is decided; calls Claude made for you are marked in the <a href="decisions.html#claude">Decision Log</a>.</p>'; if ($('#q-filters')) $('#q-filters').innerHTML = ''; return; }
     root.innerHTML = withQs.map((p) => {
       const list = questions.filter((q) => q.page === p.id).sort(byPriority);
       return `<section class="sec q-group" id="q-${p.id}" style="${accent(p)}"><h2><a href="${p.file}">${esc(p.title)}</a><span data-count>${list.length}</span></h2><ul class="q-list">${list.map((q) => qItem(q)).join('')}</ul></section>`;
@@ -156,18 +156,21 @@
       const p = pageById(d.page);
       const by = replacedBy.get(d.id);
       const note = by ? `<small class="replaced-note">Replaced by <a href="#${by}">${by}</a></small>` : d.replaces ? `<small class="replaces-note">Replaces <a href="#${d.replaces}">${d.replaces}</a></small>` : '';
-      return `<tr id="${d.id}" data-page="${d.page}" class="${by ? 'is-replaced' : ''}" style="${accent(p)}"><td class="id">${d.id}</td><td><span class="d-title">${esc(d.title)}</span>${d.detail ? `<small>${esc(d.detail)}</small>` : ''}${note}</td><td><a class="pg" href="${p.file}">${esc(p.title)}</a></td><td class="num">${esc(d.date)}</td></tr>`;
+      return `<tr id="${d.id}" data-page="${d.page}"${d.by ? ' data-by' : ''} class="${by ? 'is-replaced' : ''}" style="${accent(p)}"><td class="id">${d.id}</td><td><span class="d-title">${esc(d.title)}</span>${d.by ? ' <span class="chip chip--proposed">Claude’s call</span>' : ''}${d.detail ? `<small>${esc(d.detail)}</small>` : ''}${note}</td><td><a class="pg" href="${p.file}">${esc(p.title)}</a></td><td class="num">${esc(d.date)}</td></tr>`;
     }).join('');
     const used = pages.filter((p) => decisions.some((d) => d.page === p.id));
     const filters = $('#d-filters');
     filters.innerHTML = [`<button type="button" class="filter" data-f="all" aria-pressed="true">All <span>${decisions.length}</span></button>`]
+      .concat([`<button type="button" class="filter" data-f="claude" aria-pressed="false">Claude’s calls <span>${decisions.filter((d) => d.by).length}</span></button>`])
       .concat(used.map((p) => `<button type="button" class="filter" data-f="${p.id}" data-color style="${accent(p)}" aria-pressed="false">${esc(p.title)} <span>${decisions.filter((d) => d.page === p.id).length}</span></button>`)).join('');
     filters.addEventListener('click', (e) => {
       const b = e.target.closest('.filter');
       if (!b) return;
       $$('.filter', filters).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      $$('tr', body).forEach((tr) => { tr.hidden = b.dataset.f !== 'all' && tr.dataset.page !== b.dataset.f; });
+      const f = b.dataset.f;
+      $$('tr', body).forEach((tr) => { tr.hidden = f === 'claude' ? !tr.hasAttribute('data-by') : f !== 'all' && tr.dataset.page !== f; });
     });
+    if (location.hash === '#claude') $('[data-f="claude"]', filters).click();
   }
 
   /* ---------- Task board ---------- */

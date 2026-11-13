@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech & Pipeline · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="build">
+<main>
+
+  <section class="sec" id="foundations">
+    <div class="sec-head"><h2>Foundations</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>A web game</h3><p>Plain JavaScript on three.js, bundled with Vite, on the latest stable versions. It runs in any modern browser, and agents can check it by loading a URL.</p><div class="meta"><a class="ref" href="decisions.html#D-099">D-099</a><a class="ref" href="decisions.html#D-100">D-100</a></div></article>
+      <article class="fact"><h3>WebGPU first</h3><p>Falls back to WebGL 2 on its own.</p><div class="meta"><a class="ref" href="decisions.html#D-104">D-104</a></div></article>
+      <article class="fact"><h3>Layered code</h3><p>World data, rendering, game rules, input and UI are separate layers of small files. The world and game layers do not depend on the renderer.</p><div class="meta"><a class="ref" href="decisions.html#D-105">D-105</a><a class="ref" href="decisions.html#D-103">D-103</a></div></article>
+      <article class="fact"><h3>Web and Steam</h3><p>One game: a web build for demos, and the same build in a desktop shell for Steam.</p><div class="meta"><a class="ref" href="decisions.html#D-138">D-138</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Autosave</h3><p>After every order, on pause and on quit, as versioned JSON.</p><div class="meta"><a class="ref" href="decisions.html#D-044">D-044</a><a class="ref" href="decisions.html#D-133">D-133</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="foundations"></div>
+  </section>
+
+  <section class="sec" id="performance">
+    <div class="sec-head"><h2>Performance</h2><span class="chip chip--agreed">Decided</span></div>
+    <table class="table">
+      <thead><tr><th>Budget</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Frame rate</td><td>60 fps, with headroom for several hundred uncapped on the M2 development Mac</td></tr>
+        <tr><td>Minimum hardware</td><td>M1 MacBook Air</td></tr>
+        <tr><td>Draw calls per frame</td><td>Up to 300</td></tr>
+        <tr><td>Triangles per frame</td><td>Up to 1.5 million</td></tr>
+        <tr><td>Our own code per frame</td><td>Under 4 ms</td></tr>
+        <tr><td>Texture memory</td><td>Under 512 MB</td></tr>
+        <tr><td>People simulated</td><td>50–100 staff, plus customers</td></tr>
+      </tbody>
+    </table>
+    <div class="refs"><a class="ref" href="decisions.html#D-135">D-135</a><a class="ref" href="decisions.html#D-076">D-076</a><span class="chip chip--proposed">Claude’s call</span></div>
+    <div class="grid">
+      <article class="fact"><h3>How the store is drawn</h3><p>Shelf stock is instanced: one mesh per package type, with the packaging art picked per item. A real, grabbable object appears only when you target an item. Chunks out of view are skipped.</p><div class="meta"><a class="ref" href="decisions.html#D-134">D-134</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>How faces are drawn</h3><p>Eye and mouth frame numbers shift the UVs on a face texture in a shader. No rigging.</p><div class="meta"><a class="ref" href="decisions.html#D-134">D-134</a><a class="ref" href="decisions.html#D-006">D-006</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>The unseen store</h3><p>Everyone is lightweight data on a slow tick. Only people near you get bodies, animation and pathfinding.</p><div class="meta"><a class="ref" href="decisions.html#D-132">D-132</a><a class="ref" href="decisions.html#D-077">D-077</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="performance"></div>
+  </section>
+
+  <section class="sec" id="data">
+    <div class="sec-head"><h2>Data and naming</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Data formats</h3><p>Layout as small JSON files. Products and orders as CSV. Characters and scripted events as JSON.</p><div class="meta"><a class="ref" href="decisions.html#D-133">D-133</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Naming</h3><p><code>kebab-case</code> code files, <code>snake_case</code> data files and fields, <code>camelCase</code> variables, <code>PascalCase</code> classes. Product IDs look like <code>AF-0001</code>.</p><div class="meta"><a class="ref" href="decisions.html#D-137">D-137</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="data"></div>
+  </section>
+
+  <section class="sec" id="pipeline">
+    <div class="sec-head"><h2>Asset pipelines</h2><span class="chip chip--agreed">Decided</span></div>
+    <p class="sub-h label">Products</p>
+    <ol class="flow" style="--n:5">
+      <li><b>Catalog entry</b><span>Name, brand, price, package type</span></li>
+      <li><b>Packaging art</b><span>GPT Image</span></li>
+      <li><b>Model and UVs</b><span>Blender</span></li>
+      <li><b>Import</b><span>glTF into the game</span></li>
+      <li><b>On the shelf</b><span>Placed by the layout</span></li>
+    </ol>
+    <p class="sub-h label">Characters</p>
+    <ol class="flow" style="--n:4">
+      <li><b>A-pose and UV art</b><span>The developer, with GPT Image</span></li>
+      <li><b>Model and fit</b><span>Claude, in Blender</span></li>
+      <li><b>Face frames</b><span>Six eyes, six mouths</span></li>
+      <li><b>Import</b><span>glTF into the game</span></li>
+    </ol>
+    <div class="refs" style="margin-top:16px"><a class="ref" href="decisions.html#D-029">D-029</a><a class="ref" href="decisions.html#D-069">D-069</a><a class="ref" href="decisions.html#D-130">D-130</a><span class="chip chip--proposed">Claude’s call</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Every prop gets modeled</h3><p>Time clock, scanners, printers, sticky notes and the rest. The list is on <a href="craft.html#props">Reference</a>.</p><div class="meta"><a class="ref" href="decisions.html#D-074">D-074</a></div></article>
+    </div>
+    <div class="slots" data-section="pipeline"></div>
+  </section>
+
+  <section class="sec" id="tools">
+    <div class="sec-head"><h2>Tools</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Product Forge, first</h3><p>The product database, the packaging generator and the product tracker in one. Everything else reads from it.</p><div class="meta"><a class="ref" href="decisions.html#D-136">D-136</a><a class="ref" href="decisions.html#D-030">D-030</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>Then</h3><p>An order generator for tuning quotas, and a face and voice previewer.</p><div class="meta"><a class="ref" href="decisions.html#D-136">D-136</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>No floor plan editor</h3><p>The layout files, the gray box and <code>npm run check</code> already do that job.</p><div class="meta"><a class="ref" href="decisions.html#D-136">D-136</a><a class="ref" href="decisions.html#D-111">D-111</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="tools"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>

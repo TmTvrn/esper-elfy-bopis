@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game · BOPIS Design Bible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/bible.css">
+</head>
+<body data-page="game">
+<main>
+
+  <section class="sec" id="pitch">
+    <div class="sec-head"><h2>Pitch</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Logline</h3><p>Survive your first week picking curbside orders in a gigantic 1990s toy store in the mountains, before the clock, the customers or your manager get you fired.</p><div class="meta"><a class="ref" href="decisions.html#D-082">D-082</a></div></article>
+      <article class="fact"><h3>BOPIS: Toy Shopper — Week One</h3><p>BOPIS means Buy Online, Pick up In Store. Week One is the first episode: complete on its own, ending on a cliffhanger.</p><div class="meta"><a class="ref" href="decisions.html#D-001">D-001</a><a class="ref" href="decisions.html#D-080">D-080</a><a class="ref" href="decisions.html#D-023">D-023</a></div></article>
+      <article class="fact"><h3>The fantasy</h3><p>A real drive-up picking job, with its quotas and its clock, inside a Willy Wonka–like Toys R Us. You always shop for other people, never for yourself.</p><div class="meta"><a class="ref" href="decisions.html#D-002">D-002</a><a class="ref" href="decisions.html#D-003">D-003</a></div></article>
+      <article class="fact"><h3>Who it’s for</h3><p>Young players who have never had a job. Adults who remember Toys R Us. Retail workers who will recognize it. Not cozy: closer to a fast truck sim.</p><div class="meta"><a class="ref" href="decisions.html#D-037">D-037</a></div></article>
+      <article class="fact"><h3>Comparable games</h3><p>Mega Man Legends (the look), Shenmue (a real-time 90s routine), Papers, Please (job pressure), Supermarket Simulator (the audience), Euro Truck Simulator 2 (the simulation).</p><div class="meta"><a class="ref" href="decisions.html#D-083">D-083</a></div></article>
+      <article class="fact"><h3>Web and Steam</h3><p>A web build for demos and playtests. A Steam build for launch, Apple Silicon Macs first.</p><div class="meta"><a class="ref" href="decisions.html#D-138">D-138</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+    </div>
+    <div class="slots" data-section="pitch"></div>
+  </section>
+
+  <section class="sec" id="pillars">
+    <div class="sec-head"><h2>Pillars</h2><span class="chip chip--agreed">Decided</span></div>
+    <p class="sec-lede">Every feature serves at least one. An idea that serves none gets cut.</p>
+    <div class="pillar-row">
+      <div class="pillar"><i>1</i><b>Wonder and nostalgia</b><span>Toys R Us and Disneyland. The store should take your breath away.</span></div>
+      <div class="pillar"><i>2</i><b>The clock never stops</b><span>Time and management bear down on every order.</span></div>
+      <div class="pillar"><i>3</i><b>A living store</b><span>The store runs as a simulation, with a scripted week on top.</span></div>
+      <div class="pillar"><i>4</i><b>Know the store</b><span>You get faster only by learning where everything is.</span></div>
+    </div>
+    <div class="refs"><a class="ref" href="decisions.html#D-036">D-036</a><a class="ref" href="decisions.html#D-081">D-081</a></div>
+    <div class="slots" data-section="pillars"></div>
+  </section>
+
+  <section class="sec" id="loop">
+    <div class="sec-head"><h2>Core loop</h2><span class="chip chip--agreed">Decided</span></div>
+    <ol class="flow" style="--n:6">
+      <li><b>Receive</b><span>An order arrives on the handheld</span></li>
+      <li><b>Find</b><span>Search a huge, crowded store</span></li>
+      <li><b>Grab and scan</b><span>With the corded scanner</span></li>
+      <li><b>Bag</b><span>While holding the handheld</span></li>
+      <li><b>Stage</b><span>Scan it into the right spot</span></li>
+      <li><b>Hand off</b><span>Bring it to the customer’s car</span></li>
+    </ol>
+    <p class="sub-h label">What gets in the way</p>
+    <div class="tags">
+      <span class="tag tag--warn"><i>!</i>Out of stock</span>
+      <span class="tag tag--warn"><i>!</i>Extra stock is in the stockroom</span>
+      <span class="tag tag--warn"><i>!</i>Item in the wrong place</span>
+      <span class="tag tag--warn"><i>!</i>Wrong or damaged item</span>
+      <span class="tag tag--warn"><i>!</i>Substitution rejected</span>
+      <span class="tag tag--warn"><i>!</i>Shoppers in the way</span>
+      <span class="tag tag--warn"><i>!</i>A cart that gets heavier</span>
+      <span class="tag tag--warn"><i>!</i>A call on the walkie-talkie</span>
+    </div>
+    <div class="refs"><a class="ref" href="decisions.html#D-026">D-026</a><a class="ref" href="decisions.html#D-027">D-027</a><a class="ref" href="decisions.html#D-028">D-028</a><a class="ref" href="decisions.html#D-045">D-045</a><a class="ref" href="decisions.html#D-072">D-072</a></div>
+    <div class="slots" data-section="loop"></div>
+  </section>
+
+  <section class="sec" id="device">
+    <div class="sec-head"><h2>The handheld and scanner</h2><span class="chip chip--agreed">Decided</span></div>
+    <figure class="figure">
+      <svg class="device-svg" viewBox="0 0 680 360" role="img" aria-label="A chunky handheld with a green screen, joined by a coiled cord to a pistol-grip scanner reading a toy box.">
+        <defs>
+          <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(0,0,0,.3)"/></pattern>
+          <radialGradient id="phosphor" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#114A2C"/><stop offset="1" stop-color="#05170D"/></radialGradient>
+        </defs>
+        <text class="lbl" x="24" y="22">Handheld</text>
+        <text class="lbl" x="470" y="104">Scanner</text>
+        <text class="lbl" x="24" y="330">Coiled cord</text>
+
+        <path class="coil" data-coil="238,266 400,372 578,300" data-loops="17" data-r="9"/>
+
+        <rect x="24" y="36" width="230" height="236" rx="24" fill="#2E3138" stroke="#0A0A0C" stroke-width="3"/>
+        <rect x="36" y="48" width="206" height="212" rx="16" fill="#3A3E46"/>
+        <rect x="60" y="230" width="120" height="6" rx="3" fill="#2A2D33"/>
+        <rect x="60" y="242" width="120" height="6" rx="3" fill="#2A2D33"/>
+        <rect x="48" y="60" width="152" height="152" rx="12" fill="#17181C"/>
+        <g class="crt">
+          <rect x="56" y="68" width="136" height="136" rx="8" fill="url(#phosphor)"/>
+          <g class="crt-glow">
+            <text class="crt-text" x="66" y="93">ORDER 0417</text>
+            <text class="crt-text" x="66" y="115">ITEMS    6</text>
+            <text class="crt-text" x="66" y="137">PICK   1/6</text>
+            <text class="crt-text" x="66" y="159">AISLE   --</text>
+            <text class="crt-text" x="66" y="181">DUE  14:30</text>
+            <rect class="cursor" x="66" y="187" width="9" height="11" fill="#6DFFA0"/>
+          </g>
+          <rect x="56" y="68" width="136" height="136" rx="8" fill="url(#scanlines)"/>
+        </g>
+        <circle cx="224" cy="86" r="11" fill="#E0392E" stroke="#0A0A0C" stroke-width="2.5"/>
+        <circle cx="224" cy="120" r="9" fill="#F5B700" stroke="#0A0A0C" stroke-width="2.5"/>
+        <circle cx="224" cy="150" r="9" fill="#5E6470" stroke="#0A0A0C" stroke-width="2.5"/>
+        <rect x="212" y="176" width="24" height="34" rx="6" fill="#23252A"/>
+        <rect x="228" y="258" width="20" height="14" rx="3" fill="#0A0A0C"/>
+
+        <rect x="318" y="58" width="104" height="132" rx="6" fill="#7B45DB" stroke="#0A0A0C" stroke-width="3"/>
+        <rect x="330" y="72" width="80" height="54" rx="27" fill="#FFFFFF" opacity=".92"/>
+        <circle cx="370" cy="99" r="16" fill="#F5B700" stroke="#0A0A0C" stroke-width="2.5"/>
+        <circle cx="365" cy="95" r="3" fill="#0A0A0C"/><circle cx="376" cy="95" r="3" fill="#0A0A0C"/>
+        <rect x="330" y="138" width="56" height="10" rx="3" fill="#FFFFFF" opacity=".85"/>
+        <rect x="330" y="154" width="38" height="7" rx="3" fill="#FFFFFF" opacity=".55"/>
+        <rect x="394" y="144" width="24" height="38" fill="#FFFFFF"/>
+        <path d="M397 148v30M400 148v30M404 148v30M406 148v30M410 148v30M413 148v30" stroke="#0A0A0C" stroke-width="1.6"/>
+
+        <polygon class="laser" points="420,150 420,178 462,162 462,150" fill="#FF2E2E" opacity=".75"/>
+        <circle class="beep" cx="408" cy="163" r="20" fill="none" stroke="#FF2E2E" stroke-width="3"/>
+        <text class="beep-text" x="430" y="134">BEEP</text>
+
+        <rect x="468" y="124" width="172" height="62" rx="20" fill="#2E3138" stroke="#0A0A0C" stroke-width="3"/>
+        <rect x="460" y="136" width="16" height="38" rx="4" fill="#B3121B" stroke="#0A0A0C" stroke-width="2.5"/>
+        <circle cx="616" cy="146" r="5" fill="#6DFFA0"/>
+        <path d="M560 184 L614 184 L594 292 Q590 304 576 302 L552 298 Q540 294 543 282 Z" fill="#3A3E46" stroke="#0A0A0C" stroke-width="3"/>
+        <path d="M552 190 Q538 210 550 228 L560 220 Q553 206 562 192Z" fill="#F5B700" stroke="#0A0A0C" stroke-width="2.5"/>
+        <rect x="568" y="294" width="18" height="10" rx="3" fill="#0A0A0C"/>
+      </svg>
+      <figcaption>One hand holds the handheld. The other grabs, bags, stages and scans. Juggling the two is the tension. Clip either one to your belt to free a hand. The green screen shows your orders, pick list, location codes and pings. <a class="ref" href="decisions.html#D-017">D-017</a><a class="ref" href="decisions.html#D-089">D-089</a><a class="ref" href="decisions.html#D-129">D-129</a><span class="chip chip--proposed">Claude’s call</span></figcaption>
+    </figure>
+    <div class="slots" data-section="device"></div>
+  </section>
+
+  <section class="sec" id="shifts">
+    <div class="sec-head"><h2>Shifts</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>Real-time shifts</h3><p>4, 6 or 8 real hours, about 30 across the week. Quit and resume any time. The schedule is on <a href="people.html#week">People &amp; Story</a>.</p><div class="meta"><a class="ref" href="decisions.html#D-041">D-041</a></div></article>
+      <article class="fact"><h3>Day 1</h3><p>Corporate training on a work computer, then you shadow a coworker for 2–3 orders, then you work alone.</p><div class="meta"><a class="ref" href="decisions.html#D-040">D-040</a></div></article>
+      <article class="fact"><h3>Breaks</h3><p>Read the product catalog on the break room computer, play the arcade kiosk, or wander and chat. Scanning a product for the first time adds it to the catalog.</p><div class="meta"><a class="ref" href="decisions.html#D-020">D-020</a><a class="ref" href="decisions.html#D-021">D-021</a><a class="ref" href="decisions.html#D-042">D-042</a></div></article>
+      <article class="fact"><h3>Autosave</h3><p>After every order, on pause and on quit. Quitting mid-order saves exactly where you are.</p><div class="meta"><a class="ref" href="decisions.html#D-044">D-044</a></div></article>
+    </div>
+    <div class="slots" data-section="shifts"></div>
+  </section>
+
+  <section class="sec" id="pressure">
+    <div class="sec-head"><h2>Pressure</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>The quota</h3><p>Real pickup metrics: items per hour, pick accuracy, orders staged on time, curbside wait, attendance. Each order’s target time comes from simulating a perfect run.</p><div class="meta"><a class="ref" href="decisions.html#D-084">D-084</a></div></article>
+      <article class="fact"><h3>Warnings, then fired</h3><p>Verbal, written, final, fired. Strikes come from lateness, missed quota and complaints. A clean shift earns some slack back. Fired is game over.</p><div class="meta"><a class="ref" href="decisions.html#D-085">D-085</a><a class="ref" href="decisions.html#D-022">D-022</a></div></article>
+      <article class="fact"><h3>Wages and bills</h3><p>An hourly wage on a weekly pay stub covers rent, food, utilities, gas, insurance and phone. You need the money.</p><div class="meta"><a class="ref" href="decisions.html#D-086">D-086</a><a class="ref" href="decisions.html#D-062">D-062</a></div></article>
+    </div>
+    <div class="slots" data-section="pressure"></div>
+  </section>
+
+  <section class="sec" id="living-store">
+    <div class="sec-head"><h2>A living store</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>The whole operation</h3><p>Trucks get unloaded, 2–4 stockers per department work the day, cleaners come at night. It keeps running when you can’t see it.</p><div class="meta"><a class="ref" href="decisions.html#D-025">D-025</a><a class="ref" href="decisions.html#D-077">D-077</a></div></article>
+      <article class="fact"><h3>A scripted week</h3><p>The week’s events are scripted. A director adds variety, and rushes follow real-world patterns.</p><div class="meta"><a class="ref" href="decisions.html#D-046">D-046</a></div></article>
+      <article class="fact"><h3>Real inventory</h3><p>Stock counts are tracked. Extra stock is in the stockroom, and you go find it.</p><div class="meta"><a class="ref" href="decisions.html#D-026">D-026</a></div></article>
+      <article class="fact"><h3>Customer problems</h3><p>Complaints about lateness, wrong or damaged items, and substitutions they don’t like. Customers check in from their phones when they arrive.</p><div class="meta"><a class="ref" href="decisions.html#D-027">D-027</a><a class="ref" href="decisions.html#D-045">D-045</a></div></article>
+      <article class="fact"><h3>Learning is the progression</h3><p>Nothing unlocks. You get faster because you know the store. On the last two days, new products and end caps throw off what you memorized.</p><div class="meta"><a class="ref" href="decisions.html#D-019">D-019</a><a class="ref" href="decisions.html#D-043">D-043</a></div></article>
+    </div>
+    <div class="slots" data-section="living-store"></div>
+  </section>
+
+  <section class="sec" id="controls">
+    <div class="sec-head"><h2>Controls</h2><span class="chip chip--agreed">Decided</span></div>
+    <div class="grid">
+      <article class="fact"><h3>First person</h3><p>Mouse and keyboard first, with few buttons. Gamepad later.</p><div class="meta"><a class="ref" href="decisions.html#D-038">D-038</a><a class="ref" href="decisions.html#D-039">D-039</a></div></article>
+      <article class="fact"><h3>Key bindings</h3><p>Mouse to look, WASD or arrows to move. Left click scans, right click raises the handheld, E grabs, bags and pushes the cart, Esc pauses. Remappable.</p><div class="meta"><a class="ref" href="decisions.html#D-087">D-087</a></div></article>
+      <article class="fact"><h3>Almost nothing on screen</h3><p>A center dot and context prompts. No minimap, no arrows. Everything else is on the handheld.</p><div class="meta"><a class="ref" href="decisions.html#D-129">D-129</a><span class="chip chip--proposed">Claude’s call</span></div></article>
+      <article class="fact"><h3>One way to play</h3><p>No difficulty or accessibility options. Other modes may come later.</p><div class="meta"><a class="ref" href="decisions.html#D-088">D-088</a></div></article>
+    </div>
+    <div class="slots" data-section="controls"></div>
+  </section>
+
+</main>
+<script src="data/manifest.js"></script>
+<script src="data/decisions.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/backlog.js"></script>
+<script src="data/craft.js"></script>
+<script src="assets/bible.js"></script>
+</body>
+</html>
