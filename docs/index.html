@@ -3,54 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOPIS Design Bible</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/bible.css">
+<title>Game · Esper Elfy BOPIS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
 </head>
-<body data-page="index">
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcf59" d="M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0"/><circle cx="26" cy="5" r="3" fill="#fa7465"/></svg> Esper Elfy <span>/ BOPIS</span></a>
+  <nav aria-label="Design guide">
+    <a href="index.html" aria-current="page">Game</a>
+    <a href="art.html">Art direction</a>
+    <a href="production.html">Production</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
 <main>
-
-  <div class="hero">
-    <p class="label">Design bible · Pre-production</p>
+<div class="cover">
+  <div>
+    <p class="eyebrow">Esper Elfy &nbsp; / &nbsp; Week one</p>
     <h1 class="wordmark" aria-label="BOPIS"><span style="--c:var(--c-red);--i:0">B</span><span style="--c:var(--c-yellow);--i:1">O</span><span style="--c:var(--c-green);--i:2">P</span><span style="--c:var(--c-blue);--i:3">I</span><span style="--c:var(--c-magenta);--i:4">S</span></h1>
-    <p class="lede">A first-person job sim about picking drive-up orders in a huge 1990s toy store in the mountains. Shifts run in real time. Run late too often and you get fired.</p>
-    <div class="stats" id="stats"></div>
+    <p class="lead">The shopping spree is someone else’s. You’re Elfy, picking drive-up orders in a toy store worth getting lost in.</p>
+    <p>First-person job sim. Learn the shortcuts, beat the pickup clock and come back on break to see what that singing box does.</p>
   </div>
-
-  <section class="sec" id="next-steps">
-    <div class="sec-head"><h2>Next steps</h2></div>
-    <ol class="steps" id="steps"></ol>
-  </section>
-
-  <section class="sec" id="blocking-questions">
-    <div class="sec-head"><h2>Blocking questions</h2><a class="chip chip--open" href="questions.html">All open questions</a></div>
-    <p class="sec-lede">Other work waits on these.</p>
-    <div id="blocking"></div>
-  </section>
-
-  <section class="sec" id="pages">
-    <div class="sec-head"><h2>Pages</h2></div>
-    <table class="table table--stack" id="page-table"></table>
-  </section>
-
-  <section class="sec" id="how-to-read">
-    <div class="sec-head"><h2>How to read this bible</h2></div>
-    <div class="legend">
-      <div><span class="chip chip--agreed">Decided</span><p>Agreed. Logged with a number and date in the Decision Log.</p></div>
-      <div><span class="chip chip--open">Open</span><p>Not decided yet. Every open question is also listed on the Open Questions page.</p></div>
-      <div><span class="chip chip--proposed">Proposed</span><p>A suggestion waiting for a yes or no.</p></div>
-      <div><span class="chip chip--ref">Reference</span><p>Techniques and principles to draw on. Never a decision by itself.</p></div>
+  <figure class="shelf">
+    <input type="checkbox" id="last">
+    <div class="scene">
+      <img src="display.svg" alt="An oversized musical creature crowns a display. The curl of its horn repeats on the boxes.">
+      <img class="last" src="pack.svg" alt="One Ollo box remains in the center bay.">
     </div>
-  </section>
+    <figcaption>
+      <label for="last">Shopper buys last ◆ box</label>
+      <span class="stock">1 left</span><span class="empty">Check surplus</span>
+    </figcaption>
+  </figure>
+</div>
 
+<section>
+  <p class="eyebrow">The job</p>
+  <ol class="steps">
+    <li><h2>Read the order</h2>Find the landmark, then the shelf code. Clip the handheld or scanner to your belt to free a hand.</li>
+    <li><h2>Beat the crowd</h2>A shopper eyes the last box. Get there first or check surplus in back. Stock changes even off camera.</li>
+    <li><h2>Stage the bags</h2>Scan the right variant. A full cart gets harder to push. Match the bags to the order and scan the staging slot.</li>
+    <li><h2>Make the handoff</h2>Check-in starts the curbside clock. Bring the right order to the right bay. Speed only counts alongside accuracy.</li>
+  </ol>
+</section>
+
+<section class="split">
+  <div>
+    <p class="eyebrow">The realm</p>
+    <h2>Elfy alone looks human.</h2>
+    <p>Leave how she got here unexplained. Invent the shoppers, the animatronic band, the store mascot and every toy line. A creature’s body should tell us how it plays. Ollo sings through a flower horn. It’s a study, and the mascot is still open.</p>
+  </div>
+  <div>
+    <p class="eyebrow">Proposed first playtest</p>
+    <h2>One order, two outcomes.</h2>
+    <p>Run the same order twice. Let the shopper win once. Can the player spot the empty slot, find reserve stock and make pickup? Turn off the clock. Do they choose to linger?</p>
+    <a href="art.html">See the color and shelf tests →</a>
+  </div>
+</section>
+
+<details>
+  <summary>Week one &amp; progression</summary>
+  <p>Keep the rush of <em>Supermarket Sweep</em> and the responsibility of a truck sim. Shadow a coworker for two or three orders, then go solo. Hold the routes steady across five shifts. Introduce new stock and endcaps on the last two. Save mid-order, on pause and on quit.</p>
+  <p>First scans fill an employee catalog. Read it at the break-room terminal, talk to coworkers or visit the arcade. Discoveries should make the next shift easier.</p>
+  <p>Compare each order against an ideal route. Track picks per hour, accuracy, staging, curb wait and attendance. Clean shifts earn leeway. Repeated misses escalate from verbal to written to final warning, then firing.</p>
+</details>
+<details id="later">
+  <summary>Open decisions &amp; deferred ideas</summary>
+  <p><b>Before rebuilding the store</b> &nbsp; Walk a loaded cart past another shopper. Check sightlines, turning room and the staff shortcut between surplus and staging. Then settle the plan, shelf dimensions, aisle codes and pickup bays. The existing 27 departments are placeholders.</p>
+  <p><b>After the route works</b> &nbsp; Revisit the old 4 / 6 / 8 real-hour schedule, staffing, substitutions when surplus runs out, restock frequency and fair time targets. Test saves and fatigue first.</p>
+  <p><b>After the world feels distinct</b> &nbsp; Choose the mascot, musicians, landmarks and history. A beloved shop under pressure from new pickup quotas could drive the story. Leave the ending open.</p>
+  <p><b>Release</b> &nbsp; Steam first. Plan a CC0 release of eligible work with a separate rights review. Revisit a Roblox version only after measuring the game on target hardware. <a href="production.html#assets">Asset checks</a></p>
+</details>
+<details>
+  <summary>What runs today</summary>
+  <p>The Three.js walkthrough has movement, collision, area names, a stopwatch and an overhead view. Picking, shopper purchases, surplus and handoff are design targets. <a href="production.html#performance">Prototype measurements</a></p>
+</details>
 </main>
-<script src="data/manifest.js"></script>
-<script src="data/decisions.js"></script>
-<script src="data/questions.js"></script>
-<script src="data/backlog.js"></script>
-<script src="data/craft.js"></script>
-<script src="assets/bible.js"></script>
+<footer>Esper Elfy BOPIS · Design guide <time datetime="2026-12-14">14 Dec 2026</time></footer>
+
 </body>
 </html>

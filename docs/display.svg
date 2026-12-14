@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 356">
+<title>Horn display and the empty stock card</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#403773"/><stop offset="1" stop-color="#1c1938"/></linearGradient>
+  <linearGradient id="body" x2=".32" y2="1"><stop stop-color="#75edca"/><stop offset=".55" stop-color="#25b1a8"/><stop offset="1" stop-color="#0d7387"/></linearGradient>
+  <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffd462"/><stop offset="1" stop-color="#f57241"/></linearGradient>
+  <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.15" fill="#fff0ce" opacity=".13"/></pattern>
+  <pattern id="keys" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="28" height="30" rx="3" fill="#ffe8ba"/><path d="M24 0h10v16H24z" fill="#39254b"/></pattern>
+  <path id="star" d="M0-18Q2-2 15 0Q2 2 0 18Q-2 2-15 0Q-2-2 0-18" fill="#fff4b5"/>
+  <g id="eye"><ellipse rx="10" ry="13" fill="#151536"/><circle cx="-3" cy="-5" r="3.1" fill="white"/></g>
+  <g id="box">
+    <rect width="91" height="103" rx="5" fill="#15132f"/>
+    <rect x="1" y="1" width="85" height="98" rx="4" fill="currentColor"/>
+    <path fill="#ffefb2" opacity=".28" d="M0 0l43 45L29 0h17l-2 45L74 0h13L45 45l42-19v20l-42 1 40 14v24H0V56l43-10-43-9Z"/>
+    <path fill="#222448" d="M0 74q39-11 87-3v29H0Z"/>
+    <path d="M13 64Q3 31 32 28Q50 26 47 12L71 27Q52 27 62 46Q68 71 30 66Z" fill="#382157"/>
+    <ellipse cx="36" cy="49" rx="25" ry="15" fill="#34b4a9"/>
+    <ellipse cx="60" cy="18" rx="24" ry="10" transform="rotate(29 60 18)" stroke="#fff1a6" stroke-width="6" fill="#a8335d"/>
+    <g fill="#20163b"><circle cx="24" cy="48" r="3.3"/><circle cx="35" cy="45" r="3.3"/><circle cx="46" cy="48" r="3.3"/></g>
+    <text x="44" y="91" font-family="system-ui,sans-serif" font-weight="900" font-size="20" letter-spacing="1" text-anchor="middle" fill="#fff2bc">OLLO</text>
+  </g>
+  <g id="bar"><rect width="22" height="105" rx="11" fill="#121535"/><rect x="4" y="5" width="14" height="90" rx="8" fill="#f77c56"/><circle cx="11" cy="13" r="4" fill="#ffecac"/></g>
+  <g id="pipes"><use href="#bar" x="12" y="144"/><use href="#bar" x="40" y="116"/><use href="#bar" x="68" y="84"/><use href="#bar" x="96" y="108"/><use href="#bar" x="124" y="137"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v356H0z"/>
+<path fill="url(#dots)" d="M0 0h600v356H0z"/>
+<circle cx="300" cy="190" r="176" fill="#291f4b" stroke="#8863aa" stroke-width="5"/>
+<circle cx="300" cy="190" r="164" fill="#57377b" stroke="#f9c467" stroke-width="6" stroke-dasharray="1 16" stroke-linecap="round"/>
+<path fill="#ffd58b" opacity=".12" d="M300 189L164 118l30-41zM300 189L244 49l45-11zM300 189L386 67l29 31zM300 189l135-68 14 40z"/>
+<use href="#pipes"/><use href="#pipes" transform="translate(600) scale(-1 1)"/>
+<use href="#star" x="180" y="92"/><use href="#star" x="100" y="41"/><use href="#star" x="489" y="68"/><use href="#star" x="437" y="139"/>
+<path d="M195 118q-9 4-6 16t7 6q7-3 0-11l-8-22 18-11 6 16c-12 0-9 18 1 14q8-3 3-14l-10-25-25 14 7 19Z" fill="#ffc45e" transform="translate(246 -73) scale(.97)"/>
+<g stroke="#231936" stroke-width="6" stroke-linejoin="round">
+  <path fill="#632e65" d="M217 164c-68 40 31 48 42 20l33 3q20 29 63 12 22-12-19-39Z"/>
+  <path fill="url(#body)" d="M198 145Q204 111 259 100Q314 88 307 53L376 99Q325 84 344 122C386 199 173 218 198 145Z"/>
+  <path fill="url(#brass)" d="M269 98Q318 69 303 41L382 99Q335 86 340 120Q301 115 269 98Z"/>
+  <g transform="rotate(27 352 64)">
+    <ellipse cx="352" cy="64" rx="69" ry="35" fill="#ffdf77"/>
+    <ellipse cx="352" cy="64" rx="56" ry="24" stroke="#fff0ac" stroke-width="4" fill="#f76241"/>
+    <ellipse cx="352" cy="71" rx="34" ry="15" fill="#942652" stroke="none"/>
+  </g>
+  <path d="M259 162q10 13 21-2" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<use href="#eye" x="232" y="142"/><use href="#eye" x="266" y="130"/><use href="#eye" x="302" y="137"/>
+<path d="M214 156l12 3m86-5 14-5" stroke="#ffefb9" stroke-width="6" stroke-linecap="round"/>
+<g fill="#faaf48" stroke="#27203c" stroke-width="4"><circle cx="207" cy="119" r="7"/><circle cx="223" cy="107" r="8"/><circle cx="242" cy="99" r="9"/></g>
+<rect y="193" width="600" height="163" fill="#1e1733"/>
+<rect y="193" width="600" height="22" fill="url(#keys)"/>
+<rect y="214" width="600" height="6" fill="#d86c4d"/>
+<g color="#e8915c"><use href="#box" x="-54" y="226"/><use href="#box" x="43" y="226"/><use href="#box" x="140" y="226"/></g>
+<g color="#9891e9"><use href="#box" x="369" y="226"/><use href="#box" x="466" y="226"/><use href="#box" x="563" y="226"/></g>
+<path d="M253 230h94v39q-16 8 0 16v39h-94v-39q16-8 0-16Z" fill="#ffe7ac"/>
+<path d="M283 255l17-15 17 15-17 15Z" fill="#272044"/>
+<path d="M291 255h18" stroke="#ffe7ac" stroke-width="4"/>
+<text x="300" y="291" fill="#272044" font-size="15" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900">SOLD</text>
+<text x="300" y="310" fill="#272044" font-size="15" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900">OUT</text>
+<path d="M0 330h600v26H0z" fill="#594b89"/><path d="M0 330h600v6H0z" fill="#b394d3"/>
+<rect x="249" y="333" width="102" height="22" rx="4" fill="#fceaba"/>
+<text x="300" y="349" text-anchor="middle" font-family="monospace" font-weight="900" font-size="14" letter-spacing="3" fill="#211632">D05 ◆ 2</text>
+</svg>

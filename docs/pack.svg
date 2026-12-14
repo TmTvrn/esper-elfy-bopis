@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 106">
+<title>Ollo, diamond edition</title>
+<rect width="108" height="106" rx="6" fill="#ffc749"/>
+<path d="M0 0l47 44L27 0h21l4 47L76 0h22L57 49l51-24v23l-55 3 55 17v27H0V67l47-16-47-8Z" fill="#ff9350"/>
+<path fill="#14264a" d="M0 79q46-12 108-4v31H0Z"/>
+<path d="M13 66Q7 36 39 28Q59 26 57 10L91 29Q64 27 75 47Q83 71 34 69Z" fill="#382157"/>
+<ellipse cx="44" cy="50" rx="29" ry="17" fill="#16978b"/>
+<ellipse cx="74" cy="20" rx="28" ry="12" transform="rotate(29 74 20)" stroke="#fff1a6" stroke-width="7" fill="#a8335d"/>
+<g fill="#20163b"><circle cx="29" cy="49" r="4"/><circle cx="42" cy="44" r="4"/><circle cx="55" cy="49" r="4"/></g>
+<text x="44" y="98" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1" text-anchor="middle" fill="#ffeebb">OLLO</text>
+<path fill="#ffc749" d="M79 90l11-10 11 10-11 10Z"/>
+</svg>

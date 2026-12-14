@@ -1,64 +1,18 @@
-# BOPIS
+# Esper Elfy BOPIS
 
-A browser game (three.js): drive-up order picking (Safeway Drive Up & Go) in a Willy Wonka–like Toys R Us of alien wonder. Mega Man Legends low poly, swapped faces, Animal Crossing–style voices. Week One is the first episode.
+Open [the design guide](docs/index.html) directly in a browser. The four local pages replace the earlier wiki. Its private Claude artifact is historical and may contain older answers. Keep decisions on the game page, label experiments and put deferred ideas under the relevant topic. Edit the HTML directly. Only the [term filter](docs/terms.js) needs JavaScript. Avoid duplicating the guide in agent instructions.
 
-## The design bible is the source of truth
+## Working together
 
-`docs/` is a dark-theme HTML wiki. Open `docs/index.html` in a browser (works from `file://`).
+- Start from the newest pushed commit on the assigned branch. Give each cloud task a bounded change and a test. Push small working checkpoints. Keep one integration owner.
+- Use remote Neon for modeling and headless Blender, remote Opus for independent review and the M2 for integration and pacing checks. Keep local concurrency low. See [production](docs/production.html) for the tested Sculta route.
+- Keep sources and license records separate from runtime exports. Check the [NVIDIA inventory](NVIDIA-inventory.md) before using placeholders. Keep bulk source packages outside Git. Large art files use Git LFS.
+- Review at cart height in color and grayscale. The existing gray layout is a baseline. See [art direction](docs/art.html) before defining new departments.
 
-- `docs/data/manifest.js`: the pages, their sidebar groups and colors. Update `updated` when the bible changes.
-- `docs/data/decisions.js`: every decision (D-###). Append only. To change one, add a new decision with `replaces: 'D-###'`; the old one shows as replaced and stops counting.
-- `docs/data/questions.js`: open questions (Q-###). Each is placed by `page` + `section` into a `<div class="slots" data-section="...">` on that page, and all of them show on `questions.html`. `fp: true` marks questions the floor plan depends on; `proposal` holds Claude's suggested answer awaiting a yes or no.
-- `docs/data/backlog.js`: task board. `docs/data/craft.js`: Craft Reference (ideas, not decisions).
-- Pages hold decided content as HTML (`.fact` cards citing `decisions.html#D-###`). The sidebar, page headers and lists render from the data files via `docs/assets/bible.js`; styles are in `docs/assets/bible.css`.
+## Three.js walkthrough
 
-## Published copy and comments
+Run `npm --prefix game run dev` and open the Vite URL. Use `npm --prefix game run check` for fixture overlaps and `npm --prefix game run build` for the bundle. Click to capture the mouse, move with WASD or arrows, Shift runs, Tab toggles overhead, T toggles the stopwatch and Escape releases the pointer.
 
-The bible is published as a private artifact: https://claude.ai/artifact/A33qjYTzK91qQ4qYr77KEV
-It declares the `db` and `user` capabilities. The developer edits it in place: every block has an Edit button, questions have Answer / Approve / Reject, each page has Your notes. Each change is a document in the `edits` collection (`kind`, `target`, `page`, `label`, `before`, `after`, `at`, `status: new|applied`) and shows on the page as "not yet applied".
-
-To pull edits: `ArtifactData` list `edits`, apply each `new` one to `docs/` (the source of truth: decisions, questions, page HTML), mark it `status: applied` with `update`, then republish `docs/index.html` with every changed file to the same URL. Pages swap in place (bible.js `go()`), so keep every page loading all `data/*.js` files.
-
-Comments sent to Claude also reach the session: act on them the same way and resolve the threads you addressed.
-
-## Working rules
-
-- Plain, clear language. No themed jargon in labels or navigation.
-- Never fill the bible with undecided content. Undecided things are open questions; suggestions are marked Proposed.
-- When a question is answered: remove it from `questions.js`, add the decision to `decisions.js`, then fill in the page.
-- Keep page text short and scannable.
-
-## Order of work
-
-1. Gray-box the store with grayscale cubes and walk it (done: first pass).
-2. Draw the floor plan from what works in the gray box.
-3. Keep answering the open questions alongside.
-
-## Gray box (game/)
-
-Plain JavaScript on three.js (WebGPU renderer, WebGL 2 fallback), bundled with Vite. Run it with the `game` server in `.claude/launch.json` (`preview_start`), or `npm --prefix game run dev` (http://localhost:5173). `npm --prefix game run build` writes `game/dist/`.
-
-The store is 80 x 60 m (about a Safeway): a loop aisle around four blocks of gondolas, a center court with the landmark, departments along the walls, an east wing (video games, bedroom showroom, cafeteria) and staff areas across the back.
-
-- `game/data/layout/` is the whole layout, in meters, as small JSON files put together by `index.js`. Edit numbers here; the dev server reloads.
-  - `palette.json`: every gray value by name. Change the value hierarchy here, not in code.
-  - `areas/*.json`: each department, feature or staff area, with its `zone`, floor tint, `product_value`, product `profile`, plain `boxes` and `fixtures`. One file per part of the store.
-  - `profiles.json`: how a department's stock looks. `shelving.json`: shelving sizes. `views.json`: named camera viewpoints. `settings.json`: seed, lights, player spawn, overview.
-- The code is in layers, and each file does one job (none is over about 100 lines):
-  - `src/world/`: turns the layout into a `WorldModel` (boxes, solids, zones, stock locations). Plain data, no three.js, so tools and future mechanics can use it without drawing anything. `fixtures/` has one file per fixture type.
-  - `src/render/`: the only place that uses three.js. `backend.js` creates the renderer (WebGPU, falling back to WebGL 2; `?renderer=webgl` forces WebGL). `instanced-boxes.js` draws boxes as instanced meshes in 20 m chunks so chunks out of view are skipped.
-  - `src/game/`: the player as plain numbers, collision on a spatial grid, zones, and `systems/` (movement, stopwatch, area tracking, HUD, rendering).
-  - `src/input/`: key bindings map keys to actions; the game only asks about actions. `src/ui/`: HUD and start screen. `src/app/loop.js`: fixed 60 Hz simulation steps with smooth drawing in between. `src/core/`: event bus, spatial grid, seeded random.
-  - `src/main.js` is the only file that knows about everything: it builds each piece and hands it what it needs.
-- To add a fixture type: write `(ctx, options)` in its own file in `src/world/fixtures/`, register it in `fixtures/index.js`, then use its `type` in an area file. Non-product pieces take `tone` for their gray; `value` is always the product value.
-- To add a mechanic: write a system with `fixedUpdate(dt)` and/or `frame(alpha, dt, now)`, add it to the loop in `main.js`, and talk to other parts through the event bus (`action`, `look`, `control:active`, `area:changed`).
-- Check a layout with `npm --prefix game run check` (counts boxes, reports fixtures that overlap), then look at it: add `?shot=<name>` to the URL using a name from `views.json` (or `overview`) and screenshot the page. `window.bopis` exposes the layout, world, player and renderer for scripted checks.
-- Grayscale value only, no color. Order from dark to light: outside ground and asphalt, staff areas, shelving, sales floor, walkways, walls, ceiling, products (0.58 to 0.88 by department), then signs, big displays, order staging and the landmark near white.
-- Controls: click to capture the mouse, WASD or arrows, Shift run, Tab top-down view, T stopwatch, Esc frees the mouse. The HUD names the area you are standing in.
-
-## Layout
-
-- `game/`: the web game (Vite + three.js)
-- `data/`: game data shared by tools and game (catalog, roster, orders)
-- `tools/`: custom tools
-- `art-source/`: .blend files and GPT Image outputs (kept out of the game project)
+- `game/data/layout/` holds the meters, area files, named views, palettes, stock profiles and shelf sizes. Try `?shot=entrance`, `?shot=shelf_close` and `?shot=overview`. Compare with `&renderer=webgl`.
+- `game/src/world/` builds plain data. Register fixtures under `fixtures/`. Keep game state and fixed-step systems in `src/game/`, input actions in `src/input/`, drawing in `src/render/` and HUD in `src/ui/`. Wire them together in `src/main.js`.
+- Simulation runs at 60 Hz with interpolated rendering. Keep stock independent of visibility and preserve the WebGL 2 fallback. Run the layout check and inspect affected views after layout changes.
