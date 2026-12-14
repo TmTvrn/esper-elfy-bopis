@@ -1,12 +1,16 @@
-# BOPIS staff areas · NVIDIA SimReady placeholders
+# NVIDIA SimReady placeholders
 
-The archive has 884 visible top-level folders. I checked the USD entry files and license fields for the 25 candidates below on 2026-12-14. Selection is based on filenames. Appearance, dimensions and engine import remain untested.
+[102 local packages](art-source/nvidia.csv) selected from 884 on 14 Dec 2026. The internal copy is in `~/Desktop/Technomancy Tavern/BOPIS sources/NVIDIA` outside Git. All 3,042 source files copied from the selected folders matched SHA-256, excluding macOS sidecars. The local `SHA256SUMS` covers 8,280,874,131 bytes. The CSV has exact USD paths, package IDs and licenses.
 
-**Archive root** The local NVMe holds `Downloads Archive/3D Models/NVIDIA 3D Models`.
+All 102 packaging manifests say **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Keep credits and changes with any used files. Exclude them from the CC0 set. The archive includes groceries, art supplies and maintenance props as temporary stand-ins.
 
-Each ID below resolves to `<root>/<ID>/simready_usd/sm_<ID>_01.usd`. Keep the adjacent `payloads/` and `Textures/` available during conversion. Ignore macOS `._` sidecars. The bulk rack's `simready_usd/payloads/base.usda` declares metres and Z-up. Check scale and orientation on one rack before repeating bays.
+## Conversion checks
 
-**License evidence** Each selected `<root>/<ID>/com.nvidia.simready.packaging.json` reports `"license": "CC-BY-4.0"`. For any assets used, record NVIDIA, the package ID, source, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changes in the credits. The external archive stays outside the repository.
+- Each package contains a geometry payload. Keep its textures and directory structure. Test one rack for scale, Z-up orientation, pivots, appearance and simplified collision before repeating it.
+- The source drive already lacked some vendor files listed in the original manifests. Text USD layers reference missing OmniPBR and OmniGlass MDL shaders. Check the preview material or rebuild it from the maps. The waste bin also references a missing glossy-metal ORM map. Use a constant roughness there. Preserve the numbered UDIM tiles on the magazines, kiosk, forklift and second basic shelf.
+- This was a file and reference audit. Scene imports and performance remain untested.
+
+## Initial shortlist
 
 | Area | Verified IDs |
 | --- | --- |
