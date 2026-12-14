@@ -28,6 +28,15 @@
 | Baby & Toddler |  Stack the rings or link them into a train. | [JPG](tower.jpg) · [AI Studio](https://aistudio.google.com/prompts/1A4rQ1p3E2dz-ECnyYzzsL4mmB6OegAK7) | 8,200 → 8,441 | [tower](tower.glb) |
 | Games & Puzzles |  Slide the last tile into place to release the knight. | [JPG](tilt.jpg) · [AI Studio](https://aistudio.google.com/prompts/1zpqIkbk4x1hLbglWCmRYJ02WhCMxgr6f) | 8,200 → 8,582 | [tilt](tilt.glb) |
 | Action Figures |  Pull the cord to spin the champion. | [JPG](cape.jpg) · [AI Studio](https://aistudio.google.com/prompts/1jgayum3FmNUAQuIhOI3p6HaqjI_pF3Y5) | 8,200 → 10,241 | [cape](cape.glb) |
+| Science & Weather |  Turn the crank to see how far a cottage climbs on the wind. | [JPG](drill.jpg) · [AI Studio](https://aistudio.google.com/prompts/1Au9XwFGpyDPmEXiOn6x5gKcxgOHCZaTW) | 8,200 → 9,812 | [drill](drill.glb) |
+| Explorers |  The mountain trail starts on a bootlace. | [JPG](cliff.jpg) · [AI Studio](https://aistudio.google.com/prompts/1f9EodlsfVGLRY_diGLvIDvfe5rj1dX_5) | 8,200 → 9,946 | [cliff](cliff.glb) |
+| Workshop |  Feed a ribbon through the machine. A pleated gown comes out. | [JPG](thimble.jpg) · [AI Studio](https://aistudio.google.com/prompts/1vGa76N3fic10b-Ps6zfo0GCZa-JqKRG3) | 8,200 → 9,405 | [thimble](thimble.glb) |
+| Mystery & Spy |  Watch where the magnifier looks for the next clue. | [JPG](spy.jpg) · [AI Studio](https://aistudio.google.com/prompts/1hOhoUJyQBvwfphm06OMEdxVG-KSyUGDX) | 8,200 → 8,642 | [spy](spy.glb) |
+| Arcade |  The prize grips the claw. Win by coaxing it to let go. | [JPG](clawbox.jpg) · [AI Studio](https://aistudio.google.com/prompts/1TvfHDxPMsa3S5S7wKoLpHTKJlPl37FxW) | 8,200 → 8,858 | [clawbox](clawbox.glb) |
+| Outdoor Play |  Watch the accordion sole take up the shock. | [JPG](boot.jpg) · [AI Studio](https://aistudio.google.com/prompts/1VxBTkSejKUZUr0auCGwW_yacY2VPYNhk) | 8,200 → 8,778 | [boot](boot.glb) |
+| Dress-up Jewelry |  Tap the ruby to ring the bells of a tiny palace. | [JPG](harp.jpg) · [AI Studio](https://aistudio.google.com/prompts/1mJ9bbXeE23pgZTyA9dwPjtM63zo5j_AI) | 8,200 → 8,454 | [harp](harp.glb) |
+| Pillow Forts |  The zipper around the door lets you change its shape. | [JPG](drums.jpg) · [AI Studio](https://aistudio.google.com/prompts/1DV_JrrqOxRonmG4TO5CFMph8OV8OhrNU) | 8,200 → 10,580 | [drums](drums.glb) |
+| Gloop Lab |  Guess what expression comes out of the next mold. | [JPG](gloop.jpg) · [AI Studio](https://aistudio.google.com/prompts/1BQNBd6H-KL4YsDJ9Wh8WB3a1H7khFVKX) | 8,200 → 9,049 | [gloop](gloop.glb) |
 
 ### Before placement
 
@@ -38,6 +47,6 @@
 
 ### Source check · 14 December 2026
 
-Nano Banana 3 in AI Studio, 2K gray-background references. Meshy T3 Preview Smart Topology, private triangles, textures enabled, 20 general credits per direct model. The six rows from Costumes through Action Figures use [Meshy Agent](https://www.meshy.ai/agent/LFKSepUsFjOJ1Q3mBe5id?chat=7Vt3dWrDIsxWv7J9FFznV) with the same T3 settings and 20 Agent credits each. A fresh upload can change the face target. The table reports actual exports.
+Nano Banana 3 in AI Studio, 2K gray-background references. Meshy T3 Preview Smart Topology, private triangles, textures enabled, 20 general credits per direct model. The fifteen rows from Costumes through Gloop Lab use [Meshy Agent](https://www.meshy.ai/agent/LFKSepUsFjOJ1Q3mBe5id?chat=7Vt3dWrDIsxWv7J9FFznV) with the same T3 settings and 20 Agent credits each. A fresh upload can change the face target. The table reports actual exports.
 
 Run `node tools/check-sculpt.mjs art-source/departments/*.glb` from the repository root after pulling LFS files. Each file passed checks for UVs, normals and embedded images for base color, metallic/roughness and normals. The 2K exports use 2048 × 2048 for all three. The Hatchwood 4K trial delivered 4096 × 4096 color and normal maps with a 2048 × 2048 metallic/roughness map. This check does not assess how the texture wraps or whether a mesh can animate.
