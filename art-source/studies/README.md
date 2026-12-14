@@ -28,7 +28,7 @@
 
 ## Review at cart height
 
-- At the aisle turn, compare [the deep-notched wheel](../departments/claw.jpg) against [the alternate tread](../departments/tread.jpg). The [truck demo](ladder.jpg) is a static composition. Check the spacing before making a moving wheel mesh with the ladder.
+- At the aisle turn, compare [the deep-notched wheel](../departments/claw.jpg) against [the alternate tread](../departments/tread.jpg). The [truck demo](ladder.jpg) is a static composition. Check the spacing before animating the tire against the ladder.
 - Check the rocker from both ends, the plush opening in silhouette and the ribbon creature from three angles. The winding mechanism hides one of Loom’s eyes from straight ahead.
 - Inspect the backs, pivot points, seat dimensions and openings. Build moving parts and simple collision separately. The interactions above are design ideas.
 
@@ -36,10 +36,15 @@
 
 The JPGs are 2K Nano Banana 3 references from AI Studio. The 16 GLBs here are private T3 Preview triangle exports with Meshy 7 textures. All passed `node tools/check-sculpt.mjs art-source/studies/*.glb` for UVs, normals and three embedded 2K maps. Set scale, inspect seams, check material cost and review rights before shipping.
 
-High-detail Meshy 7.5 source files live outside Git in `~/Downloads/BOPIS source masters 2026-12-14/`. The high-detail workflow produced separate low-poly geometry in Meshy. The textured masters are too dense for the shop.
+High-detail Meshy 7.5 sources live outside Git in `~/Downloads/BOPIS source masters 2026-12-14/` with an index and SHA-256 checksums. The textured masters are too dense for the shop. The reduced companions include UVs and a 2K normal map only. They need base color and metallic/roughness maps.
 
-| Local master | Exported triangles | Use |
-| --- | ---: | --- |
-| Trumpeting Mammoth | 2,811,440 | Temporary scale study |
-| Regal Rocking Rooster | 4,139,152 | Earlier hybrid, retained for material and saddle comparison |
-| Enchanted Royal Carriage | 5,970,414 | Compare against the 12,549-triangle game study |
+| Source | Master triangles | Reduced triangles | Review |
+| --- | ---: | ---: | --- |
+| Trumpeting Mammoth | 2,811,440 | 14,616 | Temporary scale study |
+| Regal Rocking Rooster | 4,139,152 | 20,956 | Earlier hybrid, kept for saddle and material comparison |
+| Enchanted Royal Carriage | 5,970,414 | 30,600 | Compare with [T3 at 12,549](carriage.glb) |
+| Quilted Ribbon Creature | 4,292,932 | 18,446 | Check the weave against [T3 at 12,985](loom.glb) |
+
+## Meshy run · 14 December 2026
+
+The display run used 940 general credits and 300 Agent credits. Direct T3 jobs cost 38 × 20 and the four high-detail jobs with reduced companions cost 4 × 45. The 15 T3 jobs in Agent cost 15 × 20. This covers 53 textured T3 files across the three display folders plus the four master pairs. The earlier Ollo trial is separate.
