@@ -2,20 +2,32 @@
 
 [See the display ideas](../../docs/index.html#departments). These are static source models for oversized signs and demos. The interactions are proposals. Test one display per department from cart height. At the turn, players should know where they are. At arm’s length, they should discover how the toy works here.
 
-| Department | Reference | Target → exported triangles | Textured GLB |
-| --- | --- | ---: | --- |
-| Construction Vehicles | [JPG](claw.jpg) · [AI Studio](https://aistudio.google.com/prompts/1rUOe5d1xs4z41mImJQTjv33mce2bHhCz) | 7,500 → 8,196 | [claw](claw.glb) |
-| Construction Vehicles · alternate | [JPG](tread.jpg) · [AI Studio](https://aistudio.google.com/prompts/1wauggPGXTIp5ttiNOwmiP1yF2YSqoCcb) | 7,800 → 9,297 | [tread](tread.glb) |
-| Video Games | [JPG](gamepad.jpg) · [AI Studio](https://aistudio.google.com/prompts/1I-Y25qsbY2O589FAQ76w66bZq2JHMjOx) | 5,300 → 5,184 | [gamepad](gamepad.glb) |
-| Fashion & Styling | [JPG](compact.jpg) · [AI Studio](https://aistudio.google.com/prompts/1BFcWEdxjmPo6mGHE0suDONKD9iviSf-5) | 8,300 → 9,203 | [compact](compact.glb) |
-| Robots | [JPG](windup.jpg) · [AI Studio](https://aistudio.google.com/prompts/1EzLH0Nqf0oDlDmF84Is2sOCNHGbKMsnn) | 7,600 → 7,308 | [windup](windup.glb) |
-| Building Sets | [JPG](fort.jpg) · [AI Studio](https://aistudio.google.com/prompts/1HE-xmZsOnBp95IfXp4IlZXy_SEiqHJe3) | 5,300 → 5,426 | [fort](fort.glb) |
-| Dolls & Dollhouses | [JPG](bookhouse.jpg) · [AI Studio](https://aistudio.google.com/prompts/1dNS3G8_V2TTDIxOy199aEg9xkPXcr0vy) | 11,000 → 12,153 | [bookhouse](bookhouse.glb) |
-| Arts & Crafts | [JPG](crayons.jpg) · [AI Studio](https://aistudio.google.com/prompts/10mEmObv_0VoDUkwL51-odQWFQf5iJmEq) | 5,300 → 5,277 | [crayons](crayons.glb) |
-| Trains | [JPG](rail.jpg) · [AI Studio](https://aistudio.google.com/prompts/18plwyQjd-JPMp__DGPofBUfCK32mPM8q) | 6,000 → 6,530 | [rail](rail.glb) |
-| Wheels & Sports | [JPG](skate.jpg) · [AI Studio](https://aistudio.google.com/prompts/12xcLV5FLUAIgqntMY5qTj_1pML9kohJr) | 8,500 → 8,956 | [skate](skate.glb) |
-| Pretend Play | [JPG](oven.jpg) · [AI Studio](https://aistudio.google.com/prompts/1L4iWxd4K6SoqXLlKrI4R6DPRj0UxCxFi) | 6,900 → 5,069 | [oven](oven.glb) |
-| Plush | [JPG](softie.jpg) · [AI Studio](https://aistudio.google.com/prompts/1dUZH9CSbN5Zssq9fisSFUZqgKmE0aSbL) | 8,900 → 8,890 | [softie](softie.glb) |
+| Department | Play idea | Reference | Target → exported triangles | Textured GLB |
+| --- | --- | --- | ---: | --- |
+| Construction Vehicles |  Each notch catches the next rung of a ladder track. | [JPG](claw.jpg) · [AI Studio](https://aistudio.google.com/prompts/1rUOe5d1xs4z41mImJQTjv33mce2bHhCz) | 7,500 → 8,196 | [claw](claw.glb) |
+| Construction Vehicles · alternate |  Wind the mini haulers with the triangular hub. | [JPG](tread.jpg) · [AI Studio](https://aistudio.google.com/prompts/1wauggPGXTIp5ttiNOwmiP1yF2YSqoCcb) | 7,800 → 9,297 | [tread](tread.glb) |
+| Video Games |  A third hand can work the roller. Two friends can share it at a kiosk beneath the giant pad. | [JPG](gamepad.jpg) · [AI Studio](https://aistudio.google.com/prompts/1I-Y25qsbY2O589FAQ76w66bZq2JHMjOx) | 5,300 → 5,184 | [gamepad](gamepad.glb) |
+| Fashion & Styling |  A heart compact opens into a full salon. Match the jeweled drawer pulls to clip and braid kits. | [JPG](compact.jpg) · [AI Studio](https://aistudio.google.com/prompts/1BFcWEdxjmPo6mGHE0suDONKD9iviSf-5) | 8,300 → 9,203 | [compact](compact.glb) |
+| Robots |  The oversized wind-up head winks in the same sequence as the buildable robots on the bench. | [JPG](windup.jpg) · [AI Studio](https://aistudio.google.com/prompts/1EzLH0Nqf0oDlDmF84Is2sOCNHGbKMsnn) | 7,600 → 7,308 | [windup](windup.glb) |
+| Building Sets |  Hang above the building table. Flip the roof to feed the brick hopper. | [JPG](fort.jpg) · [AI Studio](https://aistudio.google.com/prompts/1HE-xmZsOnBp95IfXp4IlZXy_SEiqHJe3) | 5,300 → 5,426 | [fort](fort.glb) |
+| Dolls & Dollhouses |  The dollhouse opens like a book. One family lives on the ceiling. Find their magnetic furniture packs. | [JPG](bookhouse.jpg) · [AI Studio](https://aistudio.google.com/prompts/1dNS3G8_V2TTDIxOy199aEg9xkPXcr0vy) | 11,000 → 12,153 | [bookhouse](bookhouse.glb) |
+| Arts & Crafts |  A three-tip crayon leaves three tracks. Follow them to the drawing table and refill bins. | [JPG](crayons.jpg) · [AI Studio](https://aistudio.google.com/prompts/10mEmObv_0VoDUkwL51-odQWFQf5iJmEq) | 5,300 → 5,277 | [crayons](crayons.glb) |
+| Trains |  Spot the wheels on the roof. Look up to catch the ceiling train running upside down. | [JPG](rail.jpg) · [AI Studio](https://aistudio.google.com/prompts/18plwyQjd-JPMp__DGPofBUfCK32mPM8q) | 6,000 → 6,530 | [rail](rail.glb) |
+| Wheels & Sports |  A roller boot with a heel wheel points toward the wall-riding demonstration. | [JPG](skate.jpg) · [AI Studio](https://aistudio.google.com/prompts/12xcLV5FLUAIgqntMY5qTj_1pML9kohJr) | 8,500 → 8,956 | [skate](skate.glb) |
+| Pretend Play |  The cupcake has lifted the stovetop. Try the expanding bake kits beside the play kitchens. | [JPG](oven.jpg) · [AI Studio](https://aistudio.google.com/prompts/1L4iWxd4K6SoqXLlKrI4R6DPRj0UxCxFi) | 6,900 → 5,069 | [oven](oven.glb) |
+| Plush |  A three-eyed wind-up softie watches the cuddle bins. Match the patch on its knee to each family of plush. | [JPG](softie.jpg) · [AI Studio](https://aistudio.google.com/prompts/1dUZH9CSbN5Zssq9fisSFUZqgKmE0aSbL) | 8,900 → 8,890 | [softie](softie.glb) |
+| Fantasy & Magic |  Wind the carved egg. Listen for the dragon to sing the tune that opens the matching music box. | [JPG](hatch.jpg) · [AI Studio](https://aistudio.google.com/prompts/1lAR_Zy3CKGai-gyBxQM3S41vstlo9iK4) | 9,500 → 10,902 | [hatch](hatch.glb) |
+| Bugs & Gardens |  The beetle’s forked horn plows the planter. Its tracks lead to the seed kits. | [JPG](beetle.jpg) · [AI Studio](https://aistudio.google.com/prompts/18xhXGB0mQnS5TywXeWBoGRbqxnnk_8Ph) | 10,800 → 13,322 | [beetle](beetle.glb) |
+| Dinosaurs & Fossils |  Crank the jaw dial. Its teeth zip together. | [JPG](rex.jpg) · [AI Studio](https://aistudio.google.com/prompts/10O-nyWCdsdCeyBV8_1LJXwYlcEfC6m93) | 9,000 → 11,518 | [rex](rex.glb) |
+| Sky & Flight |  A neighborhood takes off. Look for the same roofs on the little houses in the airship kits. | [JPG](skycity.jpg) · [AI Studio](https://aistudio.google.com/prompts/1Has0DLDU6NPSxjtWRxEN5bDUN_Jz34rp) | 8,900 → 9,610 | [skycity](skycity.glb) |
+| Hair Play |  One side of the pony’s mane is a comb. | [JPG](saddle.jpg) · [AI Studio](https://aistudio.google.com/prompts/18h4U65lBuzgwonFN90GdFKwOU5mwfH07) | 8,100 → 9,617 | [saddle](saddle.glb) |
+| Die-cast & Racing |  Catch the upside-down racer on the return track. | [JPG](rally.jpg) · [AI Studio](https://aistudio.google.com/prompts/1t_sOuHa6PE7IX5pSmNL4TnP_f5VFUUM-) | 7,800 → 9,545 | [rally](rally.glb) |
+| Costumes & Masks |  A three-eyed sun mask acts as a lookout. | [JPG](masque.jpg) · [AI Studio](https://aistudio.google.com/prompts/1jde-kxac23GHV4s5MzR7LfAqWYvxTT00) | 8,200 → 9,250 | [masque](masque.glb) |
+| Music |  Step on a key to play a note. Hold one down to make the bellows breathe and the drums answer. | [JPG](keys.jpg) · [AI Studio](https://aistudio.google.com/prompts/147jIEXBbmTuOXaEU_JcihTeEcjEvLphH) | 8,200 → 8,990 | [keys](keys.glb) |
+| Deep Glow |  The gem lights up as the train passes. | [JPG](quarry.jpg) · [AI Studio](https://aistudio.google.com/prompts/1uJBhLzS6A7Zx0m8yhqD2Jb0nS6K8qUeC) | 8,200 → 10,219 | [quarry](quarry.glb) |
+| Baby & Toddler |  Stack the rings or link them into a train. | [JPG](tower.jpg) · [AI Studio](https://aistudio.google.com/prompts/1A4rQ1p3E2dz-ECnyYzzsL4mmB6OegAK7) | 8,200 → 8,441 | [tower](tower.glb) |
+| Games & Puzzles |  Slide the last tile into place to release the knight. | [JPG](tilt.jpg) · [AI Studio](https://aistudio.google.com/prompts/1zpqIkbk4x1hLbglWCmRYJ02WhCMxgr6f) | 8,200 → 8,582 | [tilt](tilt.glb) |
+| Action Figures |  Pull the cord to spin the champion. | [JPG](cape.jpg) · [AI Studio](https://aistudio.google.com/prompts/1jgayum3FmNUAQuIhOI3p6HaqjI_pF3Y5) | 8,200 → 10,241 | [cape](cape.glb) |
 
 ### Before placement
 
@@ -26,6 +38,6 @@
 
 ### Source check · 14 December 2026
 
-Nano Banana 3 in AI Studio, 2K gray-background references. Meshy T3 Preview Smart Topology, private triangles, Meshy 7 texture enabled at 2K, 20 general credits per model. A fresh upload can change the face target. The table reports actual exports.
+Nano Banana 3 in AI Studio, 2K gray-background references. Meshy T3 Preview Smart Topology, private triangles, textures enabled, 20 general credits per direct model. The six rows from Costumes through Action Figures use [Meshy Agent](https://www.meshy.ai/agent/LFKSepUsFjOJ1Q3mBe5id?chat=7Vt3dWrDIsxWv7J9FFznV) with the same T3 settings and 20 Agent credits each. A fresh upload can change the face target. The table reports actual exports.
 
-Run `node tools/check-sculpt.mjs art-source/departments/*.glb` from the repository root after pulling LFS files. Each file passed checks for UVs, normals and three embedded 2048 × 2048 images for base color, metallic/roughness and normals. This check does not assess how the texture wraps or whether a mesh can animate.
+Run `node tools/check-sculpt.mjs art-source/departments/*.glb` from the repository root after pulling LFS files. Each file passed checks for UVs, normals and embedded images for base color, metallic/roughness and normals. The 2K exports use 2048 × 2048 for all three. The Hatchwood 4K trial delivered 4096 × 4096 color and normal maps with a 2048 × 2048 metallic/roughness map. This check does not assess how the texture wraps or whether a mesh can animate.
