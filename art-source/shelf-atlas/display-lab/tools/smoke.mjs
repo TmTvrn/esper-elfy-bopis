@@ -13,8 +13,9 @@ for (const id of ids) {
     n[p.kind]++
     for (const k of ['x', 'y', 'z', 'w']) if (!Number.isFinite(p[k])) { errs.push(`${p.kind} non-finite ${k}`); break }
     if (p.kind !== 'shadow' && p.kind !== 'label' && !(p.h > 0)) errs.push(`${p.kind} bad h`)
-    const ext = Math.max(p.w, p.d || 0) / 2
-    if (p.x - ext < BAY.minX - 0.05 || p.x + ext > BAY.maxX + 0.05 || p.z - ext < BAY.minZ - 0.05 || p.z + ext > BAY.maxZ + 0.05) warn.push(`${p.kind} ${p.img || p.text || ''} outside bay at x=${p.x.toFixed(2)} z=${p.z.toFixed(2)}`)
+    const c = Math.abs(Math.cos(p.ry || 0)), s = Math.abs(Math.sin(p.ry || 0)), hw = p.w / 2, hd = (p.d || 0.004) / 2
+    const ex = hw * c + hd * s, ez = hw * s + hd * c // rotated footprint (yaw only)
+    if (p.x - ex < BAY.minX - 0.05 || p.x + ex > BAY.maxX + 0.05 || p.z - ez < BAY.minZ - 0.05 || p.z + ez > BAY.maxZ + 0.05) warn.push(`${p.kind} ${p.img || p.text || ''} outside bay at x=${p.x.toFixed(2)} z=${p.z.toFixed(2)}`)
     if ((p.y || 0) + (p.h || 0) > BAY.maxY + 0.01) warn.push(`${p.kind} ${p.img || p.text || ''} above ${BAY.maxY} m (top ${(p.y + p.h).toFixed(2)})`)
     if (p.img && !fs.existsSync(path.join(photos, p.img))) errs.push('missing file ' + p.img)
   }

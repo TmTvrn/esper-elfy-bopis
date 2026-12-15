@@ -38,14 +38,14 @@ export function build(api) {
   const CZ = -0.5
   api.shadow({ x: 0, z: CZ, w: 2.9, d: 2.9, strength: 0.6 })
   api.at({ x: 0, y: 0, z: CZ, ry: 0 }, () => {
-    // Round plinth: two squares at 0 and 45 degrees make an octagon. Dark kick, wood body, light cap.
-    const S = 2 * (A + 0.2)
-    for (const ry of [0, 45]) {
-      api.box({ x: 0, y: 0, z: 0, w: S - 0.06, d: S - 0.06, h: 0.05, ry, color: '#3d342c' })
-      api.box({ x: 0, y: 0.05, z: 0, w: S, d: S, h: 0.15, ry, color: WOOD })
-      api.box({ x: 0, y: 0.2, z: 0, w: S + 0.02, d: S + 0.02, h: 0.02, ry, color: CAP })
-      api.box({ x: 0, y: TOPB + 0.2, z: 0, w: 2 * A + 0.04, d: 2 * A + 0.04, h: 0.025, ry, color: CAP })
+    // Octagonal plinth: four strips (side length x full width) at 0/45/90/135 degrees union to an exact octagon.
+    const T = Math.tan(22.5 * Math.PI / 180), oct = (a, y, h, color) => {
+      for (const ry of [0, 45, 90, 135]) api.box({ x: 0, y, z: 0, w: 2 * a * T + 0.002, d: 2 * a, h, ry, color })
     }
+    oct(A + 0.17, 0, 0.05, '#3d342c')
+    oct(A + 0.2, 0.05, 0.15, WOOD)
+    oct(A + 0.21, 0.2, 0.02, CAP)
+    oct(A + 0.03, TOPB + 0.2, 0.025, CAP)
     api.box({ x: 0, y: BASE, z: 0, w: 0.07, d: 0.07, h: 2.12, color: TRIM })            // center pole
     for (const f of FACES) api.at({ x: 0, z: 0, ry: f.ry }, () => face(api, f))
     // Corner posts at the octagon vertices.
@@ -76,7 +76,7 @@ export function build(api) {
     api.box({ x: 0, y: 1.1, z: -0.02, w: 0.5, d: 0.015, h: 0.66, color: '#3d342c' })
     api.card({ img: D + '11-1.webp', crop: [0, 0, 576, 768], x: 0, y: 1.115, z: -0.01, w: 0.47 })
     api.label({ text: 'New Fashion Packs', x: 0, y: 1.02, z: 0.03, w: 0.5, h: 0.07, bold: true })
-    api.card({ img: D + '03-2.webp', crop: [0, 0, 378, 595], x: 0, y: 0.45, z: 0.025, w: 0.2, bill: 20 })
+    api.card({ img: D + '03-2.webp', crop: [0, 0, 378, 595], x: 0, y: 0.45, z: 0.025, w: 0.2 })
     api.label({ text: 'Collect heart tokens', x: 0, y: 0.38, z: 0.03, w: 0.26, h: 0.05 })
   })
 }

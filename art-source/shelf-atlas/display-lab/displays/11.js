@@ -79,7 +79,14 @@ export function build(api) {
     const deep = p.d > 0.1 ? 0.1 : p.d
     pk(p, { x: x + p.w / 2, y: 0.47, z: 0.33 - deep / 2, d: deep, rx: -6 })
     shade({ x: x + p.w / 2, y: 0.472, z: 0.33 - deep / 2, w: p.w + 0.03, d: deep + 0.03, strength: 0.4 })
-    x += p.w + 0.07
+    x += p.w + 0.035
+  }
+  // back row on the inner step: small pocket boxes standing behind the front row
+  x = X0 + 0.1
+  for (let i = 0; ; i++) {
+    const p = [P.missileA, P.spaceAlert, P.connect4, P.missileB][i % 4]; if (x + p.w > X1 - 0.08) break
+    pk(p, { x: x + p.w / 2, y: 0.57, z: 0.15 - p.d / 2, rx: -4 })
+    x += p.w + 0.03
   }
   // price strip along the showcase floor nosing
   for (const [i, t] of ['TRON  $34.99', 'SPACE ALERT  $24.99', 'MISSILE ATTACK  $24.99', 'TRON (JAPAN)  $39.99'].entries())
@@ -171,7 +178,5 @@ export function build(api) {
   api.label({ text: 'Every game on this counter can be played. Ask the clerk for a boxed one.', x: 0, y: 1.98, z: ZW + 0.004, w: 2.5, h: 0.06, bg: '#efe6d2', fg: '#5a4e42' })
   box({ x: 0, y: 2.5, z: ZW - 0.02, w: 5.8, h: 0.36, d: 0.06, color: TRIM })
   api.label({ text: 'HANDHELD GAMES · TRY ME COUNTER', x: 0, y: 2.54, z: ZW + 0.015, w: 2.5, h: 0.26, bg: '#2f2a25', fg: '#f2c94c', bold: true })
-  // counter fascia sign along the front top edge
-  api.label({ text: 'TRY BEFORE YOU BUY', x: 0, y: 0.745, z: ZF + 0.006, w: 0.9, h: 0.04, bg: '#f2c94c', fg: '#2a1f12', bold: true })
 }
 void POOLS

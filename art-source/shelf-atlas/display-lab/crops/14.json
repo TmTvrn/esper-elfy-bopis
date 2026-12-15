@@ -1,0 +1,11 @@
+{
+  "07-construction/13-01.webp": { "crop": [55, 100, 400, 355], "why": "K'Nex box front face, stops left of the tricycle model" },
+  "07-construction/15-01.webp": { "crop": [912, 270, 1270, 1030], "why": "Stickle Bricks lid front, right of the brick robot's arm, above loose bricks (loses 'Standard Set' strip)" },
+  "07-construction/16-01.webp": { "crop": [60, 25, 640, 495], "why": "Playplax lid, inside the box edges" },
+  "07-construction/24-02.webp": { "crop": [440, 830, 850, 1430], "why": "Tsumiki box: rectangle inside the pentagon (title, text, build ideas), no black corners" },
+  "07-construction/14-01.webp": { "crop": [962, 640, 425, 710], "why": "Bionicle tub wrap below the figure's claw" },
+  "07-construction/29-02.webp": { "crop": [210, 245, 130, 525], "why": "Tinkertoy tube body, below the sticks" },
+  "07-construction/29-01.webp": { "crop": [205, 215, 90, 330], "why": "Tinkertoy tube upper body, above the loose wheel parts" },
+  "07-construction/30-01.webp": { "crop": [385, 100, 335, 1230], "why": "American Plastic Bricks canister, lid to above the loose bricks" },
+  "posters": "15-02, 16-02, 24-01 (product photos) full frame on the poster band; 09-01 cropped on the left side return; 40-01 catalogue thumbnail as a small table card"
+}

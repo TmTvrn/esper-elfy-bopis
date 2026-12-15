@@ -41,7 +41,7 @@ export function build(api) {
     if (k === 0) slab({ x0: X0, x1: X1, y: 0, z: L.zf + 0.005, h: 0.05, d: 0.01, color: KICK }, seg)
     else slab({ x0: X0, x1: X1, y: L.top - 0.3, z: L.zf + 0.004, h: 0.3, d: 0.008, color: FASCIA })
     // front lip (clear-ish edge rail) on each tread
-    slab({ x0: X0, x1: X1, y: L.top, z: L.zf - 0.012, h: 0.028, d: 0.016, color: TRIM }, seg)
+    slab({ x0: X0, x1: X1, y: L.top, z: L.zf - 0.012, h: k ? 0.046 : 0.028, d: 0.016, color: TRIM }, seg)
     // stepped side panels
     const parts = d > 0.58 ? 2 : 1
     for (const s of [-1, 1]) for (let p = 0; p < parts; p++) api.box({ x: s * 2.76, y: 0, z: L.zb + d * (p + 0.5) / parts, w: 0.05, h: L.top + 0.1, d: d / parts, color: TRIM })
@@ -87,7 +87,7 @@ export function build(api) {
         x += g.w + gap
       }
       const gw = x - gap - gx0
-      if (g.price && L.top > 0.2) api.label({ text: g.price, x: gx0 + gw / 2, w: Math.min(gw, 1.2), h: 0.05, bg: '#fffaf0', y: L.top - 0.075, z: L.zf + 0.01 })
+      if (g.price && L.top > 0.2) api.label({ text: g.price, x: gx0 + gw / 2, w: Math.min(gw, 1.2), h: 0.038, bg: '#fffaf0', y: L.top + 0.004, z: L.zf - 0.002 })
       x += (opt.gg ?? 0.1) - gap
     }
   }

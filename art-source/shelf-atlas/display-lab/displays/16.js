@@ -118,27 +118,28 @@ export function build(api) {
 
   // ---------- Centre: the open demo set ----------
   // Gilbert tin open: tray half lies flat, the other half is propped upright behind it
-  api.box({ x: -0.15, y: TOP, z: ZB + 0.28, w: 0.46, h: 0.012, d: 0.46, color: '#1d2a55' })
-  P(IMG.tinTray, { x: -0.15, y: TOP + 0.012, z: ZB + 0.28, w: 0.43, face: 'top', hh: 0.045, side: '#1d2a55' })
-  P(IMG.tinLidIn, { x: -0.15, y: TOP + 0.05, z: ZB + 0.06, w: 0.43, d: 0.025, rx: -14, side: '#1d2a55' })
-  api.box({ x: -0.15, y: TOP, z: ZB + 0.08, w: 0.46, h: 0.05, d: 0.06, color: '#22305e' })     // hinge edge
-  api.shadow({ x: -0.15, y: TOP + 0.001, z: ZB + 0.27, w: 0.55, d: 0.55, strength: 0.55 })
-  // wooden tube tray in front: litmus vials, Ecolab tubes, packets
-  const tz = ZF - 0.12
-  api.box({ x: -0.15, y: TOP, z: tz, w: 0.46, h: 0.03, d: 0.11, color: C.woodDark })
-  api.box({ x: -0.15, y: TOP + 0.08, z: tz - 0.035, w: 0.46, h: 0.012, d: 0.025, color: '#e0c64a' })  // yellow tube holder bar
-  for (let i = 0; i < 10; i++) {
+  const ox = -0.14, tw = 0.56
+  api.box({ x: ox, y: TOP, z: ZB + 0.36, w: tw + 0.03, h: 0.012, d: tw * 1.02 + 0.03, color: '#1d2a55' })
+  P(IMG.tinTray, { x: ox, y: TOP + 0.012, z: ZB + 0.36, w: tw, face: 'top', hh: 0.045, side: '#1d2a55' })
+  P(IMG.tinLidIn, { x: ox, y: TOP + 0.03, z: ZB + 0.06, w: tw, d: 0.025, rx: -6, side: '#1d2a55' })
+  api.box({ x: ox, y: TOP, z: ZB + 0.06, w: tw + 0.03, h: 0.03, d: 0.05, color: '#22305e' })     // hinge edge
+  api.shadow({ x: ox, y: TOP + 0.001, z: ZB + 0.33, w: tw + 0.12, d: 0.7, strength: 0.55 })
+  // wooden tube tray in front: litmus vials, Ecolab tubes
+  const tz = ZF - 0.035
+  api.box({ x: ox, y: TOP, z: tz, w: 0.5, h: 0.03, d: 0.1, color: C.woodDark })
+  api.box({ x: ox, y: TOP + 0.08, z: tz - 0.03, w: 0.5, h: 0.012, d: 0.025, color: '#e0c64a' })  // yellow tube holder bar
+  for (let i = 0; i < 11; i++) {
     const lit = i % 3 === 0
     const ref = lit ? IMG.litmus[(i / 3) % 2] : IMG.ecoTubes[i % 5]
-    P(ref, { x: -0.35 + i * 0.044, y: TOP + 0.03, z: tz, w: lit ? 0.032 : 0.024, d: lit ? 0.032 : 0.024, side: lit ? '#e6eef0' : '#dfe4e6' })
+    P(ref, { x: ox - 0.22 + i * 0.044, y: TOP + 0.03, z: tz, w: lit ? 0.032 : 0.024, d: lit ? 0.032 : 0.024, side: lit ? '#e6eef0' : '#dfe4e6' })
   }
   // Ecolab packets and Gilbert test paper envelopes, standing at the right of the open set
-  IMG.ecoPackets.forEach((ref, i) => P(ref, { x: 0.2 + i * 0.07, y: TOP, z: ZB + 0.36 - (i % 2) * 0.05, w: 0.085, d: 0.012, rx: -6, side: '#e8e0cc' }))
-  IMG.gilbertPkts.forEach((ref, i) => P(ref, { x: 0.27 + i * 0.13, y: TOP, z: ZF - 0.13, w: 0.11, d: 0.006, rx: -20, side: '#d24a36' }))
+  IMG.ecoPackets.forEach((ref, i) => P(ref, { x: 0.24 + i * 0.065, y: TOP, z: ZB + 0.38 - (i % 2) * 0.05, w: 0.085, d: 0.012, rx: -6, side: '#e8e0cc' }))
+  IMG.gilbertPkts.forEach((ref, i) => P(ref, { x: 0.27 + i * 0.13, y: TOP, z: ZF - 0.08, w: 0.11, d: 0.006, rx: -20, side: '#d24a36' }))
   // labelled bottles behind the tray, and a Chemcraft box with a lid card leaning on the back panel
-  for (let i = 0; i < 4; i++) P(IMG.bottles[i], { x: 0.15 + i * 0.09, y: TOP, z: ZB + 0.13, w: 0.07, d: 0.06, side: '#8a4e16' })
+  for (let i = 0; i < 4; i++) P(IMG.bottles[i], { x: 0.2 + i * 0.085, y: TOP, z: ZB + 0.13, w: 0.07, d: 0.06, side: '#8a4e16' })
   K(IMG.chemcraft, { x: 0.36, y: TOP + 0.12, z: ZB + 0.025, w: 0.34, rx: -10 })
-  api.label({ text: 'TRY IT  .  DEMO SET  .  ASK A HELPER', x: -0.15, y: TOP - 0.11, z: ZF + 0.047, w: 0.5, h: 0.04, bg: '#2f4a3a', fg: '#f2ead2', bold: true })
+  api.label({ text: 'TRY IT  .  DEMO SET  .  ASK A HELPER', x: -0.14, y: TOP - 0.11, z: ZF + 0.047, w: 0.5, h: 0.04, bg: '#2f4a3a', fg: '#f2ead2', bold: true })
   ticket('GILBERT NO.2 OPEN  see tins below', 0.42, TOP - 0.11, ZF + 0.047, 0.34)
 
   // ---------- Left: tall Gilbert cabinet set standing on a plinth ----------

@@ -139,7 +139,7 @@ export function build(api) {
     rows(IMG.soak, C.soakCard, 0.18, 0.05, 3, 4, t, '#e8e4dc', { rx: -8 }))
 
   // ================= end stacks on low risers =================
-  const riser = (x) => { api.shadow({ x, z: -0.55, w: 0.78, d: 1.55, strength: 0.55 }); api.box({ x, y: 0, z: -0.55, w: 0.72, h: 0.12, d: 1.5, color: WOOD_D }) }
+  const riser = (x) => { for (const z of [-0.925, -0.175]) { api.shadow({ x, z, w: 0.78, d: 0.78, strength: 0.55 }); api.box({ x, y: 0, z, w: 0.72, h: 0.12, d: 0.75, color: WOOD_D }) } }
   const stack = (x, z, img, crop, w, d, n, side, ry = 0, y0 = 0.12) => {
     const h = w * api.aspect(img, crop)
     for (let i = 0; i < n; i++) api.pack({ img, crop, x: x + (R() - 0.5) * 0.02, y: y0 + i * h, z, w, d, side, ry: ry + (R() - 0.5) * 3 })

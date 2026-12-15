@@ -88,6 +88,12 @@ export function build(api) {
     api.label({ text: 'Henshin Cyborg Command Machine  ¥450', x: 0.64, y: 0.84, z: -0.458, w: 0.9, h: 0.045, bg: '#f3d23a', fg: '#2a2724', bold: true })
   }
 
+  // poster strip above the pegs: new-arrival sheets clipped to the slatwall
+  ;[['sd', 0.16], ['news', 0.16], ['leaf', 0.3], ['sd', 0.16], ['news', 0.16], ['leaf', 0.3]].reduce((x, [k, w]) => {
+    cd(k, { x: x + w / 2, y: 1.94, z: -0.458, w, h: Math.min(0.26, w * api.aspect(C[k][0], C[k][1])) * 1 })
+    return x + w + 0.12
+  }, -0.98)
+
   // ---------- stepped carton shelves ----------
   const xxW = 0.2, zzW = 0.2
   // step C (back, top 0.74): single row, XX-10 left, ZZ-5 right
@@ -147,11 +153,13 @@ export function build(api) {
     api.box({ x: 0, y: 0, z: 0, w: 1.06, h: 0.1, d: 0.5, color: DECK })
     for (const mx of [-0.26, 0.26]) for (const my of [0.1, 0.92]) {
       api.box({ x: mx, y: my, z: 0, w: 0.5, h: 0.82, d: 0.46, color: '#2c4a8c' })           // cabinet
-      api.box({ x: mx, y: my + 0.42, z: 0.0, w: 0.46, h: 0.36, d: 0.44, color: '#dfe6ea' })  // capsule window (pale)
+      api.box({ x: mx, y: my + 0.42, z: 0.232, w: 0.44, h: 0.34, d: 0.004, color: '#dfe6ea' }) // capsule window back
+      api.box({ x: mx, y: my + 0.40, z: 0.25, w: 0.46, h: 0.02, d: 0.04, color: '#c9ccd0' })     // window frame
+      api.box({ x: mx, y: my + 0.76, z: 0.25, w: 0.46, h: 0.02, d: 0.04, color: '#c9ccd0' })
       for (let i = 0; i < 14; i++) {                                                         // capsules behind window
         const cx = mx - 0.18 + (i % 5) * 0.09 + (api.rand() - 0.5) * 0.02, cy = my + 0.44 + Math.floor(i / 5) * 0.09
         const col = ['#e04a3a', '#f2c33a', '#4aa0e0', '#7ccf6a', '#f08ac0'][Math.floor(api.rand() * 5)]
-        api.box({ x: cx, y: cy, z: 0.2, w: 0.07, h: 0.07, d: 0.04, color: col })
+        api.box({ x: cx, y: cy, z: 0.248, w: 0.07, h: 0.07, d: 0.025, color: col })
       }
       cd('panel', { x: mx - 0.12, y: my + 0.03, z: 0.232, w: 0.17, h: 0.385 })
       api.box({ x: mx + 0.11, y: my + 0.2, z: 0.24, w: 0.16, h: 0.16, d: 0.03, color: METAL })   // coin mech
@@ -169,6 +177,6 @@ export function build(api) {
   api.shadow({ x: -1.5, z: 0.0, w: 0.3, d: 0.3, strength: 0.5 })
   api.box({ x: -1.5, y: 0, z: 0.0, w: 0.26, h: 0.03, d: 0.26, color: DECK })
   api.box({ x: -1.5, y: 0.03, z: 0.0, w: 0.025, h: 0.92, d: 0.025, color: METAL })
-  cd('pam', { x: -1.5, y: 0.95, z: 0.02, w: 0.26, bill: 15 })
+  cd('pam', { x: -1.5, y: 0.95, z: 0.03, w: 0.3, bill: 15 })
   api.label({ text: 'Henshin Cyborg  new leaflet', x: -1.5, y: 0.9, z: 0.02, w: 0.26, h: 0.045, bg: '#fff6d8', fg: '#2a2724', bold: true })
 }

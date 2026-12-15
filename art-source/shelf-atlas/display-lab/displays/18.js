@@ -24,7 +24,7 @@ const S = {
 }
 const WOOD = '#8a6a4c', WOOD_DK = '#5e4532', CARPET = '#6f3030', VELVET = '#6a2026', VELVET_DK = '#521a1f', GOLD = '#b8975a', CREAM = '#efe6d2'
 
-// Tiers: [skus cycled by segment, shelf ticket text]
+// Tiers, front to back: [skus cycled by segment, what sits there]. Prices are on the cast board (tier fascias are hidden by the row in front).
 const TIERS = [
   [['furby', 'elmo', 'hatch'], 'Furby  $34.99   |   Tickle Me Elmo  $29.99   |   Hatchimals  $59.99'],
   [['batA', 'batB'], 'Mego Super Softies Batman, 19 in.  $24.99'],
@@ -42,7 +42,7 @@ export function build(api) {
   // Floor shadow under the whole riser footprint
   for (let t = 0; t < 7; t++) for (let u = 0; u < 4; u++) api.shadow({ x: -2.4 + t * 0.8, z: -2.05 + u * 0.7, w: 0.8, d: 0.75, strength: 0.3 })
 
-  TIERS.forEach(([skus, ticket], i) => {
+  TIERS.forEach(([skus], i) => {
     const r = R0 + i * DEPTH, top = BASE + i * RISE
     const n = Math.max(3, Math.round((2 * SPAN * api.deg * (r + DEPTH / 2)) / 0.7))
     const step = (2 * SPAN) / n
@@ -69,7 +69,6 @@ export function build(api) {
           // second facing behind (visible over the front row from the back tiers' height)
           if (s.d < 0.15) facing(key, { x: -row / 2 + s.w / 2 + j * (s.w + gap), y: top, z: zc - s.d - 0.04, ry: jit * 0.5 })
         }
-        if (k === Math.floor(n / 2)) api.label({ text: ticket, x: 0, y: top - 0.11, z: 0.02, w: Math.min(chordIn - 0.04, 0.12 + ticket.length * 0.0125), h: 0.055, bg: CREAM, fg: '#2a2420' })
       })
     }
   })
@@ -100,11 +99,21 @@ export function build(api) {
   for (let t = 0; t < 3; t++) facing('tape', { x: 0.08 + t * 0.13, y: stageY, z: 1.2, ry: -6 + t * 6, rx: -10 })
   facing('furby', { x: 0.62, y: stageY, z: 1.2, w: 0.18, d: 0.16, ry: -18 })
   facing('elmo', { x: -0.62, y: stageY, z: 1.22, w: 0.16, d: 0.11, ry: 18 })
-  // Free-standing showcard (Super Softies header) on a stem at the stage front
-  api.box({ x: 0.95, y: 0, z: 1.4, w: 0.02, h: 1.05, d: 0.02, color: '#4a3e34' })
-  api.box({ x: 0.95, y: 0, z: 1.4, w: 0.2, h: 0.015, d: 0.2, color: '#4a3e34' })
-  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.95, y: 1.05, z: 1.41, w: 0.38, bill: 20 })
-
+  // Free-standing showcard (Super Softies header) on a stem standing on the stage
+  api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.16, h: 0.012, d: 0.16, color: '#4a3e34' })
+  api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.016, h: 0.62, d: 0.016, color: '#4a3e34' })
+  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.84, y: stageY + 0.62, z: 1.31, w: 0.34, bill: 20 })
+  // Cast list price board on a floor stand, front left
+  api.at({ x: -1.6, z: 1.05, ry: 18 }, () => {
+    api.shadow({ x: 0, z: 0, w: 0.4, d: 0.3, strength: 0.5 })
+    api.box({ x: 0, y: 0, z: 0, w: 0.34, h: 0.02, d: 0.26, color: '#3a2c22' })
+    api.box({ x: 0, y: 0, z: -0.02, w: 0.03, h: 1.0, d: 0.03, color: '#3a2c22' })
+    api.box({ x: 0, y: 1.0, z: -0.02, w: 0.6, h: 0.5, d: 0.025, color: GOLD })
+    api.box({ x: 0, y: 1.015, z: -0.005, w: 0.57, h: 0.47, d: 0.01, color: '#3e2a22' })
+    api.label({ text: "TONIGHT'S CAST", x: 0, y: 1.41, z: 0.002, w: 0.5, h: 0.06, bg: '#3e2a22', fg: '#efd9a8', bold: true })
+    const cast = ['Teddy Ruxpin  $69.99', 'Hatchimals  $59.99', 'Furby  $34.99', 'Tickle Me Elmo  $29.99', 'Super Softies 19 in.  $24.99', 'Huggy Bear  $19.99']
+    cast.forEach((t, j) => api.label({ text: t, x: 0, y: 1.34 - j * 0.055, z: 0.002, w: 0.5, h: 0.045, bg: CREAM, fg: '#2a2420' }))
+  })
   // Proscenium: columns, header beam, valance, curtains
   for (const sx of [-1, 1]) {
     api.box({ x: sx * 2.84, y: 0, z: 0.25, w: 0.22, h: 2.45, d: 0.32, color: WOOD })

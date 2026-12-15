@@ -102,10 +102,11 @@ export function build(api) {
   })
 
   // ---- lower bin of slim boxes and folios, filed face-forward and leaning back
-  long({ x: 0, y: 0.1, z: 0.335, w: X1 - X0, h: 0.2, d: 0.03, color: WOOD })                       // bin front wall
-  long({ x: 0, y: 0.1, z: (ZF + 0.32) / 2, w: X1 - X0, h: 0.015, d: 0.32 - ZF, color: '#a68a66' })  // bin floor
-  api.label({ text: 'SLIM BOXES AND FOLIOS  $14.99 - $29.99', x: -1.4, y: 0.17, z: 0.352, w: 1.9, h: 0.07, bold: true })
-  api.label({ text: 'Binding of Isaac $14.99   Darksiders $29.99   Captain Blood $19.99', x: 1.4, y: 0.17, z: 0.352, w: 2.2, h: 0.06 })
+  long({ x: 0, y: 0.1, z: 0.335, w: X1 - X0, h: 0.13, d: 0.03, color: WOOD })                       // bin front wall
+  long({ x: 0, y: 0.1, z: (ZF + 0.32) / 2, w: X1 - X0, h: 0.075, d: 0.32 - ZF, color: '#a68a66' })  // bin floor
+  for (let r = 1; r < 4; r++) long({ x: 0, y: 0.1, z: 0.29 - r * 0.06 - 0.05, w: X1 - X0, h: 0.075 + r * 0.05, d: 0.1, color: '#a68a66' }) // stepped risers
+  api.label({ text: 'SLIM BOXES AND FOLIOS  $14.99 - $29.99', x: -1.4, y: 0.135, z: 0.352, w: 1.9, h: 0.065, bold: true })
+  api.label({ text: 'Binding of Isaac $14.99   Darksiders $29.99   Captain Blood $19.99', x: 1.4, y: 0.14, z: 0.352, w: 2.2, h: 0.055 })
   const binSeq = ['isaac', 'dark', 'isaac', 'blood', 'dark', 'isaac', 'dark', 'blood', 'isaac', 'dark', 'isaac', 'blood', 'dark', 'isaac', 'dark', 'blood', 'isaac', 'dark', 'isaac', 'dark', 'blood', 'isaac', 'dark', 'isaac', 'dark', 'isaac']
   let bx = X0 + 0.04
   for (const k of binSeq) {
@@ -113,13 +114,13 @@ export function build(api) {
     if (bx + bw > X1 - 0.03) break
     const cx = bx + bw / 2
     for (let r = 0; r < 4; r++) {
-      const z = 0.29 - r * (th + 0.045)
-      api.pack({ img: P + t.f + '.webp', crop: front(t), x: cx, y: 0.115, z, w: bw, d: th, side: t.side, rx: -12 })
+      const z = 0.29 - r * 0.06
+      api.pack({ img: P + t.f + '.webp', crop: front(t), x: cx, y: 0.176 + r * 0.05, z, w: bw, d: th, side: t.side, rx: -12 })
     }
-    if (bx > X0 + 0.1) api.box({ x: bx - 0.012, y: 0.115, z: 0.14, w: 0.006, h: 0.13, d: 0.36, color: '#c9b893' }) // divider
+    if (bx > X0 + 0.1) api.box({ x: bx - 0.012, y: 0.175, z: 0.2, w: 0.006, h: 0.09, d: 0.26, color: '#c9b893' }) // divider
     bx += bw + 0.024
   }
-  longShadow({ x: 0, y: 0.117, z: 0.15, w: X1 - X0, d: 0.36, strength: 0.4 })
+  longShadow({ x: 0, y: 0.177, z: 0.28, w: X1 - X0, d: 0.08, strength: 0.4 })
 
   function spine(t, x, y) {
     const [bw, bh, bt] = t.mm.map(m)

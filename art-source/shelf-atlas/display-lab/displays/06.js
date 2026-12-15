@@ -101,7 +101,15 @@ export function build(api) {
   ], TOP)
   // Column name strips above the stock.
   const names = ['TIFFANY', 'FASHION QUEEN', 'SKIPPER', 'SWAN LAKE', 'LICCA', 'SINDY']
-  names.forEach((t, i) => api.label({ text: t, x: cx(i), y: 2.0, z: Z0 + 0.005, w: 0.6, h: 0.1, bg: '#fbf4ea', fg: '#7a2a48', bold: true }))
+  names.forEach((t, i) => api.label({ text: t, x: cx(i), y: 2.28, z: Z0 + 0.005, w: 0.6, h: 0.09, bg: '#fbf4ea', fg: '#7a2a48', bold: true }))
+  // Framed lookbook posters (doll photos from the same archive) in the top band, above reach.
+  const posters = [[0, D + '13-1.webp', [40, 20, 440, 740]], [1, D + '01-3.webp', [60, 40, 2380, 1590]], [4, D + '01-1.webp', [0, 0, 1589, 2062]], [5, D + '01-2.webp', [0, 0, 1509, 2500]]]
+  for (const [i, img, crop] of posters) {
+    const h = 0.32, w = Math.min(0.62, h / api.aspect(img, crop))
+    api.box({ x: cx(i), y: 1.93, z: Z0 - 0.005, w: w + 0.04, h: h + 0.04, d: 0.02, color: BRASS })
+    api.card({ img, crop, x: cx(i), y: 1.95, z: Z0 + 0.008, w, h })
+  }
+  ;[2, 3].forEach((i) => api.label({ text: i === 2 ? 'Mix and match outfits' : 'Princess collection', x: cx(i), y: 2.02, z: Z0 + 0.005, w: 0.6, h: 0.14, bg: i === 2 ? '#f6dcc0' : '#dcd6ec', fg: '#6a3a4a' }))
   api.shadow({ x: 0, z: Z0 - SD / 2 + 0.1, w: 6 * CW + 0.3, d: SD + 0.35, strength: 0.45 })
 
   // ---- Canopy header: fascia with a shallow stepped arch, projecting canopy, brass trim.

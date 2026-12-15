@@ -107,7 +107,7 @@ export function build(api) {
 
   // ---- Unit B: mini-plush spinner (x -0.75), 3 tiers x 6 arms
   const SX = -0.75, SZ = -0.15
-  api.shadow({ x: SX, y: TOP + 0.002, z: SZ, w: 0.42, d: 0.42, strength: 0.55 })
+  api.shadow({ x: SX, y: TOP + 0.002, z: SZ, w: 0.5, d: 0.5, strength: 0.55 })
   api.box({ x: SX, y: TOP, z: SZ, w: 0.3, h: 0.025, d: 0.3, color: C.black })
   api.box({ x: SX, y: TOP, z: SZ, w: 0.022, h: 0.82, d: 0.022, color: C.chrome })
   const minis = ['sqFace', 'steiffFace', 'tyBear', 'cham', 'rilBag', 'sqFace']
@@ -115,10 +115,10 @@ export function build(api) {
     const y = TOP + 0.75 - t * 0.24
     for (let a = 0; a < 6; a++) {
       api.at({ x: SX, y: 0, z: SZ, ry: a * 60 + t * 30 }, () => {
-        api.box({ x: 0, y: y, z: 0.08, w: 0.006, h: 0.006, d: 0.15, color: C.chrome })
-        const k = minis[(a + t) % minis.length], w = 0.085
-        pk(k, { x: 0, y: y - 0.1, z: 0.13, w, h: 0.09, d: 0.06, side: '#d8cbb4', back: true })
-        pk('tyTag', { x: 0.03, y: y - 0.045, z: 0.165, w: 0.025, d: 0.004, side: '#c33', rx: -6 })
+        api.box({ x: 0, y: y, z: 0.1, w: 0.008, h: 0.008, d: 0.2, color: C.chrome })
+        const k = minis[(a + t) % minis.length], w = 0.12
+        pk(k, { x: 0, y: y - 0.13, z: 0.17, w, h: 0.12, d: 0.08, side: '#d8cbb4', back: true })
+        pk('tyTag', { x: 0.045, y: y - 0.06, z: 0.212, w: 0.03, d: 0.004, side: '#c33', rx: -6 })
       })
     }
   }

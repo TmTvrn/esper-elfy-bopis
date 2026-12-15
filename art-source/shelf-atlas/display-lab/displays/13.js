@@ -6,8 +6,8 @@ export const note = 'flat lidded kit boxes stacked lid-up on deep shelves and a 
 const P = '07-construction/'
 // Kit stock. w = lid width, hh = box depth (thickness), lid depth comes from the crop aspect.
 const SKU = {
-  girder: { img: P + '11-02.webp', crop: [68, 72, 612, 516], w: 0.52, hh: 0.075, side: '#e4e0d4', name: 'GIRDER & PANEL', price: '$6.99' },
-  girder2: { img: P + '11-01.webp', crop: [52, 36, 622, 508], w: 0.52, hh: 0.075, side: '#e4e0d4', name: 'GIRDER & PANEL', price: '$6.99' },
+  girder: { img: P + '11-02.webp', crop: [68, 72, 612, 516], w: 0.52, hh: 0.075, side: '#4a86c0', name: 'GIRDER & PANEL', price: '$6.99' },
+  girder2: { img: P + '11-01.webp', crop: [52, 36, 622, 508], w: 0.52, hh: 0.075, side: '#4a86c0', name: 'GIRDER & PANEL', price: '$6.99' },
   meccano: { img: P + '04-01.webp', crop: [395, 190, 680, 530], w: 0.38, hh: 0.05, side: '#3c4a2c', name: 'MECCANO NO. 1', price: '$3.50' },
   erector: { img: P + '27-02.webp', crop: [315, 88, 580, 378], w: 0.36, hh: 0.045, side: '#2a2622', name: 'MYSTO ERECTOR NO. 1', price: '$1.00' },
   bayko: { img: P + '05-03.webp', crop: [520, 280, 740, 620], w: 0.40, hh: 0.07, side: '#2d3f8f', name: 'BAYKO NO. 2', price: '$4.25' },
@@ -28,12 +28,13 @@ const THK = 0.03
 export function build(api) {
   const r = (a) => (api.rand() * 2 - 1) * a
   const lidD = (s) => s.w * api.aspect(s.img, s.crop)
+  const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')
 
   // One pile of identical lids, lid-up, slightly staggered. Returns pile height.
   function pile(s, x, z, y, n, topper) {
     let h = y
     for (let i = 0; i < n; i++) {
-      api.pack({ img: s.img, crop: s.crop, face: 'top', x: x + r(0.012), y: h, z: z + r(0.01), w: s.w, hh: s.hh, side: s.side, ry: r(3) })
+      api.pack({ img: s.img, crop: s.crop, face: 'top', x: x + r(0.018), y: h, z: z + r(0.012), w: s.w, hh: s.hh, side: shade(s.side, i % 2 ? 0.86 : 1), ry: r(4) })
       h += s.hh
     }
     if (topper) { const t = SKU[topper]; api.pack({ img: t.img, crop: t.crop, face: 'top', x: x + r(0.02), y: h, z, w: t.w, hh: t.hh, side: t.side, ry: r(6) }); h += t.hh }
@@ -169,8 +170,8 @@ export function build(api) {
   api.box({ x: TX, y: 0.1, z: TZ, w: TW - 0.12, h: 0.025, d: TD - 0.12, color: WOOD })   // lower shelf
   api.shadow({ x: TX, y: 0.002, z: TZ, w: TW + 0.2, d: TD + 0.2, strength: 0.55 })
   // back row (taller piles), front row (lower), wooden/tin sets on top of a few
-  const back = [['girder', -0.82, 5, 'chest'], ['lego400', -0.22, 6, 'lego054'], ['bayko', 0.32, 5], ['struct', 0.86, 4, 'lotts']]
-  const front = [['meccano', -0.86, 3], ['erector', -0.42, 4], ['sample', 0.08, 1], ['meccano', 0.54, 3], ['erector', 0.94, 2]]
+  const back = [['girder', -0.82, 3, 'chest'], ['lego400', -0.22, 3, 'lego054'], ['bayko', 0.32, 3], ['struct', 0.86, 2, 'lotts']]
+  const front = [['meccano', -0.86, 2], ['erector', -0.42, 3], ['sample', 0.08, 1], ['meccano', 0.54, 2], ['erector', 0.94, 1]]
   for (const [key, x, n, top] of back) pile(SKU[key], TX + x, TZ - 0.2, TY, n, top)
   for (const [key, x, n, top] of front) pile(SKU[key], TX + x, TZ + 0.22, TY, n, top)
   // stock under the table

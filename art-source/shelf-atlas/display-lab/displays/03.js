@@ -87,7 +87,7 @@ export function build(raw) {
   })
   ticket(-2.45, UP - 0.035, upFront + 0.022, '12 in. $9.99')
   ticket(-1.35, UP - 0.035, upFront + 0.022, '12 in. $9.99')
-  card('swhdr', { x: -1.9, y: 1.76, z: -0.785, w: 0.68 })
+  card('swhdr', { x: -1.9, y: 1.775, z: -0.538, w: 0.66 })
   // lower shelf: landspeeder boxes stacked two high, droid boxes, Micronauts
   for (const x of [-2.55, -2.06]) for (let s = 0; s < 2; s++) for (let r = 0; r < 2; r++)
     P('speeder', { x, y: LOW + s * 0.225, z: lowFront - 0.08 - r * 0.24, w: 0.46, d: 0.14 })
@@ -111,8 +111,8 @@ export function build(raw) {
   }
   ticket(-0.5, UP - 0.035, upFront + 0.022, 'Camper $14.99')
   ticket(0.45, UP - 0.035, upFront + 0.022, 'Camper $14.99')
-  card('adv', { x: -0.48, y: 1.77, z: -0.785, w: 0.18 })
-  api.label({ text: 'ADVENTURE FIGURES', x: 0.18, y: 1.79, z: -0.785, w: 0.9, h: 0.13, bg: '#d24a2e', fg: '#fff6e0', bold: true })
+  card('adv', { x: -0.5, y: 1.78, z: -0.538, w: 0.17 })
+  api.label({ text: 'ADVENTURE FIGURES', x: 0.16, y: 1.8, z: -0.538, w: 0.9, h: 0.13, bg: '#d24a2e', fg: '#fff6e0', bold: true })
   // lower shelf: Sky Surfer tall boxes, twelve facings two deep
   for (let i = 0; i < 12; i++) for (let r = 0; r < 2; r++)
     P('sky', { x: -0.86 + i * 0.156, y: LOW, z: lowFront - 0.06 - r * 0.12, w: 0.13, d: 0.1 })
@@ -131,7 +131,7 @@ export function build(raw) {
     P('hwbox', { x, y: UP + s * h('hwbox', 0.44), z: upFront - 0.1 - (i % 2) * 0.02, w: 0.44, d: 0.18 })
   ticket(1.43, UP - 0.035, upFront + 0.022, '5-Car $4.99')
   ticket(2.35, UP - 0.035, upFront + 0.022, '5-Car $4.99')
-  card('hwhdr', { x: 1.9, y: 1.77, z: -0.785, w: 0.8 })
+  card('hwhdr', { x: 1.9, y: 1.78, z: -0.538, w: 0.8 })
   // lower shelf: track set boxes upright, two deep
   for (const x of [1.25, 1.83, 2.41]) for (let r = 0; r < 2; r++)
     P('thund', { x, y: LOW, z: lowFront - 0.07 - r * 0.12, w: 0.55, d: 0.1 })

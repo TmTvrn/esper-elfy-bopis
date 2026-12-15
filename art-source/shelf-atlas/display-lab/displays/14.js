@@ -93,7 +93,7 @@ export function build(api) {
   box({ x: 0, y: 2.4, z: -1.795, w: 4.96, h: 0.025, d: 0.012, color: '#c0473a' })
   ;['BUILDING SETS', 'BRICKS & BLOCKS', 'CONSTRUCTION'].forEach((text, i) =>
     api.label({ text, x: secX[i], y: 2.45, z: -1.79, w: 1.3, h: 0.2, bg: '#e7dfcf', fg: '#2a2724', bold: true }))
-  for (const [bx, c] of [[-2.15, '#c0473a'], [-1.95, '#e0b13a'], [1.95, '#3c6fb0'], [2.15, '#4b9a5a']]) {
+  for (const [bx, c] of [[-0.8, '#c0473a'], [0.8, '#3c6fb0']]) {
     box({ x: bx, y: 2.47, z: -1.78, w: 0.16, h: 0.1, d: 0.03, color: c })
     for (const k of [-1, 1]) box({ x: bx + k * 0.04, y: 2.57, z: -1.78, w: 0.05, h: 0.025, d: 0.03, color: c })
   }

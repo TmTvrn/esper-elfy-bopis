@@ -55,7 +55,7 @@ export function build(api) {
   // ---------- base: closed cabinet with sliding doors, center overstock niche ----------
   shadow({ x: 0, z: -0.42, w: 5.9, d: 1.4, strength: 0.55 })
   box({ x: 0, y: 0, z: -0.47, w: 5.56, h: 0.08, d: 0.9, color: '#2e2620' }) // recessed toe kick
-  box({ x: 0, y: 0.08, z: -0.45, w: 5.64, h: 0.5, d: 1.0, color: WOOD })
+  for (const s of [-1, 1]) box({ x: s * 1.85, y: 0.08, z: -0.45, w: 1.94, h: 0.5, d: 1.0, color: WOOD }) // side base blocks
   box({ x: 0, y: 0.58, z: -0.44, w: 5.68, h: 0.02, d: 1.04, color: WOOD_D }) // base top edge
   for (const bx of [BAYS[0], BAYS[2]]) {
     for (const s of [-1, 1]) { // two sliding doors per side bay
@@ -64,7 +64,8 @@ export function build(api) {
     }
   }
   // center niche: overstock cartons behind sliding glass (frame only)
-  box({ x: 0, y: 0.1, z: -0.5, w: 1.74, h: 0.46, d: 0.9, color: '#3a2f26' })
+  box({ x: 0, y: 0.08, z: -0.93, w: 1.76, h: 0.5, d: 0.04, color: '#3a2f26' }) // niche back
+  box({ x: 0, y: 0.08, z: -0.45, w: 1.76, h: 0.032, d: 0.96, color: '#5c4a3a' }) // niche floor
   box({ x: 0, y: 0.1, z: -0.06, w: 1.74, h: 0.012, d: 0.24, color: '#5c4a3a' })
   const lg13 = { img: S + '013.webp', crop: [0, 95, 720, 250], w: 0.62, d: 0.38, side: '#c23524' }
   const lg12 = { img: S + '012.webp', crop: [60, 95, 560, 190], w: 0.62, d: 0.36, side: '#2b7a86' }
@@ -95,9 +96,9 @@ export function build(api) {
   box({ x: 0, y: 2.3, z: 0.03, w: 5.76, h: 0.02, d: 0.02, color: BRASS })
   box({ x: 0, y: 2.62, z: 0.03, w: 5.76, h: 0.02, d: 0.02, color: BRASS })
   box({ x: 0, y: 2.245, z: -0.15, w: 5.5, h: 0.008, d: 0.05, color: '#fff6dc' }) // light strip under top
-  api.label({ text: 'DIE-CAST JAPANESE ROBOTS', x: 0, y: 2.37, z: 0.035, w: 2.9, h: 0.2, bg: '#f2e6cc', fg: '#3a2a1c', bold: true })
-  api.label({ text: 'Super alloy  |  Jumbo  |  Gattai', x: -1.95, y: 2.41, z: 0.035, w: 1.3, h: 0.11, bg: '#f2e6cc', fg: '#6a4c30' })
-  api.label({ text: 'Collector cases  1974-2001', x: 1.95, y: 2.41, z: 0.035, w: 1.3, h: 0.11, bg: '#f2e6cc', fg: '#6a4c30' })
+  api.label({ text: 'DIE-CAST JAPANESE ROBOTS', x: 0, y: 2.37, z: 0.035, w: 2.4, h: 0.2, bg: '#f2e6cc', fg: '#3a2a1c', bold: true })
+  api.label({ text: 'Super alloy  |  Jumbo  |  Gattai', x: -1.85, y: 2.41, z: 0.035, w: 1.0, h: 0.11, bg: '#f2e6cc', fg: '#6a4c30' })
+  api.label({ text: 'Collector cases  1974-2001', x: 1.85, y: 2.41, z: 0.035, w: 1.0, h: 0.11, bg: '#f2e6cc', fg: '#6a4c30' })
   // TV spot stills as small framed screens on the valance ends
   for (const [img, x] of [[S + '032.webp', -2.62], [S + '033.webp', 2.62]]) {
     box({ x, y: 2.33, z: 0.03, w: 0.4, h: 0.28, d: 0.02, color: '#2a2420' })

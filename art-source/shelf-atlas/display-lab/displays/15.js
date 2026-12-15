@@ -19,9 +19,9 @@ const LIDS = [
   { img: D + '19-02.webp', crop: [362, 232, 1710, 1268], w: 0.28, side: '#8a5a3a', name: 'Cabinet of Magic', price: '$24.00' },
   { img: D + '23-01.webp', crop: [215, 105, 470, 168], w: 0.42, side: '#c4213a', name: 'Spirograph', price: '$11.99' },
 ]
-const BAG = { img: D + '35-01.webp', crop: [36, 60, 726, 1086], w: 0.17, side: '#e4ecef' }
-const BAG_BACK = { img: D + '35-02.webp', crop: [36, 60, 726, 1086], w: 0.17, side: '#e4ecef' }
-const CARD = { img: D + '25-01.webp', crop: [46, 132, 522, 504], w: 0.2, side: '#8bb43c' }
+const BAG = { img: D + '35-01.webp', crop: [36, 60, 726, 1086], w: 0.2, side: '#e4ecef' }
+const BAG_BACK = { img: D + '35-02.webp', crop: [36, 60, 726, 1086], w: 0.2, side: '#e4ecef' }
+const CARD = { img: D + '25-01.webp', crop: [46, 132, 522, 504], w: 0.21, side: '#8bb43c' }
 
 const WOOD = '#b0916a', WOOD_DK = '#93744f', PLY = '#c9b28c', PEG = '#d3c5aa', STEEL = '#77726a', PLINTH = '#5f554b'
 const COLS = [-2.025, -0.675, 0.675, 2.025], COL_W = 1.35, UPR = [-2.7, -1.35, 0, 1.35, 2.7]
@@ -63,7 +63,7 @@ function frame(api) {
 function bin(api, x, y0, kit, n) {
   const W = 0.62, depth = FRONT_Z - BACK_Z, zc = (FRONT_Z + BACK_Z) / 2, step = 0.05, pitch = 0.1, lean = 12
   api.box({ x, y: y0, z: zc, w: W, h: 0.02, d: depth, color: WOOD })                                   // floor
-  api.box({ x, y: y0 + 0.02, z: FRONT_Z - 0.01, w: W, h: 0.1, d: 0.02, color: WOOD })                   // front lip
+  api.box({ x, y: y0 + 0.02, z: FRONT_Z - 0.01, w: W, h: 0.065, d: 0.02, color: WOOD })                  // front lip
   for (const s of [-1, 1]) {                                                                           // sides: low front, tall back
     api.box({ x: x + s * (W / 2 - 0.008), y: y0 + 0.02, z: zc, w: 0.016, h: 0.12, d: depth, color: WOOD_DK })
     api.box({ x: x + s * (W / 2 - 0.008), y: y0 + 0.14, z: BACK_Z + 0.16, w: 0.016, h: 0.22, d: 0.32, color: WOOD_DK })
@@ -85,12 +85,12 @@ function bin(api, x, y0, kit, n) {
       api.pack({ img: kit.img, crop: kit.crop, x: fx + jx, y: yEdge + c.y - h / 2, z: zEdge + c.z, w: kit.w, h, d, side: kit.side, rx: -lean })
     }
   }
-  api.label({ text: `${kit.name}  ${kit.price}`, x, y: y0 + 0.035, z: FRONT_Z + 0.002, w: 0.5, h: 0.055, bg: '#fbf7ec', fg: '#2a2724' })
+  api.label({ text: `${kit.name}  ${kit.price}`, x, y: y0 + 0.032, z: FRONT_Z + 0.002, w: 0.46, h: 0.045, bg: '#fbf7ec', fg: '#2a2724' })
 }
 
 // Peg strip: 5 pegs per section, alternating header-card bags and blister cards, 3 deep.
 function pegStrip(api, cx, c) {
-  const yPeg = 1.62
+  const yPeg = 1.6
   api.box({ x: cx, y: yPeg + 0.05, z: BACK_Z + 0.01, w: COL_W - 0.02, h: 0.04, d: 0.02, color: STEEL })   // rail
   for (let p = 0; p < 5; p++) {
     const px = cx + (p - 2) * 0.255
@@ -107,9 +107,9 @@ function pegStrip(api, cx, c) {
   }
 }
 
-// Sloped top shelf (back 15 degrees higher), two rows of lid boxes stacked two high, art on the lid.
+// Sloped top shelf (back 28 degrees higher), two rows of lid boxes stacked two high, art on the lid.
 function lidShelf(api, cx, c) {
-  const t = 15, y0 = 1.76, depth = 0.6, hh = 0.055
+  const t = 28, y0 = 1.70, depth = 0.52, hh = 0.05
   const at = (u, v) => { const r = rot(u, v, t); return { y: y0 + r.y, z: FRONT_Z + r.z } }
   const b = at(-0.01, -depth / 2)
   api.box({ x: cx, y: b.y - 0.01, z: b.z, w: COL_W - 0.02, h: 0.02, d: depth, color: PLY, rx: t })
@@ -120,7 +120,7 @@ function lidShelf(api, cx, c) {
     for (;;) {
       const L = LIDS[k], dd = L.w * api.aspect(L.img, L.crop)
       if (x + L.w > cx + COL_W / 2 - 0.02) break
-      const v = row === 0 ? -0.02 - dd / 2 : -0.31 - dd / 2
+      const v = row === 0 ? -0.02 - dd / 2 : -0.26 - dd / 2
       for (let s = 0; s < 2; s++) {
         const p = at(hh * (s + 0.5), v)
         api.pack({ img: L.img, crop: L.crop, face: 'top', x: x + L.w / 2 + (api.rand() - 0.5) * 0.01, y: p.y - hh / 2, z: p.z, w: L.w, hh, side: L.side, rx: t })

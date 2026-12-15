@@ -96,23 +96,22 @@ export function build(api) {
   api.card({ img: P + '12-05.webp', crop: [6, 6, 628, 470], x: 1.29, y: 2.48, z: BZ + 0.04, w: 0.5 })
 
   // --- Bulk floor stack on a pallet ---
-  api.shadow({ x: 0, z: 0.55, w: 1.5, d: 1.05, strength: 0.6 })
-  api.box({ x: 0, y: 0, z: 0.55, w: 1.3, h: 0.02, d: 0.92, color: PALLET })
-  for (const bx of [-0.55, 0, 0.55]) api.box({ x: bx, y: 0.02, z: 0.55, w: 0.12, h: 0.08, d: 0.92, color: '#8f7350' })
-  api.box({ x: 0, y: 0.1, z: 0.55, w: 1.3, h: 0.025, d: 0.92, color: PALLET })
+  api.shadow({ x: 0, z: 0.8, w: 1.5, d: 1.05, strength: 0.6 })
+  api.box({ x: 0, y: 0, z: 0.8, w: 1.3, h: 0.02, d: 0.92, color: PALLET })
+  for (const bx of [-0.55, 0, 0.55]) api.box({ x: bx, y: 0.02, z: 0.8, w: 0.12, h: 0.08, d: 0.92, color: '#8f7350' })
+  api.box({ x: 0, y: 0.1, z: 0.8, w: 1.3, h: 0.025, d: 0.92, color: PALLET })
   const KW = 0.42, KH = hOf('kraft', KW), base = 0.125
   for (let c = 0; c < 3; c++) {
     const x = -0.43 + c * 0.43
-    // back row: two shipper cartons, then two Virtual Boy boxes (4 high)
-    pk('kraft', { x, y: base, z: 0.31, w: KW, d: 0.4 })
-    pk('kraft', { x, y: base + KH, z: 0.31, w: KW, d: 0.4 })
-    pk('vb', { x, y: base + 2 * KH, z: 0.31, w: 0.4, d: 0.38 })
-    pk('vb', { x, y: base + 2 * KH + hOf('vb', 0.4), z: 0.31, w: 0.4, d: 0.38 })
+    // back row: two shipper cartons, then a Virtual Boy box (3 high)
+    pk('kraft', { x, y: base, z: 0.56, w: KW, d: 0.4 })
+    pk('kraft', { x, y: base + KH, z: 0.56, w: KW, d: 0.4 })
+    pk('vb', { x, y: base + 2 * KH, z: 0.56, w: 0.4, d: 0.38 })
     // front row: carton plus a Total Control 4 box
-    pk('kraft', { x, y: base, z: 0.78, w: KW, d: 0.4 })
-    pk('tc4', { x, y: base + KH, z: 0.78, w: 0.4, d: 0.38 })
+    pk('kraft', { x, y: base, z: 1.03, w: KW, d: 0.4 })
+    pk('tc4', { x, y: base + KH, z: 1.03, w: 0.4, d: 0.38 })
   }
-  api.label({ text: 'HARDWARE  TAKE ONE', x: 0, y: base + KH * 0.25, z: 0.99, w: 0.5, h: 0.07, bg: '#f2c94c', fg: '#2a2724', bold: true })
+  api.label({ text: 'HARDWARE  TAKE ONE', x: 0, y: base + KH * 0.25, z: 1.24, w: 0.5, h: 0.07, bg: '#f2c94c', fg: '#2a2724', bold: true })
 
   // --- Side returns: small angled shelf units with smaller boxes ---
   const ret = (sx, ry, fill) => api.at({ x: sx, z: -0.55, ry }, () => {
@@ -137,7 +136,7 @@ export function build(api) {
   })
   ret(2.38, -28, (ys) => {
     ys.forEach((sy, i) => {
-      if (i % 2 === 0) for (let c = 0; c < 2; c++) for (let s = 0; s < 2; s++) pk('gift', { x: -0.15 + c * 0.3, y: sy + s * hOf('gift', 0.2), z: 0.05, w: 0.2, d: 0.1 })
+      if (i % 2 === 0) for (let c = 0; c < 2; c++) for (let s = 0; s < 2; s++) pk('zod', { x: -0.15 + c * 0.3, y: sy + s * hOf('zod', 0.28), z: 0.05, w: 0.28, d: 0.12 })
       else for (let c = 0; c < 3; c++) for (let r = 0; r < 2; r++) pk('cart', { x: -0.2 + c * 0.2, y: sy, z: 0.12 - r * 0.07, w: 0.17, d: 0.05 })
     })
     api.label({ text: 'ACCESSORIES', x: 0, y: 1.78, z: 0, w: 0.6, h: 0.06, bg: '#2c3d6a', fg: '#fff', bold: true })
