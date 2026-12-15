@@ -167,8 +167,8 @@ function lidBin(api, x, y0, L) {
 }
 // Hero bin: one big face-out kit leaning on a back block, a short file beside it.
 function heroBin(api, x, y0, kit) {
-  bin(api, x + 0.16, y0, kit, 0)
-  const w = 0.32, h = w * api.aspect(kit.img, kit.crop), d = 0.07, lean = 18, c = rot(h / 2, -d / 2, -lean)
-  api.box({ x: x - 0.12, y: y0 + 0.02, z: BACK_Z + 0.2, w: 0.3, h: 0.16, d: 0.36, color: PLY })
-  api.pack({ img: kit.img, crop: kit.crop, x: x - 0.12, y: y0 + 0.02 + c.y - h / 2, z: FRONT_Z - 0.05 + c.z, w, h, d, side: kit.side, rx: -lean })
+  bin(api, x, y0, kit, 0)
+  const w = 0.4, h = w * api.aspect(kit.img, kit.crop), d = 0.07, lean = 18, c = rot(h / 2, -d / 2, -lean)
+  api.box({ x, y: y0 + 0.02, z: (BACK_Z + FRONT_Z - 0.17) / 2, w: 0.5, h: 0.14, d: FRONT_Z - 0.17 - BACK_Z, color: PLY })
+  api.pack({ img: kit.img, crop: kit.crop, x, y: y0 + 0.02 + c.y - h / 2, z: FRONT_Z - 0.05 + c.z, w, h, d, side: kit.side, rx: -lean })
 }
