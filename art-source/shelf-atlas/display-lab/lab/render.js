@@ -14,7 +14,10 @@ function toGeo(buf) {
   g.setAttribute('uv', new THREE.Float32BufferAttribute(buf.uv, 2))
   if (buf.extra.center) { g.setAttribute('aCenter', new THREE.Float32BufferAttribute(buf.extra.center, 3)); g.setAttribute('aYaw', new THREE.Float32BufferAttribute(buf.extra.yaw, 2)) }
   g.setIndex(buf.idx); g.computeBoundingSphere()
-  if (buf.extra.center) g.boundingSphere.radius += 1.5
+  if (buf.extra.center) { // bounds from the card centers (positions are card-local offsets)
+    const c = new THREE.BufferGeometry(); c.setAttribute('position', g.getAttribute('aCenter')); c.computeBoundingSphere()
+    g.boundingSphere = c.boundingSphere; g.boundingSphere.radius += 1.5
+  }
   return g
 }
 
