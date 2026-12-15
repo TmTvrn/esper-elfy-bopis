@@ -1,0 +1,2 @@
+# Override root LFS rule for this study-02/04 subdirectory when git-lfs is unavailable
+*.png -filter -diff -merge -text
