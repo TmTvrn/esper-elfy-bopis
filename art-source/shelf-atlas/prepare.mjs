@@ -68,6 +68,9 @@ if(!check){
   const lines=scenes.map(({items,...s})=>JSON.stringify(s).slice(0,-1)+',"items":[\n'+items.map(it=>'  '+JSON.stringify(it)).join(',\n')+'\n]}')
   writeFileSync('data.js','// Percent bounds measured from top left. See README.md for evidence classes.\nwindow.ATLAS = [\n'+lines.join(',\n')+'\n]\n')
   writeFileSync('sightings.csv',csv(table))
+  for (const kind of ['fictional','real']) {
+    writeFileSync(kind+'.csv',csv(table.filter((row,i)=>i===0||row[3]===kind)))
+  }
   writeFileSync('scenes.csv',csv(sourceTable))
 }
 console.log({scenes:scenes.length,excluded:scenes.filter(s=>!s.items.length).length,sightings:table.length-1,counts,local})

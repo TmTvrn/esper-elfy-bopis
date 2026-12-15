@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf atlas · BOPIS</title>
+<link rel="stylesheet" href="atlas.css">
+<main>
+  <header><a class="brand" href="../../docs/index.html">BOPIS</a><nav><a href="shelves.html">Shelf trials ↗</a><a href="floors.html">Store floors ↗</a><a href="packaging.md">Packaging sources ↗</a></nav></header>
+  <section class="intro">
+    <div><p class="kicker">Visual research &nbsp; / &nbsp; 01</p><h1>Shelf atlas</h1>
+      <p>Open a detail to find it in the aisle. Each entry records one sighting. Several boxes, variants or views may belong to the same toy.</p>
+    </div>
+    <aside><a href="?scene=39"><img src="media/scenes/039.jpg" alt=""><span>Seed packets<small>Scene 039 ↗</small></span></a>
+    <a href="shelves.html#121"><img src="media/scenes/121.jpg" alt=""><span>Last robot<small>Shelf trial ↗</small></span></a></aside>
+  </section>
+  <div class="tabs"><div><button id="items">Details</button><button id="scenes">Scenes</button></div>
+    <button id="export">Export CSV ↓</button></div>
+  <form id="filters">
+    <label>Find a toy or scene<input id="query" type="search" placeholder="Try TMNT, Rocket, #047…"></label>
+    <label>Evidence<select id="kind"><option value="">All sightings</option></select></label>
+    <label>Department<select id="category"><option value="">All departments</option></select></label>
+    <label>Format<select id="pack"><option value="">All formats</option></select></label>
+    <button type="reset">Clear</button>
+  </form>
+  <div id="explain" class="muted"></div>
+  <div id="notice" hidden>Reference photos and crops live on the research computer. You can still search the catalog, read the notes and export tables. <a href="README.md">Media setup</a></div>
+  <div id="scene"></div>
+  <div class="status"><strong aria-live="polite" id="count"></strong><div id="pages"></div></div>
+  <section id="grid"></section>
+  <div class="status bottom"><a href="#filters">↑ Back to filters</a><div id="more"></div></div>
+  <footer>Private visual research · Keep reference art separate from release assets. <a href="README.md">How to read the inventory</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailName">
+  <div class="status"><button id="prev" aria-label="Previous result">←</button><b id="position"></b><button id="next" aria-label="Next result">→</button><button id="close">Close ×</button></div>
+  <div id="inside"></div>
+</dialog>
+<script src="data.js"></script>
+<script src="atlas.js"></script>
+</html>
