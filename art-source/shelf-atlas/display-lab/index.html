@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BOPIS Display Lab (private study)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lab/lab.css">
+<script type="importmap">{ "imports": { "three": "../../../game/node_modules/three/build/three.module.js" } }</script>
+</head><body>
+<canvas id="view"></canvas>
+<aside id="menu"><h1>Display Lab</h1><p class="sub">20 display studies. Private study: third-party photos, not game assets.</p><ol id="list"></ol></aside>
+<div id="bar">
+  <button data-v="front">Front <kbd>F</kbd></button><button data-v="oblique">Angled <kbd>O</kbd></button>
+  <button data-v="shelf">Shelf height <kbd>H</kbd></button><button data-v="cart">Cart <kbd>C</kbd></button>
+  <button data-v="overview">Overview <kbd>G</kbd></button><button data-v="reset">Reset <kbd>R</kbd></button>
+</div>
+<div id="info"></div>
+<div id="help">Drag to look · WASD/arrows walk · Shift run · [ ] previous/next · 1–9, 0 pick 1–10 (Alt for 11–20) · M menu</div>
+<script type="module" src="lab/main.js"></script>
+</body></html>
