@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collector archive · BOPIS</title>
+<link rel="stylesheet" href="../atlas.css">
+<style>
+#grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+#grid .card {background:#fffdf8}
+#grid .photo {background:#eae7dd;aspect-ratio:1.22}
+#grid .desc {width:100%}
+#grid h2 {font-size:1.03rem;letter-spacing:-.02em;line-height:1.25}
+#grid small {line-height:1.4;color:#505b67;font-weight:450}
+#grid a {font-weight:650;font-size:.8rem}
+#grid .foot {margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;padding:0 13px 13px}
+header, .status {gap:15px}
+form {grid-template-columns:2fr 1.3fr 1fr}
+.intro>div{max-width:86ch}
+.intro h1{font-size:clamp(2.6rem,6vw,5rem)}
+@media(max-width:760px){form{grid-template-columns:1fr}form select{width:100%}}
+</style>
+<main id="top">
+<header><a class="brand" href="../index.html">BOPIS</a><nav><a href="../pack-study/index.html">Original designs</a><a href="../collectors.md">Collector guide</a><a href="../packaging.md">Packaging sources</a></nav></header>
+<section class="intro"><div><p class="kicker">Private research · Third-party images</p>
+<h1>Collector archive</h1><p id="summary"></p>
+<p>Open a picture to inspect the full file. Check the credit and source before reuse. Keep these images out of game builds, public galleries and CC0 exports.</p></div></section>
+<form onsubmit="return false">
+<label>Search<input type="search" id="search" placeholder="Try Mego, blister or 1985"></label>
+<label>Collection<select id="team"><option value="">All ten collections</option></select></label>
+<label>Show<select id="mode"><option value="photos">Every image</option><option value="single">One per product</option><option value="missing">Missing photos</option></select></label>
+</form>
+<div class="status"><strong id="count" aria-live="polite"></strong><div><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div id="grid"></div>
+<footer><a href="#top">Back to filters ↑</a><button id="more">Next page →</button></footer>
+</main>
+<script src="catalog.js"></script>
+<script>
+const get=id=>document.getElementById(id), esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(u,label)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+const size=36,withPics=products.filter(p=>p[7].length),urls=new Set(products.flatMap(p=>p[7].map(v=>v[0])))
+get('summary').textContent=urls.size+' images cover '+withPics.length+' of '+products.length+' product records. '+(products.length-withPics.length)+' records have no saved photo.'
+for(const [slug,label] of teams)get('team').add(new Option(label,slug))
+let page=0
+function draw(){
+ const mode=get('mode').value,team=get('team').value,query=get('search').value.toLowerCase().trim()
+ const rows=[],seen=new Set()
+ for(const [slug,title,maker,year,pack,src,evidence,photos,gap] of products){
+  if(team&&team!==slug)continue
+  if(query&&![title,maker,year,pack,slug,src].join(' ').toLowerCase().includes(query))continue
+  const show=mode==='missing'?(photos.length?[]:[['',src,gap,'']]):mode==='single'?photos.slice(0,1):photos
+  for(const [file,url,status,by,w,h] of show){
+   if(mode==='photos'&&seen.has(file))continue
+   seen.add(file)
+   rows.push({slug,title,maker,year,pack,src,evidence,file,url,status,by,w,h})
+  }
+ }
+ const total=rows.length,start=page*size
+ get('count').textContent=total?(start+1)+'–'+Math.min(total,start+size)+' of '+total:'No matches'
+ get('prev').disabled=!page
+ get('more').disabled=get('next').disabled=start+size>=total
+ get('grid').innerHTML=rows.slice(start,start+size).map(({slug,title,maker,year,pack,src,evidence,file,url,status,by,w,h})=>{
+  const image=file?'<a class="photo" href="'+esc(file)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="'+esc(title)+'" src="'+esc(file)+'"></a>':''
+  return '<article class="card">'+image+'<div class="desc"><em>'+esc(slug)+' · '+(file?w+' × '+h:esc(evidence))+'</em><h2>'+esc(title)+'</h2><small>'+esc([maker,year,pack].filter(Boolean).join(' · '))+'</small><small>'+esc(file?by:status)+'</small></div><div class="foot">'+link(url||src,'Source ↗')+link(slug+'.csv','Product list')+link('photos/'+slug+'/manifest.csv','Credits')+'</div></article>'
+ }).join('')
+}
+function turn(n){page+=n;draw();get('count').scrollIntoView({block:'center'})}
+get('prev').onclick=()=>turn(-1)
+get('next').onclick=get('more').onclick=()=>turn(1)
+document.querySelector('form').oninput=()=>{page=0;draw()}
+draw()
+</script>
+</html>

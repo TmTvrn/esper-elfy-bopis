@@ -1,4 +1,14 @@
-# Package fronts · first study
+# Package fronts
+
+[Compare all 50 fronts with their shelf crops](index.html) · [Second study briefs](study-02.md)
+
+## Production record
+
+Ten Antigravity cloud sessions using Gemini 4 Neon Medium received the original crops. The image tool returned about one megapixel per front without a dependable version or resolution selector. The first twelve packs in the initial brief went through Nano Banana 3 in AI Studio at 2K with transparency. The next eight kept their native resolution with hand-fitted masks. All thirty in the second study used one generation per item and manual background removal. The new artwork sits under `study-02/` by assignment number. The 2K files sit under `2k/` and the first eight masks under `cutouts/`.
+
+The cloud agents optimized all 20 first-study PNGs. Decoded RGBA pixels and dimensions matched the originals in commit `bab5b7f`. Use that revision for the original downloads and their provenance metadata. Preserve source slices. For future work, spend image generations on new designs and use a local mask for solid backgrounds.
+
+## First study · original brief
 
 These twenty small references come from our generated concept scenes. Their filenames are the [atlas](../index.html) sighting IDs. Keep the original art and work in separate folders. The results are design candidates for testing at shelf distance. Keep them out of the game build and CC0 exports until reviewed.
 

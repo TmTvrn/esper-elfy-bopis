@@ -1,6 +1,6 @@
 # BOPIS shelf atlas
 
-[Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
+[Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Package fronts](pack-study/index.html) · [Collector archive](research/index.html) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
 
 Open the HTML files directly. Search for a line like Cosmic Sprout, a scene like `#047` or an item like `043-01`. Select a card to see the location in the original. Arrow keys step through results. Export CSV includes every filtered result across pages.
 
@@ -43,4 +43,4 @@ Use the existing [1.2 m shelf bay](../../game/data/layout/shelving.json) as a tr
 
 `data.js` contains the source names, shelf notes and percentage bounds from the top left. `box` is the hand-marked rectangle. `extent` includes the small margin needed for JPEG block alignment. Preserve the ordering within scenes used by the five shelf studies when adding entries.
 
-The private `media/` folder and generated CSV files are ignored by Git. On another checkout the inventory text and exports work independently. To restore the visuals, copy the local `media/scenes/` directory with the numbered JPEGs 001–134, fetch the project's Git LFS art and run `node art-source/shelf-atlas/prepare.mjs` on macOS with jpegtran installed. It creates the individual extracts in `media/isolated/` and the four tables (sightings, scenes, fictional and real). Use `--force` to refresh unchanged bounds after replacing a source. Run `node art-source/shelf-atlas/prepare.mjs --check` to check metadata, plus file sizes in pixels when the private images are available.
+Git ignores the private `media/` folder and the four generated atlas tables. The separate `research/` tables and image manifests are tracked for private review. On another checkout the inventory text and exports work independently. To restore the visuals, copy the local `media/scenes/` directory with the numbered JPEGs 001–134, fetch the project's Git LFS art and run `node art-source/shelf-atlas/prepare.mjs` on macOS with jpegtran installed. It creates the individual extracts in `media/isolated/` and the four tables (sightings, scenes, fictional and real). Use `--force` to refresh unchanged bounds after replacing a source. Run `node art-source/shelf-atlas/prepare.mjs --check` to check metadata, plus file sizes in pixels when the private images are available.

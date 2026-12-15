@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package fronts · BOPIS shelf atlas</title>
+<link rel="stylesheet" href="../atlas.css">
+<style>
+:root {--ground:#172238}
+:root.light {--ground:#fff}
+.intro>div {max-width:78ch}
+.tabs {position:sticky;top:0;z-index:1;background:var(--paper);padding:10px 0}
+.packs {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:22px;scroll-margin-top:72px}
+article {min-width:0;border:1px solid var(--rule);border-radius:10px;background:#fffefa}
+h2 {font-size:clamp(1rem,1.5vw,1.22rem);letter-spacing:-.025em;padding:16px;line-height:1.3}
+.pair {display:grid;grid-template-columns:27% 73%;align-items:center;background:var(--ground)}
+.pair img {display:block;width:100%;object-fit:contain}
+.pair a {margin:10%;color:var(--ground);background:var(--paper);padding:4px;border-radius:3px}
+.pair .front,.pair .front:hover {background:transparent;border:0;padding:0;cursor:zoom-in}
+.front img {aspect-ratio:1.24;padding:4%}
+.pair a:hover,.pair .front:hover img {outline:2px solid var(--accent);outline-offset:-2px}
+.meta {display:flex;justify-content:space-between;gap:8px;padding:11px 15px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.meta a,dialog a {font-weight:720}
+.break {grid-column:1/-1;display:flex;align-items:center;gap:12px;scroll-margin-top:86px}
+.break:before {content:"";background:var(--accent);width:24px;height:4px}
+.break:not(:first-child) {margin-top:18px}
+dialog img {display:block;width:100%;height:69dvh;object-fit:contain;background:var(--ground);margin:12px 0;padding:1%}
+dialog h2 {padding:0}
+dialog .meta {padding:0;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.packs{grid-template-columns:1fr}.tabs{font-size:.82rem}.meta{padding:10px;font-size:.76rem}}
+@media(max-width:460px){.tabs{position:static}.tabs nav{width:100%;justify-content:start}.meta{flex-wrap:wrap}dialog img{height:58dvh}}
+</style>
+<main id="top">
+  <header><a class="brand" href="../index.html">BOPIS</a><nav><a href="../research/index.html">Collector archive</a><a href="../gallery.html">All extractions</a><a href="../index.html">Shelf atlas</a></nav></header>
+  <section class="intro"><div><p class="kicker">Shelf studies · 50 packages</p><h1>Package fronts</h1>
+    <p>Compare each shelf crop on the left with its new front on the right. Select a front to enlarge it, then use the arrow keys to browse.</p>
+  </div></section>
+  <div class="tabs">
+    <nav><a href="#new">30 new fronts</a><a href="#studio">12 studio renders</a><a href="#masked">8 cutouts</a></nav>
+    <div role="group" aria-label="Image background"><span class="kicker">Background</span>
+      <button aria-pressed="true" data-bg="dark">Dark</button><button aria-pressed="false" data-bg="light">Light</button>
+    </div>
+  </div>
+  <div class="packs" id="packs"></div>
+  <footer>Internal review · Transparent PNGs at native resolution<a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog aria-labelledby="title">
+  <div class="status"><h2 id="title"></h2><button id="close">Close</button></div>
+  <img id="zoom" alt="">
+  <div class="meta">
+    <button id="prev">← Previous</button><span aria-live="polite" id="position"></span>
+    <a id="file" target="_blank" rel="noopener">Open PNG ↗</a><button id="next">Next →</button>
+  </div>
+</dialog>
+<script>
+const products = [
+  ["001-02","Abyss Club · Exploration Submarine",1152,864,"study-02/01/001-02.png"],
+  ["001-04","Abyss Club · Reef Research Station",1344,756,"study-02/01/001-04.png"],
+  ["001-05","Abyss Club · Deep Sea Exploration Set",1248,832,"study-02/01/001-05.png"],
+  ["004-01","Presto Parlor · Magic Kit",832,1248,"study-02/02/004-01.png"],
+  ["004-02","Presto Parlor · Illusions",832,1248,"study-02/02/004-02.png"],
+  ["004-03","Presto Parlor · Vanishing Box",832,1248,"study-02/02/004-03.png"],
+  ["011-01","Moon Holiday · Lunar Base",1152,864,"study-02/03/011-01.png"],
+  ["011-02","Moon Holiday · Explorer Set",1152,864,"study-02/03/011-02.png"],
+  ["011-03","Moon Holiday · Habitat Module",1152,864,"study-02/03/011-03.png"],
+  ["013-01","Sky Science · Tornado Kit",864,1152,"study-02/04/013-01.png"],
+  ["013-02","Sky Science · Weather Station",1152,864,"study-02/04/013-02.png"],
+  ["038-02","Prism Play · Kaleidoscope",1024,1024,"study-02/04/038-02.png"],
+  ["017-01","Frostbound · Tracked Snow Truck",1248,832,"study-02/05/017-01.png"],
+  ["023-02","Bolt Crew · Crane Truck",1248,832,"study-02/05/023-02.png"],
+  ["034-01","Ready Crew · Rescue City",1248,832,"study-02/05/034-01.png"],
+  ["021-02","Fold City · Harbor Crane",1024,1024,"study-02/06/021-02.png"],
+  ["024-03","Block Party · Corner Café",1024,1024,"study-02/06/024-03.png"],
+  ["028-06","Ticktock Kingdom · Clockwork Keep",1152,864,"study-02/06/028-06.png"],
+  ["014-03","Hatchwood · Enchanted Egg",864,1152,"study-02/07/014-03.png"],
+  ["026-03","Moss &amp; Moon · Woodland Friends",864,1152,"study-02/07/026-03.png"],
+  ["020-03","Gloop Lab · Squish Creatures",832,1248,"study-02/07/020-03.png"],
+  ["027-03","Splashworks · Canal Lock Set",1024,1024,"study-02/08/027-03.png"],
+  ["027-04","Splashworks · Waterwheel Factory",1024,1024,"study-02/08/027-04.png"],
+  ["027-05","Splashworks · Pipe Builder Set",1024,1024,"study-02/08/027-05.png"],
+  ["032-04","Windwonder · Walking Friends",1152,864,"study-02/09/032-04.png"],
+  ["032-07","Windwonder · Tea Cup Parade",864,1152,"study-02/09/032-07.png"],
+  ["023-03","Bolt Crew · Walking Robot",1248,832,"study-02/09/023-03.png"],
+  ["006-01","Skypost · Gliders",832,1248,"study-02/10/006-01.png"],
+  ["035-03","Bubbleform · Bubble Boat",864,1152,"study-02/10/035-03.png"],
+  ["040-04","Cozy Construct · Castle Fort",1024,1024,"study-02/10/040-04.png"],
+
+  ["007-01","Loopworks · Marble Elevator",2336,1752],
+  ["007-02","Loopworks · Magnetic Pendulums",2336,1752],
+  ["002-03","Deep Glow · Tunnel Driller",2336,1752],
+  ["002-02","Deep Glow · Crystal Cavern Playset",2336,1752],
+  ["010-01","Tiny Batch · Noodle Shop",2048,2048],
+  ["010-04","Tiny Batch · Ice Pop Studio",2048,2048],
+  ["003-01","Noise Parade · Mini Synth",2048,2048],
+  ["003-06","Noise Parade · Marble Music",2720,1530],
+  ["039-01","Cosmic Sprout · Greenhouse Kit · Day",2336,1752],
+  ["039-02","Cosmic Sprout · Greenhouse Kit · Night",2336,1752],
+  ["014-01","Hatchwood · Orchard Dragon",2336,1752],
+  ["014-02","Hatchwood · Dusk Dragon",2336,1752],
+  ["121-01","N.E.O · Limited Edition",864,1152],
+  ["133-01","Robot Commander · Lights &amp; Sounds",832,1248],
+  ["025-05","Soft Studio · Mini Fashion Studio",1024,1024],
+  ["022-03","Ink Parade · Screen Print Studio",1024,1024],
+  ["088-02","Stellar Express · All Orbits Aboard",1344,756],
+  ["070-03","Lev Craft · Hover Car",1344,756],
+  ["067-01","Z-PIX 64 · Play a Bigger World",1024,1024],
+  ["070-05","Nexus · Holographic Board Game",1152,864]
+]
+const groups = {0:['new','Study 02 · Neon · 30 new designs with hand-masked edges'],30:['studio','Neon concepts · Nano Banana 3 in AI Studio · 2K'],42:['masked','Neon originals · Hand-masked edges']}
+const get = id => document.getElementById(id)
+const packs = get('packs'), viewer = document.querySelector('dialog')
+packs.innerHTML = products.map(([id,name,w,h,source],i) => {
+  const src = source || (i<42?'2k/':'cutouts/')+id+'.png', crop = 'refs/'+id+'.jpg'
+  const heading = groups[i] ? `<p id="${groups[i][0]}" class="break kicker">${groups[i][1]}</p>` : ''
+  return `${heading}<article id="${id}">
+    <h2>${name}</h2>
+    <div class="pair">
+      <a href="${crop}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${crop}" alt="Shelf crop of ${name}"></a>
+      <button class="front" data-index="${i}" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="${src}" alt="Enlarge ${name}"></button>
+    </div>
+    <div class="meta"><span>Crop ${id}</span><a target="_blank" rel="noopener" href="${src}">${w} × ${h} PNG ↗</a></div>
+  </article>`
+}).join('')
+const backgrounds = document.querySelectorAll('[data-bg]')
+for(const choice of backgrounds) choice.onclick = () => {
+  document.documentElement.classList.toggle('light',choice.dataset.bg==='light')
+  for(const button of backgrounds) button.setAttribute('aria-pressed',button===choice)
+}
+let current = 0
+function show(i) {
+  current = (i+products.length)%products.length
+  const [id,,w,h] = products[current], card = get(id)
+  get('title').textContent = card.querySelector('h2').textContent
+  get('zoom').src = get('file').href = card.querySelector('.front img').src
+  get('zoom').alt = get('title').textContent
+  get('position').textContent = `${current+1} / ${products.length} · ${id} · ${w} × ${h}`
+  if(!viewer.open) viewer.showModal()
+}
+for(const button of packs.querySelectorAll('.front')) button.onclick = () => show(Number(button.dataset.index))
+get('prev').onclick = () => show(current-1)
+get('next').onclick = () => show(current+1)
+get('close').onclick = () => viewer.close()
+viewer.onclose = () => get('zoom').removeAttribute('src')
+viewer.onkeydown = e => {
+  if(e.key==='ArrowLeft') show(current-1)
+  if(e.key==='ArrowRight') show(current+1)
+}
+</script>
+</html>
