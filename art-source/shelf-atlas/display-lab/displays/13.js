@@ -59,7 +59,15 @@ export function build(api) {
     let x = (x0 + x1) / 2 - total / 2
     items.forEach(([k, key, a, top], i) => {
       const s = SKU[key], cx = x + widths[i] / 2
-      if (k === 'pile') {
+      if (k === 'pile' && y >= 0.9) {
+        // upper shelves: lead box propped face-out on a little easel, stock pile behind it
+        const asp = api.aspect(s.img, s.crop), uw = Math.min(s.w, (clear - 0.05) / asp), zf = zFront - 0.05 - s.hh / 2
+        api.box({ x: cx, y, z: zf - s.hh / 2 - 0.03, w: 0.03, h: uw * asp * 0.6, d: 0.03, color: DARK, rx: -20 })
+        api.pack({ img: s.img, crop: s.crop, x: cx, y, z: zf, w: uw, d: s.hh, side: s.side, rx: -8 })
+        api.shadow({ x: cx, y: y + 0.002, z: zf, w: uw + 0.04, d: s.hh + 0.06, strength: 0.5 })
+        const d = lidD(s)
+        if (d + s.hh + 0.16 <= depth) pile(s, cx, zFront - depth + d / 2 + 0.01, y, Math.max(1, Math.min(a, Math.floor((clear - 0.04) / s.hh))))
+      } else if (k === 'pile') {
         const d = lidD(s), n = Math.max(1, Math.min(a, Math.floor((clear - 0.04 - (top ? SKU[top].hh : 0)) / s.hh)))
         if (d * 2 + 0.04 <= depth) {
           pile(s, cx, zFront - 0.03 - d / 2, y, n, top)
@@ -172,9 +180,18 @@ export function build(api) {
   // back row (taller piles), front row (lower), wooden/tin sets on top of a few
   const back = [['girder', -0.82, 3, 'chest'], ['lego400', -0.22, 3, 'lego054'], ['bayko', 0.32, 3], ['struct', 0.86, 2, 'lotts']]
   const front = [['meccano', -0.86, 2], ['erector', -0.42, 3], ['sample', 0.08, 1], ['meccano', 0.54, 2], ['erector', 0.94, 1]]
-  for (const [key, x, n, top] of back) pile(SKU[key], TX + x, TZ - 0.2, TY, n, top)
+  for (const [key, x, n, top] of back) {
+    const s = SKU[key], h = pile(s, TX + x, TZ - 0.2, TY, n, top)
+    if (!top) { const d = lidD(s); api.pack({ img: s.img, crop: s.crop, face: 'top', x: TX + x, y: TY + h + Math.sin(16 * Math.PI / 180) * d / 2, z: TZ - 0.2, w: s.w, hh: s.hh, side: s.side, rx: 16 }) }
+  }
   for (const [key, x, n, top] of front) pile(SKU[key], TX + x, TZ + 0.22, TY, n, top)
   // stock under the table
   for (const [key, x] of [['girder2', -0.6], ['lego400', 0.05], ['struct', 0.65]]) pile(SKU[key], TX + x, TZ, 0.125, 3)
+  // Floor standee: Girder & Panel lid on a post, turns toward the shopper.
+  api.box({ x: 1.75, y: 0, z: 0.75, w: 0.36, h: 0.025, d: 0.36, color: BASE })
+  api.box({ x: 1.75, y: 0.025, z: 0.75, w: 0.035, h: 1.0, d: 0.035, color: DARK })
+  api.shadow({ x: 1.75, y: 0.002, z: 0.75, w: 0.5, d: 0.5, strength: 0.5 })
+  api.card({ img: SKU.girder.img, crop: SKU.girder.crop, x: 1.75, y: 1.02, z: 0.77, w: 0.56, bill: 20 })
+  api.label({ text: 'BUILD THE WORLD  ·  GIRDER & PANEL $6.99', x: 1.75, y: 0.94, z: 0.77, w: 0.56, h: 0.06, bg: TICKET, fg: '#3a2a1c', bold: true })
   api.label({ text: 'NEW KITS IN STOCK  ·  ASK FOR PAINTS & GLUE', x: TX, y: TY - 0.13, z: TZ + TD / 2 + 0.002, w: 1.6, h: 0.07, bg: TICKET, fg: '#3a2a1c', bold: true })
 }

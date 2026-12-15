@@ -122,6 +122,28 @@ export function build(api) {
   }
   longShadow({ x: 0, y: 0.177, z: 0.28, w: X1 - X0, d: 0.08, strength: 0.4 })
 
+  // ---- promo: floor standee of The 7th Guest on a post (turns toward the shopper), and a new-release plinth
+  {
+    const t = T.g7, sx = -2.62, sz = 1.0
+    api.box({ x: sx, y: 0, z: sz, w: 0.42, h: 0.02, d: 0.32, color: '#4a443d' })        // weighted base plate
+    api.box({ x: sx, y: 0.02, z: sz, w: 0.035, h: 0.5, d: 0.035, color: METAL })        // post
+    api.card({ img: P + t.f + '.webp', crop: front(t), x: sx, y: 0.5, z: sz + 0.02, w: 0.62, bill: 22 })
+    api.label({ text: 'DEMO TODAY  The 7th Guest  $59.99', x: sx, y: 0.36, z: sz + 0.02, w: 0.4, h: 0.06, bg: '#b8432f', fg: '#fff6e8', bold: true })
+    api.shadow({ x: sx, y: 0.002, z: sz, w: 0.55, d: 0.4, strength: 0.5 })
+  }
+  {
+    const t = T.mw, px = 2.05, pz = 0.95, top = 0.55, [bw, bh, bt] = t.mm.map(m)
+    api.box({ x: px, y: 0, z: pz, w: 0.6, h: top, d: 0.5, color: WOOD_DK })
+    api.label({ text: 'NEW RELEASE  Morrowind CE  $79.99', x: px, y: 0.4, z: pz + 0.252, w: 0.56, h: 0.08, bg: '#3d3833', fg: '#f3ead6', bold: true })
+    for (const dx of [-0.14, 0.14]) {
+      for (let k = 0; k < 3; k++)
+        api.pack({ img: P + t.f + '.webp', crop: front(t), face: 'top', x: px + dx, y: top + k * bt, z: pz + 0.02, w: bw, hh: bt, side: t.side })
+      api.pack({ img: P + t.f + '.webp', crop: front(t), x: px + dx, y: top + 3 * bt, z: pz - 0.06, w: bw, h: bh, d: bt, side: t.side }) // one standing face-out per pile
+    }
+    api.shadow({ x: px, y: 0.002, z: pz, w: 0.7, d: 0.6, strength: 0.5 })
+    api.shadow({ x: px, y: top + 0.001, z: pz - 0.02, w: 0.55, d: 0.3, strength: 0.4 })
+  }
+
   function spine(t, x, y) {
     const [bw, bh, bt] = t.mm.map(m)
     api.pack({ img: P + t.b + '.webp', crop: spineCrop(t), x, y, z: ZF - 0.012 - bw / 2, w: bt, h: bh, d: bw, side: t.side })
