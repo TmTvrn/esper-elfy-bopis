@@ -105,6 +105,7 @@ export function build(api) {
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
       const cr = crops[(c + r) % 3], pw = 0.12
       api.pack({ img: IMG.beanz, crop: cr, x: -0.33 + c * 0.132, y: 0.012 + r * 0.045, z: t.d / 2 - 0.05 - r * 0.1, w: pw, d: 0.07, side: '#f2f2ee', ry: (R() - 0.5) * 6 })
+      if (r) api.box({ x: -0.33 + c * 0.132, y: 0.012, z: t.d / 2 - 0.05 - r * 0.1, w: pw, h: r * 0.045, d: 0.07, color: CARD })
     }
   })
   // Minecraft Nerf blaster cards standing in a slotted tray.

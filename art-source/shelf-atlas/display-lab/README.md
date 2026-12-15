@@ -26,7 +26,7 @@ F front · O angled (toggles left/right) · H shelf height · C cart view · G o
 ## Layout
 - `lab/api.js` builder API (plain data). `CONTRACT.md` is the module contract.
 - `lab/geometry.js`, `lab/render.js`: per-bay merged meshes (one solid mesh, one mesh per photo, labels in a canvas atlas,
-  yaw-clamped billboard cards in a vertex shader). Photos load only for bays within ~16 m or in focus, cut to the
-  region actually used and capped at 1024 px, and are released beyond ~26 m.
+  yaw-clamped billboard cards in a vertex shader). Photos load only for bays within ~12 m or in focus, cut to the
+  region actually used and capped at 1024 px, and are released beyond ~18 m.
 - `displays/NN.js` one module per display; `lab/registry.js` lists them; `lab/shell.js` the floor, walls and bay signs.
 - Image pools (`POOLS` in `lab/items.js`) are disjoint, so no photo repeats between displays.

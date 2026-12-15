@@ -113,12 +113,12 @@ export class LabScene {
     const near = new Set()
     for (const b of this.bays) {
       const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z)
-      if (dist < 16 || b.id === focusId) near.add(b.id)
+      if (dist < 12 || b.id === focusId) near.add(b.id)
     }
     for (const r of this.images.values()) {
       const want = [...r.bays].some(id => near.has(id))
       if (want && r.state === 'none') { r.state = 'queued'; this.loadQueue.push(r) }
-      if (!want && r.state === 'ready' && ![...r.bays].some(id => { const b = this.bays.find(x => x.id === id); return Math.hypot(camPos.x - b.x, camPos.z - b.z) < 26 })) this.unload(r)
+      if (!want && r.state === 'ready' && ![...r.bays].some(id => { const b = this.bays.find(x => x.id === id); return Math.hypot(camPos.x - b.x, camPos.z - b.z) < 18 })) this.unload(r)
     }
     this.loadQueue.sort((a, b) => this.dist(a, camPos) - this.dist(b, camPos))
     while (this.loading < 6 && this.loadQueue.length) this.load(this.loadQueue.shift())
