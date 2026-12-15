@@ -42,7 +42,7 @@
   }
 </style>
 <main>
-  <header><strong>BOPIS</strong><a href="index.html">← Shelf atlas</a></header>
+  <header><strong>BOPIS</strong><a href="gallery.html">All extractions ↗</a><a href="index.html">← Shelf atlas</a></header>
   <h1>Shelf trials</h1>
   <nav aria-label="Choose a shelf">
     <a href="#47">Board games</a><a href="#46">Car pegs</a><a href="#118">Plush pairs</a><a href="#121">Limited edition</a><a href="#35">Open trays</a>
@@ -71,10 +71,10 @@
   const get = id => document.getElementById(id)
   const studies = {
     47: {
-      size: [1536,1024], area: '5,7 453,191 459,349 707,334 710,680 468,791 5,845', draw: games, pick: 'Mouse Trap',
-      observed: 'Two columns of long game boxes sit beside an assembled Mouse Trap display.',
-      trial: 'Each spine has a narrow support. Take the carton and check whether the assembled demo still draws you to the right row.',
-      count: '13 cartons + demo', gap: 'Carton gone · demo still visible'
+      size: [1536,1024], area: '5,7 453,191 459,349 631,330 631,90 815,63 828,558 714,563 714,697 467,797 5,845', draw: games, pick: 'Mouse Trap',
+      observed: 'Thirteen readable cartons in two stacks, an assembled Mouse Trap in a clear case, then Bop It! mounted above Simon. Partial packages at the edges are in the gallery.',
+      trial: 'Take the boxed game. Its assembled display stays in place, as do the two electronic games on the tower.',
+      count: '13 cartons + 3 demos', gap: '12 cartons · all 3 demos remain'
     },
     46: {
       size: [1536,1024], area: '146,124 739,356 747,675 113,960', draw: pegs, pick: 'one car',
@@ -129,14 +129,18 @@
     ]
     let svg = ''
     stacks.forEach((stack,c) => {
-      const step = 378 / stack.length
+      const step = 366 / stack.length
       stack.forEach(([i,...bounds],r) => {
-        const x = 12+c*201, y = 11+r*step
-        svg += rect(x,y,195,step-3,'#0c1420') + face(i,x,y,195,step-4,bounds,i===9)
-        svg += rect(x,y+step-3,195,2,'#8092a5')
+        const x = 8+c*167, y = 17+r*step
+        svg += rect(x,y,162,step-3,'#0c1420') + face(i,x,y,162,step-4,bounds,i===9)
+        svg += rect(x,y+step-3,162,2,'#8092a5')
       })
     })
-    return svg + label(503,66,'TRY ME','#ffd980',18) + face(10,416,82,174,241,[465,353,237,326,-10]) + rail(412,323,182)
+    return svg + label(411,99,'TRY ME','#ffd980',17)
+      + face(10,343,115,137,206,[465,353,237,341,-10]) + rail(342,321,139)
+      + rect(485,13,110,373,'#0c1420')
+      + face(14,488,17,104,173,[638,92,170,254,-18]) + rail(486,190,108)
+      + face(15,488,202,104,174,[710,367,110,183,-3]) + rail(486,376,108)
   }
 
   function pegs() {
@@ -205,8 +209,8 @@
       if (a.hash==='#'+key) a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
     })
-    get('scene').textContent = 'Scene '+key+' ↗'
-    get('scene').href = 'index.html?scene='+key
+    get('scene').textContent = 'All '+source.items.length+' extractions ↗'
+    get('scene').href = key===47 ? 'board-games.html' : 'gallery.html?scene='+key
     for (const prop of ['observed','trial','count']) get(prop).textContent = study[prop]
     get('source').setAttribute('aria-label',study.observed)
     get('source').innerHTML = `<svg width="600" height="400" viewBox="0 0 ${study.size.join(' ')}">

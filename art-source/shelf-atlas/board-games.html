@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The games aisle · Scene 047 · BOPIS</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  main{max-width:1260px}
+  h1{font-size:clamp(3.2rem,6vw,5.25rem)}
+  .intro{display:grid;grid-template-columns:1fr 42%;gap:4vw}
+  .intro img{display:block;width:100%;border-radius:8px}
+  .intro nav{justify-content:flex-start;gap:18px;margin-top:18px;font-weight:700;font-size:.88rem}
+  #jump{border-block:1px solid var(--rule);justify-content:flex-start;font-size:.86rem;font-weight:700;padding:12px 0;gap:8px 22px}
+  h2{margin:34px 0 8px;font-size:clamp(1.7rem,3vw,2.25rem)}
+  h2 span{font:600 .86rem ui-monospace,monospace;vertical-align:middle;letter-spacing:0;color:#677283}
+  .sightings{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+  .card .photo{background:#e5e1d8;aspect-ratio:1.2}
+  .card .desc{font-size:.92rem;padding:11px}
+  .card small{line-height:1.35}
+  .card .desc b{display:inline-block;color:#a63216;padding-right:6px;font:700 .75rem ui-monospace,monospace}
+  .card:hover .desc b{color:#ffb59c}
+  #demos .sightings{grid-template-columns:repeat(3,1fr)}
+  #demos .photo{aspect-ratio:1.18;background:#182538}
+  #demos .desc{font-size:1.15rem;padding:15px}
+  #demos small{font-size:.86rem}
+  #boxes .sightings{grid-template-columns:repeat(auto-fill,minmax(238px,1fr))}
+  #boxes .photo{aspect-ratio:1.65}
+  #lens{display:grid;gap:16px;grid-template-columns:minmax(0,1.8fr) minmax(190px,1fr);align-items:center}
+  #lens .shot{display:block;width:100%}
+  #lens .info img{max-height:42vh;width:100%}
+  #lens h2{margin:0}
+  @media(max-width:680px){
+    .intro,#lens{grid-template-columns:1fr}
+    #demos .sightings{grid-template-columns:1fr}
+    #demos .card{display:grid;grid-template-columns:37% 1fr;align-items:center}
+    #demos .photo{height:100%;aspect-ratio:auto;min-height:145px}
+    .sightings,#boxes .sightings{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .intro nav{gap:10px}
+  }
+</style>
+<main>
+  <header><a class="brand" href="index.html">BOPIS</a><nav><a href="gallery.html#47">All scenes ↗</a><a href="shelves.html#47">Pick the last box ↗</a></nav></header>
+  <section class="intro">
+    <div><p class="kicker" id="count"></p><h1>The games aisle</h1>
+    <p>Two stacks, a game under glass and two electronic demos on the tower. Select any detail to see exactly where it sits in the original. Arrow keys move between crops.</p>
+    <nav><a href="media/scenes/047.jpg" target="_blank">Original image ↗</a><a href="shelves.html#47">Front view ↗</a><a href="media/047-gallery.jpg" id="sheet" target="_blank">Full contact sheet ↗</a></nav></div>
+    <a href="media/scenes/047.jpg" target="_blank"><img src="media/scenes/047.jpg" alt="The original aisle, with tall game stacks on the left and dolls on the right"></a>
+  </section>
+  <nav id="jump" aria-label="Areas of the image"></nav>
+  <div id="notice" hidden>These images use the private local library. <a href="README.md">Media setup</a></div>
+  <div id="groups"></div>
+  <footer><a href="#">↑ Back to the games</a> <a href="gallery.html">Browse every extraction</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="name">
+  <div class="status"><button id="prev" aria-label="Previous crop">←</button><strong id="pos"></strong><button id="next" aria-label="Next crop">→</button><button id="close">Close ×</button></div>
+  <div id="lens"></div>
+</dialog>
+<script src="data.js"></script>
+<script>
+const groups=[
+  ['demos','Working displays','Bop It! sits above Simon. Mouse Trap appears twice, once built and once boxed.',[15,16,11]],
+  ['boxes','The 13 readable game boxes','The first seven spines run down the left stack. The next six go down the right.',[1,2,3,4,5,6,7,8,9,10,12,13,14]],
+  ['edges','Along the edges','Partial packs above and below the stacks, beside Candy Land and beneath Simon. Unreadable titles stay unidentified.',[26,25,27,28,29,30,31,32,33,34,35,37]],
+  ['opposite','Across the aisle','A sign and the package next to it have separate entries. Some narrow background groups share a crop.',[41,20,39,21,40,42,17,43,18,19,44,45,46,47,60,58]],
+  ['cart','Inside the cart','Three objects are partly hidden by the giraffe and the handle. Two may be fragments of larger packages.',[22,23,24,48,49,50]],
+  ['room','Signs, scenery and distant stock','These details establish the sightlines and scale of the shop.',[51,36,53,54,52,55,56,57,38,59]]
+]
+const $=id=>document.getElementById(id)
+const source=window.ATLAS.find(s=>s.id===47)
+const order=groups.flatMap(g=>g[3])
+const pad=n=>String(n).padStart(2,'0')
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let current
+if(order.length!==source.items.length || new Set(order).size!==order.length)throw Error('Review scene 047 groups')
+$('count').textContent='Scene 047    /    '+order.length+' extractions'
+document.addEventListener('error',e=>{
+  if(e.target.tagName==='IMG'){
+    e.target.style.visibility='hidden'
+    $('notice').hidden=false
+    $('sheet').hidden=true
+  }
+},true)
+function card(n){
+  const it=source.items[n-1]
+  const caption=n===15||n===16||n===11?it.note:it.kind==='uncertain'?'Unconfirmed · '+it.pack:it.pack
+  return '<button class="card" data-n="'+n+'"><span class="photo"><img loading="lazy" src="'+it.crop+'" alt=""></span><span class="desc"><b>'+pad(n)+'</b>'+esc(it.name)+'<small>'+esc(caption)+'</small></span></button>'
+}
+$('jump').innerHTML=groups.map(([id,title])=>'<a href="#'+id+'">'+title+'</a>').join('')
+$('groups').innerHTML=groups.map(([id,title,description,ids])=>
+  '<section id="'+id+'"><h2>'+title+' <span>/ '+ids.length+'</span></h2><p class="muted">'+description+'</p><div class="sightings">'+ids.map(card).join('')+'</div></section>').join('')
+function show(index){
+  if(index<0 || index>=order.length)return
+  current=index
+  const n=order[index], it=source.items[n-1]
+  const [x,y,w,h]=it.box
+  $('pos').textContent=(index+1)+' / '+order.length
+  $('prev').disabled=index===0
+  $('next').disabled=index===order.length-1
+  $('lens').innerHTML='<a class="shot" target="_blank" href="'+source.file+'"><img src="'+source.file+'" alt="Original scene with selected detail outlined"><span style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></span></a>'+
+    '<div class="info"><small>047-'+pad(n)+' · '+esc(it.pack)+'</small><h2 id="name">'+esc(it.name)+'</h2><a href="'+it.crop+'" target="_blank"><img src="'+it.crop+'" alt="Open original crop"></a><p>'+esc(it.note)+'</p><a href="'+it.crop+'" download>Save this extraction ↓</a></div>'
+  if(!$('detail').open)$('detail').showModal()
+  $('detail').scrollTop=0
+}
+$('groups').onclick=e=>{const b=e.target.closest('[data-n]');if(b)show(order.indexOf(Number(b.dataset.n)))}
+$('prev').onclick=()=>show(current-1)
+$('next').onclick=()=>show(current+1)
+$('close').onclick=()=>$('detail').close()
+$('detail').onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+</script>
+</html>

@@ -1,6 +1,6 @@
 # BOPIS shelf atlas
 
-[Browse sightings](index.html) · [Remove and restock an item](shelves.html) · [Compare two routes](floors.html) · [20 real packaging references](packaging.md)
+[Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
 
 Open the HTML files directly. Search for a line like Cosmic Sprout, a scene like `#047` or an item like `043-01`. Select a card to see the location in the original. Arrow keys step through results. Export CSV includes every filtered result across pages.
 
@@ -11,12 +11,12 @@ Open the HTML files directly. Search for a line like Cosmic Sprout, a scene like
 | Evidence | Sightings | What qualifies |
 | --- | ---: | --- |
 | Fictional | 485 | Invented lines and distinctive designs. Includes descriptive labels, parts of sets and repeat views. |
-| Real brand | 203 | Visible title, brand or recognizable character. Includes signs. The packaging and lettering can be inaccurate. |
-| Generic | 383 | A recognizable object or assortment without enough evidence for a name. |
-| Display | 283 | A fixture, demo, scene prop or interface cue. |
-| Uncertain | 22 | The identification is tentative. Read the evidence beside the crop. |
+| Real brand | 204 | Visible title, brand or recognizable character. Includes signs. The packaging and lettering can be inaccurate. |
+| Generic | 398 | A recognizable object or assortment without enough evidence for a name. |
+| Display | 292 | A fixture, demo, scene prop or interface cue. |
+| Uncertain | 33 | The identification is tentative. Read the evidence beside the crop. |
 
-Treat the 1,376 entries as visual sightings. Search across them before assigning product IDs. Tiny or repeated background packs can share one observation. A crop retains the source perspective and anything in front, including hands. Some scenes feature electronics and other adjacent merchandise. The mammoth and earlier rocking animal remain for scale and finish only.
+Treat the 1,412 entries as visual sightings. Search across them before assigning product IDs. Tiny or repeated background packs can share one observation. A crop retains the source perspective and anything in front, including hands. Some scenes feature electronics and other adjacent merchandise. The mammoth and earlier rocking animal remain for scale and finish only.
 
 ## Start with these shelves
 
@@ -25,6 +25,7 @@ Treat the 1,376 entries as visual sightings. Search across them before assigning
 | [039](index.html?scene=39) | Cosmic Sprout has day and night greenhouse kits, two rows of four seed packets and loose plush produce. The display domes show what grows. |
 | [043](index.html?scene=43) | Four individual TMNT blisters, then six narrower Power Rangers figures and a wide vehicle below. |
 | [045](index.html?scene=45) | Face-out PS2 cases, open Game Boy Advance SP units and kiosks turned across the aisle. |
+| [047](board-games.html) | The front view includes 13 readable game boxes and three demos. Bop It! sits over Simon beside the built Mouse Trap. The gallery shows all 60 crops, including partial boxes, signs and the cart. |
 | [055](index.html?scene=55) | Nine named lines including RoboBuddy, Star Cubes, Zoom Crew and Moon Bear. Compare the endcap with the cart. |
 | [083](index.html?scene=83) | Little Trails Marble Run and Forest Colours put the package and the assembled or opened toy in the same scene. |
 | [118](index.html?scene=118) | Moon Cat and Lullaby Bunny above Pocket Dragon and Sleepy Finch. A short stack of books raises the smallest toy. |

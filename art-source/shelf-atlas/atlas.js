@@ -54,7 +54,8 @@ function panel(s,it) {
     '<h2'+(it?' id="detailName"':'')+'>'+esc(it?.name||s.title)+'</h2>'+
     (it?'<a target="_blank" href="'+it.crop+'"><img src="'+it.crop+'" alt="Open isolated crop"></a><small>'+esc(it.category+' / '+it.pack)+'</small><p>'+esc(it.note)+'</p>':s.context?'<p>'+esc(s.context)+'</p>':'')+
     '<p><b>'+ (s.id<135?'Shelf notes':'Placement')+'</b> &nbsp;'+esc(s.fit)+'</p>'+
-    (it?'<a href="?scene='+s.id+'">All details in this scene →</a><a href="'+it.crop+'" download>Save crop ↓</a>':'<nav>'+neighbor('← Previous',index-1)+neighbor('Next →',index+1)+'</nav><a href="?view=scenes">View every scene</a>')+
+    (it?'<a href="'+it.crop+'" download>Save crop ↓</a>':'<nav>'+neighbor('← Previous',index-1)+neighbor('Next →',index+1)+'</nav><a href="?view=scenes">View every scene</a>')+
+    (s.items.length?'<a href="'+(s.id===47?'board-games.html':'gallery.html?scene='+s.id)+'">All '+s.items.length+' extractions in this scene →</a>':'')+
     (trials.includes(s.id)?'<a href="shelves.html#'+s.id+'">Try removing one item ↗</a>':'')+
     '<small>'+esc(s.original)+'</small></div></div>'
 }

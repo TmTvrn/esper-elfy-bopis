@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene gallery · BOPIS</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  .intro>div {max-width:76ch}
+  .jump {position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:10px 0;background:var(--paper);border-block:1px solid var(--rule)}
+  .jump select {margin:0;flex:1;max-width:36rem}
+  .jump a {font-size:.86rem;font-weight:700}
+  .group {scroll-margin-top:66px;padding:24px 0 30px;border-bottom:1px solid var(--rule)}
+  .source {display:grid;grid-template-columns:clamp(100px,16vw,180px) 1fr;align-items:center;gap:18px;text-decoration:none}
+  .source img {width:100%;aspect-ratio:1.7;object-fit:contain;background:#e7e4da;border-radius:6px}
+  .source h2 {font-size:clamp(1.3rem,2.5vw,2rem);margin:4px 0}
+  .source p {font-size:.9rem;max-width:95ch}
+  .source:hover h2,.desc a:hover {text-decoration:underline}
+  .crops {display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:12px;margin-top:16px}
+  .card {background:#fffefa}
+  .card .photo {aspect-ratio:1.2}
+  .card .desc {font-size:.93rem;font-weight:700;padding:11px}
+  .card:hover small {color:var(--ink)}
+  .card a {text-decoration:none}
+  .card .photo:focus-visible {outline-offset:-3px}
+  @media(max-width:580px){
+    .jump {gap:8px}
+    .jump label {position:absolute;clip-path:inset(50%)}
+    .source {gap:12px;grid-template-columns:88px 1fr}
+    .source p {grid-column:1/-1}
+    .source div {display:contents}
+    .source img {grid-row:span 2}
+    .source h2 {margin:0}
+    .crops {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  }
+</style>
+<main>
+  <header><a class="brand" href="../../docs/index.html">BOPIS</a>
+    <nav><a href="index.html">Shelf atlas ↗</a><a href="board-games.html">Board games ↗</a><a href="shelves.html">Shelf trials ↗</a></nav>
+  </header>
+  <section class="intro"><div>
+    <p class="kicker" id="counts"></p>
+    <h1>Scene gallery</h1>
+    <p>Select a crop to see it at full size. Select a name or scene thumbnail to inspect the original in the shelf atlas.</p>
+  </div></section>
+  <div class="jump">
+    <label for="jump">Jump to scene</label>
+    <select id="jump"></select>
+    <a id="mode" href="gallery.html">Only this scene</a>
+  </div>
+  <div id="notice" hidden>Some images are missing from this copy. <a href="README.md">Media setup</a></div>
+  <div id="groups"></div>
+  <footer>Private visual research · BOPIS <a href="#">↑ Back to top</a></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const scenes = window.ATLAS
+const single = scenes.find(s=>s.id===Number(new URLSearchParams(location.search).get('scene')))
+const visible = single ? [single] : scenes
+const jump = document.getElementById('jump')
+const mode = document.getElementById('mode')
+const labels = {real:'Real brand',fictional:'Fictional',generic:'Generic',display:'Display',uncertain:'Uncertain'}
+const escapeText = value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tally = n=>n===1?'1 sighting':n.toLocaleString('en-US')+' sightings'
+const number = s=>'#'+String(s.id).padStart(3,'0')
+document.getElementById('counts').textContent = (single?'Scene '+number(single):scenes.length+' scenes')+' · '+tally(visible.reduce((n,s)=>n+s.items.length,0))
+for(const s of scenes) jump.add(new Option(number(s)+' · '+s.title,s.id))
+document.addEventListener('error',e=>{
+  if(e.target.tagName==='IMG'){
+    e.target.style.visibility='hidden'
+    document.getElementById('notice').hidden=false
+  }
+},true)
+function card(item,href){
+  const name = escapeText(item.name)
+  const crop = escapeText(item.crop)
+  const id = crop.split('/').pop().slice(0,6)
+  return '<article class="card" data-kind="'+escapeText(item.kind)+'">'+
+    '<a class="photo" href="'+crop+'" target="_blank" rel="noopener" aria-label="Full-size crop of '+name+'" title="'+escapeText(item.note)+'">'+
+    '<img loading="lazy" decoding="async" src="'+crop+'" alt=""><span class="id">'+id+'</span></a>'+
+    '<div class="desc"><em>'+labels[item.kind]+'</em><a href="'+href+'">'+name+'</a>'+
+    '<small>'+escapeText(item.category+' / '+item.pack)+'</small></div></article>'
+}
+function group(s){
+  const href='index.html?scene='+s.id
+  return '<section class="group" id="'+s.id+'" aria-labelledby="title-'+s.id+'">'+
+    '<a class="source" href="'+href+'"><img loading="lazy" decoding="async" src="'+escapeText(s.file)+'" alt="">'+
+    '<div><span class="kicker">'+number(s)+' · '+tally(s.items.length)+'</span>'+
+    '<h2 id="title-'+s.id+'">'+escapeText(s.title)+' ↗</h2><p class="muted">'+escapeText(s.fit)+'</p></div></a>'+
+    (s.items.length?'<div class="crops">'+s.items.map(it=>card(it,href)).join('')+'</div>':'')+'</section>'
+}
+document.getElementById('groups').innerHTML=visible.map(group).join('')
+if(single){
+  jump.value=single.id
+  mode.textContent='All scenes'
+  mode.href='gallery.html#'+single.id
+  jump.onchange=()=>{location.href='?scene='+jump.value}
+} else {
+  const sections = Array.from(document.querySelectorAll('.group'))
+  function sync(){
+    let low=0, high=sections.length
+    while(high-low>1){
+      const mid=Math.floor((low+high)/2)
+      if(sections[mid].getBoundingClientRect().top<=70) low=mid
+      else high=mid
+    }
+    const target=document.getElementById(String(Number(location.hash.slice(1))))
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1
+    const id=atEnd && target?.getBoundingClientRect().top>=64 ? target.id : sections[low].id
+    if(mode.getAttribute('href')!=='?scene='+id){
+      jump.value=id
+      mode.href='?scene='+id
+    }
+  }
+  function go(){
+    const target=document.getElementById(String(Number(location.hash.slice(1))))
+    if(target) target.scrollIntoView()
+    sync()
+  }
+  jump.onchange=()=>{location.hash=jump.value; go()}
+  window.addEventListener('hashchange',go)
+  window.addEventListener('scroll',sync,{passive:true})
+  window.addEventListener('resize',sync)
+  go()
+}
+</script>
+</html>
