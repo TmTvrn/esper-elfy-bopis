@@ -9,7 +9,13 @@ export class Keyboard {
       for (const code of codes) pressByCode.set(code, action);
     }
 
+    let active = false;
+    bus.on('control:active', value => {
+      active = value;
+      if (!active) this.down.clear();
+    });
     target.addEventListener('keydown', (event) => {
+      if (!active || event.metaKey || event.altKey || event.ctrlKey) return;
       if (event.code === 'Tab') event.preventDefault(); // keep focus in the game
       if (event.repeat) return;
       this.down.add(event.code);

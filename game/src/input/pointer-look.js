@@ -11,18 +11,23 @@ export class PointerLook {
     canvas.addEventListener('click', () => this.capture());
     document.addEventListener('pointerlockerror', () => this.useDragging());
     document.addEventListener('pointerlockchange', () => bus.emit('control:active', this.active));
+    window.addEventListener('blur', () => { if (this.active) this.release(); });
     document.addEventListener('mousemove', (event) => {
       if (this.locked || (this.dragging && event.buttons & 1)) bus.emit('look', { dx: event.movementX, dy: event.movementY });
     });
     bus.on('action', (name) => {
-      if (name !== 'releaseMouse' || !this.dragging) return;
-      this.dragging = false;
-      bus.emit('control:active', false);
+      if (name === 'releaseMouse') this.release();
     });
   }
 
   get locked() { return document.pointerLockElement === this.canvas; }
   get active() { return this.locked || this.dragging; }
+
+  release() {
+    this.dragging = false;
+    if (this.locked) document.exitPointerLock();
+    this.bus.emit('control:active', false);
+  }
 
   capture() {
     if (!this.enabled || this.active) return;
@@ -35,6 +40,7 @@ export class PointerLook {
   }
 
   useDragging() {
+    if (!this.enabled || this.active) return;
     this.dragging = true;
     this.bus.emit('control:active', true);
   }

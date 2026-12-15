@@ -4,9 +4,11 @@
 
 import { SpatialGrid } from '../core/spatial-grid.js';
 
-const CLEAR = 0.27; // player half width 0.25 plus a little margin
+import { PLAYER } from './player-state.js';
+
+const CLEAR = PLAYER.halfWidth; // leave CollisionWorld's small contact gap walkable
 const CELL = 0.25;
-const BODY_HEIGHT = 1.8; // solids above this (signs) or flat ones (floor markings) do not block
+const BODY_HEIGHT = PLAYER.height;
 const OFF_PATH = 1.5; // farther than this from the cached route means plan again
 
 export function createRoutePlanner(world) {

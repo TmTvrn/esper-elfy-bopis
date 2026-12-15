@@ -12,6 +12,8 @@ export const BINDINGS = {
   },
   // Pressed: announced once each time a key goes down.
   press: {
+    scan: ['KeyE'],
+    mute: ['KeyM'],
     toggleView: ['Tab'],
     toggleStopwatch: ['KeyT'],
     releaseMouse: ['Escape'],
