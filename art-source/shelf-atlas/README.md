@@ -1,6 +1,6 @@
 # BOPIS shelf atlas
 
-[Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Package fronts](pack-study/index.html) · [Collector archive](research/index.html) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
+[Games aisle gallery](board-games.html) · [Every extraction](gallery.html) · [Package fronts](pack-study/index.html) · [Collector archive](research/index.html) · [3D display studies](display-lab/README.md) · [Search sightings](index.html) · [Shelf trials](shelves.html) · [Store routes](floors.html) · [20 packaging references](packaging.md)
 
 Open the HTML files directly. Search for a line like Cosmic Sprout, a scene like `#047` or an item like `043-01`. Select a card to see the location in the original. Arrow keys step through results. Export CSV includes every filtered result across pages.
 

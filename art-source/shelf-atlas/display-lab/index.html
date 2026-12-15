@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOPIS · Display Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab/lab.css">
+<script type="importmap">{ "imports": { "three": "../../../game/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Walkable store aisle"></canvas>
+<aside id="menu">
+  <h1><span>BOPIS</span> Display Lab</h1>
+  <p class="sub">Private study · Third-party photos</p>
+  <ol id="list"></ol>
+</aside>
+<section id="info" aria-live="polite">
+  <strong id="title"></strong><span id="note"></span><small id="stats"></small>
+</section>
+<nav id="bar" aria-label="Display controls">
+  <button id="toggle" aria-controls="menu" aria-expanded="true">Bays <kbd>M</kbd></button>
+  <button data-v="front">Front <kbd>F</kbd></button><button data-v="oblique">Angled <kbd>O</kbd></button>
+  <button data-v="shelf">Shelf <kbd>H</kbd></button><button data-v="cart">Cart <kbd>C</kbd></button>
+  <button data-v="overview">Above <kbd>G</kbd></button><button data-v="reset">Reset <kbd>R</kbd></button>
+  <button id="mode" aria-pressed="true" title="Switch upright items between camera-facing cards and boxes">Billboards <kbd>B</kbd></button>
+</nav>
+<div id="help">Drag to look &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; Shift to run &nbsp; · &nbsp; [ ] to switch bays</div>
+<script type="module" src="lab/main.js"></script>
+</body></html>
