@@ -6,14 +6,17 @@ export const BINDINGS = {
   hold: {
     forward: ['KeyW', 'ArrowUp'],
     back: ['KeyS', 'ArrowDown'],
-    left: ['KeyA', 'ArrowLeft'],
-    right: ['KeyD', 'ArrowRight'],
+    left: ['KeyA'],
+    right: ['KeyD'],
+    turnLeft: ['ArrowLeft'],
+    turnRight: ['ArrowRight'],
     run: ['ShiftLeft', 'ShiftRight'],
   },
   // Pressed: announced once each time a key goes down.
   press: {
     scan: ['KeyE'],
     mute: ['KeyM'],
+    toggleColor: ['KeyV'],
     toggleView: ['Tab'],
     toggleStopwatch: ['KeyT'],
     releaseMouse: ['Escape'],

@@ -24,6 +24,7 @@ import { CameraDirector } from './render/camera-director.js';
 import { makeOverviewCamera, makeShotCamera } from './render/cameras.js';
 import { PlayerView } from './render/player-view.js';
 import { ShiftView } from './render/shift-view.js';
+import { createStoreLook } from './render/store-look.js';
 import { createWorldScene } from './render/world-view.js';
 import { Hud } from './ui/hud.js';
 import { OrderHud } from './ui/order-hud.js';
@@ -62,6 +63,7 @@ async function start() {
   const movement = new MovementSystem({ player, controls, collision: baseline, bus });
   const loop = new FixedLoop().add(movement);
   if (fixed) {
+    if (query.get('look') === 'color') createStoreLook(scene)(true);
     pointerLook.enabled = false;
     start.hidden = true;
     hud.hidden = false;
@@ -69,6 +71,11 @@ async function start() {
     const art = document.querySelector('.hero img');
     await art.decode();
     const audio = createScanAudio();
+    const applyLook = createStoreLook(scene);
+    let color;
+    bus.on('action', action => {
+      if (action === 'toggleColor') applyLook(color = !color);
+    });
     // Each collision grid owns its query stamps. Keep exploration and fixed shots unchanged.
     const solids = [...world.solids, display].map(s => ({ ...s }));
     const collision = new CollisionWorld(solids);
@@ -79,6 +86,8 @@ async function start() {
     bus.on('start', ({ mode, practice }) => {
       Object.assign(player, new PlayerState(layout.player));
       cameras.active = playerView.camera;
+      color = mode === 'order';
+      applyLook(color);
       movement.collision = mode === 'order' ? collision : baseline;
       hud.hidden = mode === 'order';
       if (mode === 'order') shift.start(practice);

@@ -125,6 +125,10 @@ export class ShiftView {
     this.stock = displayShelf(root, art);
     this.shopper = createShopper();
     this.shopper.object.scale.setScalar(1.16);
+    const shadow = new Mesh(new CircleGeometry(0.35, 16), new MeshBasicMaterial({ color: ink, opacity: 0.24, transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.017;
+    this.shopper.object.add(shadow);
     root.add(this.shopper.object);
     const floor = trail(root, false), map = trail(root, true);
     this.marker = new Mesh(new CircleGeometry(1.2, 16), new MeshBasicMaterial({ color: red }));

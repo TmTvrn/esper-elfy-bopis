@@ -36,7 +36,7 @@ export class OrderHud {
       || target === 'wrongBay' && order.phase === 'bay' || target === 'shelf' && order.phase === 'reserve');
     this.sight.hidden = map;
     this.arrow.hidden = !!ready || !next || map;
-    this.guide.classList.toggle('ready', !!ready);
+    this.guide.classList.toggle('ready', ready && target === order.phase);
     if (!this.arrow.hidden) {
       const bearing = Math.atan2(player.x - next.x, player.z - next.z);
       this.arrow.style.transform = 'rotate(' + (player.yaw - bearing) + 'rad)';
@@ -45,7 +45,8 @@ export class OrderHud {
     set(this.notice, message);
     set(this.clock, practice ? 'Practice' : clock(order));
     const hint = !next ? 'Step away from the wall' : meters < 1.5 ? 'Face the label' : Math.ceil(meters) + ' m · ' + goal.label;
-    set(this.direction, ready ? 'E  ·  ' + (order.phase === 'bay' ? 'Hand off' : 'Scan') + ' ' + stations[target].label : hint);
-    set(this.keys, (this.pointerLook.dragging ? 'Drag to look   ·   ' : '') + 'Tab ' + (map ? 'return' : 'map') + '  ·  M ' + (this.muted ? 'unmute' : 'mute') + '  ·  Esc pause');
+    const action = target === 'bay' ? 'Hand off at' : 'Scan';
+    set(this.direction, ready ? 'E  ·  ' + action + ' ' + stations[target].label : hint);
+    set(this.keys, (this.pointerLook.dragging ? 'Drag to look   ·   ' : '') + 'Tab ' + (map ? 'return' : 'map') + '  ·  V palette  ·  M ' + (this.muted ? 'unmute' : 'mute') + '  ·  Esc pause');
   }
 }

@@ -1,7 +1,7 @@
 // Keeps the corner text up to date: area, frame rate, position, stopwatch and which renderer is in use.
 
 const REFRESH_MS = 250;
-const CONTROLS_HELP = 'WASD/arrows move · Shift run · Tab top-down view · T stopwatch · Esc free mouse';
+const CONTROLS_HELP = 'WASD move · ← → turn · Shift run · Tab map · V palette · T stopwatch · Esc pause';
 
 export class HudSystem {
   constructor({ hud, player, areas, stopwatch, backendName }) {

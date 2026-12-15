@@ -32,6 +32,7 @@ export class StartScreen {
         this.option.hidden = true;
       }
       this.setHidden(active);
+      if (!active) this.begin.focus();
     });
     bus.on('delivered', order => {
       this.home();

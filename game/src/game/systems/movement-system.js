@@ -14,6 +14,7 @@ export class MovementSystem {
     p.prevZ = p.z;
     if (!this.controls.active) return;
     const intent = this.controls.intent();
+    if (intent.turn) p.yaw += intent.turn * 2.1 * dt;
     if (intent.x === 0 && intent.z === 0) return;
 
     // Turn the "right / back" intent by the way the player faces, at walking or running speed.
