@@ -17,7 +17,7 @@ const P = {
   dome: { img: D + '08-1.webp', crop: [6, 6, 192, 340], side: '#c74c8f' },            // Krystal Princess dome blister
   cardA: { img: D + '36-2.webp', crop: [6, 6, 229, 338], side: '#f4f1f4' },           // Oshare fashion card
   cardB: { img: D + '36-3.webp', crop: [6, 6, 231, 338], side: '#f4f1f4' },
-  jill: { img: D + '26-1.webp', crop: [487, 255, 841, 553], side: '#c98d3e' },        // Jill-in-a-Box star lid, on the top face
+  jill: { img: D + '26-1.webp', crop: [487, 255, 841, 553], side: '#c98d3e' },        // Jill-in-a-Box star lid, on the front face
 }
 
 const WOOD = '#cdb48e', WOOD_D = '#a88f6a', FASCIA = '#e9e0cf', TRIM = '#8c7a62', BACK = '#ddd2bf', KICK = '#5e5448'
@@ -105,10 +105,10 @@ export function build(api) {
     { p: P.milky, n: 8, w: 0.28, d: 0.1, deep: 4, price: 'Oshare na Pony "Milky"  ¥1800 / $9.99' },
     { p: P.sindy, n: 4, w: 0.3, d: 0.13, deep: 3, price: 'Sindy La-Z-Boy chair  $6.99' },
   ], { gap: 0.035, gg: 0.07 })
-  // Step 2: dome blisters flanking wooden Jill-in-a-Box cubes (star lid on top).
+  // Step 2: dome blisters flanking wooden Jill-in-a-Box cubes (star lid turned to the aisle; top-face art did not render).
   row(s2, [
     { p: P.dome, n: 7, w: 0.15, d: 0.06, deep: 4, rx: -6, price: 'Krystal Princess dome  $4.99' },
-    { p: P.jill, n: 7, w: 0.2, d: 0.2, h: 0.2, top: true, deep: 2, price: 'Sindy Jill-in-a-Box  $8.49' },
+    { p: P.jill, n: 7, w: 0.2, d: 0.2, h: 0.2, deep: 2, price: 'Sindy Jill-in-a-Box  $8.49' },
     { p: P.dome, n: 7, w: 0.15, d: 0.06, deep: 4, rx: -6, price: 'Krystal Princess dome  $4.99' },
   ], { gap: 0.035, gg: 0.09 })
   // Step 3: Liddle Kiddles locket blisters, a long pink run.
