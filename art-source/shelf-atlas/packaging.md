@@ -1,5 +1,7 @@
 # Packaging references
 
+[Collectors and specialist archives](collectors.md) · [Search the concept art](index.html)
+
 Numbers identify concept images. **Seen** means the title, character or product type is legible at the level stated. **Compare** marks a related product or package treatment. Dates and dimensions belong to the linked examples. The art does not establish an exact retail edition.
 
 | Concept evidence | Real package or museum record | Shelf treatment to try |

@@ -1,0 +1,2 @@
+# Tiny inputs stay readable in cloud checkouts without LFS. Masters use repository defaults.
+*.jpg -filter -diff -merge -text
