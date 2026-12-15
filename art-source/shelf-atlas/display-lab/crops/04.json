@@ -1,0 +1,14 @@
+{
+  "03-sofubi/003.webp": { "crop": [205, 68, 460, 228], "why": "XX-10 carton front face; hand and carpet cut off" },
+  "03-sofubi/004.webp": { "crop": [210, 294, 325, 88], "why": "XX-10 carton long side band, used as a flat carton face" },
+  "03-sofubi/006.webp": [{ "crop": [180, 70, 375, 210], "why": "ZZ-5 lid face" }, { "crop": [168, 290, 382, 70], "why": "ZZ-5 side band for flat stacks" }],
+  "03-sofubi/010.webp": { "crop": [20, 70, 690, 336], "why": "Aquaman header card plus bag body; slight skew, some clutter top-left" },
+  "03-sofubi/019.webp": { "crop": [0, 0, 180, 226], "why": "whole header card with blister window" },
+  "03-sofubi/007.webp": { "crop": [100, 0, 350, 250], "why": "open leaflet, hand to the right excluded" },
+  "03-sofubi/018.webp": { "crop": [0, 0, 180, 124], "why": "clean pamphlet scan" },
+  "03-sofubi/020.webp": { "crop": [2, 2, 176, 251], "why": "clean newsletter scan" },
+  "03-sofubi/036.webp": { "crop": [0, 0, 180, 248], "why": "clean magazine scan" },
+  "03-sofubi/026.webp": [{ "crop": [55, 20, 75, 170], "why": "capsule machine star panel" }, { "crop": [73, 190, 48, 50], "why": "small boxed kit sample, cut by frame edge" }],
+  "03-sofubi/029.webp": { "crop": [120, 72, 232, 210], "why": "Bullmark logo title card from the commercial, used as header plaque" },
+  "skipped": ["027, 028, 030, 031 commercial stills with no package", "034, 035 documentary shelves of loose figures", "005 hand holding loose accessory"]
+}
