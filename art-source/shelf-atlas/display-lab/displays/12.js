@@ -142,7 +142,6 @@ export function build(api) {
     api.box({ x: cx, y: tl, z: 0.6, w: 0.16, h: 0.015, d: 0.08, color: C.post })
     api.card({ ...c, x: cx, y: tl + 0.012, z: 0.62, w: 0.19, rx: -14, bill: 15 })
   }
-  api.label({ text: 'From the 1980-81 trade catalogs', x: -2.42, y: tl - 0.05, z: 0.72, w: 0.6, h: 0.035, bg: C.ticket, fg: C.ink })
   const tr = floorStack(api, 2.42, 0.55, P.sk, 2, 3, 0.26)
   standee(api, U.sk, 2.42, tr, 0.5, 0.44, 22)
 

@@ -120,7 +120,6 @@ export function build(api) {
     api.shadow({ x: 0, z: 0, w: 0.42, d: 0.3, strength: 0.5 })
     api.box({ x: 0, y: 0, z: 0, w: 0.34, h: 0.02, d: 0.26, color: '#3a2c22' })
     api.box({ x: 0, y: 0, z: -0.02, w: 0.03, h: 0.86, d: 0.03, color: '#3a2c22' })
-    api.box({ x: 0, y: 0.84, z: -0.035, w: 0.5, h: 0.64, d: 0.02, color: GOLD })
   })
   api.card({ img: P + '02-3.webp', crop: [290, 390, 1450, 1830], x: 1.6, y: 0.86, z: 1.115, w: 0.46, bill: 20 })
   api.label({ text: 'Starring Teddy Ruxpin', x: 1.6, y: 0.78, z: 1.12, w: 0.44, h: 0.055, bg: '#3e2a22', fg: '#efd9a8', bold: true, ry: -18 })
