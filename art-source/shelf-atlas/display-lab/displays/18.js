@@ -62,12 +62,12 @@ export function build(api) {
         const key = skus[(k + i) % skus.length], s = S[key], gap = 0.025
         const cnt = Math.max(1, Math.floor((chordIn - 0.04) / (s.w + gap)))
         const row = cnt * s.w + (cnt - 1) * gap, zc = -0.07 - s.d / 2
-        api.shadow({ x: 0, y: top + 0.002, z: zc, w: row + 0.06, d: s.d + 0.08, strength: 0.55 })
+        api.shadow({ x: 0, y: top + 0.002, z: zc - s.d / 2, w: row + 0.06, d: 2 * s.d + 0.08, strength: 0.55 })
         for (let j = 0; j < cnt; j++) {
           const jit = (api.rand() - 0.5) * 4
           facing(key, { x: -row / 2 + s.w / 2 + j * (s.w + gap), y: top, z: zc, ry: jit })
           // second facing behind (visible over the front row from the back tiers' height)
-          if (s.d < 0.15) facing(key, { x: -row / 2 + s.w / 2 + j * (s.w + gap), y: top, z: zc - s.d - 0.04, ry: jit * 0.5 })
+          if (s.d <= 0.2) facing(key, { x: -row / 2 + s.w / 2 + j * (s.w + gap), y: top, z: zc - s.d - 0.02, ry: jit * 0.5 })
         }
       })
     }
@@ -95,14 +95,15 @@ export function build(api) {
   facing('hatch', { x: 0.64, y: stageY + H('hatch') * (0.3 / 0.28), z: 0.85, w: 0.24, d: 0.18, ry: -10 })
   // Storybook on a small wire easel, tapes leaning in front
   api.box({ x: -0.25, y: stageY, z: 1.18, w: 0.18, h: 0.02, d: 0.08, color: '#6b6258' })
-  facing('book', { x: -0.25, y: stageY + 0.01, z: 1.16, ry: 6, rx: -12 })
+  api.box({ x: -0.25, y: stageY, z: 1.14, w: 0.012, h: 0.24, d: 0.012, color: '#6b6258', rx: -14 })
+  api.card({ img: S.book.img, crop: S.book.crop, x: -0.25, y: stageY + 0.02, z: 1.19, w: 0.22, rx: -10, bill: 15 })
   for (let t = 0; t < 3; t++) facing('tape', { x: 0.08 + t * 0.13, y: stageY, z: 1.2, ry: -6 + t * 6, rx: -10 })
   facing('furby', { x: 0.62, y: stageY, z: 1.2, w: 0.18, d: 0.16, ry: -18 })
   facing('elmo', { x: -0.62, y: stageY, z: 1.22, w: 0.16, d: 0.11, ry: 18 })
   // Free-standing showcard (Super Softies header) on a stem standing on the stage
   api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.16, h: 0.012, d: 0.16, color: '#4a3e34' })
   api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.016, h: 0.62, d: 0.016, color: '#4a3e34' })
-  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.84, y: stageY + 0.62, z: 1.31, w: 0.34, ry: -8 })
+  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.84, y: stageY + 0.62, z: 1.31, w: 0.34, bill: 20 })
   // Cast list price board on a floor stand, front left
   api.at({ x: -1.6, z: 1.05, ry: 18 }, () => {
     api.shadow({ x: 0, z: 0, w: 0.4, d: 0.3, strength: 0.5 })
@@ -114,6 +115,15 @@ export function build(api) {
     const cast = ['Teddy Ruxpin  $69.99', 'Hatchimals  $59.99', 'Furby  $34.99', 'Tickle Me Elmo  $29.99', 'Super Softies 19 in.  $24.99', 'Huggy Bear  $19.99']
     cast.forEach((t, j) => api.label({ text: t, x: 0, y: 1.34 - j * 0.055, z: 0.002, w: 0.5, h: 0.045, bg: CREAM, fg: '#2a2420' }))
   })
+  // "Cast member" standee: out-of-box Teddy Ruxpin photo on a framed floor stand, front right
+  api.at({ x: 1.6, z: 1.1, ry: -18 }, () => {
+    api.shadow({ x: 0, z: 0, w: 0.42, d: 0.3, strength: 0.5 })
+    api.box({ x: 0, y: 0, z: 0, w: 0.34, h: 0.02, d: 0.26, color: '#3a2c22' })
+    api.box({ x: 0, y: 0, z: -0.02, w: 0.03, h: 0.86, d: 0.03, color: '#3a2c22' })
+    api.box({ x: 0, y: 0.84, z: -0.035, w: 0.5, h: 0.64, d: 0.02, color: GOLD })
+  })
+  api.card({ img: P + '02-3.webp', crop: [290, 390, 1450, 1830], x: 1.6, y: 0.86, z: 1.115, w: 0.46, bill: 20 })
+  api.label({ text: 'Starring Teddy Ruxpin', x: 1.6, y: 0.78, z: 1.12, w: 0.44, h: 0.055, bg: '#3e2a22', fg: '#efd9a8', bold: true, ry: -18 })
   // Proscenium: columns, header beam, valance, curtains
   for (const sx of [-1, 1]) {
     api.box({ x: sx * 2.84, y: 0, z: 0.25, w: 0.22, h: 2.45, d: 0.32, color: WOOD })

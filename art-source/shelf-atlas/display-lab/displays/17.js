@@ -19,7 +19,7 @@ const C = {
   dinoWin: [352, 312, 168, 158], dinoTall: [90, 485, 108, 230],
   iggF: [212, 36, 342, 448], iggB: [178, 15, 354, 462],
   mupTray: [552, 700, 196, 145],
-  godzHead: [20, 16, 236, 144], godzLip: [14, 305, 286, 30], godzPile: [80, 135, 215, 110],
+  godzHead: [88, 22, 160, 118], godzLip: [14, 305, 286, 30], godzPile: [80, 135, 215, 110],
   godzPhoto: [0, 20, 450, 300],
   moosePile: [30, 165, 400, 160], bonesPile: [0, 0, 500, 300],
   beanA: [20, 130, 150, 120], beanB: [165, 130, 175, 120], beanC: [338, 130, 135, 120],
@@ -31,9 +31,7 @@ export function build(api) {
   for (const f of Object.values(IMG)) if (!P.includes(f)) throw new Error('not in pool: ' + f)
 
   // ---- plinth: cream laminate body, oak top cap, recessed dark toe kick, floor shadow
-  // Built as two halves (joined at x = 0) so no single part is wider than the bay depth allows.
-  const plinth = (x, z, w, d, h) => { for (const s of [-1, 1]) half(x + s * w / 4, z, w / 2, d, h) }
-  const half = (x, z, w, d, h) => {
+  const plinth = (x, z, w, d, h) => {
     api.shadow({ x, z, w: w + 0.12, d: d + 0.12, strength: 0.55 })
     api.box({ x, y: 0, z: z - 0.03, w: w - 0.06, h: 0.07, d: d - 0.06, color: KICK })
     api.box({ x, y: 0.07, z, w, h: h - 0.1, d, color: CREAM })
@@ -64,7 +62,7 @@ export function build(api) {
   }
 
   // ================= plinths =================
-  const Y1 = 0.4, Y2 = 0.6, Y3 = 0.8
+  const Y1 = 0.35, Y2 = 0.65, Y3 = 1.0
   const Z1 = 0.0, Z2 = -0.8, Z3 = -1.55
   plinth(0, Z1, 4.4, 0.85, Y1)   // front step, z -0.425..0.425
   plinth(0, Z2, 3.8, 0.75, Y2)   // middle step
@@ -74,7 +72,7 @@ export function build(api) {
   // Left: Godzilla bean dolls counter box (printed lip strip + die-cut header art, pile of dolls).
   tray({ x: -1.0, y: Y3, z: Z3 + 0.05, w: 0.9, d: 0.5, lip: 0.1, back: 0.2, color: '#c9433c', price: '' }, (t) => {
     api.pack({ img: IMG.godz, crop: C.godzLip, x: 0, y: 0, z: t.d / 2 + 0.002, w: t.w, d: 0.004, side: '#c9433c' })
-    api.card({ img: IMG.godz, crop: C.godzHead, x: 0, y: 0.18, z: -t.d / 2 + 0.02, w: 0.7 })
+    api.card({ img: IMG.godz, crop: C.godzHead, x: 0.05, y: 0.16, z: -t.d / 2 + 0.02, w: 0.44 })
     api.pack({ img: IMG.godz, crop: C.godzPile, face: 'top', x: 0, y: 0.06, z: 0.01, w: 0.84, hh: 0.02, side: '#3f7a3a', rx: 8 })
     for (let i = 0; i < 7; i++) api.box({ x: -0.34 + i * 0.11 + (R() - 0.5) * 0.03, y: 0.08, z: -0.1 + (R() - 0.5) * 0.2, w: 0.09, h: 0.08 + R() * 0.04, d: 0.08, color: i % 3 ? '#4f8a3e' : '#e3c13a' })
   })
@@ -140,7 +138,7 @@ export function build(api) {
     rows(IMG.soak, C.soakCard, 0.18, 0.05, 3, 4, t, '#e8e4dc', { rx: -8 }))
 
   // ================= end stacks on low risers =================
-  const riser = (x) => { for (const z of [-0.925, -0.175]) { api.shadow({ x, z, w: 0.78, d: 0.78, strength: 0.55 }); api.box({ x, y: 0, z, w: 0.72, h: 0.12, d: 0.75, color: WOOD_D }) } }
+  const riser = (x) => { api.shadow({ x, z: -0.55, w: 0.78, d: 1.55, strength: 0.55 }); api.box({ x, y: 0, z: -0.55, w: 0.72, h: 0.12, d: 1.5, color: WOOD_D }) }
   const stack = (x, z, img, crop, w, d, n, side, ry = 0, y0 = 0.12) => {
     const h = w * api.aspect(img, crop)
     for (let i = 0; i < n; i++) api.pack({ img, crop, x: x + (R() - 0.5) * 0.02, y: y0 + i * h, z, w, d, side, ry: ry + (R() - 0.5) * 3 })
@@ -162,6 +160,22 @@ export function build(api) {
   stack(2.8, -1.0, IMG.iggB, C.iggB, 0.3, 0.15, 1, '#3a2c6a', 90)
   stack(2.45, -1.15, IMG.iggF, C.iggF, 0.3, 0.15, 2, '#2a3f8a', 0)
   api.label({ text: 'Nerf Blast-a-Ball  $17.99', x: 2.6, y: 0.02, z: 0.205, w: 0.5, h: 0.07, bg: '#fbf6ea', fg: '#7a2a1e', bold: true })
+
+  // ================= turning product cards (free-standing, bill) =================
+  // Floor standee: Super Soaker 50 hero box on a steel stem with weighted base, left of the island front.
+  const standee = (x, z, img, crop, w, top, bill) => {
+    const h = w * api.aspect(img, crop)
+    api.shadow({ x, z, w: 0.36, d: 0.36, strength: 0.5 })
+    api.box({ x, y: 0, z, w: 0.32, h: 0.025, d: 0.32, color: '#4a4440' })
+    api.box({ x, y: 0.025, z, w: 0.025, h: top - h * 0.5 - 0.025, d: 0.025, color: '#7c766e' })
+    api.card({ img, crop, x, y: top - h, z: z + 0.02, w, bill })
+  }
+  standee(-2.6, 0.62, IMG.soak, C.soak50, 0.56, 1.5, 22)
+  // Die-cut Igglepiggle try-me box on a stem, right of the island front.
+  standee(2.6, 0.62, IMG.iggF, C.iggF, 0.4, 1.55, 25)
+  // Easel card on the front step: Nerf ball box, "the world's first indoor ball".
+  api.box({ x: 0.1, y: Y1, z: 0.33, w: 0.03, h: 0.2, d: 0.03, color: WOOD_D })
+  api.card({ img: IMG.nerf, crop: C.nerfBall, x: 0.1, y: Y1 + 0.12, z: 0.35, w: 0.22, bill: 15 })
 
   // Front kick-face sign strip on the lowest step.
   api.label({ text: 'Please touch: try-me toys on every step', x: 0, y: 0.17, z: 0.427, w: 1.6, h: 0.1, bg: '#2f4a6a', fg: '#fff8e8', bold: true })

@@ -126,14 +126,32 @@ export function build(api) {
     api.box({ x, y: 0.365 + h - 0.012, z: -0.31, w: w + 0.004, h: 0.012, d: 0.445, color: '#a5814f' })  // tape seam
     api.label({ text: t, x, y: 0.365 + h * 0.45, z: -0.088, w: w * 0.8, h: 0.05, bg: '#f2ead8', fg: '#2a2724' })
   }
-  // Space sets: open tray with cards stacked flat, art up.
+  // Space sets: stepped kraft easel, cards leaning back, 3 deep per facing.
   const tx = X0 + 3 * SEC
   api.shadow({ x: tx + 0.6, y: 0.366, z: -0.3, w: 1.1, d: 0.5, strength: 0.4 })
-  api.box({ x: tx + 0.6, y: 0.365, z: -0.3, w: 1.08, h: 0.05, d: 0.5, color: COL.kraft })
-  ;[[C.expl, 0.33], [C.expn, 0.6], [C.prob, 0.87]].forEach(([[img, crop, side], dx]) => {
-    for (let k = 0; k < 4; k++) api.pack({ img, crop, side, face: 'top', x: tx + dx, y: 0.375 + k * 0.012, z: -0.3, w: 0.2, hh: 0.012, rx: -8 })
+  api.box({ x: tx + 0.6, y: 0.365, z: -0.2, w: 1.08, h: 0.04, d: 0.3, color: COL.kraft })               // front step
+  api.box({ x: tx + 0.6, y: 0.365, z: -0.47, w: 1.08, h: 0.16, d: 0.24, color: '#a5814f' })             // back riser
+  api.box({ x: tx + 0.6, y: 0.405, z: -0.06, w: 1.08, h: 0.03, d: 0.012, color: '#a5814f' })            // front ledge
+  const easel = (row, y, z) => row.forEach(([[img, crop, side], dx, w]) => {
+    for (let k = 2; k >= 0; k--) api.pack({ img, crop, side, x: tx + dx, y, z: z - k * 0.03, w, d: 0.012, rx: -14 })
   })
-  api.box({ x: tx + 0.6, y: 0.365, z: -0.04, w: 1.08, h: 0.07, d: 0.012, color: '#a5814f' })            // tray front
+  easel([[C.expl, 0.16, 0.2], [C.expn, 0.42, 0.19], [C.expl, 0.68, 0.2], [C.expn, 0.94, 0.19]], 0.408, -0.1)
+  easel([[C.prob, 0.22, 0.16], [C.hawk, 0.48, 0.15], [C.prob, 0.74, 0.16], [C.hawk, 0.98, 0.15]], 0.528, -0.43)
+
+  // Turning product cards: two floor standees on stems at the run ends, one clip talker on the deck.
+  const standee = ([img, crop], x, z, w, bill) => {
+    const h = w * api.aspect(img, crop)
+    api.shadow({ x, z, w: 0.46, d: 0.34, strength: 0.6 })
+    api.box({ x, y: 0, z, w: 0.4, h: 0.02, d: 0.28, color: '#5a524a' })
+    api.box({ x, y: 0.02, z: z - 0.02, w: 0.025, h: 0.88, d: 0.025, color: '#9d968c' })
+    api.card({ img, crop, x, y: 0.9, z, w, h, bill })
+  }
+  standee(C.spid, -2.5, 0.55, 0.44, 20)
+  standee(C.prob, 2.5, 0.55, 0.46, 20)
+  const tlx = X0 + 2 * SEC
+  api.box({ x: tlx, y: 0.365, z: -0.08, w: 0.08, h: 0.012, d: 0.06, color: '#5a524a' })
+  api.box({ x: tlx, y: 0.377, z: -0.08, w: 0.008, h: 0.2, d: 0.008, color: '#9d968c' })
+  api.card({ img: C.joke[0], crop: C.joke[1], x: tlx, y: 0.56, z: -0.075, w: 0.15, bill: 15 })
 
   // Price strip along the deck lip.
   const strip = ['MEGO SUPER HEROES  8 IN.  $3.99', 'IMPORT CARDS  $4.49', 'TMNT  $5.99   MEGA CONSTRUX  $6.99', 'SPACE CARDS  49c - 98c']
@@ -144,7 +162,7 @@ export function build(api) {
     const ry = side < 0 ? 35 : -35, W = 0.62
     const hx = side * (SEC * N / 2 + 0.03), r = ry * Math.PI / 180
     api.at({ x: hx + side * (W / 2) * Math.cos(r), z: BOARD_Z + (W / 2) * Math.abs(Math.sin(r)), ry }, () => {
-      api.shadow({ x: 0, z: 0.1, w: W + 0.1, d: 0.5, strength: 0.5 })
+      api.shadow({ x: 0, z: 0.1, w: W - 0.02, d: 0.36, strength: 0.5 })
       api.box({ x: 0, y: 0, z: 0.1, w: W, h: 0.34, d: 0.36, color: COL.kick })
       api.box({ x: 0, y: 0.34, z: 0.1, w: W, h: 0.025, d: 0.38, color: COL.deck })
       api.box({ x: 0, y: 0.36, z: -0.08, w: W, h: 1.94, d: 0.03, color: COL.board })

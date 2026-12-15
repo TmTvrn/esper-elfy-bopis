@@ -156,6 +156,17 @@ export function build(api) {
   label({ text: 'OBSCURE INTERNATIONAL FINDS', x: -1.95, y: 2.365, z: CZ + 0.22, w: 1.4, h: 0.12, bg: '#efe4c8', fg: '#3b2a1e', bold: true })
   label({ text: 'COLLECTOR SHOWCASE', x: 1.95, y: 2.365, z: CZ + 0.22, w: 1.4, h: 0.12, bg: '#efe4c8', fg: '#3b2a1e', bold: true })
 
+  // Free-standing turning product cards on brass floor stems beside the plinth (museum standees).
+  const standee = (x, z, art, w, y, text) => {
+    const h = w * api.aspect(art.img, art.crop)
+    shadow({ x, z, w: 0.36, d: 0.36, strength: 0.55 })
+    box({ x, y: 0, z, w: 0.32, h: 0.025, d: 0.32, color: WOOD_D })            // weighted base
+    box({ x, y: 0.025, z, w: 0.025, h: y - 0.025 + h * 0.3, d: 0.025, color: BRASS }) // stem up behind the card
+    card({ ...art, x, y, z: z + 0.02, w, bill: 22 })
+    label({ text, x, y: y - 0.06, z: z + 0.02, w: w, h: 0.05, bg: '#3b2a1e', fg: '#f1e4c4', bold: true })
+  }
+  standee(-1.7, 0.95, CARD[280], 0.34, 1.0, 'Mod. 280 | Mexico 1973')
+  standee(1.7, 0.95, DELUXE, 0.44, 1.05, 'de Luxe Mod. 289 | 1973')
   // Low drawer plinth in front with a lit top tray
   const PZ = 0.65, PW = 2.4, PD = 0.8, PH = 0.56
   api.at({ x: 0, z: PZ }, () => {
@@ -191,6 +202,10 @@ export function build(api) {
       pack({ ...c, face: 'top', hh: 0.02, x: -0.2 + i * 0.15, y: fy, z: 0.2, w: CARD_W })
     })
     ;[281, 286].forEach((m, i) => pack({ ...CARD[m], face: 'top', hh: 0.02, x: -0.5 + i * 0.15, z: -0.14, y: fy, w: CARD_W }))
+    // small turning museum card on a stand in the tray: a carded Capitan Boy
+    box({ x: 0.2, y: fy, z: -0.22, w: 0.12, h: 0.012, d: 0.08, color: BRASS })
+    box({ x: 0.2, y: fy + 0.012, z: -0.24, w: 0.012, h: 0.1, d: 0.012, color: BRASS })
+    card({ ...CARD[285], x: 0.2, y: fy + 0.05, z: -0.225, w: 0.13, bill: 25 })
     label({ text: 'Loose figures, film stills, catalogue proofs | Mexico 1972-77', x: 0, y: ty + 0.012, z: PD / 2 + 0.002, w: 1.0, h: 0.04, bg: '#3b2a1e', fg: '#f1e4c4' })
   })
 }

@@ -133,12 +133,12 @@ export function build(api) {
   api.label({ text: 'BRICK TUBES  $7.99', x: towX, y: 0.03, z: towZ + 0.227, w: 0.6, h: 0.07, bg: '#fffdf6', fg: '#2a2724', bold: true })
 
   // ---------- build table plinth ----------
-  const tX = 0, tZ = 0.35, tW = 2.1, tD = 0.95, tH = 0.5
+  const tX = 0, tZ = 0.5, tW = 2.1, tD = 0.95, tH = 0.4
   box({ x: tX, y: 0, z: tZ, w: tW - 0.1, h: 0.06, d: tD - 0.1, color: '#6f685e' }) // recessed toe
   box({ x: tX, y: 0.06, z: tZ, w: tW, h: tH - 0.06, d: tD, color: WOOD })
   box({ x: tX, y: tH, z: tZ, w: tW + 0.04, h: 0.03, d: tD + 0.04, color: '#f1ebdf' }) // top
   shadow({ x: tX, z: tZ, w: tW + 0.3, d: tD + 0.3, strength: 0.65 })
-  api.label({ text: 'BUILD TABLE  -  TRY A SET', x: tX, y: 0.24, z: tZ + tD / 2 + 0.002, w: 1.1, h: 0.1, bg: WOOD, fg: '#2a2724', bold: true })
+  api.label({ text: 'BUILD TABLE  -  TRY A SET', x: tX, y: 0.17, z: tZ + tD / 2 + 0.002, w: 1.1, h: 0.1, bg: WOOD, fg: '#2a2724', bold: true })
   const top = tH + 0.03
   // baseplate
   box({ x: 0.25, y: top, z: tZ + 0.05, w: 0.8, h: 0.012, d: 0.6, color: '#6f9c62' })
@@ -167,13 +167,26 @@ export function build(api) {
   for (let i = 0; i < 6; i++) brick(-0.25 + api.rand() * 0.15, bp, tZ + 0.25 - i * 0.07, B * (1 + (i % 2)), B / 2, cols[i % 3])
   // sets on the table
   pack(KNEX, { x: -0.75, y: top, z: tZ - 0.25, w: 0.36, d: 0.11, ry: 12 })
-  pack(STICKLE, { x: -0.55, y: top, z: tZ + 0.2, w: 0.34, d: 0.08, ry: 20, rx: -8 })
+  // Stickle Bricks lid standee on a stem with a weighted foot (turns toward the shopper)
+  box({ x: -0.6, y: top, z: tZ + 0.18, w: 0.16, h: 0.012, d: 0.12, color: '#5b554c' })
+  box({ x: -0.6, y: top + 0.012, z: tZ + 0.18, w: 0.012, h: 0.12, d: 0.012, color: '#8c857a' })
+  api.card({ img: STICKLE.img, crop: STICKLE.crop, x: -0.6, y: top + 0.13, z: tZ + 0.185, w: 0.36, bill: 25 })
   pack(PLAYPLAX, { x: 0.85, y: top, z: tZ + 0.2, w: 0.36, face: 'top', hh: 0.06, ry: -15 })
   pack(TSUMIKI, { x: 0.85, y: top, z: tZ - 0.25, w: 0.17, d: 0.1, ry: -18 })
   api.card({ img: P + '40-01.webp', x: -0.25, y: top, z: tZ - 0.33, w: 0.16, rx: -10 })
   // free-standing price tent
   api.label({ text: 'SETS FROM $6.49', x: 0.85, y: top, z: tZ + 0.43, w: 0.3, h: 0.08, bg: '#fffdf6', fg: '#b3412e', bold: true, rx: -15 })
 
+  // floor stand with a K'Nex hero-box cut-out, between the table and the tube tower
+  const fsX = 1.36, fsZ = 1.12
+  box({ x: fsX, y: 0, z: fsZ, w: 0.32, h: 0.02, d: 0.28, color: '#5b554c' })
+  shadow({ x: fsX, z: fsZ, w: 0.42, d: 0.36, strength: 0.5 })
+  box({ x: fsX, y: 0.02, z: fsZ, w: 0.025, h: 0.92, d: 0.025, color: '#8c857a' })
+  api.card({ img: KNEX.img, crop: KNEX.crop, x: fsX, y: 0.94, z: fsZ + 0.02, w: 0.46, bill: 20 })
+  // die-cut Bionicle tub header on a stem rising from the pyramid's top row
+  const pyrTop = 0.162 + 4 * (th + 0.008) - 0.008
+  box({ x: pyrX, y: pyrTop, z: pyrZ - 0.1, w: 0.02, h: 0.26, d: 0.02, color: '#8c857a' })
+  api.card({ img: BIONICLE.img, crop: BIONICLE.crop, x: pyrX, y: pyrTop + 0.24, z: pyrZ - 0.08, w: 0.26, bill: 15 })
   // side-return posters (outer faces)
   api.card({ img: P + '09-01.webp', crop: [0, 30, 768, 330], x: -2.48, y: 1.25, z: -1.95, w: 0.62, ry: -90 })
   api.label({ text: 'BRICKS & MORTAR SETS', x: -2.48, y: 1.05, z: -1.95, w: 0.62, h: 0.08, ry: -90, bold: true })

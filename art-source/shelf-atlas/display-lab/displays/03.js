@@ -99,8 +99,8 @@ export function build(raw) {
   for (const x of [-2.55, -2.06, -1.57]) P('speeder', { x, y: RISER_TOP, z: -0.14, w: 0.46, d: 0.16 })
   ticket(-2.3, RISER_TOP - 0.06, -0.035, 'Speeder $12.99')
   // front deck: flat stand-in playset boxes and Micronauts boxes
-  standInStack(api, -2.4, 0.16, 0.62, 0.38, ['#2e3f63', '#34476e', '#2e3f63'], 'SPACE BASE PLAYSET', '$24.99')
-  for (const [x, r] of [[-1.85, 0], [-1.58, 0], [-1.31, 0]]) P('micro', { x, y: DECK_TOP, z: 0.18 - r, w: 0.25, d: 0.14 })
+  standInStack(api, -2.4, 0.16, 0.62, 0.38, ['#2e3f63', '#34476e'], 'SPACE BASE PLAYSET', '$24.99')
+  for (const [x, r] of [[-1.88, 0], [-1.26, 0]]) P('micro', { x, y: DECK_TOP, z: 0.18 - r, w: 0.25, d: 0.14 })
   api.shadow({ x: -1.58, y: DECK_TOP + 0.001, z: 0.18, w: 0.85, d: 0.2, strength: 0.45 })
 
   // ---- Center: adventure figures (warm cream and orange) ------------------------
@@ -122,9 +122,26 @@ export function build(raw) {
   for (let i = 0; i < 11; i++) P('redbox', { x: -0.82 + i * 0.164, y: RISER_TOP, z: -0.13, w: 0.14, d: 0.14 })
   ticket(0, RISER_TOP - 0.06, -0.035, 'Vehicle $6.99')
   // front deck: toolbox playset boxes, art on the lid, stacked flat
-  for (const x of [-0.5, 0.2]) playsetStack(api, P, x, 3)
-  card('kite', { x: 0.75, y: DECK_TOP, z: 0.3, w: 0.3, bill: 15 })  // free-standing shelf talker
-  api.box({ x: 0.75, y: DECK_TOP, z: 0.29, w: 0.04, h: 0.1, d: 0.04, color: UPRIGHT })
+  for (const x of [-0.5, 0.2]) playsetStack(api, P, x, 2)
+  // shelf talker on a stem: Sky Surfer kite card
+  api.box({ x: 0.75, y: DECK_TOP, z: 0.27, w: 0.12, h: 0.02, d: 0.1, color: '#4a423a' })
+  api.box({ x: 0.75, y: DECK_TOP + 0.02, z: 0.27, w: 0.015, h: 0.24, d: 0.015, color: '#8a8175' })
+  card('kite', { x: 0.75, y: DECK_TOP + 0.2, z: 0.285, w: 0.32, bill: 15 })
+  // die-cut header on a stem over the playsets: Adventure People
+  api.box({ x: -0.15, y: DECK_TOP, z: 0.3, w: 0.015, h: 0.5, d: 0.015, color: '#8a8175' })
+  api.box({ x: -0.15, y: DECK_TOP, z: 0.3, w: 0.1, h: 0.015, d: 0.08, color: '#4a423a' })
+  card('adv', { x: -0.15, y: DECK_TOP + 0.42, z: 0.31, w: 0.24, bill: 25 })
+  // floor standees at the run ends: 12-inch box cut-out (left), Electroman counter display on a plinth (right)
+  api.box({ x: -2.7, y: 0, z: 0.85, w: 0.34, h: 0.03, d: 0.28, color: '#4a423a' })
+  api.box({ x: -2.7, y: 0.03, z: 0.8, w: 0.03, h: 0.6, d: 0.03, color: '#8a8175' })
+  api.shadow({ x: -2.7, z: 0.85, w: 0.42, d: 0.34, strength: 0.55 })
+  card('chewie', { x: -2.7, y: 0.03, z: 0.83, w: 0.36, bill: 20 })
+  api.box({ x: 2.68, y: 0, z: 0.82, w: 0.44, h: 0.62, d: 0.4, color: '#b14a2f' })
+  api.box({ x: 2.68, y: 0.62, z: 0.82, w: 0.48, h: 0.03, d: 0.44, color: '#e9dcc0' })
+  api.label({ text: 'ELECTROMAN $11.99', x: 2.68, y: 0.3, z: 1.022, w: 0.4, h: 0.07, bg: '#b14a2f', fg: '#fff2d8', bold: true })
+  api.shadow({ x: 2.68, z: 0.82, w: 0.54, d: 0.5, strength: 0.6 })
+  api.box({ x: 2.68, y: 0.65, z: 0.76, w: 0.02, h: 0.3, d: 0.02, color: '#4a423a', rx: -12 })
+  card('eldisp', { x: 2.68, y: 0.65, z: 0.82, w: 0.42, rx: -6, bill: 18 })
 
   // ---- Right: racing cars (teal) ---------------------------------------------
   for (const [i, x] of [1.19, 1.64, 2.09, 2.54].entries()) for (let s = 0; s < 4; s++)
@@ -142,8 +159,8 @@ export function build(raw) {
   ticket(1.9, RISER_TOP - 0.06, -0.035, '5-Car $4.99')
   // front deck: track set boxes lying flat, art on top; stand-in garage boxes
   for (const x of [1.3, 1.9]) {
-    for (let s = 0; s < 3; s++) {
-      const top = s === 2
+    for (let s = 0; s < 2; s++) {
+      const top = s === 1
       if (top) P('thund', { x, y: DECK_TOP + s * 0.09, z: 0.155, w: 0.52, hh: 0.09, face: 'top' })
       else api.box({ x, y: DECK_TOP + s * 0.09, z: 0.155, w: 0.52, h: 0.088, d: h('thund', 0.52), color: s ? '#3fa3b4' : '#3796a6' })
     }

@@ -123,16 +123,16 @@ export function build(api) {
 
   // ---------- stock: three bays grouped by color ----------
   // each tier: back row raised on a riser, front row on the glass; rows centered in the bay
-  const row = (bx, y, z, keys, maxW = 1.68) => {
+  const row = (bx, y, z, keys, maxW = 1.68, sc = 1) => {
     const items = keys.map((k) => (Array.isArray(k) ? k : [k]))
-    const widths = items.map((st) => Math.max(...st.map((k) => P[k].w)))
+    const widths = items.map((st) => Math.max(...st.map((k) => P[k].w * sc)))
     const sum = widths.reduce((a, b) => a + b, 0)
     const gap = Math.max(0.015, (maxW - sum) / (items.length + 1))
     let x = bx - (sum + gap * (items.length - 1)) / 2
     items.forEach((st, i) => {
       const cx = x + widths[i] / 2
       let yy = y
-      st.forEach((k) => { yy += put(k, cx + (api.rand() - 0.5) * 0.01, yy, z + (api.rand() - 0.5) * 0.01) })
+      st.forEach((k) => { yy += sc * put(k, cx + (api.rand() - 0.5) * 0.01, yy, z + (api.rand() - 0.5) * 0.01, { w: P[k].w * sc }) })
       shadow({ x: cx, y: y + 0.001, z, w: widths[i] + 0.04, d: 0.16, strength: 0.45 })
       x += widths[i] + gap
     })
@@ -166,9 +166,10 @@ export function build(api) {
   ]
   BAYS.forEach((bx, b) => LEVELS.forEach((lv, t) => {
     const [back, front] = TIERS[b * 3 + t]
-    const ry = riser(bx, lv)
-    row(bx, ry, -0.6, back)
-    row(bx, lv, -0.2, front)
+    const top = t === 2, sc = top ? 0.88 : 1 // top tier: smaller boxes, lower riser, so tops stay under ~1.95 m
+    const ry = top ? (box({ x: bx, y: lv, z: -0.62, w: BW - 0.1, h: 0.025, d: 0.42, color: '#e6dccb' }), lv + 0.025) : riser(bx, lv)
+    row(bx, ry, -0.6, back, 1.68, sc)
+    row(bx, lv, -0.2, front, 1.68, sc)
     tickets(bx, lv, front.concat(back.map((s) => s[0])).slice(0, 4))
   }))
 
@@ -181,5 +182,22 @@ export function build(api) {
     facings++
   }))
   api.label({ text: 'Free catalogs', x: BAYS[1] - 0.68, y: 0.6, z: 0.035, w: 0.18, h: 0.026, bg: '#3a2a1c', fg: '#f2e6cc', rx: -20 })
+  // ---------- free-standing turning cards at shopper height ----------
+  const standee = (img, crop, x, z, w, bill, plinthH = 0.05) => {
+    const h = w * api.aspect(img, crop)
+    shadow({ x, z, w: w + 0.2, d: 0.5, strength: 0.6 })
+    box({ x, y: 0, z, w: w * 0.7, h: plinthH, d: 0.36, color: WOOD_D }) // weighted floor base
+    box({ x, y: plinthH, z: z - 0.06, w: 0.03, h: h * 0.85, d: 0.03, color: BRASS }) // stem behind the cut-out
+    api.card({ img, crop, x, y: plinthH + 0.01, z, w, bill }); facings++
+  }
+  standee(S + '008.webp', [250, 30, 140, 336], -2.45, 1.05, 0.56, 22)   // life-size Shogun Goldorak carton standee
+  standee(S + '001.webp', [112, 46, 222, 356], 2.5, 1.0, 0.44, 18, 0.42) // Tetsujin 28 carton on a riser plinth
+  // catalog easel on a small lectern beside the Tetsujin standee
+  box({ x: 1.95, y: 0, z: 1.15, w: 0.3, h: 0.9, d: 0.26, color: WOOD })
+  box({ x: 1.95, y: 0.9, z: 1.15, w: 0.34, h: 0.03, d: 0.3, color: WOOD_D })
+  shadow({ x: 1.95, z: 1.15, w: 0.45, d: 0.4, strength: 0.55 })
+  box({ x: 1.95, y: 0.93, z: 1.1, w: 0.02, h: 0.18, d: 0.02, color: BRASS })
+  api.card({ img: S + '023.webp', x: 1.95, y: 0.93, z: 1.12, w: 0.2, bill: 25 }); facings++
+  api.label({ text: '1999 Big Toy Catalog  free', x: 1.95, y: 0.76, z: 1.285, w: 0.28, h: 0.04, bg: '#f4f0e6', fg: '#3a2a1c' })
   api.facings = facings
 }

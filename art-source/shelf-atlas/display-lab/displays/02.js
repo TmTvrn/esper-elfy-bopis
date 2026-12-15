@@ -129,7 +129,7 @@ export function build(api) {
     api.shadow({ x: cx, y: y + 0.001, z: cz, w: tw + 0.04, d: td + 0.04, strength: 0.5 })
     api.box({ x: cx, y, z: cz, w: tw, h: 0.012, d: td, color: CARD })
     for (const sx of [-1, 1]) api.box({ x: cx + sx * (tw / 2 - 0.004), y, z: cz, w: 0.008, h: 0.12, d: td, color: CARD })
-    api.box({ x: cx, y, z: fz - td + 0.004, w: tw, h: 0.16, d: 0.008, color: CARD })
+    api.box({ x: cx, y, z: fz - td + 0.004, w: tw, h: 0.26, d: 0.008, color: CARD })
     if (boxes.img) pk(boxes.img, { x: cx, y: y + 0.012, z: cz + 0.04, w: 0.26 / asp(boxes.img), h: 0.26, d: 0.16 })
     else {
       const ws = boxes.map((k) => 0.25 / asp(k)), tot = ws.reduce((a, b) => a + b, 0) + 0.004 * (ws.length - 1)
@@ -138,9 +138,9 @@ export function build(api) {
     }
     const [himg, hcrop] = header
     const hw = tw * 0.9, hh = Math.min(hw * hcrop[3] / hcrop[2], 0.42)
-    api.card({ img: himg, crop: hcrop, x: cx, y: y + 0.15, z: fz - td + 0.01, w: hh / (hcrop[3] / hcrop[2]), h: hh })
-    if (front) api.card({ img: front[0], crop: front[1], x: cx, y: y + 0.008, z: fz + 0.006, w: tw - 0.02, h: 0.1 })
-    else api.box({ x: cx, y, z: fz, w: tw, h: 0.1, d: 0.008, color: CARD })
+    api.card({ img: himg, crop: hcrop, x: cx, y: y + 0.25, z: fz - td + 0.01, w: hh / (hcrop[3] / hcrop[2]), h: hh })
+    api.box({ x: cx, y, z: fz, w: tw, h: 0.1, d: 0.008, color: CARD })
+    if (front) { const fa = front[1][3] / front[1][2], fw = Math.min(tw - 0.02, 0.094 / fa); api.card({ img: front[0], crop: front[1], x: cx, y: y + 0.004, z: fz + 0.006, w: fw, h: fw * fa }) }
   }
   tray(-1.0, 0.62, ['joker', 'riddler', 'mxy', 'penguin'], [P('005'), [95, 20, 310, 215]], [P('005'), [55, 470, 390, 72]])
   tray(-0.33, 0.6, ['batman', 'robin', 'aquaman', 'batman'], [P('002'), [125, 40, 320, 120]], [P('003'), [48, 376, 298, 118]])
@@ -198,6 +198,17 @@ export function build(api) {
     ticket(0, 0.576, 0.018, 'SPACEX SUPERSET 1', '$12.99')
     ticket(0, 1.356, 0.018, 'AMERICAN WEST TRAY', '$17.82')
   })
+  // ---------- turning product cards on floor stands ----------
+  const standee = (x, z, img, crop, w, sy, bill) => {
+    const h = w * crop[3] / crop[2]
+    api.shadow({ x, z, w: 0.42, d: 0.32, strength: 0.5 })
+    api.box({ x, y: 0, z, w: 0.38, h: 0.03, d: 0.28, color: '#4e4235' })
+    api.box({ x, y: 0.03, z: z - 0.03, w: 0.035, h: sy + h * 0.5 - 0.03, d: 0.035, color: METAL })
+    api.card({ img, crop, x, y: sy, z, w, h, bill })
+  }
+  standee(-2.55, 0.42, P('008'), [172, 5, 160, 195], 0.5, 0.95, 20)   // Marvel poster art standee
+  standee(2.55, 0.42, P('008'), [335, 5, 160, 195], 0.5, 0.95, 20)    // DC poster art standee
+  standee(-1.66, 0.36, P('025'), [102, 30, 268, 555], 0.24, 0.62, 25)  // Fighting Furies box cut-out on a stem
 }
 
 // extra keys used above
