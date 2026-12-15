@@ -190,7 +190,7 @@ export function build(api) {
   standee(P.tronUS, -2.68, 0.75, 0.5, 0.95, 25)       // oversize Tron box cut-out at the left end
   // box card on a stem, centered on the counter between demo stands
   box({ x: 0, y: TOP, z: 0.03, w: 0.12, h: 0.015, d: 0.1, color: KICK })
-  box({ x: 0, y: TOP + 0.015, z: 0.03, w: 0.012, h: 0.3, d: 0.012, color: STEEL })
-  api.card({ img: P.machine.img, crop: P.machine.crop, x: 0, y: TOP + 0.3, z: 0.04, w: 0.3, bill: 15 })
+  box({ x: 0, y: TOP + 0.015, z: 0.03, w: 0.012, h: 0.56, d: 0.012, color: STEEL })
+  api.card({ img: P.machine.img, crop: P.machine.crop, x: 0, y: TOP + 0.56, z: 0.04, w: 0.36, bill: 15 })
 }
 void POOLS
