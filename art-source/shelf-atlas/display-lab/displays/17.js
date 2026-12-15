@@ -15,7 +15,7 @@ const IMG = {
 }
 const C = {
   nerfBall: [660, 1370, 540, 520], hornet: [1440, 1240, 1800, 640], blast: [1170, 470, 2310, 740], mine: [3560, 1130, 600, 880],
-  soak50: [16, 130, 300, 170], xp65: [322, 145, 265, 145], soakCard: [178, 8, 104, 112],
+  soak50: [20, 133, 294, 165], xp65: [322, 145, 265, 145], soakCard: [178, 8, 104, 112],
   dinoWin: [352, 312, 168, 158], dinoTall: [90, 485, 108, 230],
   iggF: [212, 36, 342, 448], iggB: [178, 15, 354, 462],
   mupTray: [552, 700, 196, 145],
@@ -103,8 +103,8 @@ export function build(api) {
   tray({ x: mx[2], y: Y2, z: Z2 + 0.03, w: 0.85, d: 0.5, lip: 0.06, back: 0.42, color: '#f3efe4', head: 'Mighty Beanz', headBg: '#c05a1e', price: '3 for $5' }, (t) => {
     const crops = [C.beanA, C.beanB, C.beanC]
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
-      const cr = crops[(c + r) % 3], pw = 0.11
-      api.pack({ img: IMG.beanz, crop: cr, x: -0.33 + c * 0.132, y: 0.012 + r * 0.025, z: t.d / 2 - 0.05 - r * 0.1, w: pw, d: 0.07, side: '#f2f2ee', ry: (R() - 0.5) * 6 })
+      const cr = crops[(c + r) % 3], pw = 0.12
+      api.pack({ img: IMG.beanz, crop: cr, x: -0.33 + c * 0.132, y: 0.012 + r * 0.045, z: t.d / 2 - 0.05 - r * 0.1, w: pw, d: 0.07, side: '#f2f2ee', ry: (R() - 0.5) * 6 })
     }
   })
   // Minecraft Nerf blaster cards standing in a slotted tray.
@@ -158,10 +158,12 @@ export function build(api) {
   const tb = stack(2.6, 0.03, IMG.nerf, C.blast, 0.6, 0.3, 2, '#2a78b8')
   stack(2.6, 0.03, IMG.nerf, C.hornet, 0.5, 0.28, 2, '#1d1d1d', 0, tb)
   stack(2.6, -0.45, IMG.nerf, C.hornet, 0.5, 0.28, 4, '#1d1d1d')
-  stack(2.78, -1.0, IMG.iggB, C.iggB, 0.3, 0.15, 2, '#3a2c6a', 90)
-  stack(2.78, -0.98 + 0.0, IMG.iggF, C.iggF, 0.3, 0.15, 1, '#2a3f8a', 90, 0.12 + 2 * 0.3 * api.aspect(IMG.iggB, C.iggB))
+  stack(2.8, -1.0, IMG.iggB, C.iggB, 0.3, 0.15, 1, '#3a2c6a', 90)
   stack(2.45, -1.15, IMG.iggF, C.iggF, 0.3, 0.15, 2, '#2a3f8a', 0)
   api.label({ text: 'Nerf Blast-a-Ball  $17.99', x: 2.6, y: 0.02, z: 0.205, w: 0.5, h: 0.07, bg: '#fbf6ea', fg: '#7a2a1e', bold: true })
+
+  // Front kick-face sign strip on the lowest step.
+  api.label({ text: 'Please touch: try-me toys on every step', x: 0, y: 0.17, z: 0.427, w: 1.6, h: 0.1, bg: '#2f4a6a', fg: '#fff8e8', bold: true })
 
   // ================= header sign on a post behind the back step =================
   api.box({ x: 0, y: 0, z: -1.97, w: 0.06, h: 2.3, d: 0.06, color: WOOD_D })

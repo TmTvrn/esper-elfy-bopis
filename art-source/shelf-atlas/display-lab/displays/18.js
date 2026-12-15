@@ -102,7 +102,7 @@ export function build(api) {
   // Free-standing showcard (Super Softies header) on a stem standing on the stage
   api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.16, h: 0.012, d: 0.16, color: '#4a3e34' })
   api.box({ x: 0.84, y: stageY, z: 1.3, w: 0.016, h: 0.62, d: 0.016, color: '#4a3e34' })
-  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.84, y: stageY + 0.62, z: 1.31, w: 0.34, bill: 20 })
+  api.card({ img: P + '25-3.webp', crop: [0, 0, 400, 171], x: 0.84, y: stageY + 0.62, z: 1.31, w: 0.34, ry: -8 })
   // Cast list price board on a floor stand, front left
   api.at({ x: -1.6, z: 1.05, ry: 18 }, () => {
     api.shadow({ x: 0, z: 0, w: 0.4, d: 0.3, strength: 0.5 })

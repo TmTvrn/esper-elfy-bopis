@@ -1,0 +1,13 @@
+{
+  "08-touch/001.webp": {"nerfBall": [660,1370,540,520], "hornet": [1440,1240,1800,640], "blast": [1170,470,2310,740], "mine": [3560,1130,600,880], "why": "museum group shot; each pack cropped alone; Hornet cut above the football, Blast-a-Ball only its visible top band (rest hidden by Hornet box)"},
+  "08-touch/002.webp": {"soak50": [20,133,294,165], "xp65": [322,145,265,145], "soakCard": [178,8,104,112], "why": "three packs on black; tight to each box"},
+  "08-touch/003.webp": {"dinoWin": [352,312,168,158], "dinoTall": [90,485,108,230], "why": "catalog page; the two box photos only, no child or text"},
+  "09-plush/04-1.webp": {"iggF": [212,36,342,448], "why": "try-me tray front, blanket overhang trimmed"},
+  "09-plush/04-2.webp": {"iggB": [178,15,354,462], "why": "box back, shown on the side-aisle end stack"},
+  "09-plush/22-1.webp": {"mupTray": [552,700,196,145], "why": "Beanbag Muppets counter tray from catalog page"},
+  "09-plush/23-1.webp": {"godzHead": [20,16,236,144], "godzLip": [14,305,286,30], "godzPile": [80,135,215,110], "why": "split the counter display into header, lip strip and doll pile so it builds as a real 3D tray"},
+  "09-plush/23-2.webp": {"godzPhoto": [0,20,450,300], "why": "catalog photo used as a small poster card"},
+  "09-plush/36-1.webp": {"moosePile": [30,165,400,160], "why": "top of the plush pile as dump-bin fill"},
+  "09-plush/44-1.webp": {"bonesPile": [0,0,500,300], "why": "densest part of the pile as dump-bin fill"},
+  "09-plush/45-1.webp": {"beanA": [20,130,150,120], "beanB": [165,130,175,120], "beanC": [338,130,135,120], "why": "three bean groups as fronts of small boxes (no real packaging photo)"}
+}

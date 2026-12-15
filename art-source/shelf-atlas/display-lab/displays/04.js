@@ -177,6 +177,6 @@ export function build(api) {
   api.shadow({ x: -1.5, z: 0.0, w: 0.3, d: 0.3, strength: 0.5 })
   api.box({ x: -1.5, y: 0, z: 0.0, w: 0.26, h: 0.03, d: 0.26, color: DECK })
   api.box({ x: -1.5, y: 0.03, z: 0.0, w: 0.025, h: 0.92, d: 0.025, color: METAL })
-  cd('pam', { x: -1.5, y: 0.95, z: 0.03, w: 0.3, bill: 15 })
+  cd('pam', { x: -1.5, y: 0.95, z: 0.03, w: 0.3, ry: 12 })
   api.label({ text: 'Henshin Cyborg  new leaflet', x: -1.5, y: 0.9, z: 0.02, w: 0.26, h: 0.045, bg: '#fff6d8', fg: '#2a2724', bold: true })
 }

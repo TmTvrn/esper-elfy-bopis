@@ -17,7 +17,7 @@ const P = {
   dome: { img: D + '08-1.webp', crop: [6, 6, 192, 340], side: '#c74c8f' },            // Krystal Princess dome blister
   cardA: { img: D + '36-2.webp', crop: [6, 6, 229, 338], side: '#f4f1f4' },           // Oshare fashion card
   cardB: { img: D + '36-3.webp', crop: [6, 6, 231, 338], side: '#f4f1f4' },
-  jill: { img: D + '26-1.webp', crop: [487, 255, 841, 553], side: '#c98d3e' },        // Jill-in-a-Box lid (star), used as top face
+  jill: { img: D + '26-1.webp', crop: [487, 255, 841, 553], side: '#c98d3e' },        // Jill-in-a-Box star lid, turned to face the aisle
 }
 
 const WOOD = '#cdb48e', WOOD_D = '#a88f6a', FASCIA = '#e9e0cf', TRIM = '#8c7a62', BACK = '#ddd2bf', KICK = '#5e5448'
@@ -79,7 +79,7 @@ export function build(api) {
         for (let r = 0; r < g.deep; r++) {
           const z = zFront - g.d / 2 - r * (g.d + 0.012), j = (api.rand() - 0.5) * 0.012
           const o = { ...g.p, x: cx + j, y: L.top, z, w: g.w, d: g.d, rx: g.rx || 0 }
-          if (g.top) Object.assign(o, { face: 'top', h: g.h })
+          if (g.h) o.h = g.h  // explicit h: un-skews the photographed lid
           api.pack(o); facings++
         }
         api.shadow({ x: cx, y: L.top + 0.003, z: zFront - (g.deep * (g.d + 0.012)) / 2, w: g.w + 0.04, d: g.deep * (g.d + 0.012) + 0.03, strength: 0.4 })
@@ -104,10 +104,10 @@ export function build(api) {
     { p: P.milky, n: 8, w: 0.28, d: 0.1, deep: 4, price: 'Oshare na Pony "Milky"  ¥1800 / $9.99' },
     { p: P.sindy, n: 4, w: 0.3, d: 0.13, deep: 3, price: 'Sindy La-Z-Boy chair  $6.99' },
   ], { gap: 0.035, gg: 0.07 })
-  // Step 2: dome blisters flanking wooden Jill-in-a-Box cubes (star lid on top).
+  // Step 2: dome blisters flanking wooden Jill-in-a-Box cubes (star lid facing out).
   row(s2, [
     { p: P.dome, n: 7, w: 0.15, d: 0.06, deep: 4, rx: -6, price: 'Krystal Princess dome  $4.99' },
-    { p: P.jill, n: 7, w: 0.2, d: 0.2, h: 0.2, top: true, deep: 2, price: 'Sindy Jill-in-a-Box  $8.49' },
+    { p: P.jill, n: 7, w: 0.2, d: 0.2, h: 0.2, deep: 2, price: 'Sindy Jill-in-a-Box  $8.49' },
     { p: P.dome, n: 7, w: 0.15, d: 0.06, deep: 4, rx: -6, price: 'Krystal Princess dome  $4.99' },
   ], { gap: 0.035, gg: 0.09 })
   // Step 3: Liddle Kiddles locket blisters, a long pink run.
