@@ -5,6 +5,7 @@ import {
 import { distance, stations } from '../game/stations.js';
 import { LAYER_PLAYER } from './layers.js';
 import { createShopper } from './shopper.js';
+import { createTumbo } from './tumbo.js';
 
 const ink = '#261e47', gold = '#ffcf59', mint = '#7af2cd', red = '#ea4736', paper = '#fff5dc';
 const cube = new BoxGeometry(), plane = new PlaneGeometry();
@@ -79,14 +80,18 @@ function displayShelf(root, art) {
   const staged = label(stage, 0, 0.8, 0.015, 0.59, 0.45, '◆  4471', red, paper);
   const bay = mount(root, 'bay');
   const other = mount(root, 'wrongBay');
-  label(bay, 0, 2.25, -0.56, 2.25, 0.67, "PICKUP  03", gold, ink);
-  label(other, 0, 2.25, -0.56, 2.25, 0.67, 'PICKUP  06', gold, ink);
-  const arrival = label(bay, 0, 1.11, 0.05, 1.46, 0.42, 'TUMBO  ◆  4471', ink, mint);
+  label(bay, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  03', gold, ink);
+  label(other, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  06', gold, ink);
+  const arrival = label(bay, 0, 0.78, 0.02, 1.46, 0.42, 'TUMBO  ◆  4471', ink, mint);
+  const tumbo = createTumbo();
+  tumbo.object.position.set(0, 1.05, -0.47);
+  bay.add(tumbo.object);
   return order => {
     last.visible = order.phase === 'shelf';
     empty.visible = !last.visible;
     spare.visible = !(order.shopperWon && order.phase !== 'reserve');
-    staged.visible = arrival.visible = order.phase === 'bay';
+    staged.visible = arrival.visible = tumbo.object.visible = order.phase === 'bay';
+    if (tumbo.object.visible) tumbo.pose(order.pickupElapsed);
   };
 }
 

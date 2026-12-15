@@ -1,13 +1,12 @@
 // Route planner: walkable waypoints from one floor spot to another, around walls, doorways and
-// shelving. Plain data, no drawing. Built once per world; a call runs A* on a 0.25 m grid only when
+// shelving. Plain data, no drawing. Built once per world; a call runs A* on a grid only when
 // the goal changes or the player has left the last route, otherwise it trims the cached route.
 
 import { SpatialGrid } from '../core/spatial-grid.js';
-
 import { PLAYER } from './player-state.js';
 
 const CLEAR = PLAYER.halfWidth; // leave CollisionWorld's small contact gap walkable
-const CELL = 0.25;
+const CELL = 0.18; // fit a center in the 0.20 m of usable space behind the video game kiosks
 const BODY_HEIGHT = PLAYER.height;
 const OFF_PATH = 1.5; // farther than this from the cached route means plan again
 
@@ -62,26 +61,30 @@ export function createRoutePlanner(world) {
   }
 
   // A* scratch, reused between searches; `seen` marks which cells belong to the current search.
-  const g = new Float32Array(N), parent = new Int32Array(N), seen = new Uint32Array(N);
+  // Integer costs prevent requeueing identical paths after Float32 rounding.
+  const g = new Uint32Array(N), parent = new Int32Array(N), seen = new Uint32Array(N);
   let heap = [], stamp = 0; // heap holds [f, cell] entries
   const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 
   function search(start, goal) {
     stamp++;
     const gx = goal % W, gz = (goal / W) | 0;
-    const h = (c) => { const a = Math.abs((c % W) - gx), b = Math.abs(((c / W) | 0) - gz); return Math.max(a, b) + 0.4142 * Math.min(a, b); };
+    const h = (c) => {
+      const a = Math.abs((c % W) - gx), b = Math.abs(((c / W) | 0) - gz);
+      return 1000 * Math.max(a, b) + 414 * Math.min(a, b);
+    };
     heap.length = 0; g[start] = 0; parent[start] = -1; seen[start] = stamp;
     push([h(start), start]);
     while (heap.length) {
       const [f, c] = pop();
       if (c === goal) break;
-      if (f > g[c] + h(c) + 1e-4) continue; // stale entry
+      if (f > g[c] + h(c)) continue; // stale entry
       const i = c % W, j = (c / W) | 0;
       for (const [di, dj] of STEPS) {
         const a = i + di, b = j + dj, n = b * W + a;
         if (a < 0 || b < 0 || a >= W || b >= H || blocked[n]) continue;
         if (di && dj && (blocked[j * W + a] || blocked[b * W + i])) continue; // no corner cutting
-        const ng = g[c] + (di && dj ? Math.SQRT2 : 1);
+        const ng = g[c] + (di && dj ? 1414 : 1000);
         if (seen[n] === stamp && ng >= g[n]) continue;
         seen[n] = stamp; g[n] = ng; parent[n] = c;
         push([ng + h(n), n]);

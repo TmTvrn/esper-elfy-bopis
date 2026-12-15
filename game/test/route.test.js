@@ -63,3 +63,13 @@ test('straight shot needs no search; blocked or impossible points give an empty 
   assert.deepEqual(route({ x: 15, z: -8 }, { x: 5, z: 0 }), [], 'inside the front wall');
   assert.deepEqual(route({ x: 15, z: -8 }, { x: 500, z: 500 }), [], 'off the map');
 });
+
+test('the narrow passage behind Video Games still guides a player back out', () => {
+  const goal = STOPS[1];
+  for (const start of [{ x: 78.25, z: 19.751 }, { x: 79.749, z: 18.5 }]) {
+    const points = route(start, goal);
+    assert.ok(points.length);
+    const end = walk(start, points);
+    assert.ok(Math.hypot(end.x - goal.x, end.z - goal.z) < 1e-3);
+  }
+});
