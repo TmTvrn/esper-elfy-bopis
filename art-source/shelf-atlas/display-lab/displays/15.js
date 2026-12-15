@@ -37,13 +37,20 @@ const rot = (u, v, t) => ({ y: u * Math.cos(t * rad) - v * Math.sin(t * rad), z:
 export function build(api) {
   frame(api)
   COLS.forEach((cx, c) => {
-    bin(api, cx - 0.335, 0.12, KITS[TIER_A[c][0]], 5)
-    bin(api, cx + 0.335, 0.12, KITS[TIER_A[c][1]], 5)
+    if (c === 1) lidBin(api, cx - 0.335, 0.12, LIDS[0]); else bin(api, cx - 0.335, 0.12, KITS[TIER_A[c][0]], 5)
+    if (c === 3) heroBin(api, cx + 0.335, 0.12, KITS.hoot); else bin(api, cx + 0.335, 0.12, KITS[TIER_A[c][1]], c === 2 ? 3 : 5)
+    samples(api, cx, c)
     bin(api, cx - 0.335, 0.70, KITS[TIER_B[c][0]], TIER_B[c][0] === 'magic' ? 4 : 5)
     bin(api, cx + 0.335, 0.70, KITS[TIER_B[c][1]], TIER_B[c][1] === 'magic' ? 4 : 5)
     pegStrip(api, cx, c)
     lidShelf(api, cx, c)
   })
+  // Free-standing turning standee at the aisle end: Hamley's lid on a post.
+  api.shadow({ x: 2.72, z: 0.75, w: 0.4, d: 0.4, strength: 0.5 })
+  api.box({ x: 2.72, y: 0, z: 0.75, w: 0.34, h: 0.02, d: 0.34, color: STEEL })
+  api.box({ x: 2.72, y: 0.02, z: 0.75, w: 0.025, h: 0.98, d: 0.025, color: STEEL })
+  api.card({ img: LIDS[1].img, crop: LIDS[1].crop, x: 2.72, y: 0.98, z: 0.765, w: 0.4, bill: 20 })
+  api.label({ text: 'Magic sets  Aisle 15', x: 2.72, y: 0.9, z: 0.765, w: 0.3, h: 0.05, bg: '#6b4f36', fg: '#f3e8d0', bill: 20 })
   // Header.
   api.label({ text: 'CRAFT KITS & ACTIVITY SETS', x: 0, y: 2.38, z: BACK_Z + 0.015, w: 3.6, h: 0.24, bg: '#efe4cc', fg: '#5a2e1e', bold: true })
   api.label({ text: 'Printing  ·  Leather  ·  Clay  ·  Magic  ·  Design', x: 0, y: 2.64, z: BACK_Z + 0.015, w: 3.0, h: 0.1, bg: '#6b4f36', fg: '#f3e8d0' })
@@ -132,4 +139,36 @@ function lidShelf(api, cx, c) {
       x += L.w + 0.025; k = (k + 1) % LIDS.length
     }
   }
+}
+
+// Finished-craft samples clipped to the pegboard above the upper bins (fixed, face-out).
+const SAMPLES = [
+  { img: D + '17-01.webp', crop: [260, 180, 1720, 1000], w: 0.2, note: 'Made with Fuzzy Felt' },
+  { img: D + '23-01.webp', crop: [77, 301, 188, 148], w: 0.16, note: 'Spirograph how-to' },
+]
+function samples(api, cx, c) {
+  for (const s of [-1, 1]) {
+    const S = SAMPLES[(c + (s > 0 ? 1 : 0)) % 2], h = S.w * api.aspect(S.img, S.crop), x = cx + s * 0.38, top = 1.33
+    api.box({ x, y: top - 0.01, z: BACK_Z + 0.01, w: 0.04, h: 0.03, d: 0.02, color: STEEL })              // clip
+    api.card({ img: S.img, crop: S.crop, x, y: top - h, z: BACK_Z + 0.006, w: S.w })
+  }
+}
+// Lid-stack bin: shallow lid boxes lying flat, two stacks deep.
+function lidBin(api, x, y0, L) {
+  const W = 0.62, depth = FRONT_Z - BACK_Z, zc = (FRONT_Z + BACK_Z) / 2, dd = L.w * api.aspect(L.img, L.crop), hh = 0.05
+  api.box({ x, y: y0, z: zc, w: W, h: 0.02, d: depth, color: WOOD })
+  api.box({ x, y: y0 + 0.02, z: FRONT_Z - 0.01, w: W, h: 0.065, d: 0.02, color: WOOD })
+  for (const s of [-1, 1]) api.box({ x: x + s * (W / 2 - 0.008), y: y0 + 0.02, z: zc, w: 0.016, h: 0.12, d: depth, color: WOOD_DK })
+  api.shadow({ x, y: y0 + 0.021, z: zc, w: W - 0.05, d: depth - 0.05, strength: 0.4 })
+  ;[[FRONT_Z - 0.03 - dd / 2, 3], [FRONT_Z - 0.06 - dd * 1.5, 5]].forEach(([z, n]) => {
+    for (let k = 0; k < n; k++) api.pack({ img: L.img, crop: L.crop, face: 'top', x: x + (api.rand() - 0.5) * 0.015, y: y0 + 0.02 + k * hh, z, w: L.w, hh, side: L.side })
+  })
+  api.label({ text: `${L.name}  ${L.price}`, x, y: y0 + 0.032, z: FRONT_Z + 0.002, w: 0.46, h: 0.045, bg: '#fbf7ec', fg: '#2a2724' })
+}
+// Hero bin: one big face-out kit leaning on a back block, a short file beside it.
+function heroBin(api, x, y0, kit) {
+  bin(api, x + 0.16, y0, kit, 0)
+  const w = 0.32, h = w * api.aspect(kit.img, kit.crop), d = 0.07, lean = 18, c = rot(h / 2, -d / 2, -lean)
+  api.box({ x: x - 0.12, y: y0 + 0.02, z: BACK_Z + 0.2, w: 0.3, h: 0.16, d: 0.36, color: PLY })
+  api.pack({ img: kit.img, crop: kit.crop, x: x - 0.12, y: y0 + 0.02 + c.y - h / 2, z: FRONT_Z - 0.05 + c.z, w, h, d, side: kit.side, rx: -lean })
 }

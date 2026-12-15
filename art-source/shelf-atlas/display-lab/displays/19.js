@@ -49,13 +49,14 @@ export function build(api) {
     const room = Math.max(0.1, 2 * Math.min(o.z - (-2.6) + 0.04, 1.6 - o.z + 0.04)), n = Math.ceil(o.w / Math.min(1.0, room)), sw = o.w / n
     for (let i = 0; i < n; i++) api.box({ ...o, x: o.x - o.w / 2 + sw * (i + 0.5), w: sw })
   }
+  const shadeRun = (o) => { const n = Math.ceil(o.w / 0.9), sw = o.w / n; for (let i = 0; i < n; i++) api.shadow({ ...o, x: o.x - o.w / 2 + sw * (i + 0.5), w: sw }) }
   const pk = (k, o) => api.pack({ img: A[k][0], crop: A[k][1], ...o })
   const cd = (k, o) => api.card({ img: A[k][0], crop: A[k][1], ...o })
   const price = (t, x, y, z, w = 0.09) => api.label({ text: t, x, y, z, w, h: 0.03, bg: '#fffdf4', fg: '#7a1e14', bold: true })
 
   // ---- Counter run: x -2.2..2.8, z -0.5..0.3, 0.9 m high
   const CX0 = -2.2, CX1 = 2.8, CW = CX1 - CX0, CXm = (CX0 + CX1) / 2, TOP = 0.9
-  api.shadow({ x: CXm, z: -0.1, w: CW + 0.2, d: 1.0, strength: 0.55 })
+  shadeRun({ x: CXm, z: -0.1, w: CW + 0.2, d: 1.0, strength: 0.55 })
   run({ x: CXm, y: 0, z: -0.12, w: CW - 0.04, h: 0.1, d: 0.72, color: C.kick })
   run({ x: CXm, y: 0.1, z: -0.1, w: CW, h: 0.76, d: 0.8, color: C.laminate })
   run({ x: CXm, y: 0.86, z: -0.1, w: CW + 0.04, h: 0.04, d: 0.84, color: C.top })
@@ -107,22 +108,22 @@ export function build(api) {
 
   // ---- Unit B: mini-plush spinner (x -0.75), 3 tiers x 6 arms
   const SX = -0.75, SZ = -0.15
-  api.shadow({ x: SX, y: TOP + 0.002, z: SZ, w: 0.5, d: 0.5, strength: 0.55 })
+  api.shadow({ x: SX, y: TOP + 0.002, z: SZ, w: 0.62, d: 0.62, strength: 0.55 })
   api.box({ x: SX, y: TOP, z: SZ, w: 0.3, h: 0.025, d: 0.3, color: C.black })
-  api.box({ x: SX, y: TOP, z: SZ, w: 0.022, h: 0.82, d: 0.022, color: C.chrome })
+  api.box({ x: SX, y: TOP, z: SZ, w: 0.026, h: 1.0, d: 0.022, color: C.chrome })
   const minis = ['sqFace', 'steiffFace', 'tyBear', 'cham', 'rilBag', 'sqFace']
   for (let t = 0; t < 3; t++) {
-    const y = TOP + 0.75 - t * 0.24
+    const y = TOP + 0.95 - t * 0.3
     for (let a = 0; a < 6; a++) {
       api.at({ x: SX, y: 0, z: SZ, ry: a * 60 + t * 30 }, () => {
-        api.box({ x: 0, y: y, z: 0.1, w: 0.008, h: 0.008, d: 0.2, color: C.chrome })
-        const k = minis[(a + t) % minis.length], w = 0.12
-        pk(k, { x: 0, y: y - 0.13, z: 0.17, w, h: 0.12, d: 0.08, side: '#d8cbb4', back: true })
-        pk('tyTag', { x: 0.045, y: y - 0.06, z: 0.212, w: 0.03, d: 0.004, side: '#c33', rx: -6 })
+        api.box({ x: 0, y: y, z: 0.11, w: 0.008, h: 0.008, d: 0.22, color: C.chrome })
+        const k = minis[(a + t) % minis.length], w = 0.15
+        pk(k, { x: 0, y: y - 0.16, z: 0.19, w, h: 0.15, d: 0.08, side: '#d8cbb4', back: true })
+        pk('tyTag', { x: 0.055, y: y - 0.07, z: 0.232, w: 0.03, d: 0.004, side: '#c33', rx: -6 })
       })
     }
   }
-  api.label({ text: 'MINI PLUSH 3.99', x: SX, y: TOP + 0.84, z: SZ, w: 0.3, h: 0.05, bg: '#2f5d50', fg: '#fff', bold: true })
+  api.label({ text: 'MINI PLUSH 3.99', x: SX, y: TOP + 1.0, z: SZ, w: 0.3, h: 0.05, bg: '#2f5d50', fg: '#fff', bold: true })
 
   // ---- Register (plain stand-in) and compartment tray in front of it (x 0.0..0.9)
   api.box({ x: 0.5, y: TOP, z: -0.33, w: 0.38, h: 0.14, d: 0.3, color: '#3a3632' })
@@ -171,7 +172,7 @@ export function build(api) {
   // ---- Back shelf behind the cashier lane: register-height base + two shelves (z -2.45..-2.05)
   const BKZ = -2.25, BKX0 = -2.2, BKX1 = 2.8, BKW = BKX1 - BKX0, BKm = (BKX0 + BKX1) / 2
   run({ x: BKm, y: 0, z: -2.54, w: BKW + 0.1, h: 2.3, d: 0.04, color: C.wall })
-  api.shadow({ x: BKm, z: BKZ, w: BKW, d: 0.55, strength: 0.55 })
+  shadeRun({ x: BKm, z: BKZ, w: BKW, d: 0.55, strength: 0.55 })
   run({ x: BKm, y: 0, z: BKZ, w: BKW, h: 1.0, d: 0.45, color: C.laminate })
   run({ x: BKm, y: 1.0, z: BKZ, w: BKW + 0.02, h: 0.03, d: 0.47, color: C.top })
   for (const x of [BKX0, BKm - BKW / 4, BKm, BKm + BKW / 4, BKX1]) api.box({ x, y: 1.0, z: -2.42, w: 0.03, h: 1.3, d: 0.25, color: C.shelf })
@@ -203,4 +204,22 @@ export function build(api) {
   cd('sqTag', { x: -0.2, y: TOP, z: 0.12, w: 0.09, bill: 20 })
   api.label({ text: 'CHECKOUT - PAY HERE', x: 0.5, y: 1.9, z: -0.3, w: 0.9, h: 0.12, bg: '#2f5d50', fg: '#fff', bold: true })
   api.box({ x: 0.5, y: 2.02, z: -0.3, w: 0.01, h: 0.68, d: 0.01, color: C.chrome })
+
+  // ---- Eye-level interest: die-cut Squishmallow standee on a stem (turns to the viewer)
+  api.box({ x: -0.15, y: TOP, z: -0.38, w: 0.16, h: 0.02, d: 0.16, color: C.black })
+  api.box({ x: -0.15, y: TOP + 0.02, z: -0.38, w: 0.014, h: 0.6, d: 0.014, color: C.chrome })
+  cd('sqFace', { x: -0.15, y: TOP + 0.6, z: -0.37, w: 0.36, bill: 20 })
+  api.label({ text: 'NEW SQUAD 7.99', x: -0.15, y: TOP + 0.55, z: -0.36, w: 0.3, h: 0.045, bg: '#2f5d50', fg: '#fff', bold: true })
+  // Countertop tower of Taggies sleeves behind the riser
+  api.shadow({ x: 1.6, y: TOP + 0.002, z: -0.38, w: 0.34, d: 0.26, strength: 0.5 })
+  for (let t = 0; t < 4; t++) {
+    const y = TOP + t * 0.17
+    api.box({ x: 1.6, y, z: -0.38, w: 0.3, h: 0.012, d: 0.2, color: C.acrylic })
+    for (let i = 0; i < 3; i++) pk('taggies', { x: 1.5 + i * 0.1, y: y + 0.012, z: -0.33, w: 0.09, d: 0.05, side: '#f2b443' })
+  }
+  for (const dx of [-0.145, 0.145]) api.box({ x: 1.6 + dx, y: TOP, z: -0.38, w: 0.012, h: 0.69, d: 0.2, color: C.acrylic })
+  api.label({ text: 'TAGGIES 6.99', x: 1.6, y: TOP + 0.69, z: -0.28, w: 0.3, h: 0.05, bg: '#f2b443', fg: '#2a2724', bold: true })
+  // Turning promo card on a stem above the capsule rack
+  api.box({ x: MX, y: 1.8, z: -0.05, w: 0.012, h: 0.12, d: 0.012, color: C.black })
+  cd('coolMini', { x: MX, y: 1.9, z: -0.04, w: 0.2, bill: 20 })
 }

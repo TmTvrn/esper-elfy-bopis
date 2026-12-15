@@ -138,7 +138,13 @@ export function build(api) {
   IMG.gilbertPkts.forEach((ref, i) => P(ref, { x: 0.27 + i * 0.13, y: TOP, z: ZF - 0.08, w: 0.11, d: 0.006, rx: -20, side: '#d24a36' }))
   // labelled bottles behind the tray, and a Chemcraft box with a lid card leaning on the back panel
   for (let i = 0; i < 4; i++) P(IMG.bottles[i], { x: 0.2 + i * 0.085, y: TOP, z: ZB + 0.13, w: 0.07, d: 0.06, side: '#8a4e16' })
-  K(IMG.chemcraft, { x: 0.36, y: TOP + 0.12, z: ZB + 0.025, w: 0.34, rx: -10 })
+  // Chemcraft lid poster on the back panel at eye level, on a small ledge
+  api.box({ x: 0.33, y: 1.17, z: ZB + 0.025, w: 0.4, h: 0.015, d: 0.05, color: C.woodDark })
+  K(IMG.chemcraft, { x: 0.33, y: 1.185, z: ZB + 0.03, w: 0.38, rx: -6 })
+  // die-cut 'lab demo' card of the Ecolab box on a stem, standing on the bench
+  api.box({ x: 0.52, y: TOP, z: -0.08, w: 0.1, h: 0.012, d: 0.08, color: C.metal })
+  api.box({ x: 0.52, y: TOP + 0.012, z: -0.08, w: 0.012, h: 0.3, d: 0.012, color: C.metal })
+  K(IMG.ecoFront, { x: 0.52, y: TOP + 0.3, z: -0.07, w: 0.26, bill: 18 })
   api.label({ text: 'TRY IT  .  DEMO SET  .  ASK A HELPER', x: -0.14, y: TOP - 0.11, z: ZF + 0.047, w: 0.5, h: 0.04, bg: '#2f4a3a', fg: '#f2ead2', bold: true })
   ticket('GILBERT NO.2 OPEN  see tins below', 0.42, TOP - 0.11, ZF + 0.047, 0.34)
 
@@ -163,6 +169,10 @@ export function build(api) {
   api.shadow({ x: sx, y: 0.14 + 3 * eh + 0.001, z: sz + 0.07, w: 0.82, d: 0.3, strength: 0.35 })
   K(IMG.chemBook, { x: sx, y: 0.14 + 3 * eh, z: sz + 0.07, w: 0.2, bill: 20 })
   api.label({ text: 'ECOLAB  5 environmental tests  $24.99', x: sx, y: 0.05, z: sz + 0.305, w: 0.8, h: 0.05 })
+
+  // ---------- Hanging product card over the floor stack ----------
+  api.box({ x: 2.38, y: 2.36, z: -0.1, w: 0.008, h: 0.64, d: 0.008, color: C.metal })
+  K(IMG.lotts, { x: 2.38, y: 2.06, z: -0.1, w: 0.52, bill: 15 })
 
   // ---------- Overhead sign hung from the ceiling grid ----------
   for (const x of [-1.2, 1.2]) api.box({ x, y: 2.72, z: -0.1, w: 0.012, h: 0.28, d: 0.012, color: C.metal })

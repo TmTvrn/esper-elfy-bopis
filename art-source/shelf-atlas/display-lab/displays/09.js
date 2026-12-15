@@ -113,6 +113,22 @@ export function build(api) {
   }
   api.label({ text: 'HARDWARE  TAKE ONE', x: 0, y: base + KH * 0.25, z: 1.24, w: 0.5, h: 0.07, bg: '#f2c94c', fg: '#2a2724', bold: true })
 
+  // --- Promo standee: Game & Watch box on a floor post, turns toward the shopper ---
+  api.shadow({ x: 1.15, z: 1.0, w: 0.45, d: 0.35, strength: 0.5 })
+  api.box({ x: 1.15, y: 0, z: 1.0, w: 0.4, h: 0.03, d: 0.3, color: DARK })
+  api.box({ x: 1.15, y: 0.03, z: 1.0, w: 0.035, h: 0.84, d: 0.035, color: STEEL })
+  api.card({ img: C.gw[0], crop: C.gw[1], x: 1.15, y: 0.86, z: 1.02, w: 0.56, bill: 20 })
+  api.label({ text: 'NEW  2 SCREENS  $34.99', x: 1.15, y: 0.78, z: 1.04, w: 0.42, h: 0.06, bg: '#8a1e2a', fg: '#fff', bold: true })
+  // --- Demo kiosk: pedestal with a handheld on a stand and a TRY ME tag ---
+  api.shadow({ x: -1.15, z: 1.0, w: 0.5, d: 0.45, strength: 0.55 })
+  api.box({ x: -1.15, y: 0, z: 1.0, w: 0.4, h: 0.06, d: 0.36, color: DARK })
+  api.box({ x: -1.15, y: 0.06, z: 1.0, w: 0.34, h: 0.88, d: 0.3, color: '#d9cdb6' })
+  api.box({ x: -1.15, y: 0.94, z: 1.0, w: 0.4, h: 0.03, d: 0.36, color: WOOD })
+  api.box({ x: -1.15, y: 0.97, z: 0.98, w: 0.04, h: 0.06, d: 0.04, color: STEEL })
+  api.card({ img: P + '22-04.webp', crop: [4, 4, 342, 348], x: -1.15, y: 1.0, z: 1.0, w: 0.26, bill: 15 })
+  api.label({ text: 'TRY ME', x: -1.15, y: 0.7, z: 1.152, w: 0.28, h: 0.08, bg: '#f2c94c', fg: '#2a2724', bold: true })
+  api.label({ text: 'Super Mario Bros. handheld', x: -1.15, y: 0.6, z: 1.152, w: 0.3, h: 0.045, bg: '#f6f1e4' })
+
   // --- Side returns: small angled shelf units with smaller boxes ---
   const ret = (sx, ry, fill) => api.at({ x: sx, z: -0.55, ry }, () => {
     api.shadow({ x: 0, z: 0, w: 0.75, d: 0.5, strength: 0.5 })
