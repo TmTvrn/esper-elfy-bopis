@@ -68,6 +68,17 @@ export function build(api) {
       api.box({ x, y: big ? 2.79 : 2.74, z: 0, w: 0.03, h: 0.03, d: 0.05, rz: 45, color: i % 2 ? '#c23a5a' : '#3a6ec2' })
     }
   })
+  // Die-cut topper: a Sweet Secrets card on a thin stem behind the crown, turning toward the shopper.
+  api.box({ x: 0, y: 2.69, z: CZ - 0.06, w: 0.012, d: 0.012, h: 0.04, color: GOLD })
+  api.card({ img: P.sweet.img, crop: P.sweet.crop, x: 0, y: 2.72, z: CZ - 0.06, w: 0.165, bill: 25 })
+  // Floor standee on the left: oversized Barbie Wig Wardrobe card cut-out on a stem and weighted base.
+  api.at({ x: -2.05, z: 0.75, ry: 15 }, () => {
+    api.shadow({ x: 0, z: 0, w: 0.45, d: 0.45, strength: 0.5 })
+    api.box({ x: 0, y: 0, z: 0, w: 0.36, d: 0.36, h: 0.03, color: TRIM })
+    api.box({ x: 0, y: 0.03, z: 0, w: 0.025, d: 0.025, h: 0.95, color: METAL })
+    api.card({ img: P.wig.img, crop: P.wig.crop, x: 0, y: 0.98, z: 0.02, w: 0.4, bill: 20 })
+    api.label({ text: 'Wig Wardrobe  $3.00', x: 0, y: 0.88, z: 0.02, w: 0.34, h: 0.06, bold: true })
+  })
   // Free-standing sign stand beside the carousel: Daisy trade poster and the Sindy heart-token card.
   api.at({ x: 2.05, z: 0.75, ry: -15 }, () => {
     api.shadow({ x: 0, z: 0, w: 0.5, d: 0.5, strength: 0.5 })
@@ -76,7 +87,7 @@ export function build(api) {
     api.box({ x: 0, y: 1.1, z: -0.02, w: 0.5, d: 0.015, h: 0.66, color: '#3d342c' })
     api.card({ img: D + '11-1.webp', crop: [0, 0, 576, 768], x: 0, y: 1.115, z: -0.01, w: 0.47 })
     api.label({ text: 'New Fashion Packs', x: 0, y: 1.02, z: 0.03, w: 0.5, h: 0.07, bold: true })
-    api.card({ img: D + '03-2.webp', crop: [0, 0, 378, 595], x: 0, y: 0.45, z: 0.025, w: 0.2 })
+    api.card({ img: D + '03-2.webp', crop: [0, 0, 378, 595], x: 0, y: 0.45, z: 0.025, w: 0.2, bill: 20 })
     api.label({ text: 'Collect heart tokens', x: 0, y: 0.38, z: 0.03, w: 0.26, h: 0.05 })
   })
 }

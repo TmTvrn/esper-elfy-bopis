@@ -178,5 +178,19 @@ export function build(api) {
   api.label({ text: 'Every game on this counter can be played. Ask the clerk for a boxed one.', x: 0, y: 1.98, z: ZW + 0.004, w: 2.5, h: 0.06, bg: '#efe6d2', fg: '#5a4e42' })
   box({ x: 0, y: 2.5, z: ZW - 0.02, w: 5.8, h: 0.36, d: 0.06, color: TRIM })
   api.label({ text: 'HANDHELD GAMES · TRY ME COUNTER', x: 0, y: 2.54, z: ZW + 0.015, w: 2.5, h: 0.26, bg: '#2f2a25', fg: '#f2c94c', bold: true })
+
+  // ---------- Turning product cards (standees) ----------
+  const standee = (p, cx, cz, w, yb, bill) => {
+    shade({ x: cx, z: cz, w: 0.4, d: 0.4, strength: 0.5 })
+    box({ x: cx, y: 0, z: cz, w: 0.36, h: 0.03, d: 0.36, color: KICK })                 // weighted base
+    box({ x: cx, y: 0.03, z: cz, w: 0.035, h: yb - 0.01, d: 0.035, color: STEEL })      // post
+    api.card({ img: p.img, crop: p.crop, x: cx, y: yb, z: cz + 0.02, w, bill })
+  }
+  standee(P.missileA, 2.68, 0.75, 0.46, 0.95, 25)     // oversize Missile Attack box cut-out at the right end
+  standee(P.tronUS, -2.68, 0.75, 0.5, 0.95, 25)       // oversize Tron box cut-out at the left end
+  // box card on a stem, centered on the counter between demo stands
+  box({ x: 0, y: TOP, z: 0.03, w: 0.12, h: 0.015, d: 0.1, color: KICK })
+  box({ x: 0, y: TOP + 0.015, z: 0.03, w: 0.012, h: 0.3, d: 0.012, color: STEEL })
+  api.card({ img: P.machine.img, crop: P.machine.crop, x: 0, y: TOP + 0.3, z: 0.04, w: 0.3, bill: 15 })
 }
 void POOLS

@@ -146,7 +146,7 @@ export function build(api) {
       ]
       column(c, RL - 0.04, 0, RD, side > 0 ? '#eaa8b8' : '#f0d8d4', shelves, 2.2)
       api.label({ text: side > 0 ? 'SINDY AROUND THE WORLD' : 'SINDY CLASSICS', x: c, y: 1.88, z: 0.005, w: 0.7, h: 0.09, bg: '#fbf4ea', fg: '#7a2a48', bold: true })
-      api.shadow({ x: c, z: -RD / 2 + 0.1, w: RL + 0.2, d: RD + 0.3, strength: 0.4 })
+      api.shadow({ x: c, z: -RD / 2 + 0.04, w: RL + 0.02, d: RD + 0.1, strength: 0.4 })
     })
   }
   ret(1); ret(-1)
@@ -165,7 +165,10 @@ export function build(api) {
   api.shadow({ x: 0, y: 0.792, z: PZ - 0.2, w: 0.36, d: 0.22, strength: 0.5 })
   api.label({ text: 'Barbie & Ken Special Edition $39.99', x: 0, y: 0.6, z: PZ + 0.102, w: 0.56, h: 0.06, bg: '#fffaf0', fg: '#7a1a2a', bold: true })
   // Fashion Queen lid on an easel on the riser.
-  pk('fqLid', { x: 0.22, y: 0.79, z: PZ - 0.06, w: 0.13, d: 0.02, rx: -12 })
+  // Turning easel on the riser: Fashion Queen lid art on a brass stem.
+  api.box({ x: 0.24, y: 0.79, z: PZ - 0.04, w: 0.1, h: 0.012, d: 0.08, color: BRASS })
+  api.box({ x: 0.24, y: 0.8, z: PZ - 0.04, w: 0.012, h: 0.1, d: 0.012, color: BRASS })
+  api.card({ img: C.fqLid[0], crop: C.fqLid[1], x: 0.24, y: 0.88, z: PZ - 0.035, w: 0.16, bill: 20 })
 
   // Fan of Pippa boxes (left) and Dolly Surprise (right) standing on the table top.
   const fan = (key, x0, w, d, n, spread) => {
@@ -192,10 +195,16 @@ export function build(api) {
   api.label({ text: 'Pippa $1.99', x: -0.6, y: 0.4, z: PZ + 0.49, w: 0.22, h: 0.05, bg: '#fffaf0', fg: '#5a2a3a' })
   api.label({ text: 'Dolly Surprise $17.99', x: 0.6, y: 0.4, z: PZ + 0.49, w: 0.3, h: 0.05, bg: '#fffaf0', fg: '#5a2a3a' })
 
-  // Free-standing sign card at the alcove mouth.
-  api.box({ x: 1.45, y: 0.02, z: 0.6, w: 0.03, h: 1.15, d: 0.03, color: BRASS })
-  api.box({ x: 1.45, y: 0.0, z: 0.6, w: 0.3, h: 0.02, d: 0.3, color: BRASS })
-  api.shadow({ x: 1.45, z: 0.6, w: 0.4, d: 0.4, strength: 0.4 })
-  api.label({ text: 'NEW: Swan Lake Barbie', x: 1.45, y: 1.17, z: 0.62, w: 0.42, h: 0.1, bg: '#f2dfe2', fg: '#8a2a52', bold: true, ry: -15 })
-  api.label({ text: 'Fashion dolls, aisle 6', x: 1.45, y: 1.08, z: 0.62, w: 0.42, h: 0.07, bg: '#fbf4ea', fg: '#5a2a3a', ry: -15 })
+  // Free-standing hero-box standees at the alcove mouth (cut-outs on a brass stem and weighted base).
+  const standee = (key, x, z, w, title, price) => {
+    const [img, crop] = C[key], h = w * api.aspect(img, crop)
+    api.shadow({ x, z, w: 0.42, d: 0.42, strength: 0.45 })
+    api.box({ x, y: 0, z, w: 0.34, h: 0.025, d: 0.34, color: BRASS })
+    api.box({ x, y: 0.025, z, w: 0.03, h: 0.5, d: 0.03, color: BRASS })
+    api.label({ text: title, x, y: 0.36, z: z + 0.02, w: 0.36, h: 0.07, bg: '#f2dfe2', fg: '#8a2a52', bold: true })
+    api.label({ text: price, x, y: 0.3, z: z + 0.02, w: 0.36, h: 0.055, bg: '#fbf4ea', fg: '#5a2a3a' })
+    api.card({ img, crop, x, y: 0.52, z, w, h, bill: 22 })
+  }
+  standee('swan', 1.55, 0.7, 0.5, 'NEW: Swan Lake Barbie', '$24.99, wall 4')
+  standee('licca', -1.55, 0.7, 0.36, 'Licca-chan from Japan', '$19.99, wall 5')
 }

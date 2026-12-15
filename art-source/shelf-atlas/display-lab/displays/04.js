@@ -171,12 +171,24 @@ export function build(api) {
     }
     api.box({ x: 0, y: 1.74, z: -0.05, w: 1.06, h: 0.2, d: 0.36, color: '#203868' })
     api.label({ text: 'CAPSULE TOYS  ¥200', x: 0, y: 1.78, z: 0.135, w: 0.9, h: 0.12, bg: '#f3d23a', fg: '#203868', bold: true })
+    // topper: die-cut ZZ-5 lid art on a stem, turns toward the shopper
+    api.box({ x: 0, y: 1.94, z: 0.0, w: 0.02, h: 0.14, d: 0.02, color: METAL })
+    cd('zz5', { x: 0, y: 2.06, z: 0.0, w: 0.42, bill: 18 })
   })
+
+  // ---------- XX-10 hero standee on a floor plinth, front right ----------
+  api.shadow({ x: 1.38, z: 0.62, w: 0.42, d: 0.42, strength: 0.55 })
+  api.box({ x: 1.38, y: 0, z: 0.62, w: 0.34, h: 0.42, d: 0.34, color: WOOD_D })
+  api.box({ x: 1.38, y: 0.42, z: 0.62, w: 0.36, h: 0.02, d: 0.36, color: WOOD })
+  for (let i = 0; i < 2; i++) pk('xx10', { x: 1.38 + (i - 0.5) * 0.002, y: 0.44 + i * 0.104, z: 0.66, w: 0.2, d: 0.08, side: '#232320' })
+  api.box({ x: 1.38, y: 0.65, z: 0.56, w: 0.02, h: 0.4, d: 0.02, color: METAL })
+  cd('xx10', { x: 1.38, y: 1.05, z: 0.56, w: 0.56, bill: 22 })
+  api.label({ text: 'XX-10 liquid shooter  ¥480', x: 1.38, y: 0.3, z: 0.792, w: 0.3, h: 0.05, bg: '#fff6d8', fg: '#b2251c', bold: true })
 
   // ---------- free-standing POP easel between rack and stand ----------
   api.shadow({ x: -1.5, z: 0.0, w: 0.3, d: 0.3, strength: 0.5 })
   api.box({ x: -1.5, y: 0, z: 0.0, w: 0.26, h: 0.03, d: 0.26, color: DECK })
   api.box({ x: -1.5, y: 0.03, z: 0.0, w: 0.025, h: 0.92, d: 0.025, color: METAL })
-  cd('pam', { x: -1.5, y: 0.95, z: 0.03, w: 0.3, ry: 12 })
+  cd('pam', { x: -1.5, y: 0.95, z: 0.03, w: 0.3, bill: 15 })
   api.label({ text: 'Henshin Cyborg  new leaflet', x: -1.5, y: 0.9, z: 0.02, w: 0.26, h: 0.045, bg: '#fff6d8', fg: '#2a2724', bold: true })
 }
