@@ -18,7 +18,7 @@
 #pickup .match { background:none; width:46px; height:46px; border-radius:12px; border:3px dashed var(--gold); box-shadow:0 0 0 2px #23194085,inset 0 0 0 2px #23194085 }
 #pickup.matched .bead { background:var(--mint) }
 #pickup.matched .match {border:3px solid var(--mint); width:36px; height:36px; border-radius:50%}
-#start.fulfilled .hero { display:none }
+#start.showcase.fulfilled .hero,#start.fulfilled .hero { display:none }
 #start.fulfilled #pickup-start { color:var(--ink); background:var(--mint) }
 #start.fulfilled #pickup-start::before { color:var(--ink) }
 #pickup .ask,#pickup .handset,#pickup .ping { left:50%; transform:translateX(-50%); white-space:pre; width:max-content; max-width:96vw; text-align:center }

@@ -53,7 +53,8 @@ export function bake(root, material, turning = false, paired = false) {
     matrix.getNormalMatrix(o.matrixWorld)
     const { position, normal } = geom.attributes
     const offset = positions.length / 3
-    color.setHex(o.tint)
+    // Parts use numeric paint IDs and CSS hex strings from the shop palette.
+    color.set(o.tint)
     for (let i = 0; i < position.count; i++) {
       p.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld)
       n.fromBufferAttribute(normal, i).applyNormalMatrix(matrix)

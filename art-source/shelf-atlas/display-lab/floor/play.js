@@ -293,6 +293,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
 }
 const top=STEP*2
 const views = {
+  splashAisle:{from:[25.55,1.86,13.73],to:[27.71,1.76,19.816]},
+  orbitAisle:{from:[13.14,1.86,42.61],to:[7.41,1.55,43.14]},
   bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},

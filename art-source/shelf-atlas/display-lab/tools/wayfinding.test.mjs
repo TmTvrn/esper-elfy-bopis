@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildFloor } from '../floor/plan.js'
+import { buildFloor, viewPoint } from '../floor/plan.js'
+import { items } from '../floor/pickup-route.js'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 
 const { bays, extras, world }=buildFloor()
@@ -17,6 +18,40 @@ test('Discovery Lab and its neighbours have only one upper header',()=>{
   for(const id of ['21','22','23','24']){
     const b=bays.find(b=>b.id===id)
     assert.equal(b.prims.filter(p=>p.kind==='label'&&p.y>=2.35).length,0,b.title)
+  }
+})
+
+test('tight shortcut views clear the corner of the opposite fixture at widescreen',()=>{
+  // For a 75° vertical field at 16:9, each metre forward exposes 1.36 m
+  // to either side. Project each neighbouring footprint into the view.
+  for(const id of ['03','14','19']){
+    const b=bays.find(b=>b.id===id),{x,y,z}=viewPoint(b)
+    const c=Math.round(Math.cos(b.ry)),s=Math.round(Math.sin(b.ry))
+    for(const p of world.solids){
+      if(p.area===b.title||p.minY>=y+2||p.maxY<=y+.5)continue
+      const u=[],v=[]
+      for(const X of [p.minX-x,p.maxX-x])for(const Z of [p.minZ-z,p.maxZ-z]){
+        u.push(X*c-Z*s)
+        v.push(-X*s-Z*c)
+      }
+      if(Math.min(...v)>2||Math.max(...v)<=0)continue
+      const half=Math.min(2,Math.max(...v))*Math.tan(75*Math.PI/360)*16/9
+      assert.ok(Math.min(...u)>=half||Math.max(...u)<=-half,b.title+' faces '+p.area)
+    }
+  }
+})
+
+test('each pilot item has its exact name and department in the close-up view',()=>{
+  for(const {key,label,pose} of items){
+    const b=bays.find(b=>b.id===key)
+    for(const text of [label,key+'   '+b.title.toUpperCase()]){
+      const ticket=b.prims.find(p=>p.kind==='label'&&p.text===text)
+      assert.ok(ticket,text)
+      const d=pose.x-b.x-ticket.z
+      const pitch=Math.atan2(ticket.y+ticket.h/2-PLAYER.eyeHeight,d)
+      assert.ok(Math.abs(pitch-pose.pitch)<.6,text+' vertical')
+      assert.ok(Math.abs(b.z-ticket.x-pose.z)+ticket.w/2<d,text+' horizontal')
+    }
   }
 })
 

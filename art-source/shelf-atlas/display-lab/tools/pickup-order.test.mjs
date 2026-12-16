@@ -6,7 +6,7 @@ import {items} from '../floor/pickup-route.js'
 test('a scan reserves a toy, only tote confirmation packs it',()=>{
   const o=new PickupOrder()
   assert.equal(o.phase,'cart')
-  o.confirm()
+  o.confirm('tote03')
   for(const [i,item] of items.entries()){
     const wrong=items[(i+1)%items.length].key
     for(const bad of [null,wrong,'wrongItem','stage','bay']){
@@ -17,17 +17,19 @@ test('a scan reserves a toy, only tote confirmation packs it',()=>{
     assert.equal(o.picked,i)
     assert.equal(o.phase,'tote')
     assert.equal(o.destination,undefined)
-    o.confirm()
+    assert.ok(o.confirm(item.key))
+    assert.equal(o.picked,i)
+    o.confirm('tote03')
     assert.equal(o.picked,i+1)
   }
   assert.equal(o.phase,'count')
-  assert.equal(o.mistakes,15)
+  assert.equal(o.mistakes,18)
 })
 
 test('a lone bag requires location, retrieval, driver verification and explicit release',()=>{
   const o=new PickupOrder()
-  o.confirm()
-  for(const item of items){o.confirm(item.key);o.confirm()}
+  o.confirm('tote03')
+  for(const item of items){o.confirm(item.key);o.confirm('tote03')}
   o.type('2')
   assert.ok(o.confirm())
   o.type('1')

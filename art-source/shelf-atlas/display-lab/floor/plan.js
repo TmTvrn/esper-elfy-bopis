@@ -2,6 +2,7 @@ import { exhibits } from './islands.js'
 export { exhibits }
 import { buildSite, stage } from './site.js'
 import { dressFloor } from './stock.js'
+import { shelfAddress } from './department-signs.js'
 import { layout } from '../../../../game/data/layout/index.js'
 import { pickSite } from '../../../../game/src/game/stations.js'
 import { WorldModel } from '../../../../game/src/world/world-model.js'
@@ -58,9 +59,14 @@ const islands = [
 ]
 export const SPAWN = { spawn: [0, 0, 1.6], facing_degrees: 180 }
 export const ollo = { x: -2.86, z: 8.42 }
-export const viewPoint = (bay, d = 4.1) => ({
-  x: bay.x + Math.sin(bay.ry) * d, y: bay.y, z: bay.z + Math.cos(bay.ry) * d,
-})
+// Step beyond Brickworks, Noise Parade and the Starline gondola when
+// framing the opposite bay. Explicit walking targets stay on the centerline.
+const approach = { '03':3.37, '14':3.38, '19':3.06 }
+export function viewPoint(bay, distance) {
+  const d = distance ?? approach[bay.id] ?? 4.1
+  const x = bay.id==='19' && distance==null ? .17 : 0
+  return { x: bay.x + Math.sin(bay.ry)*d + x, y: bay.y, z: bay.z + Math.cos(bay.ry)*d }
+}
 
 const bayHalf=3.08
 function bounds({x,z,ry},a,b,back,front) {
@@ -104,7 +110,7 @@ export function buildFloor() {
   // headings and packages, replacing only that duplicated upper rail.
   const bays = [], rails = [], sources = new Map(ORIGINALS.map(o => [o.id,
     o.prims.filter(p=>!(p.kind==='label'&&p.y>=2.35) &&
-      !(p.kind==='box'&&p.x===0&&p.y===2.35&&p.w===3.02))
+      !(p.kind==='box'&&p.x===0&&p.y===2.35&&p.w===3.02)).map(p=>p.kind==='label'?{...p}:p)
   ]))
   for (const { id, mod } of DISPLAYS) {
     const { prims, errors } = runDisplay(mod, id)
@@ -161,6 +167,7 @@ export function buildFloor() {
       const rear=Math.max(.5,...prims.filter(p=>p.kind!=='shadow').map(p=>-p.z+(p.d||0)*.5))
       const back=wall?(x<0?29.85:30)-Math.abs(x):rear+.76
       const bay={ id,title:titles[number-1],x,y:level*STEP,z,level,ry:quarter*Math.PI/2,prims,back,rear,wall }
+      shelfAddress(bay)
       bays.push(bay)
       addFootprint(world, bay)
     }

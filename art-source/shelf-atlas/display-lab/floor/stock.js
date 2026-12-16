@@ -1,5 +1,6 @@
 import { buildIslands } from './islands.js'
 import { buildWalls, walls } from './walls.js'
+import { buildPlayTables } from './play-tables.js'
 import { boltCrew } from './bolt.js'
 import { address, endSign, mast, palette } from './department-signs.js'
 export { palette }
@@ -21,11 +22,17 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const extras=[], details=[], stations=[]
   const find=n=>bays.find(b=>+b.id===n)
   const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(img)]))
+  // Put hands-on sound kits by the Try Me samples and water channels by
+  // Discovery Lab. Keep the ordered Canal Lock Set on its marked shelf.
+  const related=new Map([
+    [17,[33,34].flatMap(n=>bank.get(n).filter(p=>p.source?.startsWith('003-')))],
+    [21,bank.get(30).filter(p=>p.source?.startsWith('027-')&&p.source!=='027-03')]
+  ])
   function fixture(n,x,z,level,ry=0,title=find(n).title){
     const y=STEP*level
     const [base,pop,trim]=palette(n), type=styleFor(n)
     const prims=[]
-    const stock=bank.get(partners[n-1]||n)
+    const stock=related.get(n)??bank.get(partners[n-1]||n)
     let index=Math.floor((Math.abs(x*31)+z)*11)%stock.length
     const box=(x,y,z,w,h,d,color,ry=0,rz=0)=>prims.push({kind:'box',x,y,z,w,h,d,color,ry,rx:0,rz})
     const label=(text,x,y,z,w,h,bg,fg=milk,ry=0)=>prims.push({kind:'label',text,x,y,z,w,h,bg,fg,ry,rx:0,rz:0})
@@ -127,6 +134,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const ctx={fixture,source,solid,details,stations,accents}
   const poses=buildIslands(ctx,exhibits)
   buildWalls(ctx)
+  buildPlayTables(ctx)
 
   // Deep bays back onto shorter stock, carrying flat games in stacks,
   // thin cards on pegs and wide open-front trays. Match each end to its aisle.

@@ -10,6 +10,8 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 30 walls. **9** tours 14 islands. **G** visits all 57 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
 
+Walk between the [Splashworks canal table and waterwheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=splashAisle) or the [Orbit League flick court and ball corral](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=orbitAisle). These are display models. The tables are scenery.
+
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
 | Atlas | Arrangement to compare |

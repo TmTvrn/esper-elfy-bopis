@@ -27,6 +27,24 @@ for (const [family, ...titles] of collections) {
   })
 }
 
+// The atlas title includes catalogue notes, often an entire description of
+// the packaging. The ticket names the toy. Inspection keeps the full title.
+function shelfName(title){
+  let name=title.length<=18?title:title.replace(/^[^·]+ · /,'')
+  if(name.length>25)name=name.replace(/ catalog '.+$/,' catalog')
+    .split(/ \(|, | with | on | in |: | box naming | blister/)[0]
+  if(name.length>31)name=name
+    .replace(/ (?:trade |rotating |stackable |transitional |yellow tournament |Spiegel |TV commercial|and Rice's ).*$/,'')
+    .replace(/(?:clear-shell |Multi Screen |505\/905 |Series |picture-card |Collector's |Trail Blazing |illustrated )/g,'')
+  if(name.length>33){
+    // Keep both halves of long collector names. Wrap at a word boundary.
+    const spaces=[...name.matchAll(/ /g)].map(m=>m.index)
+    const mid=spaces.reduce((a,b)=>Math.abs(b-name.length/2)<Math.abs(a-name.length/2)?b:a,0)
+    if(mid)name=name.slice(0,mid)+'\n'+name.slice(mid+1)
+  }
+  return name[0].toUpperCase()+name.slice(1)
+}
+
 export function cabinet({items,id,img}) {
   const [color,accent,trim] = palette(id), type=styleFor(id)
   const peg=type==='peg', games=type==='stack', tray=type==='open', windowed=type==='jewel'
@@ -82,7 +100,8 @@ export function cabinet({items,id,img}) {
       }
       api.pack({img,crop,x,y:bottom,z:front-d/2,w,h,d,side:bg})
       Object.assign(prims.at(-1),{source:item.id,title:item.title,mounted:peg||tray||windowed})
-      api.label({x,y,z:edge+.024,w:dx*.83,h:.044,text:item.title.slice(0,26),bg:milk,fg:ink})
+      const text=shelfName(item.title)
+      api.label({x,y:y-.004,z:edge+.024,w:dx*.906,h:text.includes('\n')?.063:.052,text,bg:milk,fg:ink})
     }
   }
   return prims

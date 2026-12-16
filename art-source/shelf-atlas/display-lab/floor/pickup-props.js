@@ -1,7 +1,7 @@
 // The station faces +Z. Everything mounts on the existing metal rack,
 // clear of the shelf lips and the player's collision radius.
 import { BoxGeometry, CanvasTexture, CircleGeometry, CylinderGeometry, DoubleSide, Group,
-  InstancedMesh, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TorusGeometry } from 'three'
+  InstancedMesh, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, Raycaster, SRGBColorSpace, TorusGeometry } from 'three'
 import { assetUrl } from '../lab/api.js'
 import { stops, items } from './pickup-route.js'
 import { pin } from './pickup-order.js'
@@ -117,6 +117,7 @@ function parcel(){
 // its lower left corner at a depth just beyond the 10 cm near plane.
 function cart(eye){
   const tote=new Group()
+  const tag=print('TOTE 03',mint,0,-.126,.172,.54,.187,true)
   eye.add(tote)
   tote.add(mold((box,stud)=>{
     box(0,-.11,0,.986,.306,.325,teal)
@@ -127,7 +128,7 @@ function cart(eye){
     }
     box(0,.021,.171,1.046,.064,.054,mint)
     box(0,-.023,.181,.986,.024,.029,gold)
-  }),print('TOTE 03',mint,0,-.102,.171,.472,.143))
+  }),tag)
   const boxes=items.map((item,i)=>{
     const box=new Mesh(cube,new MeshBasicMaterial({color:[0xaac2ff,0x168bcc,0xf4ab38][i]}))
     box.scale.set(.277,.342,.13)
@@ -139,7 +140,10 @@ function cart(eye){
     img.onload=()=>{
       const [u,v,r,t]=item.uv
       tex.image.width=tex.image.height=128
-      tex.image.getContext('2d').drawImage(img,u*img.width,(1-t)*img.height,(r-u)*img.width,(t-v)*img.height,0,0,128,128)
+      const ctx=tex.image.getContext('2d')
+      ctx.fillStyle=paper
+      ctx.fillRect(0,0,128,128)
+      ctx.drawImage(img,u*img.width,(1-t)*img.height,(r-u)*img.width,(t-v)*img.height,0,0,128,128)
       tex.needsUpdate=true
     }
     img.src=assetUrl(item.source)
@@ -149,12 +153,15 @@ function cart(eye){
     tote.add(box)
     return box
   })
-  return {tote,boxes}
+  return {tote,boxes,tag}
 }
 
 export function pickupProps(scene,eye){
-  const station=counter(),bag=parcel(),{tote,boxes}=cart(eye)
-  const code=print(pin,mint,-6,1.19,-4.555,1.14,.43)
+  const station=counter(),bag=parcel(),{tote,boxes,tag}=cart(eye)
+  const reader=new Raycaster(), center={x:0,y:0}
+  const code=print(pin,mint,stops.bay.x,1.14,-4.555,1.14,.43)
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let lift=0,previous,changed=0
   const trail=new InstancedMesh(new CircleGeometry(.095,8),new MeshBasicMaterial({color:gold,side:DoubleSide}),90)
   const stamp=new Object3D()
   stamp.rotation.x=-Math.PI/2
@@ -164,7 +171,13 @@ export function pickupProps(scene,eye){
   scene.add(group)
   group.visible=tote.visible=false
   return {
-    hide(){group.visible=tote.visible=false},
+    hide(){group.visible=tote.visible=false;previous=null},
+    scanTote(){
+      if(!tote.visible||lift<1)return null
+      tag.updateWorldMatrix(true,false)
+      reader.setFromCamera(center,eye)
+      return reader.intersectObject(tag,false).length?'tote03':null
+    },
     show(order,ready){
       group.visible=tote.visible=true
       trail.visible=!ready
@@ -172,15 +185,27 @@ export function pickupProps(scene,eye){
       const staged=order.phase==='retrieve'
       const packed=code.visible||order.phase==='stage'||order.phase==='tag'
       bag.visible=staged||packed
+      bag.children[1].visible=order.phase!=='tag'
       const mount=staged?station:tote
       if(bag.parent!==mount)mount.add(bag)
       if(staged)bag.position.set(rack,0,.089)
       else bag.position.set(0,.156,0)
+      // Bring the receiving tag under the scanner. A second scan on the
+      // package itself cannot put it into the cart.
+      if(order.phase!==previous){changed=order.elapsed; previous=order.phase}
+      const receiving=order.phase==='tote'||order.phase==='cart'
+      const t=reduced||order.phase==='cart'?1:Math.min(1,(order.elapsed-changed)/.22)
+      lift=receiving?t*t*(3-2*t):0
       const span=.145*Math.tan(eye.fov*Math.PI/360)
-      tote.scale.setScalar(span*Math.min(.54,eye.aspect*.353))
-      tote.position.set(-.647*eye.aspect*span,-.79*span,-.145)
-      tote.rotation.set(-.32,.44,0)
-      boxes.forEach((b,i)=>{b.visible=!packed&&!staged&&i<order.picked})
+      const size=span*Math.min(.54+.55*lift,eye.aspect*(.353+.694*lift))
+      tote.scale.setScalar(size)
+      tote.position.set(-.647*eye.aspect*span*(1-lift),-.79*span*(1-lift)+.17*size*lift,-.145)
+      tote.rotation.set(-.32*(1-lift),.44*(1-lift),0)
+      boxes.forEach((b,i)=>{
+        const held=order.phase==='tote'&&i===order.index
+        b.visible=!packed&&!staged&&(held||i<order.picked)
+        b.position.y=.125+(i%2)*.061+(held?.104:0)
+      })
     },
     trace(player,points){
       let previous=player,n=0

@@ -2,7 +2,7 @@
 // player teleports or synthesized order state. Screenshots include the HUD.
 const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 
-export function attachQA({renderer,lab,cameras,loop,views,assets,pilot}){
+export function attachQA({renderer,lab,cameras,loop,views,assets,pilot,bus}){
   if(new URLSearchParams(location.search).get('qa')!=='1')return
   const loaded=Promise.allSettled([...assets,document.fonts.ready])
   const state=()=>pilot?.snapshot()??null
@@ -28,26 +28,34 @@ export function attachQA({renderer,lab,cameras,loop,views,assets,pilot}){
     const {calls,triangles}=renderer.info.render
     const {textures,geometries}=renderer.info.memory
     const camera=cameras.active
-    return {eye:camera.position.toArray(),orientation:camera.quaternion.toArray(),calls,triangles,
+    return {eye:camera.getWorldPosition(camera.position.clone()).toArray(),
+      orientation:camera.getWorldQuaternion(camera.quaternion.clone()).toArray(),calls,triangles,
       textures,geometries,stock:lab.stats(),pilot:state()}
   }
   // After an actual F keypress, step the same movement, collision and
   // navigation systems at 60 Hz. Skip rendering the intervening strides.
+  function stepSim(seconds){
+    if(!Number.isFinite(seconds)||seconds<0||seconds>120)throw Error('Invalid simulation interval')
+    const steps=Math.round(seconds/loop.step)
+    for(let n=0;n<steps;n++)for(const system of loop.systems)system.fixedUpdate?.(loop.step)
+    return steps
+  }
   async function walk(){
     await frame()
     let steps=0
     while(state()?.auto){
       if(++steps>120/loop.step)throw Error('Assisted route exceeded two simulated minutes')
-      for(const system of loop.systems)system.fixedUpdate?.(loop.step)
+      stepSim(loop.step)
     }
     return steps
   }
   // Wall-clock sampling is separate from accelerated routes and fixed shots.
   async function pacing(){
-    if(cameras.fixed)throw Error('Pacing requires a live camera')
     const times=[]
     for(let i=0;i<=45;i++)times.push(await frame())
     return times.slice(1).map((t,i)=>Number((t-times[i]).toFixed(2)))
   }
-  window.floorQA={settle,state,walk,pacing}
+  window.floorQA={settle,state,walk,pacing,stepSim,
+    turnToNeighbor:()=>bus.emit('look',{dx:-111,dy:0}),
+    restoreState:()=>location.reload()}
 }

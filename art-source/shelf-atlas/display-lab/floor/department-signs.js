@@ -28,6 +28,36 @@ const designs=[
 export const palette=id=>tones[designs[+id-1][0]]
 export const address=b=>b.id+'   '+b.title.toUpperCase()
 
+// Close to the pickup shelves the overhead address leaves the frame. Set
+// the same number and title into the existing board or the shelf cornice.
+export function shelfAddress(b){
+  if(!['17','21','30'].includes(b.id))return
+  const [base,,trim]=palette(b.id)
+  const ticket=text=>b.prims.find(p=>p.kind==='label'&&p.text===text)
+  const plate={text:address(b),bg:base,fg:paper}
+  if(b.id==='30'){
+    b.prims.push({kind:'box',x:0,y:2.681,z:.498,w:1.952,h:.195,d:.042,color:trim,rx:0,ry:0,rz:0})
+    b.prims.push({kind:'label',x:0,y:2.693,z:.523,w:1.884,h:.171,rx:0,ry:0,rz:0,...plate})
+  }else if(b.id==='21'){
+    Object.assign(ticket('WATERWORKS'),plate)
+    Object.assign(ticket('Splashworks · Canal Lock Set'),{text:'Canal Lock Set',h:.062,y:1.536,bg:paper,fg:base})
+  }else{
+    Object.assign(ticket('Touch & try: small toys'),plate)
+    // Move the lower tray's header down to its price rail. The tall
+    // backing used to cut across the dinosaur boxes on the upper step.
+    const lower=ticket('Nerf Minecraft blasters')
+    const board=b.prims.find(p=>p.kind==='box'&&p.x===lower.x&&Math.abs(p.z-lower.z+.008)<.001)
+    board.h=.402
+    Object.assign(lower,{y:.659,z:-.517,h:.042,w:.62})
+    Object.assign(ticket('$14.99'),{x:1.723,w:.159})
+    lower.x=1.31
+    const title=ticket('Dinosaur museum sets')
+    Object.assign(title,{text:'Dinosaur Museum Set',y:1.524,h:.148,w:1.118,z:-1.712,bg:base,fg:paper})
+    b.prims.push({kind:'box',x:1,y:1.504,z:-1.751,w:1.155,h:.188,d:.065,
+      color:trim,rx:0,ry:0,rz:0})
+  }
+}
+
 // Cut-outs use box rotations and overlap in depth, with no extra image
 // or shader. Seen from behind, the little sculptures retain their colours.
 function emblem({box,base,pop,trim},form,x,y,z){

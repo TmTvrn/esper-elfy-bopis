@@ -28,12 +28,18 @@ export class PickupOrder {
       if(hit==='wrongBay')return reject('That’s 06. Look for the gold car at 03.')
       if(this.phase==='item')return reject(hit?'Different package. Match the picture.':'Move closer and aim at the package.')
       if(this.phase==='retrieve')return reject('Find bag 1 on the right of the rack.')
-      return reject(this.phase==='stage'?'Scan the rack location first.':'Stand at bay 03 and face the post.')
+      return reject(this.phase==='stage'?'Scan the rack location first.':'Stand at bay 03 and face the gold car.')
     }
     switch(this.phase){
-      case 'cart': this.phase='item'; break
+      case 'cart':
+        if(hit!=='tote03')return reject('Center the tote label first.')
+        this.phase='item'
+        break
       case 'item': this.phase='tote'; break
-      case 'tote': this.phase=++this.picked===items.length?'count':'item'; break
+      case 'tote':
+        if(hit!=='tote03')return reject('Scan the tote label to confirm placement.')
+        this.phase=++this.picked===items.length?'count':'item'
+        break
       case 'count':
         if(this.entry!=='1')return reject('One bag holds all three. Type 1 to correct.')
         this.entry=''

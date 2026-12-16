@@ -21,7 +21,7 @@ function task(o,near){
     case 'cart':return ['Rill’s pickup','Three toys · One tote','Link tote 03']
     case 'item':return [o.item.label,o.item.section,'Scan this package']
     case 'tote':return [o.item.label,'Item matched · Place in tote 03','Scan tote 03']
-    case 'count':return ['Pack the order','All three fit in one bag','Bag count   '+digits(1)+'    ·    Type 1']
+    case 'count':return ['Pack the order','All three fit in one bag','Bag count   '+digits(1)+'    ·    Type a digit']
     case 'tag':return ['Bag 1 of 1','All three toys · Tote 03','Attach the printed label']
     case 'stage':return ['Stage 03','Front desk · Scan location first','Store the bag']
     case 'retrieve':return ['Rill has arrived!','Rack 03 · Take bag 1 on the right','Scan bag 1']
@@ -83,7 +83,7 @@ export function addSlip(){
       if(!arrow.hidden)arrow.style.transform='rotate('+(p.yaw-bearing(p,direction))+'rad)'
       key.hidden=!ready
       const meters=path.reduce((m,next,i)=>m+distance(i?path[i-1]:p,next),0)
-      set(action,ready?prompt:!direction?'Step clear of the display':here&&path.length<=1?
+      set(action,ready?prompt:!target?'Raising tote…':!direction?'Step clear of the display':here&&path.length<=1?
         (phase==='item'?'Aim at the marked box':'Face the label'):Math.ceil(meters)+' m    ·    '+(phase==='item'?order.item.section:target.label))
       set(keys,(auto?'F  Stop guide':target&&!ready?'F  Guide me':phase==='verify'||phase==='count'?'⌫  Correct':'E  Confirm')+'     /     Tab  Map     /     Esc  Pause')
     }

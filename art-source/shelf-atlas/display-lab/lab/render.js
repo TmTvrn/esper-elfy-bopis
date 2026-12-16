@@ -101,7 +101,11 @@ export class LabScene {
     }
     const c = Math.cos(bay.ry), s = Math.sin(bay.ry)
     const W = (p) => ({ ...p, y: (bay.y || 0) + p.y, x: bay.x + p.x * c + p.z * s, z: bay.z - p.x * s + p.z * c, ry: (p.ry || 0) + bay.ry, rx: p.rx || 0, rz: p.rz || 0 })
-    for (const p0 of bay.prims) {
+    // Keep price strips at the tail of each index buffer. The floor can
+    // trim that suffix without a second copy or an extra close-up draw.
+    const fine=p=>p.kind==='label'&&p.h<=.115
+    const prims=bay.prims.filter(p=>!fine(p)).concat(bay.prims.filter(fine))
+    for (const p0 of prims) {
       const p = W(p0)
       if (p.kind === 'box') addBox(solid, p, p.w, p.h, p.d, lin(p.color))
       else if (p.kind === 'pack' || (p.kind === 'card' && !(p.bill > 0))) {
@@ -124,7 +128,12 @@ export class LabScene {
       } else if (p.kind === 'label') {
         const slot = this.atlas.add(p0); if (!labels.has(slot.page)) labels.set(slot.page, new Buf())
         const d = 0.004
-        addFace(labels.get(slot.page), p, p.w, p.h, d, 'front', [1, 1, 1], slot.uv)
+        const buf=labels.get(slot.page)
+        if(fine(p)){
+          buf.distantCount??=buf.idx.length
+          solid.distantCount??=solid.idx.length
+        }
+        addFace(buf, p, p.w, p.h, d, 'front', [1, 1, 1], slot.uv)
         addBox(solid, p, p.w, p.h, d, lin(p.bg || '#f4f0e6'), ['front'])
       } else if (p.kind === 'shadow') {
         addFace(shadow, { ...p, rx: 0, rz: 0 }, p.w, 0.0005, p.d, 'top', [p.strength, p.strength, p.strength])
@@ -161,9 +170,16 @@ export class LabScene {
     const remap = (buf, r) => { const [u0, v0, u1, v1] = r.region; for (let i = 0; i < buf.uv.length; i += 2) { buf.uv[i] = (buf.uv[i] - u0) / (u1 - u0); buf.uv[i + 1] = (buf.uv[i + 1] - v0) / (v1 - v0) } }
     for (const b of this.bays) {
       const bg = b.group = new THREE.Group(); group.add(bg)
-      if (b.solid.count) bg.add(new THREE.Mesh(toGeo(b.solid), solidMat))
-      if (b.shadow.count) { const m = new THREE.Mesh(toGeo(b.shadow), shadowMat); m.renderOrder = 1; bg.add(m) }
-      for (const [page, buf] of b.labels) bg.add(new THREE.Mesh(toGeo(buf), labelMats[page]))
+      b.detail=[]
+      const fixture=(buf,material,count=buf.distantCount)=>{
+        const mesh=new THREE.Mesh(toGeo(buf),material)
+        bg.add(mesh)
+        if(count!=null)b.detail.push({mesh,count})
+        return mesh
+      }
+      if (b.solid.count) fixture(b.solid,solidMat)
+      if (b.shadow.count) fixture(b.shadow,shadowMat,0).renderOrder=1
+      for (const [page, buf] of b.labels) fixture(buf,labelMats[page])
       // Merge only groups where doing so saves calls. Near geometry keeps
       // the high-resolution sheet for each product. The two modes share
       // all the solid fixtures, labels and packaging sides.

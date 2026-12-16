@@ -244,16 +244,19 @@ function court(api) {
     box(x,.018,-9.89,3.95,.006,.11,gold)
     box(x,.018,-3.81,3.95,.006,.11,gold)
     const d=i?'06':'03'
-    solid('Pickup post',x-.19,x+.19,-3.64,-3.2)
-    put('rod',x,1.47,-3.4,.14,2.94,.14,ink)
-    put('rod',x,.27,-3.4,.39,.54,.39,gold)
+    // Cantilever the header so the driver and the front plate stay visible.
+    const post=x-1.16
+    solid('Pickup post',post-.19,post+.19,-3.64,-3.2)
+    put('rod',post,1.47,-3.4,.14,2.94,.14,ink)
+    put('rod',post,.27,-3.4,.39,.54,.39,gold)
+    box(post+.21,2.115,-3.4,.72,.116,.13,gold,0,0,.63)
     box(x,2.73,-3.4,2.55,1,.18,ink)
     label('PICKUP  '+d,x,2.73,-3.516,pi,2.39,.81,gold,ink)
     label(d,x,2.73,-3.284,0,2.38,.81,petrol,cream)
     for(const s of [-1,1]) ball(x+.93*s,3.3,-3.4,.23,cream)
   }
   for(const [x,z,paint,face,model,driver] of [
-    [-6.11,-6.92,1,1,1,true],
+    [-6.7,-6.92,1,1,1,true],
     [-11,-6.92,0,-1,1,true],[-20,-6.84,4,1,0,true],[-28,-6.84,2,-1,2,true],
     [-36,-6.84,1,1,2,false],[-40,-6.84,3,-1,1,false],
     [8,-6.84,1,-1,0,true],[16,-6.84,3,1,1,true],[24,-6.84,0,-1,0,false],

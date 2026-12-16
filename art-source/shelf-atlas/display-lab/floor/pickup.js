@@ -9,7 +9,8 @@ export function addPickup({player,controls,cameras,displays,bus,loop,lab,world,s
   let order,walk,route,ui,props,active=false,pending=false,message='',until=0
   let points=[],next=0,target,hit
   const canAct=()=>active&&controls.active&&cameras.active===cameras.eyes
-  const read=()=>scan(player,world.solids,displays,lab.sprites.visible)
+  const linking=()=>order.phase==='tote'||order.phase==='cart'
+  const read=()=>linking()?props.scanTote():scan(player,world.solids,displays,lab.sprites.visible)
   function updatePath(){
     const key=order.destination
     target=key && (stops[key]||order.item.station)
@@ -68,7 +69,9 @@ export function addPickup({player,controls,cameras,displays,bus,loop,lab,world,s
   function confirm(){
     pending=false
     walk.stop()
-    const error=order.confirm(read())
+    const scanned=read()
+    if(linking()&&!scanned)return
+    const error=order.confirm(scanned)
     if(error){alert(error);bus.emit('sound','wrong');return}
     message=''
     const phase=order.phase
@@ -78,8 +81,9 @@ export function addPickup({player,controls,cameras,displays,bus,loop,lab,world,s
       ui.hide()
       props.hide()
       const seconds=Math.round(order.elapsed-order.arrival)
+      const retries=order.mistakes===1?'1 retry':order.mistakes+' retries'
       bus.emit('session:complete',{title:'Delivered to Rill!',summary:
-        '3 toys in 1 bag  ·  Bay 03  ·  '+seconds+'s curbside  ·  '+order.mistakes+' retries. Choose Three-stop pickup for another run.'})
+        '3 toys in 1 bag  ·  Bay 03  ·  '+seconds+'s curbside  ·  '+retries+'. Choose Three-stop pickup for another run.'})
     }else updatePath()
   }
   loop.add({
@@ -98,8 +102,9 @@ export function addPickup({player,controls,cameras,displays,bus,loop,lab,world,s
       if(!active)return
       if(!canAct()){ui.hide();props.hide();return}
       hit=target&&distance(player,target)<2.56?read():null
-      const ready=!target||hit===order.destination
-      props.show(order,ready)
+      props.show(order,!target||hit===order.destination)
+      if(linking())hit=read()
+      const ready=linking()?hit==='tote03':!target||hit===order.destination
       ui.show(order,player,target,points,walk.active,ready,message,cameras.eyes)
     }
   })

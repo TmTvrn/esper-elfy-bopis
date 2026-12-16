@@ -26,10 +26,10 @@ async function installed(){
 const {chromium}=await installed()
 const base='http://127.0.0.1:5198/art-source/shelf-atlas/display-lab/floor/?qa=1'
 const views=['gate','bolt','frost','sports','splash','geode','loop','arcadewall','prism','abyss',
-  'attic','plush','studio','kitchen','garden','circus','gate']
+  'attic','plush','studio','kitchen','garden','circus','splashAisle','orbitAisle','bay03','bay14','bay19','gate']
 const frames=[],actions=[],errors=[],warnings=[]
 const report={mode,viewport:{width:1280,height:800},deviceScaleFactor:1,frames,actions,errors,warnings,
-  method:'Native headless viewport PNGs. Fixed named cameras freeze store animation. Pickup uses live keys, F assisted movement with additional game fixed steps, and no state overrides. Pacing is sampled separately in the live game.'}
+  method:'Native headless viewport PNGs. Fixed named cameras freeze store animation. Pickup uses live keys, a relative look input for a neighboring product and F guided walks with extra 60 Hz fixed steps except for the live second leg. No state overrides. Frame intervals are browser RAF timings for the fixed views, live cart and live walk. They are not GPU timings.'}
 await mkdir(out)
 const server=spawn(process.execPath,[fileURLToPath(new URL('./serve.mjs',import.meta.url)),'5198'],{stdio:['ignore','pipe','inherit']})
 let browser
@@ -58,7 +58,11 @@ async function capture(page,name,fixed=false){
 async function review(){
   const page=await open(true)
   const bays=Array.from({length:47},(_,i)=>'bay'+String(i+1).padStart(2,'0'))
-  for(const shot of mode==='--smoke'?['gate']:mode==='--bays'?bays:views)await capture(page,shot,true)
+  for(const shot of mode==='--smoke'?['gate']:mode==='--bays'?bays:views){
+    await capture(page,shot,true)
+    if(['gate','loop','attic'].includes(shot)&&!report[shot+'FrameMs'])
+      report[shot+'FrameMs']=await page.evaluate(()=>window.floorQA.pacing())
+  }
   if(frames.length>1&&mode!=='--bays')report.repeatGateIdentical=frames.at(-1).sha256===frames[0].sha256
   await page.close()
 }
@@ -73,7 +77,12 @@ async function pickup(){
   }
   async function approach(name){
     await page.keyboard.press('f')
-    const steps=await page.evaluate(()=>window.floorQA.walk())
+    let steps=0
+    if(name==='item-2'){
+      report.walkingFrameMs=await page.evaluate(()=>window.floorQA.pacing())
+      await capture(page,'walking')
+      await page.waitForFunction(()=>!window.floorQA.state().auto,null,{timeout:30000})
+    }else steps=await page.evaluate(()=>window.floorQA.walk())
     actions.push({input:'f',extraFixedSteps:steps,state:await state()})
     await capture(page,name)
   }
@@ -87,6 +96,8 @@ async function pickup(){
     await capture(page,name)
   }
   await page.locator('#pickup-start').click()
+  const linked=()=>page.waitForFunction(()=>window.floorQA.state()?.hit==='tote03',null,{timeout:5000})
+  await linked()
   await capture(page,'cart')
   report.liveFrameMs=await page.evaluate(()=>window.floorQA.pacing())
   const sorted=report.liveFrameMs.toSorted((a,b)=>a-b)
@@ -100,17 +111,28 @@ async function pickup(){
       await key('Tab')
     }
     await approach('item-'+i)
+    if(i===1){
+      await page.evaluate(()=>window.floorQA.turnToNeighbor())
+      await page.waitForFunction(()=>window.floorQA.state().hit==='wrongItem',null,{timeout:5000})
+      actions.push({input:'look at neighboring package, dx -111',state:await state()})
+      await retry('wrong-package')
+      await approach('item-1-retry')
+    }
     await key('e','tote')
+    await linked()
     await capture(page,'tote-'+i)
     await key('e',i===3?'count':'item')
   }
   await capture(page,'count')
+  await key('2')
+  await retry('wrong-count')
   await key('1')
   await key('e','tag')
   await capture(page,'tag')
   await key('e','stage')
   await approach('stage')
   await key('e','retrieve')
+  await retry('wrong-shelf')
   await approach('retrieve')
   await key('e','verify')
   await approach('verify')
@@ -122,6 +144,11 @@ async function pickup(){
   await capture(page,'handoff')
   await key('e','complete')
   await capture(page,'complete')
+  await page.locator('#pickup-start').click()
+  await linked()
+  const next=await state()
+  if(next.phase!=='cart'||next.mistakes||next.picked)throw Error('Replay retained progress')
+  report.replay=next
   await page.close()
 }
 
