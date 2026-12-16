@@ -5,6 +5,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const allow = [
+  /^art-source\/shelf-atlas\/display-lab\/(?:catalog\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
+  /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
+  /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,
   /^art-source\/shelf-atlas\/pack-study\/(?:2k|cutouts|study-02\/\d\d)\/\d{3}-\d\d\.png$/,
   /^game\/src\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|webp)$/,
@@ -18,7 +21,7 @@ function floorPage(html) {
     <base href="/game/">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
-    <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js"}}</script>`)
+    <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)
     .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
@@ -31,7 +34,7 @@ http.createServer((req, res) => {
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab) rel += 'index.html'
+  if (rel === lab || rel === lab + 'catalog/') rel += 'index.html'
   const floor = rel === lab + 'floor/'
   if (floor) rel = 'game/index.html'
   else if (!allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
@@ -41,7 +44,7 @@ http.createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found') }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' })
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|glb|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
     res.end(floor ? floorPage(data.toString('utf8')) : data)
   })
 }).listen(port, '127.0.0.1', () => console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))

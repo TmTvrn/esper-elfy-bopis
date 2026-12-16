@@ -11,7 +11,7 @@ Open [the design guide](docs/index.html) directly in a browser. The four local p
 
 ## Play order 4471
 
-Run `npm --prefix game run dev` and open the Vite URL. Choose **Start order** for the FLASHFOLD race, **Practice** for an untimed pickup or **Explore store** for the original walkthrough. WASD moves, the mouse or left and right arrows turn, Shift runs, E scans, Tab shows the map, V compares palettes, M mutes and Escape pauses. If mouse capture fails, drag to look. T toggles the exploration stopwatch.
+Run `npm --prefix game run dev` and open the Vite URL. Choose **Start order** for the FLASHFOLD race, **Practice** for an untimed pickup or **Explore store** for the original walkthrough. WASD moves, mouse, trackpad or IJKL aim, Shift runs, Z slows movement and aim, R levels the view, E or click scans, Tab shows the map, V compares palettes, M mutes and Escape pauses. If mouse capture fails, drag to look. T toggles the exploration stopwatch.
 
 Run `npm --prefix game test` for orders and routes, `npm --prefix game run check` for fixture overlaps and `npm --prefix game run build` for the bundle. After changing the layout, walk both shelf outcomes. The display adds one collider to orders. Check the shelf, reserve, stage and pickup labels against their physical faces in `game/src/game/stations.js`.
 
@@ -19,4 +19,4 @@ Run `npm --prefix game test` for orders and routes, `npm --prefix game run check
 - `game/src/world/` builds plain data. Register fixtures under `fixtures/`. Keep game state and fixed-step systems in `src/game/`, input actions in `src/input/`, drawing in `src/render/` and HUD in `src/ui/`. Wire systems in `src/run.js`. The public entry is `src/main.js`.
 - Simulation runs at 60 Hz with interpolated rendering. Keep stock independent of visibility and preserve the WebGL 2 fallback. Run the layout check and inspect affected views after layout changes.
 
-The [private Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 on the stocked floor. Keep its third-party references outside the release.
+The [private Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 across 47 displays and three levels around the Wonder Wheel. Keep its third-party references outside the release.

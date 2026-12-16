@@ -9,3 +9,20 @@
 .floor-browse span { font-size:.83rem; font-weight:600 }
 #start .brand { font-size:clamp(14px,1.55vw,19px) }
 #view.tone-study { filter:grayscale(1) }
+#start nav { display:flex; gap:1.5rem; margin:1rem auto 0; font-size:.84rem; justify-content:center }
+#start nav a { color:var(--mint); text-underline-offset:.24em }
+#start .brand { letter-spacing:.11em }
+.ring-hint { position:fixed; left:50%; bottom:10%; transform:translateX(-50%); padding:.58em 1em; border-radius:22px; background:var(--gold); color:var(--ink); font-size:.96rem; font-weight:850; box-shadow:0 3px 0 #4e2338; white-space:pre; pointer-events:none }
+@media (min-width:800px) and (min-height:560px) {
+  #start.showcase {
+    background:linear-gradient(90deg,#171333 0%,#201841fa 27%,#231a42eb 38%,#20193980 50%,#20193905 64%),
+      linear-gradient(0deg,#17102dfd 0%,#201738ef 10%,transparent 24%);
+  }
+  #start.showcase section { width:100%; padding:1rem 0 }
+  #start.showcase .copy { width:min(43vw,490px); justify-self:end }
+  #start.showcase .hero { position:absolute; right:5vw; bottom:16vh; display:flex; align-items:center; transform:rotate(-5deg) }
+  #start.showcase .hero::before { display:none }
+  #start.showcase .hero img { width:clamp(72px,8vw,126px); z-index:1; filter:drop-shadow(0 4px 5px #130f32aa) }
+  #start.showcase .hero b { margin-left:-1.5em; padding-left:2em; transform:none; font-size:clamp(14px,1.3vw,20px) }
+  #start.showcase footer { text-shadow:0 2px 4px #100a24 }
+}

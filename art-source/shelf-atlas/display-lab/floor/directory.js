@@ -1,0 +1,234 @@
+// The same coordinates as the 3D floor, with the front doors at the bottom.
+// A ramp appears on both connected plans. Never join two plans across the page.
+import { levelOf, levels, ramps, rampAt } from './levels.js'
+
+const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
+const width = 1344, height = 756, card = 416, unit = 8.3
+const X = x => card / 2 - unit * x
+const Y = z => 486 - unit * z
+const stops = { shelf: 'Pick  ·  23 Hatchwood', reserve: 'Reserve  ·  R1', stage: 'Stage  ·  03', bay: 'Pickup  ·  Bay 03' }
+
+export function addDirectory({ player, bays, job, loop, cameras, bus }) {
+  const canvas = document.createElement('canvas')
+  canvas.hidden = true
+  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
+  canvas.setAttribute('role', 'img')
+  canvas.setAttribute('aria-label', 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop.')
+  document.body.append(canvas)
+  const ctx = canvas.getContext('2d', { alpha: false })
+  const menu = document.getElementById('start'), clock = document.getElementById('clock')
+  const floors = levels.map((_, i) => bays.filter(b => b.level === i).sort((a, b) => +a.id - +b.id))
+  let path = [], order = false, last = '', destination
+  bus.on('start', ({ mode }) => {
+    order = mode === 'order'
+    if (!order) path = []
+    last = ''
+  })
+  bus.on('path', points => {
+    path = points
+    const end = points.at(-1)
+    const distance = key => {
+      const s = job.stations[key]
+      return Math.hypot(end.x - s.x, end.z - s.z, (end.y || 0) - (s.y || 0))
+    }
+    destination = end && Object.keys(stops).sort((a,b) => distance(a) - distance(b))[0]
+  })
+  // The game loop sleeps while the menu is open. Hide synchronously on pause.
+  bus.on('control:active', on => { if (!on) canvas.hidden = true })
+
+  function box(x, y, w, h, r, fill) {
+    ctx.fillStyle = fill
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, r)
+    ctx.fill()
+  }
+  function dot(x,y,r,fill) { box(x-r, y-r, r*2, r*2, r, fill) }
+  function text(value, x, y, size, color, align = 'center', weight = 800, max = width) {
+    ctx.fillStyle = color
+    ctx.font = weight + ' ' + size + 'px system-ui, sans-serif'
+    ctx.textAlign = align
+    ctx.textBaseline = 'middle'
+    ctx.fillText(value, x, y, max)
+  }
+  function line(pts, color, size, dash = []) {
+    ctx.beginPath()
+    for (const [x,y] of pts) ctx.lineTo(x,y)
+    ctx.strokeStyle = color
+    ctx.lineWidth = size
+    ctx.setLineDash(dash)
+    ctx.stroke()
+  }
+  function pointer(x,y,yaw) {
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.rotate(Math.PI - yaw)
+    dot(0,0,14,ink)
+    dot(0,0,11,paper)
+    ctx.fillStyle = red
+    ctx.beginPath()
+    ctx.moveTo(0,-10)
+    ctx.lineTo(8,7)
+    ctx.lineTo(0,4)
+    ctx.lineTo(-8,7)
+    ctx.fill()
+    ctx.restore()
+  }
+  function wheel(i) {
+    const x = X(0), y = Y(20)
+    if (i) {
+      box(X(10.8), Y(26), 21.6*unit, 20*unit, 5, '#312750')
+      for (let k = 0; k < 17; k++) dot(x - 53 + (k*37)%108, Y(8) - (k*47)%122, 1.15, '#776699')
+    }
+    box(x-46, y-21, 92, 42, 18, ink)
+    dot(x,y,18,gold)
+    dot(x,y,15,ink)
+    for (let k = 0; k < 8; k++) {
+      const a = Math.PI * k / 4, u = x + 17*Math.sin(a), v = y + 17*Math.cos(a)
+      line([[x,y],[u,v]], paper, 1.2)
+      dot(u,v,3.8,k%2 ? '#70e5cf' : '#ff7984')
+    }
+    dot(x,y,5,gold)
+    text('WONDER', x, y+34, 12, i ? gold : ink)
+    text('WHEEL', x, y+48, 12, i ? gold : ink)
+  }
+  function slope(r, i) {
+    const up = r.i === i
+    const x = X(r.x), y = Y(16), top = Y(26)
+    const color = levels[up ? i+1 : i-1].dark
+    box(x-14, top, 28, 20*unit, 5, color)
+    const dir = (up ? 1 : -1) * r.sign
+    for (const z of [7.5,24.5]) {
+      const h = Y(z)
+      line([[x-7,h+dir*4],[x,h-dir*3],[x+7,h+dir*4]], paper, 2.5)
+    }
+    ctx.save()
+    ctx.translate(x + (order ? 7 : 0), y)
+    ctx.rotate(-Math.PI/2)
+    text((up ? 'UP TO 0' : 'DOWN TO 0') + (up ? i+2 : i), 0,0,order ? 10 : 12,paper)
+    ctx.restore()
+  }
+  function route(i) {
+    if (!order || !path.length) return
+    let previous = player
+    for (const point of path) {
+      const a = levelOf(previous), b = levelOf(point)
+      const slope = rampAt(previous)
+      // Only a real sloped segment spans two plans. A level landing still
+      // belongs on its own plan when the player steps away from the ramp.
+      if (a === i || b === i || (slope && (i === slope.i || i === slope.i + 1))) {
+        const segment = [[X(previous.x), Y(previous.z)], [X(point.x), Y(point.z)]]
+        line(segment,ink,6)
+        line(segment,gold,3.2)
+      }
+      previous = point
+    }
+    const end = path.at(-1)
+    if (levelOf(end) === i) {
+      dot(X(end.x),Y(end.z),9,ink)
+      dot(X(end.x),Y(end.z),6,gold)
+      dot(X(end.x),Y(end.z),2.5,ink)
+    }
+  }
+  function stations(i) {
+    const mark = (key, label, w, offset) => {
+      const s = job.stations[key]
+      if (levelOf(s) !== i) return
+      const x = X(s.x), y = Y(s.z) + offset
+      const active = order && destination === key
+      box(x-w/2,y-10,w,20,5,active ? gold : ink)
+      text(label,x,y,12,active ? ink : paper)
+    }
+    mark('stage','STAGE',48,10)
+    mark('bay','03',28,-2)
+    mark('wrongBay','06',28,-2)
+    mark('reserve','R1',29,-5)
+    if (order) mark('shelf','PICK',39,-3)
+  }
+  function panel(i) {
+    const { dark, name, mark } = levels[i], current = levelOf(player) === i
+    const rows = floors[i], n = Math.ceil(rows.length/2)
+    ctx.save()
+    ctx.translate(32 + i * (card + 16), 0)
+    if (current) box(-4,82,card+8,618,24,gold)
+    box(0,86,card,610,20,paper)
+    box(0,86,card,60,[20,20,0,0],dark)
+    box(15,97,48,38,10,current ? gold : paper)
+    text('0'+(i+1),39,116,23,ink)
+    text(name,77,115,27,paper,'left',850)
+    if (current) text('YOU ARE HERE',card-19,116,13,gold,'right')
+    else text(mark,card-24,116,21,paper)
+    box(X(22.6)-3,Y(39.5)-3,45.2*unit+6,39.5*unit+6,11,dark)
+    box(X(22.6),Y(39.5),45.2*unit,39.5*unit,8,'#f7deb2')
+    box(X(18.25),Y(35.6),36.5*unit,31.6*unit,8,'#fff9e8')
+    wheel(i)
+    for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
+    stations(i)
+    line([[14,501],[card-14,501]],'#c3a984',1.5,[3,5])
+    dot(0,501,6,ink)
+    dot(card,501,6,ink)
+    for (const [k,b] of rows.entries()) {
+      const side = Math.abs(Math.sin(b.ry)) > 0.5
+      const w = side ? 30 : 49, h = side ? 47 : 29
+      const x = X(b.x - 0.75*Math.sin(b.ry)), y = Y(b.z - 0.75*Math.cos(b.ry))
+      const target = b.id === '23' && order && destination === 'shelf'
+      const near = current && Math.hypot(player.x - b.x,player.z - b.z) < 5
+      const fill = target ? gold : near ? ink : dark
+      box(x-w/2,y-h/2,w,h,6,fill)
+      text(b.id,x,y,15,target ? ink : paper)
+      const a = 17 + Math.floor(k/n)*196, base = 521 + (k%n)*19.5
+      if (near || target) box(a-5, base-9, 188, 18, 6, target ? gold : '#f4d49e')
+      text(b.id,a,base,13.5,dark,'left',850)
+      text(b.title,a+26,base,14,ink,'left',650,154)
+    }
+    route(i)
+    if (current) pointer(X(player.x),Y(player.z),player.yaw)
+    ctx.restore()
+  }
+  function paint() {
+    const dpr = Math.min(2, devicePixelRatio || 1)
+    const w = Math.round(innerWidth*dpr), h = Math.round(innerHeight*dpr)
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+    const scale = Math.min(w/width,h/height)
+    ctx.setTransform(1,0,0,1,0,0)
+    ctx.fillStyle = ink
+    ctx.fillRect(0,0,w,h)
+    ctx.setTransform(scale,0,0,scale,(w-width*scale)/2,(h-height*scale)/2)
+    ctx.lineCap = ctx.lineJoin = 'round'
+    for (const [k,letter] of [...'BOPIS'].entries()) {
+      ctx.save()
+      ctx.translate([46,74,102,122,143][k],43)
+      ctx.rotate((k%2 ? 1 : -1)*0.09)
+      text(letter,0,3,39,'#100e22','center',1000)
+      text(letter,0,0,39,['#ff7166', gold, '#70e5cf','#87adff','#ff97cb'][k],'center',1000)
+      ctx.restore()
+    }
+    text('Store directory',179,44,29,paper,'left')
+    if (order && destination) {
+      text('NEXT STOP',539,44,13,gold,'left')
+      text('0'+(levelOf(job.stations[destination])+1)+'   /   '+stops[destination],643,44,20,paper,'left',800,274)
+      // Reading the map doesn't stop the race. Keep its existing clock visible.
+      text(clock?.textContent || '',1021,44,16,gold,'center',750,164)
+    }
+    if (!cameras.fixed) {
+      box(1128,26,58,34,8,gold)
+      text('TAB',1157,43,15,ink)
+      text('Back to store',1198,43,17,paper,'left')
+    }
+    levels.forEach((_, i) => panel(i))
+    pointer(47,727,Math.PI)
+    text('You',71,727,16,paper,'left')
+    text('01   /   Stage & pickup at the entrance',165,727,16,paper,'left',650)
+    text('02   /   Change ramps behind the wheel',544,727,16,paper,'left',650)
+    text('03   /   Hatchwood & reserve R1',960,727,16,paper,'left',650)
+  }
+  loop.add({ frame() {
+    const show = cameras.active === cameras.overview && menu.hidden
+    if (!show) { if (!canvas.hidden) canvas.hidden = true; return }
+    const key = [innerWidth, innerHeight, devicePixelRatio, player.x, player.z, player.y, player.yaw, destination, order && clock?.textContent].join()
+    if (canvas.hidden || last !== key) {
+      canvas.hidden = false
+      paint()
+      last = key
+    }
+  } })
+}

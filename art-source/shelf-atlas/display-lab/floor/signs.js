@@ -1,84 +1,90 @@
-// Wayfinding always stays in the world. Small overhead labels use the map layer.
 import { createApi } from '../lab/api.js'
-import { LAYER_CEILING, LAYER_PLAYER } from '../../../../game/src/render/layers.js'
+import { levels, STEP, ramps } from './levels.js'
+import { exhibits, ollo } from './plan.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { Box3, Vector3 } from 'three'
 
-const navy = '#262344', paper = '#fff3d5', honey = '#ffcb57'
-const colors = ['#a83e30', '#753568', '#1a507d', '#a84e28', '#08655e', '#583d90']
-const tone = id => colors[Math.floor((Number(id) - 1) / 4)]
-
-function baySigns(bay) {
-  const { api, prims } = createApi('01'), color = tone(bay.id)
-  const label = (text, x, w, bg, fg) => api.label({ text, x, y: 3.39, z: 0.69, w, h: 0.65, bg, fg })
-  for (const x of [-1.64, 1.64]) api.box({ x, y: 4.05, z: 0.55, w: 0.045, h: 3.9, d: 0.045, color: navy })
-  api.box({ x: 0, y: 3.32, z: 0.55, w: 4.45, h: 0.79, d: 0.24, color: navy })
-  label(bay.id, -1.72, 0.85, honey, navy)
-  label(bay.title.toUpperCase(), 0.425, 3.44, color, paper)
-  api.box({ x: 0, y: 0.015, z: 1.75, w: 5.72, h: 0.004, d: 0.105, color })
-  // Short back panel keeps the other department out of the gaps.
-  api.box({ x: 0, y: 0, z: -2.68, w: 6.08, h: 2.32, d: 0.04, color: '#ddd0ba' })
+const ink='#261e4b', paper='#fff3d4', gold='#ffcb56'
+function storefront(b) {
+  const {api,prims} = createApi(b.id), t=levels[b.level]
+  const board = (text,x,y,w,h,bg,fg=paper) => api.label({text,x,y,z:0.72,w,h,bg,fg})
+  const color = +b.id%2===0?t.dark:ink
+  api.box({x:0,y:0,z:-2.7,w:6.44,d:.18,h:4.97,color:t.dark})
+  api.box({x:0,y:2.97,z:.28,w:6.24,h:1.06,d:.78,color})
+  api.box({x:0,y:4,z:.28,w:6.33,h:.095,d:.94,color:t.trim})
+  api.box({x:0,y:2.94,z:.36,w:6.33,h:.08,d:1.04,color:t.light})
+  for(const x of [-3.06,3.06]) {
+    api.box({x,y:0,z:-.88,w:.12,d:3.14,h:3.9,color:t.dark})
+    api.box({x,y:0,z:.695,w:.125,d:.064,h:3.94,color:t.trim})
+    api.box({x,y:.07,z:.7,w:.21,d:.18,h:.45,color:t.main})
+  }
+  board(b.id,-2.49,3.10,.8,.8,t.light,ink)
+  board(b.title.toUpperCase(),.41,3.12,4.8,.77,color)
+  for (let i=0;i<19;i++) {
+    const x=(i-9)*.318
+    api.box({x,y:4.09,z:-.01,w:.318,h:.081,d:1.69,rx:9,color:i%2?t.main:paper})
+  }
+  api.shadow({x:0,y:.006,z:.45,w:7.1,d:3.6,strength:.45})
   return prims
 }
 
-function overhead(bays) {
-  const { api, prims } = createApi('02')
-  function panel(text, x, z, w, h, bg, fg = paper) {
-    api.label({ text, x, y: 5.5 - h / 2, z, w, h, rx: -90, ry: 180, bg, fg })
-  }
-  for (const bay of bays) panel(bay.id, bay.x, bay.z - 0.45 * bay.side, 4.1, 2.6, tone(bay.id))
-  panel('R1  RESERVE', 32.25, 54, 10.6, 2.2, navy)
-  panel('STAGE 03', 67, 5, 9.2, 2.2, navy)
-  panel('BAY 03', 63.5, -3.4, 7.4, 2.2, '#08655e')
-  panel('ENTRANCE', 15, 1, 10.1, 2.2, navy)
-  return prims
-}
-
-function building() {
-  const { api, prims } = createApi('03')
-  const label = (text, x, y, z, w, h, bg, fg = paper) => api.label({ text, x, y, z, w, h, bg, fg, ry: 180 })
-  // Entrance marquee and hanging cross-aisle directions.
-  api.box({ x: 15, y: 3.21, z: -0.54, w: 9.6, h: 2.23, d: 0.47, color: navy })
-  const brand = ['#ff6558', honey, '#50d290', '#749cff', '#ff77b9']
-  for (const [i, letter] of Array.from('BOPIS').entries()) {
-    label(letter, 18.48 - 1.74 * i, 3.46, -0.8, 1.63, 1.73, brand[i], navy)
-  }
-  // Use the existing central tower as a four-sided directory. Each face
-  // points to the same destinations in world space.
-  api.shadow({ x: 40, z: 27, y: 0.014, w: 5.2, d: 5.2, strength: 0.56 })
-  for (let i = 0; i < 4; i++) {
-    api.at({ x: 40, z: 27, ry: 90 * i }, () => {
-      api.label({ text: 'BOPIS', x: 0, y: 5.64, z: 1.31, w: 2.58, h: 1.62, bg: navy, fg: honey })
-      for (const [row, text] of ['RESERVE', 'PICKUP', 'GAMES', 'FIGURES'].entries()) {
-        const dir = ['↑', '←', '↓', '→'][([2, 3, 3, 1][row] - i + 4) % 4]
-        api.label({ text: dir + '  ' + text, x: 0, y: 3.94 - row * 0.57, z: 0.814, w: 1.58, h: 0.55, bg: [navy, colors[4], colors[2], colors[0]][row], fg: paper })
-      }
-      for (let k = 0; k < 5; k++) api.box({ x: 0.32 * (k - 2), y: 0.51, z: 0.812, w: 0.32, h: 1.48, d: 0.016, color: brand[k] })
+function routeSigns() {
+  const {api,prims}=createApi('01')
+  function marquee(x,y,z,ry,w,h,text,color,fg=paper) {
+    api.at({x,y,z,ry},()=>{
+      api.box({x:0,y:0,z:0,w:w+.17,h:h+.17,d:.14,color:gold})
+      api.label({text,x:0,y:.085,z:.076,w,h,bg:color,fg})
+      for(const s of [-1,1]) api.box({x:s*w*.39,y:h+.15,z:0,w:.032,h:.91,d:.032,color:gold})
     })
   }
-  label('DRIVE UP    •    01 – 06', 66.7, 4.04, -8.04, 9, 0.91, navy, honey)
-  label('R1    /    RESERVE', 35.5, 3.08, 49.95, 5, 0.86, navy)
-  label('STAGE   03     →', 61.8, 3.65, 1, 4.4, 0.72, navy)
-  // Repeating warm light strips mark the walking lanes.
-  for (const z of [4, 10.8, 23.7, 28.6, 42.5, 48]) {
-    for (let x = 4; x < 61; x += 8) {
-      api.box({ x, y: 6.9, z, w: 6.75, h: 0.16, d: 0.52, color: '#554664' })
-      api.box({ x, y: 6.85, z, w: 6.64, h: 0.06, d: 0.43, color: '#fffbd9' })
-    }
+  for(const r of ramps) {
+    const face=r.sign>0?180:0
+    marquee(r.x,r.i*STEP+3.23,r.start-r.sign*.09,face,3.3,.69,'↑  0'+(r.i+2)+'  '+levels[r.i+1].name.toUpperCase(),levels[r.i+1].dark)
+    marquee(r.x,(r.i+1)*STEP+3.14,r.end+r.sign*.1,180-face,3.25,.7,'↓  0'+(r.i+1)+'  '+levels[r.i].name.toUpperCase(),levels[r.i].dark)
   }
+  marquee(0,3.47,.41,0,6,.92,'B O P I S    ✦    THE STATION',ink,gold)
+  marquee(-15.5,2.97,2.82,0,3.6,.79,'STAGING   03',ink)
+  marquee(-8.86,3.58,1.09,0,6.3,.66,'✦    DRIVE UP    ✦',ink,gold)
+  marquee(13,STEP*2+2.68,30.54,180,3,.71,'RESERVE   R1',ink,gold)
+  marquee(0,STEP+3.29,29,180,6,.91,'THE LOOP   •   02',levels[1].dark)
+  marquee(0,STEP*2+3.43,4.8,0,7.86,1.01,'◆   THE ATTIC   ◆',levels[2].dark)
   return prims
 }
 
-export function furnish(lab, bays) {
-  for (const bay of bays) lab.addBay({ ...bay, prims: bay.prims.concat(baySigns(bay)) })
-  const extra = (id, prims) => lab.addBay({ id, x: 0, z: 0, ry: 0, prims })
-  extra('signs', building())
-  extra('map', overhead(bays))
-  const { api, prims } = createApi('04')
-  api.label({ text: '☾ PICK', x: 28.1, y: 4.52, z: 29.2, w: 5.9, h: 1.96, rx: -90, ry: 180, bg: honey, fg: navy })
-  extra('pick', prims)
+export function furnish(lab,bays) {
+  for (const b of bays) lab.addBay({...b,prims:b.prims.concat(storefront(b))})
+  lab.addBay({id:'signs',x:0,z:0,ry:0,prims:routeSigns()})
   lab.build()
-  for (const { id, group } of lab.bays) {
-    if (id === 'map' || id === 'pick') group.traverse(obj => obj.layers.set(LAYER_PLAYER))
-    if (id === 'signs') group.traverse(obj => obj.layers.set(LAYER_CEILING))
+}
+
+// Hang the lightweight display sculptures above their own awnings.
+export async function mascots(scene,bays,animate) {
+  const loader=new GLTFLoader()
+  const placements={rail:25, hatch:23, crayons:15, compact:6}
+  async function load(name,x,y,z,ry,size) {
+    const {scene: obj}=await loader.loadAsync(new URL('../scenery/'+name+'.glb',import.meta.url).href)
+    const bounds=new Box3().setFromObject(obj), span=bounds.getSize(new Vector3())
+    const scale=size/Math.max(span.x,span.y,span.z)
+    obj.scale.setScalar(scale)
+    obj.position.set(x,y-bounds.min.y*scale,z)
+    obj.rotation.y=ry
+    obj.traverse(m=>{
+      if(!m.isMesh) return
+      m.material.map.anisotropy=4
+      m.material.emissive.setScalar(.07)
+      m.material.emissiveMap=m.material.map
+    })
+    scene.add(obj)
+    animate(name,obj)
   }
-  return lab.bays.find(b => b.id === 'pick').group
+  const objects = [
+    ['ollo',ollo.x,0,ollo.z,Math.PI-.39,2.13],
+    ...exhibits.map(({name,x,y,z})=>[name,x,y+.993,z,Math.sign(x)*Math.PI/2,1.78]),
+    ...Object.entries(placements).map(([name,id])=>{
+      const b=bays.find(b=>+b.id===id)
+      const big=b.level===2
+      return [name,b.x-Math.sin(b.ry)*.35,b.y+4.18,b.z-Math.cos(b.ry)*.35,b.ry,big?2.67:.67]
+    })
+  ]
+  for(let i=0;i<objects.length;i+=3) await Promise.all(objects.slice(i,i+3).map(args=>load(...args)))
 }

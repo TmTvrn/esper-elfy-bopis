@@ -54,6 +54,28 @@ export class LabScene {
     this.sprites.visible = enabled
     this.boxes.visible = !enabled
   }
+  async distantArt(file, tiles) {
+    const shared = await new THREE.TextureLoader().loadAsync(assetUrl(file).href)
+    shared.colorSpace = THREE.SRGBColorSpace
+    shared.anisotropy = 4
+    for (const r of this.images.values()) {
+      const [x,y,w] = tiles.get(r.img)
+      const [u0,v0,u1,v1] = r.region
+      // Clones share one GPU source. Only the UV transform varies.
+      const tile = r.preview = shared.clone()
+      tile.offset.set((x+1+u0*(w-2))/2048, 1-(y+w-1-v0*(w-2))/2048)
+      tile.repeat.set((u1-u0)*(w-2)/2048,(v1-v0)*(w-2)/2048)
+      if (!r.tex) this.restore(r)
+    }
+  }
+  restore(r) {
+    for (const m of [r.mat, r.billMat]) {
+      m.map = r.preview || null
+      if (r.preview) m.color.set(0xffffff)
+      else m.color.setRGB(...r.side)
+      m.needsUpdate = true
+    }
+  }
   // bay: {id, x, z, ry, prims}
   addBay(bay) {
     const solid = new Buf(), tex = new Map(), bill = new Map(), labels = new Map(), shadow = new Buf()
@@ -64,7 +86,7 @@ export class LabScene {
       r.uvs.push(uv); r.bays.add(bay.id); return r
     }
     const c = Math.cos(bay.ry), s = Math.sin(bay.ry)
-    const W = (p) => ({ ...p, x: bay.x + p.x * c + p.z * s, z: bay.z - p.x * s + p.z * c, ry: (p.ry || 0) + bay.ry, rx: p.rx || 0, rz: p.rz || 0 })
+    const W = (p) => ({ ...p, y: (bay.y || 0) + p.y, x: bay.x + p.x * c + p.z * s, z: bay.z - p.x * s + p.z * c, ry: (p.ry || 0) + bay.ry, rx: p.rx || 0, rz: p.rz || 0 })
     for (const p0 of bay.prims) {
       const p = W(p0)
       if (p.kind === 'box') addBox(solid, p, p.w, p.h, p.d, lin(p.color))
@@ -134,10 +156,10 @@ export class LabScene {
   update(camPos, focusId) {
     const near = new Set(), keep = new Set()
     for (const b of this.bays) {
-      const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z)
+      const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z, b.y == null ? 0 : ((camPos.y || 0) - b.y) * 2.9)
       // Back-to-back floor displays have a solid divider. Spend the memory
       // on the next visible bay instead of loading the hidden face behind it.
-      const behind = b.side && (camPos.z - b.z) * b.side < -1
+      const behind = b.level != null && (camPos.z-b.z)*Math.cos(b.ry) + (camPos.x-b.x)*Math.sin(b.ry) < -1
       if ((!behind && dist < this.range) || b.id === focusId) near.add(b.id)
       if ((!behind && dist < this.range + (this.maxTex <= 512 ? 1.5 : 6)) || b.id === focusId) keep.add(b.id)
     }
@@ -162,7 +184,7 @@ export class LabScene {
       const full = await createImageBitmap(blob)
       const [u0, v0, u1, v1] = r.region, W = full.width, H = full.height
       const sx = Math.floor(u0 * W), sy = Math.floor((1 - v1) * H), sw = Math.max(1, Math.ceil((u1 - u0) * W)), sh = Math.max(1, Math.ceil((v1 - v0) * H))
-      const k = Math.min(1, this.maxTex / Math.max(sw, sh))
+      const k = r.img.startsWith('display-lab/prints/') ? 1 : Math.min(1, this.maxTex / Math.max(sw, sh))
       const bmp = await createImageBitmap(full, sx, sy, sw, sh, { resizeWidth: Math.max(1, Math.round(sw * k)), resizeHeight: Math.max(1, Math.round(sh * k)), resizeQuality: 'high', imageOrientation: 'flipY' })
       full.close()
       if (r.state !== 'loading') { bmp.close(); return }
@@ -173,7 +195,7 @@ export class LabScene {
     } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally { this.loading--; this.invalidate?.() }
   }
   unload(r) {
-    for (const m of [r.mat, r.billMat]) { m.map = null; m.color.setRGB(...r.side); m.needsUpdate = true }
+    this.restore(r)
     r.tex.image.close?.(); r.tex.dispose(); r.tex = null; r.state = 'none'
   }
   stats() { const v = [...this.images.values()]; return { images: v.length, ready: v.filter(r => r.state === 'ready').length, failed: v.filter(r => r.state === 'failed').map(r => r.img) } }

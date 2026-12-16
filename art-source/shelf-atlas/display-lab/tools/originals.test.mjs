@@ -2,8 +2,12 @@ import assert from 'node:assert/strict'
 import { closeSync, existsSync, openSync, readSync } from 'node:fs'
 import test from 'node:test'
 import { ORIGINALS, ORIGINAL_ITEMS } from '../floor/originals.js'
-import { buildFloor } from '../floor/plan.js'
+import { inspectionTarget, shelfAim } from '../floor/inspect.js'
+import { buildFloor, viewPoint } from '../floor/plan.js'
 import { assetUrl } from '../lab/api.js'
+import { ARCHIVE, STOCK } from '../catalog/catalog.js'
+import { stacks } from '../floor/stacks.js'
+import { miniatures } from '../floor/miniatures.js'
 
 const atlas = new URL('../../', import.meta.url)
 const day = 'pack-study/2k/039-01.png'
@@ -48,7 +52,7 @@ test('the four original bays stock every study except the last Night kit for ord
     if (originalIds.has(id)) {
       assert.ok(images.length, 'Empty bay ' + id)
       for (const img of images) stocked.add(img)
-    } else {
+    } else if (Number(id) <= 20) {
       for (const img of new Set(images)) {
         const url = assetUrl(img)
         assert.equal(url.href, new URL('research/photos/' + img, atlas).href)
@@ -57,4 +61,51 @@ test('the four original bays stock every study except the last Night kit for ord
     }
   }
   assert.deepEqual(stocked, new Set(files.filter(file => file !== night)))
+})
+
+test('every collector photo and every extracted concept is accounted for', () => {
+  const {bays}=buildFloor()
+  const art=bays.flatMap(b=>b.prims.filter(p=>p.img))
+  const regular=art.filter(p=>!p.source && p.img.endsWith('.webp'))
+  const photos=new Set(regular.map(p=>'research/photos/'+p.img))
+  assert.equal(photos.size,320)
+  const faces=art.filter(p=>p.source)
+  assert.equal(faces.length,1242)
+  assert.deepEqual(new Set(faces.map(p=>p.source)),new Set(STOCK.map(s=>s.id)))
+  const extracted=new Set()
+  for (const item of STOCK) {
+    if (item.kind==='research') photos.add(item.img)
+    else extracted.add(item.id)
+  }
+  assert.equal(photos.size,530)
+  assert.equal(extracted.size,1032)
+  assert.equal(ARCHIVE.length,380)
+  assert.equal(new Set([...extracted,...ARCHIVE.map(p=>p.id)]).size,1412)
+  for(const b of stacks) assert.ok(existsSync(assetUrl(b.img)),b.img)
+  assert.ok(existsSync(assetUrl('display-lab/prints/00.webp')))
+  assert.equal(miniatures(bays).size,new Set(art.map(p=>p.img)).size)
+  for(const p of art) {
+    assert.ok(p.uv[2]>p.uv[0] && p.uv[3]>p.uv[1])
+    assert.ok(p.uv.every(n=>n>=0 && n<=1), p.img)
+  }
+})
+
+test('inspect every new facing and aim at stock in all 47 displays in either mode', () => {
+  const { bays } = buildFloor()
+  for (const turning of [false, true]) {
+    let seen = 0
+    for (const bay of bays) {
+      const player = shelfAim(bay, viewPoint(bay), 1.65, turning)
+      assert.equal(inspectionTarget(bays, player, 1.65, turning)?.bay.id, bay.id, bay.id)
+      for (const p of bay.prims) {
+        if (!p.source) continue
+        const distance = Math.hypot(player.x - bay.x, player.z - bay.z) - p.z - p.d / 2
+        player.yaw = bay.ry - Math.atan2(p.x, distance)
+        player.pitch = Math.atan2(p.y + p.h/2 - 1.65, Math.hypot(p.x, distance))
+        assert.equal(inspectionTarget(bays, player, 1.65, turning)?.p.source, p.source, bay.id + ' ' + p.source)
+        seen++
+      }
+    }
+    assert.equal(seen, 1242)
+  }
 })

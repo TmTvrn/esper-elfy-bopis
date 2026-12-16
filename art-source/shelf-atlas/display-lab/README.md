@@ -4,13 +4,17 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **Private reference only.** The [collector photos](../research/README.md) stay in their original folders. The viewer and photos are excluded from Git archives and live outside the game. Keep both out of any public repository, game build or CC0 release. Prices are sample text. A few stand-ins use catalog photos or loose toys on boxes.
 
-## [Play order 4472](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
+## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Start order** at the entrance. Beat the shopper to the [Cosmic Sprout stand](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) at aisle 23. Scan Night within 18 seconds or collect the spare from R1. Scan at staging, then deliver to Tumbo in bay 03. Practice removes the shopper and timers. WASD moves, Shift runs, the mouse or arrow keys turn, E scans, Tab shows the map and Esc pauses.
+**Explore store** starts by Ollo. Press **E** to ring the bell, **F** for a lap on the overhead train and **Tab** for the [directory](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=overview). Walk the two ramps or jump to the Station, Loop and Attic with **1**, **2** and **3**. Use **[ ]** to visit all 47 displays. Aim and press **E**, **Space** or click to inspect a package. Repeat or move to put it back. **C** changes eye height, **B** compares billboards and cartons, and **V** checks grayscale.
 
-**Explore store** starts in Hatchwood. Use **[ ]** to step through 24 displays, **C** to switch between eye and cart height, **V** to check value contrast and **B** to compare billboards with cartons. Compare [cart height in color](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cart) and [grayscale](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cart&look=gray). The [main aisle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=midway) and individual displays (`?shot=bay01` through `?shot=bay24`) also have fixed views.
+**Start order** races a shopper up to aisle 23 in the Attic. Scan the last [Cosmic Sprout Night kit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) within 44 seconds or pick a spare from R1. Follow the gold trail down to staging and [Tumbo at pickup 03](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=pickup). The directory leaves the race clock running. Practice removes the shopper and timers. Travel shortcuts and shelf inspection are exclusive to Explore.
 
-The floor combines the 20 reference displays with four original assortments. Of the 50 original designs, 49 sit on shelves and Night is reserved for the order. Only the order stations are scannable. This one-floor prototype uses WebGL 2 for the turning cards, streams nearby art at up to 512 px and leaves distant stock in flat colors. Add `?detail` for 1024 px. The game's WebGPU entry still opens order 4471.
+**Controls** · WASD to move, Shift to run, Z for fine movement and aim. Look with the mouse, drag, pan with two fingers or use IJKL. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
+
+The [inventory](catalog/README.md) covers all 530 saved research photos, 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
+
+The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
 
 ## Walk the reference aisle
 
@@ -25,6 +29,8 @@ Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/d
 
 ## Verify or change a bay
 
-Run `node --test tools/*.test.mjs` in this folder to check original stock, walk all 24 displays and deliver via both routes. Run `node tools/smoke.mjs` to check all 20 reference modules, their file references, crops, geometry and photo reuse. Pass a two-digit bay number to narrow the check.
+From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
+
+Run `node tools/smoke.mjs` to check all 20 reference modules, their file references, crops, geometry and photo reuse. Pass a two-digit bay number to narrow the check.
 
 Each file under `displays/` builds one bay using [the shared contract](CONTRACT.md). Photo assignments in `lab/items.js` are pinned to the studied catalog. Some builds rely on their exact order. Review changes to those lists and crops together before regenerating.

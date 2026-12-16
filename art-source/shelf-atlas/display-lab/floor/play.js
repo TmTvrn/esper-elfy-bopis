@@ -1,146 +1,230 @@
-import { CircleGeometry, Mesh, MeshBasicMaterial, WebGLRenderer } from 'three'
+import { musicBox } from './music.js'
+import { addInspection, shelfAim } from './inspect.js'
+import { WebGLRenderer } from 'three'
+import { makeEyeCamera } from '../../../../game/src/render/cameras.js'
 import { runGame, startError } from '../../../../game/src/run.js'
 import { ShiftView } from '../../../../game/src/render/shift-view.js'
-import { LAYER_PLAYER } from '../../../../game/src/render/layers.js'
 import { Order } from '../../../../game/src/game/order.js'
-import { layout } from '../../../../game/data/layout/index.js'
 import { LabScene } from '../lab/render.js'
 import { assetUrl } from '../lab/api.js'
-import { buildFloor } from './plan.js'
-import { furnish } from './signs.js'
+import { buildFloor, viewPoint } from './plan.js'
+import { levels, levelOf, rampAt, STEP } from './levels.js'
+import { buildHall } from './hall.js'
+import { furnish, mascots } from './signs.js'
+import { addWonder } from './wonder.js'
+import { addTrain } from './train.js'
+import { addDirectory } from './directory.js'
+import { miniatures } from './miniatures.js'
 
-const { world, bays, job } = buildFloor()
+const plan=buildFloor(), { world, bays, job } = plan
 const query = new URLSearchParams(location.search)
 const byId = id => document.getElementById(id)
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
-document.title = 'Cosmic Sprout · BOPIS private floor'
-document.querySelector('.brand').textContent = '✦  Esper Elfy   /   Private floor'
+document.title = 'BOPIS · The Wonder Wheel'
+document.querySelector('.brand').textContent = '✦  Esper Elfy   /   The Wonder Wheel'
 document.querySelector('.hero img').alt = 'Cosmic Sprout Night greenhouse kit'
 document.querySelector('.hero b').textContent = '☾   ORDER #' + job.number
 document.querySelector('.ticket strong').textContent = '☾  Cosmic Sprout'
 document.querySelector('.ticket small').textContent = job.number + '   /   Tumbo'
-byId('headline').textContent = 'The last Night kit'
-byId('brief').textContent = 'Race a shopper to Hatchwood, aisle 23. Tumbo wants the moonlit greenhouse. If the shelf is empty, try reserve R1. Stage the kit and deliver it to bay 03.'
-document.querySelector('footer').insertAdjacentHTML('beforeend', '<span><b>B</b> Billboards</span>')
-const home = document.createElement('a')
-home.href = new URL('../?lowmem', import.meta.url)
-home.textContent = 'Browse the 20 reference displays  ↗'
-byId('start').append(home)
+byId('headline').textContent = 'Last one in the Attic!'
+byId('brief').textContent = 'Two ramps up. One moonlit greenhouse left. Race to Hatchwood on floor 03 for Tumbo’s Night kit, or try reserve R1. Bring it down to staging, then to pickup 03.'
+document.querySelector('footer').innerHTML = '<span><b>WASD</b> Move</span><span><b>Mouse / Trackpad / IJKL</b> Look</span><span><b>Shift</b> Run</span><span><b>Z</b> Precision</span><span><b>E / Click</b> Scan</span><span><b>Tab</b> Directory</span><span><b>Esc</b> Pause</span>'
+const links = document.createElement('nav')
+for(const [path,title] of [['../?lowmem','Display studies'],['../catalog/','Other concept crops']]) {
+  const a=document.createElement('a')
+  a.href=new URL(path,import.meta.url)
+  a.textContent=title+' ↗'
+  links.append(a)
+}
+byId('start').append(links)
 
-// Only this entry uses the lab's GLSL billboard shaders. The release entry
-// continues to select WebGPU or its fallback and has no study assets.
 function createRenderer(canvas) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(devicePixelRatio, query.has('detail') ? 1.5 : 1))
   return { renderer, backendName: 'WebGL 2' }
 }
 
-function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
-  const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 15.5 })
-  const pickLabel = furnish(lab, bays)
-  lab.setBillboards(!query.has('boxes'))
-  const map = cameras.overview
-  map.position.set(40, 150, 25)
-  function fitMap() {
-    map.userData.size = Math.max(77, 87 * innerHeight / innerWidth)
-    cameras.resize(innerWidth / innerHeight)
+// Paint the actual atrium once while the player is in the menu. The game
+// loop stays asleep and the cover shares the same renderer and textures.
+function menuView(scene, renderer) {
+  const menu=byId('start')
+  const cover=makeEyeCamera()
+  cover.fov=61
+  cover.position.set(0,1.98,5.6)
+  cover.lookAt(0,5.88,20)
+  function paint() {
+    if (menu.hidden || innerWidth<800 || innerHeight<560) return
+    cover.setViewOffset(innerWidth,innerHeight,-Math.round(innerWidth*.208),0,innerWidth,innerHeight)
+    renderer.render(scene,cover)
+    menu.classList.add('showcase')
   }
-  fitMap()
-  window.addEventListener('resize', fitMap)
-  // A still of the order fixture uses the same stock and art as a live race.
+  window.addEventListener('resize',paint)
+  new MutationObserver(paint).observe(menu,{attributes:true,attributeFilter:['hidden']})
+  requestAnimationFrame(paint)
+  return paint
+}
+
+function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
+  buildHall(scene,plan)
+  const wheel=addWonder(scene,0,20), train=addTrain(scene)
+  const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
+  furnish(lab, bays)
+  const paint=cameras.fixed?undefined:menuView(scene,renderer)
+  lab.distantArt('display-lab/prints/00.webp',miniatures(bays)).then(paint).catch(e=>console.warn('Distant shelves',e))
+  lab.setBillboards(!query.has('boxes'))
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
+  const music=musicBox({scene,player,bus,cameras,controls,reduced})
+  mascots(scene,bays,music.register).then(paint).catch(e=>console.warn('Exhibit failed', e))
+  addDirectory({player,bays,job,loop,cameras,bus})
   byId('hud').hidden = true
-  const canvas = byId('view')
+  const canvas=byId('view')
   canvas.classList.toggle('tone-study', cameras.fixed && query.get('look') === 'gray')
-  if (cameras.fixed && query.get('shot') === 'hatchwood') {
+  if (cameras.fixed && ['hatchwood','pickup'].includes(query.get('shot'))) {
     const shift = { active: true, practice: true, player, order: new Order(job), job }
+    if(query.get("shot")==="pickup") Object.assign(shift.order,{phase:"bay",pickupElapsed:2})
     new ShiftView({ scene, shift, bus, art: document.querySelector('.hero img'), otherArt }).frame()
   }
-  // Keep distant bays in inexpensive solid colors. The map never requests
-  // the whole catalog or changes the position used to stream textures.
-  let lastX = Infinity, lastZ = Infinity
-  loop.add({ frame() {
-    const p = cameras.fixed?.isPerspectiveCamera ? cameras.fixed.position : player
-    if (lab.loading || lab.loadQueue.length || Math.hypot(lastX - p.x, lastZ - p.z) > 0.3) {
-      lastX = p.x
-      lastZ = p.z
+  const eyeHeight=cameras.eyes.position.y
+  const browse=document.createElement('div')
+  browse.className='floor-browse'
+  browse.hidden=true
+  const shortcuts='[ ] Aisles　·　1 2 3 Floors　·　F Ride train　·　C Height　·　B Boxes　·　Tab Directory'
+  browse.innerHTML='<strong></strong><span></span>'
+  browse.lastChild.textContent=shortcuts
+  document.body.append(browse)
+  let exploring=false, current=0, spot='', time=0, lastX=Infinity, lastY=Infinity, lastZ=Infinity
+  const coach=makeEyeCamera()
+  let ticket
+  function leaveTrain() {
+    if (!ticket) return
+    if (cameras.active===coach) cameras.active=cameras.eyes
+    browse.lastChild.textContent=shortcuts
+    ticket=null
+  }
+  function boardTrain() {
+    if (ticket) return leaveTrain()
+    if (cameras.active!==cameras.eyes) return
+    player.stop()
+    ticket={end:time+train.lap, yaw:player.yaw, pitch:player.pitch}
+    coach.aspect=cameras.eyes.aspect
+    coach.updateProjectionMatrix()
+    cameras.active=coach
+    browse.lastChild.textContent='One lap around the atrium　·　F Return to the floor'
+    bus.emit('sound','arrival')
+  }
+  loop.add({ frame(_,dt) {
+    const p=cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
+    if (cameras.active===cameras.overview) { music.frame(time,0); return }
+    if (!reduced || ticket) time+=dt
+    if (ticket) {
+      const input=controls.intent()
+      if (cameras.active!==coach || time>=ticket.end || input.x || input.z) leaveTrain()
+      else {
+        player.yaw=ticket.yaw
+        player.pitch=ticket.pitch
+        train.ride(time,coach)
+        browse.firstChild.textContent='✦   The Roof Wheel Express'
+      }
+    }
+    wheel(time); train.update(time); music.frame(time,dt)
+    if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
+      lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
+    }
+    if (exploring && !ticket) {
+      const l=levelOf(player), r=rampAt(player)
+      const address='0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
+      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:address+(spot?'   /   '+spot:'')
+      if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
   if (cameras.fixed) return
-  const marker = new Mesh(new CircleGeometry(1.6, 3, Math.PI / 2), new MeshBasicMaterial({ color: '#e43931' }))
-  marker.layers.set(LAYER_PLAYER)
-  marker.rotation.x = -Math.PI / 2
-  marker.position.y = 11
-  scene.getObjectByName('Player').add(marker)
-  const eyeHeight = cameras.eyes.position.y
-  const browse = document.createElement('div')
-  browse.className = 'floor-browse'
-  browse.hidden = true
-  browse.innerHTML = '<strong></strong><span>[ ] Aisle　·　C Height　·　B Boxes　·　V Color　·　Tab Map　·　Esc Pause</span>'
-  document.body.append(browse)
-  let exploring = false, current = 23
-  function visit(number) {
-    current = (number - 1 + bays.length) % bays.length + 1
-    const bay = bays.find(b => Number(b.id) === current)
-    player.x = player.prevX = bay.x
-    player.z = player.prevZ = bay.z + bay.side * 4.15
-    player.yaw = bay.ry
-    player.pitch = -0.025
-    cameras.active = cameras.eyes
-    browse.firstChild.textContent = bay.id + ' · ' + bay.title
-  }
-  bus.on('start', ({ mode }) => {
-    exploring = mode === 'browse'
-    cameras.eyes.position.y = eyeHeight
-    marker.visible = exploring
-    pickLabel.visible = !exploring
-    canvas.classList.remove('tone-study')
-    byId('hud').hidden = !query.has('debug') || !exploring
-    if (exploring) visit(23)
-  })
-  bus.on('action', action => {
-    if (action === 'toggleColor') canvas.classList.toggle('tone-study')
-  })
-  bus.on('area:changed', zone => {
-    if (!exploring) return
-    browse.firstChild.textContent = zone?.name || 'BOPIS'
-    if (/^\d\d · /.test(zone?.name)) current = Number(zone.name.slice(0, 2))
-  })
-  const status = document.createElement('div')
-  status.className = 'floor-mode'
-  status.setAttribute('role', 'status')
+  addInspection({player,controls,cameras,bays,bus,loop,lab})
+  const status=document.createElement('div')
+  status.className='floor-mode'
+  status.setAttribute('role','status')
   document.body.append(status)
   let hide
-  window.addEventListener('keydown', e => {
-    if (!controls.active || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return
-    if (exploring && e.code === 'BracketLeft') visit(current - 1)
-    if (exploring && e.code === 'BracketRight') visit(current + 1)
-    if (exploring && e.code === 'KeyC') cameras.eyes.position.y = cameras.eyes.position.y === eyeHeight ? 0.95 : eyeHeight
-    if (e.code !== 'KeyB') return
-    lab.setBillboards(!lab.sprites.visible)
-    status.textContent = lab.sprites.visible ? 'Turning package fronts' : 'Solid cartons'
+  function toast(text) {
+    status.textContent=text
     clearTimeout(hide)
-    hide = setTimeout(() => { status.textContent = '' }, 1600)
+    hide=setTimeout(()=>{status.textContent=''},1600)
+  }
+  function moveTo(x,y,z,yaw,pitch) {
+    Object.assign(player,{x,y,z,yaw,pitch})
+    player.stop()
+    cameras.active=cameras.eyes
+    spot=''
+  }
+  function visit(number) {
+    current=(number-1+bays.length)%bays.length+1
+    const b=bays.find(b=>Number(b.id)===current)
+    const {x,y,z,yaw,pitch}=shelfAim(b,viewPoint(b),cameras.eyes.position.y,lab.sprites.visible)
+    moveTo(x,y,z,yaw,pitch)
+    spot=b.id+' · '+b.title
+  }
+  function landing(level) {
+    moveTo(0,level*STEP,level===2?5.55:level?5.15:3.58,Math.PI,[.218,.01,-.25][level])
+    current=[0,8,22][level]
+  }
+  bus.on('start', ({mode})=>{
+    leaveTrain()
+    exploring=mode==='browse'
+    cameras.eyes.position.y=eyeHeight
+    canvas.classList.remove('tone-study')
+    byId('hud').hidden=!query.has('debug')||!exploring
+    if(exploring) landing(0)
+    else player.pitch=.15
   })
-  bus.on('control:active', active => {
-    browse.hidden = !active || !exploring
-    if (!active) status.textContent = ''
+  bus.on('sensitivity',value=>toast('Look speed  '+value+'%'))
+  bus.on('action',action=>{
+    if(action==='toggleColor') canvas.classList.toggle('tone-study')
+    if(action==='scan'||action==='toggleView') leaveTrain()
+  })
+  bus.on('area:changed',zone=>{
+    if(!exploring) return
+    spot=zone?.name||''
+    if(spot) current=Number(spot.slice(0,2))
+  })
+  window.addEventListener('keydown',e=>{
+    if(!controls.active||e.repeat||e.altKey||e.ctrlKey||e.metaKey) return
+    if(exploring) {
+      if(e.code==='KeyF') return boardTrain()
+      if(['BracketLeft','BracketRight','Digit1','Digit2','Digit3','KeyC'].includes(e.code)) leaveTrain()
+      if(e.code==='BracketLeft') visit((current||1)-1)
+      if(e.code==='BracketRight') visit(current+1)
+      if(/^Digit[1-3]$/.test(e.code)) landing(+e.code.at(-1)-1)
+      if(e.code==='KeyC') cameras.eyes.position.y=cameras.eyes.position.y===eyeHeight?.95:eyeHeight
+    }
+    if(e.code==='KeyB') {
+      lab.setBillboards(!lab.sprites.visible)
+      toast(lab.sprites.visible?'Turning package fronts':'Solid cartons')
+    }
+  })
+  bus.on('control:active',active=>{
+    browse.hidden=!active||!exploring
+    if(!active) { status.textContent=''; leaveTrain() }
   })
 }
-
+const top=STEP*2
 const views = {
-  ...layout.views,
-  hatchwood: { from: [26.95, 1.52, 26.15], to: [28.1, 1.34, 28.95] },
-  cart: { from: [28.1, 0.95, 30.05], to: [28.1, 1.25, 32.8] },
-  midway: { from: [23.9, 1.55, 25.4], to: [44, 1.8, 28] },
-  gate: { from: [15, 1.65, -8], to: [15, 2.6, 0] },
+  skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
+  pickup: {from:[-8,1.64,5.6],to:[-7.1,1.68,1]},
+  hatchwood: {from:[-1.15,top+1.52,28.75],to:[0,top+1.34,31.55]},
+  cart: {from:[0,top+.95,33.75],to:[0,top+1.3,36.5]},
+  midway: {from:[-4.4,1.66,8.3],to:[1.6,5.3,20]},
+  gate: {from:[0,1.65,3.58],to:[0,5.26,20]},
+  loop: {from:[-3.1,STEP+1.65,4.95],to:[0,6,20]},
+  attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
+  toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
 }
-for (const { id, x, z, side } of bays) {
-  views['bay' + id] = { from: [x + 0.7, 1.5, z + side * 4.7], to: [x, 1.7, z] }
+for(const b of bays) {
+  const { x,y,z }=viewPoint(b)
+  views['bay'+b.id]={from:[x,y+1.53,z],to:[b.x,y+1.98,b.z]}
 }
-async function play() {
-  if (query.get('shot') === 'hatchwood') await Promise.all([document.querySelector('.hero img').decode(), otherArt.decode()])
-  await runGame({ world, job, views, createRenderer, setup, otherArt, colorBrowse: true })
+async function play(){
+  if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
+  await runGame({ world,job,views,createRenderer,setup,otherArt,colorBrowse:true })
 }
 play().catch(startError)

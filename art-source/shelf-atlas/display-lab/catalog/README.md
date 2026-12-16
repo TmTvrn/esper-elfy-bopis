@@ -6,7 +6,7 @@ The four original displays and order 4472 used 50 new package studies based on 5
 
 ## Added inventory
 
-The private floor can draw from 1,242 additional images. These include all 210 remaining collector photos plus 1,032 concept extracts. A photo may show a loose toy, catalog, back or alternate angle. The extracts include 483 fictional, 386 generic and 163 branded sightings. The same toy can appear in several views. Bop It! and Simon are 047-15 and 047-16 in tabletop.
+The 23 additional displays use 1,242 more images. These include all 210 remaining collector photos plus 1,032 concept extracts. A photo may show a loose toy, catalog, back or alternate angle. The extracts include 483 fictional, 386 generic and 163 branded sightings. The same toy can appear in several views. Bop It! and Simon are 047-15 and 047-16 in tabletop.
 
 | Family | Research records with photos / total | Photos in first 20 | Photos added | Extracts for shelves | Gallery |
 |---|---:|---:|---:|---:|---:|
