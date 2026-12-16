@@ -14,6 +14,9 @@ import {wreckDivers} from './divers-shelf.js'
 import {rampart} from './rampart-shelf.js'
 import {marbleGuild} from './marble-shelf.js'
 import {prismScope} from './optics-shelf.js'
+import {gooCrew} from './goo-shelf.js'
+import {vinylRing} from './ring-shelf.js'
+import {paperWorks} from './paper-shelf.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -36,6 +39,9 @@ export const rearDisplays=[
   [1,'rampart','Rampart',28,1,26.52,16.81,21.61,16.5,rampart],
   [29,'guild','Marble Guild',7,0,-14.28,41.46,-14,37.38,marbleGuild],
   [16,'optics','Color Lab',38,0,-20.5,41.38,-20.5,36.7,prismScope],
+  [31,'goo','Goo Crew',20,0,-20.3,30.73,-20.5,26.32,gooCrew],
+  [4,'ring','Ring Kings',20,1,14.17,42.08,14,37.74,vinylRing],
+  [15,'paper','Paper Works',22,0,-6.9,43.44,-6.9,39,paperWorks],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

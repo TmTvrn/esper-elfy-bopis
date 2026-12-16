@@ -364,6 +364,9 @@ export async function sparky(name){
   if(name==='globbo_prime')Object.assign(pose,{lidR:.37,lidL:.27,look:[5,3]})
   const out={position:[],color:[],alpha:[]}
   try{
+    // Some pose modules measure animation landmarks while initializing.
+    // Discard those transient meshes before capturing the display pose.
+    for(const feed of feeds)feed.pieces.length=0
     LIVE.frame(pose)
     const wires=kit.pieces.filter(p=>p.wire)
     for(const [i,part] of [...kit.pieces.filter(p=>!p.wire),...neon.pieces,...maw.pieces,...gem.pieces].entries()){

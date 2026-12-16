@@ -1,6 +1,7 @@
 import { anchors, bayHalf } from './anchors.js'
 import { endSign } from './department-signs.js'
 import { featureKit } from './feature-kit.js'
+import { mirrorEnd, napEnd } from './gloss-ends.js'
 import { kiteEnd, pitEnd } from './fast-ends.js'
 import { midnightEnd, glitchEnd } from './haunt-ends.js'
 import { puzzleEnd, sportsEnd } from './play-ends.js'
@@ -19,6 +20,8 @@ const ends=[
   [10,-1,'glitch','Pocket Arcade • Boss battle',30,glitchEnd,2.32,-.07],
   [36,1,'flick','Orbit League • Flick court',31,sportsEnd],
   [45,1,'decoder','Puzzle Palace • Decoder tiles',19,puzzleEnd],
+  [6,-1,'vanity','Palace Charms • Heart mirror',36,mirrorEnd,2.35,-.09],
+  [41,-1,'dreams','Moon Buddies • Dream room',134,napEnd,2.35,.08],
   [41,1,'stitches','Soft Studio • Stitch by stitch',25,stitchEnd,2.35,-.24],
   [23,1,'nursery','Hatchwood • The night nursery',14,nurseryEnd,2.35,.15],
   [22,-1,'quarry','Bolt Crew • Crystal quarry',23,quarryEnd,2.23,-.27],

@@ -1,0 +1,101 @@
+// 020 puts the experiment in an enormous bottle, with sets piled below.
+// Here the whole play kit is laid out as a little slime bottling line.
+const ink='#190d33',plum='#420e59',berry='#93095b',rose='#fa2266',bubble='#ff89cb'
+const teal='#165567',mint='#66ffe5',ice='#efffff',lime='#bafa15',grass='#37933b',gold='#ffbf24'
+const {PI,cos,sin}=Math
+
+export function gooCrew({box,put,ball,label,logo,figure,art}){
+  const disc=(x,y,z,d,c)=>put('rod',x,y,z,d,.018,d,c,PI/2)
+  const tank=(x,y,z,d,h,c)=>put('rod',x,y,z,d,h,d,c)
+  const strip=(x,y,z,w,h,d,c)=>box(x,y,z,w,h,d,c)
+  function droop(x,y,z,r,h,c){
+    box(x,y-h/2,z,r*2,h,r*1.75,c)
+    ball(x,y-h,z,r*2,c)
+    ball(x-.2*r,y-h,z+r*.938,r*.3,ice)
+  }
+  strip(0,1.36,.023,5.94,2.72,.046,plum)
+  strip(0,.062,.329,5.94,.124,.653,ink)
+  strip(0,.082,.658,5.921,.034,.012,lime)
+  // A stepped tower of three screw-top tubs. Each face is a molded
+  // part of the jar. The fangs are the handles for lifting the lid.
+  for(let row=0;row<3;row++){
+    const x=2.551+.048*(row-1),z=.329,y=.713+row*.642
+    const c=[rose,mint,lime][row]
+    tank(x,y+.247,z,.558,.501,c)
+    tank(x,y+.531,z,.631,.113,ink)
+    tank(x,y+.595,z,.582,.021,c)
+    for(let i=-3;i<=3;i++){
+      const a=i*.346
+      box(x+.308*sin(a),y+.538,z+.309*cos(a),.058,.072,.016,c,0,a)
+    }
+    for(const k of [-1,1]){
+      disc(x+k*.103,y+.324,.604,.176,ice)
+      disc(x+k*.103+.02*(row-1),y+.321,.62,.113,ink)
+      ball(x+k*.103-.011,y+.34,.636,.021,ice)
+      put('spire',x+.078*k,y+.125,.622,.059,.067,.051,ice,0,0,PI)
+    }
+    put('bead',x,y+.155,.601,.314,.147,.03,plum)
+  }
+  // Dispenser on the left. Wavy fluid, clear grab rails, a huge button
+  // and a bubbling flask-shaped laboratory as the creature's play area.
+  const cx=-2.095
+  strip(cx,1.607,.082,1.581,1.872,.066,ink)
+  disc(cx,1.476,.125,1.511,teal)
+  disc(cx,1.476,.168,1.338,berry)
+  for(const side of [-1,1]){
+    const x=cx+side*.704
+    tank(x,1.534,.347,.083,1.513,teal)
+    box(x,1.557,.393,.031,1.414,.021,mint)
+    for(const h of [.803,2.201])tank(x,h,.347,.164,.116,gold)
+  }
+  strip(cx,2.393,.322,1.669,.235,.537,rose)
+  strip(cx,2.32,.334,1.673,.044,.573,bubble)
+  for(let i=-4;i<=4;i++){
+    const x=cx+i*.158
+    droop(x,2.277,.531,.075,.085+.115*(1+cos(i*2.87))*.5,lime)
+  }
+  tank(cx,2.549,.328,.51,.079,ink)
+  tank(cx,2.648,.328,.376,.117,lime)
+  label('SQUISH  PRESS',cx,2.406,.602,0,1.348,.144,berry,ice)
+  for(const [a,b,d] of [[.477,1.941,.09],[.394,1.836,.144],[-.417,1.704,.101],[-.532,1.943,.134]]){
+    disc(cx+a,b,.249,d,lime)
+    disc(cx+a-.01,b+.012,.269,d*.55,teal)
+  }
+  for(let j=0;j<3;j++)strip(cx,.795+j*.051,.332,1.484-.159*j,.056,.559, [rose,lime,grass][j])
+  figure('mudmaw',cx,1.068,.356,.682,.031)
+  put('bead',cx,1.005,.337,1.003,.168,.592,lime)
+  for(let i=0;i<4;i++)droop(cx-.485+i*.27,.954,.626,.032,.025+i*.034,lime)
+  // Mini lab. Slime travels through a clear tube over the packaging line.
+  logo('goo',.492,2.103,.433,2.981,1.124)
+  strip(.509,1.559,.223,3.198,.113,.273,ink)
+  strip(.509,1.551,.37,3.236,.067,.02,mint)
+  for(const x of [-.724,.033,.96,1.704]){
+    tank(x,1.488,.342,.128,.173,teal)
+    tank(x,1.416,.342,.206,.045,gold)
+    droop(x,1.398,.362,.028,.058,lime)
+  }
+  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial'].entries()){
+    const x=[-.724,.033,.96,1.704][i]
+    tank(x,.846,.35,.521,.163,i%2?berry:teal)
+    tank(x,.924,.35,.539,.037,i%2?rose:mint)
+    figure(id,x,.943,.349,[.434,.435,.53,.469][i],i===2?-.31:.028)
+  }
+  strip(0,.687,.328,5.925,.112,.628,ink)
+  for(let i=0;i<36;i++)disc(-2.863+.164*i,.687,.651,.073,i%2?grass:lime)
+  // Slime cups come in short trays. Keep the box fronts of the maker
+  // kit and the dome set at their full height beside the trays.
+  const cartons=[1,2,4,0,0,0,0,3,5,23]
+  for(const [i,n] of cartons.entries()){
+    const x=(i-4.5)*.578,v=.615-.035*(i%2)
+    if(n){
+      strip(x,.379,v-.219,.558,.485,.438,berry)
+      art('020-'+String(n).padStart(2,'0'),x,.379,v+.004,0,.539,.466)
+    }else{
+      const c=[bubble,mint,gold,lime][i-3]
+      tank(x,.324,.356,.428,.363,teal)
+      tank(x,.527,.356,.472,.093,c)
+      art('020-14',x,.344,.581,0,.348,.257)
+      strip(x,.171,.611,.564,.076,.06,c)
+    }
+  }
+}
