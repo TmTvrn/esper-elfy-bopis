@@ -40,6 +40,7 @@ export function addSlip(){
   document.body.append(root)
   const el=s=>root.querySelector(s)
   const title=el('strong'),line=el('.slip span'),stage=el('small'),notice=el('.ping')
+  const container=el('.crate b'),meter=el('.crate div')
   const action=el('.ask b'),arrow=el('.ask i'),key=el('kbd'),keys=el('.handset'),mark=el('.match')
   title.setAttribute('aria-live','polite')
   const pics=items.map(item=>{
@@ -60,7 +61,12 @@ export function addSlip(){
       const [name,sub,prompt]=task(order,ready)
       set(title,name)
       set(line,sub)
+      const staged=phase==='retrieve'
+      const carried=phase==='verify'||phase==='handoff'
+      const packed=carried||phase==='tag'||phase==='stage'
       set(stage,'PICKUP    /    '+picked+' OF 3 COLLECTED')
+      set(container,staged?'BAG 1  ·  ON RACK':carried?'BAG 1  ·  IN HAND':packed?'1 BAG  ·  PACKED':'TOTE 03')
+      meter.hidden=packed||staged
       for(const [i,{c,slot}] of pics.entries()){
         c.hidden=(phase==='item'||phase==='tote')&&index!==i
         slot.classList.toggle('filled',i<picked)

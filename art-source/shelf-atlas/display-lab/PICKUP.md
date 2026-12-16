@@ -31,4 +31,13 @@ The tote swings into view. The scanner must hit the raised tag before the item c
 
 ## Review
 
+Two independent readers scored the raw browser captures against the same rubric. The first saw black props, repeated shelf interactions, clipped labels, shallow wall views and a post obscuring the customer. The second reviewed the corrected models, separate tote scan, aisle tables and five recoverable mistakes.
+
+| Round | Displays /20 | Routes /20 | Discovery /15 | Pickup /20 | Interface /10 | Stability /15 | Total | Browser errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 03a349a · 35 frames | 17 | 14 | 12 | 16 | 8 | 10 | 77 | 0 |
+| ca55131 · 45 frames | 18 | 16 | 13 | 18 | 9 | 13 | 87 | 0 |
+
+Both repeated gate frames matched within each run. At the same cameras, draw calls fell from 612 to 350 at the entrance and 758 to 445 on the Loop. A separate 47-view sweep covered all department fronts. Remaining playtest questions include the unaided turn past Try Me, clearance at the Orbit court, quieter discoveries upstairs and sustained frame pacing on the target Mac. After scoring, the tote meter was replaced with bag status once packed.
+
 Run `node --test tools/*.test.mjs` in this directory. The [level rubric](LEVEL-RUBRIC.md) scores a fresh review of screenshots and telemetry. With Chrome and Playwright installed, run `node tools/gauntlet.mjs /private/tmp/bopis-review-01` into an unused private folder. Add `--bays` for all 47 department approaches or `--pickup` for the shift alone. Fixed views freeze motion. Guided walks use real collisions. The second leg runs in real time and the other legs use extra 60 Hz steps. Browser frame intervals sample three fixed views, the live cart and a walk. These short samples do not measure sustained GPU performance. Keep captures local because some boxes contain research photos.
