@@ -50,7 +50,7 @@ const bands=bySource.get(new URL('tools/art/kit3d/band.mjs',base).href)
 for(const id of ['wax_wailer','bell_crawler'])pointGrids(bySource.get(gallery(id)).pieces)
 
 // Undo the Gallery camera offsets in each model's own angle units.
-const front = {brazier_knight_3d:1.14,icebox_cubey_3d:.21,icebox_papa_3d:.235,
+const front = {dispensary_kiosk:-22,brazier_knight_3d:1.14,icebox_cubey_3d:.21,icebox_papa_3d:.235,
   wax_wailer:Math.PI/2,bell_crawler:66*Math.PI/180,
   icebox_gran_3d:.15,snowglobe_oracle_3d:.42,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
@@ -72,6 +72,9 @@ const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kett
 // Split just the printed faces along their longest edge, joining neighbours
 // back into the original triangle whenever both return the same ink.
 const printSizes={
+  dispensary_kiosk:{0:1.8,1:1.1,2:1.1,3:1.1,4:1.8,6:.85,14:1.5},
+  hush_behind:{31:.3,55:1.38},
+  four_phases_3d:{9:.65,19:.17,24:1.4},
   redline_lurker:{0:1.08,1:1.21},pledge_link:{4:.82},
   icebox_gran_3d:{17:.4},icebox_papa_3d:{27:.44,29:.44},
   brazier_knight_3d:{0:3,12:1.6,22:1.7,30:.85},
@@ -282,7 +285,7 @@ function cast(part, out, size, panel) {
         out.position.push(...u,...(flip?w:v),...(flip?v:w))
         out.color.push(...color,...color,...color)
         out.alpha.push(opacity,opacity,opacity)
-        if(part.cowl){
+        if(part.cowl&&!part.lined){
           out.position.push(...u,...(flip?v:w),...(flip?w:v))
           out.color.push(...color,...color,...color)
           out.alpha.push(1,1,1)
@@ -352,12 +355,73 @@ function ornaments(out,wires){
   }
 }
 
+// Sample a flat print at the same coordinates in rest space and in the pose.
+// Keep the original vertex order so the caster still knows which side faces out.
+function printGrid(rest,pos,[o,x,y],U,V){
+  const faces=[]
+  const at=(p,u,v)=>p[o].map((a,i)=>a+u*(p[x][i]-a)+v*(p[y][i]-a))
+  for(const [j,v] of V.entries())for(const [i,u] of U.entries()){
+    const k=pos.length
+    pos.push(at(pos,u,v))
+    rest.push(at(rest,u,v))
+    if(i&&j)faces.push([k-U.length-1,k-U.length,k,k-1])
+  }
+  return faces
+}
+
+// The original six rows of eleven LEDs have a 3.4 unit pitch, a thin
+// unlit gutter and a dimmer lower corner. Sample each region separately.
+function kioskScreen(part){
+  const stops=n=>[0,...Array.from({length:n},(_,i)=>[.15,2.5,3.25].map(d=>(i+d/3.4)/n)).flat(),1]
+  const faces=hulls(part).filter(f=>(f.v??f).some(i=>i>3))
+  part.R=part.R.slice()
+  part.rest=part.rest.slice()
+  faces.push(...printGrid(part.rest,part.R,[2,3,0],stops(11),stops(6)))
+  part.M={...part.M,faces}
+}
+
+// The Clerk draws directly into both sides of a pane of frosted glass.
+function frostPane(piece){
+  const {m}=piece,faces=m.faces.slice(0,4)
+  piece.pos=piece.pos.slice()
+  piece.rest=piece.rest.slice()
+  const grid=Array.from({length:37},(_,i)=>i/36)
+  for(const [a,b,,d] of m.faces.slice(4)){
+    faces.push(...printGrid(piece.rest,piece.pos,[a,b,d],grid,grid))
+  }
+  piece.m={...m,faces}
+}
+
+// Barnacle's coil has 230 rings. Keep every third one at full width,
+// preserving both ends. Thin the mantle and pool, and halve the spokes
+// on small round parts except the eyes. Keep each painted pipe band.
+function barnacleRings(part){
+  const {m,pos}=part
+  const n=m.faces[0][3],rows=pos.length/n
+  const round=n===10&&m.group!==8&&m.group!==38
+  const step=({1:3,2:2,90:4})[m.group]??(round&&rows===6?2:1)
+  if(step===1&&!round)return part
+  function vertex(i){
+    const row=Math.floor(i/n),col=i%n
+    return (row===rows-1?row:row-row%step)*n+(round?col-col%2:col)
+  }
+  const faces=m.faces.map(f=>[...new Set(f.map(vertex))]).filter(f=>f.length>=3)
+  return {...part,m:{...m,faces}}
+}
+
 export async function sparky(name){
   const {LIVE}=await import(new URL(LIVE_MODELS[name],base))
   const poses=typeof LIVE.poses==='function'?LIVE.poses():LIVE.poses
   const sequence=poses.idle??poses.stand??poses.turn??Object.values(poses).find(p=>p.frames?.length)
   if(!sequence)throw Error('No reference pose for '+name)
   const pose={...sequence.frames[0], yaw:front[name]??0}
+  // The shared sheet's turntable depicts Crescent. New Moon's idle
+  // pose carries the dark cloak and the offset eyes of the box art.
+  if(name==='four_phases_3d'){
+    const {who,c}=poses.new_idle.frames[0]
+    Object.assign(pose,{who,c:{...c,yaw:-26,eyes:1.5}})
+  }
+  if(name==='clerk_of_rime_3d')Object.assign(pose,{face:'grin',headYaw:57})
   if(name==='icebox_gran_3d')Object.assign(pose,{flare:.85,spin:0,shine:.58})
   if(name==='flesh_cabinet')Object.assign(pose,{open:.16,wide:.4})
   if(name==='seam_stalker')Object.assign(pose,{lit:5})
@@ -373,15 +437,27 @@ export async function sparky(name){
       part.boiler=name==='gauge_boiler'
       part.diver=name==='patinaut'
       part.cowl=(name==='sporelight_drifter'&&i<9)||(name==='brazier_knight_3d'&&i===0)
+      if((name==='four_phases_3d'&&i===24)||(name==='dispensary_kiosk'&&i===14))part.cowl=true
       part.duo=name==='clown_stack'
       part.compact=dense.has(name)
       part.preserveFace=name==='redline_lurker'
       const mesh=name==='prism_titan'&&part.M.faces[0]?.side===1 ? stripeRibbon(part) : part
       const detail=printSizes[name]?.[i]??(part.preserveFace&&i>2?1.38:0)
+      if(name==='dispensary_kiosk'&&i===5)kioskScreen(mesh)
+      if(name==='hush_behind'&&i===55){
+        // A two-sided sheet, with charcoal outside and the eyes on the lining.
+        // Preserve the grid and the hem cut-outs on both sides.
+        mesh.M={...mesh.M,faces:mesh.M.faces.map(v=>({v}))}
+        mesh.cowl=true
+        mesh.lined=true
+        cast({...mesh,N:mesh.N.map(n=>n.map(v=>-v)),paint:(q,f,n)=>mesh.paint(q,f,n,true)},out,detail)
+      }
       cast(mesh,out,detail,name==='scoreblaze'?i:null)
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
-    legacyCast([seam,doors,bands],out,linear)
+    if(name==='clerk_of_rime_3d')frostPane(bands.pieces.find(({m})=>m.group===30))
+    const bandCast=name==='abbot_barnacle_3d'?{pieces:bands.pieces.map(barnacleRings)}:bands
+    legacyCast([seam,doors,bandCast],out,linear)
     if(oldDrawers.has(gallery(name)))galleryCast(bySource.get(gallery(name)).pieces,out)
     const wireToys=['icebox_gran_3d','snowglobe_oracle_3d','zip_zephyr_3d','ouroboros_engine_rail_3d']
     ornaments(out,wireToys.includes(name)?wires:[])

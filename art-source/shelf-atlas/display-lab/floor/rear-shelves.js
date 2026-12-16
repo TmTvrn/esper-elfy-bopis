@@ -17,6 +17,7 @@ import {prismScope} from './optics-shelf.js'
 import {gooCrew} from './goo-shelf.js'
 import {vinylRing} from './ring-shelf.js'
 import {paperWorks} from './paper-shelf.js'
+import {midnightMarket} from './market-shelf.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -42,6 +43,7 @@ export const rearDisplays=[
   [31,'goo','Goo Crew',20,0,-20.3,30.73,-20.5,26.32,gooCrew],
   [4,'ring','Ring Kings',20,1,14.17,42.08,14,37.74,vinylRing],
   [15,'paper','Paper Works',22,0,-6.9,43.44,-6.9,39,paperWorks],
+  [8,'market','Midnight Market',44,2,-27.06,36,-22.82,36,midnightMarket],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

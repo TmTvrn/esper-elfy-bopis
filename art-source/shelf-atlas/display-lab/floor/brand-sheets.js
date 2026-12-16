@@ -25,4 +25,5 @@ export const sheets = [
   [76,{witching:[64,418],rampart:[440,848],divers:[864,1228]}],
   [74,{optics:[40,418],kite:[456,832],guild:[872,1206]}],
   [73,{ring:[0,504],paper:[514,924],goo:[932,1424]}],
+  [72,{frostfire:[30,430],market:[430,810],caps:[826,1230]}],
 ]

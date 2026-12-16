@@ -1,6 +1,10 @@
 import { anchors, bayHalf } from './anchors.js'
 import { endSign } from './department-signs.js'
 import { featureKit } from './feature-kit.js'
+import { organEnd, elementEnd } from './duet-ends.js'
+import { idolEnd } from './idol-end.js'
+import { snapEnd } from './capsule-end.js'
+import { expeditionEnd } from './expedition-end.js'
 import { mirrorEnd, napEnd } from './gloss-ends.js'
 import { kiteEnd, pitEnd } from './fast-ends.js'
 import { midnightEnd, glitchEnd } from './haunt-ends.js'
@@ -22,6 +26,11 @@ const ends=[
   [45,1,'decoder','Puzzle Palace • Decoder tiles',19,puzzleEnd],
   [6,-1,'vanity','Palace Charms • Heart mirror',36,mirrorEnd,2.35,-.09],
   [41,-1,'dreams','Moon Buddies • Dream room',134,napEnd,2.35,.08],
+  [17,-1,'organ','Noise Parade • Pipe organ',3,organEnd,2.30,.03],
+  [16,1,'frostfire','Frostfire',13,elementEnd,2.32,-.04],
+  [44,-1,'idol','Grand Idol Thrum',37,idolEnd],
+  [34,-1,'caps','Snap Caps',60,snapEnd,2.31,-.04],
+  [42,-1,'expedition','Little Wild • Ranger Gecko',29,expeditionEnd,2.32,.07],
   [41,1,'stitches','Soft Studio • Stitch by stitch',25,stitchEnd,2.35,-.24],
   [23,1,'nursery','Hatchwood • The night nursery',14,nurseryEnd,2.35,.15],
   [22,-1,'quarry','Bolt Crew • Crystal quarry',23,quarryEnd,2.23,-.27],
