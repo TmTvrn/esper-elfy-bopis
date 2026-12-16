@@ -6,12 +6,12 @@ import { exhibits } from './islands.js'
 
 const wallTour=walls.map(w=>{
   if(!w.side){
-    const z=({patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,
+    const z=({choir:39.61,forge:40.7,afterlight:39.52,metal:40.52,cabinet:40.5,patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,
       vinyl:40.16,odd:40.18,invent:40.94,puzzle:40.14,circus:40.1,frost:40.54,sports:40.67})[w.key]
-    const x=({vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
+    const x=({forge:24.9,vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
     return [w.key,w.name,w.ref,w.level,x,z,w.x,45.19,w.level===2?3.02:2.23]
   }
-  const [x,z,target=w.z]=({geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.45,24.35,20.86],
+  const [x,z,target=w.z]=({thimble:[23.7,41.42],charms:[-23.5,41.47],relay:[24.16,25.75],geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.45,24.35,20.86],
     abyss:[-23.11,39.28],oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
     kitchen:[-22.93,4.35],garden:[22.87,4.02],splash:[23.28,20.23],prism:[24.16,4.25],
     bit:[-24.21,4.05],motor:[24.21,4.06],titans:[23.47,40.19]})[w.key]
@@ -38,6 +38,7 @@ export const tour=[
   ['plush','Moon Buddies',124,2,-1.71,26.54,-4.88,31.45,2.99],
   ['starline','Starline',134,2,1.51,26.61,3.32,30.87,2.34],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
+  ['minerals','Deep Glow • Mineral Case',2,0,-25.86,37.15,-29.35,37.29,1.94],
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
   ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({

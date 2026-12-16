@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
+import { packs } from '../floor/cast-packs.js'
 import { sheets } from '../floor/brand-sheets.js'
 import { buildFloor } from '../floor/plan.js'
 import { tour } from '../floor/tour.js'
@@ -95,15 +96,25 @@ test('wall tour cameras can see the center and both ends of each marquee',()=>{
   }
 })
 
-test('all toy placements resolve to casts, with large and miniature versions of each Sparky character',()=>{
-  const file=readFileSync(new URL('../scenery/collectibles.glb',import.meta.url))
+function packModels(pack){
+  const file=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
   assert.equal(file.toString('ascii',0,4),'glTF','fetch Git LFS assets before testing')
   assert.equal(file.readUInt32LE(8),file.length)
   const {nodes}=JSON.parse(file.toString('utf8',20,20+file.readUInt32LE(12)))
+  return nodes.filter(n=>!n.extras.glass)
+}
+
+test('each placed toy has exactly one model across all floor packs',()=>{
   const toys=buildFloor().accents.filter(p=>p.model)
-  const casts=nodes.filter(n=>!n.extras.glass)
+  const casts=packs.flatMap(packModels)
+  assert.equal(casts.length,new Set(casts.map(n=>n.name)).size)
   assert.deepEqual(new Set(toys.map(p=>p.model)),new Set(['shardling',...casts.map(n=>n.name)]))
   for(const p of toys)assert.ok([p.x,p.y,p.z,p.ry,p.size].every(Number.isFinite)&&p.size>0,p.model)
+})
+
+test('the original landmarks all retain their take-home miniatures',()=>{
+  const toys=buildFloor().accents.filter(p=>p.model)
+  const casts=packModels('collectibles')
   for(const name of ['shardling',...casts.filter(n=>n.extras.baked).map(n=>n.name)]){
     const sizes=toys.filter(p=>p.model===name).map(p=>p.size)
     assert.ok(Math.min(...sizes)<.8 && Math.max(...sizes)>=.8,name)

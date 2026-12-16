@@ -1,6 +1,6 @@
 # Toy signs and figures
 
-Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads fourteen [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
+Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads the [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
 
 Start the [local walkthrough](../../README.md) to use the camera links. **8** cycles through the walls. The figures come from Save Sparky and Blockhead Bullies. Some box fronts are temporary research photos.
 
@@ -59,3 +59,17 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="little-wild.webp" width="185" alt="Little Wild">](little-wild.webp) | [Little Wild](little-wild.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=garden) · Garden Sentry and Potbloom in a greenhouse with a magnifier |
 | [<img src="tiny-batch.webp" width="185" alt="Tiny Batch">](tiny-batch.webp) | [Tiny Batch](tiny-batch.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=kitchen) · Kettle Sen and Seedsage at the noodle counter |
 | [<img src="starline.webp" width="185" alt="Starline">](starline.webp) | [Starline](starline.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=starline) · Rover showcase and Galaxy Stirrer samples |
+
+## Special collections
+
+| Sign | Prompt | In the store |
+|---|---|---|
+| [<img src="cabinet-13.webp" width="185" alt="Cabinet 13">](cabinet-13.webp) | [Cabinet 13](cabinet-13.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) · Mab Milktooth and the thirteen hauntings |
+| [<img src="metal-and-moss.webp" width="185" alt="Metal & Moss">](metal-and-moss.webp) | [Metal & Moss](metal-and-moss.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=metal) · Matching mechanical and botanical rivals |
+| [<img src="split-grins.webp" width="185" alt="Split Grins">](split-grins.webp) | [Split Grins](split-grins.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) · Hushlurk and the tooth-seam family |
+| [<img src="relay-knights.webp" width="185" alt="Relay Knights">](relay-knights.webp) | [Relay Knights](relay-knights.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=relay) · Lode Bristle and ten carded heroes |
+| [<img src="sky-forge.webp" width="185" alt="Sky Forge">](sky-forge.webp) | [Sky Forge](sky-forge.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=forge) · Molten tools and workshop toys |
+| [<img src="afterlight-night-lights.webp" width="185" alt="Afterlight Night Lights">](afterlight-night-lights.webp) | [Afterlight Night Lights](afterlight-night-lights.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=afterlight) · Matching lamps from the stage story |
+| [<img src="palace-charms.webp" width="185" alt="Palace Charms">](palace-charms.webp) | [Palace Charms](palace-charms.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=charms) · Jewel staircase with costume dolls |
+| [<img src="thimblewood.webp" width="185" alt="Thimblewood">](thimblewood.webp) | [Thimblewood](thimblewood.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=thimble) · Seed houses and miniature forest dwellers |
+| [<img src="cloud-choir.webp" width="185" alt="Cloud Choir">](cloud-choir.webp) | [Cloud Choir](cloud-choir.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=choir) · Weather and musical toys |

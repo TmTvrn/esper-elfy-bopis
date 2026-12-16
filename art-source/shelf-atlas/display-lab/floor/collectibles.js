@@ -2,6 +2,7 @@
 import { InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { shardling } from './shardling.js'
+import { packs } from './cast-packs.js'
 import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint){
@@ -36,15 +37,16 @@ export async function addCollectibles(scene,accents,track,paint){
   const crystal=shardling()
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
 
-  async function figures(){
-    const file=new URL('../scenery/collectibles.glb?v=4',import.meta.url)
+  const byModel=Map.groupBy(accents.filter(p=>p.model),p=>p.model)
+  async function figures(pack){
+    const file=new URL('../scenery/'+pack+'.glb?v=5',import.meta.url)
     const {scene:toys}=await new GLTFLoader().loadAsync(file.href)
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
-      const items=accents.filter(p=>p.model===model)
+      const items=byModel.get(model)??[]
       if(!baked){
         const g=toy.geometry.toNonIndexed()
         g.computeVertexNormals()
@@ -67,11 +69,13 @@ export async function addCollectibles(scene,accents,track,paint){
     const ink=new MeshBasicMaterial({map,alphaTest:.46,alphaToCoverage:true})
     const {width,height}=map.image
     for(const [name,[top,bottom]] of Object.entries(regions)){
+      const copies=accents.filter(p=>p.logo===name)
+      if(!copies.length)continue
       const plane=new PlaneGeometry(),uv=plane.attributes.uv
       for(let i=0;i<uv.count;i++)uv.setY(i,1-(uv.getY(i)?top:bottom)/height)
-      byDisplay(name,plane,ink,accents.filter(p=>p.logo===name),width/(bottom-top))
+      byDisplay(name,plane,ink,copies,width/(bottom-top))
     }
     paint?.()
   }
-  await Promise.all([figures(),...sheets.map(sheet)])
+  await Promise.all([...packs.map(figures),...sheets.map(sheet)])
 }

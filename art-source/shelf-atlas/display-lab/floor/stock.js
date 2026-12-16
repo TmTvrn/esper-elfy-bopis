@@ -1,3 +1,4 @@
+import { mineralCase } from './mineral-case.js'
 import { buildIslands } from './islands.js'
 import { buildWalls, walls } from './walls.js'
 import { buildPlayTables } from './play-tables.js'
@@ -134,6 +135,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const ctx={fixture,source,solid,details,stations,accents}
   const poses=buildIslands(ctx,exhibits)
   buildWalls(ctx)
+  mineralCase(ctx)
   buildPlayTables(ctx)
 
   // Deep bays back onto shorter stock, carrying flat games in stacks,
@@ -171,6 +173,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       const staff=l===0&&side<0
       const end=staff?38.74:45
       const fixed=[
+        ...(staff?[{z:37.29,half:1.42}]:[]),
         ...row.filter(b=>b.wall).map(b=>({z:b.z,half:3.4})),
         ...walls.filter(w=>w.level===l&&w.side===side).map(w=>({z:w.z,half:w.width/2+.036}))
       ].sort((a,b)=>a.z-b.z)

@@ -1,4 +1,4 @@
-// node tools/gauntlet.mjs NEW_PRIVATE_DIR [--smoke | --pickup | --views | --bays]
+// node tools/gauntlet.mjs NEW_PRIVATE_DIR [--smoke | --pickup | --views | --bays | --tour key ...]
 // Uses an installed Playwright and a temporary headless Chrome profile.
 // The packet includes private art. Keep it outside the repo.
 import { spawn } from 'node:child_process'
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { once } from 'node:events'
 
 const [dest,mode='all']=process.argv.slice(2)
-if(!dest||!['all','--smoke','--pickup','--views','--bays'].includes(mode))throw Error('Specify a new output directory and optionally --smoke, --pickup, --views or --bays')
+if(!dest||!['all','--smoke','--pickup','--views','--bays','--tour'].includes(mode))throw Error('Specify a new output directory and optionally --smoke, --pickup, --views, --bays or --tour key ...')
 const out=resolve(dest), require=createRequire(import.meta.url)
 async function installed(){
   try{return require('playwright')}catch{}
@@ -25,7 +25,7 @@ async function installed(){
 }
 const {chromium}=await installed()
 const base='http://127.0.0.1:5198/art-source/shelf-atlas/display-lab/floor/?qa=1'
-const views=['gate','bolt','frost','sports','splash','geode','loop','arcadewall','prism','abyss',
+const views=mode==='--tour'?process.argv.slice(4):['gate','bolt','frost','sports','splash','geode','loop','arcadewall','prism','abyss',
   'attic','plush','studio','kitchen','garden','circus','splashAisle','orbitAisle','bay03','bay14','bay19','gate']
 const frames=[],actions=[],errors=[],warnings=[]
 const report={mode,viewport:{width:1280,height:800},deviceScaleFactor:1,frames,actions,errors,warnings,
@@ -63,7 +63,7 @@ async function review(){
     if(['gate','loop','attic'].includes(shot)&&!report[shot+'FrameMs'])
       report[shot+'FrameMs']=await page.evaluate(()=>window.floorQA.pacing())
   }
-  if(frames.length>1&&mode!=='--bays')report.repeatGateIdentical=frames.at(-1).sha256===frames[0].sha256
+  if(frames.length>1&&mode!=='--bays'&&mode!=='--tour')report.repeatGateIdentical=frames.at(-1).sha256===frames[0].sha256
   await page.close()
 }
 async function pickup(){

@@ -15,4 +15,7 @@ export const sheets = [
   [84, {frost:[20,438],sports:[468,824],splash:[842,1254]}],
   [85, {garden:[8,416],kitchen:[424,830],prism:[846,1254]}],
   [86, {catch:[0,420],brick:[420,856],star:[860,1254]}],
+  [87,{cabinet:[50,498],metal:[498,836],grins:[866,1242]}],
+  [88,{relay:[80,424],forge:[424,842],afterlight:[848,1240]}],
+  [89,{charms:[0,424],thimble:[424,842],choir:[842,1254]}],
 ]

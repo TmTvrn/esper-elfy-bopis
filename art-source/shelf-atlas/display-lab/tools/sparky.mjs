@@ -1,6 +1,7 @@
 // Offline toy casts from Esper Elfy Save Sparky (sibling checkout 1dd77aad).
 // Sparky renders posed triangle meshes to sprites. Intercept the two renderers
 // just before projection to keep the vertices, paint functions and light ramps.
+import { legacyProbes, legacyCast } from './legacy-casts.mjs'
 import { registerHooks } from 'node:module'
 import { LIVE_MODELS } from '../../../../../esper-elfy-save-sparky/web/src/render/live/models.js'
 import { tube, ball } from '../../../../../esper-elfy-save-sparky/tools/art/kit3d/mesh.mjs'
@@ -10,7 +11,8 @@ const scene = new URL('tools/art/kit3d/scene.mjs', base).href
 const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
 const gallery=name=>new URL('tools/art/gallery/'+name+'_draw.mjs', base).href
 const probes=new Map([
-  [scene,['const normalAt =','pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, paintGn, fixedTone, GL});']],
+  ...legacyProbes(base,gallery),
+  [scene,['const normalAt =','pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, paintGn, fixedTone, GL, ghosts});']],
   [tubes,['return S.mesh({','pieces.push({R:pos.map(place), rest, M:{faces}, flip, face, pixel, RAMPS:ramps});']],
   [gallery('maw_chest'),['return S.mesh({','pieces.push({R:pos.map(p=>after(rotY(p,yaw))),rest,M:{faces},paint,toneOf,RAMPS});']],
   [gallery('gem_grinner'),['return { mesh: S.mesh, frame };',
@@ -23,17 +25,24 @@ const hook = registerHooks({
   load(url, ctx, next) {
     const result = next(url, ctx)
     if(!probes.has(url))return result
-    const [needle, insert]=probes.get(url)
     const source = Buffer.from(result.source).toString()
+    const probe=probes.get(url)
+    if(typeof probe==='function')return {...result,source:'export const pieces=[];\n'+probe(source)}
+    const [needle,insert]=probe
     if (!source.includes(needle)) throw Error('Sparky renderer changed: ' + url)
     return {...result, source: 'export const pieces=[];\n' + source.replace(needle, insert + needle)}
   }
 })
 const feeds=await Promise.all([...probes.keys()].map(url=>import(url))).finally(()=>hook.deregister())
-const [kit,neon,maw,gem,harp,raver,galaxy]=feeds
+const bySource=new Map([...probes.keys()].map((url,i)=>[url,feeds[i]]))
+const kit=bySource.get(scene),neon=bySource.get(tubes)
+const [seam,doors,maw,gem,harp,raver,galaxy]=[
+  'seam_stalker','flesh_cabinet','maw_chest','gem_grinner','drip_harpist','orbit_raver','galaxy_stirrer'
+].map(name=>bySource.get(gallery(name)))
+const bands=bySource.get(new URL('tools/art/kit3d/band.mjs',base).href)
 
 // Undo the Gallery camera offsets in each model's own angle units.
-const front = {jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
+const front = {brazier_knight_3d:1.14,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
   pipkin_wisp:-.32, goggle_strider:-.57, porthole_golem:-.52, sporelight_drifter:-.34,
   stumbleshanks:-26, snickerling:-.26, potbloom:-26, garden_sentry:28, thunderbud:-29,
@@ -53,6 +62,7 @@ const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kett
 // Split just the printed faces along their longest edge, joining neighbours
 // back into the original triangle whenever both return the same ink.
 const printSizes={
+  brazier_knight_3d:{0:3,12:1.6,22:1.7,30:.85},
   jellykeep:{0:1.5,1:1.5,25:1.6}, twinsprout:{85:1,110:1}, boggleflop:{3:3,5:2,6:2},
   gloaming_daub:{0:1}, rollergeist:{0:1.5,2:1.2,5:1.2}, globbo_prime:{0:1.5,23:1.5,26:1.5},
   voltkin:{0:.9,10:2,19:2},
@@ -250,7 +260,7 @@ function cast(part, out, size, panel) {
           t=(part.fixedTone?ink[3]:null)??lo+Math.floor(light*(hi-lo+1))+(ink[1]??0)
           if(gloss)t=gloss(t,m,normal,ink,at,hi)
           t=Math.max(0,Math.min(RAMPS[m].length-1,t))
-          if(mo.ghost) opacity=Math.max(m===0 ? .52 : 0, GL.look(m,t,Math.abs(normal[2])<.33?2:4).a)
+          if(mo.ghost) opacity=GL?Math.max(m===0 ? .52 : 0, GL.look(m,t,Math.abs(normal[2])<.33?2:4).a):part.ghosts[m]??1
         }
         const color=RAMPS[m][t].map(x=>linear(x/255))
         out.position.push(...u,...(flip?w:v),...(flip?v:w))
@@ -325,7 +335,11 @@ function ornaments(out){
 export async function sparky(name){
   const {LIVE}=await import(new URL(LIVE_MODELS[name],base))
   const poses=typeof LIVE.poses==='function'?LIVE.poses():LIVE.poses
-  const pose={...poses.idle.frames[0], yaw:front[name]??0}
+  const sequence=poses.idle??poses.stand??poses.turn??Object.values(poses).find(p=>p.frames?.length)
+  if(!sequence)throw Error('No reference pose for '+name)
+  const pose={...sequence.frames[0], yaw:front[name]??0}
+  if(name==='flesh_cabinet')Object.assign(pose,{open:.16,wide:.4})
+  if(name==='seam_stalker')Object.assign(pose,{lit:5})
   if(name==='globbo_prime')Object.assign(pose,{lidR:.37,lidL:.27,look:[5,3]})
   const out={position:[],color:[],alpha:[]}
   try{
@@ -333,13 +347,14 @@ export async function sparky(name){
     for(const [i,part] of [...kit.pieces,...neon.pieces,...maw.pieces,...gem.pieces].entries()){
       part.boiler=name==='gauge_boiler'
       part.diver=name==='patinaut'
-      part.cowl=name==='sporelight_drifter'&&i<9
+      part.cowl=(name==='sporelight_drifter'&&i<9)||(name==='brazier_knight_3d'&&i===0)
       part.duo=name==='clown_stack'
       part.compact=dense.has(name)
       const mesh=name==='prism_titan'&&part.M.faces[0]?.side===1 ? stripeRibbon(part) : part
       cast(mesh,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
+    legacyCast([seam,doors,bands],out,linear)
     ornaments(out)
   } finally {
     for(const feed of feeds)feed.pieces.length=0

@@ -8,9 +8,11 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
 
-**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 30 walls. **9** tours 14 islands. **G** visits all 57 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 38 walls. **9** tours 14 islands. **G** visits all 66 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
 
 Walk between the [Splashworks canal table and waterwheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=splashAisle) or the [Orbit League flick court and ball corral](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=orbitAisle). These are display models. The tables are scenery.
+
+On The Loop, [Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) puts Mab Milktooth beside the Split Grins family. Across the hall, [Metal & Moss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=metal) pairs robot and plant figures with matching poses. Look for the [mineral case](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=minerals) by the crew door and [Cloud Choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=choir) upstairs.
 
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
@@ -66,7 +68,7 @@ Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/d
 
 ## Verify or change a bay
 
-The packed [figures](scenery/collectibles.glb) work without sibling repositories. To rebuild them, run `node tools/collectibles.mjs` with Node 24 or newer and sibling checkouts of `blockhead-bullies` at `cc7c4ff` and `esper-elfy-save-sparky` at `1dd77aad`. The [Sparky adapter](tools/sparky.mjs) captures the posed mesh before projection and bakes its painted details into vertex colors. [Shardling](floor/shardling.js) is a separate cast from `tools/art/gallery/amethyst_crawler_draw.mjs` at `cd3f11e5`. Store figures are static. Distant views cull the small Sparky toys beyond 16 m while retaining the large displays.
+The packed [figures](scenery/collectibles.glb) and three additional [floor packs](floor/cast-packs.js) work without sibling repositories. To rebuild them, run `node tools/collectibles.mjs` with Node 24 or newer and sibling checkouts of `blockhead-bullies` at `cc7c4ff` and `esper-elfy-save-sparky` at `1dd77aad`. The [Sparky adapter](tools/sparky.mjs) captures the posed mesh before projection and bakes its painted details into vertex colors. [Shardling](floor/shardling.js) is a separate cast from `tools/art/gallery/amethyst_crawler_draw.mjs` at `cd3f11e5`. New placements determine the contents of the three floor packs. A character shared by two floors ships once, in the lower floor’s pack. Positions use normalized shorts and colours use normalized bytes. Store figures are static. Distant views cull the small Sparky toys beyond 16 m while retaining the large displays.
 
 From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, both walk-through arches, the tour, culling, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 

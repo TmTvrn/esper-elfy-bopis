@@ -117,6 +117,9 @@ function floor(scene,level,bays) {
   // Bake a color-matched threshold into the tile texture so customers
   // can read each department's footprint from the cross aisle.
   const enamel={
+    cabinet:['#351139','#cafa47'],metal:['#104959','#ff952d'],relay:['#1244cf','#ffbd15'],
+    forge:['#173248','#ffad19'],afterlight:['#291854','#adffdf'],charms:['#741547','#ffc461'],
+    thimble:['#114434','#ffb433'],choir:['#263680','#77eaff'],
     frost:['#144278','#75f2ff'],sports:['#3b2476','#c2ff39'],splash:['#1370a3','#ffbb33'],
     prism:['#25225b','#ed85f6'],garden:['#19553a','#e9ed6d'],kitchen:['#a2192d','#ffebbe'],
     invent:['#08656a','#ffd838'],abyss:['#12275e','#58ece1'],oddle:['#834874','#ffccde'],

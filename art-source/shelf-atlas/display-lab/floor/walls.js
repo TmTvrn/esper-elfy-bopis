@@ -1,3 +1,11 @@
+import { thimbleWall } from './thimble-wall.js'
+import { choirWall } from './choir-wall.js'
+import { forgeWall } from './forge-wall.js'
+import { charmsWall } from './charms-wall.js'
+import { afterlightWall } from './afterlight-wall.js'
+import { cabinetWall } from './cabinet-wall.js'
+import { metalWall } from './metal-wall.js'
+import { relayWall } from './relay-wall.js'
 import { atticWalls } from './attic-walls.js'
 import { stationWalls } from './station-walls.js'
 import { loopWalls } from './loop-walls.js'
@@ -25,7 +33,12 @@ import { gardenWall } from './garden-wall.js'
 import { featureKit } from './feature-kit.js'
 
 const bubbleWall={name:'Bubbleform • Tidebauble',key:'tide',ref:35,dept:31,level:0,side:-1,z:20.21,width:8.53,depth:1.12,build:bubbleRetail}
-export const walls=[...stationWalls,...loopWalls,...atticWalls,...workshopWalls,gloopWall,bubbleWall,
+export const walls=[thimbleWall,choirWall,
+  forgeWall,
+  charmsWall,
+  afterlightWall,
+  cabinetWall,metalWall,relayWall,
+  ...stationWalls,...loopWalls,...atticWalls,...workshopWalls,gloopWall,bubbleWall,
   motorWall,inventWall,bullyWall,...vinylWalls,bitWall,titanWall,abyssWall,...skyWalls,
   oddleWall,theaterWall,puzzleWall,circusWall,splashWall,frostWall,sportsWall,prismWall,
   kitchenWall,gardenWall]
