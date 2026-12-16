@@ -1,4 +1,5 @@
 import { styleFor, palette } from './stock.js'
+import { shopWindow, shelfRuns } from './shop-windows.js'
 import { STOCK } from '../catalog/catalog.js'
 import { createApi } from '../lab/api.js'
 
@@ -58,17 +59,18 @@ export function cabinet({items,id,img}) {
   box(0, 0, 0.02, 6.06, 0.22, 0.86, color)
   box(0, 2.76, 0.02, 6.08, 0.09, 0.97, accent)
   for (const x of [-2.975, 2.975]) box(x, 0, 0, 0.13, 2.79, 0.89, color)
-  for (let row = 0; row < rows; row++) {
+  const opening=shopWindow(id,rows)
+  for(const {start,end,row,lo,hi} of shelfRuns(items.length,rows,opening)){
+    const middle=(lo+hi)/2,span=hi-lo
     const y = 0.21 + row * dy
-    const edge = games ? .43 - row*.048 : tray ? .46 - row*.042 : .42
-    const start = Math.floor(row * items.length / rows), end = Math.floor((row + 1) * items.length / rows)
-    const dx = 5.79 / (end - start)
-    if(!peg || !row)box(0,y,(edge-.21)/2,5.9,.051,edge+.21,milk)
-    if(peg)box(0,y+dy-.022,-.148,5.87,.043,.15,trim)
-    box(0,y,edge,5.9,.045,.035,row%2?accent:trim)
+    const edge = games ? .43 - row*.024 : tray ? .46 - row*.042 : .42
+    const dx=span/(end-start)
+    if(!peg || !row)box(middle,y,(edge-.21)/2,span,.051,edge+.21,games&&row%2?color:milk)
+    if(peg)box(middle,y+dy-.022,-.148,span,.043,.15,trim)
+    box(middle,y,edge,span,.045,.035,row%2?accent:trim)
     for (let i = start; i < end; i++) {
       const item = items[i], ratio = item.crop[2] / item.crop[3]
-      const x = (i - start + 0.5) * dx - 2.895
+      const x = (i - start + 0.5) * dx + lo
       const pile=games && i%4===1
       const w = Math.min(dx*(peg?.82:.916), (dy-(peg?.162:pile?.18:.085))*ratio)
       const h = w/ratio
@@ -77,13 +79,19 @@ export function cabinet({items,id,img}) {
       const bottom = peg ? y+dy-h-.103 : y+(pile?.157:.055)
       const front = edge-.045
       const d = peg?.03:games?.37:type==='game'?.096:.227
+      // Hold the source's real aspect ratio. Put matching narrow cartons
+      // side by side under one ticket instead of stretching their art.
+      const count=peg?1:Math.max(1,Math.min(4,Math.floor((dx-(tray||windowed?.056:.021))/(w+.019))))
       if (peg) {
         // Card tab, post, raised head and a second card behind the first.
         box(x,bottom-.008,front-.061,w+.042,h+.088,.088,bg)
         box(x,y+dy-.057,.118,.018,.019,.55,ink)
         box(x,y+dy-.07,.39,.048,.046,.032,milk)
       } else if(pile) {
-        for(let j=0;j<2;j++)box(x,y+.054+j*.051,front-.2,dx*.94,.049,.4,j?milk:bg)
+        for(let j=0;j<2;j++){
+          box(x,y+.054+j*.051,front-.2,dx*.94,.049,.4,j?accent:bg)
+          box(x,y+.071+j*.051,front+.002,dx*.821,.013,.008,milk)
+        }
       } else if(tray || windowed) {
         // A low-sided try-me tray or a tall framed opening for a doll.
         const width=dx*.97
@@ -98,11 +106,14 @@ export function cabinet({items,id,img}) {
       } else if(type==='game') {
         for(const off of [.136,.252])box(x,bottom,front-off,dx*.9,h,.095,bg)
       }
-      api.pack({img,crop,x,y:bottom,z:front-d/2,w,h,d,side:bg})
-      Object.assign(prims.at(-1),{source:item.id,title:item.title,mounted:peg||tray||windowed})
+      for(let j=0;j<count;j++){
+        const u=x+(j-(count-1)/2)*(w+.019)
+        api.pack({img,crop,x:u,y:bottom,z:front-d/2,w,h,d,side:bg})
+        Object.assign(prims.at(-1),{source:item.id,title:item.title,duplicate:j>0,mounted:peg||tray||windowed||count>1})
+      }
       const text=shelfName(item.title)
       api.label({x,y:y-.004,z:edge+.024,w:dx*.906,h:text.includes('\n')?.063:.052,text,bg:milk,fg:ink})
     }
   }
-  return prims
+  return {prims,opening}
 }

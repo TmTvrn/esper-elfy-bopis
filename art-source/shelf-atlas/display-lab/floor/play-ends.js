@@ -76,6 +76,7 @@ export function puzzleEnd(kit){
   // The sphinx's curling tail reads in profile. Above it the savant
   // suspends a little red wire cube around the dark bead in its pose.
   figure('sphinxrechaun_3d',.6,.818,.298,.396,-1.22)
+  figure('sphinxrechaun_pots_3d',.6,.818,.455,.426)
   box(.591,1.229,.209,.464,.039,.313,teal)
   box(.591,1.247,.209,.455,.012,.327,sky)
   figure('cube_savant',.637,1.255,.279,.431,-.13)

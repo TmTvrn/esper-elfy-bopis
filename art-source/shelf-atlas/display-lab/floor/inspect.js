@@ -74,6 +74,24 @@ export function shelfAim(bay, point, eye, turning) {
       if (inspectionTarget([bay], aim, eye, turning)) return aim
     }
   }
+  // A large working display can occupy the middle of a shelf. Choose
+  // the nearest adjacent carton for the keyboard shortcut in that case.
+  if(bay.opening){
+    const depth=Math.hypot(point.x-bay.x,point.z-bay.z)
+    let best=Infinity
+    for(const p of bay.prims){
+      if(!p.source)continue
+      const d=depth-p.z-p.d/2
+      const yaw=Math.atan2(p.x,d),pitch=Math.atan2(p.y+p.h/2-eye,Math.hypot(d,p.x))
+      const offset=Math.hypot(yaw,pitch-.025)
+      if(offset<best){
+        best=offset
+        aim.yaw=bay.ry-yaw
+        aim.pitch=pitch
+      }
+    }
+    if(Number.isFinite(best))return aim
+  }
   return { ...point, yaw: bay.ry, pitch: .025 }
 }
 

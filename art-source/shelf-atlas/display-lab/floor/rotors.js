@@ -58,6 +58,24 @@ function orrery(group){
   part(group,gem,0xf942a1,0,0,.194,.12,.12,.08)
 }
 
+// Clip the carriage to the two vertical rails. Share one trip and
+// bounding box with the rider, even when motion is paused in the menu.
+export function liftDeck(rider){
+  const g=new Group(),box=new BoxGeometry()
+  part(g,box,0x153461,0,-.059,0,.926,.118,.563)
+  part(g,box,0xffb122,0,-.052,.283,.914,.09,.021)
+  for(let i=-4;i<=4;i++)
+    part(g,box,0x142347,i*.094,-.052,.299,.045,.088,.014).rotation.z=-.488
+  for(const s of [-1,1]){
+    const x=s*.432
+    part(g,box,0xd52218,x,.074,0,.065,.257,.177)
+    for(const y of [.029,.158])part(g,box,0xffaf24,x,y,0,.094,.049,.206)
+  }
+  const platform=bake(g,new MeshLambertMaterial({vertexColors:true}),true)
+  platform.scale.setScalar(1/rider.scale.x)
+  rider.add(platform)
+}
+
 export function addRotors(scene,accents,track){
   const moving=accents.filter(p=>p.rotor).map(({rotor,x,y,z,ry,radius,speed})=>{
     const group=new Group(),optic=rotor==='lens'

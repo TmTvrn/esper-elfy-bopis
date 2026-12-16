@@ -204,6 +204,7 @@ export function robotShop(kit){
     box(x,y+.681,.618,.811,.04,.027,c)
     pad(x+s*.151,y+.022,.391,.536,.044,.41,ink)
     figure(id,x+s*.151,y+.045,.39,i ? .523 : .595,i ? .121 : -.27)
+    if(!i)figure('pilot_quib_3d',-2.491,1.777,.395,.055,-.12)
     const u=x-s*.282
     box(u,y+.322,.236,.281,.52,.173,iron)
     for(const h of [.195,.446])hinge(u,y+h,.352,.188)

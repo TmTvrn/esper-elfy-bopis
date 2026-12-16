@@ -141,10 +141,10 @@ export function buildFloor() {
   for (const [level, floor] of anchors.entries()) {
     for (const [number,x,z,quarter,wall=false] of floor) {
       const id=String(number).padStart(2,'0')
-      const prims=sources.get(id) ?? cabinet(stacks[number-25])
+      const {prims,opening}=sources.has(id)?{prims:sources.get(id)}:cabinet(stacks[number-25])
       const rear=Math.max(.5,...prims.filter(p=>p.kind!=='shadow').map(p=>-p.z+(p.d||0)*.5))
       const back=wall?(x<0?29.85:30)-Math.abs(x):rear+.76
-      const bay={ id,title:titles[number-1],x,y:level*STEP,z,level,ry:quarter*Math.PI/2,prims,back,rear,wall }
+      const bay={ id,title:titles[number-1],x,y:level*STEP,z,level,ry:quarter*Math.PI/2,prims,back,rear,wall,opening }
       shelfAddress(bay)
       bays.push(bay)
       addFootprint(world, bay)

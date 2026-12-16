@@ -1,6 +1,8 @@
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { scanTarget } from '../../../../game/src/game/stations.js'
 import { inspectionTarget } from './inspect.js'
+import { cabinet, stacks } from './stacks.js'
+import { anchors } from './anchors.js'
 import { job } from './plan.js'
 
 // Use the same texture and UVs as the package under the reticle. The three
@@ -17,9 +19,17 @@ function item(key,section,label,source,uv,z,edge,stand,front,height){
   return {key,section:key+' · '+section,label,source,uv,station,pose,print:{x:front,y:height,z}}
 }
 
+// This shelf reflows around the moving stock window. Anchor the order
+// to the same printed boat when the number of facings changes.
+function bubbleBoat(){
+  const stack=stacks.find(p=>p.id==='30')
+  const [,x,z]=anchors[0].find(([id])=>id===30)
+  const p=cabinet(stack).prims.find(p=>p.source==='035-03')
+  return item(stack.id,stack.title,'Bubble Boat',p.img,p.uv,z-p.x,x+.51,x+2.3,x+p.z+p.d/2,p.y+p.h/2)
+}
+
 export const items=[
-  item('30','Tumble Yard','Bubble Boat','display-lab/prints/30.webp',
-    crop(1536,1536,4,580,184,184),6.2105,-19.89,-18.1,-20.069,1.779),
+  bubbleBoat(),
   item('21','Discovery Lab','Canal Lock Set','pack-study/study-02/08/027-03.png',
     [0,0,1,1],12.5,-25.81,-24.95,-27.278,1.759),
   item('17','Try Me','Dinosaur Museum Set','08-touch/003.webp',

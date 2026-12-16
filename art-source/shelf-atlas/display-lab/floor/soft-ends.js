@@ -122,6 +122,8 @@ export function nurseryEnd(kit){
     leaf(.778*s,1.878,.182,.854,s*.409,jade)
     ball(.795*s,1.772,.224,.059,peach)
   }
+  stick(.535,1.439,.535,1.617,.252,.016,jade)
+  figure('brood_pod_3d',.535,1.282,.253,.184,-.18)
   // A silk cradle with a ring of hanging starlight around the wings.
   const cocoon=.074
   oval(cocoon,1.161,.061,.39,.924,.038,haze)

@@ -1,5 +1,6 @@
 // A camera stop also has to be a walkable place. The same views power the
 // screenshot links, Explore's G shortcut and the collision test.
+import { windowTour } from './show-windows.js'
 import { endTour } from './endcaps.js'
 import { rearDisplays } from './rear-shelves.js'
 import { STEP } from './levels.js'
@@ -43,7 +44,7 @@ export const tour=[
   ['minerals','Deep Glow • Mineral Case',2,0,-25.86,37.15,-29.35,37.29,1.94],
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
   ...rearDisplays.map(([,key,name,ref,l,x,z,X,Z])=>[key,name,ref,l,x,z,X,Z,1.43]),
-  ...endTour, ...wallTour, ...islandTour,
+  ...endTour, ...windowTour, ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),
   pitch:Math.atan2(h-1.62,Math.hypot(x-X,z-Z))

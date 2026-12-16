@@ -2,8 +2,8 @@
 // fronts, stock, scenery and the footprint.
 import { STEP } from './levels.js'
 
-export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,dept,name,width=3.8}){
-  const parts=[],y=level*STEP
+export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,dept,name,width=3.8,baseY=0}){
+  const parts=[],y=level*STEP+baseY
   const c=Math.cos(ry),s=Math.sin(ry)
   const stock=fixture(dept,x,z,level,ry,name)
   const point=(u,h,v,a=0)=>({x:x+u*c+v*s,y:y+h,z:z-u*s+v*c,ry:ry+a})
@@ -18,11 +18,11 @@ export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,
   }
   const box=(...p)=>put('box',...p)
   const ball=(u,h,v,d,tint)=>put('bulb',u,h,v,d,d,d,tint)
-  const label=(text,u,h,v,a,w,H,bg,fg)=>stock.label(text,u,h-H/2,v,w,H,bg,fg,a)
+  const label=(text,u,h,v,a,w,H,bg,fg)=>stock.label(text,u,baseY+h-H/2,v,w,H,bg,fg,a)
   function art(id,u,h,v,a,w,H){
     const p=source(id)
     if(!p) throw new Error('Missing '+name+' print '+id)
-    stock.face(u,h-H/2-.012,v,w,H,.009,a,'kit',{...p,w,h:H})
+    stock.face(u,baseY+h-H/2-.012,v,w,H,.009,a,'kit',{...p,w,h:H})
   }
   function foot(u,v,w,d,height=3){
     const p=point(u,0,v)

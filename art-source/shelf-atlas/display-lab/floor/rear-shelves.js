@@ -18,6 +18,8 @@ import {gooCrew} from './goo-shelf.js'
 import {vinylRing} from './ring-shelf.js'
 import {paperWorks} from './paper-shelf.js'
 import {midnightMarket} from './market-shelf.js'
+import {timeTrial,pocketCircus} from './prestige-shelves.js'
+import {liftCrew,foldCity} from './construction-shelves.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -44,6 +46,10 @@ export const rearDisplays=[
   [4,'ring','Ring Kings',20,1,14.17,42.08,14,37.74,vinylRing],
   [15,'paper','Paper Works',22,0,-6.9,43.44,-6.9,39,paperWorks],
   [8,'market','Midnight Market',44,2,-27.06,36,-22.82,36,midnightMarket],
+  [10,'trial','Time Trial',28,1,-25.46,15.5,-21.18,15.5,timeTrial],
+  [19,'tricks','Pocket Circus • Mirror act',4,2,7,43.19,7,39.37,pocketCircus],
+  [22,'lift','Lift Crew',34,0,26.46,14.23,22.57,15.54,liftCrew],
+  [14,'fold','Fold City',21,0,5.099,43.91,6.932,39.8,foldCity],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

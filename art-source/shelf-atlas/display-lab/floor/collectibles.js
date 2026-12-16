@@ -1,4 +1,5 @@
 // Each group of repeated carton logos or toy casts shares an instanced draw.
+import { liftDeck } from './rotors.js'
 import { loopPose } from './clockwork.js'
 import { Mesh, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -53,11 +54,12 @@ export async function addCollectibles(scene,accents,track,paint,moving){
         const mesh=new Mesh(toy.geometry,glass?clear:painted)
         mesh.scale.setScalar(p.size)
         mesh.name=model
+        if(p.motion.lift&&!glass)liftDeck(mesh)
         const pose=time=>loopPose(mesh,p,time)
         pose(0)
         moving.push(pose)
         scene.add(mesh)
-        track(mesh,undefined,2*p.motion.radius+p.size)
+        track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
       }
       if(!baked){
         const g=toy.geometry.toNonIndexed()

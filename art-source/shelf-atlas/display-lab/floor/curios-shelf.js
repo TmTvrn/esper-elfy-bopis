@@ -15,7 +15,7 @@ const editions=[
   ['hollow_courier_3d','Hollow Courier',dusk,apricot,.53,.065],
   ['taper_3d','Taper',pine,sea,.527,-.576],
   ['sclera_magus_3d','Sclera Seer',jade,silk,.549,-.498],
-  ['stitched_seraph_3d','Stitched Seraph',iris,apricot,.539,-.619],
+  ['stitched_seraph_3d','Seraph + Nil',iris,apricot,.539,-.619],
   ['attendant_3d','Attendant',dusk,gold,.555,-.678],
   ['chochin_3d','Chōchin',pine,moss,.527,-.24]
 ]
@@ -114,6 +114,7 @@ export function curios(kit){
       logo('curios',x+w*.063,y+h-.053,z+.019,w*.612,.093)
       label(name.toUpperCase(),x,y+.061,z+.017,0,w-.033,.087,paper,ivory)
       figure(id,x,y+.155,z-.207,size,yaw)
+      if(id==='stitched_seraph_3d')figure('acolyte_nil_3d',x-.149,y+.155,z-.148,.246,-.5)
     }
   }
   box(mid,.996,.329,3.112,.069,.612,ebony)

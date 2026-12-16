@@ -71,7 +71,9 @@ test('every collector photo and every extracted concept is accounted for', () =>
   const photos=new Set(regular.map(p=>'research/photos/'+p.img))
   assert.equal(photos.size,320)
   const faces=art.filter(p=>p.source)
-  assert.equal(faces.length,1242)
+  assert.equal(faces.filter(p=>!p.duplicate).length,1242)
+  assert.ok(faces.length>1242)
+  assert.equal(new Set(faces.map(p=>p.source)).size,1242)
   assert.deepEqual(new Set(faces.map(p=>p.source)),new Set(STOCK.map(s=>s.id)))
   const extracted=new Set()
   for (const item of STOCK) {
@@ -108,7 +110,7 @@ test('inspect every new facing and aim at stock in all 47 displays in either mod
         seen++
       }
     }
-    assert.equal(seen, 1242)
+    assert.equal(seen, bays.flatMap(b=>b.prims).filter(p=>p.source).length)
   }
 })
 

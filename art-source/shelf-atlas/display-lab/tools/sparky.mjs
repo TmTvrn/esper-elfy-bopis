@@ -4,16 +4,18 @@
 import { legacyProbes, legacyCast } from './legacy-casts.mjs'
 import { registerHooks } from 'node:module'
 import { LIVE_MODELS } from '../../../../../esper-elfy-save-sparky/web/src/render/live/models.js'
-import { tube, ball } from '../../../../../esper-elfy-save-sparky/tools/art/kit3d/mesh.mjs'
+import { tube, ball, lathe } from '../../../../../esper-elfy-save-sparky/tools/art/kit3d/mesh.mjs'
 
 const base = new URL('../../../../../esper-elfy-save-sparky/', import.meta.url)
 const scene = new URL('tools/art/kit3d/scene.mjs', base).href
 const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
+const glass=new URL('tools/art/legacy/pilot_quib_3d_kit.mjs',base).href
 const gallery=name=>new URL('tools/art/gallery/'+name+'_draw.mjs', base).href
 const oldDrawers=galleryProbes()
 const probes=new Map([
   ...legacyProbes(base,gallery),
   ...oldDrawers,
+  [glass,['const { w, h, rgba, depth, part } = fr, r = g.r,','pieces.push(g);']],
   [scene,source=>{
     const mesh='const normalAt =',wire='for (let k = 0; k < S2.length - 1; k++)'
     if(!source.includes(mesh)||!source.includes(wire))throw Error('Sparky scene hooks changed')
@@ -51,6 +53,8 @@ for(const id of ['wax_wailer','bell_crawler'])pointGrids(bySource.get(gallery(id
 
 // Undo the Gallery camera offsets in each model's own angle units.
 const front = {dispensary_kiosk:-22,brazier_knight_3d:1.14,icebox_cubey_3d:.21,icebox_papa_3d:.235,
+  grinning_pyrocumulus_3d:-26,drowned_bather_3d:.17,
+  copycat_marcel_3d:20,midas_jinn_3d:-16,ronin_rewind_3d:32,harvester_3d:33,
   wax_wailer:Math.PI/2,bell_crawler:66*Math.PI/180,
   icebox_gran_3d:.15,snowglobe_oracle_3d:.42,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
@@ -72,6 +76,9 @@ const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kett
 // Split just the printed faces along their longest edge, joining neighbours
 // back into the original triangle whenever both return the same ink.
 const printSizes={
+  drowned_bather_3d:{2:1,3:1,10:1,11:1,17:1.55,34:1.3,49:.21,50:.19,51:.19,55:.49},
+  copycat_marcel_3d:{1:.66,31:.16},midas_jinn_3d:{24:1.18,30:.27},
+  ronin_rewind_3d:{18:.72,19:.72,32:.25},harvester_3d:{25:1.58,26:1,48:.22},
   dispensary_kiosk:{0:1.8,1:1.1,2:1.1,3:1.1,4:1.8,6:.85,14:1.5},
   hush_behind:{31:.3,55:1.38},
   four_phases_3d:{9:.65,19:.17,24:1.4},
@@ -392,6 +399,87 @@ function frostPane(piece){
   piece.m={...m,faces}
 }
 
+// The sprite draws the Bather's face ahead of the water. Leave it inside
+// the sphere, thin the water to the membrane's alpha and transfer the two
+// painted arcs and glint from the final pass to the sphere itself.
+function waterBulb(part){
+  const paint=part.paint
+  part.ghosts={...part.ghosts,13:part.ghosts[12]}
+  part.paint=q=>{
+    const [x,y,z]=part.T.dir(q)
+    const r=Math.hypot(x,y),a=Math.atan2(y,x)
+    if(z>0&&((a>1.75&&a<2.75&&Math.abs(r-.8)<.056)
+      ||Math.hypot(x+.32,y-.62)<.07))return [11,0,0,3]
+    if(z>0&&a>-.9&&a<-.5&&Math.abs(r-.83)<.044)return [16,0,0,1]
+    return paint(q)
+  }
+}
+
+// Quib, Cerebrax and Pyrocumulus paint directly on the posed vertices.
+// Split their faces and let the original band renderer shade the pieces.
+function facePrint(piece,size,cloud=false){
+  const {m}=piece, pts=[],faces=[]
+  function emit(a,b,c){
+    const i=pts.length
+    pts.push(a,b,c)
+    faces.push([i,i+1,i+2])
+  }
+  for(const f of m.faces)for(let k=1;k<f.length-1;k++){
+    const [a,b,c]=[f[0],f[k],f[k+1]].map(i=>m.pts[i])
+    // The cloud uses room normals for its fire. Preserve fixed facial
+    // tones but let varying smoke shade merge within a single patch.
+    let n
+    if(cloud){
+      const [u,v,w]=(piece.flip?[a,c,b]:[a,b,c]).map(piece.o.place)
+      n=unit(cross(diff(v,u),diff(w,u)))
+    }
+    function sample(q){
+      const [ramp,shift,fixed]=m.paint(q,n)
+      return [ramp,0,0,fixed??(cloud?0:shift)]
+    }
+    if(artwork(a,b,c,a,b,c,size,sample,emit))emit(a,b,c)
+  }
+  piece.rest=piece.pos=pts
+  piece.m={...m,pts,faces}
+}
+
+// Quib and Cerebrax trace their glass in a final pass. Revolve the
+// original cut sphere and carry the waterline and curved glints onto it.
+function glassDome({r,c,cut,water,tint,rim,dark,wetOver,dryOver},out){
+  const bottom=Math.asin(cut)
+  const profile=Array.from({length:15},(_,i)=>{
+    const a=bottom+(Math.PI/2-bottom)*i/14
+    return [Math.sin(a)*r,Math.cos(a)*r]
+  })
+  const {P,faces}=lathe(profile,32,1,1,0)
+  function sample(p){
+    const [x,y,z]=unit(p)
+    const radius=Math.hypot(x,y),angle=Math.atan2(y,x)
+    if(z>0&&((radius>.72&&radius<.88&&angle>1.75&&angle<2.85)
+      ||(radius>.42&&radius<.58&&angle>2.05&&angle<2.45)))return ['#ffffff',244]
+    if(radius*r>r-1.1)return [y-x>0?rim:dark,184]
+    if(water!=null&&Math.abs(y*r-water)<.55)return ['#c8e8ff',220]
+    return water!=null&&y*r<water?['#5a8ad0',wetOver]:[tint,dryOver]
+  }
+  function emit(a,b,d,[color,opacity]){
+    if(!opacity)return
+    const rgb=color.slice(1).match(/../g).map(v=>linear(parseInt(v,16)/255))
+    for(const p of [a,b,d]){
+      out.position.push(...p.map((v,i)=>v+c[i]))
+      out.color.push(...rgb)
+      out.alpha.push(opacity/255)
+    }
+  }
+  function panel(...tri){
+    const ink=artwork(...tri,...tri,r*.042,sample,emit)
+    if(ink)emit(...tri,ink)
+  }
+  for(const {v:[a,b,d,e],ring} of faces){
+    panel(P[a],P[d],P[b])
+    if(ring<profile.length-2)panel(P[a],P[e],P[d])
+  }
+}
+
 // Barnacle's coil has 230 rings. Keep every third one at full width,
 // preserving both ends. Thin the mantle and pool, and halve the spokes
 // on small round parts except the eyes. Keep each painted pipe band.
@@ -438,6 +526,11 @@ export async function sparky(name){
       part.diver=name==='patinaut'
       part.cowl=(name==='sporelight_drifter'&&i<9)||(name==='brazier_knight_3d'&&i===0)
       if((name==='four_phases_3d'&&i===24)||(name==='dispensary_kiosk'&&i===14))part.cowl=true
+      if((name==='ronin_rewind_3d'||name==='harvester_3d')&&part.two)part.cowl=true
+      if(name==='drowned_bather_3d'){
+        if(part.two)part.cowl=true
+        if(part.mo.ghost)waterBulb(part)
+      }
       part.duo=name==='clown_stack'
       part.compact=dense.has(name)
       part.preserveFace=name==='redline_lurker'
@@ -456,10 +549,21 @@ export async function sparky(name){
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
     if(name==='clerk_of_rime_3d')frostPane(bands.pieces.find(({m})=>m.group===30))
+    const dome=name==='pilot_quib_3d'||name==='cerebrax_3d'
+    if(name==='pilot_quib_3d')facePrint(bands.pieces[0],.105)
+    if(name==='cerebrax_3d'){
+      facePrint(bands.pieces.find(({m})=>m.group===30),.17)
+      facePrint(bands.pieces.find(({m})=>m.group===45),.92)
+    }
+    if(name==='grinning_pyrocumulus_3d'){
+      facePrint(bands.pieces.find(({m})=>m.group===1),.55,true)
+      for(const p of bands.pieces)p.pos=p.pos.map(p.o.place)
+    }
     const bandCast=name==='abbot_barnacle_3d'?{pieces:bands.pieces.map(barnacleRings)}:bands
     legacyCast([seam,doors,bandCast],out,linear)
+    if(dome)glassDome(bySource.get(glass).pieces[0],out)
     if(oldDrawers.has(gallery(name)))galleryCast(bySource.get(gallery(name)).pieces,out)
-    const wireToys=['icebox_gran_3d','snowglobe_oracle_3d','zip_zephyr_3d','ouroboros_engine_rail_3d']
+    const wireToys=['ronin_rewind_3d','icebox_gran_3d','snowglobe_oracle_3d','zip_zephyr_3d','ouroboros_engine_rail_3d']
     ornaments(out,wireToys.includes(name)?wires:[])
   } finally {
     for(const feed of feeds)feed.pieces.length=0

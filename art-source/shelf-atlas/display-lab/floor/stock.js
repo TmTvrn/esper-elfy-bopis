@@ -1,3 +1,4 @@
+import { buildWindow } from './show-windows.js'
 import { mountEnd } from './endcaps.js'
 import { rearShelf } from './rear-shelves.js'
 import { mineralCase } from './mineral-case.js'
@@ -24,7 +25,7 @@ const img=p=>p.img && !p.img.endsWith('039-02.png')
 export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const extras=[], details=[], stations=[]
   const find=n=>bays.find(b=>+b.id===n)
-  const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(img)]))
+  const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(p=>img(p)&&!p.duplicate)]))
   // Put hands-on sound kits by the Try Me samples and water channels by
   // Discovery Lab. Keep the ordered Canal Lock Set on its marked shelf.
   const related=new Map([
@@ -167,6 +168,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       endSign(b,kit,sign,z,width,top,end)
     }
     mast(b,kit)
+    buildWindow(ctx,b)
   }
 
   // Long stocked runs at the room edges form the far side of each aisle.
