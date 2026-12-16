@@ -8,6 +8,7 @@ body { margin:0; overflow:hidden; background:var(--ink); color:var(--paper); fon
 h1 { margin:0; font-size:15px; line-height:1.2; display:flex; align-items:center; gap:9px }
 h1 span { font-size:17px; letter-spacing:.1em; font-weight:950; color:var(--sun) }
 .sub { color:#d8dfec; margin:4px 0 10px; font-size:11px }
+.sub a { color:var(--sun); font-weight:700; text-underline-offset:2px }
 #list { margin:0 -6px 0 -5px; padding:0 5px 0 0; overflow:auto; list-style:none; scrollbar-width:thin; scrollbar-color:#708398 transparent }
 button { font:inherit; font-size:12px; font-weight:650; cursor:pointer; border:none; border-radius:7px; color:inherit; background:transparent; padding:8px 10px }
 button:hover { background:#36465e }

@@ -2,9 +2,7 @@
 import * as THREE from 'three'
 import { Buf, addFace, addBox, addBill, lin } from './geometry.js'
 import { LabelAtlas } from './labels.js'
-import { canTurn } from './api.js'
-
-const PHOTOS = '../research/photos/'
+import { canTurn, assetUrl } from './api.js'
 
 function toGeo(buf) {
   const g = new THREE.BufferGeometry()
@@ -22,7 +20,7 @@ function toGeo(buf) {
 }
 
 function billboardMaterial(placeholder) {
-  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.02 })
+  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.45 })
   m.color.set(placeholder)
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
@@ -43,7 +41,8 @@ function billboardMaterial(placeholder) {
 
 export class LabScene {
   constructor(renderer, opts = {}) {
-    this.renderer = renderer; this.scene = new THREE.Scene(); this.maxTex = opts.maxTex || 1024
+    this.renderer = renderer; this.scene = opts.scene ?? new THREE.Scene(); this.maxTex = opts.maxTex || 1024
+    this.range = opts.range ?? (this.maxTex <= 512 ? 10.5 : 12)
     this.bays = []; this.images = new Map(); this.atlas = new LabelAtlas()
     this.loadQueue = []; this.loading = 0
     this.boxes = new THREE.Group()
@@ -115,6 +114,7 @@ export class LabScene {
       r.region = [u0, v0, u1, v1]
       const ph = new THREE.Color().setRGB(...r.side)
       r.mat = new THREE.MeshLambertMaterial({ color: ph, vertexColors: true }); r.billMat = billboardMaterial(ph)
+      if (r.img.endsWith('.png')) r.mat.alphaTest = 0.45
     }
     const remap = (buf, r) => { const [u0, v0, u1, v1] = r.region; for (let i = 0; i < buf.uv.length; i += 2) { buf.uv[i] = (buf.uv[i] - u0) / (u1 - u0); buf.uv[i + 1] = (buf.uv[i + 1] - v0) / (v1 - v0) } }
     for (const b of this.bays) {
@@ -135,8 +135,11 @@ export class LabScene {
     const near = new Set(), keep = new Set()
     for (const b of this.bays) {
       const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z)
-      if (dist < (this.maxTex <= 512 ? 10.5 : 12) || b.id === focusId) near.add(b.id)
-      if (dist < (this.maxTex <= 512 ? 12 : 18) || b.id === focusId) keep.add(b.id)
+      // Back-to-back floor displays have a solid divider. Spend the memory
+      // on the next visible bay instead of loading the hidden face behind it.
+      const behind = b.side && (camPos.z - b.z) * b.side < -1
+      if ((!behind && dist < this.range) || b.id === focusId) near.add(b.id)
+      if ((!behind && dist < this.range + (this.maxTex <= 512 ? 1.5 : 6)) || b.id === focusId) keep.add(b.id)
     }
     for (const r of this.images.values()) {
       const want = [...r.bays].some(id => near.has(id))
@@ -153,7 +156,9 @@ export class LabScene {
     if (r.state !== 'queued') return
     r.state = 'loading'; this.loading++
     try {
-      const blob = await (await fetch(PHOTOS + r.img)).blob()
+      const response = await fetch(assetUrl(r.img))
+      if (!response.ok) throw Error('HTTP ' + response.status)
+      const blob = await response.blob()
       const full = await createImageBitmap(blob)
       const [u0, v0, u1, v1] = r.region, W = full.width, H = full.height
       const sx = Math.floor(u0 * W), sy = Math.floor((1 - v1) * H), sw = Math.max(1, Math.ceil((u1 - u0) * W)), sh = Math.max(1, Math.ceil((v1 - v0) * H))

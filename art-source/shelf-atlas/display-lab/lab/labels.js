@@ -3,7 +3,10 @@ export class LabelAtlas {
   constructor(size = 2048) { this.size = size; this.pages = []; this.newPage() }
   newPage() { const c = document.createElement('canvas'); c.width = c.height = this.size; this.page = { canvas: c, ctx: c.getContext('2d'), x: 0, y: 0, row: 0 }; this.pages.push(this.page) }
   add(p) {
-    const ppm = 360, H = Math.max(14, Math.min(160, Math.round(p.h * ppm))), W = Math.max(16, Math.min(this.size, Math.round(p.w * ppm)))
+    // Limit the whole label uniformly. Clamping just its height stretches
+    // every tall sign and narrows the letters on the overhead map.
+    const ppm = Math.min(360, 160 / p.h, this.size / p.w)
+    const H = Math.max(14, Math.round(p.h * ppm)), W = Math.max(16, Math.round(p.w * ppm))
     let pg = this.page
     if (pg.x + W > this.size) { pg.x = 0; pg.y += pg.row + 2; pg.row = 0 }
     if (pg.y + H > this.size) { this.newPage(); pg = this.page }

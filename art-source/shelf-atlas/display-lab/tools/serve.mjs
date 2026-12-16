@@ -5,9 +5,23 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const allow = [
-  /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays)\/[\w-]+\.(?:js|css))$/,
+  /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,
+  /^art-source\/shelf-atlas\/pack-study\/(?:2k|cutouts|study-02\/\d\d)\/\d{3}-\d\d\.png$/,
+  /^game\/src\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|webp)$/,
+  /^game\/data\/layout\/(?:areas\/)?[\w-]+\.(?:js|json)$/,
   /^game\/node_modules\/three\/build\/three\.(?:core|module)\.js$/,
 ]
+// Serve the game's existing menu and HUD with the private entry module.
+// The public entry point has no import or URL pointing back at this folder.
+function floorPage(html) {
+  return html.replace('<head>', `<head>
+    <base href="/game/">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/${lab}floor/floor.css">
+    <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js"}}</script>`)
+    .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
+    .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
+}
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain' }
 const port = +process.argv[2] || 5199
 http.createServer((req, res) => {
@@ -18,13 +32,16 @@ http.createServer((req, res) => {
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
   if (rel === lab) rel += 'index.html'
-  if (!allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+  const floor = rel === lab + 'floor/'
+  if (floor) rel = 'game/index.html'
+  else if (!allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
   const file = path.join(root, rel)
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found') }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' }); res.end(data)
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' })
+    res.end(floor ? floorPage(data.toString('utf8')) : data)
   })
 }).listen(port, '127.0.0.1', () => console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))

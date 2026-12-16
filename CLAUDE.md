@@ -16,5 +16,7 @@ Run `npm --prefix game run dev` and open the Vite URL. Choose **Start order** fo
 Run `npm --prefix game test` for orders and routes, `npm --prefix game run check` for fixture overlaps and `npm --prefix game run build` for the bundle. After changing the layout, walk both shelf outcomes. The display adds one collider to orders. Check the shelf, reserve, stage and pickup labels against their physical faces in `game/src/game/stations.js`.
 
 - `game/data/layout/` holds the meters, area files, named views, palettes, stock profiles and shelf sizes. Try `?shot=entrance`, `?shot=shelf_close` and `?shot=overview`. Compare with `&renderer=webgl` or `&look=color`.
-- `game/src/world/` builds plain data. Register fixtures under `fixtures/`. Keep game state and fixed-step systems in `src/game/`, input actions in `src/input/`, drawing in `src/render/` and HUD in `src/ui/`. Wire them together in `src/main.js`.
+- `game/src/world/` builds plain data. Register fixtures under `fixtures/`. Keep game state and fixed-step systems in `src/game/`, input actions in `src/input/`, drawing in `src/render/` and HUD in `src/ui/`. Wire systems in `src/run.js`. The public entry is `src/main.js`.
 - Simulation runs at 60 Hz with interpolated rendering. Keep stock independent of visibility and preserve the WebGL 2 fallback. Run the layout check and inspect affected views after layout changes.
+
+The [private Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 on the stocked floor. Keep its third-party references outside the release.

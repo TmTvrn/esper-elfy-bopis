@@ -3,13 +3,18 @@
 // Bay limits: x in [-3, 3], z in [-2.6, 1.6], y in [0, 2.7] (header signs up to 3.0). Shoppers stand at z > 1.6.
 import { ITEMS } from './items.js'
 
+const atlas = new URL('../../', import.meta.url)
+export function assetUrl(file) {
+  return new URL(file.startsWith('pack-study/') ? file : 'research/photos/' + file, atlas)
+}
+
 export const BAY = { minX: -3, maxX: 3, minZ: -2.6, maxZ: 1.6, maxY: 3.0 }
 // Keep stacked lids and angled packages on their physical supports.
 export const canTurn = p => p.kind === 'pack' && p.face === 'front' &&
   !p.rx && Math.abs(p.rz) < Math.PI / 180
 const DEG = Math.PI / 180
 
-export function createApi(id) {
+export function createApi(id, items = ITEMS) {
   const prims = [], errors = [], used = new Set()
   const stack = [{ x: 0, y: 0, z: 0, ry: 0 }]
   const top = () => stack[stack.length - 1]
@@ -19,8 +24,8 @@ export function createApi(id) {
     return { ...o, x: t.x + x * c + z * s, y: t.y + (o.y || 0), z: t.z - x * s + z * c, ry: t.ry + (o.ry || 0) * DEG, rx: (o.rx || 0) * DEG, rz: (o.rz || 0) * DEG }
   }
   const check = (img, where) => {
-    if (!ITEMS[img]) { errors.push(`${where}: unknown image "${img}"`); return null }
-    used.add(img); return ITEMS[img]
+    if (!items[img]) { errors.push(`${where}: unknown image "${img}"`); return null }
+    used.add(img); return items[img]
   }
   // crop in pixels [x, y, w, h] of the source image, or omitted for the whole image. Returns {uv:[u0,v0,u1,v1], aspect: h/w}.
   const cropOf = (item, crop) => {
@@ -29,7 +34,7 @@ export function createApi(id) {
     return { uv: [cx / W, 1 - (cy + ch) / H, (cx + cw) / W, 1 - cy / H], aspect: ch / cw }
   }
   const api = {
-    id, items: ITEMS, deg: DEG,
+    id, items, deg: DEG,
     /** Untextured box. y is the BOTTOM. {x,y,z,w,h,d,color:'#rrggbb',ry,rx,rz (degrees)} */
     box(o) { prims.push({ kind: 'box', color: '#9a948a', ...place(o) }); return api },
     /** A real package: box with the photo crop on its front (+Z) face. h defaults to w * crop aspect.
@@ -58,7 +63,7 @@ export function createApi(id) {
     /** Seeded random for repeatable jitter. */
     rand: mulberry(parseInt(id, 10) * 9973 + 7),
     /** Crop aspect helper: h/w of an image or crop. */
-    aspect(img, crop) { const it = ITEMS[img]; return it ? cropOf(it, crop).aspect : 1 },
+    aspect(img, crop) { const it = items[img]; return it ? cropOf(it, crop).aspect : 1 },
   }
   return { api, prims, errors, used }
 }

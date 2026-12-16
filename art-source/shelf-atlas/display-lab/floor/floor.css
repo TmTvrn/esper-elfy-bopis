@@ -1,0 +1,11 @@
+#start > a { margin:.85rem auto 0; color:var(--mint); font-size:.86rem; text-underline-offset:.22em }
+#start .hero::before { inset:0 9% 10% }
+#start .hero img { transform:rotate(-6deg) scale(1.1) }
+#start .hero b { transform:rotate(-6deg) translateY(-6%) }
+.floor-mode { position:fixed; top:1rem; left:50%; transform:translateX(-50%); border-radius:18px; background:#211938; padding:.6rem 1rem; font-weight:700; color:#ffdb80; pointer-events:none }
+.floor-mode:empty { display:none }
+.floor-browse { position:fixed; left:1.1rem; bottom:1rem; border-radius:16px; padding:.7rem 1rem; background:#20193bf2; pointer-events:none; max-width:calc(100vw - 2.2rem) }
+.floor-browse strong { display:block; color:var(--gold); font-size:1.1rem }
+.floor-browse span { font-size:.83rem; font-weight:600 }
+#start .brand { font-size:clamp(14px,1.55vw,19px) }
+#view.tone-study { filter:grayscale(1) }
