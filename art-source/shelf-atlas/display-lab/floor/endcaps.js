@@ -1,6 +1,7 @@
 import { anchors, bayHalf } from './anchors.js'
 import { endSign } from './department-signs.js'
 import { featureKit } from './feature-kit.js'
+import { midnightEnd, glitchEnd } from './haunt-ends.js'
 import { puzzleEnd, sportsEnd } from './play-ends.js'
 import { stitchEnd, nurseryEnd } from './soft-ends.js'
 import { bubbleEnd, quarryEnd } from './wet-ends.js'
@@ -11,6 +12,8 @@ const width=1.84,depth=.55,offset=.35-width/2
 const ends=[
   // Bay, side, key, collection, reference, builder, camera distance, lateral step
   [31,-1,'bubble-tricks','Bubbleform • Hoop tricks',35,bubbleEnd,2.35,.27],
+  [1,1,'witching','Witching Hour',9,midnightEnd,2.33,.09],
+  [10,-1,'glitch','Pocket Arcade • Boss battle',30,glitchEnd,2.32,-.07],
   [36,1,'flick','Orbit League • Flick court',31,sportsEnd],
   [45,1,'decoder','Puzzle Palace • Decoder tiles',19,puzzleEnd],
   [41,1,'stitches','Soft Studio • Stitch by stitch',25,stitchEnd,2.35,-.24],

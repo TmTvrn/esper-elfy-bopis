@@ -18,6 +18,8 @@ Walk around the racks to find the [Icebox family](http://127.0.0.1:5199/art-sour
 
 The [crystal quarry](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=quarry), [bubble tricks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bubble-tricks), [embroidery hoop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=stitches) and [night nursery](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=nursery) use the same [endcap mounts](floor/endcaps.js). Each mount reserves the aisle clearance before placing the shelf.
 
+The [Save Sparky roster](casting/README.md) links the character review and the placement report. Run `node tools/casting.mjs --unused` to see what remains in reserve.
+
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
 | Atlas | Arrangement to compare |
@@ -72,7 +74,7 @@ Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/d
 
 ## Verify or change a bay
 
-The packed [figures](scenery/collectibles.glb) and three additional [floor packs](floor/cast-packs.js) work without sibling repositories. To rebuild them, run `node tools/collectibles.mjs` with Node 24 or newer and sibling checkouts of `blockhead-bullies` at `cc7c4ff` and `esper-elfy-save-sparky` at `1dd77aad`. The [Sparky adapter](tools/sparky.mjs) captures the posed mesh before projection and bakes its painted details into vertex colors. [Shardling](floor/shardling.js) is a separate cast from `tools/art/gallery/amethyst_crawler_draw.mjs` at `cd3f11e5`. After changing placements, run `for pack in station loop attic; do node tools/collectibles.mjs "$pack" || break; done` from this folder. A character shared by two floors ships once, in the lower floor’s pack. Positions use normalized shorts and colours use normalized bytes. Store figures are static. Distant views cull the small Sparky toys beyond 16 m while retaining the large displays.
+The packed [figures](scenery/collectibles.glb) and three additional [floor packs](floor/cast-packs.js) work without sibling repositories. To rebuild them, run `node tools/collectibles.mjs` with Node 24 or newer and sibling checkouts of `blockhead-bullies` at `cc7c4ff` and `esper-elfy-save-sparky` at `1dd77aad`. The [Sparky adapter](tools/sparky.mjs) captures the posed mesh before projection and bakes its painted details into vertex colors. [Shardling](floor/shardling.js) is a separate cast from `tools/art/gallery/amethyst_crawler_draw.mjs` at `cd3f11e5`. After changing placements, run `for pack in station loop attic; do node tools/collectibles.mjs "$pack" || break; done` from this folder. A character shared by two floors ships once, in the lower floor’s pack. Positions use normalized shorts and colours use normalized bytes. Store figures use posed geometry. The Rail Rally engine rides its own loop. Distant views cull the small Sparky toys beyond 16 m while retaining the large displays.
 
 From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, both walk-through arches, the tour, culling, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 

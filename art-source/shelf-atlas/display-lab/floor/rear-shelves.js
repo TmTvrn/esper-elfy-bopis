@@ -10,6 +10,8 @@ import {tinyBatch,dressCircle} from './studio-shelves.js'
 import {curios} from './curios-shelf.js'
 import {railRally} from './rail-shelf.js'
 import {bathBrigade} from './bath-shelf.js'
+import {wreckDivers} from './divers-shelf.js'
+import {rampart} from './rampart-shelf.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -28,6 +30,8 @@ export const rearDisplays=[
   [20,'curios','Curio Club',9,1,-14.5,42.62,-14,37.81,curios],
   [27,'rally','Rail Rally',16,0,14.68,42.1,14.68,37.7,railRally],
   [3,'bath','Bath Brigade',27,0,26.22,36.31,21.89,36,bathBrigade],
+  [2,'divers','Wreck Divers',33,1,21.23,42.42,21.2,38.12,wreckDivers],
+  [1,'rampart','Rampart',28,1,26.52,16.81,21.61,16.5,rampart],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

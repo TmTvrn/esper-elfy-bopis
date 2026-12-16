@@ -17,7 +17,9 @@ function build({box,put,ball,logo,figure,label,art}){
   const round=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   const inset=(x,y,z,w,h,c)=>put('rod',x,y,z,w,.043,h,c,PI/2)
   const jewel=(x,y,z,w,h,c)=>put('gem',x,y,z,w,h,.078,c)
-  const name=id=>id.replaceAll('_',' ').toUpperCase()
+  const names={seam_stalker:'Hushlurk',apron_ghoul:'Tallowgob',flesh_cabinet:'Dreadhinge',
+    frill_gulper:'Mirebelly',maw_maiden:'Madame Devoura',ribcage_brute:'Gorehusk'}
+  const name=id=>(names[id]??id.replaceAll('_',' ')).toUpperCase()
   const mab=-1.168
 
   // A stepped pair of shelves. Broad monsters take three windows per

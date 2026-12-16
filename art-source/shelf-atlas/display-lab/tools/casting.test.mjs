@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { casting, totals } from './casting.mjs'
+import { tour } from '../floor/tour.js'
+
+const rows=casting()
+test('every original sheet has a unique record and every placed figure has a store stop',()=>{
+  assert.equal(new Set(rows.map(r=>r.id)).size,454)
+  assert.equal(rows.length,454)
+  assert.equal(rows.filter(r=>r.review==='part').length,15)
+  assert.equal(rows.filter(r=>r.source==='companion').length,93)
+  const links=new Set([...tour.map(t=>t.key),'orbitAisle','splashAisle'])
+  for(const row of rows){
+    assert.ok(row.name && row.reason && row.suggestion,row.id)
+    for(const site of row.sites){
+      assert.ok(links.has(site.key) && [0,1,2].includes(site.level),row.id)
+      assert.ok(site.count>0 && site.max>0,row.id)
+    }
+  }
+  assert.ok(totals(rows).copies>totals(rows).placed)
+})
+test('the original Shardling and the toothy Cabinet 13 family retain their identities',()=>{
+  const shop=new Map(rows.map(r=>[r.id,r]))
+  assert.ok(shop.get('amethyst_crawler').sites.some(s=>s.key==='geode'))
+  for(const id of ['seam_stalker','flesh_cabinet','ribcage_brute','mab_milktooth','murmur','apron_ghoul']){
+    assert.ok(shop.get(id).sites.some(s=>s.key==='cabinet'),id)
+  }
+})

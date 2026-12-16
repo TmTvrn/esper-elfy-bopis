@@ -8,6 +8,13 @@ export function legacyProbes(base,gallery){
     // This legacy helper re-exports TAU but also needs it in its own scope.
     [new URL('tools/art/legacy/acolyte_nil_3d_kit.mjs',base).href,
       source=>'import {TAU} from "../kit3d/vec.mjs";\n'+source],
+    // Thermal Brute quantizes its emissive bands in a final screen pass.
+    // Retain that heat at each sample before the renderer zeroes the tone.
+    [gallery('thermal_brute'),source=>{
+      const hook='return [0, 0, 0]; // to the kit a fixed tone'
+      if(!source.includes(hook))throw Error('Thermal paint changed')
+      return source.replace(hook,'return [0, 0, clamp(Math.round(heat[i]),0,TOP)]; // baked heat')
+    }],
     [gallery('seam_stalker'),source=>{
       // Lift the game's UV-aware pixel shader into a per-facet sampler.
       const start=source.indexOf('const blood = noise(px / 6')

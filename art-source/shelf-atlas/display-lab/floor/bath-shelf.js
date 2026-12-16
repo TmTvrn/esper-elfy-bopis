@@ -9,7 +9,7 @@ export function bathBrigade({box,ball,put,figure,art,logo,rotor}){
   const disc=(x,y,z,d,t,c)=>put('rod',x,y,z,d,t,d,c,pi/2)
   const oval=(x,y,z,w,h,d,c,a=0)=>put('bead',x,y,z,w,h,d,c,0,0,a)
   function tube(x,y,u,v,z,d,c){
-    put('rod',(x+u)/2,(y+v)/2,z,d,Math.hypot(u-x,v-y)+.004,d,c,0,0,Math.atan2(v-y,u-x))
+    put('rod',(x+u)/2,(y+v)/2,z,d,Math.hypot(u-x,v-y)+.004,d,c,0,0,Math.atan2(v-y,u-x)-pi/2)
   }
   function pipe(points,z,d,c){
     for(let i=1;i<points.length;i++){

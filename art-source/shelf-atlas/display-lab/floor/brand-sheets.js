@@ -22,4 +22,5 @@ export const sheets = [
   [79,{heroes:[20,466],icebox:[466,890],signal:[890,1296]}],
   [78,{'tiny-batch':[28,422],'dress-circle':[428,832],'shadow-show':[836,1230]}],
   [77,{curios:[34,446],bath:[446,836],rally:[836,1254]}],
+  [76,{witching:[64,418],rampart:[440,848],divers:[864,1228]}],
 ]
