@@ -1,6 +1,6 @@
-import { distance, stations } from '../game/stations.js';
+import { distance } from '../game/stations.js';
 
-const tasks = { shelf: 'Find ◆ at the entrance', reserve: 'Stockroom · R1', stage: 'Scan into stage 03', bay: 'Deliver to bay 03' };
+const tasks = { reserve: 'Stockroom · R1', stage: 'Scan into stage 03', bay: 'Deliver to bay 03' };
 const clock = o => {
   if (o.phase === 'shelf') return 'Shopper in ' + Math.ceil(o.raceSeconds - o.elapsed) + 's';
   if (o.phase === 'bay') {
@@ -30,6 +30,7 @@ export class OrderHud {
     const map = this.cameras.active === this.cameras.overview;
     this.order.hidden = !active || !controls.active || order.phase === 'complete';
     if (this.order.hidden) return;
+    const { stations, hint: shelfHint } = this.shift.job;
     const goal = stations[order.phase];
     const next = distance(player, goal) < 2.5 && path.length <= 1 ? goal : path[0];
     const ready = target && (target === order.phase || target === 'decoy' && order.phase === 'shelf'
@@ -41,7 +42,7 @@ export class OrderHud {
       const bearing = Math.atan2(player.x - next.x, player.z - next.z);
       this.arrow.style.transform = 'rotate(' + (player.yaw - bearing) + 'rad)';
     }
-    set(this.task, tasks[order.phase]);
+    set(this.task, order.phase === 'shelf' ? shelfHint : tasks[order.phase]);
     set(this.notice, message);
     set(this.clock, practice ? 'Practice' : clock(order));
     const hint = !next ? 'Step away from the wall' : meters < 1.5 ? 'Face the label' : Math.ceil(meters) + ' m · ' + goal.label;

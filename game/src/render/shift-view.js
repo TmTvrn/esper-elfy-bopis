@@ -2,7 +2,7 @@ import {
   BoxGeometry, CanvasTexture, CircleGeometry, Group, InstancedMesh, Mesh,
   MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace,
 } from 'three';
-import { distance, stations } from '../game/stations.js';
+import { distance } from '../game/stations.js';
 import { LAYER_PLAYER } from './layers.js';
 import { createShopper } from './shopper.js';
 import { createTumbo } from './tumbo.js';
@@ -47,8 +47,8 @@ function label(parent, x, y, z, width, height, text, bg, fg, art) {
   return mesh;
 }
 
-function mount(root, id) {
-  const { x, z, nx, nz } = stations[id];
+function mount(root, station) {
+  const { x, z, nx, nz } = station;
   const group = new Group();
   group.position.set(x, 0, z);
   group.rotation.y = Math.atan2(nx, nz);
@@ -56,33 +56,37 @@ function mount(root, id) {
   return group;
 }
 
-function displayShelf(root, art) {
-  const shelf = mount(root, 'shelf');
-  box(root, 15, 0.46, 7.4, 2.4, 0.92, 0.8, ink);
-  box(root, 15, 1.63, 7.73, 2.4, 1.54, 0.14, ink);
-  box(root, 15, 0.875, 7.4, 2.4, 0.09, 0.81, gold);
-  label(shelf, 0.54, 2.085, -0.65, 2.32, 0.53, 'FLASHFOLD', gold, ink);
-  label(shelf, 0.54, 0.48, 0.005, 2.26, 0.36, 'PULL-BACK  •  RESCUE', ink, paper);
+function displayShelf(root, job, art, otherArt) {
+  const { stations, number, category, title, display } = job;
+  const mark = stations.shelf.label.split(' ')[0];
+  const x = (display.minX + display.maxX) / 2, z = display.minZ;
+  const at = id => mount(root, stations[id]);
+  const shelf = at('shelf');
+  box(root, x, 0.46, z + 0.4, 2.4, 0.92, 0.8, ink);
+  box(root, x, 1.63, z + 0.73, 2.4, 1.54, 0.14, ink);
+  box(root, x, 0.875, z + 0.4, 2.4, 0.09, 0.81, gold);
+  label(shelf, 0.54, 2.085, -0.65, 2.32, 0.53, title.toUpperCase(), gold, ink);
+  label(shelf, 0.54, 0.48, 0.005, 2.26, 0.36, category, ink, paper);
   const empty = label(shelf, 0, 1.3, -0.65, 0.9, 0.37, 'SOLD OUT', red, paper);
-  const pack = (group, mark, color) => {
+  const pack = (group, tag, color, image) => {
     const carton = box(group, 0, 1.28, -0.23, 0.85, 0.72, 0.46, color);
-    label(carton, 0, 0, 0.505, 1, 1, mark, color, paper, art);
+    label(carton, 0, 0, 0.505, 1, 1, tag.toUpperCase(), color, paper, image);
     return carton;
   };
-  pack(mount(root, 'decoy'), '●  CIRCLE', ink);
-  const last = pack(shelf, '◆  DIAMOND', red);
-  const stock = mount(root, 'reserve');
+  pack(at('decoy'), stations.decoy.label, ink, otherArt);
+  const last = pack(shelf, stations.shelf.label, red, art);
+  const stock = at('reserve');
   label(stock, 0, 2.12, 0.015, 1.31, 0.48, 'RESERVE  R1', gold, ink);
-  const spare = label(stock, 0, 1.28, 0.018, 0.85, 0.72, '◆  DIAMOND', red, paper, art);
-  const stage = mount(root, 'stage');
+  const spare = label(stock, 0, 1.28, 0.018, 0.85, 0.72, stations.shelf.label.toUpperCase(), red, paper, art);
+  const stage = at('stage');
   label(stage, 0, 1.35, 0.015, 0.59, 0.5, '03', mint, ink);
   label(stage, 0, 1.76, 0.015, 0.59, 0.27, 'STAGE', ink, paper);
-  const staged = label(stage, 0, 0.8, 0.015, 0.59, 0.45, '◆  4471', red, paper);
-  const bay = mount(root, 'bay');
-  const other = mount(root, 'wrongBay');
+  const staged = label(stage, 0, 0.8, 0.015, 0.59, 0.45, mark + '  ' + number, red, paper);
+  const bay = at('bay');
+  const other = at('wrongBay');
   label(bay, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  03', gold, ink);
   label(other, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  06', gold, ink);
-  const arrival = label(bay, 0, 0.78, 0.02, 1.46, 0.42, 'TUMBO  ◆  4471', ink, mint);
+  const arrival = label(bay, 0, 0.78, 0.02, 1.46, 0.42, 'TUMBO  ' + mark + '  ' + number, ink, mint);
   const tumbo = createTumbo();
   tumbo.object.position.set(0, 1.05, -0.47);
   bay.add(tumbo.object);
@@ -122,12 +126,12 @@ function trail(root, map) {
 }
 
 export class ShiftView {
-  constructor({ scene, shift, bus, art }) {
+  constructor({ scene, shift, bus, art, otherArt = art }) {
     const root = this.root = new Group();
     root.visible = false;
     scene.add(root);
     this.shift = shift;
-    this.stock = displayShelf(root, art);
+    this.stock = displayShelf(root, shift.job, art, otherArt);
     this.shopper = createShopper();
     this.shopper.object.scale.setScalar(1.16);
     const shadow = new Mesh(new CircleGeometry(0.35, 16), new MeshBasicMaterial({ color: ink, opacity: 0.24, transparent: true, depthWrite: false }));
@@ -157,7 +161,8 @@ export class ShiftView {
     const outward = Math.min(1, Math.max(0, (delta - 0.7) / 5));
     const inward = Math.min(1, t / (o.raceSeconds - 1.3));
     const travel = 1 - inward + outward;
-    object.position.set(stations.shelf.x + 0.57 + 2.2 * travel, 0, 6.43 - 4.7 * travel);
+    const { shelf } = this.shift.job.stations;
+    object.position.set(shelf.x + 0.57 + 2.2 * travel, 0, shelf.z - 0.57 - 4.7 * travel);
     object.rotation.y = -0.45 - 0.33 * inward - 2 * Math.min(1, Math.max(0, delta / 0.7));
     const walking = inward < 1 || outward > 0 && outward < 1;
     const reach = o.shopperWon || o.phase === 'shelf' ? Math.max(0, 1 - Math.abs(delta) / (delta > 0 ? 0.55 : 1.3)) : 0;

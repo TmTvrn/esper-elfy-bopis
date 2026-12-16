@@ -1,18 +1,27 @@
-// Order 4471. Locations are the faces of the physical fixtures, in meters.
-// Stand back from each label on its aisle side. Facing is the OUTWARD normal.
-export const display = { minX: 13.8, maxX: 16.2, minY: 0, maxY: 2.4, minZ: 7, maxZ: 7.8 };
+// A two-slot display faces the front of the store. The same measurements drive
+// collision, scanning, navigation, the shopper's reach and the rendered cartons.
+export function pickSite(x, z, target, other) {
+  const display = { minX: x - 1.2, maxX: x + 1.2, minY: 0, maxY: 2.4, minZ: z, maxZ: z + 0.8 };
+  const stations = {
+    shelf:    { x: x + 0.54, z, nx: 0, nz: -1, label: target },
+    decoy:    { x: x - 0.54, z, nx: 0, nz: -1, label: other },
+    reserve:  { x: 32.25, z: 52.2, nx: 0, nz: -1, label: target.split(' ')[0] + ' Reserve' },
+    stage:    { x: 64, z: 5.3, nx: -1, nz: 0, label: 'Stage 03' },
+    bay:      { x: 63.5, z: -1.61, nx: 0, nz: 1, label: 'Bay 03' },
+    wrongBay: { x: 72.5, z: -1.64, nx: 0, nz: 1, label: 'Bay 06' },
+  };
+  return { display, stations };
+}
 
-export const stations = {
-  shelf:    { x: 15.54, z: display.minZ, nx: 0, nz: -1, label: '◆ Diamond' },
-  decoy:    { x: 14.46, z: display.minZ, nx: 0, nz: -1, label: '● Circle' },
-  reserve:  { x: 32.25, z: 52.2, nx: 0, nz: -1, label: '◆ Reserve' },
-  stage:    { x: 64, z: 5.3, nx: -1, nz: 0, label: 'Stage 03' },
-  bay:      { x: 63.5, z: -1.61, nx: 0, nz: 1, label: 'Bay 03' },
-  wrongBay: { x: 72.5, z: -1.64, nx: 0, nz: 1, label: 'Bay 06' },
+export const flashfold = {
+  ...pickSite(15, 7, '◆ Diamond', '● Circle'),
+  number: '4471', title: 'Flashfold', category: 'PULL-BACK  •  RESCUE',
+  hint: 'Find ◆ at the entrance', raceSeconds: 12,
 };
+export const { display, stations } = flashfold;
 
-export function approach(id) {
-  const { x, z, nx, nz } = stations[id];
+export function approach(id, stops = stations) {
+  const { x, z, nx, nz } = stops[id];
   const offset = id === 'shelf' ? 1.65 : 0.85;
   return { x: x + nx * offset, z: z + nz * offset };
 }
@@ -21,9 +30,9 @@ export const distance = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
 
 // Forgive vertical aim. Choose the closest horizontal bearing inside the cone.
 // Check solids too: the staff wall is within scanner range of the stage.
-export function scanTarget(player, solids) {
+export function scanTarget(player, solids, stops = stations) {
   let target = null, best = Math.cos(Math.PI / 5);
-  for (const [id, s] of Object.entries(stations)) {
+  for (const [id, s] of Object.entries(stops)) {
     const dx = s.x - player.x, dz = s.z - player.z;
     const d = Math.hypot(dx, dz);
     if (d > 2.55 || dx * s.nx + dz * s.nz >= 0) continue;

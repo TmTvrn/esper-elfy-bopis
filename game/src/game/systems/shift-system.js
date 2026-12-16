@@ -1,14 +1,14 @@
 import { Order } from '../order.js';
 import { createRoutePlanner } from '../route.js';
-import { approach, distance, scanTarget, stations } from '../stations.js';
+import { approach, distance, scanTarget, flashfold } from '../stations.js';
 
 // The clock is driven only by fixed steps. Menus, paused tabs and free exploration
 // never advance stock, NPC motion, messages or curbside time.
 export class ShiftSystem {
-  constructor({ world, player, controls, bus }) {
-    Object.assign(this, { player, controls, bus, solids: world.solids });
+  constructor({ world, player, controls, bus, job = flashfold }) {
+    Object.assign(this, { player, controls, bus, job, solids: world.solids });
     this.route = createRoutePlanner(world);
-    this.order = new Order();
+    this.order = new Order(job);
     this.active = false;
     bus.on('action', action => {
       if (action === 'scan' && this.active && controls.active) this.pending = true;
@@ -18,7 +18,7 @@ export class ShiftSystem {
 
   start(practice) {
     this.practice = practice;
-    this.order = new Order(practice ? { raceSeconds: Infinity, pickupSeconds: Infinity } : {});
+    this.order = new Order(practice ? { raceSeconds: Infinity, pickupSeconds: Infinity } : this.job);
     this.active = true;
     this.pending = false;
     this.message = '';
@@ -29,8 +29,8 @@ export class ShiftSystem {
 
   refresh() {
     const phase = this.order.phase;
-    this.target = scanTarget(this.player, this.solids);
-    const goal = approach(phase);
+    this.target = scanTarget(this.player, this.solids, this.job.stations);
+    const goal = approach(phase, this.job.stations);
     this.path = this.route(this.player, goal);
     this.meters = 0;
     let prev = this.player;
@@ -57,22 +57,22 @@ export class ShiftSystem {
     if (before === 'shelf' && o.shopperWon) this.notice('Shopper took the last box. Try reserve R1.', 'empty');
     if (this.pending) {
       this.pending = false;
-      const id = scanTarget(this.player, this.solids);
+      const id = scanTarget(this.player, this.solids, this.job.stations);
       const result = o.scan(id);
       if (result === 'complete') {
         this.bus.emit('sound', result);
         this.bus.emit('delivered', o);
         return;
       }
-      if (result === 'wrong') this.notice(id === 'decoy' ? 'Circle edition. Look for ◆ Diamond.' : 'Wrong bay. Tumbo is in 03.', 'wrong');
+      if (result === 'wrong') this.notice(id === 'decoy' ? this.job.stations.decoy.label + ' edition. Look for ' + this.job.stations.shelf.label + '.' : 'Wrong bay. Tumbo is in 03.', 'wrong');
       if (result === 'empty') this.notice('Shelf empty. Check reserve R1.', 'empty');
       if (result === 'ignored') this.notice(id ? 'Check the next stop on your ticket.' : 'Move closer and face the label.');
       if (result === 'correct') {
         if (o.phase === 'bay') this.notice('Tumbo just arrived in bay 03!', 'arrival');
-        else this.notice('◆ Diamond scanned. Take it to staging.', 'correct');
+        else this.notice(this.job.stations.shelf.label + ' scanned. Take it to staging.', 'correct');
       }
     }
     if (o.phase !== before || o.elapsed >= this.nextRefresh) this.refresh();
-    else if (distance(this.player, stations[o.phase]) < 4 || this.target) this.target = scanTarget(this.player, this.solids);
+    else if (distance(this.player, this.job.stations[o.phase]) < 4 || this.target) this.target = scanTarget(this.player, this.solids, this.job.stations);
   }
 }
