@@ -43,12 +43,22 @@ function geode(api) {
 
   // Floor-to-crown amethyst slice. Each band traces the same vault, leaving
   // room inside for four bulging rows of grow kits and one narrow top row.
+  // Unbroken aubergine behind the aperture, the dig table and the crawler.
+  box(0,2.327,.041,11.243,4.624,.074,'#26143e')
   const cx=-3.536
   box(cx,1.397,.22,3.91,2.79,.439,midnight)
   oval(cx,2.502,.423,3.84,3.732,.806,midnight)
-  for(let j=0;j<4;j++) row(cx,.136+.575*j,.894,2.73,.472,j===0?[2,4,3,2,3]:[1,1,1,1,1])
-  row(cx,2.436,.904,2.164,.462,[1,1,1,1])
-  row(cx,3.01,.916,1.594,.435,[1,1,1])
+  for(let j=0;j<3;j++) row(cx,.136+.575*j,.894,2.73,.472,j===0?[2,4,3,2,3]:[1,1,1,1,1])
+  box(cx,1.851,.713,2.786,.242,1.396,ink)
+  box(cx,1.979,.713,2.808,.052,1.408,amethyst)
+  sign('SHARDLING',cx,1.858,1.424,1.694,.207,midnight,lemon)
+  // The large Shardling is the prototype. Smaller ones on either side
+  // make the same amber eyes and purple silhouette visible at toy scale.
+  api.figure('shardling',cx,2.006,1.194,1.609,.235)
+  for(const s of [-1,1]){
+    api.figure('shardling',cx+s*.914,2.006,1.206,.509,-s*.37)
+    for(let i=0;i<4;i++)crystal(cx+s*(.684+.105*i),2.018,.682,.721+.105*i,.237,-s*.13,i)
+  }
   for(let i=0;i<=32;i++) {
     const mid=i>=8&&i<=24, t=pi*Math.max(0,Math.min(1,(i-8)/16))
     const dx=-cos(t),dy=sin(t)
@@ -119,11 +129,9 @@ function geode(api) {
   for(let i=-5;i<=5;i++) {
     crystal(.616+.253*i,3.387,.71,1.118-.087*Math.abs(i)+.096*cos(i*2),.301,-.121*i,i+5)
   }
-  for(const [z,h,w,c] of [[.913,.889,4.037,amethyst],[.99,.811,3.936,lemon],[1.064,.749,3.868,midnight]]) {
-    box(.611,3.298,z,w,h,.157,c)
-  }
-  sign('DEEP GLOW',.611,3.34,1.149,3.565,.532,midnight,lemon)
-  sign('CRYSTALS    •    CAVERNS    •    EXPLORERS',.611,3.036,1.15,3.395,.128,midnight,lilac)
+  box(.611,3.365,.904,3.986,.584,.126,midnight)
+  api.logo('geode',.611,3.53,1.174,4.105,1.325)
+  sign('CRYSTALS    •    CAVERNS    •    EXPLORERS',.611,2.889,1.159,3.387,.152,midnight,lilac)
 
   // Sort stones into four open bins. The shell of the cave crawler repeats
   // those colours and perches above the shelf on six jointed legs.
@@ -288,9 +296,7 @@ function summit(api) {
     for(const s of [-1,1]) disc(x+s*.158,1.555,1.481,.128,.048,red)
     if(!k) post(x-.101,1.889,1.354,.106,.147,ink)
   }
-  box(-2.246,1.607,1.577,3.577,.521,.102,petrol)
-  sign('SUMMIT LINE',-2.246,1.672,1.634,3.43,.324,petrol,snow)
-  sign('M O U N T A I N    R A I L W A Y S',-2.246,1.452,1.633,3.127,.128,petrol,cream)
+  api.logo('summit',-2.232,1.693,1.626,3.539,.839)
   for(const x of [-.079,.224,.519,.832,1.166]) pine(x,1.476,1.303,.419+.249*sin(x*7))
 
   // No. 2039 breaks out over the aisle. The bridge and wheels remain

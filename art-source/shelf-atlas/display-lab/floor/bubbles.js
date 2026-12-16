@@ -1,12 +1,12 @@
 // Bubbleform, study 035. The front and back both carry the full set.
 // All highlights use the hall's existing batches, including the bubble rims.
 const pi=Math.PI, half=pi/2, {sin,cos}=Math
-const cx=-25.65, cz=20.15
+const cx=-24.04, cz=20.15
 const ink='#194075', ocean='#1779ab', tide='#32c3e2', ice='#8efff4', shell='#fff8f0'
 const rose='#ff64b5', peach='#ffad80', gold='#ffdc5f', violet='#ae91f7', lavender='#ecbcff'
 const rainbow=[rose,lavender,violet,tide,ice,gold,peach]
 
-export function addBubbles({box,ball,label,put,solid,art}) {
+export function addBubbles({box,ball,label,put,solid,art,logo}) {
   const disk=(x,y,z,r,h,c)=>put('rod',x,y,z,r,h,r,c)
   const frame=(x,y,z,w,h,d,c)=>box(cx+x,y,cz+z,w,h,d,c)
   solid('Bubbleform',cx-1.77,cx+1.77,cz-1.71,cz+1.71,0,1.71)
@@ -87,8 +87,8 @@ export function addBubbles({box,ball,label,put,solid,art}) {
   }
   for(const s of [-1,1]){
     frame(s*.518,3.72,0,.234,.478,2.214,shell)
-    label('BUBBLEFORM',cx+s*.638,3.792,cz,s*half,2.199,.344,shell,ink)
-    label('DREAM  IN  BUBBLES',cx+s*.638,3.549,cz,s*half,1.504,.126,shell,ocean)
+    logo('bubbles',cx+s*.666,3.847,cz,s*half,2.331,.711)
+    label('DREAM  IN  BUBBLES',cx+s*.638,3.446,cz,s*half,1.504,.126,shell,ocean)
     label('REAL BUBBLES',cx+s*1.087,1.859,cz,s*half,.939,.148,tide,ink)
   }
 }

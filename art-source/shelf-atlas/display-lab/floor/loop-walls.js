@@ -41,16 +41,47 @@ function pocket(api) {
     for(let i=0;i<4;i++) box(s*5.35,4+i*.159,.48,.115,.099,.88,i%2?pink:ice)
   }
 
-  // The fictional game sprite on the three monitors gets larger each
-  // time, until it actually breaks through the overhead screen.
-  function sprite(x,y,z,k,c) {
-    const bits=['..1.....1..','...11111...','.111111111.','11122122111','1.1221221.1','..1111111..','...1...1...','.11.....11.']
-    for(const [j,line] of bits.entries()) {
-      for(const m of line.matchAll(/1+|2+/g)) {
-        const eye=m[0][0]==='2',n=m[0].length
-        box(x+k*(m.index+n/2-5.5),y+k*(3.5-j),z+k*(eye ? .52 : 0),
-          k*n,k,k*(eye?1:1.74),eye?black:c)
-      }
+  // A spring-tailed racer uncoils out of the screen. Its key, single eye
+  // and one wheel repeat as shallow reliefs on each control and cabinet.
+  function racer(x,y,z,k,c,large=false) {
+    const trim=c===gold?pink:gold
+    const wheel=(u,v,d,tint,t,w=.046)=>disc(x+u*k,y+v*k,z+t*k,d*k,w*k,tint)
+    const line=(u,v,U,V,t,w,tint)=>box(x+(u+U)*k/2,y+(v+V)*k/2,z+t*k,
+      (Math.hypot(U-u,V-v)+w*.32)*k,w*k,.055*k,tint,0,0,Math.atan2(V-v,U-u))
+    line(-.198,-.079,-.583,-.299,.01,.093,trim)
+    let a=-.583,b=-.299
+    const steps=large?16:7
+    for(let i=1;i<=steps;i++){
+      const t=i/steps,angle=-1.16-t*5.43,r=.285-.189*t
+      const u=-.694+r*Math.cos(angle),v=-.041+r*Math.sin(angle)
+      line(a,b,u,v,.009,.079,trim)
+      a=u;b=v
+    }
+    wheel(a,b,.132,c,.036)
+    line(-.042,.194,-.222,.521,.011,.088,trim)
+    for(const s of [-1,1]){
+      wheel(-.224+.093*s,.512+.054*s,.227,trim,.051,.114)
+      if(large)wheel(-.224+.093*s,.512+.054*s,.106,black,.114)
+    }
+    wheel(.094,-.402,.498,c,.012,.235)
+    wheel(.094,-.402,.366,ink,.142)
+    wheel(.094,-.402,.182,trim,.172)
+    if(large)for(let i=0;i<6;i++){
+      const angle=i*Math.PI/3
+      wheel(.094+.137*Math.cos(angle),-.402+.137*Math.sin(angle),.044,milk,.181)
+    }
+    // Tapered shell with the lens pitched forward over the wheel.
+    line(-.192,-.035,.263,.065,.084,.492,c)
+    wheel(.266,.066,.633,c,.096,.296)
+    wheel(.284,.074,.479,black,.259)
+    wheel(.31,.083,.352,milk,.291)
+    wheel(.369,.1,.239,ink,.325)
+    if(large){
+      wheel(.43,.171,.079,ice,.354)
+      wheel(.244,-.014,.059,ice,.351)
+      for(let i=0;i<3;i++)line(-.248+i*.084,.047,-.186+i*.084,-.088,.135,.039,ink)
+      line(.438,-.174,.511,-.152,.25,.034,trim)
+      line(.511,-.152,.556,-.072,.25,.034,trim)
     }
   }
 
@@ -68,7 +99,7 @@ function pocket(api) {
     block(0,1.022,-.034,.861,.178,.552,c)
     block(0,.243,-.048,.903,.134,.813,ink,-.12)
     block(0,.175,.356,.891,.047,.037,c)
-    sprite(x,y+.637*k,z+.136*k,.031*k,[ice,gold,pink][index])
+    racer(x+.034*k,y+.637*k,z+.119*k,.249*k,[ice,gold,pink][index])
     for(let i=0;i<5;i++) block(.34-.162*i,.425,.093,.077,.024,.022,c)
     put('rod',x-.264*k,y+.343*k,z+.254*k,.039*k,.161*k,.039*k,steel)
     put('bead',x-.264*k,y+.44*k,z+.254*k,.13*k,.13*k,.13*k,red)
@@ -109,20 +140,11 @@ function pocket(api) {
     box(x,3.139,1.635,.36,.048,.08,i%3?blue:pink)
     if(i%2) box(x,4.403,1.636,.222,.04,.072,gold)
   }
-  for(let i=0;i<13;i++) {
-    const x=-4.933+i*.318,y=3.407+.364*((i*7)%3)
-    box(x,y,1.637,.096,.026,.028,ice)
-    box(x,y,1.641,.026,.093,.028,ice)
-  }
-  sign('POCKET',-3.427,4.039,1.655,2.944,.495,black,ice)
-  sign('ARCADE',-3.427,3.476,1.655,3.257,.581,black,pink)
-  sprite(-1.402,3.559,1.713,.069,pink)
-  box(.045,3.808,1.774,.793,.498,.341,ink)
-  sprite(.045,3.788,1.978,.167,gold)
-  for(const s of [-1,1]) {
-    box(.045+s*.458,3.788,1.816,.277,.226,.42,gold)
-    ball(.045+s*.252,3.851,2.161,.079,milk)
-  }
+  box(-3.199,3.776,1.671,3.737,1.245,.079,black)
+  api.logo('arcadewall',-3.199,3.776,1.728,3.65,1.237)
+  for(let i=0;i<3;i++)box(-1.008+.066*i,3.97+.108*i,1.645,.39+.134*i,.038,.043,[ice,pink,blue][i])
+  box(.091,3.787,1.738,.4,.256,.268,navy)
+  racer(-.017,3.755,1.882,1.014,gold,true)
 
   // Joystick topper. Its control deck hangs over the customer, with a
   // three-button pattern repeated in miniature below.
@@ -151,7 +173,7 @@ function pocket(api) {
     disc(x,y,.79,.684,.397,ink)
     disc(x,y,1.05,.592,.219,c)
     disc(x,y,1.166,.511,.04,ink)
-    sprite(x,y,1.212,.038,c)
+    racer(x+.032,y,1.216,.232,c)
   }
 }
 
@@ -170,7 +192,7 @@ function commander(api) {
     ['054-02','050-01','060-05','056-01','054-01','079-01','079-11','079-12','057-08'],
     ['133-02','133-01','133-01','133-02','133-01','133-01','133-02','133-01','133-01','133-02','133-01'],
   ]
-  for(let j=0;j<3;j++) rack(0,.199+j*.617,1.37-.084*j,4.601,.506,sets[j],j===2?gold:steel)
+  for(let j=0;j<3;j++) rack(0,.18+j*.501,1.37-.084*j,4.601,.388,sets[j],j===2?gold:steel)
   const wings=[
     [['042-10','042-13','042-15'],['042-02','042-03','042-04','042-05','042-06','042-07'],
      ['042-09','042-14','042-09','042-14'],['043-01','043-02','043-03','043-04','133-06','043-01']],
@@ -193,12 +215,14 @@ function commander(api) {
   // The giant pack has peeled-open flaps, staggered foil rays and a
   // flight of punch-out stars. A bright ring frames the cyclops helmet.
   box(0,3.139,.243,4.644,2.617,.471,cobalt)
-  box(0,2.017,.761,4.628,.307,1.488,scarlet)
-  sign('ROBOT COMMANDER',0,2.018,1.511,3.477,.286,scarlet,milk)
+  // The winged badge spans the gap between the top row and the turbine.
+  box(0,2.009,.767,4.628,.859,1.507,scarlet)
+  box(0,2.052,1.551,3.532,.929,.085,ink)
+  api.logo('botwall',0,2.062,1.623,3.25,.96)
   for(const s of [-1,1]) {
     box(2.298*s,3.205,.788,.173,2.411,1.338,scarlet)
     box(2.542*s,3.408,1.535,.778,1.946,.082,orange,0,-s*.615,-s*.143)
-    for(let j=0;j<4;j++) box(s*(1.826+.12*j),2.017,1.511,.07,.209,.021,gold,0,0,-.412)
+    for(let j=0;j<3;j++) box(s*(1.897+.134*j),2.017,1.54,.078,.503,.023,gold,0,0,-s*.336)
     for(let j=0;j<7;j++) {
       const a=-.475+.157*j
       box(s*(1.326+.06*(j%2)),3.341+.214*Math.sin(a),.555+.035*j,1.867,.122,.052,
@@ -236,17 +260,16 @@ function commander(api) {
 
   // Stacked armor with a turbine heart and a three-lens pilot visor.
   box(-.07,2.514,1.066,1.391,.827,.931,iron)
-  for(let i=0;i<3;i++) box(-.07,2.23+i*.135,1.571,.963+.102*i,.076,.086,steel)
   for(const s of [-1,1]) {
-    box(-.107+s*.584,2.876,1.37,1.025,.624,.826,scarlet,0,-s*.238,s*.231)
-    box(-.108+s*.638,2.962,1.791,.844,.126,.108,gold,0,-s*.238,s*.231)
-    box(-.128+s*.811,2.773,1.814,.287,.183,.089,shell,0,-s*.238,s*.231)
-    for(let j=0;j<3;j++) box(-.132+s*(.732+j*.082),2.776+j*.015,1.872,.038,.137,.064,iron,0,0,-.271)
+    box(-.107+s*.584,2.963,1.37,1.025,.576,.826,scarlet,0,-s*.238,s*.231)
+    box(-.108+s*.638,3.049,1.791,.844,.126,.108,gold,0,-s*.238,s*.231)
+    box(-.128+s*.811,2.86,1.814,.287,.183,.089,shell,0,-s*.238,s*.231)
+    for(let j=0;j<3;j++) box(-.132+s*(.732+j*.082),2.863+j*.015,1.872,.038,.137,.064,iron,0,0,-.271)
   }
-  for(const [i,c] of [ink,gold,iron,black,mint].entries()) disc(-.119,2.791,1.814+.056*i,.758-.116*i,.09,c)
+  for(const [i,c] of [ink,gold,iron,black,mint].entries()) disc(-.119,2.902,1.814+.056*i,.715-.106*i,.09,c)
   for(let i=0;i<10;i++) {
     const a=i*Math.PI/5
-    box(-.119+.216*Math.cos(a),2.791+.216*Math.sin(a),1.995,.084,.035,.027,shell,0,0,a+.38)
+    box(-.119+.216*Math.cos(a),2.902+.216*Math.sin(a),1.995,.084,.035,.027,shell,0,0,a+.38)
   }
   oval(-.241,3.709,1.459,1.392,1.107,1.145,shell)
   box(-.241,3.611,1.679,1.202,.602,.656,shell)

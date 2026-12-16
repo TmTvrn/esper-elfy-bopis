@@ -25,7 +25,7 @@ const caps=['MOTOR POOL','CLOUD RACERS','BRICKWORKS','LOOPWORKS','LITTLE INVENTO
 const brand=n=>n===22?'BOLT CREW':n===17?'NOISE PARADE':caps[(partners[n-1]||n)-25]
 const img=p=>p.img && !p.img.endsWith('039-02.png')
 
-export function dressFloor(bays, exhibits, solid, cases, art) {
+export function dressFloor(bays, exhibits, solid, cases, art, accents) {
   const extras=[], details=[], stations=[]
   const find=n=>bays.find(b=>+b.id===n)
   const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(img)]))
@@ -92,7 +92,7 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
 
   const prints=new Map([...bank.values()].flat().filter(p=>p.source).map(p=>[p.source,p]))
   const source=id=>prints.get(id)
-  boltCrew({fixture,solid,details,source})
+  boltCrew({fixture,solid,details,source,accents})
   // From 003, keep synths with the keyboard and the mechanical orchestra
   // with the glass case. Repeat the front-facing packs at hand height.
   for(const sign of [-1,1]) {
@@ -169,7 +169,7 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
     for (const x of [-1.5,1.5]) box(x,2.48,-.12,.057,.51,.052,trim)
   }
 
-  const ctx={fixture,source,solid,details,stations}
+  const ctx={fixture,source,solid,details,stations,accents}
   const poses=buildIslands(ctx,exhibits)
   buildWalls(ctx)
 
@@ -204,7 +204,7 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
       }
     }
     for(let j=-4;j<=4;j++){
-      if(!l&&!j)continue
+      if((!l&&!j)||walls.some(w=>!w.side&&w.level===l&&Math.abs(w.x-j*6.4)<w.width/2+3.12))continue
       const x=j*6.4, n=[[29,29,15,28,27,27,14,3,13],[11,20,20,39,5,4,38,2,37],[8,7,47,45,23,19,44,42,43]][l][j+4]
       const {run,label,base,trim}=fixture(n,x,45.19,l,pi)
       run(0,0,6.24,0,4,.69)

@@ -10,7 +10,7 @@ export function helix(t,edge=0) {
   const r=.41+.603*t+edge,a=pi*(6.5*t-.5)
   return [x+r*cos(a),4.185-2.628*t,z+r*sin(a)]
 }
-export function addMarbles({box,ball,label,put,solid,art}) {
+export function addMarbles({box,ball,label,put,solid,art,logo}) {
   const post=(a,y,b,d,h,c)=>put('rod',a,y,b,d,h,d,c)
   function link(p,q,d,c) {
     const [a,y,b]=p, dx=q[0]-a,dy=q[1]-y,dz=q[2]-b
@@ -75,7 +75,7 @@ export function addMarbles({box,ball,label,put,solid,art}) {
     for(const [y,h,c,r] of [[4.262,.427,white,1.31],[4.033,.049,ink,1.315],[4.493,.057,honey,1.315]]) {
       box(x+r*u,y,z+r*v,1.116,h,.093,c,0,ry)
     }
-    if(k%2===0) label('LOOPWORKS',x+1.36*u,4.259,z+1.36*v,ry,1.078,.31,white,ink)
+    if(k%2===0) logo('marbles',x+1.386*u,4.259,z+1.386*v,ry,1.107,.355)
     else for(let j=-1;j<=1;j++) {
       ball(x+1.36*u+.208*j*v,4.26,z+1.36*v-.208*j*u,.13,j?orange:blue)
     }

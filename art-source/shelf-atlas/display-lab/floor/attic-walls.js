@@ -246,7 +246,7 @@ function dressingRoom(api) {
     for(let i=0;i<9;i++) box(side*(i+.5)*.376,6.127-.075*i,.873,.381,1.211-.136*i,1.378,grape)
   }
   box(0,5.976,1.825,4.979,.787,.311,aubergine)
-  label('OTHERSELF',0,5.976,1.994,0,4.684,.66,aubergine,ivory)
+  api.logo('dollhouse',0,5.987,2.103,4.921,1.458)
   put('gem',0,6.83,1.896,.571,1.072,.498,gold)
   put('gem',0,6.83,1.896,1.211,.341,.359,ivory)
 }
@@ -394,7 +394,7 @@ function forest(api) {
   plush(2.744,4.249,1.716,.868,rose,3)
   box(.145,3.916,2.497,3.212,.723,.218,bark)
   box(.145,3.916,2.612,3.074,.598,.046,glass)
-  label('MOSS & MOON',.145,3.916,2.644,0,2.999,.533,glass,ivory)
+  api.logo('village',.145,3.966,2.694,3.735,1.186)
   for(const k of [-1,1]) {
     const x=.145+k*1.264
     box(x,5.104,2.497,.026,1.719,.026,gold)

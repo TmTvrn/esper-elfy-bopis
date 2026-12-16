@@ -1,3 +1,4 @@
+import { addCollectibles } from './collectibles.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
@@ -85,6 +86,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
+  addCollectibles(scene,plan.accents,track,paint).catch(e=>console.error('Wall artwork',e))
   mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
     if(name!=='ollo')track(obj)

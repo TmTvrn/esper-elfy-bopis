@@ -49,8 +49,9 @@ export function watchStore(scene,lab,query) {
       eye.setFromMatrixPosition(camera.matrixWorld)
     }
     submitted=0
-    for(const {box,nodes,near,far} of batches){
-      const visible=!clip || (frustum.intersectsBox(box)&&!hiddenByBuilding(eye,box))
+    for(const {box,nodes,near,far,maxDistance} of batches){
+      const visible=!clip || (frustum.intersectsBox(box) && !hiddenByBuilding(eye,box) &&
+        (!maxDistance || box.distanceToPoint(eye)<=maxDistance))
       for(const node of nodes)node.visible=visible
       if(!visible)continue
       if(far)nodes[0].geometry=clip&&box.distanceToPoint(eye)>14?far:near
@@ -58,5 +59,5 @@ export function watchStore(scene,lab,query) {
     }
   }
   // Each sculpture arrives separately, after the static shelves have loaded.
-  return obj=>batches.push({box:new Box3().setFromObject(obj).expandByScalar(.2),nodes:[obj]})
+  return (obj,maxDistance)=>batches.push({box:new Box3().setFromObject(obj).expandByScalar(.2),nodes:[obj],maxDistance})
 }

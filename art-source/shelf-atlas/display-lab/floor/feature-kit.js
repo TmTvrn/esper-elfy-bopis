@@ -2,11 +2,13 @@
 // fronts, stock, scenery and the footprint.
 import { STEP } from './levels.js'
 
-export function featureKit({fixture,source,solid,details},{x,z,level,ry,dept,name,width=3.8}){
+export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,dept,name,width=3.8}){
   const parts=[],y=level*STEP
   const c=Math.cos(ry),s=Math.sin(ry)
   const stock=fixture(dept,x,z,level,ry,name)
   const point=(u,h,v,a=0)=>({x:x+u*c+v*s,y:y+h,z:z-u*s+v*c,ry:ry+a})
+  const logo=(key,u,h,v,w,H,a=0)=>accents.push({logo:key,...point(u,h,v,a),w,h:H})
+  const figure=(model,u,h,v,size,a=0)=>accents.push({model,...point(u,h,v,a),size})
   const put=(type,u,h,v,w,H,d,tint,rx=0,a=0,rz=0)=>{
     const p=point(u,h,v,a)
     parts.push([type,p.x,p.y,p.z,w,H,d,tint,rx,p.ry,rz])
@@ -26,5 +28,5 @@ export function featureKit({fixture,source,solid,details},{x,z,level,ry,dept,nam
   }
   details.push(({put})=>{for(const p of parts)put(...p)})
   stock.fixture.radius=width/2+1.5
-  return {point,put,box,ball,label,art,foot}
+  return {point,put,box,ball,label,art,foot,logo,figure}
 }

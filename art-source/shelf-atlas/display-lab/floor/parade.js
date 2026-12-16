@@ -6,7 +6,7 @@ const gold = '#ffb840', brass = '#c37533', shell = '#fff0cb', ice = '#76f2eb'
 const green = '#098882', orchid = '#b26cf3', black = '#100f23', metal = '#b1bada'
 const colors = [cherry, gold, green, orchid, blue]
 
-export function addParade({ box, ball, put, label, solid }) {
+export function addParade({ box, ball, put, label, solid, logo, figure }) {
   const drum = (x,y,z,d,h,c,rx=0,rz=0) => put('rod',x,y,z,d,h,d,c,rx,0,rz)
   const bead = (x,y,z,w,h,d,c) => put('bead',x,y,z,w,h,d,c)
   const face = (text,x,y,z,w,h,bg,fg) => label(text,x,y,z,pi,w,h,bg,fg)
@@ -62,7 +62,7 @@ export function addParade({ box, ball, put, label, solid }) {
       box(x,y-.025,31.159,3.133,.044,.036,gold)
     }
     const back = 33.66
-    label('NOISE PARADE',x,2.835,back,0,2.78,.35,ink,shell)
+    logo('noise',x,2.764,back+.029,0,2.64,.812)
     for(let i=-5;i<=5;i++) {
       const h=.58+.83*Math.cos(i*1.36)**2
       box(x+.248*i,1.46,back,.162,h,.036,colors[(i+5)%5])
@@ -70,7 +70,7 @@ export function addParade({ box, ball, put, label, solid }) {
     }
     box(x,top,32.388,3.288,.138,2.415,color)
     box(x,top-.246,31.338,3.299,.489,.295,ink)
-    face('NOISE PARADE',x,top-.205,31.176,2.686,.296,shell,keyboard ? cherry : blue)
+    logo('noise',x,top-.146,31.127,pi,2.563,.814)
     for(const side of [-1,1]) {
       put('gem',x+side*1.495,top-.203,31.177,.197,.251,.057,gold)
       for(let j=0;j<3;j++)ball(x+side*1.567,.357+j*.729,31.168,.064,ice)
@@ -89,10 +89,14 @@ export function addParade({ box, ball, put, label, solid }) {
   }
   face('MINI SYNTHS      ✦      MARBLE MUSIC',keys,2.239,31.141,3.09,.139,ink,shell)
   for(let i=-6;i<=6;i++) {
+    if(i>=-5 && i<=0)continue
     const h=.248+.537*(.5+.5*Math.cos(i*1.47))
     box(keys+i*.204,3.495+h/2,32.139,.139,h,.346,colors[(6+i)%5])
     box(keys+i*.204,3.495+h,32.139,.15,.055,.35,shell)
   }
+  // The equalizer climbs into a grinning LED toy above the piano.
+  drum(keys-.526,3.567,32.074,1.121,.116,grape)
+  figure('scoreblaze',keys-.526,3.625,32.074,1.302,pi+.178)
 
   const band=-5.3
   const top=cabinet(band,false)
@@ -102,6 +106,10 @@ export function addParade({ box, ball, put, label, solid }) {
     for(let i=0;i<n;i++) {
       const x=band+(i-(n-1)/2)*.598, paint=colors[(i+2*row)%5]
       drum(x,y+.054,z,.421,.11,blue)
+      if(!row && (i===1||i===3)){
+        figure('scoreblaze',x,y+.11,z,.545,pi+(i-2)*.162)
+        continue
+      }
       put('spire',x,y+.261,z,.461,.393,.461,paint)
       bead(x,y+.478,z,.379,.32,.33,gold)
       bead(x,y+.485,z-.124,.269,.136,.112,ink)

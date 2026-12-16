@@ -39,14 +39,14 @@ const titles = [
 const islands = [
   [
     [25,20,5.6,-1],[22,19.6,16,-1],[26,20,25.8,2],[3,21,36,-1],
-    [30,-20.4,6.5,1],[17,-20.5,16,1],[31,-20.5,25.6,2],[16,-20.5,36,2],
+    [30,-20.4,6.5,1],[17,-19.56,14.55,1],[31,-20.5,25.6,2],[16,-20.5,36,2],
     [27,14,37,2],[14,6.9,39,2],[28,0,43.9,2],[15,-6.9,39,2],[29,-14,36.5,2],
     [13,27.25,11,-1,true],[21,-27.25,12.5,1,true],[32,28.6,29,-1,true],
   ],
   [
     [35,19.6,6.4,-1],[1,20.2,16.5,-1],[36,19.8,27.5,2],[2,21.2,37,2],
     [33,-20,6,1],[10,-20.1,15.5,1],[34,-20.7,25,2],[9,-21.1,35.1,1],
-    [4,14,37,2],[38,7,40,2],[5,0,36,2],[39,-7,39,2],[20,-14,36,2],
+    [4,14,37,2],[38,7,38.48,2],[5,0,36,2],[39,-7,38.48,2],[20,-14,36,2],
     [37,28.7,10,-1,true],[11,-28.24,11.5,1,true],[12,28.3,31.8,-1,true],[24,-27.25,29.4,1,true],
   ],
   [
@@ -115,8 +115,13 @@ export function buildFloor() {
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) solid('Staff wall',-30.15,-29.85,a,b)
   solid('Wall',-30.15,-29.85,0,46,4.8,19)
   solid('Wander Stage',stage.x-3.15,stage.x+3.15,stage.z-1.55,stage.z+1.55,0,4.63)
-  const cases=[],art=[]
-  buildSite({art:(...item)=>art.push(item),face:(...item)=>cases.push(item),solid:(area,x,X,z,Z,y=0,Y=4.9)=>solid(area,x,X,z,Z,y,Y)})
+  const cases=[],art=[],accents=[]
+  buildSite({
+    logo:(logo,x,y,z,ry,w,h)=>accents.push({logo,x,y,z,ry,w,h}),
+    figure:(model,x,y,z,size,ry)=>accents.push({model,x,y,z,size,ry}),
+    art:(...item)=>art.push(item),face:(...item)=>cases.push(item),
+    solid:(area,x,X,z,Z,y=0,Y=4.9)=>solid(area,x,X,z,Z,y,Y)
+  })
   solid('Wonder Wheel',-5.65,5.65,17.5,22.5,0,12.5)
   solid('Speedway',19.05,20.95,.8,2.55,0,2.5)
   solid('Ollo',ollo.x-.56,ollo.x+.56,ollo.z-.69,ollo.z+.69,0,2.2)
@@ -153,7 +158,7 @@ export function buildFloor() {
       addFootprint(world, bay)
     }
   }
-  const dressing=dressFloor(bays,exhibits,solid,cases,art)
+  const dressing=dressFloor(bays,exhibits,solid,cases,art,accents)
   world.departments=bays.length
-  return {world,bays,rails,job,...dressing}
+  return {world,bays,rails,job,accents,...dressing}
 }

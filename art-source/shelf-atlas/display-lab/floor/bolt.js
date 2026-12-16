@@ -3,7 +3,7 @@
 const pi=Math.PI, gold='#ffbb14', light='#ffe485', ink='#181932', tire='#222234'
 const dark='#303245', silver='#a4b6c4', ivory='#fff6da', blue='#50deef', orange='#e46525'
 
-export function boltCrew({fixture,solid,details,source}) {
+export function boltCrew({fixture,solid,details,source,accents}) {
   for(const side of [-1,1]){
     const x=4.58*side, z=5.88, ry=-side*(pi-.8), c=Math.cos(ry), s=Math.sin(ry)
     const X=(u,v)=>x+u*c+v*s, Z=(u,v)=>z-u*s+v*c
@@ -20,6 +20,10 @@ export function boltCrew({fixture,solid,details,source}) {
       solid('Bolt Crew',X(u,0)-.61,X(u,0)+.61,Z(u,0)-.59,Z(u,0)+.59,0,4.6)
     }
 
+    if(side<0)for(const k of [-1,1]){
+      const v=k*.562
+      accents.push({logo:'bolt',x:X(0,v),y:3.499,z:Z(0,v),ry:ry+(k<0?pi:0),w:1.995,h:.737})
+    }
     details.push(({put,label})=>{
       const piece=(type,u,y,v,w,h,d,col,rx=0,rz=0)=>put(type,X(u,v),y,Z(u,v),w,h,d,col,rx,ry,rz)
       const box=(...args)=>piece('box',...args)
@@ -81,11 +85,6 @@ export function boltCrew({fixture,solid,details,source}) {
         for(const u of [-1.77,1.77])box(u,2.07,0,.085,1.48,1.17,dark)
         ledge(2.8)
         wheel(0,3.486,0,1.529,gold,true)
-        for(const k of [-1,1]){
-          tag('ROLL',0,3.72,.524*k,.816,.303,ink,ivory)
-          tag('BUILD',0,3.44,.524*k,.923,.293,ink,gold)
-          tag('BEYOND',0,3.173,.524*k,.753,.213,ink,ivory)
-        }
         return
       }
       ledge(1.59)

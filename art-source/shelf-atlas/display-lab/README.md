@@ -6,7 +6,9 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours six wall displays. **9** tours fourteen islands. **G** visits all 33 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 18 walls. **9** tours 14 islands. **G** visits all 45 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+
+The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
 | Atlas | Arrangement to compare |
 |---|---|
@@ -17,7 +19,9 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 | 124, 134, 025 | A flying carousel hangs over curved plush shelves. The neighboring rover has its own showcase. Soft Studio has loose samples over kits and a suspended spool. |
 | 047 | Stacked game boxes share an endcap with the tabletop demonstration and two electronic toys on the return. |
 | 002, 016 | Follow the crystal arch around the crawler, then see a locomotive coming out of the mountains above the railway sets. |
-| 030, 133 | Pocket Arcade repeats its screen characters in three sizes. A robot reaches across the figure packs opposite. |
+| 030, 133 | Pocket Arcade repeats its wind-up racer on the marquee and cabinets. A robot reaches across the figure packs opposite. |
+| 060, 079 | Virtual pets step out of a handheld screen. Tiny Titans puts its collectible figures in the bleachers, in the ring and in open trays. |
+| 042, 043, 020 | The Blockhead Bullies climb out of window cartons. Vinyl Vault hangs little casts by header cards. Odd Squad springs out of an open box. |
 | 044, 026 | Otherself Manor puts six rooms between fashion racks. Moss & Moon has a village in the branches and rows of tiny creatures below. |
 | 022, 032, 020 | Try the print bench with its three-color roller, the brass wind-up cabinet and the escaped slime sample. |
 | 016, 042 | Walk under the train or through Brick Gate between racks of matching kits. |
@@ -50,6 +54,8 @@ Open the [low-memory walkthrough](http://127.0.0.1:5199/) or [full-resolution pr
 Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=10&view=oblique) or [plush theater from the cart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=18&view=cart&boxes). Low-memory mode limits photo textures to 512 px and loads three at a time. The preview redraws when you move, resize, switch modes or receive a texture.
 
 ## Verify or change a bay
+
+The packed [figures](scenery/collectibles.glb) work without sibling repositories. To rebuild them, run `node tools/collectibles.mjs` with Node 24 or newer and sibling checkouts of `blockhead-bullies` at `cc7c4ff` and `esper-elfy-save-sparky` at `1dd77aad`. The [Sparky adapter](tools/sparky.mjs) captures the posed mesh before projection and bakes its painted details into vertex colors. [Shardling](floor/shardling.js) is a separate cast from `tools/art/gallery/amethyst_crawler_draw.mjs` at `cd3f11e5`. Store figures are static. Distant views cull the small Sparky toys beyond 16 m while retaining the large displays.
 
 From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, both walk-through arches, the tour, culling, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 

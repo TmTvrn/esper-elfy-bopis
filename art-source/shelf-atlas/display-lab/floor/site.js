@@ -14,7 +14,7 @@ export const stops = [
 ]
 const noop=()=>{}
 export function buildSite(overrides) {
-  const api={box:noop,put:noop,ball:noop,label:noop,art:noop,solid:noop,...overrides}
+  const api={box:noop,put:noop,ball:noop,logo:noop,figure:noop,label:noop,art:noop,solid:noop,...overrides}
   staff(api)
   arrival(api)
   addArcade(api)

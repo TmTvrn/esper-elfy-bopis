@@ -1,15 +1,27 @@
 import { atticWalls } from './attic-walls.js'
 import { stationWalls } from './station-walls.js'
 import { loopWalls } from './loop-walls.js'
+import { workshopWalls } from './workshop-walls.js'
+import { skyWalls } from './sky-walls.js'
+import { bullyWall } from './bullies-wall.js'
+import { gloopWall } from './gloop-wall.js'
+import { bitWall } from './bit-wall.js'
+import { bubbleRetail } from './bubbles-retail.js'
+import { vinylWalls } from './vinyl-walls.js'
+import { motorWall } from './motor-wall.js'
+import { titanWall } from './titans-wall.js'
 import { featureKit } from './feature-kit.js'
 
-export const walls=[...stationWalls,...loopWalls,...atticWalls]
+const bubbleWall={name:'Bubbleform • Tidebauble',key:'tide',ref:35,dept:31,level:0,side:-1,z:20.21,width:8.53,depth:1.12,build:bubbleRetail}
+export const walls=[...stationWalls,...loopWalls,...atticWalls,...workshopWalls,gloopWall,bubbleWall,
+  motorWall,bullyWall,...vinylWalls,bitWall,titanWall,...skyWalls]
+  .sort((a,b)=>a.level-b.level)
 export function buildWalls(ctx) {
   for(const wall of walls){
-    const {level,side,z,width,build}=wall
-    const x=side*(side<0?29.83:29.98),ry=-side*Math.PI/2
-    const kit=featureKit(ctx,{...wall,x,ry})
-    kit.foot(0,.825,width,1.65,level===2?7.38:4.66)
+    const {level,side,width,build,depth=1.65}=wall
+    const x=wall.x ?? side*(side<0?29.83:29.98)
+    const kit=featureKit(ctx,{...wall,x,ry:side?-side*Math.PI/2:Math.PI})
+    kit.foot(0,depth/2,width,depth,level===2?7.38:4.66)
     build(kit)
   }
 }

@@ -1,4 +1,4 @@
-// Pixel bounds in the six alpha sheets. The fourth page starts at the
+// Pixel bounds in the alpha sheets. The fourth page starts at the
 // robot wings. Only the lightning lettering from page 95 is used for Arcade.
 export const sheets = [
   [91, {geode:[17,438],printshop:[450,829],clockshop:[830,1248]}],
@@ -7,4 +7,6 @@ export const sheets = [
   [94, {botwall:[12,410],dollhouse:[411,830]}],
   [95, {arcadewall:[31,440],games:[452,833],hatch:[851,1245]}],
   [96, {bolt:[32,461],bubbles:[468,866],marbles:[886,1251]}],
+  [97, {odd:[46,446],vinyl:[450,838],bit:[840,1246]}],
+  [98, {motor:[86,448],titans:[452,846],noise:[850,1242]}],
 ]

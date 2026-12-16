@@ -114,6 +114,35 @@ function floor(scene,level,bays) {
     ctx.beginPath();ctx.arc(0,0,1.2,0,Math.PI*2);ctx.fillStyle='#ff6851';ctx.fill();ctx.strokeStyle='#ffd568';ctx.lineWidth=.18;ctx.stroke()
     ctx.restore()
   }
+  // Bake a color-matched threshold into the tile texture so customers
+  // can read each department's footprint from the cross aisle.
+  const enamel={
+    motor:['#172345','#ffa20a'],titans:['#152980','#ffdc23'],
+    tide:['#11688b','#e9abff'],odd:['#4c226b','#c8f70c'],vinyl:['#055252','#ffca44'],bit:['#282166','#f77ba8'],
+    geode:['#482978','#8be7e1'],summit:['#154542','#ffe3a2'],slime:['#491c58','#ade62d'],
+    printshop:['#173564','#ff6385'],clockshop:['#632443','#ffce84'],bullies:['#172e90','#ffbf13'],
+    arcadewall:['#2c196b','#ff6fc0'],botwall:['#a22a38','#ffd162'],patchwork:['#ab445a','#ffd2a5'],
+    moonport:['#105964','#ffc999'],dollhouse:['#8b3464','#ffd4bc'],village:['#18504a','#ffc631']
+  }
+  for(const w of walls)if(w.level===level){
+    const [base,edge]=enamel[w.key]
+    ctx.save()
+    ctx.translate(w.side?w.side*29.84:w.x,w.z)
+    ctx.rotate(w.side?w.side*Math.PI/2:Math.PI)
+    const left=-w.width/2
+    ctx.fillStyle=base
+    ctx.beginPath();ctx.roundRect(left,0,w.width,2.63,.49);ctx.fill()
+    ctx.strokeStyle=edge;ctx.lineWidth=.069
+    ctx.beginPath();ctx.roundRect(left+.12,.14,w.width-.24,2.35,.379);ctx.stroke()
+    ctx.fillStyle=edge
+    for(let j=-7;j<=7;j++){
+      ctx.save();ctx.translate(j*w.width/16,2.211);ctx.rotate(Math.PI/4)
+      const size=j%2?.101:.184
+      ctx.fillRect(-size/2,-size/2,size,size)
+      ctx.restore()
+    }
+    ctx.restore()
+  }
   function shade(x,z,w,h,opacity) {
     ctx.save();ctx.translate(x,z);ctx.scale(w,h)
     const grad=ctx.createRadialGradient(0,0,.23,0,0,1)
@@ -127,7 +156,7 @@ function floor(scene,level,bays) {
     shade(ollo.x,ollo.z,1.45,1.21,.68)
   }
   for(const k of [-1,1])shade((level===0?5.3:4.9)*k,level===0?32.45:31.45,3.1,2.86,.71)
-  if(!level) for(const x of [-25.65,25.74]) shade(x,20.15,2.8,2.82,.75)
+  if(!level) for(const x of [-24.04,25.74]) shade(x,20.15,2.8,2.82,.75)
   if(level===2) {
     shade(25.1,21,2.5,2.65,.69)
     shade(9.26,32.66,2.45,1.61,.73)
@@ -137,7 +166,10 @@ function floor(scene,level,bays) {
       for(const sign of [-1,1]) shade(p.x+sign*1.36,p.z,1.04,1.82,.73)
     }else shade(p.x,p.z,2.57,1.81,.77)
   }
-  for(const wall of walls) if(wall.level===level) shade(28.94*wall.side,wall.z,2.06,wall.width*.72,.73)
+  for(const wall of walls)if(wall.level===level){
+    if(wall.side)shade(28.94*wall.side,wall.z,2.06,wall.width*.72,.73)
+    else shade(wall.x,44.82,wall.width*.69,1.98,.71)
+  }
   for (const b of bays.filter(b=>b.level===level)) shade(b.x,b.z,b.ry%Math.PI?3:5,b.ry%Math.PI?5:3,.55)
   for(const x of [-10.8,10.8]) for(const z of [6,12.6,19.4,26]) shade(x,z,2.05,2.05,.5)
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4

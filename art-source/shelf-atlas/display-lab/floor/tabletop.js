@@ -3,7 +3,7 @@
 import { STEP } from './levels.js'
 const navy='#171e48', red='#d5334d', mint='#55e8ca', milk='#ffedc9', honey='#ffbf38'
 const colors=[red,'#267cc8',honey,'#38ae92',milk,'#ff9cb8','#60409a']
-export function addTabletop({solid,box,put,art,label}) {
+export function addTabletop({solid,box,put,art,label,logo}) {
   const y=2*STEP, x=9.26, z=32.66, pi=Math.PI
   solid('Game Night',x-1.58,x+1.58,z-.91,z+.91,y,y+3.82)
   box(x,y+.129,z,3.16,.25,1.82,navy)
@@ -22,7 +22,7 @@ export function addTabletop({solid,box,put,art,label}) {
       }
       if(row%2===0)box(x+.56,yy+.205,z,2.04,.024,1.71,navy)
     }
-    label('GAME  NIGHT',x+.55,y+3.51,z+.87*side,rot,2,.448,navy,honey)
+    logo('games',x+.55,y+3.526,z+.917*side,rot,2.17,.664)
     for(const j of [0,1]){
       const yy=y+.583+j*.639
       box(x-1,yy,z+side*.378,1.024,.63,.745,red)

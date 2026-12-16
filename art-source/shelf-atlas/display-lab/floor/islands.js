@@ -142,7 +142,7 @@ function viaduct({rack,hero,box,put,ball,banner}){
   for(let i=0;i<5;i++)ball(-.45-i*.4,4.68+i*.224,-.21,.33+i*.101,paper)
 }
 
-function press({rack,hero,box,disk,banner,bead,label,ball}){
+function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
   const inks=[cherry,gold,blue]
   const h=rack(-.87,0,1.75,1.65,4,.53,inventory(22,1,2,3,4),blue,gold)
   hero(-.88,h,0,2.31,.15)
@@ -151,9 +151,11 @@ function press({rack,hero,box,disk,banner,bead,label,ball}){
   for(let j=0;j<3;j++){
     const u=.346+j*.51
     box(u,y+.074,.22,.34,.018,.96,inks[j])
-    disk(u,y+.174,.53,.259,.164,.259,wood)
-    disk(u,y+.312,.53,.115,.122,.115,wood)
-    disk(u,y+.393,.53,.204,.056,.204,inks[j])
+    if(j===1){
+      disk(u,y+.174,.53,.259,.164,.259,wood)
+      disk(u,y+.312,.53,.115,.122,.115,wood)
+      disk(u,y+.393,.53,.204,.056,.204,inks[j])
+    }else figure('gloaming_daub',u,y+.083,.531,.396,(1-j)*.18)
     disk(u,3.449,.153,.48,.507,.48,inks[j],0,0,half)
     for(let k=0;k<3;k++){
       const x=u+(k-1)*.142, drip=.13+.066*((k+j*2)%3)
@@ -180,9 +182,12 @@ function press({rack,hero,box,disk,banner,bead,label,ball}){
   disk(1.714,3.183,.162,.056,.57,.056,ink)
   disk(1.714,2.784,.163,.136,.39,.136,cherry)
   box(.861,2.821,.131,1.561,1.169,.097,paper)
-  label('MAKE A',.861,2.959,.193,0,1.207,.188,paper,ink)
-  label('BIGGER WORLD!',.861,2.737,.193,0,1.489,.239,paper,cherry)
-  banner('INK  PARADE',.861,2.405,.219,1.576,.274,blue,paper)
+  label('MAKE A BIGGER WORLD!',.861,2.906,.193,0,1.498,.214,paper,ink)
+  logo('printshop',.861,2.507,.221,1.808,.568)
+  logo('printshop',.861,2.668,.058,1.485,.518,pi)
+  // The toy standing on the roller repeats the two brush stamps below.
+  disk(.932,3.688,.153,.522,.081,.522,plum)
+  figure('gloaming_daub',.932,3.728,.153,1.281,-.17)
 }
 
 function tread({rack,box,disk,hero,banner}){
@@ -241,11 +246,15 @@ function airfield({rack,hero,box,put,disk,ball,banner}){
   banner('SKYPOST',-1.462,2.758,.115,.961,.28,ink)
 }
 
-function lab({rack,hero,box,disk,bead,ball,banner}){
+function lab({rack,hero,disk,bead,ball,figure,logo}){
   const ids=inventory(20,1,2,3,4,5)
   rack(-1.214,0,1.08,1.888,4,.522,ids,ink,leaf,2)
   const h=rack(.535,.023,2.41,2.24,2,.514,ids,'#482a69',leaf,4)
-  hero(.913,h,-.066,1.635,-.312)
+  hero(1.011,h,-.106,1.513,-.182)
+  // A jelly released from its mould beside the original experiment kit.
+  disk(-.166,h+.036,-.111,.923,.071,.923,plum)
+  disk(-.166,h+.089,-.111,.854,.034,.854,mint)
+  figure('jellykeep',-.166,h+.106,-.111,.927,.057)
   disk(-1.215,2.96,0,1.096,1.37,1.096,leaf)
   bead(-1.21,3.565,0,1.12,1.11,1.11,leaf)
   for(const k of [-1,1]){
@@ -265,9 +274,15 @@ function lab({rack,hero,box,disk,bead,ball,banner}){
   }
   disk(-1.215,2.302,0,1.186,.152,1.186,plum)
   for(let i=0;i<5;i++)bead(-1.65+i*.2,2.285,.526,.18,.35+.199*(i%3),.198,leaf)
-  banner('GLOOP LAB',-1.19,2.914,.58,1.176,.35,ink,mint)
+  logo('slime',-1.215,2.812,.612,1.598,.567)
+  logo('slime',-1.215,2.812,-.612,1.598,.567,pi)
   for(let j=0;j<2;j++)for(let i=0;i<4;i++){
     const x=-.501+i*.347,v=.857-j*.26
+    if(!j && (i===0 || i===3)){
+      disk(x,h+.032,v,.313,.064,.313,plum)
+      figure('jellykeep',x,h+.064,v,.29,i===0 ? .132 : -.146)
+      continue
+    }
     disk(x,h+.12,v,.224,.244,.224,pop[(j+i)%6])
     disk(x,h+.256,v,.249,.044,.249,paper)
   }
@@ -341,15 +356,23 @@ function gate({rack,hero,box,disk,banner}){
   hero(.28,2.671,-.04,2.106)
 }
 
-function clockmaker({rack,hero,box,disk,bead,banner,ball}){
+function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){
   const ids=inventory(32,2,3,4,5,6,7)
   const h=rack(-.934,-.378,1.718,1.488,2,.608,ids,berry,gold)
   rack(.872,-.505,1.873,1.33,4,.603,ids,wood,gold)
   hero(-.931,h,-.447,1.702,.149)
   const y=rack(.038,.742,3.493,.778,2,.354,inventory(32,7,8,9),wood,gold,6)
-  for(let i=0;i<6;i++){
-    const u=(i-2.5)*.552
+  // The brass podium steps up from the little wind-up parade.
+  disk(1.079,y+.069,.727,1.178,.137,.762,wood)
+  disk(1.079,y+.154,.727,1.211,.041,.793,gold)
+  figure('windup_envoy',1.079,y+.175,.727,1.139,.44)
+  for(let i=0;i<4;i++){
+    const u=-1.431+i*.54
     disk(u,y+.042,.748,.482,.075,.467,ink)
+    if(i%2){
+      figure('windup_envoy',u,y+.08,.748,.458,.119)
+      continue
+    }
     bead(u,y+.24,.748,.36,.385,.34,pop[i])
     for(const k of [-1,1])disk(u+.079*k,y+.511,.75,.159,.031,.159,gold,half)
     disk(u,y+.423,.75,.042,.144,.042,gold)
@@ -373,7 +396,8 @@ function clockmaker({rack,hero,box,disk,bead,banner,ball}){
     }
   }
   box(.929,2.946,-.57,1.856,.652,.76,berry)
-  banner('WINDWONDER',.929,2.963,-.144,1.859,.524,berry)
+  logo('clockshop',.929,2.96,-.166,2.05,.653)
+  logo('clockshop',.929,2.96,-.972,2.05,.653,pi)
   disk(.91,3.588,-.483,.18,.79,.18,gold)
   for(const k of [-1,1]) {
     disk(.91+.327*k,3.968,-.48,.818,.171,.818,gold,half)
@@ -449,7 +473,7 @@ function story({rack,hero,box,disk,bead,ball,banner}){
   ball(1.337,r+1.648,-.177,.297,paper)
 }
 
-function orchard({rack,hero,put,disk,bead,ball,box,banner}){
+function orchard({rack,hero,logo,put,disk,bead,ball,box}){
   const ids=inventory(14,1,2,3,4,5,6,7)
   const h=rack(-.727,-.141,2.025,1.993,2,.482,ids,'#402349',gold,4)
   hero(-.726,h,-.064,2.541,.217)
@@ -471,5 +495,6 @@ function orchard({rack,hero,put,disk,bead,ball,box,banner}){
     bead(u,shelf+.342,1.022,.354,.584,.395,[mint,pink,gold][i])
     ball(u-.059,shelf+.46,1.162,.055,paper)
   }
-  banner('HATCHWOOD',1.042,3.14,.385,1.59,.378,wood)
+  logo('hatch',1.042,3.215,.403,1.776,.534)
+  logo('hatch',1.042,3.215,-.894,1.776,.534,pi)
 }

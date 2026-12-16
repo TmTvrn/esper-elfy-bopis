@@ -1,0 +1,43 @@
+# Toy signs and figures
+
+Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads eight [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
+
+Start the [local walkthrough](../../README.md) to use the camera links. **8** cycles through the walls. The figures come from Save Sparky and Blockhead Bullies. Some box fronts are temporary research photos.
+
+## 01 · The Station
+
+| Sign | Prompt | In the store |
+|---|---|---|
+| [<img src="deep-glow.webp" width="185" alt="Deep Glow">](deep-glow.webp) | [Deep Glow](deep-glow.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=geode) · Shardling and two smaller geode crawlers |
+| [<img src="summit-line.webp" width="185" alt="Summit Line">](summit-line.webp) | [Summit Line](summit-line.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=summit) · Mountain railway and cable cars |
+| [<img src="ink-parade.webp" width="185" alt="Ink Parade">](ink-parade.webp) | [Ink Parade](ink-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=printshop) · Gloaming Daub on the [print island](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-crayons) |
+| [<img src="gloop-lab.webp" width="185" alt="Gloop Lab">](gloop-lab.webp) | [Gloop Lab](gloop-lab.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=slime) · Jellykeep at the [mixing bench](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-gloop) |
+| [<img src="bubbleform.webp" width="185" alt="Bubbleform">](bubbleform.webp) | [Bubbleform](bubbleform.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=tide) · Tidebauble and five open boxes behind the [wand bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bubbles) |
+| [<img src="motor-pool.webp" width="185" alt="Motor Pool">](motor-pool.webp) | [Motor Pool](motor-pool.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=motor) · Busling, Rollergeist and numbered garages |
+| [<img src="bolt-crew.webp" width="185" alt="Bolt Crew">](bolt-crew.webp) | [Bolt Crew](bolt-crew.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=wheel) · Tire bar and [crane sets](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=crane) |
+| [<img src="loopworks.webp" width="185" alt="Loopworks">](loopworks.webp) | [Loopworks](loopworks.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=marbles) · Marble run and two scoop bins |
+| [<img src="noise-parade.webp" width="185" alt="Noise Parade">](noise-parade.webp) | [Noise Parade](noise-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=synth) · Scoreblaze and the [pocket orchestra](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=orchestra) |
+
+## 02 · The Loop
+
+| Sign | Prompt | In the store |
+|---|---|---|
+| [<img src="pocket-arcade.webp" width="185" alt="Pocket Arcade">](pocket-arcade.webp) | [Pocket Arcade](pocket-arcade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=arcadewall) · Lightning lettering and one-eyed wind-up racer |
+| [<img src="robot-commander.webp" width="185" alt="Robot Commander">](robot-commander.webp) | [Robot Commander](robot-commander.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=botwall) · Giant robot and carded figures |
+| [<img src="windwonder.webp" width="185" alt="Windwonder">](windwonder.webp) | [Windwonder](windwonder.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=clockshop) · Windup Envoy on the [clockwork island](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-windup) |
+| [<img src="blockhead-bullies.webp" width="185" alt="Blockhead Bullies">](blockhead-bullies.webp) | [Blockhead Bullies](blockhead-bullies.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bullies) · All eight Bullies in open cartons and a loose sample set |
+| [<img src="vinyl-vault.webp" width="185" alt="Vinyl Vault">](vinyl-vault.webp) | [Vinyl Vault](vinyl-vault.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=vinyl) · Chalkfiend, Twinsprout and hanging packs |
+| [<img src="odd-squad.webp" width="185" alt="Odd Squad">](odd-squad.webp) | [Odd Squad](odd-squad.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=odd) · Thumbsquish, Boggleflop and Springjeer |
+| [<img src="bit-parade.webp" width="185" alt="Bit Parade">](bit-parade.webp) | [Bit Parade](bit-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bit) · Neon Box, Twitchbit and six pocket pets |
+| [<img src="tiny-titans.webp" width="185" alt="Tiny Titans">](tiny-titans.webp) | [Tiny Titans](tiny-titans.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=titans) · Globbo Prime and Voltkin in the ring and stands |
+
+## 03 · The Attic
+
+| Sign | Prompt | In the store |
+|---|---|---|
+| [<img src="otherself.webp" width="185" alt="Otherself">](otherself.webp) | [Otherself](otherself.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=dollhouse) · Six-room dollhouse, car and fashion rail |
+| [<img src="moss-and-moon.webp" width="185" alt="Moss & Moon">](moss-and-moon.webp) | [Moss & Moon](moss-and-moon.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=village) · Tree village and miniature residents |
+| [<img src="moon-buddies.webp" width="185" alt="Moon Buddies">](moon-buddies.webp) | [Moon Buddies](moon-buddies.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=moonport) · Orbitot on the launch deck |
+| [<img src="soft-studio.webp" width="185" alt="Soft Studio">](soft-studio.webp) | [Soft Studio](soft-studio.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=patchwork) · Patchgrowl on the sewing table |
+| [<img src="hatchwood.webp" width="185" alt="Hatchwood">](hatchwood.webp) | [Hatchwood](hatchwood.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-hatch) · Orchard dragon and eggs |
+| [<img src="game-night.webp" width="185" alt="Game Night">](game-night.webp) | [Game Night](game-night.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=games) · Stacked board games and a tabletop demonstration |
