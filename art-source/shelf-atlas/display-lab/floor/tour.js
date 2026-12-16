@@ -6,18 +6,22 @@ import { exhibits } from './islands.js'
 
 const wallTour=walls.map(w=>{
   if(!w.side){
-    const z=({patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,vinyl:40.16,odd:40.18})[w.key]
-    const x=({vinyl:3.33,odd:-3.31})[w.key]??w.x
+    const z=({patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,
+      vinyl:40.16,odd:40.18,invent:40.94,puzzle:40.14,circus:40.1})[w.key]
+    const x=({vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
     return [w.key,w.name,w.ref,w.level,x,z,w.x,45.19,w.level===2?3.02:2.23]
   }
   const [x,z,target=w.z]=({geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.45,24.35,20.86],
+    abyss:[-23.11,39.28],oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
     bit:[-24.21,4.05],motor:[24.21,4.06],titans:[23.47,40.19]})[w.key]
     ||[w.side*(w.level===2?21.96:22.7),w.z]
   return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,target,w.level===2?3.25:2.36]
 })
 const islandTour=exhibits.map(e=>{
-  const [x,z]=({rail:[6.25,6.23],crayons:[-5.97,7.81],hatch:[12.65,14.17],bookhouse:[16.45,5.97]})[e.name]||[e.x*.94,e.z-5.3]
-  return ['island-'+e.name,e.title,e.ref,e.level,x,z,e.x,e.z,e.name==='hatch'?2.68:2.07]
+  const [x,z,h=2.07]=({rail:[6.25,6.23],crayons:[-5.97,7.81],hatch:[12.65,14.17,2.68],
+    drums:[-16.38,5.16,2.23],bookhouse:[13.08,4.88,2.83],compact:[-13.3,4.18,2.46],
+    skycity:[13.62,14.42,2.39]})[e.name]||[e.x*.94,e.z-5.3]
+  return ['island-'+e.name,e.title,e.ref,e.level,x,z,e.x,e.z,h]
 })
 
 export const tour=[
@@ -33,7 +37,7 @@ export const tour=[
   ['plush','Moon Buddies',124,2,-2.53,26.57,-4.88,31.45,2.3],
   ['starline','Starline',134,2,2.53,26.57,4.88,31.45,2.3],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
-  ['studio','Soft Studio',25,2,19.35,20.79,25.1,20.97,2.73],
+  ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,2.73],
   ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),

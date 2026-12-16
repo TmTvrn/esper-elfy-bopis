@@ -29,7 +29,7 @@ export async function addCollectibles(scene,accents,track,paint){
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
 
   async function figures(){
-    const file=new URL('../scenery/collectibles.glb',import.meta.url)
+    const file=new URL('../scenery/collectibles.glb?v=3',import.meta.url)
     const {scene:toys}=await new GLTFLoader().loadAsync(file.href)
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
@@ -61,7 +61,13 @@ export async function addCollectibles(scene,accents,track,paint){
     for(const [name,[top,bottom]] of Object.entries(regions)){
       const plane=new PlaneGeometry(),uv=plane.attributes.uv
       for(let i=0;i<uv.count;i++)uv.setY(i,1-(uv.getY(i)?top:bottom)/height)
-      batch(name,plane,ink,accents.filter(p=>p.logo===name),width/(bottom-top))
+      // A brand can span a wall and a distant island. Cull the two
+      // fixtures separately while sharing their geometry and material.
+      const signs=accents.filter(p=>p.logo===name)
+      if(!signs.length)throw Error('Unused sign '+name)
+      for(const group of Map.groupBy(signs,p=>p.display).values()){
+        batch(name,plane,ink,group,width/(bottom-top))
+      }
     }
     paint?.()
   }

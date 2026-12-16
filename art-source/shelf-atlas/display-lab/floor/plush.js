@@ -205,7 +205,7 @@ function roverCarton(put,x,y,z,a) {
 // Atlas 025. Face the craft kits west towards Plush Theater and use the
 // reverse side for the two matching rows of Patchwork Pals cartons.
 function softStudio({put,box,ball,solid,label,art}) {
-  const x=25.16,z=21.19, berry='#aa3555', peach='#ffa29d', wood='#d27a49'
+  const x=22.68,z=21.98, berry='#aa3555', peach='#ffa29d', wood='#d27a49'
   const yarn=[ocean,mint,gold,'#ff8051',rose,'#9c60d6','#eb4c7a',cherry]
   solid('Soft Studio',x-1.07,x+1.07,z-.99,z+.99,floor,floor+2.94)
   box(x,floor+.848,z,1.52,1.59,1.87,berry)

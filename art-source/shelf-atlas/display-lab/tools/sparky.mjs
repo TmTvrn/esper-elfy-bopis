@@ -7,23 +7,28 @@ import { LIVE_MODELS } from '../../../../../esper-elfy-save-sparky/web/src/rende
 const base = new URL('../../../../../esper-elfy-save-sparky/', import.meta.url)
 const scene = new URL('tools/art/kit3d/scene.mjs', base).href
 const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
+const chest = new URL('tools/art/gallery/maw_chest_draw.mjs', base).href
 const hook = registerHooks({
   load(url, ctx, next) {
     const result = next(url, ctx)
-    if (url !== scene && url !== tubes) return result
+    if (url !== scene && url !== tubes && url !== chest) return result
     const [needle, insert] = url === scene
       ? ['const normalAt =', 'pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, fixedTone, GL});']
+      : url === chest
+      ? ['return S.mesh({', 'pieces.push({R:pos.map(p=>after(rotY(p,yaw))),rest,M:{faces},paint,toneOf,RAMPS});']
       : ['return S.mesh({', 'pieces.push({R:pos.map(place), rest, M:{faces}, flip, face, pixel, RAMPS:ramps});']
     const source = Buffer.from(result.source).toString()
     if (!source.includes(needle)) throw Error('Sparky renderer changed: ' + url)
     return {...result, source: 'export const pieces=[];\n' + source.replace(needle, insert + needle)}
   }
 })
-const [kit, neon] = await Promise.all([import(scene), import(tubes)]).finally(() => hook.deregister())
+const [kit, neon, maw] = await Promise.all([import(scene), import(tubes), import(chest)]).finally(() => hook.deregister())
 
 // Undo the Gallery camera offsets in each model's own angle units.
 const front = {jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
-  scoreblaze:-25, globbo_prime:-22, voltkin:-28}
+  scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
+  pipkin_wisp:-.32, goggle_strider:-.57, porthole_golem:-.52, sporelight_drifter:-.34,
+  stumbleshanks:-26, snickerling:-.26}
 const diff = (a,b) => a.map((x,i) => x-b[i])
 const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x]
@@ -40,6 +45,14 @@ const printSizes={
   jellykeep:{0:1.5,1:1.5,25:1.6}, twinsprout:{85:1,110:1}, boggleflop:{3:3,5:2,6:2},
   gloaming_daub:{0:1}, rollergeist:{0:1.5,2:1.2,5:1.2}, globbo_prime:{0:1.5,23:1.5,26:1.5},
   voltkin:{0:.9,10:2,19:2},
+  patinaut:{63:1,65:1}, porthole_golem:{11:.8,16:1,20:1}, keybrat:{37:1.2},
+  maw_chest:{0:3,42:1.45,43:1.45},
+  lanterngrin:{0:1.5}, pipkin_wisp:{0:1}, goggle_strider:{29:.6,31:.6},
+  gauge_boiler:{2:1}, chromadrift:{0:1.4,1:1.4,2:2},
+  mendmoss:{0:2,2:2,3:2,4:2,7:1.5}, lustre_wane:{0:1.8,12:2},
+  sporelight_drifter:{5:2.5,6:2,8:2,9:1.6,10:1.5,11:1.5,12:1.5,13:1.5},
+  stumbleshanks:{0:1.6,1:.85,2:.85,3:1.2,18:2,20:2},
+  snickerling:{0:1,1:1.55,2:1.55,3:2,4:1.7}, clown_stack:{50:1,56:1},
   twitchbit:{0:1.5,18:3,19:3}, patchgrowl:{0:2,1:1.3},
   springjeer:{3:2,5:1.4}, chalkfiend:{0:1.45}, thumbsquish:{0:1.6},
 }
@@ -60,11 +73,18 @@ function artwork(p,q,r,a,b,c,size,paint,emit){
 
 // Round parts share kit3d's ring layout. Collapse alternate spokes on dense
 // lathes and tubing. The same reindex reaches end caps and leaves poles alone.
-function spokes({M,R,pixel}, size) {
+function spokes({M,R,pixel,boiler,diver,cowl,duo}, size) {
   const ring=M.faces[0]?.v??M.faces[0]
   if(!ring || ring.length!==4 || ring[0]!==0 || ring[1]!==1 || ring[2]!==ring[3]+1)return
   const n=ring[3], end=R.length-R.length%n
-  if(n%2 || (size && M.faces.length<700) || (n<14 && !(n>=6 && (pixel || M.faces.length>300))))return
+  if(cowl)return
+  if(diver && n===6 && R.length===30)return i=>(i>=6&&i<12 || i>=18&&i<24)?i-6:i
+  if(duo && !size && !(n%2) && n>=8)return i=>i-i%2
+  if(boiler && R.length%n===0 && (n<=8&&M.faces.length>100 || n===40&&M.faces.length>800)){
+    const rows=R.length/n
+    return i=>i-i%2-(Math.floor(i/n)%2 && Math.floor(i/n)<rows-1?n:0)
+  }
+  if(n%2 || (size && M.faces.length<700) || (n<(boiler||diver?10:14) && !(n>=6 && (pixel || M.faces.length>300))))return
   return i=>i<end?i-i%2:i
 }
 
@@ -139,6 +159,15 @@ function scorePanel({T,rest,paint,RAMPS}, face, i, out){
 
 function cast(part, out, size, panel) {
   const {R,rest,mid,M,N,T,RAMPS,GL,mo,paint,level,gloss} = part
+  if(part.toneOf){
+    part.mid=[0,1,2].map(j=>R.reduce((s,p)=>s+p[j],0)/R.length)
+    part.face=(a,b,c,pts)=>unit(cross(diff(pts[b],pts[a]),diff(pts[c],pts[a])))
+    part.pixel=(x,f,n)=>{
+      const [m,shift=0,fixed]=paint(x,part.face(f[0],f[1],f[2],rest))
+      const tone=fixed??Math.max(1,Math.min(5,part.toneOf(n)+shift))
+      return [m,tone,0,tone]
+    }
+  }
   const collapse=spokes(part,size)
   for (const face of hulls(part)) {
     if(panel!=null)scorePanel(part,face,panel,out)
@@ -169,11 +198,36 @@ function cast(part, out, size, panel) {
         out.position.push(...u,...(flip?w:v),...(flip?v:w))
         out.color.push(...color,...color,...color)
         out.alpha.push(opacity,opacity,opacity)
+        if(part.cowl){
+          out.position.push(...u,...(flip?v:w),...(flip?w:v))
+          out.color.push(...color,...color,...color)
+          out.alpha.push(1,1,1)
+        }
       }
-      const ink=panel!=null ? [0,0] : size&&normal[2]>.3 ? artwork(p,q,r,rest[a],rest[b],rest[c],size,sample,emit) : sample(at)
+      const ink=panel!=null ? [0,0] : size&&(normal[2]>.3||part.cowl) ? artwork(p,q,r,rest[a],rest[b],rest[c],size,sample,emit) : sample(at)
       if(ink)emit(p,q,r,ink)
     }
   }
+}
+
+// Sparky draws the dial as a sprite overlay. Carry its ticks and needle
+// into model space just above the brass face, using that part's pose.
+function gauge({T,RAMPS},needle,out){
+  const color=RAMPS[5][0].map(c=>linear(c/255))
+  function stripe(x,y,angle,len,r){
+    const a=angle*Math.PI/180, c=Math.cos(a), s=Math.sin(a)
+    const row=[[0,-r],[len,-r],[len,r],[0,r]].map(([u,v])=>T.point([x+u*c-v*s,y+u*s+v*c,.16]))
+    for(const k of [0,1,2,0,2,3]){
+      out.position.push(...row[k])
+      out.color.push(...color)
+      out.alpha.push(1)
+    }
+  }
+  for(let i=0;i<=8;i++){
+    const a=160-i*17.5
+    stripe(9.6*Math.cos(a*Math.PI/180),9.6*Math.sin(a*Math.PI/180),a,2.6,.46)
+  }
+  stripe(0,-6.96,160-140*(needle??.8),10.8,.65)
 }
 
 export async function sparky(name){
@@ -184,9 +238,16 @@ export async function sparky(name){
   const out={position:[],color:[],alpha:[]}
   try{
     LIVE.frame(pose)
-    for(const [i,part] of [...kit.pieces,...neon.pieces].entries())cast(part,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
+    for(const [i,part] of [...kit.pieces,...neon.pieces,...maw.pieces].entries()){
+      part.boiler=name==='gauge_boiler'
+      part.diver=name==='patinaut'
+      part.cowl=name==='sporelight_drifter'&&i<9
+      part.duo=name==='clown_stack'
+      cast(part,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
+      if(part.boiler&&i===2)gauge(part,pose.needle,out)
+    }
   } finally {
-    kit.pieces.length=neon.pieces.length=0
+    kit.pieces.length=neon.pieces.length=maw.pieces.length=0
   }
   if(!out.position.length) throw Error('Missing Sparky mesh: '+name)
   if(out.alpha.every(a=>a===1)) delete out.alpha

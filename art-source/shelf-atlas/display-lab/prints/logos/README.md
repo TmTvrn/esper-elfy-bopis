@@ -1,6 +1,6 @@
 # Toy signs and figures
 
-Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads eight [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
+Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads eleven [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
 
 Start the [local walkthrough](../../README.md) to use the camera links. **8** cycles through the walls. The figures come from Save Sparky and Blockhead Bullies. Some box fronts are temporary research photos.
 
@@ -17,6 +17,9 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="bolt-crew.webp" width="185" alt="Bolt Crew">](bolt-crew.webp) | [Bolt Crew](bolt-crew.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=wheel) · Tire bar and [crane sets](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=crane) |
 | [<img src="loopworks.webp" width="185" alt="Loopworks">](loopworks.webp) | [Loopworks](loopworks.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=marbles) · Marble run and two scoop bins |
 | [<img src="noise-parade.webp" width="185" alt="Noise Parade">](noise-parade.webp) | [Noise Parade](noise-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=synth) · Scoreblaze and the [pocket orchestra](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=orchestra) |
+| [<img src="little-inventors.webp" width="185" alt="Little Inventors">](little-inventors.webp) | [Little Inventors](little-inventors.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=invent) · Goggle Strider crane, Gauge Boiler and blister packs |
+| [<img src="cozy-construct.webp" width="185" alt="Cozy Construct">](cozy-construct.webp) | [Cozy Construct](cozy-construct.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-drums) · Pillow fort kits and loose plush samples |
+| [<img src="skypost.webp" width="185" alt="Skypost">](skypost.webp) | [Skypost](skypost.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-skycity) · Chromadrift over the miniature airfield |
 
 ## 02 · The Loop
 
@@ -30,6 +33,7 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="odd-squad.webp" width="185" alt="Odd Squad">](odd-squad.webp) | [Odd Squad](odd-squad.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=odd) · Thumbsquish, Boggleflop and Springjeer |
 | [<img src="bit-parade.webp" width="185" alt="Bit Parade">](bit-parade.webp) | [Bit Parade](bit-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bit) · Neon Box, Twitchbit and six pocket pets |
 | [<img src="tiny-titans.webp" width="185" alt="Tiny Titans">](tiny-titans.webp) | [Tiny Titans](tiny-titans.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=titans) · Globbo Prime and Voltkin in the ring and stands |
+| [<img src="abyss-club.webp" width="185" alt="Abyss Club">](abyss-club.webp) | [Abyss Club](abyss-club.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=abyss) · Patinaut in a submarine and Porthole Golem on the reef |
 
 ## 03 · The Attic
 
@@ -41,3 +45,8 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="soft-studio.webp" width="185" alt="Soft Studio">](soft-studio.webp) | [Soft Studio](soft-studio.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=patchwork) · Patchgrowl on the sewing table |
 | [<img src="hatchwood.webp" width="185" alt="Hatchwood">](hatchwood.webp) | [Hatchwood](hatchwood.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-hatch) · Orchard dragon and eggs |
 | [<img src="game-night.webp" width="185" alt="Game Night">](game-night.webp) | [Game Night](game-night.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=games) · Stacked board games and a tabletop demonstration |
+| [<img src="oddle.webp" width="185" alt="Oddle">](oddle.webp) | [Oddle](oddle.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=oddle) · Lustre Wane hatches beside Mendmoss in the pillow fort |
+| [<img src="afterlight.webp" width="185" alt="Afterlight">](afterlight.webp) | [Afterlight](afterlight.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=theater) · Lanterngrin and Pipkin Wisp on stage, plus Sporelight Drifter at the [storybook island](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-bookhouse) |
+| [<img src="puzzle-palace.webp" width="185" alt="Puzzle Palace">](puzzle-palace.webp) | [Puzzle Palace](puzzle-palace.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=puzzle) · Keybrat, Maw Chest and a house of cards |
+| [<img src="pocket-circus.webp" width="185" alt="Pocket Circus">](pocket-circus.webp) | [Pocket Circus](pocket-circus.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=circus) · Stumbleshanks on a high wire, Clown Stack on a ball and Snickerling on a spring |
+| [<img src="dress-circle.webp" width="185" alt="Dress Circle">](dress-circle.webp) | [Dress Circle](dress-circle.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-compact) · Dress-up sets around the compact mirror |

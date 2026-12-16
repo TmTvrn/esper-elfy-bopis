@@ -208,42 +208,102 @@ function tread({rack,box,disk,hero,banner}){
   for(const u of [-.13,1.51])box(u,2.4,-.838,.061,1.02,.061,gold)
 }
 
-function pillow({rack,hero,box,bead,disk,ball,banner}){
+// A cut-out crest can be read from either approach. A broad stand can
+// carry the two decals on opposite faces with the same local centre.
+function crest(logo,key,x,y,z,r,w,h){
+  logo(key,x,y,z+r,w,h)
+  logo(key,x,y,z-r,w,h,pi)
+}
+
+function pillow({rack,hero,box,bead,disk,ball,logo}){
   const ids=inventory(40,4,5,6,7)
   const h=rack(.665,-.196,2.18,2.35,1,.575,ids,plum,pink,3)
   hero(.625,h,-.26,2.18,-.27)
-  rack(-1.065,.22,1.26,1.38,4,.53,ids,'#166272',mint,2)
-  for(let i=0;i<4;i++) {
-    const x=-1.36+i%2*.59,z=.515-(i>>1)*.61
-    bead(x,2.53,z,.575,.54,.6,pop[i])
-    for(const k of [-1,1])ball(x+k*.104,2.596,z+.268,.076,ink)
-    bead(x,2.786,z,.123,.283,.121,pop[i+1],0,0,i%2?-.48:.48)
+  const tower=-1.065
+  const y=rack(tower,.22,1.26,1.38,4,.53,ids,'#166272',mint,2)
+  // 040's quilted crawl tube doubles as a nest. Point each pair of soft
+  // toys toward its own opening, with the big version asleep on the roof.
+  for(let i=0;i<=10;i++){
+    const a=pi*i/10,x=tower+Math.cos(a)*.592,v=y+.201+Math.sin(a)*.552
+    disk(x,v,.205,.272,1.428,.272,i%2?sky:mint,half)
+    for(const k of [-1,1])ball(x,v,.205+k*.716,.24,paper)
   }
-  disk(-1.49,3.16,-.323,.046,1.674,.046,gold)
-  banner('COZY CONSTRUCT',-.732,3.647,-.293,1.94,.433,berry)
-  for(let k=0;k<4;k++)box(-.204+k*.48,h+.083,.87,.48,.163,.237,pop[k])
+  for(const k of [-1,1])for(const t of [-1,1]){
+    const x=tower+k*.236,z=.22+t*.391,c=k>0?pink:gold
+    bead(x,y+.22,z,.472,.455,.486,c)
+    for(const j of [-1,1])ball(x+j*.08,y+.244,z+t*.219,.062,ink)
+    bead(x,y+.433,z,.127,.195,.136,leaf,0,0,k*.58)
+  }
+  bead(tower,3.537,.202,1.378,1.081,1.251,leaf)
+  for(const k of [-1,1]){
+    bead(tower+k*.429,3.188,.658,.43,.382,.53,mint)
+    bead(tower+k*.213,3.592,.792,.195,.048,.057,ink,0,0,-k*.17)
+    bead(tower+k*.326,3.488,.753,.177,.09,.077,pink)
+    bead(tower+k*.136,4.123,.203,.206,.532,.297,jade,0,0,-k*.827)
+  }
+  ball(tower,3.482,.823,.084,berry)
+  for(const x of [-.236,1.506]){
+    disk(x,2.146,-1.33,.052,2.783,.052,gold)
+    box(x,3.537,-.834,.069,.072,1.025,gold)
+  }
+  crest(logo,'cozy',.78,3.692,-.335,.046,2.421,.817)
+  for(let k=0;k<4;k++){
+    const x=-.204+k*.48
+    bead(x,h+.115,.867,.534,.216,.341,[sky,pink,gold,mint][k])
+    box(x,h+.058,.896,.476,.087,.294,berry)
+  }
 }
 
-function airfield({rack,hero,box,put,disk,ball,banner}){
+function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
   const kits=inventory(6,1,2,3,4,5,6,7)
   const h=rack(.37,.13,2.94,1.79,2,.495,kits,blue,paper,5)
   rack(-1.46,-.17,.718,1.795,4,.51,kits,blue,sky,1)
   // A hanging blimp over a miniature city and a working-height runway.
   hero(.42,2.544,-.057,2.51,-.31,'floating')
-  for(const x of [-.146,1.05])disk(x,4.39,(x-.42)*.317,.022,1.1,.022,ink)
-  box(.37,h+.02,.627,2.86,.03,.49,ink)
-  for(let i=0;i<12;i++)box(-.925+i*.235,h+.05,.63,.116,.014,.032,paper)
+  for(const x of [-.146,1.05]){
+    const v=(x-.42)*.317
+    disk(x,4.39,v,.022,1.04,.022,ink)
+    box(x,4.905,(v+.139)/2,.064,.058,Math.abs(.139-v)+.054,blue)
+  }
+  box(.37,h+.02,.627,2.86,.03,.623,ink)
+  for(const k of [-1,1]){
+    box(.37,h+.042,.627+k*.271,2.839,.009,.014,paper)
+    for(let j=-2;j<=2;j++)box(.37+k*1.271,h+.044,.627+j*.081,.217,.012,.046,paper)
+  }
+  for(let i=0;i<9;i++)box(-.569+i*.235,h+.05,.63,.116,.014,.032,paper)
   for(let i=0;i<6;i++){
     const x=-.809+i*.45,ht=[.52,.79,.616,.47,.87,.44][i]
     box(x,h+ht/2,-.271,.407,ht,.697,i%2?paper:cherry)
     box(x,h+ht,-.271,.431,.067,.72,jade)
-    for(let j=1;j* .194<ht;j++)for(const k of [-1,1])box(x+k*.087,h+j*.194,.09,.111,.107,.032,blue)
+    for(let j=1;j*.194<ht;j++)for(const k of [-1,1]){
+      box(x+k*.087,h+j*.194,.09,.111,.107,.032,blue)
+      box(x+k*.087,h+j*.194,-.633,.111,.107,.032,blue)
+    }
     ball(x,h+.046,.932,.063,gold)
   }
-  disk(-1.46,2.86,-.23,.249,1.43,.249,paper)
-  disk(-1.46,3.479,-.23,.581,.376,.581,blue)
-  disk(-1.46,3.745,-.23,.69,.156,.69,gold)
-  banner('SKYPOST',-1.462,2.758,.115,.961,.28,ink)
+  // Flight samples peel off the runway toward a larger one hanging from
+  // the same rail as 006's airship. Keep the moving gondola lane clear.
+  for(let i=0;i<3;i++){
+    const x=-.468+i*.806,z=.64+.105*Math.cos(3*i),rise=.071+i*i*.084
+    disk(x,h+.062,z,.279,.045,.244,blue)
+    disk(x,h+.105+.5*rise,z,.032,.097+rise,.032,sky)
+    figure('chromadrift',x,h+.071+rise,z,.51,.265-i*.129)
+  }
+  const x=-1.481
+  disk(x,2.733,-.23,.28,1.052,.28,paper)
+  disk(x,3.203,-.23,.832,.337,.832,blue)
+  for(let j=0;j<10;j++){
+    const a=j*pi/5
+    box(x+.422*Math.sin(a),3.218,-.23+.422*Math.cos(a),.229,.194,.036,sky,0,a)
+  }
+  disk(x,3.417,-.23,.965,.118,.965,gold)
+  crest(logo,'sky',x,2.704,-.23,.237,1.943,.634)
+  for(const s of [-1,1]){
+    bead(x+s*.271,3.523,-.258,.566,.211,.482,paper)
+    disk(x+s*.227,4.43,.145,.017,.93,.017,ink)
+  }
+  box(-.137,4.901,.139,3.337,.068,.079,blue)
+  figure('chromadrift',x,3.627,.166,1.09,.193)
 }
 
 function lab({rack,hero,disk,bead,ball,figure,logo}){
@@ -427,26 +487,61 @@ function jewels({rack,hero,put,box,disk,banner}){
   banner('PALACE',1.443,2.3,.59,.824,.302,berry)
 }
 
-function vanity({rack,hero,box,disk,bead,ball,banner}){
+function vanity({rack,hero,box,disk,bead,ball,put,logo}){
   const packs=inventory(44,5,6,9,10,11,12)
-  rack(-1.127,-.112,1.198,1.86,5,.583,packs,berry,pink,2)
+  const boutique=rack(-1.127,-.112,1.198,1.86,5,.583,packs,berry,pink,2)
   const h=rack(.612,-.084,2.175,1.934,2,.469,packs,plum,pink,4)
   hero(.598,h,-.129,1.935,-.091)
+  // Dressing-room bulbs wrap the open compact. On the reverse a second
+  // row frames the gilt silhouette and the drop of a pendant.
   for(let i=0;i<21;i++){
     const t=i*pi/20,u=.596+1.287*Math.cos(t),y=2.924+1.328*Math.sin(t)
     bead(u,y,-.806,.447,.447,.354,pink)
-    ball(u,y,-.626,.155,paper)
+    for(const k of [-1,1])ball(u,y,-.806+k*.17,.155,paper)
   }
   for(const u of [-.691,1.883])disk(u,2.02,-.81,.126,1.914,.135,gold)
+  for(const k of [-1,0,1]){
+    const x=.643+k*.581,y=3.608-.244*k*k
+    disk(x,y+.271,-.761,.031,.591,.031,gold)
+    put('gem',x,y,-.761,.262,.386,.248,k?mint:gold)
+    ball(x,y-.193,-.76,.108,paper)
+  }
   for(let i=0;i<5;i++){
     const u=-.337+i*.462
     disk(u,h+.056,.84,.335,.114,.335,gold)
-    disk(u,h+.115,.84,.265,.031,.265,pop[i])
+    const c=[pink,berry,mint,plum,cherry][i]
+    disk(u,h+.115,.84,.265,.031,.265,c)
+    if(i%2===0){
+      bead(u,h+.234,.84,.235,.252,.16,c)
+      disk(u,h+.362,.84,.087,.093,.087,gold)
+      put('gem',u,h+.427,.84,.154,.122,.121,paper)
+      disk(u,h+.087,-.974,.217,.173,.197,c)
+      disk(u,h+.199,-.974,.195,.058,.18,gold)
+    }
   }
-  banner('DRESS CIRCLE',-1.171,3.389,.633,1.371,.382,berry)
+  // Three tiers of fashion in 044 become a lit bay window on the tall
+  // rack. Each side displays a different miniature dress on a brass form.
+  for(const k of [-1,1]){
+    const x=-1.13,v=-.112+.493*k,c=k>0?pink:mint
+    disk(x,boutique+.038,v,.507,.071,.44,gold)
+    disk(x,3.633,v,.052,1.091,.052,gold)
+    put('spire',x,3.431,v,.756,.525,.617,c)
+    put('spire',x,3.774,v,.439,.373,.361,c,pi)
+    disk(x,3.645,v,.294,.074,.256,berry)
+    for(const s of [-1,1]){
+      bead(x+s*.211,3.899,v,.197,.226,.197,c)
+      disk(x+s*.534,3.677,v+k*.316,.061,1.181,.061,gold)
+    }
+    ball(x,4.137,v,.147,gold)
+    put('gem',x,3.634,v+k*.141,.17,.188,.106,gold)
+  }
+  box(-1.127,4.257,-.112,1.29,.11,1.925,berry)
+  box(-1.128,3.685,-.107,1.21,1.143,.064,berry)
+  for(let j=0;j<5;j++)for(const k of [-1,1])bead(-1.627+j*.25,4.221,-.112+k*.928,.282,.215,.16,j%2?paper:pink)
+  crest(logo,'dress',-.907,4.636,-.112,.944,2.318,.734)
 }
 
-function story({rack,hero,box,disk,bead,ball,banner}){
+function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
   const ids=inventory(9,1,2,3,4,5,11,12)
   const h=rack(-.486,-.03,2.56,2.127,2,.596,ids,ink,gold,4)
   // Lit storybook with curtain folds, a moon and a projecting lantern.
@@ -458,19 +553,59 @@ function story({rack,hero,box,disk,bead,ball,banner}){
     disk(u,2.319,-.61+j*.358,.237,.114,.575,gold)
   }
   hero(-.458,h,.026,1.861)
-  banner('AFTERLIGHT',-.456,3.948,.544,2.777,.486,ink,gold)
+  // 009's gilt header sits below a pop-up spread. Keep the narrow edge
+  // of each paper tower visible when walking around the lantern.
+  box(-.469,3.964,-.121,2.644,.141,1.795,wood)
+  crest(logo,'theater',-.529,3.926,-.121,.926,2.685,.862)
   for(const s of [-1,1]){
-    box(-.47+s*.578,4.516,.146,1.256,.754,.162,paper,0,0,s*.283)
-    for(let i=0;i<3;i++)box(-.47+s*.626,4.36+i*.126,.242,.8,.027,.029,wood,0,0,s*.283)
+    const x=-.47+s*.614
+    box(x,4.608,-.09,1.292,.743,1.121,paper,0,0,s*.215)
+    box(x,4.275,-.09,1.349,.124,1.16,berry,0,0,s*.215)
+    for(let i=0;i<3;i++)for(const k of [-1,1])
+      box(x,4.504+i*.126,-.09+k*.575,.892,.028,.026,wood,0,0,s*.215)
+    for(let i=0;i<3;i++){
+      const u=-.47+s*(.184+i*.361),v=i%2?.162:-.166,y=5.508-.2*i
+      disk(u,(4.832+y)/2,v,.278,y-4.832,.278,s>0?plum:blue)
+      put('spire',u,y+.178,v,.393,.446,.393,s>0?cherry:berry)
+      box(u,y-.097,v,.067,.121,.301,gold)
+      ball(u,y+.394,v,.081,gold)
+    }
   }
+  for(let i=0;i<9;i++)ball(-1.608+.283*i,1.392,.992,.087,paper)
+  // The reverse of the stage is another shadow scene seen through a
+  // theatre proscenium, with a cut-paper treeline against the amber moon.
+  disk(-.819,2.462,-1.08,1.829,.053,1.829,gold,half)
+  disk(-.819,2.462,-1.112,1.716,.049,1.716,paper,half)
+  for(let i=0;i<7;i++){
+    const x=-1.582+i*.366,t=[1.32,.839,.66,.473,.912,1.279,1.73][i]
+    box(x,h+.254,-1.151,.079,.509,.058,ink)
+    for(let k=0;k<2;k++)put('spire',x,h+t*(.49+.246*k),-1.153,.525-k*.1,t*.618,.079,ink)
+  }
+  figure('sporelight_drifter',-.831,2.408,-1.36,.726,pi-.197)
+  for(const x of [-1.746,.782])bead(x,2.483,-1.098,.204,2.393,.194,berry)
   const r=rack(1.326,-.166,.93,1.429,4,.557,ids,ink,gold,2)
-  disk(1.341,r+.715,-.173,1.229,1.399,1.229,paper)
-  for(const h of [r,r+1.398])disk(1.34,h,-.173,1.341,.124,1.341,gold)
-  for(let j=0;j<10;j++){
-    const a=j*pi/5
-    box(1.34+.619*Math.sin(a),r+.327,-.173+.619*Math.cos(a),.274,.552+.268*(j%3),.055,ink,0,a)
+  // The woodland silhouette lamp from the reference becomes a carousel
+  // of pocket lights with one full-sized drifter on the glowing crown.
+  const cx=1.47,cz=-.198,model='sporelight_drifter'
+  disk(cx,r+.584,cz,.808,1.14,.808,paper)
+  for(const y of [r+.034,r+1.144])disk(cx,y,cz,1.377,.097,1.377,gold)
+  for(let j=0;j<8;j++){
+    const a=j*pi/4,x=cx+.427*Math.sin(a),v=cz+.427*Math.cos(a)
+    if(j%2===0){
+      disk(x,r+.14,v,.39,.141,.39,plum)
+      figure(model,x+.114*Math.sin(a),r+.21,v+.114*Math.cos(a),.661,a+.127)
+    }else{
+      box(x,r+.382,v,.054,.604,.054,ink,0,a)
+      for(let k=0;k<3;k++)put('spire',x,r+.425+k*.196,v,.37-k*.064,.366,.094,ink,0,a)
+    }
   }
-  ball(1.337,r+1.648,-.177,.297,paper)
+  disk(cx,r+1.238,cz,1.023,.139,1.023,plum)
+  disk(cx,r+1.327,cz,.724,.043,.724,mint)
+  figure(model,cx,r+1.459,cz,1.599,.258)
+  for(let i=0;i<15;i++){
+    const a=i*.965
+    ball(cx+.556*Math.cos(a),r+1.32+i*.109,cz+.492*Math.sin(a),i%3?.052:.103,i%2?mint:paper)
+  }
 }
 
 function orchard({rack,hero,logo,put,disk,bead,ball,box}){

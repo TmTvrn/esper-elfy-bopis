@@ -8,7 +8,10 @@ import { sparky } from './sparky.mjs'
 const bullies=['pincer','rotor','wizard','stepper','poles','mimic','die','bonk']
 const creatures=['jellykeep','windup_envoy','gloaming_daub','orbitot','patchgrowl','tidebauble',
   'neon_box','twitchbit','thumbsquish','springjeer','boggleflop','chalkfiend','twinsprout',
-  'busling','rollergeist','globbo_prime','voltkin','scoreblaze']
+  'busling','rollergeist','globbo_prime','voltkin','scoreblaze',
+  'patinaut','porthole_golem','keybrat','maw_chest','lanterngrin','pipkin_wisp',
+  'goggle_strider','gauge_boiler','chromadrift','mendmoss','lustre_wane','sporelight_drifter',
+  'stumbleshanks','snickerling','clown_stack']
 const chunks=[],accessors=[],bufferViews=[],nodes=[],meshes=[]
 let length=0
 function attribute(typed,componentType,type,meta={}){

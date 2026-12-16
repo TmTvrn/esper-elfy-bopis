@@ -117,6 +117,8 @@ function floor(scene,level,bays) {
   // Bake a color-matched threshold into the tile texture so customers
   // can read each department's footprint from the cross aisle.
   const enamel={
+    invent:['#08656a','#ffd838'],abyss:['#12275e','#58ece1'],oddle:['#834874','#ffccde'],
+    theater:['#4e2d7c','#ffda88'],puzzle:['#821c40','#ffc641'],circus:['#7e1238','#fff1a4'],
     motor:['#172345','#ffa20a'],titans:['#152980','#ffdc23'],
     tide:['#11688b','#e9abff'],odd:['#4c226b','#c8f70c'],vinyl:['#055252','#ffca44'],bit:['#282166','#f77ba8'],
     geode:['#482978','#8be7e1'],summit:['#154542','#ffe3a2'],slime:['#491c58','#ade62d'],
@@ -158,7 +160,7 @@ function floor(scene,level,bays) {
   for(const k of [-1,1])shade((level===0?5.3:4.9)*k,level===0?32.45:31.45,3.1,2.86,.71)
   if(!level) for(const x of [-24.04,25.74]) shade(x,20.15,2.8,2.82,.75)
   if(level===2) {
-    shade(25.1,21,2.5,2.65,.69)
+    shade(22.68,21.98,2.5,2.65,.69)
     shade(9.26,32.66,2.45,1.61,.73)
   }
   for(const p of exhibits) if(p.level===level){
