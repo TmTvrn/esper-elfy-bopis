@@ -28,7 +28,9 @@ export function createRoutePlanner(world) {
   for (const b of boxes) {
     for (let j = Math.floor((b.minZ - z0) / CELL); j < (b.maxZ - z0) / CELL; j++) {
       for (let i = Math.floor((b.minX - x0) / CELL), c = j * W + i; i < (b.maxX - x0) / CELL; i++, c++) {
-        if (cx(c) > b.minX && cx(c) < b.maxX && cz(c) > b.minZ && cz(c) < b.maxZ) blocked[c] = 1;
+        // A tangent cell can round through the edge as the player moves.
+        // Exclude it from the grid but keep sight() usable from wall contact.
+        if (cx(c) > b.minX - 1e-7 && cx(c) < b.maxX + 1e-7 && cz(c) > b.minZ - 1e-7 && cz(c) < b.maxZ + 1e-7) blocked[c] = 1;
       }
     }
   }

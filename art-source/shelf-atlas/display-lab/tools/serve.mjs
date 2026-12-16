@@ -5,6 +5,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const allow = [
+  /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
+  /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
+  /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:catalog\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
   /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
   /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
@@ -25,7 +28,7 @@ function floorPage(html) {
     .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain' }
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 const port = +process.argv[2] || 5199
 http.createServer((req, res) => {
   function miss() { res.writeHead(404); res.end('not found') }
@@ -36,6 +39,7 @@ http.createServer((req, res) => {
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
   if (rel === lab || rel === lab + 'catalog/') rel += 'index.html'
   const floor = rel === lab + 'floor/'
+  const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'
   else if (!allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
   const file = path.join(root, rel)
@@ -45,6 +49,8 @@ http.createServer((req, res) => {
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found') }
     res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|glb|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
+    if (archive) return res.end(data.toString('utf8').replace('href="../index.html"', 'href="../display-lab/floor/"')
+      .replace('href="../pack-study/index.html">Original designs', 'href="../display-lab/catalog/">Other concept crops'))
     res.end(floor ? floorPage(data.toString('utf8')) : data)
   })
 }).listen(port, '127.0.0.1', () => console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))

@@ -1,3 +1,4 @@
+import { tour } from '../floor/tour.js'
 import assert from 'node:assert/strict'
 import { closeSync, existsSync, openSync, readSync } from 'node:fs'
 import test from 'node:test'
@@ -91,21 +92,43 @@ test('every collector photo and every extracted concept is accounted for', () =>
 })
 
 test('inspect every new facing and aim at stock in all 47 displays in either mode', () => {
-  const { bays } = buildFloor()
+  const { bays,extras } = buildFloor()
+  const all = [...bays,...extras]
   for (const turning of [false, true]) {
     let seen = 0
     for (const bay of bays) {
       const player = shelfAim(bay, viewPoint(bay), 1.65, turning)
-      assert.equal(inspectionTarget(bays, player, 1.65, turning)?.bay.id, bay.id, bay.id)
+      assert.equal(inspectionTarget(all, player, 1.65, turning)?.bay.id, bay.id, bay.id)
       for (const p of bay.prims) {
         if (!p.source) continue
         const distance = Math.hypot(player.x - bay.x, player.z - bay.z) - p.z - p.d / 2
         player.yaw = bay.ry - Math.atan2(p.x, distance)
         player.pitch = Math.atan2(p.y + p.h/2 - 1.65, Math.hypot(p.x, distance))
-        assert.equal(inspectionTarget(bays, player, 1.65, turning)?.p.source, p.source, bay.id + ' ' + p.source)
+        assert.equal(inspectionTarget(all, player, 1.65, turning)?.p.source, p.source, bay.id + ' ' + p.source)
         seen++
       }
     }
     assert.equal(seen, 1242)
+  }
+})
+
+test('island stock and tour photos point back to the original atlas', () => {
+  const {bays,extras}=buildFloor()
+  const prints=new Set(bays.flatMap(b=>b.prims).filter(p=>p.img).map(p=>p.img))
+  const keys=new Set(STOCK.map(p=>p.id))
+  const facings=extras.flatMap(b=>b.prims).filter(p=>p.img)
+  for(const p of facings) {
+    assert.ok(prints.has(p.img) && p.img!==night,p.img)
+    if(p.source)assert.ok(keys.has(p.source),p.source)
+    assert.ok([p.x,p.y,p.z,p.ry,p.w,p.d,p.h].every(Number.isFinite))
+    assert.ok(p.w>0 && p.h>0 && p.d>0)
+  }
+  for(const key of ['023-02','003-08','045-04','007-03','025-01','035-07','047-15','047-16']){
+    assert.ok(facings.some(p=>p.source===key),key)
+  }
+  assert.equal(new Set(tour.map(s=>s.key)).size,tour.length)
+  for(const s of tour){
+    const file='media/scenes/'+String(s.ref).padStart(3,'0')+'.jpg'
+    assert.ok(existsSync(new URL(file,atlas)),file)
   }
 })

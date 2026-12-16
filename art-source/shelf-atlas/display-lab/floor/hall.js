@@ -1,7 +1,9 @@
+import { helix } from './marbles.js'
 // A toy railway station under a painted night sky. Each family of repeated
 // parts shares geometry, lighting and one draw call.
 import * as T from 'three'
 import { levels, STEP, ramps } from './levels.js'
+import { buildSite } from './site.js'
 import { windows } from './windows.js'
 import { exhibits, ollo } from './plan.js'
 const ink='#211c47', plum='#3a295a', honey='#ffb842', gold='#f4a638', milk='#ffedbd', red='#cb3842', teal='#137078'
@@ -9,6 +11,7 @@ function kit(scene) {
   const tint = new T.MeshLambertMaterial({vertexColors:true})
   const unlit = new T.MeshBasicMaterial()
   const parts = {
+    tire: new T.TorusGeometry(.719,.234,10,40,Math.PI+.84).rotateZ(-.42),
     box: new T.BoxGeometry(), rod: new T.CylinderGeometry(.5,.5,1,12),
     bead: new T.SphereGeometry(.5,12,8), bulb: new T.SphereGeometry(.5,8,5),
     spire: new T.CylinderGeometry(.04,.5,1,12), gem: new T.OctahedronGeometry(.5),
@@ -49,10 +52,10 @@ function floor(scene,level,bays) {
   const y=level*STEP, theme=levels[level], canvas=document.createElement('canvas')
   canvas.width=canvas.height=2048
   const ctx=canvas.getContext('2d')
-  ctx.scale(2048/46,2048/40)
-  ctx.translate(23,0)
-  ctx.fillStyle='#f1cca1'; ctx.fillRect(-23,0,46,40)
-  for (let i=-23;i<23;i++) for (let j=0;j<40;j++) {
+  ctx.scale(2048/60,2048/46)
+  ctx.translate(30,0)
+  ctx.fillStyle='#f1cca1'; ctx.fillRect(-30,0,60,46)
+  for (let i=-30;i<30;i++) for (let j=0;j<46;j++) {
     ctx.fillStyle=(i+j)%2 ? '#ffebcd':'#f8dfbb'
     ctx.fillRect(i,j,0.992,0.992)
     if (i%2===0 && j%2===0) {
@@ -66,7 +69,12 @@ function floor(scene,level,bays) {
   }
   stripe(-12.8,26.65,25.6,2.6)
   for(const x of [-14.95,11.75]) stripe(x,5.2,3.2,24.05)
-  stripe(-13,2,26,2.9)
+  stripe(-29.9,3.31,41.9,2.9)
+  stripe(-29,40.42,58,2.28)
+  for(const side of [-1,1]) {
+    stripe(side*24.65-1.1,3.34,2.2,39)
+    stripe(side*18.4-6.2,29.49,12.4,2.38)
+  }
   if (!level) {
     stripe(-3.4,0,6.8,21)
     ctx.save(); ctx.translate(0,11.25)
@@ -93,7 +101,15 @@ function floor(scene,level,bays) {
   }
   if (!level) {
     shade(0,20,8.8,4.6,.7)
+    shade(0,36.2,5,2.4,.73)
+    for(const k of [-1,1])shade(4.58*k,5.88,2.4,2.4,.7)
     shade(ollo.x,ollo.z,1.45,1.21,.68)
+  }
+  for(const k of [-1,1])shade((level===0?5.3:4.9)*k,level===0?32.45:31.45,3.1,2.86,.71)
+  if(!level) for(const x of [-25.65,25.74]) shade(x,20.15,2.8,2.82,.75)
+  if(level===2) {
+    shade(25.1,21,2.5,2.65,.69)
+    shade(9.26,32.66,2.45,1.61,.73)
   }
   for(const p of exhibits) if(p.level===level) shade(p.x,p.z,1.92,1.93,.8)
   for (const b of bays.filter(b=>b.level===level)) shade(b.x,b.z,b.ry%Math.PI?3:5,b.ry%Math.PI?5:3,.55)
@@ -103,26 +119,26 @@ function floor(scene,level,bays) {
   function slab(x,z,w,d) {
     const geo = new T.PlaneGeometry(w,d)
     const p=geo.attributes.position, uv=geo.attributes.uv
-    for(let i=0;i<p.count;i++) uv.setXY(i,(x+23+p.getX(i))/46,1-(z-p.getY(i))/40)
+    for(let i=0;i<p.count;i++) uv.setXY(i,(x+30+p.getX(i))/60,1-(z-p.getY(i))/46)
     const m = new T.Mesh(geo,mat); m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m)
   }
-  if (!level) slab(0,20,46,40)
+  if (!level) slab(0,23,60,46)
   else {
-    slab(0,3,46,6);slab(0,33,46,14)
-    for (const x of [-16.9,16.9]) slab(x,16,12.2,20)
+    slab(0,3,60,6);slab(0,36,60,20)
+    for (const x of [-20.4,20.4]) slab(x,16,19.2,20)
   }
 }
 
-export function buildHall(scene,{bays,rails}) {
+export function buildHall(scene,{bays,rails,decorate},label) {
   const {put,box,ball,build}=kit(scene)
   windows(scene,{box,ball,put})
-  for (const {x,y,z,level} of exhibits) {
-    const t=levels[level]
-    for (const [w,h,off,c] of [[2.01,.23,.115,ink],[1.91,.06,.26,honey],[1.76,.47,.525,t.main],[2.04,.13,.825,t.dark],[2.01,.06,.92,honey],[1.94,.04,.97,t.light]]) put('rod',x,y+off,z,w,h,w,c)
-    for(let i=0;i<18;i++) {
-      const a=i*Math.PI/9
-      ball(x+.897*Math.sin(a),y+.54,z+.897*Math.cos(a),.09,'#fff2bd')
-    }
+  buildSite({put,box,ball,label,face:()=>{}})
+  decorate({put,box,ball,label})
+  for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
+  for(const [z,text] of [[4.7,'CREW   •   RESTROOMS'],[40.7,'SHIPPING   •   DOCK']]) {
+    box(-30,4.1,z,.34,1.8,3.4,ink)
+    label(text,-29.8,3.75,z,Math.PI/2,3.35,.64,ink,milk)
+    for(const k of [-1,1]) box(-29.82,1.7,z+1.72*k,.09,3.4,.08,gold)
   }
   scene.background = new T.Color('#211c47')
   scene.fog=new T.FogExp2('#67507d',0.013)
@@ -162,17 +178,25 @@ export function buildHall(scene,{bays,rails}) {
   for (const [l,t] of levels.entries()) {
     const y=l*STEP
     floor(scene,l,bays)
-    for(const s of [-1,1]) {
-      box(22.82*s,y+2.7,20,.42,5.4,40,t.dark)
-      if(s>0) box(0,y+2.7,39.72,46,5.4,.4,t.dark)
-    }
+    box(30.2,y+2.7,23,.4,5.4,46,t.dark)
+    if(l) box(-30,y+2.7,23,.3,5.4,46,t.dark)
+    box(0,y+2.7,46.2,60,5.4,.4,t.dark)
     if (l) {
       // Balcony soffits, brass lips, toothed fascia and milk-glass bulbs.
-      for(const [x,z,w,d] of [[0,3,46,6],[0,33,46,14],[-16.9,16,12.2,20],[16.9,16,12.2,20]]) {
+      for(const [x,z,w,d] of [[0,3,60,6],[0,36,60,20],[-20.4,16,19.2,20],[20.4,16,19.2,20]]) {
         box(x,y-.24,z,w,.475,d,plum)
         box(x,y-.09,z,w+.04,.12,d+.04,gold)
         box(x,y-.45,z,w+.03,.06,d+.03,t.light)
         box(x,y-.49,z,w-.03,.035,d-.03,'#53416b')
+      }
+      // Brass-edged coves and milk-glass lamps above the cross aisles.
+      for(const z of [1.9,4.7,27.5,33.8,38.7,43.6]) {
+        box(0,y-.52,z,21.5,.065,.15,'#885779')
+        for(const x of [-8,-4,0,4,8]) {
+          if((z<6 && Math.abs(x)===4)||(!x && z===33.8)) continue
+          put('rod',x,y-.58,z,.96,.1,.96,honey)
+          put('bulb',x,y-.656,z,.86,.13,.86,'#fff0b2')
+        }
       }
       for(const k of [-1,1]) {
         for(let j=0;j<21;j++){
@@ -182,7 +206,7 @@ export function buildHall(scene,{bays,rails}) {
           ball(j-10,y-.29,k*10+16,.134,'#fff3af')
         }
       }
-      for(const x of [-15.9,15.9]) for(const z of [6.5,13,19.5,26,32.5]) {
+      for(const x of [-24.9,-16.1,16.1,24.9]) for(const z of [6.5,13,19.5,26,32.5,39,44]) {
         put('rod',x,y-.49,z,1.75,.15,1.75,gold)
         put('bulb',x,y-.58,z,1.54,.13,1.54,'#fff2c5')
       }
@@ -199,16 +223,16 @@ export function buildHall(scene,{bays,rails}) {
     }
   }
   // Ceiling ribbons, altitude markers and a field of tiny warm pin lights.
-  box(0,18.65,20,48,.3,42,ink)
-  for(const x of [-22.8,22.8]) box(x,17.5,20,.5,3,40,ink)
-  for(const z of [0,39.6]) box(0,17.5,z,46,3,.2,ink)
+  box(0,18.65,23,61,.3,46.5,ink)
+  for(const x of [-30,30]) box(x,17.5,23,.5,3,46,ink)
+  for(const z of [0,46]) box(0,17.5,z,60,3,.2,ink)
   let seed=874
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
-  for(let i=0;i<760;i++) ball(rand()*45-22.5,18.45,rand()*39.4,.035+rand()**4*.14,i%4?'#fff5c1':'#ffa77e')
-  for(let z=1;z<=39;z+=4.8) {
+  for(let i=0;i<760;i++) ball(rand()*59-29.5,18.45,rand()*45.5,.035+rand()**4*.14,i%4?'#fff5c1':'#ffa77e')
+  for(let z=1;z<=46;z+=4.8) {
     for(let i=0;i<16;i++){
       const a=(i+.5)*Math.PI/16
-      box(22*Math.cos(a),15.6+2.76*Math.sin(a),z,Math.hypot(22*Math.sin(a),2.76*Math.cos(a))*.2,.19,.2,'#745382',0,0,-Math.atan2(2.76*Math.cos(a),22*Math.sin(a)))
+      box(30*Math.cos(a),15.6+2.76*Math.sin(a),z,Math.hypot(30*Math.sin(a),2.76*Math.cos(a))*.2,.19,.2,'#745382',0,0,-Math.atan2(2.76*Math.cos(a),30*Math.sin(a)))
     }
   }
   // Suspended sweets and amber lanterns outline the void without obscuring the wheel.
@@ -232,4 +256,27 @@ export function buildHall(scene,{bays,rails}) {
     for(let j=0;j<4;j++) for(const s of [-1,1]) box(x+s*.33*w,y+.36+j*.54,z,w*.29,.46,d+.015,j%2?red:'#e88b44')
   }
   build()
+  return movingMarbles(scene)
+}
+
+// The marble lift runs inside the plinth. Roll along the same centerline
+// used to build the rails and drop into the return cup. One draw call.
+function movingMarbles(scene) {
+  const count=9
+  const marbles=new T.InstancedMesh(new T.SphereGeometry(.079,12,8),new T.MeshPhongMaterial({shininess:72}),count)
+  const matrix=new T.Matrix4()
+  for(let i=0;i<count;i++)marbles.setColorAt(i,new T.Color([0x38ebe6,0xe73551,0xffd144,0x9457f1][i%4]))
+  marbles.frustumCulled=false
+  scene.add(marbles)
+  function roll(time) {
+    for(let i=0;i<count;i++) {
+      const t=((time/7.3+i/count)%1)*1.1
+      const [x,y,z]=helix(Math.min(1,t))
+      const drop=75*Math.max(0,t-1)**2
+      marbles.setMatrixAt(i,matrix.makeTranslation(x,y+.081-drop,z))
+    }
+    marbles.instanceMatrix.needsUpdate=true
+  }
+  roll(0)
+  return roll
 }

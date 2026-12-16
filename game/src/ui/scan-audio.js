@@ -54,7 +54,7 @@ export function createScanAudio() {
   }
   function play(id) {
     try {
-      const cue = CUES[id];
+      const cue = Array.isArray(id) ? id : CUES[id];
       if (!cue || muted || !ctx || ctx.state !== 'running') return false;
       const now = ctx.currentTime;
       if (now - last.at < MIN_GAP || (id === last.id && now < last.end)) return false; // spam guard

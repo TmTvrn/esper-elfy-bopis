@@ -1,3 +1,6 @@
+import { stops } from '../floor/site.js';
+import { tour } from '../floor/tour.js';
+
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { EventBus } from '../../../../game/src/core/events.js';
@@ -161,4 +164,16 @@ test('guidance dots stay on the walking surface, including both ramp transitions
       a=b;
     }
   }
+});
+
+test('walk the showroom tour, grounds and crew stops and return to the lobby', () => {
+  const {walk} = walkFromEntrance();
+  for (const p of [...tour, ...stops]) {
+    const start = {x:p.x,y:p.y ?? 0,z:p.z};
+    const end = {...start};
+    collision.slide(end,0,0,PLAYER.halfWidth,PLAYER.height);
+    assert.deepEqual(end,start,p.name);
+    walk(start,p.name);
+  }
+  walk({x:0,y:0,z:1.6},'lobby');
 });

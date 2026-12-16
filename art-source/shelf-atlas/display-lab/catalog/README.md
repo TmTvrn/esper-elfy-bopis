@@ -24,6 +24,21 @@ The 23 additional displays use 1,242 more images. These include all 210 remainin
 
 The [reference gallery](index.html) keeps the other 380 crops searchable. It includes 292 displays, props or interface details, 33 uncertain sightings, 32 signs and 23 obscured subjects. Identifiable toy demos and some partly visible products still qualify as shelf references. Open the gallery on the Mac with the private media folder to inspect the full extracts.
 
+## Collector audit · 16 December 2026
+
+The ten product tables match all 431 records in the local combined export. They contain 430 distinct title strings, with Simon listed twice. Of the 245 illustrated records, 115 have multiple photos. Gilbert ChemLab 4 alone has 16 views. Among the 186 records without saved images, 135 are documented and 51 are leads. Start a new search with hands-on toys (41 missing, including Easy Bake Oven) and regional archives (40 missing, including the drum-beating clockwork child). Each row retains the shelf fit and an original design proposal.
+
+All 530 image files in the photo manifests have a source link, credit and rights note. The same 530 distinct image blobs account for the collector archive across the locally available Git history, including 21 Claude branch tips. The three earlier failed collection logs were superseded by retries. The local agent-history folder holds QA, field notes, lighting notes and two walkthrough captures.
+
+Earlier drafts listed 11 other subjects. These are research leads without additional saved photos. Inspect their old CSV rows with `git cat-file blob <id>` in the original checkout. Count the first product after the header as row 1.
+
+| Historical CSV blob | Rows | Earlier subjects |
+|---|---|---|
+| `dbf36291` | 10, 22, 23 | Playart Road Mates, Matchbox flat-packed counter card, Hot Wheels Sweet 16 II |
+| `fde37d04` | 3 | Sindy mail-order shipping carton |
+| `c9657527` | 2, 8 | Lott’s Bricks No. 2, Minibrix No. 4 |
+| `0c245ea0` | 6, 10, 18, 26, 31 | Wrinkles the bulldog, Kitty Boo, Trumpy Bear Deluxe, Muppet plush and hand puppets, Sesame Street hand puppets |
+
 ## Verify
 
 From the Display Lab folder, run `node tools/catalog.mjs --check --files` to compare the generated inventory and check 1,942 source image headers. Omit `--files` on a checkout without private media. To regenerate after changes, run `node tools/catalog.mjs` and rebuild the shelf prints. Preserve the source records and rights in the research manifests. Keep these studies private.

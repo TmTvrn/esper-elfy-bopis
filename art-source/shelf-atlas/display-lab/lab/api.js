@@ -10,7 +10,7 @@ export function assetUrl(file) {
 
 export const BAY = { minX: -3, maxX: 3, minZ: -2.6, maxZ: 1.6, maxY: 3.0 }
 // Keep stacked lids and angled packages on their physical supports.
-export const canTurn = p => p.kind === 'pack' && p.face === 'front' &&
+export const canTurn = p => !p.mounted && p.kind === 'pack' && p.face === 'front' &&
   !p.rx && Math.abs(p.rz) < Math.PI / 180
 const DEG = Math.PI / 180
 

@@ -1,0 +1,94 @@
+// Bubbleform, study 035. The front and back both carry the full set.
+// All highlights use the hall's existing batches, including the bubble rims.
+const pi=Math.PI, half=pi/2, {sin,cos}=Math
+const cx=-25.65, cz=20.15
+const ink='#194075', ocean='#1779ab', tide='#32c3e2', ice='#8efff4', shell='#fff8f0'
+const rose='#ff64b5', peach='#ffad80', gold='#ffdc5f', violet='#ae91f7', lavender='#ecbcff'
+const rainbow=[rose,lavender,violet,tide,ice,gold,peach]
+
+export function addBubbles({box,ball,label,put,solid,art}) {
+  const disk=(x,y,z,r,h,c)=>put('rod',x,y,z,r,h,r,c)
+  const frame=(x,y,z,w,h,d,c)=>box(cx+x,y,cz+z,w,h,d,c)
+  solid('Bubbleform',cx-1.77,cx+1.77,cz-1.71,cz+1.71,0,1.71)
+  for(const s of [-1,1])solid('Wand bin',cx-1.055,cx+1.055,cz+s*1.62-.407,cz+s*1.62+.407,0,2.3)
+
+  // A tier of opal shelves and two rounded wand bars at the ends.
+  frame(0,.131,0,3.505,.252,3.377,ink)
+  frame(0,.169,0,3.527,.051,3.393,ice)
+  frame(0,.93,0,2.565,1.42,3.289,ocean)
+  for(const y of [.278,.946,1.614]){
+    frame(0,y-.055,0,3.511,.11,3.389,shell)
+    frame(0,y-.079,0,3.526,.032,3.399,lavender)
+  }
+  for(const sign of [-1,1]){
+    const ry=sign*half
+    for(const end of [-1,1])frame(sign*1.509,.889,end*1.648,.471,1.304,.069,lavender)
+    const stock=(id,z,y,w,h)=>{
+      frame(sign*1.496,y+h/2,z,.302,h,w,id%2?lavender:shell)
+      art?.('035-0'+id,cx+sign*1.653,y+h/2,cz+sign*z,ry,w,h)
+    }
+    // The tallest kit gets a slimmer box so its lid clears the shelf lip.
+    for(let j=0;j<8;j++)stock([1,1,2,2,5,5,6,6][j],(j-3.5)*.384,.279,j>5?.279:.364,.574)
+    for(let j=0;j<6;j++)stock([3,3,4,4,7,8][j],(j-2.5)*.506,.947,j<4?.479:.393,.559)
+
+    const z=cz+sign*1.627
+    for(const [y,d,h,c] of [[.157,.766,.297,ink],[.777,.751,1.12,shell],[1.335,.796,.119,tide],[1.413,.776,.049,ice]]){
+      box(cx,y,z,1.37,h,d,c)
+      for(const s of [-1,1])disk(cx+s*.654,y,z,d,h,c)
+    }
+    label('LOOP WANDS',cx,.773,z+sign*.381,sign>0?0:pi,1.205,.283,shell,ink)
+    for(let k=-2;k<=2;k++) {
+      const x=cx+k*.304, col=rainbow[k+2], h=.678+.216*cos(k*1.91+1), tilt=k*.137
+      put('rod',x,1.373+h/2,z,.065,h,.065,col,0,0,-tilt)
+      const u=x+(h/2+.143)*sin(tilt),v=1.348+h+.143*cos(tilt)
+      // A hollow ring stays readable against the wall of boxed kits.
+      for(let j=0;j<12;j++) {
+        const a=j*pi/6
+        box(u+.138*cos(a),v+.138*sin(a),z,.079,.037,.041,col,0,0,a+half)
+      }
+    }
+  }
+
+  // Model a pearl finish with off-center colored shells and two specular
+  // glints. Opposite faces share a single core and stay legible from behind.
+  function bubble(x,y,z,d,i) {
+    x+=cx;z+=cz
+    ball(x,y,z,d,rainbow[(i+1)%7])
+    for(const s of [-1,1]){
+      put('bulb',x+s*.088*d,y-.017*d,z,.844*d,.935*d,.931*d,rainbow[(i+3)%7])
+      put('bead',x+s*.203*d,y+.033*d,z,.639*d,.856*d,.856*d,i%2?'#badeff':'#e3c9ff')
+      ball(x+s*.468*d,y+.233*d,z+.12*d,.153*d,shell)
+      ball(x+s*.426*d,y+.128*d,z+.25*d,.059*d,shell)
+    }
+  }
+  for(const [y,d,h,c] of [[1.698,2.336,.162,lavender],[1.868,2.16,.22,tide],[1.997,2.239,.064,ice],
+    [3.17,2.16,.077,shell],[3.234,2.24,.084,lavender]]) disk(cx,y,cz,d,h,c)
+  for(let i=0;i<8;i++){
+    const a=pi*(i+.5)/4,x=cx+1.004*cos(a),z=cz+1.004*sin(a)
+    disk(x,2.574,z,.033,1.18,i%2?lavender:ice)
+    ball(x,3.091,z,.095,shell)
+  }
+  for(let j=0;j<10;j++){
+    const a=2.4*j,r=.278+.41*(j%3)/2
+    bubble(r*cos(a),2.232+j*.079,r*sin(a),.243+(j%5)*.063,j)
+  }
+  for(const s of [-1,1]){
+    bubble(0,3.548,s*1.316,.722,s+2)
+    bubble(.063*s,4.125,s*1.041,.609,s+3)
+    bubble(-.019*s,4.374,s*.467,.634,s+5)
+    bubble(-.168*s,3.958,s*1.521,.288,s+1)
+    bubble(.253*s,2.941,s*1.341,.425,s+2)
+  }
+  bubble(0,4.47,0,.517,1)
+  // Rounded sign sandwich, with a pastel rim, thin white piping and
+  // deep blue lettering on both faces.
+  for(const [d,h,w,c] of [[1.11,1.392,2.88,rose],[1.188,1.315,2.797,ice],[1.241,1.244,2.741,shell]]){
+    put('bead',cx,3.761,cz,d,h,w,c)
+  }
+  for(const s of [-1,1]){
+    frame(s*.518,3.72,0,.234,.478,2.214,shell)
+    label('BUBBLEFORM',cx+s*.638,3.792,cz,s*half,2.199,.344,shell,ink)
+    label('DREAM  IN  BUBBLES',cx+s*.638,3.549,cz,s*half,1.504,.126,shell,ocean)
+    label('REAL BUBBLES',cx+s*1.087,1.859,cz,s*half,.939,.148,tide,ink)
+  }
+}

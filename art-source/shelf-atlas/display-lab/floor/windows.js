@@ -1,6 +1,6 @@
 // A layered toy town beyond the shop. The glazing is open so the towers
 // slide against the painted horizon as you walk past the windows.
-import { BackSide, CanvasTexture, CylinderGeometry, Mesh, MeshBasicMaterial, RepeatWrapping, SRGBColorSpace } from 'three'
+import { BackSide, CanvasTexture, SphereGeometry, Mesh, MeshBasicMaterial, RepeatWrapping, SRGBColorSpace } from 'three'
 import { levels, STEP } from './levels.js'
 
 const gold='#ffbd53', ink='#281e48', cream='#fff5bb'
@@ -31,16 +31,16 @@ export function windows(scene,{box,ball,put}) {
   backdrop.colorSpace=SRGBColorSpace
   backdrop.wrapS=RepeatWrapping
   backdrop.repeat.x=2
-  const horizon=new Mesh(new CylinderGeometry(72,72,150,96,1,true,Math.PI/2),
+  const horizon=new Mesh(new SphereGeometry(126,96,48),
     new MeshBasicMaterial({map:backdrop,fog:false,side:BackSide}))
   horizon.position.y=11
   scene.add(horizon)
-  box(0,-.54,-38,150,1,76,ink)
-  box(0,86,-38,150,1,76,ink)
+  box(0,-.54,0,224,1,224,ink)
+
 
   const roofs=['#b33357','#d77740','#4eb9b5','#7253c8']
   for(let i=0;i<37;i++) {
-    const x=(i-18)*2.38,z=-8-rand()*16,h=4.85+rand()*7.6,w=1.25+rand()*2.2
+    const x=(i-18)*2.38,z=-36-rand()*14,h=4.85+rand()*7.6,w=1.25+rand()*2.2
     const tint=roofs[i%4]
     put('rod',x,h*.5,z,w,h,w,i%2?'#58407d':'#42356a')
     for (let j=0;j<3;j++){
@@ -58,7 +58,7 @@ export function windows(scene,{box,ball,put}) {
   }
   // Lanterns carry tiny cabins between the roofs.
   for(let i=0;i<8;i++){
-    const x=(i-3.5)*5.37, y=11.2+rand()*5.6, z=-6-rand()*14
+    const x=(i-3.5)*5.37, y=11.2+rand()*5.6, z=-35-rand()*12
     for(let j=0;j<8;j++){
       const a=j*Math.PI/4
       put('bead',x+.46*Math.sin(a),y,z+.46*Math.cos(a),.86,2.06,.86,j%2?gold:roofs[i%4])
@@ -71,10 +71,12 @@ export function windows(scene,{box,ball,put}) {
   for(const [l,t] of levels.entries()){
     const y=l*STEP, first=l===2?-4:-3,last=[1,0,4][l]
     const left=first*4.4-2.2,right=last*4.4+2.2
-    box((-23+left)/2,y+2.7,-.25,23+left,5.4,.5,t.dark)
-    box((23+right)/2,y+2.7,-.25,23-right,5.4,.5,t.dark)
-    for(const [at,h] of [[.38,.76],[4.9,1]]) box((left+right)/2,y+at,-.25,right-left,h,.49,t.dark)
+    box((-30+left)/2,y+2.7,-.25,30+left,5.4,.5,t.dark)
+    box((30+right)/2,y+2.7,-.25,30-right,5.4,.5,t.dark)
+    box((left+right)/2,y+4.9,-.25,right-left,1,.49,t.dark)
+    for(const [a,b] of (l?[[left,right]]:[[left,-2.15],[2.15,right]])) box((a+b)/2,y+.38,-.25,b-a,.76,.49,t.dark)
     for(let i=first;i<=last;i++){
+      if (!l&&!i) continue
       const x=i*4.4
       box(x,y+.74,-.06,4.4,.14,.4,gold)
       box(x,y+4.35,-.06,4.4,.15,.42,gold)

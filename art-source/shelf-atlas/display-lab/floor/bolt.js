@@ -1,0 +1,139 @@
+// Scene 023. The wheel workshop and crane robot face each other across
+// the entrance. Local +Z is the printed face, +X runs along each shelf.
+const pi=Math.PI, gold='#ffbb14', light='#ffe485', ink='#181932', tire='#222234'
+const dark='#303245', silver='#a4b6c4', ivory='#fff6da', blue='#50deef', orange='#e46525'
+
+export function boltCrew({fixture,solid,details,source}) {
+  for(const side of [-1,1]){
+    const x=4.58*side, z=5.88, ry=-side*(pi-.8), c=Math.cos(ry), s=Math.sin(ry)
+    const X=(u,v)=>x+u*c+v*s, Z=(u,v)=>z-u*s+v*c
+    const {face}=fixture(22,x,z,0,ry,'Bolt Crew')
+    // Two rows of four kits below the robot. One deep shelf under the
+    // interchangeable wheels. The narrow-stock backs face the side aisles.
+    for(let j=0;j<(side>0?2:1);j++)for(let i=0;i<4;i++){
+      const p=source('023-0'+(1+(i+j+(side<0?1:0))%5)), u=(i-1.5)*.88
+      face(u,.18+j*.724,.553,.836,.661,.36,0,'kit',p)
+      face(-u,.18+j*.724,-.553,.836,.661,.36,pi,'kit',p)
+    }
+    for(let i=-4;i<=4;i++){
+      const u=i*.38
+      solid('Bolt Crew',X(u,0)-.61,X(u,0)+.61,Z(u,0)-.59,Z(u,0)+.59,0,4.6)
+    }
+
+    details.push(({put,label})=>{
+      const piece=(type,u,y,v,w,h,d,col,rx=0,rz=0)=>put(type,X(u,v),y,Z(u,v),w,h,d,col,rx,ry,rz)
+      const box=(...args)=>piece('box',...args)
+      const disk=(u,y,v,r,depth,col)=>piece('rod',u,y,v,r*2,depth,r*2,col,pi/2)
+      const tag=(text,u,y,v,w,h,bg,fg)=>label(text,X(u,v),y,Z(u,v),ry+(v<0?pi:0),w,h,bg,fg)
+      function beam(ax,ay,bx,by,v,w,d,col){
+        box((ax+bx)*.5,(ay+by)*.5,v,Math.hypot(bx-ax,by-ay),w,d,col,0,Math.atan2(by-ay,bx-ax))
+      }
+      function wheel(u,y,v,r,hub,large=false){
+        const n=large?22:12, depth=large?.9:r*.76
+        if(large) piece('tire',u,y,v,r,r,1,tire)
+        else disk(u,y,v,r*.88,depth,tire)
+        for(let i=0;i<n;i++){
+          const a=i*2*pi/n
+          if(large && Math.cos(a)<-.32)continue
+          for(const k of large?[-1,1]:[0]){
+            const th=a+(k>0?.063:0)
+            box(u+Math.sin(th)*r*.903,y+Math.cos(th)*r*.903,v+k*.244,r*(large?.187:.33),r*.158,depth*(large?.45:1.02),i%2?tire:dark,k*.15,-th)
+          }
+        }
+        for(const k of [-1,1]){
+          if(!large && Math.abs(v)>.36 && Math.sign(v)!==k)continue
+          const face=v+k*depth/2
+          disk(u,y,face,r*(large?.49:.68),.041,dark)
+          disk(u,y,face+k*.026,r*(large?.455:.57),.036,hub)
+          disk(u,y,face+k*.054,r*(large?.39:.435),.024,ink)
+          if(large)continue
+          disk(u,y,face+k*.069,r*.21,.024,silver)
+          for(let j=0;j<5;j++){
+            const a=2*pi*j/5
+            disk(u+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35,face+k*.084,r*.062,.015,ivory)
+          }
+        }
+      }
+      const ledge=(y,col=gold)=>{
+        box(0,y,0,3.67,.09,1.22,ink)
+        box(0,y,0,3.69,.046,1.24,col)
+      }
+      box(0,.067,0,3.69,.13,1.2,ink)
+      box(0,.86,0,3.58,1.52,.1,dark)
+      ledge(.142);ledge(.866)
+      const strip=(y,text)=>{
+        box(0,y,0,3.62,.38,1.18,gold)
+        for(const k of [-1,1]){
+          tag(text,0,y,k*.604,2.62,.36,ink,ivory)
+          for(let i=0;i<2;i++)for(const a of [-1,1])box(a*(1.45+i*.18),y,k*.607,.085,.36,.016,ink,0,-.4)
+        }
+      }
+      for(const u of [-1.78,1.78])box(u,.89,0,.08,1.56,1.2,ink)
+      if(side<0){
+        // A die-cut rubber wheel rises out of the rim bar.
+        strip(1.108,'ONE CHASSIS   /   TEN WAYS TO ROLL')
+        for(let j=0;j<2;j++){
+          const yy=1.36+j*.72
+          ledge(yy,silver)
+          for(let i=-2;i<=2;i++)for(const k of [-1,1])
+            wheel(i*.674,yy+.365,k*.39,.323,[gold,silver,blue,orange,silver][(i+2+j)%5])
+        }
+        for(const u of [-1.77,1.77])box(u,2.07,0,.085,1.48,1.17,dark)
+        ledge(2.8)
+        wheel(0,3.486,0,1.529,gold,true)
+        for(const k of [-1,1]){
+          tag('ROLL',0,3.72,.524*k,.816,.303,ink,ivory)
+          tag('BUILD',0,3.44,.524*k,.923,.293,ink,gold)
+          tag('BEYOND',0,3.173,.524*k,.753,.213,ink,ivory)
+        }
+        return
+      }
+      ledge(1.59)
+      strip(1.834,'BOLT CREW   ✦   SMALL PARTS, BIG POSSIBILITIES')
+      ledge(2.053,silver)
+      // Four loose samples lead into the assembled crane, in the same
+      // left-to-right order as the kits and with matching high-vis paint.
+      for(let j=0;j<4;j++){
+        const u=(j-1.5)*.88
+        box(u,2.28,.39,.6,.19,.28,gold)
+        box(u+.09,2.43,.38,.24,.16,.22,j%2?orange:dark)
+        for(const d of [-1,1]){
+          disk(u+d*.18,2.2,.558,.106,.096,tire)
+          disk(u+d*.18,2.2,.611,.055,.02,silver)
+        }
+        box(u+.1,2.438,.504,.163,.085,.024,blue)
+        if(j%2) beam(u-.25,2.36,u+.06,2.59,.34,.059,.072,gold)
+      }
+      box(-.25,2.57,-.11,2.15,.42,.74,ink)
+      box(-.25,2.86,-.11,2.02,.27,.84,gold)
+      for(const u of [-1.05,.59])wheel(u,2.58,-.11,.497,silver)
+      for(const u of [-.96,.5])beam(-.23,3.47,u,2.86,-.18,.28,.59,dark)
+      box(-.24,3.27,-.095,1.23,.57,.83,orange)
+      box(-.24,3.42,-.095,1.35,.52,.89,gold)
+      for(const k of [-1,1]){
+        box(-.24,3.47,.361*k-.095,1.24,.285,.25,ink)
+        for(const u of [-.58,.08])box(u,3.48,.5*k-.095,.213,.107,.032,blue,0,u<-.3?-.12:.12)
+      }
+      box(-.24,3.78,-.085,.72,.28,.61,dark)
+      for(const k of [-1,1]){
+        beam(-.24,3.89,1.09,4.71,k*.167-.09,.23,.118,gold)
+        beam(-.24,3.75,1.09,4.57,k*.167-.09,.07,.09,ink)
+        disk(-.24,3.86,k*.235-.09,.172,.077,silver)
+      }
+      beam(1.06,4.68,1.58,4.68,-.09,.196,.46,gold)
+      disk(1.55,4.68,-.09,.157,.48,ink)
+      box(1.55,4.28,-.09,.04,.72,.04,ink)
+      disk(1.55,3.94,-.09,.153,.23,gold)
+      for(const k of [-1,1]){
+        beam(1.55,3.94,1.55+k*.222,3.68,-.09,.102,.16,ink)
+        beam(1.55+k*.222,3.68,1.55+k*.105,3.51,-.09,.08,.16,gold)
+      }
+      box(-1.471,3.368,-.5,.762,2.59,.173,ink)
+      for(const k of [-1,1]){
+        const y=k>0?4.41:3.86
+        label('BOLT',X(-1.471,k*.105-.5),y,Z(-1.471,k*.105-.5),ry+(k>0?0:pi),.728,.373,ink,ivory)
+        label('CREW',X(-1.471,k*.105-.5),y-.371,Z(-1.471,k*.105-.5),ry+(k>0?0:pi),.728,.373,ink,gold)
+      }
+    })
+  }
+}

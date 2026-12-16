@@ -12,7 +12,7 @@
 #start nav { display:flex; gap:1.5rem; margin:1rem auto 0; font-size:.84rem; justify-content:center }
 #start nav a { color:var(--mint); text-underline-offset:.24em }
 #start .brand { letter-spacing:.11em }
-.ring-hint { position:fixed; left:50%; bottom:10%; transform:translateX(-50%); padding:.58em 1em; border-radius:22px; background:var(--gold); color:var(--ink); font-size:.96rem; font-weight:850; box-shadow:0 3px 0 #4e2338; white-space:pre; pointer-events:none }
+.ring-hint { position:fixed; left:50%; bottom:max(12%, 6.6rem); transform:translateX(-50%); padding:.58em 1em; border-radius:22px; background:var(--gold); color:var(--ink); font-size:.96rem; font-weight:850; box-shadow:0 3px 0 #4e2338; white-space:pre; pointer-events:none }
 @media (min-width:800px) and (min-height:560px) {
   #start.showcase {
     background:linear-gradient(90deg,#171333 0%,#201841fa 27%,#231a42eb 38%,#20193980 50%,#20193905 64%),
@@ -26,3 +26,6 @@
   #start.showcase .hero b { margin-left:-1.5em; padding-left:2em; transform:none; font-size:clamp(14px,1.3vw,20px) }
   #start.showcase footer { text-shadow:0 2px 4px #100a24 }
 }
+.reference { position:fixed; right:1.1rem; top:1rem; margin:0; padding:.4rem; background:#21193f; border:2px solid var(--gold); border-radius:16px; pointer-events:none; box-shadow:0 8px 30px #130c2d66; color:var(--gold) }
+.reference img { display:block; max-width:29vw; max-height:43vh; border-radius:10px }
+.reference figcaption { font-size:clamp(.65rem,1vw,.9rem); font-weight:760; padding:.42rem .24rem .14rem; text-align:center }

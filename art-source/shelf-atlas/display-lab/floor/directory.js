@@ -1,14 +1,17 @@
 // The same coordinates as the 3D floor, with the front doors at the bottom.
 // A ramp appears on both connected plans. Never join two plans across the page.
-import { levelOf, levels, ramps, rampAt } from './levels.js'
+import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
+import { staffStops } from './staff.js'
+import { arrivalStops } from './arrival.js'
+import { stage } from './site.js'
 
 const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
-const width = 1344, height = 756, card = 416, unit = 8.3
+const width = 1344, height = 756, card = 416, unit = 6.14
 const X = x => card / 2 - unit * x
-const Y = z => 486 - unit * z
+const Y = z => 471 - unit * z
 const stops = { shelf: 'Pick  ·  23 Hatchwood', reserve: 'Reserve  ·  R1', stage: 'Stage  ·  03', bay: 'Pickup  ·  Bay 03' }
 
-export function addDirectory({ player, bays, job, loop, cameras, bus }) {
+export function addDirectory({ player, bays, job, loop, cameras, bus, world, stations = [] }) {
   const canvas = document.createElement('canvas')
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
@@ -18,13 +21,16 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
   const ctx = canvas.getContext('2d', { alpha: false })
   const menu = document.getElementById('start'), clock = document.getElementById('clock')
   const floors = levels.map((_, i) => bays.filter(b => b.level === i).sort((a, b) => +a.id - +b.id))
+  const walls = levels.map((_, i) => (world?.solids || []).filter(s =>
+    s.minY < STEP*i + 1.8 && s.maxY > STEP*i + .05))
   let path = [], order = false, last = '', destination
   bus.on('start', ({ mode }) => {
     order = mode === 'order'
-    if (!order) path = []
+    if (!order) { path = []; destination = undefined }
     last = ''
   })
   bus.on('path', points => {
+    last = ''
     path = points
     const end = points.at(-1)
     const distance = key => {
@@ -77,9 +83,9 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
     const x = X(0), y = Y(20)
     if (i) {
       box(X(10.8), Y(26), 21.6*unit, 20*unit, 5, '#312750')
-      for (let k = 0; k < 17; k++) dot(x - 53 + (k*37)%108, Y(8) - (k*47)%122, 1.15, '#776699')
+      for (let k = 0; k < 17; k++) dot(x - 39 + (k*37)%78, Y(8) - (k*47)%94, 1.15, '#776699')
     }
-    box(x-46, y-21, 92, 42, 18, ink)
+    box(x-36, y-21, 72, 42, 18, ink)
     dot(x,y,18,gold)
     dot(x,y,15,ink)
     for (let k = 0; k < 8; k++) {
@@ -88,21 +94,20 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
       dot(u,v,3.8,k%2 ? '#70e5cf' : '#ff7984')
     }
     dot(x,y,5,gold)
-    text('WONDER', x, y+34, 12, i ? gold : ink)
-    text('WHEEL', x, y+48, 12, i ? gold : ink)
+    text('WHEEL', x, y+31, 11, i ? gold : ink)
   }
   function slope(r, i) {
     const up = r.i === i
     const x = X(r.x), y = Y(16), top = Y(26)
     const color = levels[up ? i+1 : i-1].dark
-    box(x-14, top, 28, 20*unit, 5, color)
+    box(x-11, top, 22, 20*unit, 5, color)
     const dir = (up ? 1 : -1) * r.sign
     for (const z of [7.5,24.5]) {
       const h = Y(z)
       line([[x-7,h+dir*4],[x,h-dir*3],[x+7,h+dir*4]], paper, 2.5)
     }
     ctx.save()
-    ctx.translate(x + (order ? 7 : 0), y)
+    ctx.translate(x + (order ? 5 : 0), y)
     ctx.rotate(-Math.PI/2)
     text((up ? 'UP TO 0' : 'DOWN TO 0') + (up ? i+2 : i), 0,0,order ? 10 : 12,paper)
     ctx.restore()
@@ -119,6 +124,9 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
         const segment = [[X(previous.x), Y(previous.z)], [X(point.x), Y(point.z)]]
         line(segment,ink,6)
         line(segment,gold,3.2)
+        const [[x,y],[u,v]] = segment
+        const count = Math.ceil(Math.hypot(u-x,v-y)/13)
+        for (let j=0; j<count; j++) dot(x+(u-x)*j/count,y+(v-y)*j/count,2.35,paper)
       }
       previous = point
     }
@@ -129,21 +137,64 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
       dot(X(end.x),Y(end.z),2.5,ink)
     }
   }
-  function stations(i) {
+  function counters(i) {
     const mark = (key, label, w, offset) => {
       const s = job.stations[key]
       if (levelOf(s) !== i) return
-      const x = X(s.x), y = Y(s.z) + offset
+      const x = X(s.x) + (key==='stage' ? 10 : 0), y = Y(s.z) + offset
       const active = order && destination === key
       box(x-w/2,y-10,w,20,5,active ? gold : ink)
       text(label,x,y,12,active ? ink : paper)
     }
-    mark('stage','STAGE',48,10)
-    mark('bay','03',28,-2)
-    mark('wrongBay','06',28,-2)
-    mark('reserve','R1',29,-5)
-    if (order) mark('shelf','PICK',39,-3)
+    mark('stage','STAGE',46,24)
+    mark('bay','03',23,5)
+    mark('wrongBay','06',23,5)
+    mark('reserve','R1',25,-7)
+    if (order) mark('shelf','PICK',39,-8)
   }
+  function clipPlan() {
+    ctx.beginPath()
+    ctx.rect(X(30)-3,Y(46)-3,60*unit+6,46*unit+6)
+    ctx.clip()
+  }
+
+  // Project the footprint of the actual counters, columns and walls. Keep
+  // the same scale for the map of the grounds and the three indoor tickets.
+  function trace(i) {
+    for (const s of walls[i]) {
+      const w=Math.max(2,(s.maxX-s.minX)*unit), h=Math.max(2,(s.maxZ-s.minZ)*unit)
+      const color = s.area==='Motor' ? '#574568' : (w<=2 || h<=2) ? '#9d7f67' : '#dcc096'
+      box(X(s.maxX),Y(s.maxZ),w,h,Math.min(w/2,h/2,3),color)
+    }
+  }
+  function demo(x,y,r) {
+    dot(x,y,r,ink)
+    dot(x,y,r-2,gold)
+    text('✦',x,y,13,ink)
+  }
+  function store(i) {
+    const { dark } = levels[i]
+    box(X(30)-3,Y(46)-3,60*unit+6,46*unit+6,10,dark)
+    box(X(30),Y(46),60*unit,46*unit,7,'#fff9e8')
+    ctx.save()
+    clipPlan()
+    trace(i)
+    ctx.restore()
+    if (!i) {
+      for (const z of [4.7,40.7]) {
+        box(X(-30)-5,Y(z)-9,12,18,2,gold)
+        text('›',X(-30),Y(z)-2,20,ink)
+      }
+      box(X(2.15),Y(0)-4,4.3*unit,9,2,gold)
+      text('ENTRY',X(0),Y(0)+14,11,ink)
+      box(X(stage.x)-23,Y(stage.z)-9,46,18,5,ink)
+      text('SHOW',X(stage.x),Y(stage.z),11,gold)
+    }
+    wheel(i)
+    for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
+    for (const p of stations) if (p.level === i) demo(X(p.x),Y(p.z),p.r*unit)
+  }
+
   function panel(i) {
     const { dark, name, mark } = levels[i], current = levelOf(player) === i
     const rows = floors[i], n = Math.ceil(rows.length/2)
@@ -157,32 +208,82 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
     text(name,77,115,27,paper,'left',850)
     if (current) text('YOU ARE HERE',card-19,116,13,gold,'right')
     else text(mark,card-24,116,21,paper)
-    box(X(22.6)-3,Y(39.5)-3,45.2*unit+6,39.5*unit+6,11,dark)
-    box(X(22.6),Y(39.5),45.2*unit,39.5*unit,8,'#f7deb2')
-    box(X(18.25),Y(35.6),36.5*unit,31.6*unit,8,'#fff9e8')
-    wheel(i)
-    for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
-    stations(i)
+    text(['GROUND   /   Entrance & pickup', 'MEZZANINE   /   Change ramps at the rear', 'TOP FLOOR   /   Hatchwood & reserve R1'][i],
+      card/2,165,13,dark)
+    store(i)
+    counters(i)
     line([[14,501],[card-14,501]],'#c3a984',1.5,[3,5])
     dot(0,501,6,ink)
     dot(card,501,6,ink)
     for (const [k,b] of rows.entries()) {
       const side = Math.abs(Math.sin(b.ry)) > 0.5
-      const w = side ? 30 : 49, h = side ? 47 : 29
+      const w = side ? 24 : 36, h = side ? 35 : 23
       const x = X(b.x - 0.75*Math.sin(b.ry)), y = Y(b.z - 0.75*Math.cos(b.ry))
       const target = b.id === '23' && order && destination === 'shelf'
       const near = current && Math.hypot(player.x - b.x,player.z - b.z) < 5
       const fill = target ? gold : near ? ink : dark
       box(x-w/2,y-h/2,w,h,6,fill)
-      text(b.id,x,y,15,target ? ink : paper)
+      text(b.id,x,y,14,target ? ink : paper)
       const a = 17 + Math.floor(k/n)*196, base = 521 + (k%n)*19.5
       if (near || target) box(a-5, base-9, 188, 18, 6, target ? gold : '#f4d49e')
       text(b.id,a,base,13.5,dark,'left',850)
       text(b.title,a+26,base,14,ink,'left',650,154)
     }
+    ctx.save()
+    clipPlan()
     route(i)
+    ctx.restore()
     if (current) pointer(X(player.x),Y(player.z),player.yaw)
     ctx.restore()
+  }
+  function site() {
+    const crew = player.z >= 0
+    const places = [...arrivalStops,...staffStops]
+    const near = (crew ? staffStops : arrivalStops).reduce((a,b) => {
+      const dist = p => Math.hypot(p.x-player.x,p.z-player.z)
+      return dist(a)<dist(b) ? a : b
+    })
+    const badge = (s,x,y,r) => {
+      const crewId = staffStops.indexOf(s)+1
+      const key = crewId || 'ABC'[arrivalStops.indexOf(s)]
+      const bg = crewId ? levels[2].dark : levels[0].dark
+      dot(x,y,r+1.5,paper)
+      dot(x,y,r,near===s ? gold : bg)
+      text(key,x,y,r+2,near===s ? ink : paper)
+    }
+    box(32,86,646,610,20,paper)
+    text('Grounds & crew',73,124,28,ink,'left')
+    text('01    /    Ground level',74,154,15,levels[0].dark,'left')
+    ctx.save()
+    ctx.translate(94,-9)
+    box(X(30),Y(0),80*unit,31*unit,5,'#c4dad7')
+    box(X(2.7),Y(0),5.4*unit,31*unit,1,'#8abaaf')
+    for (const z of [-12,-19.8]) line([[X(30),Y(z)],[X(-50),Y(z)]],paper,1.5,[5,7])
+    box(X(-30),Y(58),20*unit,58*unit,4,'#f4dbb6')
+    box(X(-30),Y(58),20*unit,12*unit,4,'#d3bbe5')
+    trace(0)
+    store(0)
+    route(0)
+    for (const s of places) badge(s,X(s.x),Y(s.z),9.5)
+    pointer(X(player.x),Y(player.z),player.yaw)
+    ctx.restore()
+    box(696,86,616,610,20,paper)
+    const bar = (y,title,color,current) => {
+      box(696,y,616,58,y===86?[20,20,0,0]:0,color)
+      text(title,724,y+29,24,paper,'left')
+      if (current) text('YOU ARE HERE',1282,y+29,14,gold,'right')
+    }
+    bar(86,'Forecourt',levels[0].dark,!crew)
+    bar(296,'Crew & freight',levels[2].dark,crew)
+    function row(s,x,y) {
+      if (near===s) box(x-22,y-20,266,40,10,'#f4d49e')
+      badge(s,x,y,15)
+      text(s.name,x+29,y,18,ink,'left',720,206)
+    }
+    arrivalStops.forEach((s,k)=>row(s,740,174+44*k))
+    staffStops.forEach((s,k)=>row(s,k<6 ? 740 : 1038,389+46*(k%6)))
+    line([[719,648],[1288,648]],'#c3a984',1.5,[3,5])
+    text(crew ? 'The gold side doors lead back to the shop.' : 'Follow the central walkway to the gold entrance.',724,672,16,ink,'left',680)
   }
   function paint() {
     const dpr = Math.min(2, devicePixelRatio || 1)
@@ -203,9 +304,11 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
       ctx.restore()
     }
     text('Store directory',179,44,29,paper,'left')
-    if (order && destination) {
-      text('NEXT STOP',539,44,13,gold,'left')
-      text('0'+(levelOf(job.stations[destination])+1)+'   /   '+stops[destination],643,44,20,paper,'left',800,274)
+    if (order) {
+      if (destination) {
+        text('NEXT STOP',539,44,13,gold,'left')
+        text('0'+(levelOf(job.stations[destination])+1)+'   /   '+stops[destination],643,44,20,paper,'left',800,274)
+      }
       // Reading the map doesn't stop the race. Keep its existing clock visible.
       text(clock?.textContent || '',1021,44,16,gold,'center',750,164)
     }
@@ -214,12 +317,26 @@ export function addDirectory({ player, bays, job, loop, cameras, bus }) {
       text('TAB',1157,43,15,ink)
       text('Back to store',1198,43,17,paper,'left')
     }
-    levels.forEach((_, i) => panel(i))
+    const outside = player.z < 0 || player.x < -30
+    if (outside) site()
+    else levels.forEach((_, i) => panel(i))
     pointer(47,727,Math.PI)
     text('You',71,727,16,paper,'left')
-    text('01   /   Stage & pickup at the entrance',165,727,16,paper,'left',650)
-    text('02   /   Change ramps behind the wheel',544,727,16,paper,'left',650)
-    text('03   /   Hatchwood & reserve R1',960,727,16,paper,'left',650)
+    demo(154,727,10)
+    text('Demo',173,727,16,paper,'left')
+    if (order) {
+      text('01   /   Stage & pickup by the entrance',280,727,16,paper,'left',650)
+      text('02   /   Switch ramps at the rear',667,727,16,paper,'left',650)
+      text('03   /   Hatchwood & R1',1056,727,16,paper,'left',650)
+    } else {
+      const shortcuts = [['4','Wander Stage'],['5','Lot'],['6','Crew'],['7','Dock'],['N','Next highlight']]
+      for (const [k,[key,name]] of shortcuts.entries()) {
+        const x = [292,542,684,832,989][k]
+        box(x,714,26,26,6,gold)
+        text(key,x+13,727,15,ink)
+        text(name,x+37,727,16,paper,'left')
+      }
+    }
   }
   loop.add({ frame() {
     const show = cameras.active === cameras.overview && menu.hidden

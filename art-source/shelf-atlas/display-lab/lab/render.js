@@ -159,7 +159,7 @@ export class LabScene {
       const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z, b.y == null ? 0 : ((camPos.y || 0) - b.y) * 2.9)
       // Back-to-back floor displays have a solid divider. Spend the memory
       // on the next visible bay instead of loading the hidden face behind it.
-      const behind = b.level != null && (camPos.z-b.z)*Math.cos(b.ry) + (camPos.x-b.x)*Math.sin(b.ry) < -1
+      const behind = b.level != null && !b.wrap && (camPos.z-b.z)*Math.cos(b.ry) + (camPos.x-b.x)*Math.sin(b.ry) < -1
       if ((!behind && dist < this.range) || b.id === focusId) near.add(b.id)
       if ((!behind && dist < this.range + (this.maxTex <= 512 ? 1.5 : 6)) || b.id === focusId) keep.add(b.id)
     }

@@ -1,3 +1,5 @@
+import { buildSite, stage } from './site.js'
+import { dressFloor } from './stock.js'
 import { layout } from '../../../../game/data/layout/index.js'
 import { pickSite } from '../../../../game/src/game/stations.js'
 import { WorldModel } from '../../../../game/src/world/world-model.js'
@@ -5,7 +7,7 @@ import { runDisplay } from '../lab/api.js'
 import { DISPLAYS } from '../lab/registry.js'
 import { ORIGINALS } from './originals.js'
 import { cabinet, stacks } from './stacks.js'
-import { levels, STEP, followSurface, floorPlanner } from './levels.js'
+import { STEP, followSurface, floorPlanner } from './levels.js'
 
 const pick = pickSite(0, 31.4, '☾ Night', '☀ Day')
 const attic = 2 * STEP
@@ -30,22 +32,40 @@ const titles = [
   'Pocket Toys', 'Collectors', 'Discovery Lab', 'Build & Rescue', 'Hatchwood', 'Studio Arcade',
   ...stacks.map(s => s.title),
 ]
-// Each floor has its own circuit of storefronts around an open atrium.
-// In plan: west wall, east wall, rear wall, front wall. 0 reserves a doorway.
-const shopfronts = [
-  [[25,22,26,3,13],[30,17,31,16,21],[27,14,28,15,29],[32,0,0,0]],
-  [[35,1,36,2,37],[33,10,34,9,11],[4,38,5,39,20],[12,24,0,0]],
-  [[40,18,41,42,43],[46,6,47,8,7],[44,19,23,45,0],[0,0,0,0]]
+// Shelf anchors. The second coordinate runs from the entrance towards
+// the stage. Headings are quarter-turns from +Z. Stars mark wall fixtures.
+const islands = [
+  [
+    [25,20,5.6,-1],[22,19.6,16,-1],[26,20,25.8,2],[3,21,36,-1],
+    [30,-20.4,6.5,1],[17,-20.5,16,1],[31,-20.5,25.6,2],[16,-20.5,36,2],
+    [27,14,37,2],[14,6.9,39,2],[28,0,43.9,2],[15,-6.9,39,2],[29,-14,36.5,2],
+    [13,27.25,11,-1,true],[21,-27.25,12.5,1,true],[32,28.6,29,-1,true],
+  ],
+  [
+    [35,19.6,6.4,-1],[1,20.2,16.5,-1],[36,19.8,27.5,2],[2,21.2,37,2],
+    [33,-20,6,1],[10,-20.1,15.5,1],[34,-20.7,25,2],[9,-21.1,35.1,1],
+    [4,14,37,2],[38,7,40,2],[5,0,36,2],[39,-7,39,2],[20,-14,36,2],
+    [37,28.7,10,-1,true],[11,-28.24,11.5,1,true],[12,28.3,31.8,-1,true],[24,-27.25,29.4,1,true],
+  ],
+  [
+    [40,19.5,6,-1],[18,20.4,16,-1],[41,20,26,2],[42,21,36,-1],
+    [46,-20.2,5.6,1],[6,-20.6,15.5,1],[47,-20,25.8,2],[8,-20.8,36,1],
+    [44,14,37.5,2],[19,7,39.2,2],[23,0,36.5,2],[45,-7,40.6,2],
+    [43,28.6,9.7,-1,true],[7,-27.25,10.8,1,true],
+  ]
 ]
 export const SPAWN = { spawn: [0, 0, 1.6], facing_degrees: 180 }
 export const ollo = { x: -2.86, z: 8.42 }
+// Match the enlarged demonstration to the stock carried by its circular rack.
 export const exhibits = [
-  ['claw',0,12.45,12.9], ['drums',0,-12.45,12.9],
-  ['skycity',0,12.45,21.2], ['gloop',0,-12.45,21.2],
-  ['gamepad',1,-12.45,12.9], ['clawbox',1,12.45,12.9],
-  ['fort',1,12.45,21.2], ['windup',1,-12.45,21.2],
-  ['harp',2,-12.45,20.9], ['bookhouse',2,12.45,13.2],
-].map(([name,level,x,z]) => ({name,level,x,z,y:level*STEP}))
+  ['claw',0,14.1,10,22],['drums',0,-14.1,11,17],
+  ['skycity',0,14.1,20.35,27],['gloop',0,-14.3,20,21],
+  ['rail',0,4.92,11.3,25],['crayons',0,-5.15,12.9,15],
+  ['gamepad',1,-14.42,10.3,33],['clawbox',1,14.25,11,35],
+  ['fort',1,14.3,20.9,36],['windup',1,-14.1,19.7,34],
+  ['harp',2,-14.36,20.55,46],['bookhouse',2,14.42,11,40],
+  ['compact',2,-14.3,10,6],['hatch',2,14.05,20,43],
+].map(([name,level,x,z,department]) => ({name,level,x,z,department,y:level*STEP}))
 export const viewPoint = (bay, d = 4.1) => ({
   x: bay.x + Math.sin(bay.ry) * d, y: bay.y, z: bay.z + Math.cos(bay.ry) * d,
 })
@@ -53,8 +73,8 @@ export const viewPoint = (bay, d = 4.1) => ({
 function addFootprint(world, bay) {
   const { x, y, z, title, ry } = bay
   const c = Math.round(Math.cos(ry)), s = Math.round(Math.sin(ry))
-  const half = 3.05, steps = 12, size = 2 * half / steps
-  const edge = Array(steps).fill(-0.45)
+  const half = 3.08, steps = 12, size = 2 * half / steps
+  const edge = Array(steps).fill(0.46)
   for (const p of bay.prims) {
     if (!['box', 'pack', 'card'].includes(p.kind) || p.y >= 1.8 || p.y + p.h <= 0.05) continue
     const cos = Math.abs(Math.cos(p.ry)), sin = Math.abs(Math.sin(p.ry))
@@ -74,10 +94,10 @@ function addFootprint(world, bay) {
   for (let i = 0; i < steps;) {
     const start = i, front = edge[i++]
     while (i < steps && edge[i] === front) i++
-    const b = bounds(start*size-half, i*size-half, -2.95, front)
+    const b = bounds(start*size-half, i*size-half, -bay.back, front)
     world.solids.push({ area: title, minX: b.x0, maxX: b.x1, minY: y, maxY: y+3, minZ: b.z0, maxZ: b.z1 })
   }
-  world.zones.push({ name: bay.id + ' · ' + title, kind: 'department', y, ...bounds(-half,half,-2.95,5.25) })
+  world.zones.push({ name: bay.id + ' · ' + title, kind: 'department', y, ...bounds(-half,half,-bay.back,4.5) })
 }
 
 export function buildFloor() {
@@ -95,12 +115,20 @@ export function buildFloor() {
   function solid(area, minX, maxX, minZ, maxZ, minY = 0, maxY = 18) {
     world.solids.push({ area, minX, maxX, minZ, maxZ, minY, maxY })
   }
-  solid('Front', -24,24,-1,0)
-  solid('Rear', -24,24,39.5,40.5)
-  for (const x of [-22.8,22.8]) solid('Wall',x-0.2,x+0.2,0,39.5)
+  solid('Front', -30,-2.15,-.5,.12)
+  solid('Front', 2.15,30,-.5,.12)
+  solid('Front', -2.15,2.15,-.5,.12,4.8,19)
+  solid('Rear', -30,30,46,46.5)
+  solid('Wall',30,30.4,0,46)
+  for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) solid('Staff wall',-30.15,-29.85,a,b)
+  solid('Wall',-30.15,-29.85,0,46,4.8,19)
+  solid('Wander Stage',stage.x-3.15,stage.x+3.15,stage.z-1.55,stage.z+1.55,0,4.63)
+  const cases=[],art=[]
+  buildSite({art:(...item)=>art.push(item),face:(...item)=>cases.push(item),solid:(area,x,X,z,Z,y=0,Y=4.9)=>solid(area,x,X,z,Z,y,Y)})
   solid('Wonder Wheel',-5.65,5.65,17.5,22.5,0,12.5)
+  solid('Speedway',19.05,20.95,.8,2.55,0,2.5)
   solid('Ollo',ollo.x-.56,ollo.x+.56,ollo.z-.69,ollo.z+.69,0,2.2)
-  for (const {name,x,y,z} of exhibits) solid(name,x-1.03,x+1.03,z-1.03,z+1.03,y,y+2.8)
+
   for (const x of [-10.8,10.8]) for (const z of [6,12.6,19.4,26])
     solid('Column',x-.33,x+.33,z-.33,z+.33)
   solid('Pick up',-12.8,-4.9,0,1.09,0,2.5)
@@ -122,23 +150,18 @@ export function buildFloor() {
   rail(2,-7.5,6,10.8,6)
   rail(2,-10.8,26,10.8,26)
   for (const x of [10.8,-10.8]) for (const level of [1,2]) rail(level,x,6,x,26)
-  for (const [level, walls] of shopfronts.entries()) {
-    const theme = levels[level], y = level*STEP
-    for (const [wall, ids] of walls.entries()) {
-      ids.forEach((number, i) => {
-        if (!number) return
-        const id = String(number).padStart(2,'0')
-        const [x,z,ry] = [
-          [19.65,6.45 + i*6.48,-Math.PI/2],[-19.65,6.45 + i*6.48,Math.PI/2],
-          [13.2 - i*6.6,36.5,Math.PI], [[13.2,6.6,-6.6,-13.2][i],3,0],
-        ][wall]
-        const prims = sources.get(id) ?? cabinet(stacks[number-25],theme.dark,theme.trim)
-        const bay = { id, title: titles[number-1], x, y, z, level, ry, prims }
-        bays.push(bay)
-        addFootprint(world,bay)
-      })
+  for (const [level, floor] of islands.entries()) {
+    for (const [number,x,z,quarter,wall=false] of floor) {
+      const id=String(number).padStart(2,'0')
+      const prims=sources.get(id) ?? cabinet(stacks[number-25])
+      const rear=Math.max(.5,...prims.filter(p=>p.kind!=='shadow').map(p=>-p.z+(p.d||0)*.5))
+      const back=wall?(x<0?29.85:30)-Math.abs(x):rear+.76
+      const bay={ id,title:titles[number-1],x,y:level*STEP,z,level,ry:quarter*Math.PI/2,prims,back,rear,wall }
+      bays.push(bay)
+      addFootprint(world, bay)
     }
   }
-  world.departments = bays.length
-  return { world, bays, rails, job }
+  const dressing=dressFloor(bays,exhibits,solid,cases,art)
+  world.departments=bays.length
+  return {world,bays,rails,job,...dressing}
 }

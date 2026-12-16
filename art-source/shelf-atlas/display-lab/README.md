@@ -6,15 +6,28 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Explore store** starts by Ollo. Press **E** to ring the bell, **F** for a lap on the overhead train and **Tab** for the [directory](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=overview). Walk the two ramps or jump to the Station, Loop and Attic with **1**, **2** and **3**. Use **[ ]** to visit all 47 displays. Aim and press **E**, **Space** or click to inspect a package. Repeat or move to put it back. **C** changes eye height, **B** compares billboards and cartons, and **V** checks grayscale.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **G** visits 13 product arrangements. **Shift+G** goes back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+
+| Atlas | Arrangement to compare |
+|---|---|
+| 023 | The crane and four samples sit above two rows of kits. The tire faces them across the aisle with two rows of loose wheels. |
+| 046, 007, 035 | A track loops over Motor Pool. Marbles follow the Loopworks rails above boxed kits and scoop bins. Bubbleform has a pearl arch and wand racks. |
+| 003 | A giant keyboard, boxed synths, mechanical orchestra and hanging instruments frame the stage. |
+| 045, 030, 067 | Three demo screens with tethered pads, rows of cases, clamshells and an oversized controller. The demos are props. |
+| 124, 134, 025 | A flying carousel hangs over curved plush shelves. The neighboring rover has its own showcase. Soft Studio has loose samples over kits and a suspended spool. |
+| 047 | Stacked game boxes share an endcap with the tabletop demonstration and two electronic toys on the return. |
+
+Walk the ramps or press **1–3** for the three floors. **[ ]** visits the 47 departments. **4** goes to Wander Stage, where **E** plays Pip and the Pocket Orchestra. **5** opens the forecourt, **6** the crew wing and **7** the dock. **N** cycles through the stage, grounds and staff stops. **Tab** shows the [directory](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=overview) or grounds map. The support rooms and vehicles are walkthrough scenery.
+
+**F** rides the train. **E** rings Ollo near the entrance. **C** changes eye height, **B** compares turning fronts with solid cartons, and **V** checks grayscale. Mounted artwork stays on its physical support.
 
 **Start order** races a shopper up to aisle 23 in the Attic. Scan the last [Cosmic Sprout Night kit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) within 44 seconds or pick a spare from R1. Follow the gold trail down to staging and [Tumbo at pickup 03](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=pickup). The directory leaves the race clock running. Practice removes the shopper and timers. Travel shortcuts and shelf inspection are exclusive to Explore.
 
-**Controls** · WASD to move, Shift to run, Z for fine movement and aim. Move the mouse to look freely, pan with two fingers or use IJKL. If the browser blocks mouse capture, the camera keeps turning at the window edge until you move back. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
+**Controls** · WASD to move, Shift to run, Z for fine movement and aim. Move the mouse to look freely, pan with two fingers or use IJKL. For continuous rotation open the floor directly in Chrome. Use Full screen or Enter and press P to retry mouse capture. When capture is blocked, moving outside the window stops the camera. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
 
-The [inventory](catalog/README.md) covers all 530 saved research photos, 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
+The [inventory](catalog/README.md) covers all 530 saved [collector photos](http://127.0.0.1:5199/art-source/shelf-atlas/research/index.html), 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
 
-The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
+The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=bolt`, `wheel`, `crane`, `marbles`, `bubbles`, `show`, `parade`, `kiosk`, `studio`, `plush`, `games`, `lot`, `mountain`, `crew`, `dock`, `gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
 
 ## Walk the reference aisle
 

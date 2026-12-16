@@ -1,3 +1,6 @@
+import { tour as showcases } from './tour.js'
+import { addSpeedway } from './speedway.js'
+import { stage, stops } from './site.js'
 import { musicBox } from './music.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
@@ -31,7 +34,7 @@ byId('headline').textContent = 'Last one in the Attic!'
 byId('brief').textContent = 'Two ramps up. One moonlit greenhouse left. Race to Hatchwood on floor 03 for Tumbo’s Night kit, or try reserve R1. Bring it down to staging, then to pickup 03.'
 document.querySelector('footer').innerHTML = '<span><b>WASD</b> Move</span><span><b>Mouse / Trackpad / IJKL</b> Look</span><span><b>Shift</b> Run</span><span><b>Z</b> Precision</span><span><b>E / Click</b> Scan</span><span><b>Tab</b> Directory</span><span><b>Esc</b> Pause</span>'
 const links = document.createElement('nav')
-for(const [path,title] of [['../?lowmem','Display studies'],['../catalog/','Other concept crops']]) {
+for(const [path,title] of [['../../research/index.html','Collector archive'],['../?lowmem','Display studies'],['../catalog/','Other concept crops']]) {
   const a=document.createElement('a')
   a.href=new URL(path,import.meta.url)
   a.textContent=title+' ↗'
@@ -66,17 +69,21 @@ function menuView(scene, renderer) {
 }
 
 function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
-  buildHall(scene,plan)
+  const signs=[], displays=[...bays,...plan.extras]
+  const roll=buildHall(scene,plan,(text,x,y,z,ry,w,h,bg='#211938',fg='#fff2d5')=>{
+    signs.push({kind:'label',text,x,y:y-h/2,z,ry,w,h,bg,fg,rx:0,rz:0})
+  })
+  const race=addSpeedway(scene)
   const wheel=addWonder(scene,0,20), train=addTrain(scene)
   const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
-  furnish(lab, bays)
+  furnish(lab, displays, signs)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
   lab.distantArt('display-lab/prints/00.webp',miniatures(bays)).then(paint).catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
-  const music=musicBox({scene,player,bus,cameras,controls,reduced})
-  mascots(scene,bays,music.register).then(paint).catch(e=>console.warn('Exhibit failed', e))
-  addDirectory({player,bays,job,loop,cameras,bus})
+  const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
+  mascots(scene,music.register).then(paint).catch(e=>console.warn('Exhibit failed', e))
+  addDirectory({player,bays,job,loop,cameras,bus,world,stations:plan.stations})
   byId('hud').hidden = true
   const canvas=byId('view')
   canvas.classList.toggle('tone-study', cameras.fixed && query.get('look') === 'gray')
@@ -89,7 +96,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Aisles　·　1 2 3 Floors　·　F Ride train　·　C Height　·　B Boxes　·　Tab Directory'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  7 Dock  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
@@ -127,20 +134,20 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         browse.firstChild.textContent='✦   The Roof Wheel Express'
       }
     }
-    wheel(time); train.update(time); music.frame(time,dt)
+    wheel(time); race(time); roll(time); train.update(time); music.frame(time,dt)
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
     }
     if (exploring && !ticket) {
       const l=levelOf(player), r=rampAt(player)
-      const address='0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
+      const address=player.x<-30 ? 'Crew & shipping' : player.z<0 ? 'Forecourt' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
       const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:address+(spot?'   /   '+spot:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
   if (cameras.fixed) return
-  addInspection({player,controls,cameras,bays,bus,loop,lab})
+  addInspection({player,controls,cameras,bays:displays,bus,loop,lab})
   const status=document.createElement('div')
   status.className='floor-mode'
   status.setAttribute('role','status')
@@ -165,7 +172,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     spot=b.id+' · '+b.title
   }
   function landing(level) {
-    moveTo(0,level*STEP,level===2?5.55:level?5.15:3.58,Math.PI,[.218,.01,-.25][level])
+    moveTo(0,level*STEP,level===2?5.55:level?5.15:.59,Math.PI,[.116,.01,-.25][level])
     current=[0,8,22][level]
   }
   bus.on('start', ({mode})=>{
@@ -174,7 +181,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     cameras.eyes.position.y=eyeHeight
     canvas.classList.remove('tone-study')
     byId('hud').hidden=!query.has('debug')||!exploring
-    if(exploring) landing(0)
+    if(exploring) {display=tour=-1;landing(0)}
     else player.pitch=.15
   })
   bus.on('sensitivity',value=>toast('Look speed  '+value+'%'))
@@ -185,11 +192,56 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   bus.on('area:changed',zone=>{
     if(!exploring) return
     spot=zone?.name||''
-    if(spot) current=Number(spot.slice(0,2))
+    if(/^\d\d/.test(spot)) current=Number(spot.slice(0,2))
   })
+  let tour=-1, display=-1
+  const ref=document.createElement('figure')
+  ref.className='reference'
+  ref.hidden=true
+  ref.innerHTML='<img><figcaption></figcaption>'
+  document.body.append(ref)
+  function showRef(){
+    const s=showcases[Math.max(0,display)], id=String(s.ref).padStart(3,'0')
+    ref.firstChild.src=new URL('../../media/scenes/'+id+'.jpg',import.meta.url)
+    ref.firstChild.alt=s.name+' reference'
+    ref.lastChild.textContent=id+'   /   '+s.name+'    ·    H Close'
+  }
+  function jump(stop) {
+    leaveTrain()
+    tour=stops.indexOf(stop)
+    moveTo(stop.x,0,stop.z,stop.yaw,stop.pitch)
+    spot=stop.name
+  }
   window.addEventListener('keydown',e=>{
     if(!controls.active||e.repeat||e.altKey||e.ctrlKey||e.metaKey) return
     if(exploring) {
+      if(e.code==='KeyH'){
+        if(cameras.active!==cameras.eyes)return
+        if(display<0){
+          const distance=s=>Math.hypot(s.x-player.x,s.z-player.z,4*(s.y-player.y))
+          display=showcases.reduce((best,s,i)=>distance(s)<distance(showcases[best])?i:best,0)
+        }
+        ref.hidden=!ref.hidden
+        if(!ref.hidden)showRef()
+        return
+      }
+      if(e.code==='KeyG'){
+        leaveTrain()
+        display=(display+(e.shiftKey&&display>=0?-1:1)+showcases.length)%showcases.length
+        const exhibit=showcases[display]
+        moveTo(exhibit.x,exhibit.y,exhibit.z,exhibit.yaw,exhibit.pitch)
+        if(!ref.hidden)showRef()
+        spot=exhibit.name
+        toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
+        return
+      }
+      if(/^(Key[NF]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
+        ref.hidden=true
+        display=-1
+      }
+      if(e.code==='Tab')ref.hidden=true
+      if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
+      if(/^Digit[4-7]$/.test(e.code)) return jump([places.show,places.lot,places.crew,places.dock][Number(e.code.at(-1))-4])
       if(e.code==='KeyF') return boardTrain()
       if(['BracketLeft','BracketRight','Digit1','Digit2','Digit3','KeyC'].includes(e.code)) leaveTrain()
       if(e.code==='BracketLeft') visit((current||1)-1)
@@ -204,11 +256,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   })
   bus.on('control:active',active=>{
     browse.hidden=!active||!exploring
-    if(!active) { status.textContent=''; leaveTrain() }
+    if(!active) { ref.hidden=true; status.textContent=''; leaveTrain() }
   })
 }
 const top=STEP*2
 const views = {
+  bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
+  parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
+  arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},
   skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
   pickup: {from:[-8,1.64,5.6],to:[-7.1,1.68,1]},
   hatchwood: {from:[-1.15,top+1.52,28.75],to:[0,top+1.34,31.55]},
@@ -218,6 +273,11 @@ const views = {
   loop: {from:[-3.1,STEP+1.65,4.95],to:[0,6,20]},
   attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
   toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
+}
+const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck'].map((key,i)=>[key,stops[i]]))
+for(const stop of showcases)places[stop.key]=stop
+for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
+  views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}
 }
 for(const b of bays) {
   const { x,y,z }=viewPoint(b)

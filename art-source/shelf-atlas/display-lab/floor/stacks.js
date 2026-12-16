@@ -1,3 +1,4 @@
+import { styleFor, palette } from './stock.js'
 import { STOCK } from '../catalog/catalog.js'
 import { createApi } from '../lab/api.js'
 
@@ -26,11 +27,14 @@ for (const [family, ...titles] of collections) {
   })
 }
 
-export function cabinet({ items, id, img }, color, accent) {
+export function cabinet({items,id,img}) {
+  const [color,accent,trim] = palette(id), type=styleFor(id)
+  const peg=type==='peg', games=type==='stack', tray=type==='open', windowed=type==='jewel'
+  const milk='#fff2cf', ink='#191933'
   const size = 1536, side = size / 8
   const { api, prims } = createApi(id, { [img]: { w: size, h: size } })
   const box = (x, y, z, w, h, d, color) => api.box({ x, y, z, w, h, d, color })
-  const rows = Math.ceil(items.length / 11)
+  const rows = Math.ceil(items.length / (games?9:peg?13:11))
   const dy = 2.49 / rows
   box(0, 0, -0.36, 6.04, 2.83, 0.3, color)
   box(0, 0, 0.02, 6.06, 0.22, 0.86, color)
@@ -38,22 +42,47 @@ export function cabinet({ items, id, img }, color, accent) {
   for (const x of [-2.975, 2.975]) box(x, 0, 0, 0.13, 2.79, 0.89, color)
   for (let row = 0; row < rows; row++) {
     const y = 0.21 + row * dy
+    const edge = games ? .43 - row*.048 : tray ? .46 - row*.042 : .42
     const start = Math.floor(row * items.length / rows), end = Math.floor((row + 1) * items.length / rows)
     const dx = 5.79 / (end - start)
-    box(0, y, 0.02, 5.9, 0.054, 0.8, '#fff1be')
-    box(0, y, 0.422, 5.9, 0.045, 0.035, accent)
+    if(!peg || !row)box(0,y,(edge-.21)/2,5.9,.051,edge+.21,milk)
+    if(peg)box(0,y+dy-.022,-.148,5.87,.043,.15,trim)
+    box(0,y,edge,5.9,.045,.035,row%2?accent:trim)
     for (let i = start; i < end; i++) {
       const item = items[i], ratio = item.crop[2] / item.crop[3]
       const x = (i - start + 0.5) * dx - 2.895
-      const w = Math.min(dx * 0.94, (dy - 0.08) * ratio)
-      const h = w / ratio
+      const pile=games && i%4===1
+      const w = Math.min(dx*(peg?.82:.916), (dy-(peg?.162:pile?.18:.085))*ratio)
+      const h = w/ratio
       const crop = [side * (i % 8) + 4, side * Math.floor(i / 8) + 4, side - 8, side - 8]
-      // Shallow box behind the front, with a colored back rim on irregular pieces.
-      const bottom = y + 0.055
-      box(x, bottom, -0.075, dx * 0.95, dy - 0.076, 0.24, i % 3 ? color : accent)
-      api.pack({ img, crop, x, y: bottom, z: 0.25, w, h, d: 0.22, side: color })
-      Object.assign(prims.at(-1), { source: item.id, title: item.title })
-      api.label({ x, y, z: 0.443, w: dx * 0.83, h: 0.044, text: item.title.slice(0, 26), bg: '#fff2dc', fg: '#241a4a' })
+      const bg = i%3===0?trim:i%3===1?color:accent
+      const bottom = peg ? y+dy-h-.103 : y+(pile?.157:.055)
+      const front = edge-.045
+      const d = peg?.03:games?.37:type==='game'?.096:.227
+      if (peg) {
+        // Card tab, post, raised head and a second card behind the first.
+        box(x,bottom-.008,front-.061,w+.042,h+.088,.088,bg)
+        box(x,y+dy-.057,.118,.018,.019,.55,ink)
+        box(x,y+dy-.07,.39,.048,.046,.032,milk)
+      } else if(pile) {
+        for(let j=0;j<2;j++)box(x,y+.054+j*.051,front-.2,dx*.94,.049,.4,j?milk:bg)
+      } else if(tray || windowed) {
+        // A low-sided try-me tray or a tall framed opening for a doll.
+        const width=dx*.97
+        box(x,y+.052,front-.325,width,dy-.063,.15,bg)
+        for(const sign of [-1,1])box(x+sign*(width-.024)/2,y+.055,front-.161,
+          .024,(dy-.077)*(tray?.47:1),.38,bg)
+        box(x,y+.051,front+.018,width,.041,.044,bg)
+        if(windowed)box(x,y+dy-.044,front-.16,width,.036,.388,bg)
+      } else if(type==='soft') {
+        box(x,bottom,front-.277,dx*.96,dy-.072,.08,row%2?accent:trim)
+        box(x,y+.055,edge,dx,.036,.035,milk)
+      } else if(type==='game') {
+        for(const off of [.136,.252])box(x,bottom,front-off,dx*.9,h,.095,bg)
+      }
+      api.pack({img,crop,x,y:bottom,z:front-d/2,w,h,d,side:bg})
+      Object.assign(prims.at(-1),{source:item.id,title:item.title,mounted:peg||tray||windowed})
+      api.label({x,y,z:edge+.024,w:dx*.83,h:.044,text:item.title.slice(0,26),bg:milk,fg:ink})
     }
   }
   return prims
