@@ -31,7 +31,7 @@ function buddy(put,x,y,z,a,s,c,kind) {
   }
 }
 
-function softIsland({box,put,solid,label}) {
+function softIsland({box,put,solid,logo,figure}) {
   const x=-4.88, front=30.47, back=32.46, middle=(front+back)/2
   solid('Moon Buddies',x-1.41,x+1.41,front-.58,back+.58,floor,floor+2.74)
   for(const end of [front,back]) {
@@ -54,6 +54,13 @@ function softIsland({box,put,solid,label}) {
       const center=side===1?back:front
       for(let j=-3;j<=3;j++) {
         const a=(side===1?0:pi)+pi*j/7, r=1.114+.028*cos(i+j)
+        if(side<0 && Math.abs(j)<2){
+          if(i===2)continue // The sign occupies this part of the curved shelf.
+          if(i===3){
+            figure('orbitot',x+r*sin(a),y,center+r*cos(a),.526,a)
+            continue
+          }
+        }
         buddy(put,x+r*sin(a),y,center+r*cos(a),a+.086*sin(j*i),.46,c,[2,1,1,0][i])
       }
       for(let j=0;j<4;j++) {
@@ -67,16 +74,22 @@ function softIsland({box,put,solid,label}) {
   // Carry packs on a short two-sided raised rack inside the ring of plush.
   for(const k of [-1,1]) {
     for(let j=0;j<4;j++) {
-      const z=front+.79+j*.53
-      box(x+k*.31,floor+2.52,z,.31,.68,.49,ocean)
-      box(x+k*.47,floor+2.528,z,.018,.585,.44,colors[j])
-      put('rod',x+k*.49,floor+2.55,z,.32,.056,.32,milk,0,0,pi/2)
-      put('gem',x+k*.524,floor+2.55,z,.06,.26,.22,colors[j])
+      const z=front+.604+j*.306
+      box(x+k*.31,floor+2.52,z,.31,.68,.293,ocean)
+      box(x+k*.47,floor+2.528,z,.018,.585,.284,colors[j])
+      put('rod',x+k*.49,floor+2.55,z,.232,.056,.232,milk,0,0,pi/2)
+      put('gem',x+k*.524,floor+2.55,z,.06,.209,.182,colors[j])
       box(x+k*.31,floor+2.929,z,.055,.139,.19,gold)
     }
-    label('MOON BUDDIES',x+k*1.445,floor+2.077,middle,k*pi/2,1.76,.157,ink,milk)
+    logo('moonport',x+k*1.457,floor+2.127,middle,k*pi/2,1.852,.618)
   }
   mobile(put,x,floor+4.05,middle)
+  // A passenger waits on a tiny landing pad at the other end.
+  put('rod',x,floor+2.214,back,.766,.059,.766,gold)
+  figure('orbitot',x,floor+2.244,back,.727,.31)
+  // Keep this badge below the moving gondolas and the overhead train.
+  box(x,floor+1.79,front-1.111,1.445,.511,.198,ocean)
+  logo('moonport',x,floor+1.8,front-1.23,pi,1.862,.619)
 }
 
 function mobile(put,x,y,z) {
@@ -204,7 +217,7 @@ function roverCarton(put,x,y,z,a) {
 
 // Atlas 025. Face the craft kits west towards Plush Theater and use the
 // reverse side for the two matching rows of Patchwork Pals cartons.
-function softStudio({put,box,ball,solid,label,art}) {
+function softStudio({put,box,ball,solid,label,art,logo,figure}) {
   const x=22.68,z=21.98, berry='#aa3555', peach='#ffa29d', wood='#d27a49'
   const yarn=[ocean,mint,gold,'#ff8051',rose,'#9c60d6','#eb4c7a',cherry]
   solid('Soft Studio',x-1.07,x+1.07,z-.99,z+.99,floor,floor+2.94)
@@ -236,6 +249,10 @@ function softStudio({put,box,ball,solid,label,art}) {
       const h=floor+(i?2.26:1.658)
       for(const [j,c] of colors.entries()) {
         const zz=z+(j-(colors.length-1)/2)*1.822/colors.length
+        if(i && j===1){
+          figure('patchgrowl',x+sign*.754,h,zz,.481,a+.136)
+          continue
+        }
         buddy(put,x+sign*.754,h,zz,a+.078*sin(j),i?.432:.469,c,(j+i)%3)
       }
     }
@@ -269,8 +286,9 @@ function softStudio({put,box,ball,solid,label,art}) {
     wheel(y,1.837+.041*sin(i*4),.077,yarn[Math.floor(i/4)])
   }
   for(const sign of [-1,1]) {
-    label('SOFT STUDIO',x+sign*.884,floor+4.432,z,sign*pi/2,1.82,.414,milk,berry)
-    label('MAKE IT   •   LOVE IT',x+sign*.884,floor+4.102,z,sign*pi/2,1.483,.211,milk,berry)
+    logo('patchwork',x+sign*.942,floor+4.491,z,sign*pi/2,2.024,.643)
+    label('MAKE IT   •   LOVE IT',x+sign*.884,floor+4.034,z,sign*pi/2,1.483,.188,milk,berry)
+    figure('patchgrowl',x+sign*.783,floor+5.714,z,.814,sign*pi/2-.123)
     for(let k=-2;k<=2;k++) ball(x+k*.246,floor+2.902,z+sign*.765,.078,milk)
   }
 }

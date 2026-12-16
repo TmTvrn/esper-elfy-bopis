@@ -48,8 +48,8 @@ function nursery({put,box,ball,logo,art,label,figure}){
     box(mid+k*2.532,2.579,.46,.16,2.97,.772,ivory)
     for(const y of [1.247,3.914])put('rod',mid+k*2.532,y,.486,.33,.161,.814,pink)
   }
-  logo('oddle',mid,4.748,.586,4.337,1.355)
-  star(mid,5.618,.509,.438)
+  logo('oddle',mid,4.86,.913,4.337,1.328)
+  star(mid,5.713,.509,.406)
   box(mid,4.013,.549,5.043,.119,.62,peach)
   for(let i=-5;i<=5;i++)plush(mid+i*.454,3.997,.841,.497,.326,.282,i%2?pink:ivory)
   for(const [i,d] of [.345,.562,.225,.487,.319].entries()){

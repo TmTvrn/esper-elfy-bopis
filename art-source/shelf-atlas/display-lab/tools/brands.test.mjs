@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { sheets } from '../floor/brand-sheets.js'
 import { buildFloor } from '../floor/plan.js'
 import { tour } from '../floor/tour.js'
+import { walls } from '../floor/walls.js'
 
 const prints=new URL('../prints/',import.meta.url)
 const prompt=name=>readFileSync(new URL(name+'.txt',prints),'utf8')
@@ -57,6 +58,41 @@ test('the gallery leads to real displays and every cutout has a placement',()=>{
   const logos=buildFloor().accents.filter(p=>p.logo)
   assert.deepEqual(new Set(logos.map(p=>p.logo)),new Set(sheets.flatMap(([,regions])=>Object.keys(regions))))
   for(const p of logos)assert.ok([p.x,p.y,p.z,p.ry,p.w,p.h].every(Number.isFinite)&&p.w>0&&p.h>0,p.logo)
+})
+
+// A walkable camera position can still put a tall side rack across a
+// marquee. Clip the segment from the eye to the sign against each fixture.
+function blocks(from,to,box){
+  let start=0,end=1
+  for(const axis of ['X','Y','Z']){
+    const a=from[axis],d=to[axis]-a,lo=box['min'+axis],hi=box['max'+axis]
+    if(!d){
+      if(a<lo || a>hi)return false
+      continue
+    }
+    const t0=(lo-a)/d,t1=(hi-a)/d
+    start=Math.max(start,Math.min(t0,t1))
+    end=Math.min(end,Math.max(t0,t1))
+    if(start>=end)return false
+  }
+  return true
+}
+
+test('wall tour cameras can see the center and both ends of each marquee',()=>{
+  const {world,accents}=buildFloor()
+  for(const wall of walls){
+    const camera=tour.find(p=>p.key===wall.key)
+    const key=wall.key==='tide'?'bubbles':wall.key
+    const sign=accents.filter(p=>p.logo===key).sort((a,b)=>b.w-a.w)[0]
+    assert.ok(sign,wall.name)
+    const eye={X:camera.x,Y:camera.y+1.62,Z:camera.z}
+    for(const f of [-.4,0,.4]){
+      const u=f*sign.w
+      const target={X:sign.x+Math.cos(sign.ry)*u,Y:sign.y,Z:sign.z-Math.sin(sign.ry)*u}
+      const hit=world.solids.find(b=>b.area!==wall.name && blocks(eye,target,b))
+      assert.ok(!hit,wall.name+' obscured by '+hit?.area)
+    }
+  }
 })
 
 test('all toy placements resolve to casts, with large and miniature versions of each Sparky character',()=>{

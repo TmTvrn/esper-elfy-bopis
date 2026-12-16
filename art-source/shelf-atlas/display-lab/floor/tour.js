@@ -34,10 +34,10 @@ export const tour=[
   ['orchestra','Noise Parade • Mechanical orchestra',3,0,-3.42,27.42,-5.3,32.29,2.1],
   ['kiosk','Pixel Play',45,1,3.85,26.66,4.75,30.2,1.77],
   ['handheld','Pocket arcade',30,1,-3.85,26.66,-4.75,30.12,1.98],
-  ['plush','Moon Buddies',124,2,-2.53,26.57,-4.88,31.45,2.3],
+  ['plush','Moon Buddies',124,2,-1.71,26.54,-4.88,31.45,2.99],
   ['starline','Starline',134,2,2.53,26.57,4.88,31.45,2.3],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
-  ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,2.73],
+  ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
   ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),

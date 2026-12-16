@@ -18,14 +18,34 @@ function show({box,put,ball,art,figure,label,logo}){
   const line=(x,y,u,h,v,t,c)=>{
     box((x+u)/2,(y+h)/2,v,Math.hypot(x-u,y-h),t,t,c,0,0,Math.atan2(h-y,u-x))
   }
+  // Boxed acts carry the same performer as the stage above. A ticket on
+  // the left folds into a tray, with the figure strapped in on the right.
+  function act(u,y,v,w,h,cast){
+    const left=u-w*.248, tint=cast===walker?blue:cast===jumper?wine:navy
+    box(u,y+h/2,v-.452,w,h,.057,tint)
+    for(const side of [-1,1]){
+      box(u+side*(w/2-.025),y+h/2,v-.217,.049,h,.419,red)
+      box(u,y+h/2+side*(h/2-.032),v-.21,w,.061,.442,red)
+    }
+    box(left,y+h/2,v-.102,w*.444,h-.081,.156,cream)
+    logo('circus',left,y+h*.677,v,w*.466,h*.285)
+    star(left,y+h*.299,v-.008,h*.302,red)
+    const x=u+w*.217
+    drum(x,y+.09,v-.21,w*.399,.067,gold)
+    figure(cast,x,y+.124,v-.216,Math.min(h-.208,w*.423),cast===jumper?-.108:.14)
+    box(u,y+.041,v+.016,w-.016,.03,.027,gold)
+  }
   function cases(x,y,v,w,h,ids){
     panel(x,y-.048,v+.049,w,.096,red)
     box(x,y-.026,v+.061,w,.026,.022,gold)
     const dx=(w-.065)/ids.length
     for(const [i,id] of ids.entries()){
       const u=x+dx*(i+.5-ids.length/2)
-      box(u,y+h/2,v-.188,dx-.034,h,.369,wine)
-      art('015-0'+id,u,y+h/2,v,0,dx-.058,h-.018)
+      if(typeof id==='string')act(u,y,v,dx-.034,h,id)
+      else{
+        box(u,y+h/2,v-.188,dx-.034,h,.369,wine)
+        art('015-0'+id,u,y+h/2,v,0,dx-.058,h-.018)
+      }
       box(u,y-.06,v+.078,.143,.052,.016,cream)
     }
   }
@@ -36,13 +56,13 @@ function show({box,put,ball,art,figure,label,logo}){
   // The shallow cartons lie landscape like the reference. Individual
   // acts have square boxes stacked in two towers, with an open top deck.
   cases(0,.195,1.404,7.213,.583,[8,8,8,9,9,9])
-  cases(0,.911,1.389,7.213,.663,[5,5,6,6,7,7])
+  cases(0,.911,1.389,7.213,.663,[5,6,walker,jumper,'clown_stack',7])
   panel(0,1.662,1.519,7.271,.142,navy)
   box(0,1.733,1.543,7.273,.036,.03,gold)
   for(let i=-9;i<=9;i++)ball(.382*i,1.66,1.554,.065,cream)
   for(const s of [-1,1]){
     const x=s*4.145
-    for(let i=0;i<3;i++)cases(x,.204+.951*i,1.383,1.026,.827,[s<0?[1,2,1][i]:[3,4,3][i]])
+    for(let i=0;i<3;i++)cases(x,.204+.951*i,1.383,1.026,.827,[s<0?[1,2,walker][i]:[3,4,jumper][i]])
     panel(x,3.046,1.501,1.065,.181,red)
     tag(s<0?'HIGH WIRE':'BIG TOP',x,3.048,1.521,1.013,.169)
     drum(x,3.212,1.011,.782,.151,blue)

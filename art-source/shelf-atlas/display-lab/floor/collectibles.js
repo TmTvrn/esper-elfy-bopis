@@ -25,6 +25,14 @@ export async function addCollectibles(scene,accents,track,paint){
     scene.add(mesh)
     track(mesh,maxDistance)
   }
+  // A brand or figure can span a wall and a distant island. Cull the
+  // fixtures separately while sharing their geometry and material.
+  function byDisplay(name,geometry,material,items,aspect,maxDistance){
+    if(!items.length)throw Error('Unused display asset '+name)
+    for(const group of Map.groupBy(items,p=>p.display).values()){
+      batch(name,geometry,material,group,aspect,maxDistance)
+    }
+  }
   const crystal=shardling()
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
 
@@ -47,7 +55,7 @@ export async function addCollectibles(scene,accents,track,paint){
       // can disappear at distance without losing the silhouette of the display.
       for(const small of [false,true]){
         const group=items.filter(p=>(p.size<.8)===small)
-        if(group.length)batch(toy.name,toy.geometry,glass?clear:painted,group,null,small?16:Infinity)
+        if(group.length)byDisplay(toy.name,toy.geometry,glass?clear:painted,group,null,small?16:Infinity)
       }
     }
     paint?.()
@@ -61,13 +69,7 @@ export async function addCollectibles(scene,accents,track,paint){
     for(const [name,[top,bottom]] of Object.entries(regions)){
       const plane=new PlaneGeometry(),uv=plane.attributes.uv
       for(let i=0;i<uv.count;i++)uv.setY(i,1-(uv.getY(i)?top:bottom)/height)
-      // A brand can span a wall and a distant island. Cull the two
-      // fixtures separately while sharing their geometry and material.
-      const signs=accents.filter(p=>p.logo===name)
-      if(!signs.length)throw Error('Unused sign '+name)
-      for(const group of Map.groupBy(signs,p=>p.display).values()){
-        batch(name,plane,ink,group,width/(bottom-top))
-      }
+      byDisplay(name,plane,ink,accents.filter(p=>p.logo===name),width/(bottom-top))
     }
     paint?.()
   }

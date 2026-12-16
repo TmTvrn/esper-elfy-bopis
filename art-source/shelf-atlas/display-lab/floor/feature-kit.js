@@ -9,7 +9,7 @@ export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,
   const point=(u,h,v,a=0)=>({x:x+u*c+v*s,y:y+h,z:z-u*s+v*c,ry:ry+a})
   const display=level+'/'+x+'/'+z
   const logo=(key,u,h,v,w,H,a=0)=>accents.push({logo:key,display,...point(u,h,v,a),w,h:H})
-  const figure=(model,u,h,v,size,a=0)=>accents.push({model,...point(u,h,v,a),size})
+  const figure=(model,u,h,v,size,a=0)=>accents.push({model,display,...point(u,h,v,a),size})
   const put=(type,u,h,v,w,H,d,tint,rx=0,a=0,rz=0)=>{
     const p=point(u,h,v,a)
     parts.push([type,p.x,p.y,p.z,w,H,d,tint,rx,p.ry,rz])
