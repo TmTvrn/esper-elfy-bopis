@@ -1,6 +1,6 @@
 // three.js side: merged meshes per bay, streamed photo textures (cropped to the used region, capped size).
 import * as THREE from 'three'
-import { Buf, addFace, addBox, addBill, lin } from './geometry.js'
+import { Buf, addFace, addBox, addBill, lin, mergePrints } from './geometry.js'
 import { LabelAtlas } from './labels.js'
 import { canTurn, assetUrl } from './api.js'
 
@@ -13,8 +13,16 @@ function toGeo(buf) {
   if (buf.extra.center) { g.setAttribute('aCenter', new THREE.Float32BufferAttribute(buf.extra.center, 3)); g.setAttribute('aYaw', new THREE.Float32BufferAttribute(buf.extra.yaw, 2)) }
   g.setIndex(buf.idx); g.computeBoundingSphere()
   if (buf.extra.center) { // bounds from the card centers (positions are card-local offsets)
-    const c = new THREE.BufferGeometry(); c.setAttribute('position', g.getAttribute('aCenter')); c.computeBoundingSphere()
-    g.boundingSphere = c.boundingSphere; g.boundingSphere.radius += 1.5
+    // Rotation changes only X/Z. A sphere around the whole gondola can
+    // cross several floors and make the shelving below it impossible to cull.
+    const bounds = g.boundingBox = new THREE.Box3(), v = new THREE.Vector3()
+    for (let i=0;i<buf.pos.length;i+=3) {
+      const x=buf.extra.center[i], y=buf.extra.center[i+1]+buf.pos[i+1], z=buf.extra.center[i+2]
+      const half=Math.abs(buf.pos[i])
+      bounds.expandByPoint(v.set(x-half,y,z-half))
+      bounds.expandByPoint(v.set(x+half,y,z+half))
+    }
+    bounds.getBoundingSphere(g.boundingSphere)
   }
   return g
 }
@@ -44,7 +52,7 @@ export class LabScene {
     this.renderer = renderer; this.scene = opts.scene ?? new THREE.Scene(); this.maxTex = opts.maxTex || 1024
     this.range = opts.range ?? (this.maxTex <= 512 ? 10.5 : 12)
     this.bays = []; this.images = new Map(); this.atlas = new LabelAtlas()
-    this.loadQueue = []; this.loading = 0
+    this.loadQueue = []; this.loading = 0; this.mergeDistant = true
     this.boxes = new THREE.Group()
     this.sprites = new THREE.Group()
     this.scene.add(this.boxes, this.sprites)
@@ -58,6 +66,12 @@ export class LabScene {
     const shared = await new THREE.TextureLoader().loadAsync(assetUrl(file).href)
     shared.colorSpace = THREE.SRGBColorSpace
     shared.anisotropy = 4
+    for(const m of this.miniMaterials) {
+      m.map=shared
+      m.needsUpdate=true
+    }
+    this.previewReady = true
+    for(const b of this.bays) this.setDetail(b)
     for (const r of this.images.values()) {
       const [x,y,w] = tiles.get(r.img)
       const [u0,v0,u1,v1] = r.region
@@ -119,7 +133,10 @@ export class LabScene {
     this.bays.push({ ...bay, solid, tex, bill, labels, shadow, sides, fronts, sprites })
   }
   // Called once after all bays are added.
-  build() {
+  build(tiles) {
+    const miniSolid = new THREE.MeshLambertMaterial({vertexColors:true,alphaTest:.45})
+    const miniBill = billboardMaterial(0xffffff)
+    this.miniMaterials=[miniSolid,miniBill]
     const group = this.group = new THREE.Group(); this.scene.add(group)
     const solidMat = new THREE.MeshLambertMaterial({ vertexColors: true })
     const grad = document.createElement('canvas'); grad.width = grad.height = 64
@@ -129,11 +146,14 @@ export class LabScene {
     shadowMat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor = vec4(0.0, 0.0, 0.0, sampledDiffuseColor.a * vColor.r * 1.8);') }
     shadowMat.vertexColors = true
     const labelMats = this.atlas.pages.map(pg => { const t = new THREE.CanvasTexture(pg.canvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.MeshLambertMaterial({ map: t, vertexColors: true }) })
+    const byId = new Map(this.bays.map(b => [b.id, b]))
     for (const r of this.images.values()) {
+      r.locations = Array.from(r.bays, id => byId.get(id))
       // Union of used crops, padded: the texture is cut to this region, UVs remapped below.
       const u0 = Math.max(0, Math.min(...r.uvs.map(u => u[0])) - 0.004), v0 = Math.max(0, Math.min(...r.uvs.map(u => u[1])) - 0.004)
       const u1 = Math.min(1, Math.max(...r.uvs.map(u => u[2])) + 0.004), v1 = Math.min(1, Math.max(...r.uvs.map(u => u[3])) + 0.004)
       r.region = [u0, v0, u1, v1]
+      r.uvs = null
       const ph = new THREE.Color().setRGB(...r.side)
       r.mat = new THREE.MeshLambertMaterial({ color: ph, vertexColors: true }); r.billMat = billboardMaterial(ph)
       if (r.img.endsWith('.png')) r.mat.alphaTest = 0.45
@@ -144,55 +164,93 @@ export class LabScene {
       if (b.solid.count) bg.add(new THREE.Mesh(toGeo(b.solid), solidMat))
       if (b.shadow.count) { const m = new THREE.Mesh(toGeo(b.shadow), shadowMat); m.renderOrder = 1; bg.add(m) }
       for (const [page, buf] of b.labels) bg.add(new THREE.Mesh(toGeo(buf), labelMats[page]))
-      for (const [img, buf] of b.tex) { const r = this.images.get(img); remap(buf, r); bg.add(new THREE.Mesh(toGeo(buf), r.mat)) }
-      for (const [img, buf] of b.bill) { const r = this.images.get(img); remap(buf, r); const m = new THREE.Mesh(toGeo(buf), r.billMat); m.renderOrder = 2; bg.add(m) }
-      if (b.sides.count) this.boxes.add(new THREE.Mesh(toGeo(b.sides), solidMat))
-      for (const [img, buf] of b.fronts) { const r = this.images.get(img); remap(buf, r); this.boxes.add(new THREE.Mesh(toGeo(buf), r.mat)) }
-      for (const [img, buf] of b.sprites) { const r = this.images.get(img); remap(buf, r); this.sprites.add(new THREE.Mesh(toGeo(buf), r.billMat)) }
+      // Merge only groups where doing so saves calls. Near geometry keeps
+      // the high-resolution sheet for each product. The two modes share
+      // all the solid fixtures, labels and packaging sides.
+      b.far=[], b.near=[]
+      const prints=(parent, buffers, bill=false, order=0)=>{
+        const merged=tiles && buffers.size>1
+        if(merged){
+          const m=new THREE.Mesh(toGeo(mergePrints(buffers,tiles)),bill?miniBill:miniSolid)
+          m.visible=false
+          m.renderOrder=order
+          parent.add(m)
+          b.far.push(m)
+        }
+        for(const [img,buf] of buffers){
+          const r=this.images.get(img)
+          remap(buf,r)
+          const m=new THREE.Mesh(toGeo(buf),bill?r.billMat:r.mat)
+          m.renderOrder=order
+          parent.add(m)
+          if(merged)b.near.push(m)
+        }
+      }
+      prints(bg,b.tex)
+      prints(bg,b.bill,true,2)
+      const boxes=new THREE.Group(),sprites=new THREE.Group()
+      b.nodes=[bg,boxes,sprites]
+      if (b.sides.count) boxes.add(new THREE.Mesh(toGeo(b.sides), solidMat))
+      prints(boxes,b.fronts)
+      prints(sprites,b.sprites,true)
+      if(boxes.children.length)this.boxes.add(boxes)
+      if(sprites.children.length)this.sprites.add(sprites)
+      for(const root of b.nodes)root.traverse(o=>{o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false})
       b.solid = b.shadow = b.labels = b.tex = b.bill = b.sides = b.fronts = b.sprites = null
     }
   }
+  setDetail(b) {
+    if(!b.far.length || !this.previewReady)return
+    const detailed = !this.mergeDistant || b.distance == null || b.distance < this.range + 1
+    if(b.detailed===detailed)return
+    b.detailed=detailed
+    for(const m of b.far)m.visible=!detailed
+    for(const m of b.near)m.visible=detailed
+  }
   // Stream textures: load images used by bays near the camera (or focused), drop far ones.
   update(camPos, focusId) {
-    const near = new Set(), keep = new Set()
+    const release = this.range + (this.maxTex <= 512 ? 1.5 : 6)
     for (const b of this.bays) {
       const dist = Math.hypot(camPos.x - b.x, camPos.z - b.z, b.y == null ? 0 : ((camPos.y || 0) - b.y) * 2.9)
       // Back-to-back floor displays have a solid divider. Spend the memory
       // on the next visible bay instead of loading the hidden face behind it.
       const behind = b.level != null && !b.wrap && (camPos.z-b.z)*Math.cos(b.ry) + (camPos.x-b.x)*Math.sin(b.ry) < -1
-      if ((!behind && dist < this.range) || b.id === focusId) near.add(b.id)
-      if ((!behind && dist < this.range + (this.maxTex <= 512 ? 1.5 : 6)) || b.id === focusId) keep.add(b.id)
+      b.distance = b.id === focusId ? -1 : behind ? Infinity : dist
+      this.setDetail(b)
     }
     for (const r of this.images.values()) {
-      const want = [...r.bays].some(id => near.has(id))
-      if (want && r.state === 'none') { r.state = 'queued'; this.loadQueue.push(r) }
-      if (!want && r.state === 'queued') r.state = 'none'
-      if (r.state === 'ready' && ![...r.bays].some(id => keep.has(id))) this.unload(r)
+      // Compute once per image, including items on several different displays.
+      let d = Infinity
+      for (const b of r.locations) d = Math.min(d, b.distance)
+      r.distance = d
+      if (d < this.range && r.state === 'none') { r.state = 'queued'; this.loadQueue.push(r) }
+      if (d >= this.range && r.state === 'queued') r.state = 'none'
+      if (d >= release && r.state === 'ready') this.unload(r)
     }
     this.loadQueue = this.loadQueue.filter(r => r.state === 'queued')
-    this.loadQueue.sort((a, b) => Number(b.bays.has(focusId)) - Number(a.bays.has(focusId)) || this.dist(a, camPos) - this.dist(b, camPos))
+    this.loadQueue.sort((a,b) => a.distance - b.distance)
     while (this.loading < (this.maxTex <= 512 ? 3 : 6) && this.loadQueue.length) this.load(this.loadQueue.shift())
   }
-  dist(r, p) { return Math.min(...[...r.bays].map(id => { const b = this.bays.find(x => x.id === id); return Math.hypot(p.x - b.x, p.z - b.z) })) }
   async load(r) {
     if (r.state !== 'queued') return
     r.state = 'loading'; this.loading++
+    let full
     try {
       const response = await fetch(assetUrl(r.img))
       if (!response.ok) throw Error('HTTP ' + response.status)
       const blob = await response.blob()
-      const full = await createImageBitmap(blob)
+      full = await createImageBitmap(blob)
       const [u0, v0, u1, v1] = r.region, W = full.width, H = full.height
       const sx = Math.floor(u0 * W), sy = Math.floor((1 - v1) * H), sw = Math.max(1, Math.ceil((u1 - u0) * W)), sh = Math.max(1, Math.ceil((v1 - v0) * H))
-      const k = r.img.startsWith('display-lab/prints/') ? 1 : Math.min(1, this.maxTex / Math.max(sw, sh))
+      const limit = r.img.startsWith('display-lab/prints/') ? this.maxTex * 2 : this.maxTex
+      const k = Math.min(1, limit / Math.max(sw, sh))
       const bmp = await createImageBitmap(full, sx, sy, sw, sh, { resizeWidth: Math.max(1, Math.round(sw * k)), resizeHeight: Math.max(1, Math.round(sh * k)), resizeQuality: 'high', imageOrientation: 'flipY' })
-      full.close()
       if (r.state !== 'loading') { bmp.close(); return }
       const t = new THREE.Texture(bmp); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true
       t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true
       r.tex = t; for (const m of [r.mat, r.billMat]) { m.map = t; m.color.set(0xffffff); m.needsUpdate = true }
       r.state = 'ready'
-    } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally { this.loading--; this.invalidate?.() }
+    } catch (e) { console.warn('texture failed', r.img, e); r.state = 'failed' } finally { full?.close(); this.loading--; this.invalidate?.() }
   }
   unload(r) {
     this.restore(r)

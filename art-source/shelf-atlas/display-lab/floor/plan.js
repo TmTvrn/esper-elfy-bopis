@@ -1,3 +1,5 @@
+import { exhibits } from './islands.js'
+export { exhibits }
 import { buildSite, stage } from './site.js'
 import { dressFloor } from './stock.js'
 import { layout } from '../../../../game/data/layout/index.js'
@@ -56,16 +58,6 @@ const islands = [
 ]
 export const SPAWN = { spawn: [0, 0, 1.6], facing_degrees: 180 }
 export const ollo = { x: -2.86, z: 8.42 }
-// Match the enlarged demonstration to the stock carried by its circular rack.
-export const exhibits = [
-  ['claw',0,14.1,10,22],['drums',0,-14.1,11,17],
-  ['skycity',0,14.1,20.35,27],['gloop',0,-14.3,20,21],
-  ['rail',0,4.92,11.3,25],['crayons',0,-5.15,12.9,15],
-  ['gamepad',1,-14.42,10.3,33],['clawbox',1,14.25,11,35],
-  ['fort',1,14.3,20.9,36],['windup',1,-14.1,19.7,34],
-  ['harp',2,-14.36,20.55,46],['bookhouse',2,14.42,11,40],
-  ['compact',2,-14.3,10,6],['hatch',2,14.05,20,43],
-].map(([name,level,x,z,department]) => ({name,level,x,z,department,y:level*STEP}))
 export const viewPoint = (bay, d = 4.1) => ({
   x: bay.x + Math.sin(bay.ry) * d, y: bay.y, z: bay.z + Math.cos(bay.ry) * d,
 })

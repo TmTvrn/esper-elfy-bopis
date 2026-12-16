@@ -13,7 +13,8 @@ export function inspectionTarget(bays, player, eye, turning) {
   const pitch = player.pitch, tilt = Math.cos(pitch)
   for (const bay of bays) {
     const x = player.x - bay.x, z = player.z - bay.z
-    if (Math.abs(player.y - bay.y) > 0.5 || x*x + z*z > range*range) continue
+    const radius = range + (bay.radius || 0)
+    if (Math.abs(player.y - bay.y) > 0.5 || x*x + z*z > radius*radius) continue
     const c = Math.cos(bay.ry), s = Math.sin(bay.ry), yaw = player.yaw - bay.ry
     const px = x*c - z*s, py = player.y + eye - bay.y, pz = x*s + z*c
     const dx = -Math.sin(yaw)*tilt, dy = Math.sin(pitch), dz = -Math.cos(yaw)*tilt

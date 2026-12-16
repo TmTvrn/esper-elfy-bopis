@@ -12,6 +12,9 @@ const Y = z => 471 - unit * z
 const stops = { shelf: 'Pick  ·  23 Hatchwood', reserve: 'Reserve  ·  R1', stage: 'Stage  ·  03', bay: 'Pickup  ·  Bay 03' }
 
 export function addDirectory({ player, bays, job, loop, cameras, bus, world, stations = [] }) {
+  // The opaque directory fills the viewport. Keep the shift clock running
+  // without drawing a second copy of the store underneath the map.
+  cameras.overview.layers.disableAll()
   const canvas = document.createElement('canvas')
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'

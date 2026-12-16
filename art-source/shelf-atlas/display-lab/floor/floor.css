@@ -29,3 +29,4 @@
 .reference { position:fixed; right:1.1rem; top:1rem; margin:0; padding:.4rem; background:#21193f; border:2px solid var(--gold); border-radius:16px; pointer-events:none; box-shadow:0 8px 30px #130c2d66; color:var(--gold) }
 .reference img { display:block; max-width:29vw; max-height:43vh; border-radius:10px }
 .reference figcaption { font-size:clamp(.65rem,1vw,.9rem); font-weight:760; padding:.42rem .24rem .14rem; text-align:center }
+.render-stats { position:fixed; top:4.2rem; right:1rem; padding:.45rem .65rem; z-index:9; color:#9cffdb; background:#140f30eb; font:12px ui-monospace,monospace; pointer-events:none }

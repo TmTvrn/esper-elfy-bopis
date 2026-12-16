@@ -1,6 +1,17 @@
 // A camera stop also has to be a walkable place. The same views power the
 // screenshot links, Explore's G shortcut and the collision test.
 import { STEP } from './levels.js'
+import { walls } from './walls.js'
+import { exhibits } from './islands.js'
+
+const wallTour=walls.map(w=>{
+  const [x,z]=({geode:[-22.58,29.8],summit:[22.72,40.4]})[w.key]||[w.side*(w.level===2?21.96:22.7),w.z]
+  return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,w.z,w.level===2?3.25:2.36]
+})
+const islandTour=exhibits.map(e=>{
+  const [x,z]=({rail:[6.25,6.23],crayons:[-5.97,7.81],hatch:[12.65,14.17],bookhouse:[16.45,5.97]})[e.name]||[e.x*.94,e.z-5.3]
+  return ['island-'+e.name,e.title,e.ref,e.level,x,z,e.x,e.z,e.name==='hatch'?2.68:2.07]
+})
 
 export const tour=[
   ['wheel','Bolt Crew • Wheel bar',23,0,-1.46,2.4,-4.58,5.88,2.38],
@@ -16,7 +27,11 @@ export const tour=[
   ['starline','Starline',134,2,2.53,26.57,4.88,31.45,2.3],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
   ['studio','Soft Studio',25,2,19.35,20.79,25.1,20.97,2.73],
+  ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),
   pitch:Math.atan2(h-1.62,Math.hypot(x-X,z-Z))
 }))
+
+export const wallStart=tour.length-islandTour.length-wallTour.length
+export const islandStart=tour.length-islandTour.length

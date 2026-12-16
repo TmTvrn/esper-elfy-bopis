@@ -1,11 +1,12 @@
 import { helix } from './marbles.js'
 // A toy railway station under a painted night sky. Each family of repeated
-// parts shares geometry, lighting and one draw call.
+// parts shares geometry. Local batches can leave the camera independently.
 import * as T from 'three'
 import { levels, STEP, ramps } from './levels.js'
 import { buildSite } from './site.js'
 import { windows } from './windows.js'
 import { exhibits, ollo } from './plan.js'
+import { walls } from './walls.js'
 const ink='#211c47', plum='#3a295a', honey='#ffb842', gold='#f4a638', milk='#ffedbd', red='#cb3842', teal='#137078'
 function kit(scene) {
   const tint = new T.MeshLambertMaterial({vertexColors:true})
@@ -16,31 +17,51 @@ function kit(scene) {
     bead: new T.SphereGeometry(.5,12,8), bulb: new T.SphereGeometry(.5,8,5),
     spire: new T.CylinderGeometry(.04,.5,1,12), gem: new T.OctahedronGeometry(.5),
   }
+  // A second silhouette for round parts in the far aisles. Both levels
+  // use the same transforms, instance colors and gradient lighting.
+  const distant = {
+    rod:new T.CylinderGeometry(.5,.5,1,6), bead:new T.SphereGeometry(.5,8,5),
+    bulb:new T.SphereGeometry(.5,6,3), spire:new T.CylinderGeometry(.04,.5,1,6),
+  }
   const data = new Map(), dummy = new T.Object3D()
   function put(type,x,y,z,w,h,d,color,rx=0,ry=0,rz=0) {
     dummy.position.set(x,y,z)
     dummy.rotation.set(rx,ry,rz,'YXZ')
     dummy.scale.set(w,h,d)
     dummy.updateMatrix()
-    if (!data.has(type)) data.set(type,[])
-    data.get(type).push([dummy.matrix.clone(),new T.Color(color)])
+    const cell=Math.max(w,h,d)>13 ? 'shell' :
+      [Math.floor((x+30)/12),Math.floor((y+.02)/STEP),Math.floor(z/12)].join('/')
+    if (!data.has(type)) data.set(type,new Map())
+    const cells=data.get(type)
+    if(!cells.has(cell)) cells.set(cell,[])
+    cells.get(cell).push([dummy.matrix.clone(),new T.Color(color)])
   }
   const box = (...args) => put('box', ...args)
   const ball = (x,y,z,r,color) => put('bulb',x,y,z,r,r,r,color)
   function build() {
-    for (const [name,items] of data) {
-      const geo = parts[name], p = geo.attributes.position
-      geo.computeBoundingBox()
-      const bb = geo.boundingBox
-      const colors = []
-      for (let i=0;i<p.count;i++) {
-        const t = (p.getY(i)-bb.min.y)/(bb.max.y-bb.min.y)
-        colors.push(.54+.46*t,.50+.49*t,.73+.21*t)
+    for (const [name,cells] of data) {
+      const geo = parts[name]
+      shade(geo)
+      if(distant[name])shade(distant[name])
+      function shade(geo){
+        const p=geo.attributes.position
+        geo.computeBoundingBox()
+        const bb = geo.boundingBox
+        const colors = []
+        for (let i=0;i<p.count;i++) {
+          const t = (p.getY(i)-bb.min.y)/(bb.max.y-bb.min.y)
+          colors.push(.54+.46*t,.50+.49*t,.73+.21*t)
+        }
+        geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
       }
-      geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-      const m = new T.InstancedMesh(geo,name==='bulb'?unlit:tint,items.length)
-      items.forEach(([matrix,c],i) => {m.setMatrixAt(i,matrix); m.setColorAt(i,c)})
-      scene.add(m)
+      for(const [cell,items] of cells){
+        const m = new T.InstancedMesh(geo,name==='bulb'?unlit:tint,items.length)
+        items.forEach(([matrix,c],i) => {m.setMatrixAt(i,matrix); m.setColorAt(i,c)})
+        m.userData.cell=cell
+        m.userData.distant=distant[name]
+        m.matrixAutoUpdate=false
+        scene.add(m)
+      }
     }
   }
   return {put,box,ball,build}
@@ -111,7 +132,12 @@ function floor(scene,level,bays) {
     shade(25.1,21,2.5,2.65,.69)
     shade(9.26,32.66,2.45,1.61,.73)
   }
-  for(const p of exhibits) if(p.level===level) shade(p.x,p.z,1.92,1.93,.8)
+  for(const p of exhibits) if(p.level===level){
+    if(p.name==='rail'||p.name==='fort'){
+      for(const sign of [-1,1]) shade(p.x+sign*1.36,p.z,1.04,1.82,.73)
+    }else shade(p.x,p.z,2.57,1.81,.77)
+  }
+  for(const wall of walls) if(wall.level===level) shade(28.94*wall.side,wall.z,2.06,wall.width*.72,.73)
   for (const b of bays.filter(b=>b.level===level)) shade(b.x,b.z,b.ry%Math.PI?3:5,b.ry%Math.PI?5:3,.55)
   for(const x of [-10.8,10.8]) for(const z of [6,12.6,19.4,26]) shade(x,z,2.05,2.05,.5)
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
@@ -230,9 +256,10 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   for(let i=0;i<760;i++) ball(rand()*59-29.5,18.45,rand()*45.5,.035+rand()**4*.14,i%4?'#fff5c1':'#ffa77e')
   for(let z=1;z<=46;z+=4.8) {
+    // High spring points leave room for the manor roof and the treetops.
     for(let i=0;i<16;i++){
       const a=(i+.5)*Math.PI/16
-      box(30*Math.cos(a),15.6+2.76*Math.sin(a),z,Math.hypot(30*Math.sin(a),2.76*Math.cos(a))*.2,.19,.2,'#745382',0,0,-Math.atan2(2.76*Math.cos(a),30*Math.sin(a)))
+      box(30*Math.cos(a),17.51+.85*Math.sin(a),z,Math.hypot(30*Math.sin(a),.85*Math.cos(a))*.2,.19,.2,'#745382',0,0,-Math.atan2(.85*Math.cos(a),30*Math.sin(a)))
     }
   }
   // Suspended sweets and amber lanterns outline the void without obscuring the wheel.

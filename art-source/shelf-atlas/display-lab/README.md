@@ -6,7 +6,7 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Explore store** starts between the Bolt Crew crane and wheel bar. **G** visits 13 product arrangements. **Shift+G** goes back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours six wall displays. **9** tours fourteen islands. **G** visits all 33 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
 
 | Atlas | Arrangement to compare |
 |---|---|
@@ -16,6 +16,11 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 | 045, 030, 067 | Three demo screens with tethered pads, rows of cases, clamshells and an oversized controller. The demos are props. |
 | 124, 134, 025 | A flying carousel hangs over curved plush shelves. The neighboring rover has its own showcase. Soft Studio has loose samples over kits and a suspended spool. |
 | 047 | Stacked game boxes share an endcap with the tabletop demonstration and two electronic toys on the return. |
+| 002, 016 | Follow the crystal arch around the crawler, then see a locomotive coming out of the mountains above the railway sets. |
+| 030, 133 | Pocket Arcade repeats its screen characters in three sizes. A robot reaches across the figure packs opposite. |
+| 044, 026 | Otherself Manor puts six rooms between fashion racks. Moss & Moon has a village in the branches and rows of tiny creatures below. |
+| 022, 032, 020 | Try the print bench with its three-color roller, the brass wind-up cabinet and the escaped slime sample. |
+| 016, 042 | Walk under the train or through Brick Gate between racks of matching kits. |
 
 Walk the ramps or press **1–3** for the three floors. **[ ]** visits the 47 departments. **4** goes to Wander Stage, where **E** plays Pip and the Pocket Orchestra. **5** opens the forecourt, **6** the crew wing and **7** the dock. **N** cycles through the stage, grounds and staff stops. **Tab** shows the [directory](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=overview) or grounds map. The support rooms and vehicles are walkthrough scenery.
 
@@ -28,6 +33,10 @@ Walk the ramps or press **1–3** for the three floors. **[ ]** visits the 47 de
 The [inventory](catalog/README.md) covers all 530 saved [collector photos](http://127.0.0.1:5199/art-source/shelf-atlas/research/index.html), 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
 
 The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=bolt`, `wheel`, `crane`, `marbles`, `bubbles`, `show`, `parade`, `kiosk`, `studio`, `plush`, `games`, `lot`, `mountain`, `crew`, `dock`, `gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
+
+[Compare rendering modes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?perf) from the same position with **Y**. Three.js keeps its native frustum checks in both modes. The extra pass skips batches outside the view or behind floor slabs and the staff wall, keeps openings visible, simplifies distant round parts and merges distant package fronts onto one preview sheet per group. The counter reports draw calls and triangles per frame.
+
+For a fixed view try [Summit Line](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=summit), [Otherself Manor](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=dollhouse) or [Ink Parade](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-crayons). The source numbers identify the concept behind each arrangement. The new demos are scenery.
 
 ## Walk the reference aisle
 
@@ -42,7 +51,7 @@ Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/d
 
 ## Verify or change a bay
 
-From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
+From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, both walk-through arches, the tour, culling, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 
 Run `node tools/smoke.mjs` to check all 20 reference modules, their file references, crops, geometry and photo reuse. Pass a two-digit bay number to narrow the check.
 

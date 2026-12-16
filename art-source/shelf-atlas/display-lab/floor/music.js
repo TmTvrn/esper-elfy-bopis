@@ -1,6 +1,6 @@
 import { Color, InstancedMesh, MeshBasicMaterial, Object3D, OctahedronGeometry } from 'three'
 import { addShow } from './show.js'
-import { exhibits, ollo } from './plan.js'
+import { ollo } from './plan.js'
 
 // A two-bar answer to the preceding two bars, in eighth notes at 120 bpm.
 const melody=[3,7,10,null,12,10,7,null,5,8,12,15,null,12,10,null,
@@ -17,7 +17,7 @@ function playBeat(bus,i) {
 export function musicBox({scene,player,bus,cameras,controls,reduced,stage}) {
   const show=addShow(scene,stage)
   let song=-1, next=0, atStage=false
-  const spinners=new Set(exhibits.map(p=>p.name)), models=[]
+  const models=[]
   const glitter=new InstancedMesh(new OctahedronGeometry(1),new MeshBasicMaterial(),56)
   const jewel=new Object3D(), colors=['#ffd455','#fff7ce','#f26598','#75f3da']
   glitter.frustumCulled=false
@@ -41,9 +41,9 @@ export function musicBox({scene,player,bus,cameras,controls,reduced,stage}) {
     }
   })
   return {
-    register(name,obj) {
+    register(name,obj,motion) {
       if (name==='ollo') { bell=obj; restY=obj.position.y }
-      if (spinners.has(name)) models.push([obj,obj.rotation.y])
+      if (motion==='grab'||motion==='floating') models.push([obj,obj.position.y,motion])
     },
     frame(t,dt) {
       elapsed+=dt
@@ -71,7 +71,7 @@ export function musicBox({scene,player,bus,cameras,controls,reduced,stage}) {
         bell.rotation.z=.032*Math.sin(t*2)+bounce*.3*Math.sin(19*elapsed)
         bell.position.y=restY+.035+.02*Math.cos(t*2)+Math.abs(Math.sin(8*elapsed))*bounce*.69
       }
-      for (const [obj,angle] of models) obj.rotation.y=angle+.72*Math.sin(.58*t+obj.position.z)
+      for (const [obj,y,motion] of models) obj.position.y=y+(motion==='grab'? .13*Math.sin(2.7*t) : .075*Math.sin(1.4*t))
       glitter.visible=elapsed<2.5
       if(!glitter.visible) return
       for(let i=0;i<glitter.count;i++) {

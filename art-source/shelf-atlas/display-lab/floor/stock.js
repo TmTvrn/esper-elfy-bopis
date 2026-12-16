@@ -1,9 +1,11 @@
+import { buildIslands } from './islands.js'
+import { buildWalls, walls } from './walls.js'
 import { boltCrew } from './bolt.js'
 // Put the same products at cart height, on endcaps and around the demos.
 // Each facing retains its source key and cropping, even on the reverse side.
 import { STEP } from './levels.js'
-const pi=Math.PI, tau=2*pi
-const ink='#201d42', milk='#fff2c8', gold='#ffb73c', ruby='#d8334c'
+const pi=Math.PI
+const ink='#201d42', milk='#fff2c8', gold='#ffb73c'
 const colors=[
   ['#162865','#ff6731','#5ddbec'], ['#432572','#ff70a4','#ffc051'],
   ['#054864','#20c89e','#ffd948'], ['#7c2043','#ff745f','#ffd984'],
@@ -83,8 +85,9 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
       }
       return ht+.063
     }
-    extras.push({id:find(n).id,title,prims,x,y,z,level,ry,wrap:true})
-    return {box,label,face,run,base,pop,trim,type,stock}
+    const fixture={id:find(n).id,title,prims,x,y,z,level,ry,wrap:true}
+    extras.push(fixture)
+    return {box,label,face,run,base,pop,trim,type,stock,fixture}
   }
 
   const prints=new Map([...bank.values()].flat().filter(p=>p.source).map(p=>[p.source,p]))
@@ -166,52 +169,9 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
     for (const x of [-1.5,1.5]) box(x,2.48,-.12,.057,.51,.052,trim)
   }
 
-  // Eight-sided islands. The enlarged wind-up demo turns on top of the
-  // actual product, with larger packs on the bottom tier and small ones above.
-  for(const e of exhibits) {
-    const {x,y,z,level,department:n}=e
-    const lobby=Math.abs(x)<7
-    const r=lobby?1.39:1.53, rows=lobby?2:3, step=lobby?.52:.475
-    const {face,base,pop,trim,label}=fixture(n,x,z,level)
-    const deck=.18+rows*step
-    e.deck=deck+.095; e.size=lobby?1.74:2.04
-    const curated={
-      claw:['023-01','023-02','023-03','023-04','023-05'],
-      drums:['003-01','003-04','003-08','003-10','003-11'],
-      compact:['044-05','044-06','044-10','044-11','044-12'],
-      rail:['046-01','046-02','046-03','046-04','046-05'],
-      hatch:['014-01','014-02','014-03','014-04','014-05'],
-      crayons:['022-01','022-02','022-03','022-04','022-05'],
-    }[e.name]?.map(source).filter(Boolean)
-    const pool=curated?.length?curated:bank.get(n)
-    const sign=({rail:'CLOUD RACERS',hatch:'HATCHWOOD',crayons:'PRINT STUDIO',claw:'BOLT CREW',drums:'NOISE PARADE'})[e.name]||brand(n)
-    for(let j=0;j<8;j++){
-      const a=j*pi/4, sn=Math.sin(a),cs=Math.cos(a)
-      for(let row=0;row<rows;row++){
-        const count=row===0?2:3
-        const width=2*r*Math.tan(pi/8)/count
-        for(let t=0;t<count;t++) {
-          const X=(t+.5-count/2)*width
-          face(X*cs+(r-.062)*sn,.24+row*step,(r-.062)*cs-X*sn,width*.92,step-.072,.2,a,'kit',pool[(j*3+row*7+t)%pool.length])
-        }
-      }
-      if(!(j%2))label(sign,r*sn,deck-.045,r*cs,r*.78,.18,base,milk,a)
-    }
-    // Approximate a circular collision hull with three overlapping rectangles.
-    for(const [u,v] of [[1,.45],[.8,.8],[.45,1]])solid(e.name,x-u*r,x+u*r,z-v*r,z+v*r,y,y+deck)
-    stations.push({x,y,z,r,level})
-    details.push(({put,ball})=>{
-      const disk=(a,w,h,c)=>put('rod',x,y+a,z,w*2,h,w*2,c)
-      disk(.11,r,.21,base)
-      disk(deck/2,r-.35,deck,base)
-      for(let j=0;j<=rows;j++){
-        disk(.18+j*step,r+.04,.092,j%2?pop:trim)
-        disk(.217+j*step,r+.053,.023,milk)
-      }
-      disk(deck+.057,r-.06,.079,base)
-      for(let k=0;k<24;k++)ball(x+(r-.105)*Math.cos(k*tau/24),y+deck+.11,z+(r-.105)*Math.sin(k*tau/24),.064,'#fff6aa')
-    })
-  }
+  const ctx={fixture,source,solid,details,stations}
+  const poses=buildIslands(ctx,exhibits)
+  buildWalls(ctx)
 
   // Long stocked runs at the room edges form the far side of each aisle.
   for (const l of [0,1,2]) {
@@ -219,12 +179,15 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
       const row=bays.filter(b=>b.level===l&&Math.sign(b.x)===side&&Math.abs(b.x)>18)
       const staff=l===0&&side<0
       const end=staff?38.74:45
-      const fixed=row.filter(b=>b.wall).sort((a,b)=>a.z-b.z)
+      const fixed=[
+        ...row.filter(b=>b.wall).map(b=>({z:b.z,half:3.4})),
+        ...walls.filter(w=>w.level===l&&w.side===side).map(w=>({z:w.z,half:w.width/2+.036}))
+      ].sort((a,b)=>a.z-b.z)
       let start=staff?6.69:.54
       // Cut each run to the space remaining between deep wall fixtures.
       // The two crew doors must stay clear, including their approaches.
-      for(const next of [...fixed,{z:end+3.4}]){
-        const length=next.z-3.4-start
+      for(const next of [...fixed,{z:end,half:0}]){
+        const length=next.z-next.half-start
         if(length>1.2){
           const count=Math.ceil(length/6.54), width=length/count
           for(let j=0;j<count;j++){
@@ -237,7 +200,7 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
           }
           solid('Backstock',side>0?28.8:-29.87,side>0?29.87:-28.8,start,start+length,l*STEP,l*STEP+3.99)
         }
-        start=next.z+3.4
+        start=next.z+next.half
       }
     }
     for(let j=-4;j<=4;j++){
@@ -249,5 +212,5 @@ export function dressFloor(bays, exhibits, solid, cases, art) {
       solid('Rear shelf',x-3.12,x+3.12,45.15,46,l*STEP,l*STEP+3.6)
     }
   }
-  return {extras,stations,decorate:kit=>details.forEach(fn=>fn(kit))}
+  return {extras,stations,poses,decorate:kit=>details.forEach(fn=>fn(kit))}
 }

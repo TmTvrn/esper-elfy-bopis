@@ -53,3 +53,23 @@ export function addBill(buf, p) {
   })
   buf.idx.push(base, base + 1, base + 2, base, base + 2, base + 3)
 }
+
+// Each distant group uses the same 2048px miniature sheet. Preserve the
+// original crops and all the attributes needed to swivel the billboards.
+export function mergePrints(buffers, tiles) {
+  const out = new Buf()
+  for (const [img, buf] of buffers) {
+    const [x,y,size] = tiles.get(img), pitch=size-2
+    const base=out.count
+    for (const name of ['pos','nor','col']) for (const value of buf[name]) out[name].push(value)
+    for (const [name, values] of Object.entries(buf.extra)) {
+      const target = out.extra[name] ??= []
+      for (const value of values) target.push(value)
+    }
+    for (let i=0;i<buf.uv.length;i+=2) {
+      out.uv.push((x+1+buf.uv[i]*pitch)/2048, 1-(y+1+(1-buf.uv[i+1])*pitch)/2048)
+    }
+    for (const index of buf.idx) out.idx.push(base+index)
+  }
+  return out
+}

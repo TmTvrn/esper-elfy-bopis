@@ -1,6 +1,6 @@
 import { createApi } from '../lab/api.js'
 import { levels, STEP, ramps } from './levels.js'
-import { exhibits, ollo } from './plan.js'
+import { ollo } from './plan.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Box3, Vector3 } from 'three'
 
@@ -28,16 +28,16 @@ function routeSigns() {
   return prims
 }
 
-export function furnish(lab,bays,signs) {
+export function furnish(lab,bays,signs,tiles) {
   bays.forEach((b,i)=>lab.addBay({...b,id:'stock-'+i}))
   lab.addBay({id:'signs',x:0,z:0,ry:0,prims:[...routeSigns(),...signs]})
-  lab.build()
+  lab.build(tiles)
 }
 
 // The sculptures stand on their own wraparound product displays.
-export async function mascots(scene,animate) {
+export async function mascots(scene,animate,poses) {
   const loader=new GLTFLoader()
-  async function load(name,x,y,z,ry,size) {
+  async function load(name,x,y,z,ry,size,motion) {
     const {scene: obj}=await loader.loadAsync(new URL('../scenery/'+name+'.glb',import.meta.url).href)
     const bounds=new Box3().setFromObject(obj), span=bounds.getSize(new Vector3())
     const scale=size/Math.max(span.x,span.y,span.z)
@@ -51,11 +51,11 @@ export async function mascots(scene,animate) {
       m.material.emissiveMap=m.material.map
     })
     scene.add(obj)
-    animate(name,obj)
+    animate(name,obj,motion)
   }
   const objects = [
     ['ollo',ollo.x,0,ollo.z,Math.PI-.39,2.13],
-    ...exhibits.map(({name,x,y,z,deck,size})=>[name,x,y+deck,z,Math.sign(x)*Math.PI/2,size]),
+    ...poses.map(({name,x,y,z,ry,size,motion})=>[name,x,y,z,ry,size,motion]),
   ]
   for(let i=0;i<objects.length;i+=3) await Promise.all(objects.slice(i,i+3).map(args=>load(...args)))
 }

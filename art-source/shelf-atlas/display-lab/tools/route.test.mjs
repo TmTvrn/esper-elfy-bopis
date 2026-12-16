@@ -9,7 +9,7 @@ import { PLAYER, PlayerState } from '../../../../game/src/game/player-state.js';
 import { approach, distance, scanTarget } from '../../../../game/src/game/stations.js';
 import { MovementSystem } from '../../../../game/src/game/systems/movement-system.js';
 import { ShiftSystem } from '../../../../game/src/game/systems/shift-system.js';
-import { buildFloor, SPAWN, viewPoint } from '../floor/plan.js';
+import { buildFloor, exhibits, SPAWN, viewPoint } from '../floor/plan.js';
 import { STEP, ramps, run, rampAt } from '../floor/levels.js';
 
 const { world, bays, job } = buildFloor();
@@ -75,6 +75,25 @@ test('walk all 47 displays on three floors with the order fixture in place', () 
   for (const bay of bays) walk(viewPoint(bay, 2.12), 'display ' + bay.id);
   assert.deepEqual(landings, [0, STEP, 2 * STEP]);
 });
+
+for (const key of ['rail', 'fort']) {
+  const { title, x, y, z } = exhibits.find(e => e.name === key);
+  test(`walk straight under ${title} in both directions`, () => {
+    const { walk, player, move } = walkFromEntrance();
+    const clearance = 1.75; // Beyond both support shelves, including the player's width.
+    walk({ x, y, z: z - clearance }, title);
+    // Hold forward through the opening so routing around a blocked bridge cannot pass.
+    for (const direction of [1, -1]) {
+      player.yaw = direction > 0 ? Math.PI : 0;
+      for (let i = 0; i < 60 && direction * (player.z - z) < clearance; i++) {
+        move.fixedUpdate(1 / 60);
+        assert.ok(Math.abs(player.x - x) < 0.001, 'pushed sideways under ' + title);
+        assert.equal(player.y, y, 'changed floors under ' + title);
+      }
+      assert.ok(direction * (player.z - z) >= clearance, 'blocked under ' + title);
+    }
+  });
+}
 
 test('directions remain available across the entrance and exit of each ramp', () => {
   const { shift } = walkFromEntrance();
@@ -168,6 +187,9 @@ test('guidance dots stay on the walking surface, including both ramp transitions
 
 test('walk the showroom tour, grounds and crew stops and return to the lobby', () => {
   const {walk} = walkFromEntrance();
+  for (const e of exhibits) {
+    assert.ok(tour.some(p => p.key === 'island-' + e.name), 'missing tour stop for ' + e.title);
+  }
   for (const p of [...tour, ...stops]) {
     const start = {x:p.x,y:p.y ?? 0,z:p.z};
     const end = {...start};

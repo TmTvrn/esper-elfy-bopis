@@ -1,4 +1,5 @@
-import { tour as showcases } from './tour.js'
+import { watchStore } from './renderer.js'
+import { tour as showcases, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
 import { stage, stops } from './site.js'
 import { musicBox } from './music.js'
@@ -76,13 +77,18 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const race=addSpeedway(scene)
   const wheel=addWonder(scene,0,20), train=addTrain(scene)
   const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
-  furnish(lab, displays, signs)
+  const tiles=miniatures(bays)
+  furnish(lab, displays, signs, tiles)
+  const track=watchStore(scene,lab,query)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
-  lab.distantArt('display-lab/prints/00.webp',miniatures(bays)).then(paint).catch(e=>console.warn('Distant shelves',e))
+  lab.distantArt('display-lab/prints/00.webp',tiles).then(paint).catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
-  mascots(scene,music.register).then(paint).catch(e=>console.warn('Exhibit failed', e))
+  mascots(scene,(name,obj,motion)=>{
+    music.register(name,obj,motion)
+    if(name!=='ollo')track(obj)
+  },plan.poses).then(paint).catch(e=>console.warn('Exhibit failed', e))
   addDirectory({player,bays,job,loop,cameras,bus,world,stations:plan.stations})
   byId('hud').hidden = true
   const canvas=byId('view')
@@ -96,7 +102,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  7 Dock  ·  N Tour  ·  F Train  ·  Tab Map'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
@@ -121,7 +127,6 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     bus.emit('sound','arrival')
   }
   loop.add({ frame(_,dt) {
-    const p=cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     if (cameras.active===cameras.overview) { music.frame(time,0); return }
     if (!reduced || ticket) time+=dt
     if (ticket) {
@@ -135,6 +140,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       }
     }
     wheel(time); race(time); roll(time); train.update(time); music.frame(time,dt)
+    const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
@@ -142,7 +148,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     if (exploring && !ticket) {
       const l=levelOf(player), r=rampAt(player)
       const address=player.x<-30 ? 'Crew & shipping' : player.z<0 ? 'Forecourt' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
-      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:address+(spot?'   /   '+spot:'')
+      // A tour stop can be just inside another department's pickup zone.
+      const view=showcases[display]
+      const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
+      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:address+(caption?'   /   '+caption:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
@@ -225,9 +234,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         if(!ref.hidden)showRef()
         return
       }
-      if(e.code==='KeyG'){
+      if(['KeyG','Digit8','Digit9'].includes(e.code)){
         leaveTrain()
-        display=(display+(e.shiftKey&&display>=0?-1:1)+showcases.length)%showcases.length
+        const lo=e.code==='Digit8'?wallStart:e.code==='Digit9'?islandStart:0
+        const hi=e.code==='Digit8'?islandStart:showcases.length
+        display=display<lo||display>=hi ? (e.shiftKey?hi-1:lo) : lo+(display-lo+(e.shiftKey?-1:1)+hi-lo)%(hi-lo)
         const exhibit=showcases[display]
         moveTo(exhibit.x,exhibit.y,exhibit.z,exhibit.yaw,exhibit.pitch)
         if(!ref.hidden)showRef()
