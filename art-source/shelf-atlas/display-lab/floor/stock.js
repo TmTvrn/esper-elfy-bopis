@@ -119,7 +119,8 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
   for(const [id,x,y,z,ry,w,h] of art){
     const scene=id.slice(0,3)
     if(!arrangements.has(scene)){
-      const [num,title]=({'025':[41,'Soft Studio'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],'047':[44,'Game Night']})[scene]
+      const [num,title]=({'025':[41,'Soft Studio'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],
+        '047':[44,'Game Night'],'134':[43,'Starline'],'011':[43,'Starline']})[scene]
       const level=Math.floor(y/STEP)
       const {face}=fixture(num,x,z,level,0,title)
       arrangements.set(scene,{x,z,level,face})

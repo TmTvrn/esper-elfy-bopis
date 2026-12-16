@@ -5,7 +5,7 @@ const ink='#172d57', dark='#102040', white='#fff9eb', steel='#99b9d4'
 const orange='#ff7427', honey='#ffbd45', blue='#2064bd'
 const glass=[blue,'#ce3848','#11a38a',honey,'#853ebe',orange]
 
-const x=25.74,z=20.15
+const x=21.44,z=22.12
 export function helix(t,edge=0) {
   const r=.41+.603*t+edge,a=pi*(6.5*t-.5)
   return [x+r*cos(a),4.185-2.628*t,z+r*sin(a)]
@@ -110,7 +110,7 @@ export function addMarbles({box,ball,label,put,solid,art,logo}) {
   gear(x-.973,3.468,z-1.136,.322,14,orange)
 
   for(const s of [-1,1]) {
-    const a=24.167,b=z+s*1.587
+    const a=x-1.573,b=z+s*1.587
     solid('Marble scoop',a-.402,a+.402,b-.402,b+.402,0,1.15)
     for(const [y,d,h,c] of [[.081,.798,.161,ink],[.501,.766,.743,white],[.83,.803,.124,steel],[.898,.777,.036,ink]]) {
       post(a,y,b,d,h,c)

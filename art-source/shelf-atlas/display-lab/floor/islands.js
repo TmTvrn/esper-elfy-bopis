@@ -372,25 +372,42 @@ function pad({rack,hero,box,disk,ball,banner}){
   banner('TWO CAN PLAY',-.113,4.331,.033,2.437,.354,blue)
 }
 
-function prizes({rack,hero,box,bead,ball,disk,banner}){
-  const ids=inventory(30,1,2,3,6,8,9)
-  rack(-.54,.124,2.36,1.856,2,.49,ids,ink,pink,4)
+function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
+  const ids=inventory(30,8,8,9,9,1,2,3,6)
+  rack(-.54,.124,2.36,1.856,2,.49,ids,ink,pink,5)
   const x=-.537
   for(const k of [-1,1])for(const a of [-1,1])box(x+k*1.076,2.305,.086+a*.847,.063,2.341,.074,sky)
   box(x,3.534,.111,2.31,.211,1.882,plum)
-  banner('CATCH  ME',x,3.546,1.066,2.144,.451,berry)
+  crest(logo,'catch',x,3.487,.111,.971,2.384,.743)
+  for(const k of [-1,1]){
+    box(x,1.253,.107+k*.912,2.218,.176,.074,berry)
+    label('GRAB  A  FRIEND',x,1.253,.107+k*.96,k<0?pi:0,1.67,.152,ink,pink)
+    for(let i=-4;i<=4;i++)ball(x+i*.241,3.416,.077+k*.814,.093,i%2?pink:paper)
+  }
+  // 030's giant joystick sits above the working grabber. Keep the loose
+  // prizes at opposite corners so the claw has room to descend.
+  disk(x,3.748,.317,.863,.214,.863,ink)
+  disk(x,3.845,.317,.623,.091,.623,cherry)
+  disk(x,4.096,.317,.143,.523,.143,ink)
+  bead(x,4.461,.317,.678,.663,.678,cherry)
+  ball(x-.102,4.632,.57,.098,paper)
   disk(-.774,3.247,0,.044,.427,.044,ink)
   hero(-.774,1.763,0,1.381,0,'grab')
   for(let j=0;j<3;j++)for(let i=0;i<5;i++){
-    const u=x+(i-2)*.403,v=.622-.467*j,h=1.37+.065*((i+j)%3)
+    const u=x+(i-2)*.403,v=.684-.512*j,h=1.37+.057*((i+j)%3)
+    if(j!==1&&(i===0||i===4)){
+      const side=j===0?1:-1
+      figure('crinkleton',u,1.264,side*.655+.119,.565,(j===0?0:pi)+.084*(2-i))
+      continue
+    }
     bead(u,h,v,.424,.435,.442,pop[(i+j)%6],0,0,.166*i)
-    for(const k of [-1,1])ball(u+k*.073,h+.035,v+.212,.067,ink)
+    for(const k of [-1,1])ball(u+k*.073,h+.035,v+(j===2?-.21:.21),.067,ink)
   }
+  for(const k of [-1,1])figure('crinkleton',.139,1.617,.054+k*.279,.722,k<0?pi+.146:-.187)
   // A little bowling lane extends out of the side of the prize case.
-  const h=rack(1.165,.093,1.031,2.494,1,.616,ids,blue,gold,2)
-  box(1.165,(h+1.135)/2,.071,1.024,1.135-h,2.463,blue)
+  const h=rack(1.165,.093,1.031,2.494,1,.616,inventory(30,6,6,14,1,2,3),blue,gold,2)
   box(1.165,1.193,.071,1.05,.12,2.52,paper)
-  for(let i=0;i<3;i++)for(let j=0;j<=i;j++){
+  for(let i=0;i<4;i++)for(let j=0;j<=i;j++){
     const u=1.165+(j-i*.5)*.237,v=-.33-i*.235
     bead(u,1.416,v,.201,.36,.201,paper)
     disk(u,1.6,v,.095,.182,.095,cherry)
@@ -399,21 +416,83 @@ function prizes({rack,hero,box,bead,ball,disk,banner}){
   bead(1.16,1.444,.862,.389,.389,.389,plum)
   box(1.165,(1.18+h)/2,.071,1.026,1.18-h,2.49,ink)
   banner('10  PINS',1.178,1.008,1.339,.944,.238,blue)
+  // Pink and yellow ticket strips curl in opposite positions round a
+  // spindle. The top prize stands clear of the pins on a return shelf.
+  const u=1.166
+  for(const k of [-1,1])box(u+.476*k,1.685,-.942,.072,.853,.083,blue)
+  box(u,2.096,-.851,1.127,.119,.681,gold)
+  banner('STRIKE!',u,1.978,-.51,1.054,.217,ink,sky)
+  figure('crinkleton',u,2.156,-.835,1.244,-.124)
+  disk(u,3.995,-.874,.208,1.198,.208,berry)
+  box(.541,3.564,-.813,1.365,.113,.151,pink)
+  for(const k of [-1,1])for(let i=0;i<16;i++){
+    const a=k*half+i*.419,v=-.841+.552*Math.cos(a),t=u+.552*Math.sin(a)
+    const y=3.521+i*.074
+    box(t,y,v,.234,.208,.045,k>0?pink:gold,0,a,.294)
+    box(t+.032*Math.sin(a),y,v+.032*Math.cos(a),.092,.054,.019,ink,0,a,.294)
+  }
+  disk(u,4.716,-.846,.333,.098,.334,gold)
 }
 
-function gate({rack,hero,box,disk,banner}){
-  const ids=inventory(42,1,2,3,4,5,6,7,9)
+function gate({rack,hero,box,disk,bead,ball,logo,art}){
+  const ids=inventory(42,1,2,3,4,5,6,7,9,10,13,14,15,16,18)
   for(const k of [-1,1]){
-    rack(k*1.343,0,1.091,2.22,3,.564,ids,blue,k<0?gold:leaf,2)
-    for(let j=0;j<(k===1?3:2);j++){
-      const h=2.016+j*.307
-      box(k*1.343,h,.146,1.086,.302,1.268,pop[(k+j+2)%6])
-      for(const l of [-1,1])for(const r of [-1,1])disk(k*1.343+l*.26,h+.174,.146+r*.39,.299,.094,.299,pop[(k+j+2)%6])
+    const u=k*1.343,trim=k<0?gold:leaf
+    const h=rack(u,0,1.091,2.22,3,.564,ids,blue,trim,2)
+    // Lit miniature builders in the two piers and a canister collection
+    // behind them, as in 042. The centre of the gate stays walkable.
+    box(u,2.109,.031,1.073,.477,1.095,ink)
+    box(u,2.346,.016,1.104,.065,2.225,trim)
+    for(const side of [-1,1]){
+      box(u+side*.494,2.107,.016,.068,.462,2.168,ink)
+      const x=u+side*.219,c=k<0?(side>0?mint:cherry):(side>0?gold:leaf)
+      for(const t of [-1,1]){
+        box(x+t*.069,h+.051,.857,.086,.101,.135,blue)
+        box(x+t*.126,h+.182,.846,.061,.157,.085,c,0,0,t*.21)
+      }
+      box(x,h+.174,.859,.165,.185,.126,c)
+      bead(x,h+.328,.862,.206,.173,.152,c)
+      box(x,h+.327,.932,.137,.049,.035,ink)
+      ball(x,h+.33,.952,.032,paper)
+      disk(x,h+.199,-.855,.346,.398,.346,ink)
+      disk(x,h+.407,-.855,.366,.039,.366,c)
+      art('042-0'+(k<0?3+side:6+side),x,h+.205,-1.034,pi,.169,.352)
     }
   }
   box(0,2.499,.05,3.385,.356,1.604,cherry)
-  banner('BRICK  CROSSING',0,2.519,.891,2.52,.379,blue)
-  hero(.28,2.671,-.04,2.106)
+  for(const k of [-1,1]){
+    for(let i=-4;i<=4;i++)disk(i*.365,2.512,.05+.82*k,.226,.07,.226,gold,half)
+    box(0,2.344,.05+k*.819,3.394,.044,.032,paper)
+  }
+  crest(logo,'brick',0,2.661,.05,.889,2.298,.661)
+  box(.28,2.741,-.04,2.104,.128,1.115,gold)
+  hero(.28,2.805,-.04,2.106)
+  // A jib lifts the next studded block just in front of the unfinished
+  // tower. Its mast grows out of a three-colour assembly on one pier.
+  const crane=-1.411
+  for(let i=0;i<3;i++){
+    box(crane,2.821+i*.283,.072,.942,.28,1.264,[blue,leaf,gold][i])
+    for(const k of [-1,1])disk(crane+k*.239,2.981+i*.283,.517,.201,.058,.201,[blue,leaf,gold][i])
+  }
+  for(const k of [-1,1]){
+    box(crane+.216*k,3.992,.155,.103,1.076,.343,gold)
+    box(-.943,4.532+.134*k,.481,2.083,.085,.312,gold)
+  }
+  for(let j=0;j<4;j++){
+    box(crane,3.608+j*.221,.291,.483,.062,.067,ink,0,0,j%2?.49:-.49)
+    for(const k of [-1,1])box(-1.848+j*.497+k*.122,4.53,.517,.355,.065,.09,gold,0,0,k*.849)
+  }
+  box(crane,4.334,.188,.596,.422,.713,blue)
+  box(crane,4.363,.557,.436,.217,.041,sky)
+  box(-.72,4.524,.631,.289,.291,.225,ink)
+  for(const k of [-1,1])disk(-.72+k*.104,4.134,.701,.032,.529,.034,ink)
+  box(-.72,3.731,.716,.657,.318,.341,cherry)
+  for(const k of [-1,1])disk(-.72+k*.171,3.938,.716,.181,.091,.181,cherry)
+  for(const j of [0,1,2]){
+    const x=1.485+j*.087
+    box(x,2.81+j*.251,.014,.472,.248,.752,[leaf,blue,gold][j])
+    for(const k of [-1,1])disk(x,2.953+j*.251,.014+k*.195,.197,.09,.197,[leaf,blue,gold][j])
+  }
 }
 
 function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){

@@ -3,32 +3,41 @@
 // just before projection to keep the vertices, paint functions and light ramps.
 import { registerHooks } from 'node:module'
 import { LIVE_MODELS } from '../../../../../esper-elfy-save-sparky/web/src/render/live/models.js'
+import { tube, ball } from '../../../../../esper-elfy-save-sparky/tools/art/kit3d/mesh.mjs'
 
 const base = new URL('../../../../../esper-elfy-save-sparky/', import.meta.url)
 const scene = new URL('tools/art/kit3d/scene.mjs', base).href
 const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
-const chest = new URL('tools/art/gallery/maw_chest_draw.mjs', base).href
+const gallery=name=>new URL('tools/art/gallery/'+name+'_draw.mjs', base).href
+const probes=new Map([
+  [scene,['const normalAt =','pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, paintGn, fixedTone, GL});']],
+  [tubes,['return S.mesh({','pieces.push({R:pos.map(place), rest, M:{faces}, flip, face, pixel, RAMPS:ramps});']],
+  [gallery('maw_chest'),['return S.mesh({','pieces.push({R:pos.map(p=>after(rotY(p,yaw))),rest,M:{faces},paint,toneOf,RAMPS});']],
+  [gallery('gem_grinner'),['return { mesh: S.mesh, frame };',
+    'const mesh=S.mesh;S.mesh=m=>{pieces.push({...m,R:m.pos.map(place),M:{faces:m.faces},RAMPS,LIGHT,HALF});return mesh(m)};']],
+  [gallery('drip_harpist'),['const A = scr(a), E = scr(end);','pieces.push({a,end,r:END_R[k]});']],
+  [gallery('orbit_raver'),['for (let k = 0; k < 3; k++) laser(img, S, rings','pieces.push(rings,D.inner);']],
+  [gallery('galaxy_stirrer'),['for (let i = 0; i < DUST.length; i++)','pieces.push({C,u,w,rad,spin});']],
+])
 const hook = registerHooks({
   load(url, ctx, next) {
     const result = next(url, ctx)
-    if (url !== scene && url !== tubes && url !== chest) return result
-    const [needle, insert] = url === scene
-      ? ['const normalAt =', 'pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, fixedTone, GL});']
-      : url === chest
-      ? ['return S.mesh({', 'pieces.push({R:pos.map(p=>after(rotY(p,yaw))),rest,M:{faces},paint,toneOf,RAMPS});']
-      : ['return S.mesh({', 'pieces.push({R:pos.map(place), rest, M:{faces}, flip, face, pixel, RAMPS:ramps});']
+    if(!probes.has(url))return result
+    const [needle, insert]=probes.get(url)
     const source = Buffer.from(result.source).toString()
     if (!source.includes(needle)) throw Error('Sparky renderer changed: ' + url)
     return {...result, source: 'export const pieces=[];\n' + source.replace(needle, insert + needle)}
   }
 })
-const [kit, neon, maw] = await Promise.all([import(scene), import(tubes), import(chest)]).finally(() => hook.deregister())
+const feeds=await Promise.all([...probes.keys()].map(url=>import(url))).finally(()=>hook.deregister())
+const [kit,neon,maw,gem,harp,raver,galaxy]=feeds
 
 // Undo the Gallery camera offsets in each model's own angle units.
 const front = {jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
   pipkin_wisp:-.32, goggle_strider:-.57, porthole_golem:-.52, sporelight_drifter:-.34,
-  stumbleshanks:-26, snickerling:-.26}
+  stumbleshanks:-26, snickerling:-.26, potbloom:-26, garden_sentry:28, thunderbud:-29,
+  kettle_sen:-.54, seedsage:-.36, crinkleton:-25}
 const diff = (a,b) => a.map((x,i) => x-b[i])
 const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x]
@@ -37,6 +46,8 @@ const centre = (a,b,c) => a.map((x,i)=>(x+b[i]+c[i])/3)
 const linear = v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4
 const half = (a,b) => a.map((x,i)=>(x+b[i])*.5)
 const distance = (a,b) => Math.hypot(...diff(a,b))
+const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kettle_sen','seedsage',
+  'dewdrop_minnow','drip_harpist','prism_titan','galaxy_stirrer'])
 
 // The original artists painted features (even whole faces) in rest space.
 // Split just the printed faces along their longest edge, joining neighbours
@@ -55,6 +66,9 @@ const printSizes={
   snickerling:{0:1,1:1.55,2:1.55,3:2,4:1.7}, clown_stack:{50:1,56:1},
   twitchbit:{0:1.5,18:3,19:3}, patchgrowl:{0:2,1:1.3},
   springjeer:{3:2,5:1.4}, chalkfiend:{0:1.45}, thumbsquish:{0:1.6},
+  mitt_bolide:{6:1}, orbit_raver:{67:1}, frost_puff:{1:1}, thunderbud:{16:1.2},
+  garden_sentry:{0:2.1,5:1.2}, potbloom:{0:2,58:2}, kettle_sen:{15:1.3}, seedsage:{40:1.7},
+  dewdrop_minnow:{1:1.5,2:1.5}, gem_grinner:{0:1.8,2:1,3:1}, crinkleton:{1:2},
 }
 function artwork(p,q,r,a,b,c,size,paint,emit){
   const length=[distance(p,q),distance(q,r),distance(r,p)]
@@ -73,11 +87,20 @@ function artwork(p,q,r,a,b,c,size,paint,emit){
 
 // Round parts share kit3d's ring layout. Collapse alternate spokes on dense
 // lathes and tubing. The same reindex reaches end caps and leaves poles alone.
-function spokes({M,R,pixel,boiler,diver,cowl,duo}, size) {
+function spokes({M,R,pixel,boiler,diver,cowl,duo,compact}, size) {
   const ring=M.faces[0]?.v??M.faces[0]
   if(!ring || ring.length!==4 || ring[0]!==0 || ring[1]!==1 || ring[2]!==ring[3]+1)return
   const n=ring[3], end=R.length-R.length%n
   if(cowl)return
+  if(compact && end===R.length && !size){
+    const rows=end/n
+    const columns=n>=8 ? Math.floor(n/2) : n
+    const stride=rows>=30||n<=8&&rows===7 ? 3 : rows>=9||n<=8&&rows>=4 ? 2 : 1
+    return i=>{
+      const row=Math.floor(i/n), col=i%n
+      return (row===rows-1 ? row : row-row%stride)*n+Math.floor(Math.floor(col*columns/n)*n/columns)
+    }
+  }
   if(diver && n===6 && R.length===30)return i=>(i>=6&&i<12 || i>=18&&i<24)?i-6:i
   if(duo && !size && !(n%2) && n>=8)return i=>i-i%2
   if(boiler && R.length%n===0 && (n<=8&&M.faces.length>100 || n===40&&M.faces.length>800)){
@@ -157,6 +180,30 @@ function scorePanel({T,rest,paint,RAMPS}, face, i, out){
   }
 }
 
+// Prism Titan's ribbon has one quad across all six painted stripes.
+// Split at the exact stripe edges so the rainbow stays sharp at any angle.
+function stripeRibbon(part){
+  const R=part.R.slice(), rest=part.rest.slice(), faces=[]
+  for(const face of part.M.faces){
+    if(Math.abs(face.side)!==1){
+      faces.push({...face,flip:face.side===-2})
+      continue
+    }
+    const [a,b,c,d]=face.v
+    const edge=(i,j,k)=>{
+      for(const points of [R,rest])points.push(points[i].map((x,m)=>x+(points[j][m]-x)*k/6))
+      return R.length-1
+    }
+    let p=a,q=d
+    for(let k=1;k<=6;k++){
+      const u=edge(a,b,k),v=edge(d,c,k)
+      faces.push({...face,v:[p,u,v,q],flip:face.side===1})
+      p=u;q=v
+    }
+  }
+  return {...part,R,rest,M:{faces}}
+}
+
 function cast(part, out, size, panel) {
   const {R,rest,mid,M,N,T,RAMPS,GL,mo,paint,level,gloss} = part
   if(part.toneOf){
@@ -165,6 +212,17 @@ function cast(part, out, size, panel) {
     part.pixel=(x,f,n)=>{
       const [m,shift=0,fixed]=paint(x,part.face(f[0],f[1],f[2],rest))
       const tone=fixed??Math.max(1,Math.min(5,part.toneOf(n)+shift))
+      return [m,tone,0,tone]
+    }
+  }
+  if(part.HALF){
+    part.flip=kit.inward(rest,M.faces)
+    part.face=(a,b,c,pts)=>unit(cross(diff(pts[b],pts[a]),diff(pts[c],pts[a])))
+    part.pixel=(x,f,n)=>{
+      const ink=paint(x,f,n)
+      if(!ink)return null
+      const [m,shift=0,fixed,spec]=ink, d=dot(n,part.LIGHT)
+      const tone=fixed??(spec&&dot(n,part.HALF)>spec?6:Math.max(1,Math.min(6,shift+(d>.82?5:d>.55?4:d>.22?3:d>-.15?2:1))))
       return [m,tone,0,tone]
     }
   }
@@ -179,10 +237,10 @@ function cast(part, out, size, panel) {
       let normal=cross(diff(q,p),diff(r,p))
       if(dot(normal,normal)<1e-12) continue
       const nl=N && !face.flat ? unit(centre(N[a],N[b],N[c])) : null
-      const flip=part.pixel ? part.flip : part.two && paint.name==='conePaint' ? normal[2]<0 : dot(normal,nl?T.dir(nl):diff(centre(p,q,r),mid))<0
+      const flip=face.flip??(part.pixel ? part.flip : part.two && paint.name==='conePaint' ? normal[2]<0 : dot(normal,nl?T.dir(nl):diff(centre(p,q,r),mid))<0)
       normal=unit(flip?normal.map(x=>-x):normal)
       const at=centre(rest[a],rest[b],rest[c])
-      const sample=part.pixel ? x=>part.pixel(x,face,part.face(a,b,c,R)) : x=>paint(x,face,part.paintNormal?normal:nl)
+      const sample=part.pixel ? x=>part.pixel(x,face,part.face(a,b,c,R)) : x=>paint(x,face,part.paintNormal?normal:nl,part.paintGn?normal:undefined)
       function emit(u,v,w,ink){
         const m=ink[0]
         let t=ink[1],opacity=1
@@ -230,6 +288,40 @@ function gauge({T,RAMPS},needle,out){
   stripe(0,-6.96,160-140*(needle??.8),10.8,.65)
 }
 
+// The source composites these effects onto its sprites. Follow the same
+// attachment points with thin moulded rods and translucent-looking beads.
+function ornaments(out){
+  const ice=[142,226,255], white=[255,249,227], pink=[255,62,211]
+  function add(M,c,at=[0,0,0]){
+    const R=M.P.map(p=>p.map((v,i)=>v+at[i]))
+    const mid=[0,1,2].map(i=>R.reduce((s,p)=>s+p[i],0)/R.length)
+    cast({M,R,rest:M.P,N:M.N,T:{dir:v=>v},mid,mo:{},paint:()=>[0],
+      RANGE:[[0,1]],RAMPS:[[c.map(x=>.73*x),c]],level:n=>n[1]-.5*n[0]+n[2]>0 ? .95 : .1},out)
+  }
+  for(const [i,points] of raver.pieces.entries()){
+    for(let k=0;k<3;k++)add(tube([points[k],points[(k+1)%3]],()=>i ? .78 : 1.28,4),i?[255,158,243]:pink)
+  }
+  for(const {a,end,r} of harp.pieces){
+    add(tube([a,end],()=>.59,4),[159,156,243])
+    for(const t of [.48,.74,1]){
+      const p=a.map((v,i)=>v+t*(end[i]-v)),s=r*t*t
+      add(ball(s,s*1.32,5,s,3),t===1?ice:white,p)
+    }
+  }
+  for(const {C,u,w,rad,spin} of galaxy.pieces){
+    add(ball(rad*.31,rad*.145,9,rad*.31,5),white,C)
+    for(const arm of [0,Math.PI]){
+      const path=Array.from({length:25},(_,i)=>{
+        const t=i/24, a=-(arm+t*1.75*Math.PI+spin)
+        return C.map((c,j)=>c+rad*(.1+.9*t)*(u[j]*Math.cos(a)+w[j]*Math.sin(a)))
+      })
+      add(tube(path,t=>rad*(.174-.128*t),5),pink)
+      add(tube(path.map(p=>[p[0],p[1]+1.9,p[2]+1.1]),t=>rad*(.1-.069*t),4),white)
+      for(const i of [9,16,23])add(ball(1,1.8,4,1,3),[255,211,126],path[i])
+    }
+  }
+}
+
 export async function sparky(name){
   const {LIVE}=await import(new URL(LIVE_MODELS[name],base))
   const poses=typeof LIVE.poses==='function'?LIVE.poses():LIVE.poses
@@ -238,16 +330,19 @@ export async function sparky(name){
   const out={position:[],color:[],alpha:[]}
   try{
     LIVE.frame(pose)
-    for(const [i,part] of [...kit.pieces,...neon.pieces,...maw.pieces].entries()){
+    for(const [i,part] of [...kit.pieces,...neon.pieces,...maw.pieces,...gem.pieces].entries()){
       part.boiler=name==='gauge_boiler'
       part.diver=name==='patinaut'
       part.cowl=name==='sporelight_drifter'&&i<9
       part.duo=name==='clown_stack'
-      cast(part,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
+      part.compact=dense.has(name)
+      const mesh=name==='prism_titan'&&part.M.faces[0]?.side===1 ? stripeRibbon(part) : part
+      cast(mesh,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
+    ornaments(out)
   } finally {
-    kit.pieces.length=neon.pieces.length=maw.pieces.length=0
+    for(const feed of feeds)feed.pieces.length=0
   }
   if(!out.position.length) throw Error('Missing Sparky mesh: '+name)
   if(out.alpha.every(a=>a===1)) delete out.alpha

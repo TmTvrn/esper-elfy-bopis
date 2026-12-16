@@ -148,7 +148,7 @@ function rover(put,x,y,z) {
   }
 }
 
-function starline({put,box,solid,ball,label}) {
+function starline({put,box,solid,ball,label,art,figure,logo}) {
   const x=4.88,z=30.47
   const round=(dy,d,h,c)=>put('rod',x,floor+dy,z,d,h,d,c)
   solid('Lunar Rover',x-1.31,x+1.31,z-.81,z+.81,floor,floor+2.48)
@@ -166,6 +166,63 @@ function starline({put,box,solid,ball,label}) {
   label('LITTLE ROVERS  •  BIG TOMORROWS',x,floor+.478,z-1.294,pi,1.31,.14,milk,ocean)
   rover(put,x,floor+1.233,z)
 
+  // The aisle approaches at an angle. Turn the front marquee towards it
+  // and hold it above the glass, clear of the dish and the moon behind.
+  const view=pi+.641
+  const sign=toy(put,x,floor+3.012,z,view)
+  for(const s of [-1,1]){
+    sign('rod',s*.932,-.119,.469,.076,.858,.076,ocean)
+    sign('bulb',s*1.24,0,.722,.154,.154,.154,gold)
+  }
+  sign('box',0,0,.593,2.462,.625,.187,ink)
+  sign('box',0,-.326,.597,2.402,.039,.193,gold)
+  logo('star',x+.713*sin(view),floor+3.024,z+.713*cos(view),view,2.633,.841)
+
+  // Galaxy Stirrer mixes a real miniature spiral. The low sample bench
+  // lets shoppers look down into it, with the smaller casts on the rim.
+  const stir='galaxy_stirrer',cx=2.354,cz=29.784
+  solid('Starline',cx-1.094,cx+1.094,cz-.699,cz+.699,floor,floor+2.511)
+  solid('Starline',cx-.717,cx+.717,cz-1.096,cz+1.096,floor,floor+2.511)
+  const bench=toy(put,cx,floor,cz)
+  for(const [h,d,t,c] of [[.089,2.031,.178,ocean],[.316,2.069,.284,milk],[.473,2.19,.062,gold],
+    [.522,2.153,.036,ink],[.644,1.239,.211,ocean],[.761,1.33,.045,mint]])
+    bench('rod',0,h,0,d,t,d,c)
+  figure(stir,cx,floor+.784,cz,1.759,pi+.102)
+  for(let j=-2;j<=2;j++){
+    const a=pi+.487*j,u=cx+.883*sin(a),v=cz+.883*cos(a)
+    put('rod',u,floor+.569,v,.396,.061,.396,j%2?rose:sky)
+    figure(stir,u,floor+.601,v,.381,a+.06)
+  }
+  label('GALAXY STIRRER',cx,floor+.33,cz-1.045,pi,1.226,.219,milk,ocean)
+  for(let i=0;i<12;i++){
+    const a=i*pi/6
+    ball(cx+1.051*sin(a),floor+.116,cz+1.051*cos(a),.067,i%2?rose:mint)
+  }
+
+  // A stepped endcap brings the launch kits into the gap between the
+  // showcases. The large red nose cone mirrors the sample in study 011.
+  const end=2.973
+  solid('Starline',2.612,3.333,31.153,33.861,floor,floor+2.516)
+  box(end,floor+.854,32.509,.705,1.707,2.684,ink)
+  for(let i=0;i<2;i++){
+    const y=floor+.453+i*.811
+    box(end,y,31.281,.668,.758,.244,cherry)
+    art('134-06',end,y,31.149,pi,.613,.711)
+    box(end,y-.369,31.289,.699,.041,.296,gold)
+  }
+  box(end,floor+1.729,32.521,.719,.091,2.717,milk)
+  put('rod',end,floor+1.827,31.603,.722,.104,.722,gold)
+  rocket(toy(put,end,floor+1.884,31.604,pi+.283,1.339))
+  for(let j=0;j<3;j++){
+    const v=32.306+j*.543
+    rocket(toy(put,end,floor+1.784,v,-pi/2,.783))
+    for(let i=0;i<3;i++){
+      const y=floor+.318+i*.543
+      box(2.628,y,v,.118,.506,.524,ocean)
+      art(['011-07','011-03','134-01'][i],2.559,y,v,-pi/2,.493,.481)
+    }
+  }
+
   // Freestanding gondola behind the cylindrical showcase.
   solid('Starline',x-1.626,x+1.626,31.943,33.866,floor,floor+2.41)
   box(x,floor+.565,32.9,3.24,1.13,1.91,ocean)
@@ -178,32 +235,39 @@ function starline({put,box,solid,ball,label}) {
       for(let tier=0;tier<2;tier++) {
         const y=floor+.404+.5*tier
         box(xx,y,32.9+side*.942,.422,.433,.162,cherry)
-        box(xx,y,32.9+side*1.03,.37,.391,.019,ocean)
-        if(tier) rocket(toy(put,xx,y-.16,32.9+side*1.045,a,.25))
-        else roverCarton(put,xx,y,32.9+side*1.05,a)
+        if(Math.abs(j)===2){
+          box(xx,y,32.9+side*1.03,.37,.391,.019,ocean)
+          if(tier) rocket(toy(put,xx,y-.16,32.9+side*1.045,a,.25))
+          else roverCarton(put,xx,y,32.9+side*1.05,a)
+        }else{
+          const id=tier?'134-06':j===0?'011-01':j<0?'011-02':'134-01'
+          art(id,xx,y,32.9+side*1.035,a,.389,.41)
+        }
       }
       rocket(toy(put,xx,floor+1.176,32.9+side*.53,a,.714))
     }
     label('ROCKET HIGHER',x,floor+2.166,32.9+side*.201,a,2.935,.28,ink,milk)
-    label('STARLINE',x,floor+2.705,32.9+side*.197,a,3.36,.64,ocean,milk)
+    if(side>0)logo('star',x,floor+2.927,32.9+side*.211,a,3.383,1.081)
   }
-  box(x,floor+2.705,32.9,3.45,.747,.36,cherry)
+  box(x,floor+2.854,32.9,3.45,1.072,.36,ink)
   // Suspended crater globe and an orbiting, suited-up Moon Buddy.
-  const globe=toy(put,x,floor+4.072,z)
-  globe('rod',0,2.11,0,.02,2.91,.02,gold)
+  const globe=toy(put,x,floor+4.447,z)
+  globe('rod',0,1.923,0,.02,2.536,.02,gold)
   globe('bead',0,0,0,1.71,1.71,1.71,silver)
   for(let j=0;j<12;j++) {
     const a=j*pi/6,b=.596*sin(j*8)
     globe('bead',.793*cos(b)*sin(a),.793*sin(b),.793*cos(a)*cos(b),.298,.295,.289,'#87a1bd')
   }
   globe('rod',0,0,0,2.473,.051,2.473,gold,.15,-.335)
-  globe('rod',-1.18,1.55,.35,.018,4.16,.018,gold)
-  buddy(put,x-1.18,floor+2.99,z+.35,pi-.46,.804,milk,2)
-  const a=pi+.36, u=x+1.23, v=z+.41
-  put('rod',u,floor+6.291,v,.015,2.765,.015,gold)
-  box(u,floor+4.49,v,.861,.861,.861,cherry,0,a)
+  // From the approach these hang either side of the globe. The slogan
+  // rides toward the aisle so it cannot disappear behind the craters.
+  globe('rod',-1.744,1.501,.455,.018,3.504,.018,gold)
+  buddy(put,x-1.744,floor+3.625,z+.455,pi+.28,.804,milk,2)
+  const a=pi+1.02, u=x+1.54, v=z-1.4
+  put('rod',u,floor+6.19,v,.015,2.968,.015,gold)
+  box(u,floor+4.29,v,.861,.861,.861,cherry,0,a)
   for(const [k,line] of ['MORE PLAY','LESS GRAVITY'].entries()) {
-    label(line,u+.435*sin(a),floor+4.606-.23*k,v+.435*cos(a),a,.776,.211,milk,ocean)
+    label(line,u+.435*sin(a),floor+4.406-.23*k,v+.435*cos(a),a,.776,.211,milk,ocean)
   }
 }
 

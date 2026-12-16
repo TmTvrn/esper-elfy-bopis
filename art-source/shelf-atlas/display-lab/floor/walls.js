@@ -16,12 +16,19 @@ import { oddleWall } from './oddle-wall.js'
 import { theaterWall } from './theater-wall.js'
 import { puzzleWall } from './puzzle-wall.js'
 import { circusWall } from './circus-wall.js'
+import { splashWall } from './splash-wall.js'
+import { frostWall } from './frost-wall.js'
+import { sportsWall } from './sports-wall.js'
+import { prismWall } from './prism-wall.js'
+import { kitchenWall } from './kitchen-wall.js'
+import { gardenWall } from './garden-wall.js'
 import { featureKit } from './feature-kit.js'
 
 const bubbleWall={name:'Bubbleform • Tidebauble',key:'tide',ref:35,dept:31,level:0,side:-1,z:20.21,width:8.53,depth:1.12,build:bubbleRetail}
 export const walls=[...stationWalls,...loopWalls,...atticWalls,...workshopWalls,gloopWall,bubbleWall,
   motorWall,inventWall,bullyWall,...vinylWalls,bitWall,titanWall,abyssWall,...skyWalls,
-  oddleWall,theaterWall,puzzleWall,circusWall]
+  oddleWall,theaterWall,puzzleWall,circusWall,splashWall,frostWall,sportsWall,prismWall,
+  kitchenWall,gardenWall]
   .sort((a,b)=>a.level-b.level)
 export function buildWalls(ctx) {
   for(const wall of walls){

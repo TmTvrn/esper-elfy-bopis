@@ -37,7 +37,7 @@ export async function addCollectibles(scene,accents,track,paint){
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
 
   async function figures(){
-    const file=new URL('../scenery/collectibles.glb?v=3',import.meta.url)
+    const file=new URL('../scenery/collectibles.glb?v=4',import.meta.url)
     const {scene:toys}=await new GLTFLoader().loadAsync(file.href)
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})

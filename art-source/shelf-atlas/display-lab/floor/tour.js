@@ -7,12 +7,13 @@ import { exhibits } from './islands.js'
 const wallTour=walls.map(w=>{
   if(!w.side){
     const z=({patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,
-      vinyl:40.16,odd:40.18,invent:40.94,puzzle:40.14,circus:40.1})[w.key]
+      vinyl:40.16,odd:40.18,invent:40.94,puzzle:40.14,circus:40.1,frost:40.54,sports:40.67})[w.key]
     const x=({vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
     return [w.key,w.name,w.ref,w.level,x,z,w.x,45.19,w.level===2?3.02:2.23]
   }
   const [x,z,target=w.z]=({geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.45,24.35,20.86],
     abyss:[-23.11,39.28],oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
+    kitchen:[-22.93,4.35],garden:[22.87,4.02],splash:[23.28,20.23],prism:[24.16,4.25],
     bit:[-24.21,4.05],motor:[24.21,4.06],titans:[23.47,40.19]})[w.key]
     ||[w.side*(w.level===2?21.96:22.7),w.z]
   return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,target,w.level===2?3.25:2.36]
@@ -28,14 +29,14 @@ export const tour=[
   ['wheel','Bolt Crew • Wheel bar',23,0,-1.46,2.4,-4.58,5.88,2.38],
   ['crane','Bolt Crew • Crane kits',23,0,1.46,2.4,4.58,5.88,2.38],
   ['speedway','Motor Pool',46,0,14,2.1,20,5,2.75],
-  ['marbles','Loopworks',7,0,20.62,20.79,25.74,20.15,2.15],
+  ['marbles','Loopworks',7,0,16.45,22.48,21.44,22.12,2.18],
   ['bubbles','Bubbleform',35,0,-18.71,20.48,-24.04,20.15,2.32],
   ['synth','Noise Parade • Mini synths',3,0,3.42,27.42,5.3,32.29,2.1],
   ['orchestra','Noise Parade • Mechanical orchestra',3,0,-3.42,27.42,-5.3,32.29,2.1],
   ['kiosk','Pixel Play',45,1,3.85,26.66,4.75,30.2,1.77],
   ['handheld','Pocket arcade',30,1,-3.85,26.66,-4.75,30.12,1.98],
   ['plush','Moon Buddies',124,2,-1.71,26.54,-4.88,31.45,2.99],
-  ['starline','Starline',134,2,2.53,26.57,4.88,31.45,2.3],
+  ['starline','Starline',134,2,1.51,26.61,3.32,30.87,2.34],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
   ...wallTour, ...islandTour,

@@ -6,7 +6,7 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 24 walls. **9** tours 14 islands. **G** visits all 51 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 30 walls. **9** tours 14 islands. **G** visits all 57 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
 
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
@@ -27,6 +27,10 @@ The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its 
 | 016, 042 | Walk under the train or through Brick Gate between racks of matching kits. |
 | 023, 001 | A workbench crane lifts an assembly above blister packs. A diver pilots the submarine over a reef of smaller toys. |
 | 008, 009, 015 | A creature hatches beside the adoption counter. A storybook unfolds into a theater. Circus acts balance above the boxed sets. |
+| 027, 038 | A turning paddle wheel and kaleidoscope mark the canal kits and light toys. Both follow the reduced-motion preference. |
+| 017, 031 | Find a snowcat over a field station and the diving catch above a ball cage. |
+| 005, 010 | A rooftop garden and a working-height noodle bar have tiny boxed versions of the samples. |
+| 030, 042, 134 | Follow the curling prize tickets to the claw, walk under the crane and find the galaxy counter beside the rover. |
 | 004, 019 | The house of cards over the magic kits hints at the combination for the vault beside it. |
 
 Walk the ramps or press **1–3** for the three floors. **[ ]** visits the 47 departments. **4** goes to Wander Stage, where **E** plays Pip and the Pocket Orchestra. **5** opens the forecourt, **6** the crew wing and **7** the dock. **N** cycles through the stage, grounds and staff stops. **Tab** shows the [directory](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=overview) or grounds map. The support rooms and vehicles are walkthrough scenery.

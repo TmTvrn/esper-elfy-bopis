@@ -11,7 +11,9 @@ const creatures=['jellykeep','windup_envoy','gloaming_daub','orbitot','patchgrow
   'busling','rollergeist','globbo_prime','voltkin','scoreblaze',
   'patinaut','porthole_golem','keybrat','maw_chest','lanterngrin','pipkin_wisp',
   'goggle_strider','gauge_boiler','chromadrift','mendmoss','lustre_wane','sporelight_drifter',
-  'stumbleshanks','snickerling','clown_stack']
+  'stumbleshanks','snickerling','clown_stack','mitt_bolide','orbit_raver','frost_puff','thunderbud',
+  'garden_sentry','potbloom','kettle_sen','seedsage','dewdrop_minnow','drip_harpist',
+  'prism_titan','gem_grinner','galaxy_stirrer','crinkleton']
 const chunks=[],accessors=[],bufferViews=[],nodes=[],meshes=[]
 let length=0
 function attribute(typed,componentType,type,meta={}){

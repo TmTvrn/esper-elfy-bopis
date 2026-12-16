@@ -1,6 +1,6 @@
 # Toy signs and figures
 
-Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads eleven [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
+Each transparent WebP has a matching text file with the individual brief, source row and complete ChatGPT Images prompt. The store loads fourteen [shared sheets](../) using [these crop bounds](../../floor/brand-sheets.js). Sheet 94 retains only its lower two rows. The approved Pocket Arcade lettering comes from sheet 95.
 
 Start the [local walkthrough](../../README.md) to use the camera links. **8** cycles through the walls. The figures come from Save Sparky and Blockhead Bullies. Some box fronts are temporary research photos.
 
@@ -20,6 +20,9 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="little-inventors.webp" width="185" alt="Little Inventors">](little-inventors.webp) | [Little Inventors](little-inventors.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=invent) · Goggle Strider crane, Gauge Boiler and blister packs |
 | [<img src="cozy-construct.webp" width="185" alt="Cozy Construct">](cozy-construct.webp) | [Cozy Construct](cozy-construct.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-drums) · Pillow fort kits and loose plush samples |
 | [<img src="skypost.webp" width="185" alt="Skypost">](skypost.webp) | [Skypost](skypost.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-skycity) · Chromadrift over the miniature airfield |
+| [<img src="frostbound.webp" width="185" alt="Frostbound">](frostbound.webp) | [Frostbound](frostbound.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=frost) · Tracked snowcat and ice arch with Frost Puff and Thunderbud |
+| [<img src="orbit-league.webp" width="185" alt="Orbit League">](orbit-league.webp) | [Orbit League](orbit-league.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=sports) · Mitt Bolide and Orbit Raver on the court |
+| [<img src="splashworks.webp" width="185" alt="Splashworks">](splashworks.webp) | [Splashworks](splashworks.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=splash) · Working paddle wheel, a cascade of locks and two pond creatures |
 
 ## 02 · The Loop
 
@@ -34,6 +37,9 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="bit-parade.webp" width="185" alt="Bit Parade">](bit-parade.webp) | [Bit Parade](bit-parade.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bit) · Neon Box, Twitchbit and six pocket pets |
 | [<img src="tiny-titans.webp" width="185" alt="Tiny Titans">](tiny-titans.webp) | [Tiny Titans](tiny-titans.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=titans) · Globbo Prime and Voltkin in the ring and stands |
 | [<img src="abyss-club.webp" width="185" alt="Abyss Club">](abyss-club.webp) | [Abyss Club](abyss-club.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=abyss) · Patinaut in a submarine and Porthole Golem on the reef |
+| [<img src="prism-play.webp" width="185" alt="Prism Play">](prism-play.webp) | [Prism Play](prism-play.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=prism) · Spinning kaleidoscope, Prism Titan and Gem Grinner |
+| [<img src="catch-me.webp" width="185" alt="Catch Me">](catch-me.webp) | [Catch Me](catch-me.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-clawbox) · Crinkleton in the claw cabinet and prize chute |
+| [<img src="brick-gate.webp" width="185" alt="Brick Gate">](brick-gate.webp) | [Brick Gate](brick-gate.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-fort) · Walk under the raised brick and browse the builder kits |
 
 ## 03 · The Attic
 
@@ -50,3 +56,6 @@ Start the [local walkthrough](../../README.md) to use the camera links. **8** cy
 | [<img src="puzzle-palace.webp" width="185" alt="Puzzle Palace">](puzzle-palace.webp) | [Puzzle Palace](puzzle-palace.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=puzzle) · Keybrat, Maw Chest and a house of cards |
 | [<img src="pocket-circus.webp" width="185" alt="Pocket Circus">](pocket-circus.webp) | [Pocket Circus](pocket-circus.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=circus) · High wire, springboard, balancing act and five open-front packs |
 | [<img src="dress-circle.webp" width="185" alt="Dress Circle">](dress-circle.webp) | [Dress Circle](dress-circle.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-compact) · Dress-up sets around the compact mirror |
+| [<img src="little-wild.webp" width="185" alt="Little Wild">](little-wild.webp) | [Little Wild](little-wild.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=garden) · Garden Sentry and Potbloom in a greenhouse with a magnifier |
+| [<img src="tiny-batch.webp" width="185" alt="Tiny Batch">](tiny-batch.webp) | [Tiny Batch](tiny-batch.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=kitchen) · Kettle Sen and Seedsage at the noodle counter |
+| [<img src="starline.webp" width="185" alt="Starline">](starline.webp) | [Starline](starline.txt) | [View](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=starline) · Rover showcase and Galaxy Stirrer samples |

@@ -12,4 +12,7 @@ export const sheets = [
   [81, {abyss:[36,416],theater:[418,842],puzzle:[844,1254]}],
   [82, {invent:[0,444],oddle:[444,866],sky:[866,1254]}],
   [83, {circus:[0,454],cozy:[454,852],dress:[852,1254]}],
+  [84, {frost:[20,438],sports:[468,824],splash:[842,1254]}],
+  [85, {garden:[8,416],kitchen:[424,830],prism:[846,1254]}],
+  [86, {catch:[0,420],brick:[420,856],star:[860,1254]}],
 ]

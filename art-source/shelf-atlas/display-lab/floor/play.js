@@ -1,4 +1,5 @@
 import { addCollectibles } from './collectibles.js'
+import { addRotors } from './rotors.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
@@ -81,6 +82,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const tiles=miniatures(bays)
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query)
+  const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
   lab.distantArt('display-lab/prints/00.webp',tiles).then(paint).catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
@@ -141,7 +143,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         browse.firstChild.textContent='✦   The Roof Wheel Express'
       }
     }
-    wheel(time); race(time); roll(time); train.update(time); music.frame(time,dt)
+    wheel(time); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z

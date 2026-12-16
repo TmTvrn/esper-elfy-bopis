@@ -117,6 +117,8 @@ function floor(scene,level,bays) {
   // Bake a color-matched threshold into the tile texture so customers
   // can read each department's footprint from the cross aisle.
   const enamel={
+    frost:['#144278','#75f2ff'],sports:['#3b2476','#c2ff39'],splash:['#1370a3','#ffbb33'],
+    prism:['#25225b','#ed85f6'],garden:['#19553a','#e9ed6d'],kitchen:['#a2192d','#ffebbe'],
     invent:['#08656a','#ffd838'],abyss:['#12275e','#58ece1'],oddle:['#834874','#ffccde'],
     theater:['#4e2d7c','#ffda88'],puzzle:['#821c40','#ffc641'],circus:['#7e1238','#fff1a4'],
     motor:['#172345','#ffa20a'],titans:['#152980','#ffdc23'],
@@ -158,7 +160,10 @@ function floor(scene,level,bays) {
     shade(ollo.x,ollo.z,1.45,1.21,.68)
   }
   for(const k of [-1,1])shade((level===0?5.3:4.9)*k,level===0?32.45:31.45,3.1,2.86,.71)
-  if(!level) for(const x of [-24.04,25.74]) shade(x,20.15,2.8,2.82,.75)
+  if(!level){
+    shade(-24.04,20.15,2.8,2.82,.75)
+    shade(21.44,22.12,2.8,2.82,.75)
+  }
   if(level===2) {
     shade(22.68,21.98,2.5,2.65,.69)
     shade(9.26,32.66,2.45,1.61,.73)

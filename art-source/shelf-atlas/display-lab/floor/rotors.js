@@ -1,0 +1,61 @@
+// One baked draw per rotating assembly. Normals and highlights on the
+// matte paddles follow the same light as their stationary cradle.
+import { BoxGeometry, CylinderGeometry, Group, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry, TorusGeometry } from 'three'
+import { bake, part } from './wonder.js'
+
+const tau=2*Math.PI
+function paddleWheel(group){
+  const box=new BoxGeometry(),hub=new CylinderGeometry(1,1,1,24).rotateX(Math.PI/2)
+  const rim=new TorusGeometry(.832,.061,6,40)
+  for(const k of [-1,1])part(group,rim,0xf47b17,0,0,k*.142)
+  for(let i=0;i<12;i++){
+    const a=i*tau/12,s=Math.sin(a),c=Math.cos(a)
+    part(group,box,0xff7914,.895*c,.895*s,0,.191,.056,.367).rotation.z=a-.21
+    part(group,box,0xffcc42,.98*c,.98*s,0,.035,.068,.377).rotation.z=a
+    part(group,hub,0xffea87,.832*c,.832*s,.194,.033,.033,.027)
+    if(i%2===0)part(group,box,0xff9516,.434*c,.434*s,0,.797,.095,.171).rotation.z=a
+  }
+  for(const [r,v,d,tint] of [[.231,0,.376,0xf46a0f],[.189,.207,.068,0xffc431],[.112,.259,.072,0x0b4f80],[.053,.304,.037,0x88f5ff]]){
+    part(group,hub,tint,0,0,v,r,r,d)
+  }
+}
+function kaleidoscope(group){
+  const tile=new OctahedronGeometry(1)
+  const colors=[0xff3d95,0xffb538,0xfaff86,0x56f8be,0x26baff,0x9966ff]
+  // Six copies of each mirrored pair radiate from the silvered centre.
+  for(let i=0;i<6;i++){
+    const a=i*tau/6
+    const facet=(angle,r,d,w,h,color)=>{
+      const p=part(group,tile,color,r*Math.cos(angle),r*Math.sin(angle),.01,d,w,h)
+      p.rotation.z=angle
+    }
+    facet(a,.479,.423,.201,.093,colors[i])
+    for(const sign of [-1,1]){
+      facet(a+sign*.277,.709,.224,.141,.071,colors[(i+1)%6])
+      facet(a+sign*.439,.378,.171,.089,.055,0xd8fff9)
+    }
+    facet(a+tau/12,.832,.159,.154,.048,colors[(i+3)%6])
+  }
+  part(group,tile,0xfff2b4,0,0,.046,.19,.19,.12)
+}
+export function addRotors(scene,accents,track){
+  const moving=accents.filter(p=>p.rotor).map(({rotor,x,y,z,ry,radius,speed})=>{
+    const group=new Group(),optic=rotor==='lens'
+    if(optic)kaleidoscope(group)
+    else paddleWheel(group)
+    const material=optic?new MeshBasicMaterial({vertexColors:true}):new MeshLambertMaterial({vertexColors:true})
+    const mesh=bake(group,material,true)
+    mesh.position.set(x,y,z)
+    mesh.rotation.y=ry
+    mesh.scale.setScalar(radius)
+    // Use the swept envelope for culling, including between paddles.
+    const g=mesh.geometry
+    g.computeBoundingBox()
+    g.boundingBox.min.x=g.boundingBox.min.y=-1.04
+    g.boundingBox.max.x=g.boundingBox.max.y=1.04
+    scene.add(mesh)
+    track(mesh)
+    return {mesh,speed}
+  })
+  return time=>{for(const {mesh,speed} of moving)mesh.rotation.z=time*speed}
+}
