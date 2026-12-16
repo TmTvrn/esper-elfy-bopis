@@ -4,6 +4,7 @@ import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
 import { staffStops } from './staff.js'
 import { arrivalStops } from './arrival.js'
 import { stage } from './site.js'
+import { items, stops as pickupStops } from './pickup-route.js'
 
 const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
 const width = 1344, height = 756, card = 416, unit = 6.14
@@ -19,17 +20,28 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  canvas.setAttribute('aria-label', 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop.')
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop.'
+  canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
   const menu = document.getElementById('start'), clock = document.getElementById('clock')
   const floors = levels.map((_, i) => bays.filter(b => b.level === i).sort((a, b) => +a.id - +b.id))
   const walls = levels.map((_, i) => (world?.solids || []).filter(s =>
     s.minY < STEP*i + 1.8 && s.maxY > STEP*i + .05))
-  let path = [], order = false, last = '', destination
+  let path = [], order = false, last = '', destination, pickup = false, nextStop = ''
   bus.on('start', ({ mode }) => {
     order = mode === 'order'
+    pickup = mode === 'pickup'
+    nextStop = ''
+    canvas.setAttribute('aria-label',description)
     if (!order) { path = []; destination = undefined }
+    last = ''
+  })
+  bus.on('pickup:path', ({points, label, destination:station}) => {
+    if (!pickup) return
+    path = points
+    destination = station?.key
+    nextStop = label || station?.label || ''
     last = ''
   })
   bus.on('path', points => {
@@ -115,8 +127,9 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     text((up ? 'UP TO 0' : 'DOWN TO 0') + (up ? i+2 : i), 0,0,order ? 10 : 12,paper)
     ctx.restore()
   }
-  function route(i) {
-    if (!order || !path.length) return
+  function route(i, zoom = 1) {
+    if ((!order && !pickup) || !path.length) return
+    const stroke=zoom===1 ? 1 : 1.65/zoom
     let previous = player
     for (const point of path) {
       const a = levelOf(previous), b = levelOf(point)
@@ -125,19 +138,19 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       // belongs on its own plan when the player steps away from the ramp.
       if (a === i || b === i || (slope && (i === slope.i || i === slope.i + 1))) {
         const segment = [[X(previous.x), Y(previous.z)], [X(point.x), Y(point.z)]]
-        line(segment,ink,6)
-        line(segment,gold,3.2)
+        line(segment,ink,6*stroke)
+        line(segment,gold,3.2*stroke)
         const [[x,y],[u,v]] = segment
-        const count = Math.ceil(Math.hypot(u-x,v-y)/13)
-        for (let j=0; j<count; j++) dot(x+(u-x)*j/count,y+(v-y)*j/count,2.35,paper)
+        const count = Math.ceil(Math.hypot(u-x,v-y)/(13*stroke))
+        for (let j=0; j<count; j++) dot(x+(u-x)*j/count,y+(v-y)*j/count,2.35*stroke,paper)
       }
       previous = point
     }
     const end = path.at(-1)
     if (levelOf(end) === i) {
-      dot(X(end.x),Y(end.z),9,ink)
-      dot(X(end.x),Y(end.z),6,gold)
-      dot(X(end.x),Y(end.z),2.5,ink)
+      dot(X(end.x),Y(end.z),9/zoom,ink)
+      dot(X(end.x),Y(end.z),6/zoom,gold)
+      dot(X(end.x),Y(end.z),2.5/zoom,ink)
     }
   }
   function counters(i) {
@@ -222,7 +235,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       const side = Math.abs(Math.sin(b.ry)) > 0.5
       const w = side ? 24 : 36, h = side ? 35 : 23
       const x = X(b.x - 0.75*Math.sin(b.ry)), y = Y(b.z - 0.75*Math.cos(b.ry))
-      const target = b.id === '23' && order && destination === 'shelf'
+      const target = pickup ? b.id === destination : b.id === '23' && order && destination === 'shelf'
       const near = current && Math.hypot(player.x - b.x,player.z - b.z) < 5
       const fill = target ? gold : near ? ink : dark
       box(x-w/2,y-h/2,w,h,6,fill)
@@ -288,6 +301,58 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     line([[719,648],[1288,648]],'#c3a984',1.5,[3,5])
     text(crew ? 'The gold side doors lead back to the shop.' : 'Follow the central walkway to the gold entrance.',724,672,16,ink,'left',680)
   }
+  // Show the front door and both outdoor pickup posts on the same plan
+  // as the three shelves. Use the full directory beyond this part of 01.
+  function pickupPlan() {
+    const zoom=2.95, px=x=>183-zoom*unit*x, py=z=>489-zoom*unit*z
+    const dark=levels[0].dark
+    box(32,86,762,610,20,paper)
+    ctx.save()
+    ctx.clip()
+    box(32,py(0),762,225,0,'#b8deda')
+    box(px(2.4),py(0),4.8*unit*zoom,225,0,'#91c1b7')
+    const {stage,retrieve,bay,wrongBay}=pickupStops
+    for(const s of [bay,wrongBay]){
+      const color=s===bay?dark:'#674f7c'
+      box(px(s.x)-35,py(-3.81),70,110,6,color)
+      box(px(s.x)-32,py(-3.81)+3,64,104,4,paper)
+      box(px(s.x)-29,py(-3.81)+6,58,98,3,color)
+    }
+    ctx.save()
+    ctx.translate(px(0)-zoom*X(0),py(0)-zoom*Y(0))
+    ctx.scale(zoom,zoom)
+    trace(0)
+    route(0,zoom)
+    ctx.restore()
+    function mark(s,title,x,y,w){
+      const active=destination===s.key
+      box(x-w/2,y-17,w,34,7,active?ink:dark)
+      if(active)box(x-w/2+3,y-14,w-6,28,5,gold)
+      text(title,x,y,16,active?ink:paper)
+    }
+    for(const {station:s,key} of items)mark(s,key,px(s.x)+20,py(s.z),40)
+    const slot=destination==='retrieve'?retrieve:stage
+    mark(slot,slot===stage?'STAGE 03':'BAG 1',px(slot.x)+7,py(slot.z)+31,113)
+    for(const s of [bay,wrongBay])mark(s,s.label,px(s.x),py(s.z)+57,72)
+    text('ENTRY',px(2.6)-6,py(0)+19,16,ink,'right')
+    pointer(px(player.x),py(player.z),player.yaw)
+    ctx.restore()
+    box(818,86,494,610,20,paper)
+    box(818,86,494,64,[20,20,0,0],dark)
+    text('01   /   Pickup route',848,118,27,paper,'left')
+    const rows=[...items.map(i=>[i.key,i.section,i.label]),
+      ['stage','Stage 03','Scan the rack to store the bag'],
+      ['retrieve','Retrieve bag 1','Right side of the rack'],
+      ['bay','Bay 03','Exit the front doors for the gold car']]
+    for (const [i,[key,title,hint]] of rows.entries()){
+      const y=197+i*87, active=key===destination
+      if(active)box(833,y-36,464,79,12,gold)
+      dot(861,y,15,active?ink:dark)
+      text(active?'▶':String(i+1),861,y,16,active?gold:paper)
+      text(title,889,y-10,21,ink,'left')
+      text(hint,889,y+16,18,dark,'left',600,383)
+    }
+  }
   function paint() {
     const dpr = Math.min(2, devicePixelRatio || 1)
     const w = Math.round(innerWidth*dpr), h = Math.round(innerHeight*dpr)
@@ -307,7 +372,11 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       ctx.restore()
     }
     text('Store directory',179,44,29,paper,'left')
-    if (order) {
+    if (pickup) {
+      text('NEXT STOP',495,44,14,gold,'left')
+      text(nextStop,603,44,21,paper,'left',800,496)
+      canvas.setAttribute('aria-label','Pickup route on floor 01. Next stop, '+nextStop+'. Exit through the front doors for Bay 03. Tab to return.')
+    } else if (order) {
       if (destination) {
         text('NEXT STOP',539,44,13,gold,'left')
         text('0'+(levelOf(job.stations[destination])+1)+'   /   '+stops[destination],643,44,20,paper,'left',800,274)
@@ -321,10 +390,18 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       text('Back to store',1198,43,17,paper,'left')
     }
     const outside = player.z < 0 || player.x < -30
-    if (outside) site()
+    const close=pickup && levelOf(player)===0 && player.x>=-30 && player.x<=7 && player.z>=-10 && player.z<=21
+    if (close) pickupPlan()
+    else if (outside) site()
     else levels.forEach((_, i) => panel(i))
     pointer(47,727,Math.PI)
     text('You',71,727,16,paper,'left')
+    if (pickup) {
+      line([[147,727],[193,727]],gold,4)
+      text('Follow the gold route',210,727,16,paper,'left')
+      text(close?'All three shelves are on floor 01.':'Return to the front of floor 01 to see your pickup route.',490,727,16,paper,'left',650)
+      return
+    }
     demo(154,727,10)
     text('Demo',173,727,16,paper,'left')
     if (order) {

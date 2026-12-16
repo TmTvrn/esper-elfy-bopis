@@ -253,6 +253,7 @@ function court(api) {
     for(const s of [-1,1]) ball(x+.93*s,3.3,-3.4,.23,cream)
   }
   for(const [x,z,paint,face,model,driver] of [
+    [-6.11,-6.92,1,1,1,true],
     [-11,-6.92,0,-1,1,true],[-20,-6.84,4,1,0,true],[-28,-6.84,2,-1,2,true],
     [-36,-6.84,1,1,2,false],[-40,-6.84,3,-1,1,false],
     [8,-6.84,1,-1,0,true],[16,-6.84,3,1,1,true],[24,-6.84,0,-1,0,false],

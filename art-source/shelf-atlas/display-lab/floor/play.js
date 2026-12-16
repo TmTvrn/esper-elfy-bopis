@@ -21,6 +21,7 @@ import { addWonder } from './wonder.js'
 import { addTrain } from './train.js'
 import { addDirectory } from './directory.js'
 import { miniatures } from './miniatures.js'
+import { addPickup } from './pickup.js'
 
 const plan=buildFloor(), { world, bays, job } = plan
 const query = new URLSearchParams(location.search)
@@ -44,6 +45,11 @@ for(const [path,title] of [['../../research/index.html','Collector archive'],['.
   links.append(a)
 }
 byId('start').append(links)
+const trial=document.createElement('button')
+trial.id='pickup-start'
+trial.dataset.mode='pickup'
+trial.textContent='Three-stop pickup'
+document.querySelector('.actions').after(trial)
 
 function createRenderer(canvas) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
@@ -84,15 +90,18 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const track=watchStore(scene,lab,query)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
-  lab.distantArt('display-lab/prints/00.webp',tiles).then(paint).catch(e=>console.warn('Distant shelves',e))
+  const distant=lab.distantArt('display-lab/prints/00.webp',tiles).then(paint)
+  distant.catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
-  addCollectibles(scene,plan.accents,track,paint).catch(e=>console.error('Wall artwork',e))
-  mascots(scene,(name,obj,motion)=>{
+  const figures=addCollectibles(scene,plan.accents,track,paint)
+  figures.catch(e=>console.error('Wall artwork',e))
+  const cast=mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
     if(name!=='ollo')track(obj)
-  },plan.poses).then(paint).catch(e=>console.warn('Exhibit failed', e))
+  },plan.poses).then(paint)
+  cast.catch(e=>console.warn('Exhibit failed', e))
   addDirectory({player,bays,job,loop,cameras,bus,world,stations:plan.stations})
   byId('hud').hidden = true
   const canvas=byId('view')
@@ -132,6 +141,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   }
   loop.add({ frame(_,dt) {
     if (cameras.active===cameras.overview) { music.frame(time,0); return }
+    if (qa && cameras.fixed) dt=0
     if (!reduced || ticket) time+=dt
     if (ticket) {
       const input=controls.intent()
@@ -159,6 +169,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
+  const qa=query.get('qa')==='1'
+  let pilot
+  if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
+    assets:[distant,figures,cast],pilot}))
   if (cameras.fixed) return
   addInspection({player,controls,cameras,bays:displays,bus,loop,lab})
   const status=document.createElement('div')
@@ -189,6 +203,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     current=[0,8,22][level]
   }
   bus.on('start', ({mode})=>{
+    byId('start').classList.remove('fulfilled')
     leaveTrain()
     exploring=mode==='browse'
     cameras.eyes.position.y=eyeHeight
@@ -198,6 +213,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     else player.pitch=.15
   })
   bus.on('sensitivity',value=>toast('Look speed  '+value+'%'))
+  bus.on('session:complete',()=>byId('start').classList.add('fulfilled'))
+  pilot=addPickup({player,controls,cameras,displays,bus,loop,lab,world,scene})
   bus.on('action',action=>{
     if(action==='toggleColor') canvas.classList.toggle('tone-study')
     if(action==='scan'||action==='toggleView') leaveTrain()

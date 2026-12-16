@@ -62,10 +62,16 @@ export const viewPoint = (bay, d = 4.1) => ({
   x: bay.x + Math.sin(bay.ry) * d, y: bay.y, z: bay.z + Math.cos(bay.ry) * d,
 })
 
-function addFootprint(world, bay) {
-  const { x, y, z, title, ry } = bay
+const bayHalf=3.08
+function bounds({x,z,ry},a,b,back,front) {
   const c = Math.round(Math.cos(ry)), s = Math.round(Math.sin(ry))
-  const half = 3.08, steps = 12, size = 2 * half / steps
+  const x0 = x + a*c + back*s, x1 = x + b*c + front*s, z0 = z - a*s + back*c, z1 = z - b*s + front*c
+  return { x0: Math.min(x0,x1), x1: Math.max(x0,x1), z0: Math.min(z0,z1), z1: Math.max(z0,z1) }
+}
+
+function addFootprint(world, bay) {
+  const { y, title } = bay
+  const half = bayHalf, steps = 12, size = 2 * half / steps
   const edge = Array(steps).fill(0.46)
   for (const p of bay.prims) {
     if (!['box', 'pack', 'card'].includes(p.kind) || p.y >= 1.8 || p.y + p.h <= 0.05) continue
@@ -79,17 +85,13 @@ function addFootprint(world, bay) {
       if (p.x + ex > left && p.x - ex < left + size) edge[i] = Math.max(edge[i], front)
     }
   }
-  const bounds = (a,b,back,front) => {
-    const x0 = x + a*c + back*s, x1 = x + b*c + front*s, z0 = z - a*s + back*c, z1 = z - b*s + front*c
-    return { x0: Math.min(x0,x1), x1: Math.max(x0,x1), z0: Math.min(z0,z1), z1: Math.max(z0,z1) }
-  }
   for (let i = 0; i < steps;) {
     const start = i, front = edge[i++]
     while (i < steps && edge[i] === front) i++
-    const b = bounds(start*size-half, i*size-half, -bay.back, front)
+    const b = bounds(bay,start*size-half, i*size-half, -bay.back, front)
     world.solids.push({ area: title, minX: b.x0, maxX: b.x1, minY: y, maxY: y+3, minZ: b.z0, maxZ: b.z1 })
   }
-  world.zones.push({ name: bay.id + ' · ' + title, kind: 'department', y, ...bounds(-half,half,-bay.back,4.5) })
+  world.zones.push({ name: bay.id + ' · ' + title, kind: 'department', y, ...bounds(bay,-half,half,-bay.back,4.5) })
 }
 
 export function buildFloor() {
@@ -98,7 +100,12 @@ export function buildFloor() {
   world.onMove = followSurface
   world.lights = layout.environment
   world.sky = 0.1
-  const bays = [], rails = [], sources = new Map(ORIGINALS.map(o => [o.id, o.prims]))
+  // The four study bays bring their own address plates. Keep the shelf
+  // headings and packages, replacing only that duplicated upper rail.
+  const bays = [], rails = [], sources = new Map(ORIGINALS.map(o => [o.id,
+    o.prims.filter(p=>!(p.kind==='label'&&p.y>=2.35) &&
+      !(p.kind==='box'&&p.x===0&&p.y===2.35&&p.w===3.02))
+  ]))
   for (const { id, mod } of DISPLAYS) {
     const { prims, errors } = runDisplay(mod, id)
     if (errors.length) throw Error(errors.join(', '))
@@ -158,7 +165,19 @@ export function buildFloor() {
       addFootprint(world, bay)
     }
   }
-  const dressing=dressFloor(bays,exhibits,solid,cases,art,accents)
+  // Reserve space for a shopper and an opposing shelf before extending
+  // either end. The same span drives both the model and collision.
+  function fitEnd(bay,side,width,depth){
+    const edge=bayHalf+depth
+    const span=u=>bounds(bay,side*bayHalf,side*u,.33-width,.37)
+    const aisle=span(edge+1.05+depth)
+    if(world.solids.some(s=>s.area!==bay.title && s.minY<bay.y+1.8 && s.maxY>bay.y+.05 &&
+      s.minX<aisle.x1 && s.maxX>aisle.x0 && s.minZ<aisle.z1 && s.maxZ>aisle.z0))return
+    const b=span(edge)
+    solid(bay.title,b.x0,b.x1,b.z0,b.z1,bay.y,bay.y+2.8)
+    return edge
+  }
+  const dressing=dressFloor(bays,exhibits,solid,cases,art,accents,fitEnd)
   world.departments=bays.length
   return {world,bays,rails,job,accents,...dressing}
 }

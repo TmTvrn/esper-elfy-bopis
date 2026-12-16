@@ -1,41 +1,33 @@
 import { buildIslands } from './islands.js'
 import { buildWalls, walls } from './walls.js'
 import { boltCrew } from './bolt.js'
+import { address, endSign, mast, palette } from './department-signs.js'
+export { palette }
 // Put the same products at cart height, on endcaps and around the demos.
 // Each facing retains its source key and cropping, even on the reverse side.
 import { STEP } from './levels.js'
 const pi=Math.PI
 const ink='#201d42', milk='#fff2c8', gold='#ffb73c'
-const colors=[
-  ['#162865','#ff6731','#5ddbec'], ['#432572','#ff70a4','#ffc051'],
-  ['#054864','#20c89e','#ffd948'], ['#7c2043','#ff745f','#ffd984'],
-  ['#1a244a','#00bfdf','#fea33b'], ['#362346','#8a50ce','#f3a6de'],
-]
-const partners=[35,36,37,38,39,46,47,46,33,34,33,34,27,28,29,29,30,40,43,38,31,25,47,34]
+const partners=[35,36,37,38,39,46,47,46,33,34,33,34,27,28,29,27,33,40,43,38,35,25,38,34]
 const byType={
   peg:[1,4,8,11,25,35,37,38], open:[3,5,17,22,26,30,31,39],
   soft:[18,40,41,42,43], jewel:[6,7,19,23,46,47], game:[9,10,12,24,33,34],
   stack:[13,14,27,28,44,45]
 }
 export const styleFor = n=>Object.keys(byType).find(k=>byType[k].includes(+n))||'kit'
-export const palette = n=>colors[(+n*5+Math.floor(n/4))%colors.length]
-const caps=['MOTOR POOL','CLOUD RACERS','BRICKWORKS','LOOPWORKS','LITTLE INVENTORS','TUMBLE YARD','BUBBLEFORM','WIND-UP WONDERS',
-  'BIT PARADE','POCKET PIXELS','HERO HALL','TINY TITANS','ADVENTURE CLUB','VINYL VAULT','ODD SQUAD','CUDDLE CORNER',
-  'FLUFF PARADE','SOFT FRIENDS','POCKET PALS','GAME NIGHT','PUZZLE PALACE','DRESS CIRCLE','LITTLE HOMES']
-const brand=n=>n===22?'BOLT CREW':n===17?'NOISE PARADE':caps[(partners[n-1]||n)-25]
 const img=p=>p.img && !p.img.endsWith('039-02.png')
 
-export function dressFloor(bays, exhibits, solid, cases, art, accents) {
+export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const extras=[], details=[], stations=[]
   const find=n=>bays.find(b=>+b.id===n)
   const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(img)]))
-  function fixture(n,x,z,level,ry=0,title=brand(n)){
+  function fixture(n,x,z,level,ry=0,title=find(n).title){
     const y=STEP*level
     const [base,pop,trim]=palette(n), type=styleFor(n)
     const prims=[]
     const stock=bank.get(partners[n-1]||n)
     let index=Math.floor((Math.abs(x*31)+z)*11)%stock.length
-    const box=(x,y,z,w,h,d,color,ry=0)=>prims.push({kind:'box',x,y,z,w,h,d,color,ry,rx:0,rz:0})
+    const box=(x,y,z,w,h,d,color,ry=0,rz=0)=>prims.push({kind:'box',x,y,z,w,h,d,color,ry,rx:0,rz})
     const label=(text,x,y,z,w,h,bg,fg=milk,ry=0)=>prims.push({kind:'label',text,x,y,z,w,h,bg,fg,ry,rx:0,rz:0})
     const face=(x,y,z,w,h,d,angle=0,kind='kit',source=stock[index++%stock.length])=>{
       const aspect=source.w/source.h
@@ -57,7 +49,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
         z:z-depth/2*Math.cos(angle),w:W,h:H,d:depth,ry:angle,rx:0,rz:0,face:'front',back:false,bill:0,mounted:true,side:dark})
     }
     // Reorient a short retail run to become a flank or an endcap.
-    function run(x,z,width,angle,rows,step,kind=type,start=.18) {
+    function run(x,z,width,angle,rows,step,kind=type,start=.18,depthScale=1) {
       const at=prims.length
       const ht=rows*step+start
       box(0,0,-.24,width,start,.52,base)
@@ -81,6 +73,8 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
       const c=Math.cos(angle),s=Math.sin(angle)
       for(let i=at;i<prims.length;i++){
         const p=prims[i],a=p.x
+        p.z*=depthScale
+        p.d*=depthScale
         p.x=x+a*c+p.z*s; p.z=z-a*s+p.z*c; p.ry+=angle
       }
       return ht+.063
@@ -130,49 +124,37 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
     b.face(x-b.x,y-b.level*STEP-h*.5-.012,z-b.z,w,h,.012,ry,'kit',{...p,w,h})
   }
 
-  // Deep bays back onto shorter stock, carrying flat games in stacks,
-  // thin cards on pegs and wide open-front trays. Match each end to its aisle.
-  for(const b of bays){
-    const n=+b.id, h=b.rear, {box,label,run,base,pop,trim,type}=fixture(n,b.x,b.z,b.level,b.ry,b.title)
-    box(0,.12,-h-.04,6.09,2.68,.08,base)
-    if(!b.wall){
-      const top=run(0,-b.back,5.98,pi,4,.56)
-      label(brand(n),0,top+.015,-b.back+.04,5.91,.33,base,trim,pi)
-      box(0,top,-b.back+.12,6,.37,.14,base)
-    }
-    for (const sign of [-1,1]) {
-      const width=Math.min(2.02,h+.52), z=-width*.5+.35
-      const top=run(sign*3.28,z,width,sign*pi/2,3,.58,type)
-      for(const p of [0,1]){
-        const text=p?brand(n):b.id+'  ✦'
-        const y=top+.035+p*.4
-        box(sign*3.1,y,z,.33,.4,width,p?base:pop)
-        label(text,sign*3.27,y+.02,z,width-.04,.35,p?base:pop,p?milk:ink,sign*pi/2)
-      }
-    }
-    if(n===25){
-      box(0,2.85,.035,5.97,.44,.36,base)
-      label('25     ✦     MOTOR POOL',0,2.875,.226,3.88,.381,base,milk)
-      for(const k of [-1,1])for(let j=0;j<5;j++)for(let i=0;i<2;i++)
-        box(k*(2.035+.19*j),2.868+i*.199,.223,.19,.199,.024,(j+i)%2?ink:milk)
-      continue
-    }
-    // Offset aisle pennants, deliberately leaving the air between displays open.
-    const sign=n%2?1:-1, sx=sign*2.28
-    const high=b.level===2?4.4:3.95
-    box(sx,2.6,-.18,.066,high-2.53,.066,gold)
-    for(const dir of [0,pi]) {
-      label(b.id,sx,high-.75,-.18+.066*Math.cos(dir),.89,.74,pop,milk,dir)
-      label(b.title.toUpperCase(),0,2.96,-.12+.069*Math.cos(dir),3.54,.44,base,milk,dir)
-    }
-    box(sx,high-.79,-.18,.97,.87,.12,gold)
-    box(0,2.89,-.12,3.61,.53,.124,pop)
-    for (const x of [-1.5,1.5]) box(x,2.48,-.12,.057,.51,.052,trim)
-  }
-
   const ctx={fixture,source,solid,details,stations,accents}
   const poses=buildIslands(ctx,exhibits)
   buildWalls(ctx)
+
+  // Deep bays back onto shorter stock, carrying flat games in stacks,
+  // thin cards on pegs and wide open-front trays. Match each end to its aisle.
+  for(const b of bays){
+    const n=+b.id, h=b.rear, kit=fixture(n,b.x,b.z,b.level,b.ry,b.title)
+    const {box,run,base,pop,trim,type}=kit
+    box(0,.12,-h-.04,6.09,2.68,.08,base)
+    if(!b.wall){
+      const top=run(0,-b.back,5.98,pi,4,.56)
+      box(0,top,-b.back+.12,6,.122,.14,base)
+      box(0,top+.122,-b.back+.12,6,.043,.139,trim)
+    }
+    for (const sign of [-1,1]) {
+      const width=Math.min(2.02,h+.52), z=-width*.5+.35
+      const end=fitEnd(b,sign,width,.27)
+      if(!end){
+        box(sign*3.057,0,z,.038,2.035,width,base)
+        endSign(b,kit,sign,z,width,2.035,3.078)
+        continue
+      }
+      const high=(n%2?1:-1)===sign
+      const [rows,step]=high?(type==='peg'||type==='game'?[4,.504]:[3,.653]):
+        (type==='peg'||type==='jewel'?[3,.513]:[2,.708])
+      const top=run(sign*(end-.025),z,width,sign*pi/2,rows,step,type,.18,.5)
+      endSign(b,kit,sign,z,width,top,end)
+    }
+    mast(b,kit)
+  }
 
   // Long stocked runs at the room edges form the far side of each aisle.
   for (const l of [0,1,2]) {
@@ -197,7 +179,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
             const n=!l && Math.abs(z-20.15)<width/2 ? side>0?28:31 : +nearest.id
             const {run,base,trim,label}=fixture(n,side*28.84,z,l,-side*pi/2,find(n).title)
             const top=run(0,0,width-.08,0,5,.64)
-            label(brand(n),0,top,-.22,width-.14,.61,base,trim)
+            label(address(find(n)),0,top,-.22,width-.14,.61,base,trim)
           }
           solid('Backstock',side>0?28.8:-29.87,side>0?29.87:-28.8,start,start+length,l*STEP,l*STEP+3.99)
         }
@@ -209,7 +191,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents) {
       const x=j*6.4, n=[[29,29,15,28,27,27,14,3,13],[11,20,20,39,5,4,38,2,37],[8,7,47,45,23,19,44,42,43]][l][j+4]
       const {run,label,base,trim}=fixture(n,x,45.19,l,pi)
       run(0,0,6.24,0,4,.69)
-      label(brand(n),0,3,-.27,6.18,.57,base,trim)
+      label(address(find(n)),0,3,-.27,6.18,.57,base,trim)
       solid('Rear shelf',x-3.12,x+3.12,45.15,46,l*STEP,l*STEP+3.6)
     }
   }

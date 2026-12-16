@@ -6,6 +6,8 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
+**[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
+
 **Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 30 walls. **9** tours 14 islands. **G** visits all 57 arrangements. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
 
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.

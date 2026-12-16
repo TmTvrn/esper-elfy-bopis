@@ -1,4 +1,45 @@
 #start > a { margin:.85rem auto 0; color:var(--mint); font-size:.86rem; text-underline-offset:.22em }
+#pickup-start { display:block; margin-top:.88em; padding:.7em 1.42em; border-color:var(--mint); color:var(--mint); background:#201938bd }
+#pickup-start::before { content:'✦'; margin-right:.65em; color:var(--gold) }
+#pickup { position:fixed; inset:0; pointer-events:none; font-weight:700; --gap:clamp(10px,1.6vw,24px) }
+#pickup>div { position:absolute; background:#1c1537f7; border-radius:18px; box-shadow:0 4px 0 #140e30a1,0 8px 24px #12092230 }
+#pickup .slip { top:var(--gap); left:var(--gap); display:flex; align-items:center; gap:1em; padding:.78em 1.3em .78em .78em; max-width:70vw }
+#pickup .pics { display:flex; gap:4px }
+#pickup canvas { width:72px; height:72px; background:var(--paper); border-radius:11px }
+#pickup canvas:not([hidden]):has(~canvas:not([hidden])),#pickup canvas:not([hidden])~canvas:not([hidden]) { width:43px; height:54px; object-fit:contain }
+#pickup strong { display:block; font-size:1.27em; font-weight:850; letter-spacing:-.022em }
+#pickup .slip span { font-size:.93em; color:var(--gold) }
+#pickup .crate { top:var(--gap); right:var(--gap); padding:.76em 1.1em; text-align:center }
+#pickup .crate b { font-size:.79em; letter-spacing:.13em; color:var(--paper) }
+#pickup .crate div { display:flex; gap:.28em; margin-top:.5em }
+#pickup .crate i { display:block; width:1.7em; height:.9em; border-radius:4px; background:#584b80 }
+#pickup .crate i.filled { background:var(--mint) }
+#pickup .bead,#pickup .match { position:absolute; top:50%; left:50%; width:9px; height:9px; transform:translate(-50%,-50%); background:white; box-shadow:0 0 0 2px var(--ink); border-radius:50% }
+#pickup .match { background:none; width:46px; height:46px; border-radius:12px; border:3px dashed var(--gold); box-shadow:0 0 0 2px #23194085,inset 0 0 0 2px #23194085 }
+#pickup.matched .bead { background:var(--mint) }
+#pickup.matched .match {border:3px solid var(--mint); width:36px; height:36px; border-radius:50%}
+#start.fulfilled .hero { display:none }
+#start.fulfilled #pickup-start { color:var(--ink); background:var(--mint) }
+#start.fulfilled #pickup-start::before { color:var(--ink) }
+#pickup .ask,#pickup .handset,#pickup .ping { left:50%; transform:translateX(-50%); white-space:pre; width:max-content; max-width:96vw; text-align:center }
+#pickup .ask { bottom:10%; border-radius:40px; display:flex; align-items:center; gap:.75em; border:2px solid var(--gold); padding:.56em 1.3em .56em .85em; font-size:1.05em }
+#pickup .ask i { color:var(--mint); font:900 1.5em/1 system-ui }
+#pickup .ask kbd { background:var(--ink); padding:.15em .5em; color:var(--paper); font:bold 1em system-ui; border-radius:7px }
+#pickup.matched .ask { background:var(--gold); color:var(--ink); border-color:var(--ink) }
+#pickup .ping { bottom:calc(10% + 70px); background:var(--paper); color:var(--ink); padding:.55em 1em }
+#pickup .ping:empty { display:none }
+#pickup .handset { bottom:2%; font-size:.82em; padding:.5em 1em }
+@media(max-width:730px),(max-height:530px) {
+  #pickup {font-size:13px}
+  #pickup .pics {display:none}
+  #pickup .slip:has(canvas[hidden]) .pics {display:flex}
+  #pickup canvas {width:50px; height:50px}
+  #pickup .crate {padding:.4em .5em}
+  #pickup .ask {bottom:13%}
+  #pickup .ping {bottom:calc(13% + 48px)}
+  #pickup .ask,#pickup .ping {white-space:normal}
+  #pickup .handset {white-space:normal}
+}
 #start .hero::before { inset:0 9% 10% }
 #start .hero img { transform:rotate(-6deg) scale(1.1) }
 #start .hero b { transform:rotate(-6deg) translateY(-6%) }

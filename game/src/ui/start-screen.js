@@ -41,6 +41,7 @@ export class StartScreen {
     this.begin = byId('begin');
     this.browse = byId('browse');
     this.option = byId('option');
+    this.modes = [...element.querySelectorAll('button[data-mode]')];
     this.intro = [this.heading.textContent, this.brief.textContent];
     this.home();
     const play = mode => {
@@ -50,6 +51,7 @@ export class StartScreen {
       audio.unlock();
     };
     this.begin.onclick = () => play(this.running ? 'resume' : 'order');
+    for (const button of this.modes) button.onclick = () => play(button.dataset.mode);
     this.browse.onclick = () => {
       if (this.running) this.home();
       else play('browse');
@@ -62,9 +64,16 @@ export class StartScreen {
         this.begin.textContent = 'Resume';
         this.browse.textContent = 'End run';
         this.option.hidden = true;
+        for (const button of this.modes) button.hidden = true;
       }
       this.setHidden(active);
       if (!active) this.begin.focus();
+    });
+    bus.on('session:complete', ({ title, summary }) => {
+      this.home();
+      pointer.release();
+      this.heading.textContent = title;
+      this.brief.textContent = summary;
     });
     bus.on('delivered', order => {
       this.home();
@@ -86,6 +95,7 @@ export class StartScreen {
     this.begin.textContent = 'Start order';
     this.browse.textContent = 'Explore store';
     this.option.hidden = false;
+    for (const button of this.modes) button.hidden = false;
     this.setHidden(false);
   }
 
