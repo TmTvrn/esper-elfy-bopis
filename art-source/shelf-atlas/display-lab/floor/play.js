@@ -87,7 +87,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
   const tiles=miniatures(bays)
   furnish(lab, displays, signs, tiles)
-  const track=watchStore(scene,lab,query)
+  const track=watchStore(scene,lab,query,plan.extras)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
   const distant=lab.distantArt('display-lab/prints/00.webp',tiles).then(paint)

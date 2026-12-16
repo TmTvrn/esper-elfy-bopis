@@ -27,3 +27,50 @@ export function hiddenByBuilding(p,{min:a,max:b}){
   return misses(p.y,a.y,b.y,r,s,-.1,4.95) ||
     (misses(p.z,a.z,b.z,r,s,2.94,6.46)&&misses(p.z,a.z,b.z,r,s,38.94,42.46))
 }
+
+// The full-width spine between two rows of toys is always solid. Take its
+// dimensions straight from the stock primitives. Other pieces (including
+// the directory at the top and the cutout end signs) never mask a batch.
+export function shelfScreens(extras){
+  const boards=[]
+  for(const {x,y,z,ry,prims} of extras){
+    const panel=prims.find(p=>p.kind==='box' && p.w>6 && p.h>2 && p.d<.1 &&
+      !p.ry && !p.rx && !p.rz && p.x===0)
+    if(!panel||Math.abs(Math.sin(2*ry))>1e-6)continue
+    const c=Math.round(Math.cos(ry)),s=Math.round(Math.sin(ry))
+    boards.push({across:!!s,plane:s?x+s*panel.z:z+c*panel.z,center:s?z:x,
+      half:panel.w*.5-.04, bottom:y+panel.y+.04,top:y+panel.y+panel.h-.04})
+  }
+  const active=[]
+  function prepare(eye){
+    active.length=0
+    for(const b of boards){
+      if(eye.y<b.bottom || eye.y>b.top)continue
+      const d=b.plane-(b.across?eye.x:eye.z)
+      const lateral=b.center-(b.across?eye.z:eye.x)
+      if(Math.abs(d)<.32||Math.abs(d)>24||Math.abs(lateral)>24)continue
+      b.d=d
+      b.left=lateral-b.half
+      b.right=lateral+b.half
+      active.push(b)
+    }
+  }
+  function hides(eye,{min,max}){
+    for(const b of active){
+      // Project both the near and far faces onto the board. Since a
+      // board is convex, containing all eight corners covers every ray.
+      const along=b.across?eye.x:eye.z
+      const a=(b.across?min.x:min.z)-along,e=(b.across?max.x:max.z)-along
+      if(b.d>0 ? a<=b.d : e>=b.d)continue
+      const near=b.d/a,far=b.d/e
+      const l=b.across?min.z-eye.z:min.x-eye.x
+      const r=b.across?max.z-eye.z:max.x-eye.x
+      if(l*near<=b.left||l*far<=b.left||r*near>=b.right||r*far>=b.right)continue
+      const lo=min.y-eye.y,hi=max.y-eye.y
+      if(eye.y+lo*near>b.bottom && eye.y+lo*far>b.bottom &&
+         eye.y+hi*near<b.top && eye.y+hi*far<b.top)return true
+    }
+    return false
+  }
+  return {prepare,hides}
+}

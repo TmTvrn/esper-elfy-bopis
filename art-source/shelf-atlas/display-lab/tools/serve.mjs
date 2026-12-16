@@ -46,9 +46,24 @@ http.createServer((req, res) => {
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
+  // Cast packs get rebuilt between reviews. Validate the file on refresh
+  // and stream large meshes directly, including their exact byte length.
+  if (rel.endsWith('.glb')) {
+    const info=fs.statSync(file)
+    const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
+    res.setHeader('cache-control','private, no-cache')
+    res.setHeader('etag',tag)
+    if (req.headers['if-none-match']===tag) { res.writeHead(304); return res.end() }
+    res.writeHead(200,{'content-type':'model/gltf-binary','content-length':info.size})
+    if(req.method==='HEAD')return res.end()
+    const stream=fs.createReadStream(file)
+    stream.on('error',()=>res.destroy())
+    res.on('close',()=>stream.destroy())
+    return stream.pipe(res)
+  }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found') }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|glb|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
     if (archive) return res.end(data.toString('utf8').replace('href="../index.html"', 'href="../display-lab/floor/"')
       .replace('href="../pack-study/index.html">Original designs', 'href="../display-lab/catalog/">Other concept crops'))
     res.end(floor ? floorPage(data.toString('utf8')) : data)

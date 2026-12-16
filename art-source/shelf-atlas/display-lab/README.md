@@ -16,6 +16,8 @@ On The Loop, [Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-l
 
 Walk around the racks to find the [Icebox family](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=icebox), [Hero Hall duels](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=heroes) and a [working Starclock](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=starclock). [Rear displays](floor/rear-shelves.js) name the source images and walkable camera stops.
 
+The [crystal quarry](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=quarry), [bubble tricks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bubble-tricks), [embroidery hoop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=stitches) and [night nursery](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=nursery) use the same [endcap mounts](floor/endcaps.js). Each mount reserves the aisle clearance before placing the shelf.
+
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 
 | Atlas | Arrangement to compare |
@@ -53,7 +55,7 @@ The [inventory](catalog/README.md) covers all 530 saved [collector photos](http:
 
 The private WebGL 2 floor streams detailed shelf art over a distant preview. Individual images default to 512 px. Use `?detail` for 1024 px. The separate WebGPU game opens order 4471. Try `?shot=bolt`, `wheel`, `crane`, `marbles`, `bubbles`, `show`, `parade`, `kiosk`, `studio`, `plush`, `games`, `lot`, `mountain`, `crew`, `dock`, `gate`, `midway`, `loop`, `attic`, `skyline`, `toys`, `cart` or `bay01` through `bay47`. Append `&look=gray` for a value study.
 
-[Compare rendering modes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?perf) from the same position with **Y**. Three.js keeps its native frustum checks in both modes. The extra pass skips batches outside the view or behind floor slabs and the staff wall, keeps openings visible, simplifies distant round parts and merges distant package fronts onto one preview sheet per group. The counter reports draw calls and triangles per frame.
+[Compare rendering modes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?perf) from the same position with **Y**. Three.js keeps its native frustum checks in both modes. The extra pass skips batches outside the view or fully behind shelf backs, floor slabs or the staff wall, keeps openings visible, simplifies distant round parts and merges distant package fronts onto one preview sheet per group. The counter reports draw calls and triangles per frame.
 
 For a fixed view try [Summit Line](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=summit), [Otherself Manor](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=dollhouse) or [Ink Parade](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=island-crayons). The source numbers identify the concept behind each arrangement. The new demos are scenery.
 

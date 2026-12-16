@@ -1,3 +1,4 @@
+import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
 export { exhibits }
 import { buildSite, stage } from './site.js'
@@ -35,28 +36,6 @@ const titles = [
   'Pocket Toys', 'Collectors', 'Discovery Lab', 'Build & Rescue', 'Hatchwood', 'Studio Arcade',
   ...stacks.map(s => s.title),
 ]
-// Shelf anchors. The second coordinate runs from the entrance towards
-// the stage. Headings are quarter-turns from +Z. Stars mark wall fixtures.
-const islands = [
-  [
-    [25,20,5.6,-1],[22,19.6,16,-1],[26,17.78,25.8,2],[3,21,36,-1],
-    [30,-20.4,6.5,1],[17,-19.56,14.55,1],[31,-20.5,25.6,2],[16,-20.5,36,2],
-    [27,14.68,37,2],[14,7.46,36.83,2],[28,0,43.9,2],[15,-6.9,38.23,2],[29,-14,36.5,2],
-    [13,27.25,11,-1,true],[21,-27.25,12.5,1,true],[32,28.6,29,-1,true],
-  ],
-  [
-    [35,19.6,6.4,-1],[1,20.2,16.5,-1],[36,19.8,27.5,2],[2,21.2,37,2],
-    [33,-20,6,1],[10,-20.1,15.5,1],[34,-20.7,25,2],[9,-21.1,35.1,1],
-    [4,14,37,2],[38,7,38.48,2],[5,0,36,2],[39,-7,38.48,2],[20,-14,36,2],
-    [37,28.7,10,-1,true],[11,-28.24,11.5,1,true],[12,28.3,31.8,-1,true],[24,-27.25,29.4,1,true],
-  ],
-  [
-    [40,19.5,6,-1],[18,19.42,16,-1],[41,20,26,2],[42,21,36,-1],
-    [46,-20.2,5.6,1],[6,-20.6,15.5,1],[47,-20,25.8,2],[8,-20.8,36,1],
-    [44,14,37.5,2],[19,7,36.48,2],[23,0,36.5,2],[45,-7,38.48,2],
-    [43,28.6,9.7,-1,true],[7,-27.25,10.8,1,true],
-  ]
-]
 export const SPAWN = { spawn: [0, 0, 1.6], facing_degrees: 180 }
 export const ollo = { x: -2.86, z: 8.42 }
 // Step beyond Brickworks, Noise Parade and the Starline gondola when
@@ -68,7 +47,6 @@ export function viewPoint(bay, distance) {
   return { x: bay.x + Math.sin(bay.ry)*d + x, y: bay.y, z: bay.z + Math.cos(bay.ry)*d }
 }
 
-const bayHalf=3.08
 function bounds({x,z,ry},a,b,back,front) {
   const c = Math.round(Math.cos(ry)), s = Math.round(Math.sin(ry))
   const x0 = x + a*c + back*s, x1 = x + b*c + front*s, z0 = z - a*s + back*c, z1 = z - b*s + front*c
@@ -160,7 +138,7 @@ export function buildFloor() {
   rail(2,-7.5,6,10.8,6)
   rail(2,-10.8,26,10.8,26)
   for (const x of [10.8,-10.8]) for (const level of [1,2]) rail(level,x,6,x,26)
-  for (const [level, floor] of islands.entries()) {
+  for (const [level, floor] of anchors.entries()) {
     for (const [number,x,z,quarter,wall=false] of floor) {
       const id=String(number).padStart(2,'0')
       const prims=sources.get(id) ?? cabinet(stacks[number-25])

@@ -1,3 +1,4 @@
+import { mountEnd } from './endcaps.js'
 import { rearShelf } from './rear-shelves.js'
 import { mineralCase } from './mineral-case.js'
 import { buildIslands } from './islands.js'
@@ -151,6 +152,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       box(0,top+.122,-b.back+.12,6,.043,.139,trim)
     }
     for (const sign of [-1,1]) {
+      if(mountEnd(ctx,b,sign,fitEnd,kit))continue
       const width=Math.min(2.02,h+.52), z=-width*.5+.35
       const end=fitEnd(b,sign,width,.27)
       if(!end){

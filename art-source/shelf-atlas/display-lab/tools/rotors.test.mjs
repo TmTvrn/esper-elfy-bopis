@@ -15,13 +15,13 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,m=>tracked.push({mesh:m,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle'])
-  assert.equal(tracked.length,3)
-  assert.equal(scene.children.length,3)
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle','paddle','paddle','paddle'])
+  assert.equal(tracked.length,rotors.length)
+  assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
     const {mesh,bounds}=tracked[i], key=rotor==='lens'?'prism':'splash'
     assert.equal(scene.children[i],mesh)
-    const name=rotor==='orrery'?'Puzzle Palace':walls.find(w=>w.key===key).name
+    const name=rotor==='orrery'?'Puzzle Palace':radius<.25?'Plush Theater':walls.find(w=>w.key===key).name
     assert.ok(world.solids.some(b=>b.area===name && b.minX<=x && x<=b.maxX &&
       b.minY<=y && y<=b.maxY && b.minZ<=z && z<=b.maxZ),name)
     assert.ok(mesh.isMesh && mesh.material.isMaterial && !mesh.children.length)

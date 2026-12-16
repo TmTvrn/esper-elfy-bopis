@@ -5,6 +5,8 @@ import {orchestra,robotShop} from './showtime-shelves.js'
 import {heroHall} from './hero-shelf.js'
 import {signalClub} from './signal-shelf.js'
 import {icebox} from './icebox-shelf.js'
+import {shadowShow} from './shadow-shelf.js'
+import {tinyBatch,dressCircle} from './studio-shelves.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -17,6 +19,9 @@ export const rearDisplays=[
   [35,'heroes','Hero Hall • Champions',79,1,24.97,6.44,20.75,6.4,heroHall],
   [9,'signal','Signal Club',58,1,-26.82,35.1,-22.92,35.1,signalClub],
   [30,'icebox','Icebox',10,0,-25.84,6.5,-21.5,6.5,icebox],
+  [18,'marionettes','Shadow Show',4,2,26.5,16,22.2,16,shadowShow],
+  [47,'bake','Tiny Batch • Glazed edition',10,2,-20.42,30.96,-20,26.42,tinyBatch],
+  [6,'runway','Dress Circle • Jewel runway',36,2,-27.19,15.5,-23.44,15.5,dressCircle],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

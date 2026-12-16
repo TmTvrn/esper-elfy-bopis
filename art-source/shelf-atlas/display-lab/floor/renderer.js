@@ -1,5 +1,5 @@
 import { Box3, Frustum, InstancedBufferAttribute, InstancedMesh, Matrix4, Vector3 } from 'three'
-import { hiddenByBuilding } from './visibility.js'
+import { hiddenByBuilding, shelfScreens } from './visibility.js'
 
 // The source cells are opaque, so we can sort matching matrix/color pairs
 // once. Omit only tiny fasteners and dots, at most ~2 px across at 800p.
@@ -71,7 +71,8 @@ function hallDraws(scene,cells){
 
 // Dynamic objects retain Three's per-mesh frustum test. Here we can also
 // skip whole static batches before the renderer traverses their materials.
-export function watchStore(scene,lab,query) {
+export function watchStore(scene,lab,query,extras=[]) {
+  const racks=shelfScreens(extras)
   const batches=[], matrix=new Matrix4(), frustum=new Frustum(), eye=new Vector3()
   for(const m of scene.children)if(m.userData.cell){
     m.computeBoundingBox()
@@ -116,12 +117,13 @@ export function watchStore(scene,lab,query) {
       matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
       frustum.setFromProjectionMatrix(matrix)
       eye.setFromMatrixPosition(camera.matrixWorld)
+      racks.prepare(eye)
     }
     submitted=0
     for(const batch of batches){
       const {box,nodes,near,far,maxDistance,detail}=batch
       const visible=!clip || (frustum.intersectsBox(box) && (!near||frustum.intersectsSphere(nodes[0].boundingSphere)) && !hiddenByBuilding(eye,box) &&
-        (!maxDistance || box.distanceToPoint(eye)<=maxDistance))
+        (!maxDistance || box.distanceToPoint(eye)<=maxDistance) && !racks.hides(eye,box))
       if(near){
         nodes[0].visible=!clip
         const d=clip&&visible?box.distanceToPoint(eye):0

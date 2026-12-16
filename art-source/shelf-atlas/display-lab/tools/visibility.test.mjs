@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { STEP, ramps, run } from '../floor/levels.js'
-import { hiddenByBuilding } from '../floor/visibility.js'
+import { hiddenByBuilding, shelfScreens } from '../floor/visibility.js'
 
 const point=(x,y,z)=>({x,y,z})
 const bounds=(min,max=min)=>({min,max})
@@ -107,4 +107,29 @@ test('an opening can intersect the middle of a box even if all corners are hidde
     assert.equal(hidden(p,point(x,y,z)),true)
   assert.equal(hidden(p,point(-34.5,1.5,4.7)),false)
   assert.equal(hiddenByBuilding(p,bounds(a,b)),false)
+})
+
+test('a gondola only hides stock when the whole box projects strictly onto the spine',()=>{
+  for(const ry of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+    const across=Math.abs(Math.sin(ry))>.9
+    const c=Math.round(Math.cos(ry)),s=Math.round(Math.sin(ry))
+    const screen=shelfScreens([{x:s,y:0,z:c,ry,prims:[
+      {kind:'box',x:0,y:.12,z:-1,w:6.09,h:2.68,d:.08},
+    ]}])
+    const local=(u,h,d)=>across?point(d,h,u):point(u,h,d)
+    for(const side of [-1,1]){
+      const camera=local(0,eye,side*3)
+      screen.prepare(camera)
+      const hidden=(u,v,lo,hi,d,D)=>screen.hides(camera,bounds(local(u,lo,d),local(v,hi,D)))
+      assert.ok(hidden(-3,3,.1,3,-side*5-1,-side*5+1))
+      assert.ok(!hidden(-3,3,.1,3,-.01,.01),'straddles board')
+      assert.ok(!hidden(-1,1,.3,2,side*2-.1,side*2+.1),'near side')
+      assert.ok(!hidden(-7.6,1,.3,2,-side*5-1,-side*5+1),'one side exposed')
+      assert.ok(!hidden(-1,1,.3,4.5,-side*5-1,-side*5+1),'top exposed')
+      assert.ok(!hidden(-1,1,-2.1,2,-side*5-1,-side*5+1),'feet exposed')
+      camera.y=5.3
+      screen.prepare(camera)
+      assert.ok(!hidden(-1,1,0,2,-side*5-1,-side*5+1),'upper floor')
+    }
+  }
 })
