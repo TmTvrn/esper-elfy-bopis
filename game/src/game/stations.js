@@ -21,9 +21,9 @@ export const flashfold = {
 export const { display, stations } = flashfold;
 
 export function approach(id, stops = stations) {
-  const { x, z, nx, nz } = stops[id];
+  const { x, y, z, nx, nz } = stops[id];
   const offset = id === 'shelf' ? 1.65 : 0.85;
-  return { x: x + nx * offset, z: z + nz * offset };
+  return { x: x + nx * offset, z: z + nz * offset, ...(y == null ? {} : { y }) };
 }
 
 export const distance = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
@@ -33,6 +33,7 @@ export const distance = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
 export function scanTarget(player, solids, stops = stations) {
   let target = null, best = Math.cos(Math.PI / 5);
   for (const [id, s] of Object.entries(stops)) {
+    if (Math.abs((player.y || 0) - (s.y || 0)) > 0.6) continue;
     const dx = s.x - player.x, dz = s.z - player.z;
     const d = Math.hypot(dx, dz);
     if (d > 2.55 || dx * s.nx + dz * s.nz >= 0) continue;
@@ -47,7 +48,8 @@ export function scanTarget(player, solids, stops = stations) {
 }
 
 function blocked(a, b, box) {
-  if (box.maxY < 1.2 || box.minY > 1.65) return false;
+  const y = a.y || 0;
+  if (box.maxY < y + 1.2 || box.minY > y + 1.65) return false;
   let lo = 0, hi = 1;
   for (const axis of ['x', 'z']) {
     const min = axis === 'x' ? box.minX : box.minZ;

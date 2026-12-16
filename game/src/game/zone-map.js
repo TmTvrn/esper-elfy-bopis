@@ -7,8 +7,9 @@ export class ZoneMap {
   }
 
   /** The smallest zone containing the point, or null when outside every zone. */
-  zoneAt(x, z) {
+  zoneAt(x, z, y = 0) {
     for (const zone of this.zones) {
+      if (zone.y != null && Math.abs(zone.y - y) > 0.8) continue;
       if (x >= zone.x0 && x <= zone.x1 && z >= zone.z0 && z <= zone.z1) return zone;
     }
     return null;

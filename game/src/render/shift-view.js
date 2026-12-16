@@ -50,7 +50,7 @@ function label(parent, x, y, z, width, height, text, bg, fg, art) {
 function mount(root, station) {
   const { x, z, nx, nz } = station;
   const group = new Group();
-  group.position.set(x, 0, z);
+  group.position.set(x, station.y ?? 0, z);
   group.rotation.y = Math.atan2(nx, nz);
   root.add(group);
   return group;
@@ -62,9 +62,9 @@ function displayShelf(root, job, art, otherArt) {
   const x = (display.minX + display.maxX) / 2, z = display.minZ;
   const at = id => mount(root, stations[id]);
   const shelf = at('shelf');
-  box(root, x, 0.46, z + 0.4, 2.4, 0.92, 0.8, ink);
-  box(root, x, 1.63, z + 0.73, 2.4, 1.54, 0.14, ink);
-  box(root, x, 0.875, z + 0.4, 2.4, 0.09, 0.81, gold);
+  box(root, x, display.minY + 0.46, z + 0.4, 2.4, 0.92, 0.8, ink);
+  box(root, x, display.minY + 1.63, z + 0.73, 2.4, 1.54, 0.14, ink);
+  box(root, x, display.minY + 0.875, z + 0.4, 2.4, 0.09, 0.81, gold);
   label(shelf, 0.54, 2.085, -0.65, 2.32, 0.53, title.toUpperCase(), gold, ink);
   label(shelf, 0.54, 0.48, 0.005, 2.26, 0.36, category, ink, paper);
   const empty = label(shelf, 0, 1.3, -0.65, 0.9, 0.37, 'SOLD OUT', red, paper);
@@ -114,7 +114,8 @@ function trail(root, map) {
     for (const p of path) {
       const steps = Math.ceil(distance(prev, p) / 0.95);
       for (let i = 1; i <= steps && dots.count < 256; i++) {
-        dot.position.set(prev.x + (p.x - prev.x) * i / steps, map ? 10 : 0.032, prev.z + (p.z - prev.z) * i / steps);
+        const y = (prev.y || 0) * (1 - i / steps) + (p.y || 0) * i / steps;
+        dot.position.set(prev.x + (p.x - prev.x) * i / steps, map ? 10 : y + 0.055, prev.z + (p.z - prev.z) * i / steps);
         dot.scale.setScalar(map ? 0.36 : 0.11);
         dot.updateMatrix();
         dots.setMatrixAt(dots.count++, dot.matrix);
@@ -162,7 +163,7 @@ export class ShiftView {
     const inward = Math.min(1, t / (o.raceSeconds - 1.3));
     const travel = 1 - inward + outward;
     const { shelf } = this.shift.job.stations;
-    object.position.set(shelf.x + 0.57 + 2.2 * travel, 0, shelf.z - 0.57 - 4.7 * travel);
+    object.position.set(shelf.x + 0.57 + 2.2 * travel, shelf.y ?? 0, shelf.z - 0.57 - 4.7 * travel);
     object.rotation.y = -0.45 - 0.33 * inward - 2 * Math.min(1, Math.max(0, delta / 0.7));
     const walking = inward < 1 || outward > 0 && outward < 1;
     const reach = o.shopperWon || o.phase === 'shelf' ? Math.max(0, 1 - Math.abs(delta) / (delta > 0 ? 0.55 : 1.3)) : 0;

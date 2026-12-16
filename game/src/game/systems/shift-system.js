@@ -7,7 +7,7 @@ import { approach, distance, scanTarget, flashfold } from '../stations.js';
 export class ShiftSystem {
   constructor({ world, player, controls, bus, job = flashfold }) {
     Object.assign(this, { player, controls, bus, job, solids: world.solids });
-    this.route = createRoutePlanner(world);
+    this.route = (job.routePlanner ?? createRoutePlanner)(world);
     this.order = new Order(job);
     this.active = false;
     bus.on('action', action => {

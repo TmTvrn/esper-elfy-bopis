@@ -12,7 +12,7 @@ export class AreaSystem {
   }
 
   fixedUpdate() {
-    const zone = this.zoneMap.zoneAt(this.player.x, this.player.z);
+    const zone = this.zoneMap.zoneAt(this.player.x, this.player.z, this.player.y);
     if (zone === this.current) return;
     this.current = zone;
     this.bus.emit('area:changed', zone);

@@ -45,7 +45,8 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   const scene = createWorldScene(world);
 
   // The player and the cameras.
-  const player = new PlayerState(layout.player);
+  const spawn = world.spawn ?? layout.player;
+  const player = new PlayerState(spawn);
   const playerView = new PlayerView(layout.palette.player);
   scene.add(playerView.object);
   const overview = makeOverviewCamera(layout.overview);
@@ -62,6 +63,7 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
   const start = document.getElementById('start');
   const baseline = new CollisionWorld(world.solids);
   const movement = new MovementSystem({ player, controls, collision: baseline, bus });
+  movement.onMove = world.onMove;
   const loop = new FixedLoop().add(movement);
   if (fixed) {
     if ((query.get('look') ?? (colorBrowse ? 'color' : 'gray')) === 'color') createStoreLook(scene)(true);
@@ -85,7 +87,7 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
     const ticket = new OrderHud({ shift, cameras, pointerLook, bus, audio });
     new StartScreen(start, pointerLook, bus, audio);
     bus.on('start', ({ mode, practice }) => {
-      Object.assign(player, new PlayerState(layout.player));
+      Object.assign(player, new PlayerState(spawn));
       cameras.active = playerView.camera;
       color = mode === 'order' || colorBrowse;
       applyLook(color);

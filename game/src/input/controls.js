@@ -5,7 +5,7 @@ export class Controls {
   constructor(keyboard, pointerLook) {
     this.keyboard = keyboard;
     this.pointerLook = pointerLook;
-    this.current = { x: 0, z: 0, run: false };
+    this.current = { x: 0, z: 0, turn: 0, tilt: 0, run: false, precise: false };
   }
 
   /** True while the player is in control (mouse captured or dragging). */
@@ -19,7 +19,9 @@ export class Controls {
     this.current.x = (k.isHeld('right') ? 1 : 0) - (k.isHeld('left') ? 1 : 0);
     this.current.z = (k.isHeld('back') ? 1 : 0) - (k.isHeld('forward') ? 1 : 0);
     this.current.turn = Number(k.isHeld('turnLeft')) - Number(k.isHeld('turnRight'));
+    this.current.tilt = Number(k.isHeld('lookUp')) - Number(k.isHeld('lookDown'));
     this.current.run = k.isHeld('run');
+    this.current.precise = k.isHeld('precise');
     return this.current;
   }
 }

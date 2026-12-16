@@ -27,10 +27,12 @@ export class PlayerView {
   sync(state, alpha) {
     this.object.position.set(
       state.prevX + (state.x - state.prevX) * alpha,
-      state.y,
+      state.prevY + (state.y - state.prevY) * alpha,
       state.prevZ + (state.z - state.prevZ) * alpha,
     );
-    this.object.rotation.y = state.yaw;
-    this.camera.rotation.x = state.pitch;
+    // Interpolate just the keyboard rotation. Pointer input stays one-to-one
+    // with the latest mouse event even on a frame with no simulation step.
+    this.object.rotation.y = state.yaw - (1 - alpha) * state.yawStep;
+    this.camera.rotation.x = state.pitch - (1 - alpha) * state.pitchStep;
   }
 }
