@@ -1,8 +1,40 @@
 const byId = id => document.getElementById(id);
 const seconds = n => n.toFixed(1) + 's';
 
+function setupViewControls(pointer, bus) {
+  const hint = byId('mouse-help'), full = byId('fullscreen');
+  let timer;
+  function notify(message) {
+    clearTimeout(timer);
+    hint.hidden = !message;
+    hint.textContent = message;
+    if (message) timer = setTimeout(() => { hint.hidden = true; }, 5000);
+  }
+  bus.on('control:active', active => { if (!active) notify(''); });
+  bus.on('mouse:mode', mode => {
+    if (mode === 'locked') return notify('');
+    const embedded = window.top !== window || !pointer.canvas.requestPointerLock;
+    notify(embedded ? 'Windowed mouse look · IJKL to turn · Open in Chrome for full mouse control'
+      : 'Mouse limited to window · P to retry capture · IJKL to turn');
+  });
+
+  if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
+  full.hidden = false;
+  function toggle() {
+    if (pointer.active && !pointer.locked) pointer.retryLock(true);
+    const change = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    change?.catch(() => notify('Full screen is unavailable in this window.'));
+  }
+  full.onclick = toggle;
+  bus.on('action', action => { if (action === 'fullscreen') toggle(); });
+  document.addEventListener('fullscreenchange', () => {
+    full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  });
+}
+
 export class StartScreen {
   constructor(element, pointer, bus, audio) {
+    setupViewControls(pointer, bus);
     this.element = element;
     this.heading = byId('headline');
     this.brief = byId('brief');

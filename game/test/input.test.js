@@ -81,25 +81,45 @@ test('coordinate-only mouse input resets when leaving, pausing or resuming', () 
   assert.deepEqual(moves, [{ dx: 12, dy: 10 }, { dx: -5, dy: 7 }]);
 });
 
-test('the fallback can turn past the window edge and stops on return, exit or pause', () => {
-  const { pointer, win, doc, canvas, controls } = rig();
+test('edges never spin the camera and crossing out and back cannot teleport the aim', () => {
+  const { pointer, win, doc, canvas, controls, moves } = rig();
   Object.assign(win, { innerWidth: 1200, innerHeight: 800 });
   pointer.capture();
   const move = (clientX, clientY) => fire(doc, 'mousemove', { clientX, clientY, buttons: 0 });
   move(1198, 5);
-  assert.equal(controls.intent().turn, -1);
-  assert.equal(controls.intent().tilt, 1);
-  move(1100, 20);
   assert.equal(controls.intent().turn, 0);
   assert.equal(controls.intent().tilt, 0);
-  move(1, 400);
-  assert.equal(controls.intent().turn, 1);
   fire(canvas, 'mouseleave');
+  fire(doc, 'mousemove', { clientX: 1, clientY: 400, movementX: -1197, movementY: 395 });
+  move(7, 404);
+  fire(win, 'resize');
+  move(1000, 500);
+  assert.deepEqual(moves, [{ dx: 6, dy: 4 }]);
   assert.equal(controls.intent().turn, 0);
-  move(1, 400);
   pointer.release();
   pointer.capture();
   assert.equal(controls.intent().turn, 0);
+});
+
+test('P can retry capture after denial without restarting, scanning or causing a center jump', () => {
+  const { pointer, canvas, doc, active, press, moves, actions } = rig();
+  let attempts = 0;
+  canvas.requestPointerLock = () => {
+    if (++attempts < 3) return fire(doc, 'pointerlockerror');
+    doc.pointerLockElement = canvas;
+    fire(doc, 'pointerlockchange');
+  };
+  pointer.capture();
+  press('KeyW');
+  press('KeyD');
+  assert.equal(attempts, 2);
+  press('KeyP');
+  assert.equal(pointer.locked, true);
+  fire(doc, 'mousemove', { movementX: 840, movementY: -350 });
+  fire(doc, 'mousemove', { movementX: 20, movementY: 3 });
+  assert.deepEqual(moves, [{ dx: 20, dy: 3 }]);
+  assert.deepEqual(actions, ['captureMouse']);
+  assert.deepEqual(active, [true]);
 });
 
 test('locked look stops on blur, clears held keys and announces pause once', () => {

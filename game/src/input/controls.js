@@ -18,8 +18,8 @@ export class Controls {
     const k = this.keyboard;
     this.current.x = (k.isHeld('right') ? 1 : 0) - (k.isHeld('left') ? 1 : 0);
     this.current.z = (k.isHeld('back') ? 1 : 0) - (k.isHeld('forward') ? 1 : 0);
-    this.current.turn = Number(k.isHeld('turnLeft')) - Number(k.isHeld('turnRight')) || this.pointerLook.edgeTurn || 0;
-    this.current.tilt = Number(k.isHeld('lookUp')) - Number(k.isHeld('lookDown')) || this.pointerLook.edgeTilt || 0;
+    this.current.turn = Number(k.isHeld('turnLeft')) - Number(k.isHeld('turnRight'));
+    this.current.tilt = Number(k.isHeld('lookUp')) - Number(k.isHeld('lookDown'));
     this.current.run = k.isHeld('run');
     this.current.precise = k.isHeld('precise');
     return this.current;

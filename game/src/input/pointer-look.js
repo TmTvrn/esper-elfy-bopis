@@ -1,13 +1,6 @@
-// Prefer unlimited relative motion. In a browser that denies pointer lock,
-// the same mouse movements still turn the camera without holding a button.
+// Pointer lock supplies unlimited relative motion. An embedded browser may
+// refuse it, so keep the same button-free aiming inside the available window.
 const SENSITIVITY = 'bopis.lookPercent';
-
-// Without pointer lock the physical cursor can hit the edge of the window.
-// Continue turning there until the cursor moves back or leaves the canvas.
-function edge(position, size) {
-  if (!(position >= 0 && position < size)) return 0;
-  return position < 12 ? 1 : position >= size - 12 ? -1 : 0;
-}
 
 function loadSensitivity(win) {
   try {
@@ -25,17 +18,12 @@ export class PointerLook {
     this.bus = bus;
     this.enabled = true;
     this.mode = 'idle';
-    this.request = 0;
     this.percent = loadSensitivity(this.win);
 
     this.doc.addEventListener('pointerlockerror', () => this.useFreeLook());
     this.doc.addEventListener('pointerlockchange', () => {
-      if (this.locked) {
-        if (this.mode === 'idle') return this.doc.exitPointerLock();
-        const starting = !this.active;
-        this.mode = 'locked';
-        if (starting) bus.emit('control:active', true);
-      } else if (this.mode === 'locked') this.release();
+      if (this.locked) this.enterLock();
+      else if (this.mode === 'locked') this.release();
     });
     this.win.addEventListener('blur', () => this.release());
     this.doc.addEventListener('visibilitychange', () => { if (this.doc.hidden) this.release(); });
@@ -49,19 +37,11 @@ export class PointerLook {
       if (!event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey &&
           ['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) this.retryLock();
     });
-    this.doc.addEventListener('mousemove', event => {
-      if (!this.active) return;
-      if (this.locked) return this.look(event.movementX, event.movementY);
-      const { clientX: x, clientY: y } = event;
-      // Some embedded browsers only report client coordinates. Discard
-      // the baseline on re-entry so crossing the window never snaps the view.
-      const dx = event.movementX || (x - this.lastX);
-      const dy = event.movementY || (y - this.lastY);
-      this.lastX = x;
-      this.lastY = y;
-      this.look(Number.isFinite(dx) ? dx : 0, Number.isFinite(dy) ? dy : 0);
-    });
-    canvas.addEventListener('mouseleave', () => { this.lastX = this.lastY = undefined; });
+    this.doc.addEventListener('mousemove', event => this.move(event));
+    const reset = () => { this.lastX = this.lastY = undefined; };
+    canvas.addEventListener('mouseleave', reset);
+    canvas.addEventListener('mouseenter', reset);
+    this.win.addEventListener('resize', reset);
 
     // Two-finger panning works even when Chrome refuses pointer lock.
     // Preserve pinch-to-zoom and browser shortcuts.
@@ -74,6 +54,8 @@ export class PointerLook {
 
     bus.on('action', action => {
       if (action === 'releaseMouse') this.release();
+      if (action === 'captureMouse') this.retryLock(true);
+      if (action === 'toggleView') reset();
       if (this.active && (action === 'slowerLook' || action === 'fasterLook')) {
         this.percent = Math.min(200, Math.max(40, this.percent + (action === 'slowerLook' ? -10 : 10)));
         try { this.win.localStorage.setItem(SENSITIVITY, String(this.percent)); } catch { /* Session only. */ }
@@ -84,8 +66,31 @@ export class PointerLook {
 
   get locked() { return this.doc.pointerLockElement === this.canvas; }
   get active() { return this.mode === 'locked' || this.mode === 'free'; }
-  get edgeTurn() { return this.mode === 'free' ? edge(this.lastX, this.win.innerWidth) : 0; }
-  get edgeTilt() { return this.mode === 'free' ? edge(this.lastY, this.win.innerHeight) : 0; }
+
+  move(event) {
+    if (!this.active) return;
+    const { movementX: dx, movementY: dy, clientX: x, clientY: y } = event;
+    if (this.locked) {
+      // Some hosts send a single synthetic jump while recentering the cursor.
+      const first = this.firstDelta;
+      this.firstDelta = false;
+      if (first && Math.hypot(dx, dy) > 240) return;
+      return this.look(dx, dy);
+    }
+    if (this.mode !== 'free') return;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return this.look(dx, dy);
+    // Unlocked movementX can include the whole trip outside the window.
+    // Use only consecutive in-window positions, never the cursor's proximity
+    // to an edge. Resting the mouse must always stop the camera.
+    const lastX = this.lastX, lastY = this.lastY;
+    if (x < 0 || y < 0 || x >= this.win.innerWidth || y >= this.win.innerHeight) {
+      this.lastX = this.lastY = undefined;
+      return;
+    }
+    this.lastX = x;
+    this.lastY = y;
+    if (lastX != null) this.look(x - lastX, y - lastY);
+  }
 
   look(dx, dy) {
     if ((!dx && !dy) || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
@@ -97,6 +102,7 @@ export class PointerLook {
     if (this.mode === 'idle') return;
     this.mode = 'idle';
     this.lastX = this.lastY = undefined;
+    this.clearRequest();
     if (this.locked) this.doc.exitPointerLock();
     this.bus.emit('control:active', false);
   }
@@ -105,32 +111,57 @@ export class PointerLook {
     if (!this.enabled || this.mode !== 'idle') return;
     this.mode = 'pending';
     this.retried = false;
-    this.canvas.focus?.({ preventScroll: true });
     this.requestLock();
   }
 
-  // A tab regaining focus or just released with Escape can fail its first
-  // request. Try once on the next play gesture without interrupting input.
-  retryLock() {
-    if (this.mode !== 'free' || this.retried) return;
+  // One automatic retry covers a recent Escape or a tab regaining focus.
+  // P allows a deliberate retry after changing browser permissions.
+  retryLock(manual = false) {
+    if (this.mode !== 'free' || this.pending || (!manual && this.retried)) return;
     this.retried = true;
-    this.requestLock();
+    this.requestLock(manual);
   }
 
-  requestLock() {
+  requestLock(manual = false) {
+    this.canvas.focus?.({ preventScroll: true });
+    const request = this.pending = { manual };
     if (!this.canvas.requestPointerLock) return this.useFreeLook();
-    const request = ++this.request;
+    // Some embedded views expose the API but never answer either way.
+    request.timer = setTimeout(() => this.useFreeLook(), 1800);
     try {
-      // Older browsers return void and report failure via pointerlockerror.
-      this.canvas.requestPointerLock()?.catch(() => {
-        if (request === this.request) this.useFreeLook();
+      // Older browsers return void and signal the outcome through events.
+      const result = this.canvas.requestPointerLock();
+      result?.then?.(() => {
+        if (this.pending === request && this.locked) this.enterLock();
+      }, () => {
+        if (this.pending === request) this.useFreeLook();
       });
     } catch { this.useFreeLook(); }
   }
 
+  clearRequest() {
+    clearTimeout(this.pending?.timer);
+    this.pending = null;
+  }
+
+  enterLock() {
+    if (this.mode === 'idle') return this.doc.exitPointerLock();
+    if (this.mode === 'locked') return;
+    const starting = !this.active;
+    this.clearRequest();
+    this.mode = 'locked';
+    this.firstDelta = true;
+    if (starting) this.bus.emit('control:active', true);
+    this.bus.emit('mouse:mode', this.mode);
+  }
+
   useFreeLook() {
-    if (!this.enabled || this.mode !== 'pending') return;
+    if (!this.pending || !this.enabled) return;
+    const { manual } = this.pending;
+    this.clearRequest();
+    const starting = !this.active;
     this.mode = 'free';
-    this.bus.emit('control:active', true);
+    if (starting) this.bus.emit('control:active', true);
+    if (starting || manual) this.bus.emit('mouse:mode', this.mode);
   }
 }

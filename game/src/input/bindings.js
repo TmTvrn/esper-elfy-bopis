@@ -19,6 +19,8 @@ export const BINDINGS = {
   press: {
     scan: ['KeyE', 'Space'],
     level: ['KeyR'],
+    captureMouse: ['KeyP'],
+    fullscreen: ['Enter'],
     slowerLook: ['Minus', 'NumpadSubtract'],
     fasterLook: ['Equal', 'NumpadAdd'],
     mute: ['KeyM'],

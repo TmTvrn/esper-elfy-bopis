@@ -4,6 +4,9 @@
 body { margin:0; overflow:hidden }
 canvas { display:block; width:100vw; height:100dvh }
 #view:focus { outline:none }
+#fullscreen { position:absolute; top:1rem; right:1rem; padding:.48em 1em; font-size:.84rem }
+#mouse-help { position:fixed; top:1rem; left:50%; transform:translateX(-50%); color:var(--paper); background:var(--ink); box-shadow:0 3px 12px #100a2440; border-radius:15px; padding:.65rem 1rem; font-size:.87rem; font-weight:650; text-align:center; width:max-content; max-width:min(90vw,27rem); pointer-events:none; z-index:5 }
+@media (max-width:1150px) { #mouse-help { top:7rem } }
 body:has(#start[hidden]) #view:focus { cursor:none }
 #start { position:fixed; inset:0; overflow:auto; display:flex; flex-direction:column; padding:4vh 6vw;
   background:radial-gradient(#9988ff17 1.3px,transparent 1.6px) 0 0/17px 17px,radial-gradient(ellipse at 77% 48%,#45357c,#20193b 62%) }
