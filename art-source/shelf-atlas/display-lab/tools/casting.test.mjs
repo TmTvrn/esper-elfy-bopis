@@ -26,3 +26,9 @@ test('the original Shardling and the toothy Cabinet 13 family retain their ident
     assert.ok(shop.get(id).sites.some(s=>s.key==='cabinet'),id)
   }
 })
+
+test('the name shared by an island and wall leads to the right fixture',()=>{
+  for(const [id,shot] of [['jellykeep','island-gloop'],['scrivenfang','island-crayons'],['orbitot','plush']]){
+    assert.ok(rows.find(r=>r.id===id).sites.some(s=>s.key===shot),id)
+  }
+})

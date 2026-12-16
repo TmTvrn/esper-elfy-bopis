@@ -10,6 +10,7 @@ export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,
   const display=level+'/'+x+'/'+z
   const logo=(key,u,h,v,w,H,a=0)=>accents.push({logo:key,display,...point(u,h,v,a),w,h:H})
   const figure=(model,u,h,v,size,a=0,motion)=>accents.push({model,motion,display,...point(u,h,v,a),size})
+  const marbles=(path,diameter,colors)=>accents.push({marbles:path.map(p=>point(...p)),diameter,colors,ry})
   const rotor=(type,u,h,v,radius,speed)=>accents.push({rotor:type,display,...point(u,h,v),radius,speed})
   const put=(type,u,h,v,w,H,d,tint,rx=0,a=0,rz=0)=>{
     const p=point(u,h,v,a)
@@ -30,5 +31,5 @@ export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,
   }
   details.push(({put})=>{for(const p of parts)put(...p)})
   stock.fixture.radius=width/2+1.5
-  return {point,put,box,ball,label,art,foot,logo,figure,rotor}
+  return {point,put,box,ball,label,art,foot,logo,figure,rotor,marbles}
 }

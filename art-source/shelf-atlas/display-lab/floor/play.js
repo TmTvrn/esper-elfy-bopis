@@ -1,4 +1,5 @@
 import { addCollectibles } from './collectibles.js'
+import { addMarbles } from './marble-run.js'
 import { addRotors } from './rotors.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, wallStart, islandStart } from './tour.js'
@@ -96,6 +97,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
+  addMarbles(scene,plan.accents,track,moving)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving)
   figures.catch(e=>console.error('Wall artwork',e))
   const cast=mascots(scene,(name,obj,motion)=>{

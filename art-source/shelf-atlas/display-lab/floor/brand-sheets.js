@@ -23,4 +23,5 @@ export const sheets = [
   [78,{'tiny-batch':[28,422],'dress-circle':[428,832],'shadow-show':[836,1230]}],
   [77,{curios:[34,446],bath:[446,836],rally:[836,1254]}],
   [76,{witching:[64,418],rampart:[440,848],divers:[864,1228]}],
+  [74,{optics:[40,418],kite:[456,832],guild:[872,1206]}],
 ]

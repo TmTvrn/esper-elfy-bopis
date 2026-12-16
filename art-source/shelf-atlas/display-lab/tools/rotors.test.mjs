@@ -9,13 +9,14 @@ const url=new URL('../../../../game/node_modules/three/build/three.module.js',im
 const hook=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
 const { Scene, Object3D, Vector3 }=await import('three')
 const { addRotors }=await import('../floor/rotors.js')
+const { addMarbles, conveyor }=await import('../floor/marble-run.js')
 hook.deregister()
 
 test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world,extras,bays}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,m=>tracked.push({mesh:m,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle','paddle','paddle','paddle','paddle'])
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle'])
   assert.equal(tracked.length,rotors.length)
   assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
@@ -60,6 +61,32 @@ test('the looping locomotive runs on its wheels through the whole circuit',()=>{
       assert.ok(Math.abs(spoke.length()-radius)<1e-6)
       assert.ok(spoke.normalize().dot(new Vector3(0,1,0).applyQuaternion(mesh.quaternion))>.999999)
       assert.ok(Math.abs(spoke.dot(new Vector3(1,0,0).applyQuaternion(mesh.quaternion)))<1e-6)
+    }
+  }
+})
+
+test('all rolling marbles finish the loop, stay on the rails and clear one another',()=>{
+  const {accents}=buildFloor(),motion=[],scene=new Scene()
+  const {marbles,diameter,colors}=accents.find(a=>a.marbles)
+  const {at,period}=conveyor(marbles)
+  assert.deepEqual(marbles[0],marbles.at(-1))
+  assert.ok(period>4 && period<30)
+  let tracked
+  addMarbles(scene,accents,mesh=>{tracked=mesh},motion)
+  assert.equal(scene.children[0],tracked)
+  assert.equal(scene.children.length,1)
+  assert.equal(tracked.count,colors.length)
+  const p=new Vector3(),q=new Vector3()
+  for(let step=0;step<300;step++){
+    const t=step*period/300
+    at(t,p)
+    at(t+period,q)
+    assert.ok(q.distanceTo(p)<1e-6)
+    motion[0](t)
+    const points=Array.from(colors,(_,i)=>new Vector3().fromArray(tracked.instanceMatrix.array,i*16+12))
+    for(const [i,a] of points.entries()){
+      assert.ok(tracked.boundingBox.containsPoint(a))
+      for(const b of points.slice(i+1)) assert.ok(a.distanceTo(b)>diameter)
     }
   }
 })
