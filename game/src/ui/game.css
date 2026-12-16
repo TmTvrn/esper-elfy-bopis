@@ -3,6 +3,8 @@
 [hidden] { display:none !important }
 body { margin:0; overflow:hidden }
 canvas { display:block; width:100vw; height:100dvh }
+#view:focus { outline:none }
+body:has(#start[hidden]) #view:focus { cursor:none }
 #start { position:fixed; inset:0; overflow:auto; display:flex; flex-direction:column; padding:4vh 6vw;
   background:radial-gradient(#9988ff17 1.3px,transparent 1.6px) 0 0/17px 17px,radial-gradient(ellipse at 77% 48%,#45357c,#20193b 62%) }
 section { width:min(100%,1100px); margin:auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; padding:2rem 0 }

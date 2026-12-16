@@ -12,8 +12,8 @@ const clock = o => {
 const set = (el, value) => { if (el.textContent !== value) el.textContent = value; };
 
 export class OrderHud {
-  constructor({ shift, cameras, pointerLook, bus, audio }) {
-    Object.assign(this, { shift, cameras, pointerLook });
+  constructor({ shift, cameras, bus, audio }) {
+    Object.assign(this, { shift, cameras });
     for (const id of ['order', 'task', 'clock', 'guide', 'notice', 'arrow', 'direction', 'keys', 'sight']) {
       this[id] = document.getElementById(id);
     }
@@ -48,6 +48,6 @@ export class OrderHud {
     const hint = !next ? 'Step away from the wall' : meters < 1.5 ? 'Face the label' : Math.ceil(meters) + ' m · ' + goal.label;
     const action = target === 'bay' ? 'Hand off at' : 'Scan';
     set(this.direction, ready ? 'E  ·  ' + action + ' ' + stations[target].label : hint);
-    set(this.keys, (this.pointerLook.dragging ? 'Drag to look   ·   ' : '') + 'Tab ' + (map ? 'return' : 'map') + '  ·  V palette  ·  M ' + (this.muted ? 'unmute' : 'mute') + '  ·  Esc pause');
+    set(this.keys, 'Tab ' + (map ? 'return' : 'map') + '  ·  V palette  ·  M ' + (this.muted ? 'unmute' : 'mute') + '  ·  Esc pause');
   }
 }

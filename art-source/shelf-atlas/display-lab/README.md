@@ -10,7 +10,7 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **Start order** races a shopper up to aisle 23 in the Attic. Scan the last [Cosmic Sprout Night kit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=hatchwood) within 44 seconds or pick a spare from R1. Follow the gold trail down to staging and [Tumbo at pickup 03](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=pickup). The directory leaves the race clock running. Practice removes the shopper and timers. Travel shortcuts and shelf inspection are exclusive to Explore.
 
-**Controls** · WASD to move, Shift to run, Z for fine movement and aim. Look with the mouse, drag, pan with two fingers or use IJKL. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
+**Controls** · WASD to move, Shift to run, Z for fine movement and aim. Move the mouse to look freely, pan with two fingers or use IJKL. If the browser blocks mouse capture, the camera keeps turning at the window edge until you move back. R levels the view. Use + and − to adjust look speed, M to mute and Esc to pause.
 
 The [inventory](catalog/README.md) covers all 530 saved research photos, 1,032 product crops and 50 new artwork studies including the order exclusive. Another 186 research records lack saved pictures. The [other 380 crops](catalog/index.html) stay in a separate searchable gallery that needs the local media folder.
 

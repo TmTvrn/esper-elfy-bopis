@@ -1,6 +1,13 @@
-// The menu owns focus until capture succeeds or switches to drag mode.
-// Drag mode keeps a click available for scanning without requiring mouse lock.
+// Prefer unlimited relative motion. In a browser that denies pointer lock,
+// the same mouse movements still turn the camera without holding a button.
 const SENSITIVITY = 'bopis.lookPercent';
+
+// Without pointer lock the physical cursor can hit the edge of the window.
+// Continue turning there until the cursor moves back or leaves the canvas.
+function edge(position, size) {
+  if (!(position >= 0 && position < size)) return 0;
+  return position < 12 ? 1 : position >= size - 12 ? -1 : 0;
+}
 
 function loadSensitivity(win) {
   try {
@@ -21,7 +28,7 @@ export class PointerLook {
     this.request = 0;
     this.percent = loadSensitivity(this.win);
 
-    this.doc.addEventListener('pointerlockerror', () => this.useDragging());
+    this.doc.addEventListener('pointerlockerror', () => this.useFreeLook());
     this.doc.addEventListener('pointerlockchange', () => {
       if (this.locked) {
         if (this.mode === 'idle') return this.doc.exitPointerLock();
@@ -35,25 +42,26 @@ export class PointerLook {
 
     canvas.addEventListener('mousedown', event => {
       if (!this.active || event.button !== 0 || event.ctrlKey) return;
-      if (this.dragging) this.drag = { x: event.clientX, y: event.clientY, moved: false };
-      else bus.emit('action', 'scan');
+      this.retryLock();
+      bus.emit('action', 'scan');
+    });
+    this.win.addEventListener('keydown', event => {
+      if (!event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey &&
+          ['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) this.retryLock();
     });
     this.doc.addEventListener('mousemove', event => {
-      if (this.mode === 'locked') return this.look(event.movementX, event.movementY);
-      if (!this.drag) return;
-      if (!(event.buttons & 1)) { this.drag = null; return; }
-      const dx = event.clientX - this.drag.x, dy = event.clientY - this.drag.y;
-      if (!this.drag.moved && Math.hypot(dx, dy) < 4) return;
-      this.drag.moved = true;
-      this.drag.x = event.clientX;
-      this.drag.y = event.clientY;
-      this.look(dx, dy);
+      if (!this.active) return;
+      if (this.locked) return this.look(event.movementX, event.movementY);
+      const { clientX: x, clientY: y } = event;
+      // Some embedded browsers only report client coordinates. Discard
+      // the baseline on re-entry so crossing the window never snaps the view.
+      const dx = event.movementX || (x - this.lastX);
+      const dy = event.movementY || (y - this.lastY);
+      this.lastX = x;
+      this.lastY = y;
+      this.look(Number.isFinite(dx) ? dx : 0, Number.isFinite(dy) ? dy : 0);
     });
-    this.doc.addEventListener('mouseup', event => {
-      if (event.button !== 0 || !this.drag) return;
-      if (!this.drag.moved && event.target === canvas) bus.emit('action', 'scan');
-      this.drag = null;
-    });
+    canvas.addEventListener('mouseleave', () => { this.lastX = this.lastY = undefined; });
 
     // Two-finger panning works even when Chrome refuses pointer lock.
     // Preserve pinch-to-zoom and browser shortcuts.
@@ -75,11 +83,12 @@ export class PointerLook {
   }
 
   get locked() { return this.doc.pointerLockElement === this.canvas; }
-  get dragging() { return this.mode === 'drag'; }
-  get active() { return this.mode === 'locked' || this.dragging; }
+  get active() { return this.mode === 'locked' || this.mode === 'free'; }
+  get edgeTurn() { return this.mode === 'free' ? edge(this.lastX, this.win.innerWidth) : 0; }
+  get edgeTilt() { return this.mode === 'free' ? edge(this.lastY, this.win.innerHeight) : 0; }
 
   look(dx, dy) {
-    if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;
+    if ((!dx && !dy) || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
     const scale = this.percent / 100;
     this.bus.emit('look', { dx: dx * scale, dy: dy * scale });
   }
@@ -87,7 +96,7 @@ export class PointerLook {
   release() {
     if (this.mode === 'idle') return;
     this.mode = 'idle';
-    this.drag = null;
+    this.lastX = this.lastY = undefined;
     if (this.locked) this.doc.exitPointerLock();
     this.bus.emit('control:active', false);
   }
@@ -95,18 +104,33 @@ export class PointerLook {
   capture() {
     if (!this.enabled || this.mode !== 'idle') return;
     this.mode = 'pending';
+    this.retried = false;
+    this.canvas.focus?.({ preventScroll: true });
+    this.requestLock();
+  }
+
+  // A tab regaining focus or just released with Escape can fail its first
+  // request. Try once on the next play gesture without interrupting input.
+  retryLock() {
+    if (this.mode !== 'free' || this.retried) return;
+    this.retried = true;
+    this.requestLock();
+  }
+
+  requestLock() {
+    if (!this.canvas.requestPointerLock) return this.useFreeLook();
     const request = ++this.request;
     try {
       // Older browsers return void and report failure via pointerlockerror.
       this.canvas.requestPointerLock()?.catch(() => {
-        if (request === this.request) this.useDragging();
+        if (request === this.request) this.useFreeLook();
       });
-    } catch { this.useDragging(); }
+    } catch { this.useFreeLook(); }
   }
 
-  useDragging() {
+  useFreeLook() {
     if (!this.enabled || this.mode !== 'pending') return;
-    this.mode = 'drag';
+    this.mode = 'free';
     this.bus.emit('control:active', true);
   }
 }

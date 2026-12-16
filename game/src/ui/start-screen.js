@@ -12,10 +12,10 @@ export class StartScreen {
     this.intro = [this.heading.textContent, this.brief.textContent];
     this.home();
     const play = mode => {
-      audio.unlock();
       this.running = true;
       if (mode !== 'resume') bus.emit('start', { mode, practice: byId('relaxed').checked });
       pointer.capture();
+      audio.unlock();
     };
     this.begin.onclick = () => play(this.running ? 'resume' : 'order');
     this.browse.onclick = () => {

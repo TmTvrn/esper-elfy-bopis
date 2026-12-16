@@ -85,7 +85,7 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
     const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job,
       canScan: () => cameras.active === cameras.eyes });
     const shiftView = new ShiftView({ scene, shift, bus, art, otherArt });
-    const ticket = new OrderHud({ shift, cameras, pointerLook, bus, audio });
+    const ticket = new OrderHud({ shift, cameras, bus, audio });
     new StartScreen(start, pointerLook, bus, audio);
     bus.on('start', ({ mode, practice }) => {
       Object.assign(player, new PlayerState(spawn));
@@ -108,7 +108,7 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
     new StopwatchSystem({ stopwatch, bus }),
     areas,
     new RenderSystem({ renderer, scene, cameras, player, playerView, bus }),
-    new HudSystem({ hud: new Hud(hud), player, areas, stopwatch, backendName }),
+    new HudSystem({ hud: new Hud(hud), player, areas, stopwatch, backendName, pointerLook }),
   );
   renderer.setAnimationLoop((now) => {
     if (start.hidden) loop.tick(now);

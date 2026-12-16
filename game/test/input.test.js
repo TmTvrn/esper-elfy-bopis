@@ -29,20 +29,77 @@ function rig(storage = new Map()) {
   return { canvas, doc, win, pointer, controls, moves, actions, active, press };
 }
 
-test('click scans, a drag only looks, trackpad pan works and pinch zoom is untouched', () => {
+test('free mouse look works without a button when the browser has no pointer lock API', () => {
   const { pointer, canvas, doc, moves, actions } = rig();
-  pointer.capture(); // missing pointer lock API
-  const down = () => fire(canvas, 'mousedown', { clientX: 20, clientY: 10, button: 0 });
-  const up = () => fire(doc, 'mouseup', { target: canvas, button: 0 });
-  down();
-  up();
-  down();
-  fire(doc, 'mousemove', { clientX: 32, clientY: 20, buttons: 1 });
-  up();
+  fire(doc, 'mousemove', { movementX: 12, movementY: 9 });
+  pointer.capture();
+  fire(doc, 'mousemove', { movementX: 21, movementY: -9, buttons: 0 });
+  fire(canvas, 'mousedown', { button: 0 });
+  fire(doc, 'mousemove', { movementX: 7, movementY: 6, buttons: 0 });
   assert.equal(fire(canvas, 'wheel', { deltaX: 3, deltaY: -1, deltaMode: 1 }), false);
   assert.equal(fire(canvas, 'wheel', { ctrlKey: true, deltaX: 10, deltaY: 10 }), true);
-  assert.deepEqual(moves, [{ dx: 12, dy: 10 }, { dx: 48, dy: -16 }]);
+  assert.deepEqual(moves, [{ dx: 21, dy: -9 }, { dx: 7, dy: 6 }, { dx: 48, dy: -16 }]);
   assert.deepEqual(actions, ['scan']);
+});
+
+test('a rejected mouse lock allows immediate aim, retries on walking and never double-starts', async () => {
+  const { pointer, canvas, doc, moves, actions, active, press } = rig();
+  let count = 0;
+  canvas.requestPointerLock = () => {
+    if (++count === 1) return Promise.reject(new DOMException('No focus', 'WrongDocumentError'));
+    doc.pointerLockElement = canvas;
+    fire(doc, 'pointerlockchange');
+  };
+  pointer.capture();
+  await Promise.resolve();
+  fire(doc, 'pointerlockerror');
+  fire(doc, 'mousemove', { buttons: 0, movementX: 2, movementY: -4 });
+  press('KeyW');
+  assert.equal(pointer.locked, true);
+  fire(doc, 'mousemove', { buttons: 0, movementX: 54, movementY: 7 });
+  fire(canvas, 'mousedown', { button: 0 });
+  assert.equal(count, 2);
+  assert.deepEqual(active, [true]);
+  assert.deepEqual(actions, ['scan']);
+  assert.deepEqual(moves, [{ dx: 2, dy: -4 }, { dx: 54, dy: 7 }]);
+});
+
+test('coordinate-only mouse input resets when leaving, pausing or resuming', () => {
+  const { pointer, canvas, doc, moves, press } = rig();
+  const move = (clientX, clientY) => fire(doc, 'mousemove', { clientX, clientY, buttons: 0 });
+  canvas.requestPointerLock = () => fire(doc, 'pointerlockerror');
+  pointer.capture();
+  move(20, 10);
+  move(32, 20);
+  fire(canvas, 'mouseleave');
+  move(500, 500);
+  press('Escape');
+  move(300, 400);
+  pointer.capture();
+  move(100, 180);
+  move(95, 187);
+  assert.deepEqual(moves, [{ dx: 12, dy: 10 }, { dx: -5, dy: 7 }]);
+});
+
+test('the fallback can turn past the window edge and stops on return, exit or pause', () => {
+  const { pointer, win, doc, canvas, controls } = rig();
+  Object.assign(win, { innerWidth: 1200, innerHeight: 800 });
+  pointer.capture();
+  const move = (clientX, clientY) => fire(doc, 'mousemove', { clientX, clientY, buttons: 0 });
+  move(1198, 5);
+  assert.equal(controls.intent().turn, -1);
+  assert.equal(controls.intent().tilt, 1);
+  move(1100, 20);
+  assert.equal(controls.intent().turn, 0);
+  assert.equal(controls.intent().tilt, 0);
+  move(1, 400);
+  assert.equal(controls.intent().turn, 1);
+  fire(canvas, 'mouseleave');
+  assert.equal(controls.intent().turn, 0);
+  move(1, 400);
+  pointer.release();
+  pointer.capture();
+  assert.equal(controls.intent().turn, 0);
 });
 
 test('locked look stops on blur, clears held keys and announces pause once', () => {
