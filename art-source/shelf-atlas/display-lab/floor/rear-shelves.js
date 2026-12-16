@@ -7,6 +7,9 @@ import {signalClub} from './signal-shelf.js'
 import {icebox} from './icebox-shelf.js'
 import {shadowShow} from './shadow-shelf.js'
 import {tinyBatch,dressCircle} from './studio-shelves.js'
+import {curios} from './curios-shelf.js'
+import {railRally} from './rail-shelf.js'
+import {bathBrigade} from './bath-shelf.js'
 import {featureKit} from './feature-kit.js'
 import {starclock} from './starclock.js'
 
@@ -22,6 +25,9 @@ export const rearDisplays=[
   [18,'marionettes','Shadow Show',4,2,26.5,16,22.2,16,shadowShow],
   [47,'bake','Tiny Batch • Glazed edition',10,2,-20.42,30.96,-20,26.42,tinyBatch],
   [6,'runway','Dress Circle • Jewel runway',36,2,-27.19,15.5,-23.44,15.5,dressCircle],
+  [20,'curios','Curio Club',9,1,-14.5,42.62,-14,37.81,curios],
+  [27,'rally','Rail Rally',16,0,14.68,42.1,14.68,37.7,railRally],
+  [3,'bath','Bath Brigade',27,0,26.22,36.31,21.89,36,bathBrigade],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){

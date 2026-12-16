@@ -2,26 +2,27 @@ import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
 import test from 'node:test'
 import { buildFloor } from '../floor/plan.js'
-import { walls } from '../floor/walls.js'
+import { loopPose } from '../floor/clockwork.js'
 
 // Mirror the display lab's browser import map just while loading the renderer.
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hook=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
-const { Scene }=await import('three')
+const { Scene, Object3D, Vector3 }=await import('three')
 const { addRotors }=await import('../floor/rotors.js')
 hook.deregister()
 
 test('each working demo uses one tracked draw at a fixed axle',()=>{
-  const {accents,world}=buildFloor(), scene=new Scene(), tracked=[]
+  const {accents,world,extras,bays}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,m=>tracked.push({mesh:m,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle','paddle','paddle','paddle'])
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle','paddle','paddle','paddle','paddle'])
   assert.equal(tracked.length,rotors.length)
   assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
-    const {mesh,bounds}=tracked[i], key=rotor==='lens'?'prism':'splash'
+    const {mesh,bounds}=tracked[i]
     assert.equal(scene.children[i],mesh)
-    const name=rotor==='orrery'?'Puzzle Palace':radius<.25?'Plush Theater':walls.find(w=>w.key===key).name
+    const stand=extras.find(b=>rotors[i].display===b.level+'/'+b.x+'/'+b.z)
+    const name=world.solids.some(b=>b.area===stand.title)?stand.title:bays.find(b=>b.id===stand.id).title
     assert.ok(world.solids.some(b=>b.area===name && b.minX<=x && x<=b.maxX &&
       b.minY<=y && y<=b.maxY && b.minZ<=z && z<=b.maxZ),name)
     assert.ok(mesh.isMesh && mesh.material.isMaterial && !mesh.children.length)
@@ -42,6 +43,23 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
     assert.ok(p.count>0)
     for(let j=0;j<p.count;j++){
       assert.ok(Math.hypot(p.getX(j),p.getY(j))<=limit && min.z<=p.getZ(j) && p.getZ(j)<=max.z,name)
+    }
+  }
+})
+
+test('the looping locomotive runs on its wheels through the whole circuit',()=>{
+  const engine=buildFloor().accents.find(a=>a.motion&&a.model==='ouroboros_engine_3d')
+  assert.ok(engine)
+  const {x,y,z,ry,motion:{radius,speed}}=engine
+  const centre=new Vector3(x,y,z),mesh=new Object3D()
+  for(const yaw of [0,ry,Math.PI/2,-Math.PI/2]){
+    for(let i=0;i<=64;i++){
+      const a=Math.PI*i/32
+      loopPose(mesh,{...engine,ry:yaw},a/speed)
+      const spoke=centre.clone().sub(mesh.position)
+      assert.ok(Math.abs(spoke.length()-radius)<1e-6)
+      assert.ok(spoke.normalize().dot(new Vector3(0,1,0).applyQuaternion(mesh.quaternion))>.999999)
+      assert.ok(Math.abs(spoke.dot(new Vector3(1,0,0).applyQuaternion(mesh.quaternion)))<1e-6)
     }
   }
 })

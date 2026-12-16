@@ -143,5 +143,5 @@ export function watchStore(scene,lab,query,extras=[]) {
     drawHall(clip)
   }
   // Each sculpture arrives separately, after the static shelves have loaded.
-  return (obj,maxDistance)=>batches.push({box:new Box3().setFromObject(obj).expandByScalar(.2),nodes:[obj],maxDistance})
+  return (obj,maxDistance,margin=.2)=>batches.push({box:new Box3().setFromObject(obj).expandByScalar(margin),nodes:[obj],maxDistance})
 }

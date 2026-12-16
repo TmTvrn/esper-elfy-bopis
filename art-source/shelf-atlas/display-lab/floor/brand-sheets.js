@@ -21,4 +21,5 @@ export const sheets = [
   [90,{vaultgame:[28,410],replay:[410,856],starclock:[864,1236]}],
   [79,{heroes:[20,466],icebox:[466,890],signal:[890,1296]}],
   [78,{'tiny-batch':[28,422],'dress-circle':[428,832],'shadow-show':[836,1230]}],
+  [77,{curios:[34,446],bath:[446,836],rally:[836,1254]}],
 ]

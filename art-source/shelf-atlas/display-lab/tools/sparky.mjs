@@ -10,8 +10,10 @@ const base = new URL('../../../../../esper-elfy-save-sparky/', import.meta.url)
 const scene = new URL('tools/art/kit3d/scene.mjs', base).href
 const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
 const gallery=name=>new URL('tools/art/gallery/'+name+'_draw.mjs', base).href
+const oldDrawers=galleryProbes()
 const probes=new Map([
   ...legacyProbes(base,gallery),
+  ...oldDrawers,
   [scene,source=>{
     const mesh='const normalAt =',wire='for (let k = 0; k < S2.length - 1; k++)'
     if(!source.includes(mesh)||!source.includes(wire))throw Error('Sparky scene hooks changed')
@@ -45,9 +47,11 @@ const [seam,doors,maw,gem,harp,raver,galaxy]=[
   'seam_stalker','flesh_cabinet','maw_chest','gem_grinner','drip_harpist','orbit_raver','galaxy_stirrer'
 ].map(name=>bySource.get(gallery(name)))
 const bands=bySource.get(new URL('tools/art/kit3d/band.mjs',base).href)
+for(const id of ['wax_wailer','bell_crawler'])pointGrids(bySource.get(gallery(id)).pieces)
 
 // Undo the Gallery camera offsets in each model's own angle units.
 const front = {brazier_knight_3d:1.14,icebox_cubey_3d:.21,icebox_papa_3d:.235,
+  wax_wailer:Math.PI/2,bell_crawler:66*Math.PI/180,
   icebox_gran_3d:.15,snowglobe_oracle_3d:.42,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
   pipkin_wisp:-.32, goggle_strider:-.57, porthole_golem:-.52, sporelight_drifter:-.34,
@@ -68,6 +72,7 @@ const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kett
 // Split just the printed faces along their longest edge, joining neighbours
 // back into the original triangle whenever both return the same ink.
 const printSizes={
+  redline_lurker:{0:1.08,1:1.21},pledge_link:{4:.82},
   icebox_gran_3d:{17:.4},icebox_papa_3d:{27:.44,29:.44},
   brazier_knight_3d:{0:3,12:1.6,22:1.7,30:.85},
   jellykeep:{0:1.5,1:1.5,25:1.6}, twinsprout:{85:1,110:1}, boggleflop:{3:3,5:2,6:2},
@@ -130,7 +135,7 @@ function spokes({M,R,pixel,boiler,diver,cowl,duo,compact}, size) {
 
 // kit3d hulls enumerate every triple on each coplanar facet. Draw a
 // single ordered fan per facet to avoid overlapping, flickering triangles.
-function hulls({M:{faces}, R, mid}){
+function hulls({M:{faces}, R, mid, preserveFace}){
   if(!mid || faces.length<=2*R.length-4 || !faces.every(f=>(f.v??f).length===3))return faces
   const groups=new Map()
   for(const f of faces){
@@ -151,7 +156,8 @@ function hulls({M:{faces}, R, mid}){
       return Math.atan2(dot(d,y),dot(d,x))
     }
     v.sort((a,b)=>angle(a)-angle(b))
-    return f.v?{...f,v}:v
+    // Redline Lurker's crease table is keyed by the original face object.
+    return f.v?(preserveFace?{...f,v,sourceFace:f}:{...f,v}):v
   })
 }
 
@@ -257,7 +263,7 @@ function cast(part, out, size, panel) {
       const flip=face.flip??(part.pixel ? part.flip : part.two && paint.name==='conePaint' ? normal[2]<0 : dot(normal,nl?T.dir(nl):diff(centre(p,q,r),mid))<0)
       normal=unit(flip?normal.map(x=>-x):normal)
       const at=centre(rest[a],rest[b],rest[c])
-      const sample=part.pixel ? x=>part.pixel(x,face,part.face(a,b,c,R)) : x=>paint(x,face,part.paintNormal?normal:nl,part.paintGn?normal:undefined)
+      const sample=part.pixel ? x=>part.pixel(x,face,part.face(a,b,c,R)) : x=>paint(x,face.sourceFace??face,part.paintNormal?normal:nl,part.paintGn?normal:undefined)
       function emit(u,v,w,ink){
         const m=ink[0]
         let t=ink[1],opacity=1
@@ -269,6 +275,9 @@ function cast(part, out, size, panel) {
           t=Math.max(0,Math.min(RAMPS[m].length-1,t))
           if(mo.ghost) opacity=GL?Math.max(m===0 ? .52 : 0, GL.look(m,t,Math.abs(normal[2])<.33?2:4).a):part.ghosts[m]??1
         }
+        // Pledge Link's cloth and iron have fractional tone offsets. The
+        // source stores its clamped tones in an Int8Array before lookup.
+        t=Math.trunc(t)
         const color=RAMPS[m][t].map(x=>linear(x/255))
         out.position.push(...u,...(flip?w:v),...(flip?v:w))
         out.color.push(...color,...color,...color)
@@ -363,11 +372,14 @@ export async function sparky(name){
       part.cowl=(name==='sporelight_drifter'&&i<9)||(name==='brazier_knight_3d'&&i===0)
       part.duo=name==='clown_stack'
       part.compact=dense.has(name)
+      part.preserveFace=name==='redline_lurker'
       const mesh=name==='prism_titan'&&part.M.faces[0]?.side===1 ? stripeRibbon(part) : part
-      cast(mesh,out,printSizes[name]?.[i],name==='scoreblaze'?i:null)
+      const detail=printSizes[name]?.[i]??(part.preserveFace&&i>2?1.38:0)
+      cast(mesh,out,detail,name==='scoreblaze'?i:null)
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
     legacyCast([seam,doors,bands],out,linear)
+    if(oldDrawers.has(gallery(name)))galleryCast(bySource.get(gallery(name)).pieces,out)
     const wireToys=['icebox_gran_3d','snowglobe_oracle_3d','zip_zephyr_3d','ouroboros_engine_rail_3d']
     ornaments(out,wireToys.includes(name)?wires:[])
   } finally {
@@ -376,4 +388,254 @@ export async function sparky(name){
   if(!out.position.length) throw Error('Missing Sparky mesh: '+name)
   if(out.alpha.every(a=>a===1)) delete out.alpha
   return out
+}
+
+// First-generation Gallery artists each embedded their own renderer.
+// Capture whole posed facets after their original light and paint lookup,
+// before the screen-space fragment pass. No sprites or depth extrusion.
+function galleryProbes(){
+  const probes=new Map()
+  for(const name of ['wax_wailer','bell_crawler'])probes.set(gallery(name),source=>gridProbe(source,name))
+  const before=(source,where,insert)=>{
+    if(!source.includes(where))throw Error('Missing original renderer hook '+where)
+    return source.replace(where,()=>insert+'\n'+where)
+  }
+  function shader(source,start,stop){
+    const a=source.indexOf(start),b=source.indexOf(stop,a)
+    if(a<0||b<0)throw Error('Missing original shader '+start)
+    return source.slice(a,b)
+  }
+  const shadeAt='const x0 = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0])))'
+  for(const name of ['amethyst_crawler','ice_maw','magma_boulder','cone_tusker','spout_tortoise']){
+    const points=name==='ice_maw'?'t.p.map(p=>pose(p,t.part))':'t.p'
+    const shade=name==='ice_maw'||name==='magma_boulder'?'rp':'t.ramp'
+    const ink=name==='cone_tusker'||name==='spout_tortoise'?'t.paint?.(q,tn,back)??':''
+    probes.set(gallery(name),source=>before(source,shadeAt,`
+      pieces.push({p:${points}.map(([x,y,z])=>[-z,y,x]),uv:t.q,
+        size:t.paint?2.52:0,
+        sample(q){
+          const [m,k]=${ink}[${shade},tn]
+          return RAMPS[m][k]
+        }})`))
+  }
+  probes.set(gallery('stripe_grinner'),source=>{
+    const paint=shader(source,'if (t.kind === "skin")','// ink where a nearer')
+    return before(source,shadeAt,`
+      pieces.push({p:t.p,uv:t.uv,size:t.kind==='face' ? .68 : t.kind==='eye' ? .49 : 1.74,
+        sample([u,v],tone=tn){
+          const grin=M.segs.grin
+          {let tn=tone
+            ${paint}
+            return PAL[tn]
+          }
+        }})`)
+  })
+  probes.set(gallery('ranger_gecko'),source=>{
+    const paint=shader(source,'let col;\n\t\tif (mat === "skin")','// ink where a nearer')
+    return before(source,shadeAt,`
+      pieces.push({p:t.p,uv:q,size:t.mat==='head' ? .74 : 2.46,
+        sample(q){
+          const mat=t.mat,c=tt
+          ${paint}
+          return COL[col]
+        }})`)
+  })
+  probes.set(gallery('chrome_splat'),source=>before(source,'const [a, b, c] = tri.map((q)',`
+      pieces.push({p:tri,uv:meta.uv,size:meta.hole?1.17:0,
+        sample(q){
+          if(meta.hole&&holes.some(h=>inside(q,h.ring)))return null
+          return COLS[meta.col]
+        }})`))
+  // Three characters mix polygon armour with ray-cast ellipsoids. The
+  // original shader sees a unit sphere coordinate and the posed normal.
+  for(const name of ['rivet_brute','hazard_ogre','star_gloom']){
+    probes.set(gallery(name),source=>{
+      const brute=name==='rivet_brute',star=name==='star_gloom'
+      const facet=shader(source,'const nrm = unit(cross(sub(R',shadeAt)
+      const skin=shader(source,'nrm = unit(add(mul(A[0], L[0] / r[0])','const c4 = paint ? paint(L,')
+      const fallback=brute?'[FLESH,spec>1-.018*gloss?7:spec>1-.045*gloss?6:t0]':star?'[BODY,t0]':'[GREEN,t0]'
+      source=before(source,'for (const v of faces) {',`
+        pieces.push({R:${brute?'R':'Rm'},rest,M:{faces},paint,shade(i0,i1,i2){
+          ${facet}
+          return q=>{
+            const [m,k]=paint?.(q,${star?'':'nRest,'}nrm,t0)??[${brute?'IRON':'base'},t0]
+            return RAMPS[m][k]
+          }
+        }})`)
+      return before(source,'const ld = A.map((v, k)',`
+        pieces.push({C,A,r,detail:${star?'Math.max(...r)>14':'false'},skin(L){
+          const ${skin}
+          const ink=paint?.(L,nrm,t0,spec${brute?'':',q'})
+          if(ink===false||ink==='hole')return null
+          const [m,k]=ink??${fallback}
+          return RAMPS[m][k]
+        }})`)
+    })
+  }
+  probes.set(gallery('wave_sprite'),source=>{
+    // The front pose skips the turntable path. Request its own closed
+    // surfaces even at zero turn, then undo the fixed view pitch.
+    source=source.replace('if (turn !== 0) for (const [index, part]','for (const [index, part]')
+    source=before(source,'if (Math.abs(det) < 1e-6) return;',`
+      const mat=wall?M.WATER:a.material,lv=(a.level+b.level+c.level)/3
+      const p=[a,b,c].map(v=>[v.x-ORIGIN[0],ORIGIN[1]-v.y,v.z])
+      if(!wall&&i<w*h)p.reverse()
+      pieces.push({p,one:true,tilt:PITCH,sample:()=>tone(MATS[mat],wall?lv*.8:lv)})`)
+    return before(source,'for (let sy = Math.floor(ORIGIN[1] - y - r - 1)',`
+      pieces.push({C:[x,y,z],r:[r,r,r],A:[[1,0,0],[0,1,0],[0,0,1]],tilt:PITCH,skin(n){
+        const [m,lv]=shade(n,mat),iris=optic?clamp((dot(n,optic)-.86)/.14,0,1):0
+        return tone(MATS[m],lv+add-.31*iris)
+      }})`)
+  })
+  return probes
+}
+
+function galleryCast(pieces,out){
+  function emit(a,b,c,[paint,one]){
+    const rgb=paint.slice(0,3).map(v=>linear(v/255))
+    out.position.push(...a,...b,...c)
+    if(!one)out.position.push(...a,...c,...b)
+    for(let i=0;i<(one?3:6);i++){
+      out.color.push(...rgb)
+      out.alpha.push(1)
+    }
+  }
+  function facet({p,uv=p,sample,size,one=false,tilt}){
+    if(tilt){
+      const c=Math.cos(tilt),s=Math.sin(tilt)
+      p=p.map(([x,y,z])=>[x,y*c+z*s,z*c-y*s])
+    }
+    const n=cross(diff(p[1],p[0]),diff(p[2],p[0]))
+    if(dot(n,n)<1e-12)return
+    const color=q=>{
+      const c=sample(q)
+      if(c===undefined)throw Error('Missing original facet colour')
+      return c&&[c,one]
+    }
+    const ink=size?artwork(...p,...uv,size,color,emit):color(centre(...uv))
+    if(ink)emit(...p,ink)
+  }
+  for(const part of pieces){
+    if(part.p){facet(part);continue}
+    if(part.skin){
+      // Sample the exact analytical primitive with Sparky's own lathe.
+      const {C,A,r,tilt,skin}=part,m=Math.max(...r)
+      const sides=m<1.6?5:m<4?7:m<9?10:m<17?14:18
+      const M=ball(1,1,sides,1,Math.ceil(sides*.61))
+      const xyz=M.P.map(u=>C.map((v,j)=>v+u.reduce((s,l,k)=>s+l*r[k]*A[k][j],0)))
+      for(const {v} of M.faces)for(let k=1;k<v.length-1;k++){
+        const ids=[v[0],v[k],v[k+1]],p=ids.map(i=>xyz[i]),uv=ids.map(i=>M.P[i])
+        if(dot(cross(diff(p[1],p[0]),diff(p[2],p[0])),diff(p[0],C))<0){p.reverse();uv.reverse()}
+        facet({p,uv,tilt,sample:q=>skin(unit(q)),one:true,size:part.detail?1.29:0})
+      }
+    }else{
+      const {R,rest,shade,paint}=part
+      const mid=[0,1,2].map(j=>R.reduce((s,p)=>s+p[j],0)/R.length)
+      for(const v of hulls({...part,mid}))for(let k=1;k<v.length-1;k++){
+        const ids=[v[0],v[k],v[k+1]]
+        facet({p:ids.map(i=>R[i]),uv:ids.map(i=>rest[i]),sample:shade(...ids),one:true,size:paint?2.2:0})
+      }
+    }
+  }
+}
+
+// The original point renderer samples named surfaces in grid order. Keep
+// their own parameter domains, materials, holes, normals and deformation.
+// Only sample spacing changes here. Adjacent samples of the same patch
+// supply corners. A missing eye or mouth sample remains an opening.
+function gridProbe(source,name){
+  const bell=name==='bell_crawler'
+  const replace=(key,text)=>{
+    if(!source.includes(key))throw Error('Missing '+name+' point patch '+key)
+    source=source.replace(key,()=>text)
+  }
+  replace('return R.frame(', 'return pieces.frame(R.LOOK,')
+  replace('const STEP = 0.32;',bell?'const STEP = 1.74;':'const STEP = 1.64;')
+  const grid='for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {'
+  replace(grid,'const grid=pieces.grid();'+grid+'pieces.slot(grid,i,j);')
+  replace('const dl = STEP / r','const globe=pieces.grid(),dl=Math.PI/5')
+  replace('dt = dl / Math.max(0.05, cl);','dt=TAU/8;')
+  const sphere='V.pt([c[0] + cl * Math.cos(th) * r,'
+  replace('for (let th = 0; th < TAU; th += dt)', 'for(let th=0;th<=TAU+.0001;th+=dt)')
+  replace(sphere,'pieces.slot(globe,th/dt,(lat+Math.PI/2)/dl),'+sphere)
+  if(bell){
+    // Each of the four short grid edges already has its own posed corner.
+    replace('const nu = Math.max(1, Math.ceil(lu / STEP)), nv = Math.max(1, Math.ceil(lv / STEP));',
+      'const nu=Math.ceil(lu/14)||1,nv=Math.ceil(lv/14)||1;')
+    replace('dA = STEP / Math.max(1.5, r)','dA=TAU/98')
+    replace('az += STEP / 40','az += TAU/98')
+    replace('for (const row of T.rows) {',`
+      const outer=pieces.grid(98),inner=pieces.grid(98),lip=pieces.grid(98)
+      let v=-1
+      for (const row of T.rows) {v++;`)
+    replace('V.pt(loc(R * c, R * s, h)',`
+      const u=98*(.5+Math.atan2(s,c)/TAU)%98
+      pieces.slot(outer,u,v);V.pt(loc(R * c, R * s, h)`)
+    replace('V.pt(loc(Ri * c, Ri * s, h)','pieces.slot(inner,u,v);V.pt(loc(Ri * c, Ri * s, h)')
+    replace('V.pt(loc(R * L.cos, R * L.sin, L.h)',`
+      pieces.slot(lip,98*(.5+Math.atan2(L.sin,L.cos)/TAU)%98,q/STEP);
+      V.pt(loc(R * L.cos, R * L.sin, L.h)`)
+    replace('const P = curve(pts, STEP), n = P.length','const tongueGrid=pieces.grid(),P=curve(pts,STEP),n=P.length')
+    replace('for (let th = 0; th < TAU; th += STEP / a) {',
+      'for(let th=0;th<=TAU+.0001;th+=TAU/16){pieces.slot(tongueGrid,th*16/TAU,i);')
+  }else{
+    replace('const P = curve(pts, STEP * 0.8),','const tubeGrid=pieces.grid(),P=curve(pts,STEP*.8),')
+    replace('for (let th = 0; th < TAU; th += STEP / Math.max(r, 0.8)) {',
+      'for(let th=0;th<=TAU+.0001;th+=TAU/9){pieces.slot(tubeGrid,th*9/TAU,i);')
+    replace('for (let s = 0; s <= 1; s += STEP / tall) {',
+      'const flameGrid=pieces.grid();for(let s=0;s<=1.0001;s+=1/16){')
+    replace('for (let th = 0; th < TAU; th += STEP / Math.max(r, 0.6)) {',
+      'for(let th=0;th<=TAU+.0001;th+=TAU/12){pieces.slot(flameGrid,th*12/TAU,s*16);')
+    replace('for (const [x, y, z, nx, nz, mat] of puddle) {',
+      'const poolGrid=pieces.grid();for(const [x,y,z,nx,nz,mat] of puddle){pieces.slot(poolGrid,x/STEP,z/STEP);')
+  }
+  return source
+}
+
+function pointGrids(pieces){
+  pieces.frame=(look,build,{cam})=>{
+    const grids=[]
+    let row,index
+    pieces.grid=(wrap=0)=>{
+      const grid={rows:new Map(),wrap}
+      grids.push(grid)
+      return grid
+    }
+    pieces.slot=({rows,wrap},u,v)=>{
+      const j=Math.round(v)
+      if(!rows.has(j))rows.set(j,new Map())
+      row=rows.get(j)
+      index=wrap?Math.round(u)%wrap:Math.round(u)
+    }
+    const [cr,cu,ct]=cam,cz=[-cr[2],0,cr[0]]
+    const light=cr.map((_,i)=>dot([cr[i],cu[i],ct[i]],look.light))
+    const half=unit(light.map((x,i)=>x+ct[i]))
+    const rotate=p=>[dot(p,cr),p[1],dot(p,cz)]
+    build({ct,light,faces:()=>true,pt(p,n,m,b=0,id,haze,hl){
+      if(!row)return
+      const l=dot(n,light),r=look.mats[m],gloss=look.gloss
+      if(!Number.isFinite(l+b))throw Error('Invalid normal '+JSON.stringify({n,p,m,b,id}))
+      const lv=b+(look.emit.includes(m)?0:look.amb+(look.gain??1-look.amb)*Math.max(0,(l+look.wrap)/(1+look.wrap)))
+      const shine=gloss?.mats.includes(m)&&(hl&&l>.05||dot(n,half)>gloss.at)
+      row.set(index,{p:rotate(p),n:rotate(n),c:shine?gloss.color:r[Math.max(0,Math.min(r.length-1,Math.floor(lv*r.length)))]})
+      row=null
+    }})
+    for(const {rows,wrap} of grids)for(const [j,lane] of rows){
+      const next=rows.get(j+1)
+      if(!next)continue
+      for(const [k,a] of lane){
+        const u=wrap?(k+1)%wrap:k+1
+        const corners=[a,lane.get(u),next.get(u),next.get(k)].filter(Boolean)
+        for(let i=2;i<corners.length;i++){
+          const [b,c]=[corners[i-1],corners[i]],p=[a.p,b.p,c.p]
+          const n=cross(diff(b.p,a.p),diff(c.p,a.p))
+          if(dot(n,centre(a.n,b.n,c.n))<0)p.reverse()
+          const paint=b.c===c.c?b.c:a.c
+          pieces.push({p,one:true,sample:()=>paint})
+        }
+      }
+    }
+    grids.length=0
+    row=null
+  }
 }

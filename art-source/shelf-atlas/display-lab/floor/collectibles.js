@@ -1,11 +1,12 @@
 // Each group of repeated carton logos or toy casts shares an instanced draw.
-import { InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
+import { loopPose } from './clockwork.js'
+import { Mesh, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
 import { sheets } from './brand-sheets.js'
 
-export async function addCollectibles(scene,accents,track,paint){
+export async function addCollectibles(scene,accents,track,paint,moving){
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -46,7 +47,18 @@ export async function addCollectibles(scene,accents,track,paint){
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
-      const items=byModel.get(model)??[]
+      const placements=byModel.get(model)??[]
+      const items=placements.filter(p=>!p.motion)
+      for(const p of placements)if(p.motion){
+        const mesh=new Mesh(toy.geometry,glass?clear:painted)
+        mesh.scale.setScalar(p.size)
+        mesh.name=model
+        const pose=time=>loopPose(mesh,p,time)
+        pose(0)
+        moving.push(pose)
+        scene.add(mesh)
+        track(mesh,undefined,2*p.motion.radius+p.size)
+      }
       if(!baked){
         const g=toy.geometry.toNonIndexed()
         g.computeVertexNormals()

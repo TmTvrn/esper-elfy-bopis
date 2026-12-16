@@ -95,7 +95,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
-  const figures=addCollectibles(scene,plan.accents,track,paint)
+  const moving=[]
+  const figures=addCollectibles(scene,plan.accents,track,paint,moving)
   figures.catch(e=>console.error('Wall artwork',e))
   const cast=mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
@@ -153,6 +154,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         browse.firstChild.textContent='✦   The Roof Wheel Express'
       }
     }
+    for(const pose of moving)pose(time)
     wheel(time); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
