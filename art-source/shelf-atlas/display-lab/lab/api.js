@@ -5,7 +5,7 @@ import { ITEMS } from './items.js'
 
 const atlas = new URL('../../', import.meta.url)
 export function assetUrl(file) {
-  return new URL(file.startsWith('pack-study/') ? file : 'research/photos/' + file, atlas)
+  return new URL(/^(pack-study|display-lab)\//.test(file) ? file : 'research/photos/' + file, atlas)
 }
 
 export const BAY = { minX: -3, maxX: 3, minZ: -2.6, maxZ: 1.6, maxY: 3.0 }

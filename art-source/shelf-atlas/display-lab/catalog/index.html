@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Between the shelves · BOPIS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery-rows.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand" aria-label="BOPIS"><b>B</b><b>O</b><b>P</b><b>I</b><b>S</b></span>
+      <span>Private reference gallery</span>
+      <a id="return" href="../floor/" hidden>Play the store ↗</a>
+    </header>
+    <h1>Between the shelves</h1>
+    <p>Displays, signs and hard-to-identify toys from the concept studies. These crops stay off the product shelves. Select a picture to see the full extract.</p>
+    <form id="filters">
+      <label>Find a detail<input type="search" id="search" placeholder="Try a name or scene 047"></label>
+      <label>Why it's here<select id="reason"><option value="">All reasons</option></select></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <button type="reset">Clear</button>
+    </form>
+    <div id="missing" role="status" hidden>Some original images are missing from this copy. Open this gallery on the Mac with the private shelf atlas to see them.</div>
+    <nav aria-label="Results">
+      <span id="count" role="status"></span>
+      <button id="prev">← Previous</button><button id="next">Next →</button>
+    </nav>
+    <section aria-label="Reference images" id="cards"></section>
+    <footer><a href="#filters">↑ Back to filters</a></footer>
+  </main>
+  <template>
+    <a class="card" target="_blank" rel="noopener">
+      <div><img alt="" loading="lazy" decoding="async"><code></code></div>
+      <span class="reason"></span><strong></strong><small></small>
+    </a>
+  </template>
+</body>
+</html>
