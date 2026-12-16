@@ -5,13 +5,15 @@ import { approach, distance, scanTarget, flashfold } from '../stations.js';
 // The clock is driven only by fixed steps. Menus, paused tabs and free exploration
 // never advance stock, NPC motion, messages or curbside time.
 export class ShiftSystem {
-  constructor({ world, player, controls, bus, job = flashfold }) {
+  constructor({ world, player, controls, bus, job = flashfold, canScan = () => true }) {
     Object.assign(this, { player, controls, bus, job, solids: world.solids });
     this.route = (job.routePlanner ?? createRoutePlanner)(world);
     this.order = new Order(job);
     this.active = false;
     bus.on('action', action => {
-      if (action === 'scan' && this.active && controls.active) this.pending = true;
+      // The directory keeps the clock running but covers the scanner.
+      if (action === 'toggleView') this.pending = false;
+      if (action === 'scan' && this.active && controls.active && canScan()) this.pending = true;
     });
     bus.on('control:active', active => { if (!active) this.pending = false; });
   }

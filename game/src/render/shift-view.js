@@ -84,11 +84,11 @@ function displayShelf(root, job, art, otherArt) {
   const staged = label(stage, 0, 0.8, 0.015, 0.59, 0.45, mark + '  ' + number, red, paper);
   const bay = at('bay');
   const other = at('wrongBay');
-  label(bay, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  03', gold, ink);
-  label(other, 0, 2.75, -1.15, 2.25, 0.67, 'PICKUP  06', gold, ink);
+  label(bay, 0, 2.75, job.pickupSignZ ?? -1.15, 2.25, 0.67, 'PICKUP  03', gold, ink);
+  label(other, 0, 2.75, job.pickupSignZ ?? -1.15, 2.25, 0.67, 'PICKUP  06', gold, ink);
   const arrival = label(bay, 0, 0.78, 0.02, 1.46, 0.42, 'TUMBO  ' + mark + '  ' + number, ink, mint);
   const tumbo = createTumbo();
-  tumbo.object.position.set(0, 1.05, -0.47);
+  tumbo.object.position.set(0, job.counterHeight ?? 1.05, -0.47);
   bay.add(tumbo.object);
   return order => {
     last.visible = order.phase === 'shelf';

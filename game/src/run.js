@@ -82,7 +82,8 @@ export async function runGame({ createRenderer, world = buildWorld(layout), job 
     // Each collision grid owns its query stamps. Keep exploration and fixed shots unchanged.
     const solids = [...world.solids, job.display].map(s => ({ ...s }));
     const collision = new CollisionWorld(solids);
-    const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job });
+    const shift = new ShiftSystem({ world: { solids }, player, controls, bus, job,
+      canScan: () => cameras.active === cameras.eyes });
     const shiftView = new ShiftView({ scene, shift, bus, art, otherArt });
     const ticket = new OrderHud({ shift, cameras, pointerLook, bus, audio });
     new StartScreen(start, pointerLook, bus, audio);
