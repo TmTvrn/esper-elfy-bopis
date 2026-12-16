@@ -3,8 +3,66 @@
 const ink='#0a1941',deep='#082e61',blue='#125196',sea='#1082ad',aqua='#18d6d1'
 const ice='#a2fff7',paper='#fff6de',gold='#ffc23c',brass='#c2742c',red='#ef4650'
 const pink='#ff8dba',lilac='#bd8eff',half=Math.PI/2
+const violet='#7045b8',shell='#ffe4c3',coral='#ec6076'
+const {sin,cos}=Math
 
-function reef({put,box,ball,figure,logo,label,art}){
+// The big pearl chest matches the open box under the wordmark. A strand
+// of pearls runs up the lid and spills down over the lock on the front.
+function treasure({put,box,ball,figure},x) {
+  const y=1.745
+  for(const [z,w,h,c] of [[.439,1.427,.989,brass],[.492,1.378,.922,gold],
+    [.55,1.233,.819,violet],[.594,1.079,.73,ink]]){
+    box(x,y+.713,z,w,h,.087,c,-.195)
+  }
+  for(const k of [-1,1]){
+    put('rod',x+.466*k,y+.357,.668,.11,.249,.118,brass,0,0,half)
+    for(let i=0;i<4;i++)ball(x+.642*k,y+.467+.177*i,.632-.031*i,.069,shell)
+    put('bead',x+.456*k,y+.046,.954,.251,.19,.214,brass)
+  }
+  for(const [h,w,H,d,c] of [[.099,1.281,.098,.82,gold],[.218,1.245,.201,.76,violet],
+      [.336,1.331,.062,.861,gold],[.384,1.248,.044,.819,coral]]){
+    box(x,y+h,1.008,w,H,d,c)
+  }
+  for(const k of [-1,1])box(x+k*.494,y+.219,1.393,.104,.247,.053,brass)
+  box(x,y+.269,1.462,.258,.187,.065,brass)
+  put('gem',x,y+.282,1.508,.174,.22,.101,ice)
+  for(let i=0;i<15;i++){
+    const a=i*.208
+    ball(x+.576*cos(a),y+.424-.231*sin(a),1.459,.083,i%4?shell:ice)
+  }
+  figure('aegis_maru',x,y+.407,1.051,1.035,.171)
+}
+
+// A scalloped stage at the foot of the illuminated column. A hanging
+// rail carries the dancer and two quartz drops.
+function ballet({put,box,ball,figure},x) {
+  box(x,3.22,.273,1.646,2.546,.084,blue)
+  for(let i=-4;i<=4;i++){
+    const u=x+i*.19
+    put('bead',u,3.127,.355,.208,1.926+.376*cos(i*.782),.09,i%2?sea:aqua)
+  }
+  for(const k of [-1,1]){
+    const u=x+.809*k
+    put('rod',u,3.297,.484,.061,2.678,.062,ice)
+    for(let i=0;i<7;i++) ball(u,2.131+.379*i,.513,.076,i%2?pink:paper)
+  }
+  for(const [y,w,h,d,c] of [[1.979,1.552,.152,1.071,blue],[2.061,1.483,.056,1.04,aqua],
+    [4.465,1.657,.091,1.134,sea],[4.521,1.672,.041,1.168,ice]]){
+    put('rod',x,y,.953,w,h,d,c)
+  }
+  for(let i=-4;i<=4;i++){
+    const a=i*.341
+    put('bead',x+.691*sin(a),2.066,.95+.448*cos(a),.235,.172,.159,i%2?lilac:pink)
+  }
+  for(const [shift,length] of [[-.592,.87],[0,.812],[.612,.549]]){
+    put('rod',x+shift,4.426-length/2,1.014,.019,length,.019,paper)
+    if(shift)put('gem',x+shift,4.426-length,1.014,.151,.233,.129,pink)
+  }
+  figure('jelly_ballerina',x,2.265,1.068,1.494,.416)
+}
+
+function reef(api){
+  const {put,box,ball,figure,logo,label,art}=api
   const disc=(x,y,z,d,c)=>put('rod',x,y,z,d,.057,d,c,half)
   const tag=(s,x,y,z,w,h,bg,fg)=>label(s,x,y,z,0,w,h,bg,fg)
   const diver='patinaut',guard='porthole_golem'
@@ -22,8 +80,8 @@ function reef({put,box,ball,figure,logo,label,art}){
   box(0,4.696,.825,11.84,.033,.029,ice)
   logo('abyss',-1.765,4.038,1.174,4.747,1.462)
 
-  // Keep the tank open to the aisle. Three hanging bells have different
-  // skirts, with thin luminous filaments dipping toward the refill boxes.
+  // Two little bells drift behind the ballerina, with thin luminous
+  // filaments dipping toward the refill boxes.
   function jelly(x,y,v,d,c){
     put('bead',x,y,v,d,.631*d,.729*d,c)
     put('rod',x,y-.135*d,v,d,.088*d,.741*d,ice)
@@ -33,11 +91,11 @@ function reef({put,box,ball,figure,logo,label,art}){
     }
     ball(x-.186*d,y+.124*d,v+.284*d,.102*d,paper)
   }
-  jelly(-5.274,4.167,.772,.869,pink)
-  jelly(-4.632,3.434,1.104,.743,lilac)
-  jelly(-5.34,2.734,.796,.644,aqua)
-  for(const [x,y,d] of [[-4.67,4.054,.103],[-4.53,4.282,.159],[-5.238,3.318,.193],
-    [.663,3.584,.127],[.773,3.894,.197],[.985,4.211,.096],[5.389,4.306,.225],[5.623,4.531,.083]]){
+  ballet(api,-4.952)
+  jelly(-5.36,4.116,.686,.627,pink)
+  jelly(-4.493,3.906,.718,.482,lilac)
+  for(const [x,y,d] of [[-4.007,3.021,.098],[-3.941,3.202,.148],[-2.612,2.957,.207],
+    [.278,3.175,.127],[.543,3.358,.197],[.785,3.234,.096],[4.697,4.306,.144],[4.814,4.478,.083]]){
     disc(x,y,.392,d,ice)
     disc(x+.057*d,y-.074*d,.451,d*.72,sea)
   }
@@ -51,9 +109,9 @@ function reef({put,box,ball,figure,logo,label,art}){
       ball(u,v+.182*s,.821,.13*s,gold)
     }
   }
-  fan(-3.312,1.694,.947,red)
-  fan(-.297,1.694,.764,pink)
-  fan(.475,1.697,.838,aqua)
+  fan(-3.986,1.702,.714,coral)
+  fan(-.984,1.694,.504,pink)
+  fan(.612,1.697,.562,aqua)
   for(let j=0;j<14;j++){
     const x=-3.856+j*.366
     put('bulb',x,1.746+.066*Math.cos(j*1.43),1.153,.52,.302,.53,j%3?sea:lilac)
@@ -61,6 +119,16 @@ function reef({put,box,ball,figure,logo,label,art}){
   put('rod',-1.803,1.761,.88,1.683,.081,1.37,ink)
   put('rod',-1.803,1.82,.88,1.655,.052,1.357,ice)
   figure(guard,-1.803,1.846,.88,1.446,.076)
+  treasure(api,-3.324)
+  // A walking tide pool at the other end of the reef. The coral doll
+  // blows a trail of bubbles up to Wrack's suspended wave crest.
+  put('rod',-.203,1.834,.983,1.293,.138,1.002,blue)
+  figure('brack',-.233,1.909,1.059,1.169,-.143)
+  put('bead',.655,2.007,1.062,.557,.552,.52,lilac)
+  put('rod',.656,2.228,1.072,.521,.079,.513,ice)
+  figure('polyp',.687,2.273,1.131,.761,-.292)
+  put('rod',1.003,4.561,.915,.022,.251,.022,ice)
+  figure('wrack',1.003,3.525,.915,.976,-.214)
 
   // The gold bathyscaphe is shown in section. Its captain looks through
   // a riveted cutaway into the aisle, just above the take-home versions.
@@ -85,9 +153,22 @@ function reef({put,box,ball,figure,logo,label,art}){
     const a=i*Math.PI/6
     ball(cap+1.03*Math.sin(a),3.047+1.03*Math.cos(a),.585,.085,paper)
   }
-  put('rod',cap,2.085,.84,1.984,.287,1.45,ink)
-  put('rod',cap,2.191,.84,2.056,.052,1.457,gold)
-  figure(diver,cap-.067,2.229,1.074,1.676,-.05)
+  put('rod',cap-.151,2.085,.84,1.984,.287,1.45,ink)
+  put('rod',cap-.151,2.191,.84,2.056,.052,1.457,gold)
+  figure(diver,cap-.278,2.229,1.074,1.594,-.05)
+  // The two crew cabins rise above the gold hull. Their brass frames
+  // are smaller versions of Patinaut's cutaway, with the same rivets.
+  for(const [id,x,y,a] of [['old_fathom',2.021,3.791,-.32],['captain_brine_maw',5.287,3.973,-.566]]){
+    for(const [z,d,c] of [[.51,1.065,ink],[.578,.991,gold],[.646,.858,sea]])disc(x,y,z,d,c)
+    for(let j=0;j<8;j++){
+      const t=j*Math.PI/4
+      ball(x+.466*cos(t),y+.466*sin(t),.621,.048,paper)
+    }
+    const u=x-.061*(x+.38)
+    put('rod',u,y-.523,.971,.743,.089,.681,ink)
+    put('rod',u,y-.483,.971,.749,.034,.695,gold)
+    figure(id,u,y-.464,1.021,.779,a)
+  }
 
   // Cream cartons with illustrated fronts, then open window editions on
   // the second shelf. Each release has a different colour under the foil.
@@ -104,27 +185,43 @@ function reef({put,box,ball,figure,logo,label,art}){
     for(let i=0;i<ids.length;i+=2)box(x+(i+.5-ids.length/2)*pitch,y-.044,1.587,.146,.061,.023,paper)
   }
   function windowSet(x,y,w,h,model){
-    const sub=model===diver,c=sub?gold:aqua
-    box(x,y+h/2,.829,w,h,.072,sea)
-    for(const k of [-1,1])box(x+k*(w/2-.031),y+h/2,1.16,.061,h,.715,paper)
-    box(x,y+.056,1.16,w,.112,.719,c)
-    box(x,y+h-.081,1.16,w,.162,.719,paper)
-    tag(sub?'PATINAUT':'PORTHOLE GOLEM',x,y+.059,1.531,w-.047,.092,ink,c)
-    logo('abyss',x,y+h-.079,1.539,.527,.165)
-    figure(model,x,y+.113,1.174,h-.316,0)
+    const luminous=x < -4, sub=x>1
+    const trim=luminous?lilac:sub?gold:aqua
+    const z=1.493+.043*cos(x*3.057)
+    box(x,y+h/2,z-.65,w,h,.072,luminous?violet:sub?sea:blue)
+    disc(x,y+h/2,z-.564,h-.164,luminous?pink:sub?ice:aqua)
+    for(const k of [-1,1]){
+      box(x+k*(w/2-.028),y+h/2,z-.448,.053,h,.373,paper)
+      box(x+k*(w/2-.028),y+h/2,z-.255,.041,h-.04,.033,trim)
+    }
+    box(x,y+.05,z-.33,w,.1,.661,ink)
+    box(x,y+h-.063,z-.33,w,.126,.66,paper)
+    put('rod',x,y+.11,z-.218,w-.118,.022,.462,trim)
+    tag(model.replaceAll('_',' ').toUpperCase(),x,y+.052,z+.015,w-.049,.086,ink,paper)
+    logo('abyss',x,y+h-.062,z+.012,.483,.13)
+    const a=model==='aegis_maru'?.119:model==='jelly_ballerina'?.485:-(x+.38)*.127
+    figure(model,x,y+.123,z-.204,Math.min(h-.27,w-.137),a)
   }
   sets(-5.024,.222,1.613,.685,[6,6,6])
-  sets(-5.024,1.022,1.613,.691,[6,6,6])
+  box(-5.024,.969,.838,1.613,.106,1.472,deep)
+  windowSet(-5.425,1.022,.784,.691,'jelly_ballerina')
+  windowSet(-4.623,1.022,.784,.691,'chitinarch')
   sets(-1.618,.222,5.146,.582,[3,3,4,4,4,3])
-  sets(-3.377,.913,1.615,.654,[1,1])
-  sets(.122,.913,1.664,.654,[5,5])
-  box(-1.618,.804,.838,1.878,.024,1.472,deep)
-  for(const x of [-2.087,-1.15])windowSet(x,.816,.909,.744,guard)
+  sets(-3.781,.913,.807,.654,[1])
+  box(-1.201,.804,.838,4.347,.024,1.472,deep)
+  windowSet(-2.975,.816,.776,.744,'aegis_maru')
+  windowSet(-2.087,.816,.909,.744,guard)
+  windowSet(-1.15,.816,.909,.744,'brack')
+  windowSet(-.294,.816,.781,.744,'polyp')
+  windowSet(.532,.816,.815,.744,'wrack')
   sets(3.406,.222,4.847,.738,[4,4,2,2,2])
-  sets(1.691,1.075,1.406,.737,[5,5])
+  sets(1.339,1.075,.703,.737,[5])
   sets(5.348,1.075,.961,.737,[2])
-  box(3.655,.959,.838,2.425,.024,1.472,deep)
-  for(const x of [2.849,3.655,4.461])windowSet(x,.971,.778,.843,diver)
+  box(3.28,.959,.838,3.17,.024,1.472,deep)
+  windowSet(2.061,.971,.707,.843,'brine')
+  windowSet(2.849,.971,.778,.843,'old_fathom')
+  windowSet(3.655,.971,.778,.843,diver)
+  windowSet(4.461,.971,.778,.843,'captain_brine_maw')
   for(const [x,y,w,text] of [[-5.024,1.816,1.613,'LUMINOUS'],[-1.618,1.648,5.146,'CORAL HABITAT'],
     [3.406,1.897,4.847,'EXPLORATION SUBMARINE']]){
     box(x,y,.843,w,.16,1.475,ink)

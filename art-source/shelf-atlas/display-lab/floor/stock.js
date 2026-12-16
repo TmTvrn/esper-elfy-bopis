@@ -1,3 +1,4 @@
+import { rearShelf } from './rear-shelves.js'
 import { mineralCase } from './mineral-case.js'
 import { buildIslands } from './islands.js'
 import { buildWalls, walls } from './walls.js'
@@ -144,7 +145,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
     const n=+b.id, h=b.rear, kit=fixture(n,b.x,b.z,b.level,b.ry,b.title)
     const {box,run,base,pop,trim,type}=kit
     box(0,.12,-h-.04,6.09,2.68,.08,base)
-    if(!b.wall){
+    if(!b.wall&&!rearShelf(ctx,b)){
       const top=run(0,-b.back,5.98,pi,4,.56)
       box(0,top,-b.back+.12,6,.122,.14,base)
       box(0,top+.122,-b.back+.12,6,.043,.139,trim)

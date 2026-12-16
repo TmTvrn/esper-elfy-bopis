@@ -38,11 +38,31 @@ function kaleidoscope(group){
   }
   part(group,tile,0xfff2b4,0,0,.046,.19,.19,.12)
 }
+// A sun and a crescent share the same orbital plane. The two arms have
+// separate counterweights on a common hub, like a wind-up planetarium.
+function orrery(group){
+  const arm=new BoxGeometry(),disc=new CylinderGeometry(1,1,1,24).rotateX(Math.PI/2)
+  const gem=new OctahedronGeometry(1)
+  for(const [a,len,tint] of [[.56,.782,0xffbf46],[3.78,.57,0xe5ddff]]){
+    const s=Math.sin(a),c=Math.cos(a)
+    part(group,arm,tint,s*len*.42,c*len*.42,0,.057,len*1.19,.08).rotation.z=-a
+    part(group,disc,tint,s*len,c*len,.05,.125,.125,.084)
+    if(a>1)part(group,disc,0x2d1b67,s*len+.039,c*len+.04,.099,.103,.103,.031)
+    else for(let i=0;i<6;i++){
+      const b=tau*i/6
+      part(group,gem,0xffdc63,s*len+.171*Math.sin(b),c*len+.171*Math.cos(b),.051,.035,.06,.036).rotation.z=-b
+    }
+  }
+  part(group,disc,0x9a431b,0,0,.089,.197,.197,.1)
+  part(group,disc,0xfec045,0,0,.167,.154,.154,.057)
+  part(group,gem,0xf942a1,0,0,.194,.12,.12,.08)
+}
+
 export function addRotors(scene,accents,track){
   const moving=accents.filter(p=>p.rotor).map(({rotor,x,y,z,ry,radius,speed})=>{
     const group=new Group(),optic=rotor==='lens'
-    if(optic)kaleidoscope(group)
-    else paddleWheel(group)
+    const draw={lens:kaleidoscope,paddle:paddleWheel,orrery}[rotor]
+    draw(group)
     const material=optic?new MeshBasicMaterial({vertexColors:true}):new MeshLambertMaterial({vertexColors:true})
     const mesh=bake(group,material,true)
     mesh.position.set(x,y,z)

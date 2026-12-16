@@ -1,0 +1,30 @@
+// The walk around a gondola should reveal a different toy. The back
+// display slots into the same 68 cm recess as the stock it replaces.
+import {treasureGame,retroShow} from './quest-shelves.js'
+import {orchestra,robotShop} from './showtime-shelves.js'
+import {heroHall} from './hero-shelf.js'
+import {signalClub} from './signal-shelf.js'
+import {icebox} from './icebox-shelf.js'
+import {featureKit} from './feature-kit.js'
+import {starclock} from './starclock.js'
+
+export const rearDisplays=[
+  // Department, key, toy line, source scene, floor, camera X/Z, aim X/Z, builder
+  [44,'vaultgame','Vault Quest',47,2,14,42.79,14,38.66,treasureGame],
+  [33,'replay','Replay Royale',30,1,-25.36,6,-21.15,6,retroShow],
+  [17,'orchestraKits','Noise Parade • Orchestra Kits',3,0,-25.4,14.55,-22.02,14.55,orchestra],
+  [5,'robotShop','Robot Commander • Workshop',133,1,0,42.17,0,37.4,robotShop],
+  [35,'heroes','Hero Hall • Champions',79,1,24.97,6.44,20.75,6.4,heroHall],
+  [9,'signal','Signal Club',58,1,-26.82,35.1,-22.92,35.1,signalClub],
+  [30,'icebox','Icebox',10,0,-25.84,6.5,-21.5,6.5,icebox],
+  [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
+]
+export function rearShelf(ctx,bay){
+  const item=rearDisplays.find(([id])=>id===+bay.id)
+  if(!item)return false
+  const [dept,,name,,,,,,,build]=item
+  const offset=bay.rear+.087
+  const x=bay.x-Math.sin(bay.ry)*offset,z=bay.z-Math.cos(bay.ry)*offset
+  build(featureKit(ctx,{x,z,level:bay.level,ry:bay.ry+Math.PI,dept,name,width:6}))
+  return true
+}

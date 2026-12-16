@@ -1,5 +1,6 @@
 // A camera stop also has to be a walkable place. The same views power the
 // screenshot links, Explore's G shortcut and the collision test.
+import { rearDisplays } from './rear-shelves.js'
 import { STEP } from './levels.js'
 import { walls } from './walls.js'
 import { exhibits } from './islands.js'
@@ -40,6 +41,7 @@ export const tour=[
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
   ['minerals','Deep Glow • Mineral Case',2,0,-25.86,37.15,-29.35,37.29,1.94],
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
+  ...rearDisplays.map(([,key,name,ref,l,x,z,X,Z])=>[key,name,ref,l,x,z,X,Z,1.43]),
   ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),

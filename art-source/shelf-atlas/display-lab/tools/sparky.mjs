@@ -12,7 +12,12 @@ const tubes = new URL('tools/art/kit3d/band_glow.mjs', base).href
 const gallery=name=>new URL('tools/art/gallery/'+name+'_draw.mjs', base).href
 const probes=new Map([
   ...legacyProbes(base,gallery),
-  [scene,['const normalAt =','pieces.push({...ctx, RAMPS, RANGE, level, gloss, paintNormal, paintGn, fixedTone, GL, ghosts});']],
+  [scene,source=>{
+    const mesh='const normalAt =',wire='for (let k = 0; k < S2.length - 1; k++)'
+    if(!source.includes(mesh)||!source.includes(wire))throw Error('Sparky scene hooks changed')
+    return source.replace(mesh,'pieces.push({...ctx,RAMPS,RANGE,level,gloss,paintNormal,paintGn,fixedTone,GL,ghosts});'+mesh)
+      .replace(wire,'pieces.push({wire:pts.map(to),rmp,tn,RAMPS});'+wire)
+  }],
   [tubes,['return S.mesh({','pieces.push({R:pos.map(place), rest, M:{faces}, flip, face, pixel, RAMPS:ramps});']],
   [gallery('maw_chest'),['return S.mesh({','pieces.push({R:pos.map(p=>after(rotY(p,yaw))),rest,M:{faces},paint,toneOf,RAMPS});']],
   [gallery('gem_grinner'),['return { mesh: S.mesh, frame };',
@@ -42,7 +47,8 @@ const [seam,doors,maw,gem,harp,raver,galaxy]=[
 const bands=bySource.get(new URL('tools/art/kit3d/band.mjs',base).href)
 
 // Undo the Gallery camera offsets in each model's own angle units.
-const front = {brazier_knight_3d:1.14,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
+const front = {brazier_knight_3d:1.14,icebox_cubey_3d:.21,icebox_papa_3d:.235,
+  icebox_gran_3d:.15,snowglobe_oracle_3d:.42,flesh_cabinet:-.45379,jellykeep:-.3, orbitot:-32, windup_envoy:-35, twitchbit:-.42, twinsprout:15, chalkfiend:-22,
   scoreblaze:-25, globbo_prime:-22, voltkin:-28, patinaut:-28, keybrat:-24, lanterngrin:-.55,
   pipkin_wisp:-.32, goggle_strider:-.57, porthole_golem:-.52, sporelight_drifter:-.34,
   stumbleshanks:-26, snickerling:-.26, potbloom:-26, garden_sentry:28, thunderbud:-29,
@@ -62,6 +68,7 @@ const dense=new Set(['mitt_bolide','orbit_raver','frost_puff','thunderbud','kett
 // Split just the printed faces along their longest edge, joining neighbours
 // back into the original triangle whenever both return the same ink.
 const printSizes={
+  icebox_gran_3d:{17:.4},icebox_papa_3d:{27:.44,29:.44},
   brazier_knight_3d:{0:3,12:1.6,22:1.7,30:.85},
   jellykeep:{0:1.5,1:1.5,25:1.6}, twinsprout:{85:1,110:1}, boggleflop:{3:3,5:2,6:2},
   gloaming_daub:{0:1}, rollergeist:{0:1.5,2:1.2,5:1.2}, globbo_prime:{0:1.5,23:1.5,26:1.5},
@@ -300,13 +307,17 @@ function gauge({T,RAMPS},needle,out){
 
 // The source composites these effects onto its sprites. Follow the same
 // attachment points with thin moulded rods and translucent-looking beads.
-function ornaments(out){
+function ornaments(out,wires){
   const ice=[142,226,255], white=[255,249,227], pink=[255,62,211]
   function add(M,c,at=[0,0,0]){
     const R=M.P.map(p=>p.map((v,i)=>v+at[i]))
     const mid=[0,1,2].map(i=>R.reduce((s,p)=>s+p[i],0)/R.length)
     cast({M,R,rest:M.P,N:M.N,T:{dir:v=>v},mid,mo:{},paint:()=>[0],
       RANGE:[[0,1]],RAMPS:[[c.map(x=>.73*x),c]],level:n=>n[1]-.5*n[0]+n[2]>0 ? .95 : .1},out)
+  }
+  for(const {wire,rmp,tn,RAMPS} of wires){
+    const color=RAMPS[rmp][typeof tn==='function'?tn(.5):tn]
+    if(wire.length>=2)add(tube(wire,()=>.27,5),color)
   }
   for(const [i,points] of raver.pieces.entries()){
     for(let k=0;k<3;k++)add(tube([points[k],points[(k+1)%3]],()=>i ? .78 : 1.28,4),i?[255,158,243]:pink)
@@ -338,13 +349,15 @@ export async function sparky(name){
   const sequence=poses.idle??poses.stand??poses.turn??Object.values(poses).find(p=>p.frames?.length)
   if(!sequence)throw Error('No reference pose for '+name)
   const pose={...sequence.frames[0], yaw:front[name]??0}
+  if(name==='icebox_gran_3d')Object.assign(pose,{flare:.85,spin:0,shine:.58})
   if(name==='flesh_cabinet')Object.assign(pose,{open:.16,wide:.4})
   if(name==='seam_stalker')Object.assign(pose,{lit:5})
   if(name==='globbo_prime')Object.assign(pose,{lidR:.37,lidL:.27,look:[5,3]})
   const out={position:[],color:[],alpha:[]}
   try{
     LIVE.frame(pose)
-    for(const [i,part] of [...kit.pieces,...neon.pieces,...maw.pieces,...gem.pieces].entries()){
+    const wires=kit.pieces.filter(p=>p.wire)
+    for(const [i,part] of [...kit.pieces.filter(p=>!p.wire),...neon.pieces,...maw.pieces,...gem.pieces].entries()){
       part.boiler=name==='gauge_boiler'
       part.diver=name==='patinaut'
       part.cowl=(name==='sporelight_drifter'&&i<9)||(name==='brazier_knight_3d'&&i===0)
@@ -355,7 +368,8 @@ export async function sparky(name){
       if(part.boiler&&i===2)gauge(part,pose.needle,out)
     }
     legacyCast([seam,doors,bands],out,linear)
-    ornaments(out)
+    const wireToys=['icebox_gran_3d','snowglobe_oracle_3d','zip_zephyr_3d','ouroboros_engine_rail_3d']
+    ornaments(out,wireToys.includes(name)?wires:[])
   } finally {
     for(const feed of feeds)feed.pieces.length=0
   }

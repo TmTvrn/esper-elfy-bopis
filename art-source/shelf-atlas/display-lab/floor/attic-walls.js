@@ -21,19 +21,9 @@ function stock(api,ids,x,y,w,h,v,color) {
 
 // One tier of the cutaway is a miniature shop in its own right. The room
 // positions share an opening size, but the furniture varies in every room.
-function rooms({box,put,ball}) {
+function rooms({box,put,ball,figure}) {
   function disk(x,y,z,w,h,c) { put('rod',x,y,z,w,.059,h,c,half) }
   function spindle(x,y,z,d,h,c) { put('rod',x,y,z,d,h,d,c) }
-  function pendant(x,ceiling) {
-    spindle(x,ceiling-.136,.99,.027,.272,gold)
-    spindle(x,ceiling-.282,.99,.234,.081,gold)
-    for(const i of [-1,0,1]) {
-      const y=ceiling-.387+.078*Math.abs(i)
-      box(x+.129*i,y+.048,.99,.262,.027,.029,gold)
-      put('bulb',x+.245*i,y-.03,.99,.119,.203,.119,pearl)
-      put('gem',x+.245*i,y-.188,.99,.078,.148,.078,sky)
-    }
-  }
   function window(x,y,w) {
     for(const [z,t,c] of [[.214,.14,grape],[.278,.074,gold],[.323,0,glass]]) {
       box(x,y+.457,z,w+t,.845,.043,c)
@@ -73,7 +63,9 @@ function rooms({box,put,ball}) {
       const a=pi*j/7
       ball(x+.51*sin(a),y+1.188+.51*cos(a),.636,.077,pearl)
     }
-    for(const k of [-1,1]) box(x+.16*k,y+1.21,.664,.049,k>0?.407:.627,.02,ivory,0,0,-.53)
+    for(const k of [-1,1]) box(x+.295*k,y+1.207,.664,.032,.231,.02,ivory,0,0,-.53)
+    // The mirror's reflection has climbed out onto the vanity.
+    figure('mirrorwight',x,y+.666,.929,1.161,.136)
     box(x,y+.601,.737,1.639,.128,.662,ivory)
     for(const k of [-1,1]) {
       box(x+.592*k,y+.295,.745,.403,.566,.536,blush)
@@ -94,7 +86,7 @@ function rooms({box,put,ball}) {
   vanity(-2.24,low)
   window(0,low+.403,1.3)
   for(let j=0;j<11;j++) {
-    const x=-.804+.161*j, h=.163*(j+1)
+    const x=-.804+.161*j, h=.163*(j>=1&&j<=3?3:j+1)
     box(x,low+h/2,.704,.163,h,.878,grape)
     box(x,low+h,.704,.181,.04,.954,blush)
     box(x,low+h+.006,.704,.184,.049,.476,rose)
@@ -104,9 +96,21 @@ function rooms({box,put,ball}) {
     }
   }
   box(0,low+1.318,1.174,2.357,.067,.059,gold,0,0,.791)
-  dress(1.845,low,rose)
-  dress(2.683,low,teal)
-  pendant(2.247,high-.065)
+  // The visiting usher guards the landing with a tiny ticket lantern.
+  spindle(-.482,low+.575,.832,.482,.133,teal)
+  spindle(-.482,low+.645,.832,.486,.038,gold)
+  figure('hushkeeper',-.482,low+.666,.832,.849,.208)
+  for(const y of [2.566,2.832]) spindle(-.861,y,.673,.203,.062,gold)
+  put('bulb',-.861,2.7,.673,.17,.248,.167,pearl)
+  spindle(-.861,3.035,.673,.021,.389,gold)
+  dress(1.751,low,teal)
+  dais(2.624,low,.844,grape)
+  spindle(2.624,low+.176,.925,.048,.223,gold)
+  figure('lady_aloft',2.624,low+.262,.925,1.469,-.54)
+  for(let i=-2;i<=2;i++){
+    const x=2.582+.192*i
+    put('gem',x,low+1.817-.038*i*i,.568,.105,.193,.063,pearl,0,0,-i*.238)
+  }
 
   // Upper gallery. A canopied bed, a supper table and the costume rail.
   window(-2.24,high+.368,1.123)
@@ -121,25 +125,44 @@ function rooms({box,put,ball}) {
     ball(x,high+1.755,z,.149,pearl)
     put('spire',x,high+1.24,z,.239,.73,.214,blush,pi)
   }
-  pendant(0,high+1.994)
-  window(0,high+.337,1.134)
-  spindle(0,high+.335,.914,.127,.596,aubergine)
-  spindle(0,high+.671,.914,.99,.115,ivory)
-  spindle(0,high+.786,.914,.169,.17,teal)
-  for(const j of [-1,0,1]) put('gem',j*.088,high+.921-.048*Math.abs(j),.914,.132,.204,.117,rose,0,0,-.54*j)
-  for(const k of [-1,1]) {
-    box(.739*k,high+.423,.879,.418,.106,.537,rose)
-    box(.885*k,high+.689,.879,.09,.495,.51,aubergine)
-    for(const i of [-1,1]) box(.739*k,high+.208,.879+i*.206,.245,.408,.064,aubergine)
-    spindle(.33*k,high+.761,.919,.087,.103,gold)
+  figure('hypnia_lull',-2.236,high+.667,1.081,.884,.161)
+  for(let i=-2;i<=2;i++){
+    ball(-2.24+.271*i,high+1.648,1.526,.061,pearl)
+    put('gem',-2.24+.271*i,high+1.557,1.516,.082,.131,.06,gold)
   }
+
+  // Supper for the chair. The hanging ring of Chandelurk loops around
+  // a brass pin, with its six crystal drops above the tiny cake stand.
+  window(0,high+.337,1.134)
+  spindle(0,high+1.941,1.031,.197,.119,gold)
+  spindle(0,high+1.857,1.031,.041,.226,gold)
+  ball(0,high+1.798,1.031,.084,pearl)
+  figure('chandelurk',0,high+1.086,1.031,.854,-.1)
+  figure('settee_snarl',-.531,high+.006,.966,1.033,.346)
+  figure('valet_sine',.694,high+.006,.993,1.194,-.413)
+  const table=.156
+  spindle(table,high+.274,1.156,.065,.54,aubergine)
+  spindle(table,high+.042,1.156,.341,.073,gold)
+  spindle(table,high+.527,1.156,.595,.08,ivory)
+  spindle(table,high+.573,1.156,.541,.025,gold)
+  spindle(table,high+.598,1.156,.38,.038,teal)
+  for(let i=0;i<3;i++)
+    spindle(table,high+.648+i*.054,1.156,.274-i*.042,.061,i%2?rose:blush)
+  for(const i of [-1,0,1])ball(table+.08*i,high+.8-.031*Math.abs(i),1.156,.091,rose)
+
+  // Two of the capes on this rail peer out at the visitor.
   box(2.24,high+.91,.47,1.69,1.765,.488,aubergine)
   box(2.24,high+1.617,.901,1.669,.053,.058,gold)
-  for(let i=-2;i<=2;i++) {
-    const x=2.24+i*.297
-    spindle(x,high+1.515,.895,.033,.188,gold)
-    put('spire',x,high+.922,.911,.401,1.126,.433,[sky,rose,ivory,teal,blush][i+2],0,0,-.061)
-    put('gem',x,high+.657,1.044,.097,.235,.102,gold)
+  for(const i of [-1,0,1]) {
+    const x=2.28+i*.56
+    spindle(x,high+1.527,.921,.03,.224,gold)
+    if(i===0){
+      put('spire',x,high+.922,.962,.409,1.126,.433,blush,0,0,-.061)
+      put('gem',x,high+.657,1.131,.097,.235,.102,gold)
+    }else{
+      box(x,high+.896,.769,.506,1.241,.051,i<0?grape:teal)
+      figure(i<0?'huskwing':'sidelong',x,high+.342,1.056,1.132,i<0?-.161:-.723)
+    }
   }
   box(2.24,high+.164,.83,1.754,.31,.745,rose)
   for(let i=-1;i<=1;i++) ball(2.24+.546*i,high+.173,1.205,.088,gold)
@@ -171,6 +194,67 @@ function roadster({box,put,ball}) {
   }
 }
 
+// Costume samples in the tower windows. Thornwail grows from a little
+// rose hedge. The other end has a guest box from the nightlight range.
+function wardrobe({box,put,ball,figure,logo},x,side) {
+  const u=x-.443*side,night=side>0
+  const trim=night?ice:gold,base=night?glass:aubergine
+  box(x,4.027,1.161,2.203,.063,.072,gold)
+  for(let j=0;j<3;j++) {
+    const v=x+side*(.4+j*.299)
+    put('rod',v,3.93,1.162,.031,.192,.031,gold)
+    put('spire',v,3.334,1.145,.468,1.077,.545,[grape,sky,rose][j],0,0,-.113*side)
+    put('gem',v+.029,3.205,1.361,.098,.153,.09,gold)
+  }
+  box(u,3.369,.859,1.386,1.341,.116,base)
+  put('rod',u,3.393,.953,1.217,.042,1.187,night?grape:blush,half)
+  put('rod',u,3.383,.981,1.143,.036,1.106,night?sky:ivory,half)
+  for(const k of [-1,1]){
+    put('rod',u+k*.629,3.375,1.028,.055,1.292,.055,gold)
+    ball(u+k*.629,3.941,1.028,.092,trim)
+  }
+  put('rod',u,2.777,1.168,1.352,.169,.841,base)
+  put('rod',u,2.855,1.168,1.368,.031,.844,trim)
+  if(night){
+    for(const k of [-1,1])for(let i=0;i<4;i++){
+      put('gem',u+k*(.448+.069*cos(i*3)),3.056+i*.248,1.086,.094,.168,.084,ice)
+    }
+    figure('hushkeeper',u,2.875,1.279,1.028,-.481)
+    logo('afterlight',u,4.032,1.403,1.113,.334)
+  }else{
+    for(let i=-4;i<=4;i++){
+      const v=u+.146*i,h=2.907+.017*i*i
+      put('bead',v,h,1.172,.243,.34,.28,i%2?teal:moss)
+      if(i%2||!i)ball(v,h+.098,1.291,.109,rose)
+    }
+    figure('thornwail',u,2.892,1.334,1.107,.53)
+    logo('dollhouse',u,4.032,1.403,1.078,.319)
+  }
+}
+
+// Matching take-home dolls flank the roadster. Slim silhouettes get
+// tall windows, with the broader furniture on raised velvet pads.
+function manorSets({box,put,figure,label,logo},side) {
+  const cast=side<0?['hypnia_lull','mirrorwight','thornwail','settee_snarl','chandelurk']:
+    ['valet_sine','hushkeeper','lady_aloft','huskwing','sidelong']
+  const turns={mirrorwight:.11,lady_aloft:-.45,sidelong:-.612,thornwail:.287}
+  for(const [i,id] of cast.entries()){
+    const x=side*2.211+(i-2)*.457,z=1.509-.044*(i%2)
+    const wide=['thornwail','settee_snarl','chandelurk'].includes(id)
+    const base=i%2?aubergine:ink,c=i%2?blush:sky
+    box(x,.61,z-.46,.442,.831,.064,base)
+    put('bead',x,.626,z-.422,.393,.68,.044,c)
+    for(const k of [-1,1])box(x+k*.21,.613,z-.388,.015,.809,.052,gold)
+    box(x,.263,z-.22,.446,.151,.44,base)
+    box(x,.951,z-.22,.446,.147,.44,base)
+    const y=wide?.434:.364
+    put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
+    logo('dollhouse',x,.952,z+.017,.403,.117)
+    label(id.replaceAll('_',' ').toUpperCase(),x,.266,z+.017,0,.417,.109,base,ivory)
+    figure(id,x,y,z-.151,wide?.393:.492,turns[id]??-.127*x)
+  }
+}
+
 function dressingRoom(api) {
   const {box,ball,put,label}=api
   box(0,2.645,.08,11.98,5.29,.16,aubergine)
@@ -184,22 +268,16 @@ function dressingRoom(api) {
       box(x,y+.023,1.572,2.48,.052,.057,gold)
     }
     const sets=side<0?[
-      ['044-01','044-02','044-03','044-04','044-02','044-03'],
-      ['044-05','044-06','044-06'],
+      ['044-01','044-02','044-03','044-04','044-09','044-09'],
+      ['044-05','044-06','093-01'],
       ['036-04','036-05','036-06','036-07','036-08']
     ]:[
       ['044-12','044-13','044-13','044-12'],
-      ['044-10','044-11','044-10'],
+      ['044-10','044-11','093-01'],
       ['036-12','036-13','036-14','036-15','036-12']
     ]
     sets.forEach((row,i)=>stock(api,row,x,.232+i*.825,2.332,.655,1.478,c))
-    box(x,4.027,1.161,2.203,.063,.072,gold)
-    for(let j=-3;j<=3;j++) {
-      const u=x+j*.299
-      put('rod',u,3.93,1.162,.031,.192,.031,gold)
-      put('spire',u,3.334,1.145,.468,1.077,.545,[grape,sky,rose,ivory,teal,blush,grape][j+3],0,0,-.113)
-      put('gem',u+.029,3.205,1.361,.098,.153,.09,gold)
-    }
+    wardrobe(api,x,side)
     label(side<0?'STAR CAPES':'MOON MASKS',x,2.636,1.613,0,2.264,.348,base,ivory)
     // A two-tone masquerade crest floats between the turrets.
     for(const k of [-1,1]) {
@@ -218,8 +296,7 @@ function dressingRoom(api) {
   }
   box(0,.584,.469,6.814,1.115,.615,ink)
   box(0,.093,.817,6.812,.186,1.504,rose)
-  stock(api,['044-01','093-01','044-02','044-09','044-09'],-2.197,.203,2.175,.847,1.466,blush)
-  stock(api,['044-03','093-01','044-04','044-09','044-09'],2.197,.203,2.175,.847,1.466,blush)
+  for(const side of [-1,1])manorSets(api,side)
   roadster(api)
   for(const [i,x] of [-2.24,0,2.24].entries()) {
     for(const [row,y] of [1.166,3.332].entries()) {

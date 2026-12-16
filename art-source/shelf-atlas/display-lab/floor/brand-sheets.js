@@ -18,4 +18,6 @@ export const sheets = [
   [87,{cabinet:[50,498],metal:[498,836],grins:[866,1242]}],
   [88,{relay:[80,424],forge:[424,842],afterlight:[848,1240]}],
   [89,{charms:[0,424],thimble:[424,842],choir:[842,1254]}],
+  [90,{vaultgame:[28,410],replay:[410,856],starclock:[864,1236]}],
+  [79,{heroes:[20,466],icebox:[466,890],signal:[890,1296]}],
 ]

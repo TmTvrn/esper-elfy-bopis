@@ -1,6 +1,7 @@
 // Atlas references are scenes, not the isolated sculpture sheets. Aim from
 // the approaching aisle so that the relationship to the stock is visible.
 import { featureKit } from './feature-kit.js'
+import { islandCasts } from './island-casts.js'
 import { STEP } from './levels.js'
 
 const pi=Math.PI,half=pi/2
@@ -115,7 +116,9 @@ export function buildIslands(ctx,exhibits){
       box(u,h,v,w+.09,H+.087,.101,gold)
       for(const k of [-1,1])label(text,u,h,v+k*.058,k<0?pi:0,w,H,color,fg)
     }
-    e.build({...kit,rack,bead,disk,hero,banner})
+    const scene={...kit,rack,bead,disk,hero,banner}
+    e.build(scene)
+    islandCasts[name]?.(scene)
     ctx.stations.push({x,y,z,r:1.6,level})
   }
   return poses

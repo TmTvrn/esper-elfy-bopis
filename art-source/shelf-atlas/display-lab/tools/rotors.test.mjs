@@ -11,17 +11,17 @@ const { Scene }=await import('three')
 const { addRotors }=await import('../floor/rotors.js')
 hook.deregister()
 
-test('Splashworks and Prism Play each use one tracked draw at a fixed axle',()=>{
+test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,m=>tracked.push({mesh:m,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','paddle'])
-  assert.equal(tracked.length,2)
-  assert.equal(scene.children.length,2)
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','orrery','paddle'])
+  assert.equal(tracked.length,3)
+  assert.equal(scene.children.length,3)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
     const {mesh,bounds}=tracked[i], key=rotor==='lens'?'prism':'splash'
     assert.equal(scene.children[i],mesh)
-    const {name}=walls.find(w=>w.key===key)
+    const name=rotor==='orrery'?'Puzzle Palace':walls.find(w=>w.key===key).name
     assert.ok(world.solids.some(b=>b.area===name && b.minX<=x && x<=b.maxX &&
       b.minY<=y && y<=b.maxY && b.minZ<=z && z<=b.maxZ),name)
     assert.ok(mesh.isMesh && mesh.material.isMaterial && !mesh.children.length)
