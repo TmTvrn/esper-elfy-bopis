@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/tideglass/tideglass-mark-live.svg",
+  "output_size": [
+    665.79,
+    148.14
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "variant": "mark: first 1 line(s), no arc, pill badge"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 300,
+      "italic": false,
+      "file": "InterDisplay-Light.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Tideglass"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/tideglass.json",
+  "spec_sha256": "8eb7912c78d5df5ccbba6f1506acd70d4e707ec2b87fd558a4f6f13c689358f0",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "c8c25664f91d590a2345d6b4d1237a8113b6bc116a41c2185ad7162914d72940",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Tideglass · sparkling water",
+  "board": "The snack market",
+  "prompt": "retail/flowstate-tideglass.txt",
+  "notes": null
+}

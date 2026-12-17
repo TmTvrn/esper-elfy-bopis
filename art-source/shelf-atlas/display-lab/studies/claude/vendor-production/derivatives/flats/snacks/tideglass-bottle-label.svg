@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="242.20mm" height="121.14mm" viewBox="-15.00 -15.00 242.20 121.14">
+<title>Tideglass sparkling water · bottle wrap label · real mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="242.20" height="121.14" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="215.20,73.00 -3.00,73.00 -3.00,-3.00 215.20,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="25.53" height="70.00" style="fill:#f3ead7;stroke:none"/><text x="12.76" y="35.00" transform="rotate(0 12.76 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:3.06px;fill:#6b5a43">BACK</text><text x="12.76" y="37.76" transform="rotate(0 12.76 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.23px;fill:#8c7a60">25.5 × 70.0</text></g>
+  <g id="art-left"><rect x="25.53" y="0.00" width="51.05" height="70.00" style="fill:#f3ead7;stroke:none"/><text x="51.05" y="35.00" transform="rotate(0 51.05 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:6.13px;fill:#6b5a43">LEFT</text><text x="51.05" y="40.51" transform="rotate(0 51.05 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.45px;fill:#8c7a60">51.1 × 70.0</text></g>
+  <g id="art-front"><rect x="76.58" y="0.00" width="51.05" height="70.00" style="fill:#f3ead7;stroke:none"/><text x="102.10" y="35.00" transform="rotate(0 102.10 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:6.13px;fill:#6b5a43">FRONT</text><text x="102.10" y="40.51" transform="rotate(0 102.10 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.45px;fill:#8c7a60">51.1 × 70.0</text></g>
+  <g id="art-right"><rect x="127.63" y="0.00" width="51.05" height="70.00" style="fill:#f3ead7;stroke:none"/><text x="153.15" y="35.00" transform="rotate(0 153.15 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:6.13px;fill:#6b5a43">RIGHT</text><text x="153.15" y="40.51" transform="rotate(0 153.15 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.45px;fill:#8c7a60">51.1 × 70.0</text></g>
+  <g id="art-back_b"><rect x="178.68" y="0.00" width="25.53" height="70.00" style="fill:#f3ead7;stroke:none"/><text x="191.44" y="35.00" transform="rotate(0 191.44 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:3.06px;fill:#6b5a43">BACK</text><text x="191.44" y="37.76" transform="rotate(0 191.44 35.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.23px;fill:#8c7a60">25.5 × 70.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="3.00" y="3.00" width="19.53" height="64.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="28.53" y="3.00" width="45.05" height="64.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="79.58" y="3.00" width="45.05" height="64.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="130.63" y="3.00" width="45.05" height="64.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="181.68" y="3.00" width="19.53" height="64.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="204.20,0.00 212.20,0.00 212.20,70.00 204.20,70.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M212.20,70.00 L0.00,70.00 L0.00,0.00 L212.20,0.00 L212.20,70.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="25.53,0.00 25.53,70.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="76.58,0.00 76.58,70.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="127.63,0.00 127.63,70.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="178.68,0.00 178.68,70.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="0.00,40.00 204.20,40.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <text x="2.00" y="8.00" style="font-family:sans-serif;font-size:3px;fill:#4b2c69">wave datum 40 from top (same on all three bottles)</text>
+  <polyline points="0.00,40.00 3.19,41.37 6.38,42.68 9.57,43.89 12.76,44.95 15.95,45.82 19.14,46.47 22.33,46.87 25.53,47.00 28.72,46.87 31.91,46.47 35.10,45.82 38.29,44.95 41.48,43.89 44.67,42.68 47.86,41.37 51.05,40.00 54.24,38.63 57.43,37.32 60.62,36.11 63.81,35.05 67.00,34.18 70.19,33.53 73.39,33.13 76.58,33.00 79.77,33.13 82.96,33.53 86.15,34.18 89.34,35.05 92.53,36.11 95.72,37.32 98.91,38.63 102.10,40.00 105.29,41.37 108.48,42.68 111.67,43.89 114.86,44.95 118.06,45.82 121.25,46.47 124.44,46.87 127.63,47.00 130.82,46.87 134.01,46.47 137.20,45.82 140.39,44.95 143.58,43.89 146.77,42.68 149.96,41.37 153.15,40.00 156.34,38.63 159.53,37.32 162.72,36.11 165.92,35.05 169.11,34.18 172.30,33.53 175.49,33.13 178.68,33.00 181.87,33.13 185.06,33.53 188.25,34.18 191.44,35.05 194.63,36.11 197.82,37.32 201.01,38.63 204.20,40.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="93.71" style="font-family:sans-serif;font-size:3.37px;fill:#333">Tideglass sparkling water · bottle wrap label · real mm</text>
+  <text x="-11.00" y="97.92" style="font-family:sans-serif;font-size:3.37px;fill:#333">circumference=204.2 H=70.0 dia=65.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="102.14" style="font-family:sans-serif;font-size:3.37px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 3 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

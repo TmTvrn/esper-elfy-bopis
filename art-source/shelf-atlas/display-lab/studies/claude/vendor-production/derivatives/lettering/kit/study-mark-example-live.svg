@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" width="380" height="64">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-line-1-layers"><use xlink:href="#study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-line-2-layers"><use xlink:href="#study-mark-line-2" fill="#c02c46"/></g>
+</svg>

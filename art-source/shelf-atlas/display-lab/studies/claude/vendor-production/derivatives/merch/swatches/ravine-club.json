@@ -1,0 +1,93 @@
+{
+  "brand": "Ravine Club",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "9c2f0f34a9b5afbf248dcbe2dae5241192319b92c80aff777ca001b1a69a45d0",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/ravine-club.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#F9EBC7",
+      "name": "pale amber",
+      "share": 0.065,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 526,
+      "y": 791,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#F47626",
+      "name": "bright orange",
+      "share": 0.173,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 728,
+      "y": 592,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#9D9537",
+      "name": "olive",
+      "share": 0.1,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 955,
+      "y": 775,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#A33812",
+      "name": "copper",
+      "share": 0.07,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 188,
+      "y": 545,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#6C6D21",
+      "name": "deep olive",
+      "share": 0.072,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 482,
+      "y": 830,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#192020",
+      "name": "near black",
+      "share": 0.339,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png",
+      "x": 1009,
+      "y": 751,
+      "sample": "5x5 median"
+    }
+  ]
+}

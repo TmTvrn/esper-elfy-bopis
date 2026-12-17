@@ -1,0 +1,32 @@
+{
+  "name": "solarchew",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 7,
+    "reference": "solarchew/solarchew-pack.png",
+    "prompt": "retail/solarchew-kiosk.txt",
+    "proposed_use": "Solarchew",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#ff5fa2"
+  },
+  "lines": [
+    {
+      "text": "Solarchew",
+      "arc": 520,
+      "outline": {
+        "color": "#5b1430",
+        "width": 6
+      },
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 108,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#ffd23a",
+      "round": 9
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/bloom-tonic/bloom-tonic-outlined.svg",
+  "output_size": [
+    394.84,
+    394.84
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": true,
+      "file": "Caladea-Italic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Bloom",
+    "TONIC"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/bloom-tonic.json",
+  "spec_sha256": "fa8bc57a1d48b1260e7c0758d793abbdfc05b0449d5a9d906d667bde9ed850bd",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloom-tonic/bloom-tonic-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "201261f65add40663cee82f813e192d9c16eab2314250c7ccc5077c31b8715f7",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Bloom Tonic",
+  "board": "The tasting counter",
+  "prompt": "retail/bloom-tonic-kiosk.txt",
+  "notes": "Elegant serif for the tonic; the name is set over two lines. Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+}

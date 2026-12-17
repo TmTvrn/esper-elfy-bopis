@@ -1,0 +1,51 @@
+{
+  "kind": "vectorize.py test trace",
+  "status": "practice",
+  "case": "name kept on its BOPIS board (no rename); early generated mockup from Brand Exploration, traced only to test the tool, not a mark proposal",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fireroot/fireroot-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "2974559805ac14f60419cc37bbb2ae63127784951ba540951ca659d8ad81c8f9",
+    "pixels": "1280\u00d7896"
+  },
+  "crop_xywh": [
+    580,
+    395,
+    100,
+    105
+  ],
+  "output_viewbox": [
+    488,
+    512
+  ],
+  "tool": {
+    "script": "tools/vectorize.py",
+    "params": {
+      "colors": 2,
+      "simplify": 4.0,
+      "mode": "spline",
+      "max_size": 1024,
+      "min_size": 512,
+      "transparent": false
+    }
+  },
+  "result": {
+    "paths": 15,
+    "colors": 2,
+    "bytes": 7079,
+    "palette": [
+      {
+        "layer": 1,
+        "hex": "#9a7c5e",
+        "pixels": 195817
+      },
+      {
+        "layer": 2,
+        "hex": "#1d1813",
+        "pixels": 54039
+      }
+    ]
+  },
+  "output": "fireroot-emblem.svg",
+  "preview": "fireroot-emblem-preview.png"
+}

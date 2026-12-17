@@ -1,0 +1,65 @@
+{
+  "name": "three-aces-logo-spades",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, white",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-spades.png",
+    "commit": "561376e35db3a952e2ba42e403fb8c75ae6a03d1",
+    "sha256": "f4c1672b81fda92e8933adea6cfee83aea7e73c5149bca663f36e3d7ade9bb2d",
+    "width": 1144,
+    "height": 1237
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/three-aces-logo-spades.png",
+    "width": 1117,
+    "height": 1232,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16"
+    ]
+  },
+  "report": {
+    "bbox": [
+      31,
+      23,
+      1085,
+      1200
+    ],
+    "background": {
+      "rgb": [
+        252,
+        254,
+        255
+      ],
+      "noise_p90": 0.83,
+      "ring_px": 17,
+      "ring_outlier_fraction": 0.001
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 84,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 69.62,
+    "fringe_score": 116.49,
+    "halo_ratio": 0.188,
+    "soft_edge_ratio": 1.77,
+    "touches_border": false,
+    "confidence": 0.912
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

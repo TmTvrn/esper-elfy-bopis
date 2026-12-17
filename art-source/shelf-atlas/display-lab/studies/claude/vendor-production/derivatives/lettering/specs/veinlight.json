@@ -1,0 +1,32 @@
+{
+  "name": "veinlight",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 5,
+    "reference": "sweet-mycelia/sweet-mycelia-pack.png",
+    "prompt": "retail/sweet-mycelia-kiosk.txt",
+    "proposed_use": "Veinlight",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "shield",
+    "fill": "#3a2418",
+    "stroke": "#dcae4a",
+    "stroke_width": 4
+  },
+  "lines": [
+    {
+      "text": "Veinlight",
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 400,
+      "italic": false,
+      "size": 96,
+      "tracking": 0.2,
+      "case": "upper",
+      "fill": "#dcae4a"
+    }
+  ]
+}

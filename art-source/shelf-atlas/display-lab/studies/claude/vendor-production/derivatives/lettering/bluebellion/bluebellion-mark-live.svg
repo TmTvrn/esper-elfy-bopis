@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 612.37 158.75" width="612.37" height="158.75">
+<!-- bluebellion · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "bluebellion", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="bluebellion-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="100" font-weight="800" letter-spacing="1" x="306.18" y="109.75" text-anchor="middle" xml:space="preserve">Bluebellion</text>
+</defs>
+<rect id="badge" x="11" y="11" width="590.37" height="136.75" rx="68.38" fill="#cfe1f6" stroke="#2b2f86" stroke-width="4" stroke-linejoin="round"/>
+<g id="bluebellion-line-1-layers"><use xlink:href="#bluebellion-line-1" fill="#f5c938" transform="translate(4 5)" stroke="#f5c938" stroke-width="2" stroke-linejoin="round"/><use xlink:href="#bluebellion-line-1" fill="#2b2f86" stroke="#2b2f86" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>

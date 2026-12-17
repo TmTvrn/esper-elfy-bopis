@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 635.9 318" width="635.9" height="318">
+<!-- fireroot · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "fireroot", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 800, "italic": false, "file": "Inter-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="fireroot-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="100" font-weight="900" letter-spacing="3" x="317.95" y="116.75" text-anchor="middle" xml:space="preserve">FIREROOT</text>
+<text id="fireroot-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="42" font-weight="800" letter-spacing="5.88" x="317.95" y="173.27" text-anchor="middle" xml:space="preserve">PICKLES</text>
+</defs>
+<path id="badge" d="M27,9H608.9Q626.9,9 626.9,27V159C626.9,243 429.17,279 317.95,309C206.73,279 9,243 9,159V27Q9,9 27,9Z" fill="#c8a174" stroke="#f2621f" stroke-width="8" stroke-linejoin="round"/>
+<g id="fireroot-line-1-layers"><use xlink:href="#fireroot-line-1" fill="#1c1410" stroke="#1c1410" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#fireroot-line-1" fill="#f2621f"/></g>
+<g id="fireroot-line-2-layers"><use xlink:href="#fireroot-line-2" fill="#1c1410"/></g>
+</svg>

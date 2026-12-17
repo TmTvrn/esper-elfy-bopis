@@ -1,0 +1,123 @@
+{
+  "brand": "Dead Battery Society",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "7a5754f5f54d582628f217945207ed930eb511c4aff793ec448cb81f42dc53a6",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "c1aae95b4ef7e733a07827644d2ca0cbdabc8035f9056b694166d542d44474aa",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": [
+        900,
+        120,
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "c1aae95b4ef7e733a07827644d2ca0cbdabc8035f9056b694166d542d44474aa",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": [
+        0,
+        130,
+        220,
+        1024
+      ]
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/dead-battery-society.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#DA5D33",
+      "name": "orange",
+      "share": 0.131,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "x": 1365,
+      "y": 674,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#F7DE02",
+      "name": "bright amber",
+      "share": 0.042,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-logo.png",
+      "x": 634,
+      "y": 289,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#B23E78",
+      "name": "pink",
+      "share": 0.073,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "x": 1088,
+      "y": 945,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#869624",
+      "name": "chartreuse",
+      "share": 0.078,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "x": 1395,
+      "y": 539,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#4B2882",
+      "name": "indigo",
+      "share": 0.135,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "x": 53,
+      "y": 187,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0F1012",
+      "name": "near black",
+      "share": 0.363,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dead-battery-society/dead-battery-society-scene.png",
+      "x": 1223,
+      "y": 980,
+      "sample": "5x5 median"
+    }
+  ]
+}

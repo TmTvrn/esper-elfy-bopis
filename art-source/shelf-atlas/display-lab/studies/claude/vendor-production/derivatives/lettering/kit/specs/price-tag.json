@@ -1,0 +1,12 @@
+{
+  "name": "price-tag",
+  "source": {"proposed_use": "Hang or stick-on price tag for vendor packs", "files": ["art-source/shelf-atlas/display-lab/floor/game-shelf.js", "art-source/shelf-atlas/display-lab/lab/labels.js"],
+    "notes": "Uses the floor gold #ffbf48 and ink #211934 from game-shelf.js; dollar prices as on the floor tickets."},
+  "canvas": [300, 120],
+  "badge": {"shape": "tag", "fill": "#ffbf48", "stroke": "#211934", "stroke_width": 3, "rx": 10},
+  "lines": [
+    {"text": "${{PRICE}}", "font": "Inter Display", "weight": 900, "size": 60, "fit": 200, "fill": "#211934", "x": 186, "y": 74, "anchor": "middle"},
+    {"text": "{{UNIT}}", "font": "Inter", "weight": 600, "size": 19, "tracking": 0.12, "case": "upper", "fill": "#211934", "x": 186, "y": 100, "anchor": "middle"}
+  ],
+  "example": {"PRICE": "3.99", "UNIT": "each"}
+}

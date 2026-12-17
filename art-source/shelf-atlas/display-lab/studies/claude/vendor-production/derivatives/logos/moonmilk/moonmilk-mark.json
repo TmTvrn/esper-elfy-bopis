@@ -1,0 +1,80 @@
+{
+  "brand": "Moonmilk",
+  "slug": "moonmilk",
+  "board": "The snack market",
+  "proposed_use": "Moonmilk · night shakes",
+  "status": "practice",
+  "case": "name kept (Moonmilk Studio -> Moonmilk); reference is an early generated mockup, so the emblem is a simplified reconstruction, not a faithful trace",
+  "cue_preserved": "Rose pitcher on a navy night disc pours a cream stream that lands on a crescent; fine stars.",
+  "references": [
+    {
+      "id": "moonmilk/moonmilk-pour.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-pour.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "fe8f57e8f555c44ea3110b13cf7f99a4792bedd771ef7580f20fcc3e243871f9",
+      "pixels": "1024×1024",
+      "used_for": "reconstruction"
+    },
+    {
+      "id": "moonmilk/moonmilk-collection.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-collection.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "1187fa0902b492c5607c7437e65ebdca84cac214ce71c7eebbea72d861629fbd",
+      "pixels": "1280×896",
+      "used_for": "reconstruction"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/moonmilk-night-shakes.txt",
+  "fonts": [
+    {
+      "name": "Caladea-Bold",
+      "file": "/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf",
+      "license": "SIL OFL 1.1 (Debian fonts-crosextra-caladea)",
+      "use": "wordmark \"MOONMILK\", outlined to paths, tracking 0.08 em"
+    }
+  ],
+  "palette": {
+    "navy": "#26294f",
+    "rose": "#c27a73",
+    "cream": "#f1e6d0",
+    "ink": "#26294f"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#f1e6d0",
+    "navy": "#363b72"
+  },
+  "mono_colour": "#26294f",
+  "files": {
+    "moonmilk-mark.svg": {
+      "bytes": 8523,
+      "viewBox": "0 0 1024 1024"
+    },
+    "moonmilk-mark-reverse.svg": {
+      "bytes": 8531,
+      "viewBox": "0 0 1024 1024"
+    },
+    "moonmilk-mark-mono.svg": {
+      "bytes": 6387,
+      "viewBox": "0 0 1024 1024"
+    },
+    "moonmilk-emblem.svg": {
+      "bytes": 5070,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "moonmilk-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

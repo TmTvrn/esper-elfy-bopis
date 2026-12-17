@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 570.33 570.33" width="570.33" height="570.33">
+<!-- sapstone · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sapstone", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": true, "file": "Caladea-Italic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<path id="sapstone-line-1-arc" d="M-147.62,521.13A480,480 0 0 1 717.95,521.13" fill="none"/>
+<text id="sapstone-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="100" font-weight="700" letter-spacing="6" text-anchor="middle" xml:space="preserve"><textPath xlink:href="#sapstone-line-1-arc" startOffset="50%">SAPSTONE</textPath></text>
+<text id="sapstone-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="54" font-weight="400" font-style="italic" letter-spacing="5.4" x="285.16" y="376.3" text-anchor="middle" xml:space="preserve">broth</text>
+</defs>
+<circle id="badge" cx="285.16" cy="285.16" r="278.16" fill="#ead8b6" stroke="#b5732a" stroke-width="6" stroke-linejoin="round"/>
+<g id="sapstone-line-1-layers"><use xlink:href="#sapstone-line-1" fill="#7a3f12"/></g>
+<g id="sapstone-line-2-layers"><use xlink:href="#sapstone-line-2" fill="#9a5a22"/></g>
+</svg>

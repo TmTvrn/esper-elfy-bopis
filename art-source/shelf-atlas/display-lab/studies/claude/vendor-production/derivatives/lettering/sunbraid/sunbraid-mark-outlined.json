@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/sunbraid/sunbraid-mark-outlined.svg",
+  "output_size": [
+    775.61,
+    155.53
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "variant": "mark: first 1 line(s), no arc, pill badge"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "SUNBRAID"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/sunbraid.json",
+  "spec_sha256": "c3f936e108a7cb9b0b3b90da526136c7bb8760f9427a5f4bff5395afee741cfc",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solthread/solthread-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "6120621a23e3b03b1b54f272482b475d712e37c9e41784ee7936ff2d4fc4d613",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Sunbraid · toasted twists",
+  "board": "The snack market",
+  "prompt": "retail/solthread-sunbraid.txt",
+  "notes": "Dashed badge stroke stands in for the rust stitching."
+}

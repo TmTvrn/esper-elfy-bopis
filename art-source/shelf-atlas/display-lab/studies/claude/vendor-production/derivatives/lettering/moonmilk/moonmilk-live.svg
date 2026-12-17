@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 673.28 673.28" width="673.28" height="673.28">
+<!-- moonmilk · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "moonmilk", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": true, "file": "Caladea-Italic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<path id="moonmilk-line-1-arc" d="M-77.98,569.54A430,430 0 0 1 751.25,569.54" fill="none"/>
+<text id="moonmilk-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="104" font-weight="700" letter-spacing="8.32" text-anchor="middle" xml:space="preserve"><textPath xlink:href="#moonmilk-line-1-arc" startOffset="50%">MOONMILK</textPath></text>
+<text id="moonmilk-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="52" font-weight="400" font-style="italic" letter-spacing="3.12" x="336.64" y="431.95" text-anchor="middle" xml:space="preserve">Night shakes</text>
+<text id="moonmilk-line-3" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="40" font-weight="400" font-style="italic" letter-spacing="2.4" x="336.64" y="476.63" text-anchor="middle" xml:space="preserve">Sky sleeve</text>
+</defs>
+<circle id="badge" cx="336.64" cy="336.64" r="330.14" fill="#1d2452" stroke="#eba3ae" stroke-width="5" stroke-linejoin="round"/>
+<g id="moonmilk-line-1-layers"><use xlink:href="#moonmilk-line-1" fill="#f6e6d6"/></g>
+<g id="moonmilk-line-2-layers"><use xlink:href="#moonmilk-line-2" fill="#eba3ae"/></g>
+<g id="moonmilk-line-3-layers"><use xlink:href="#moonmilk-line-3" fill="#eba3ae"/></g>
+</svg>

@@ -1,0 +1,72 @@
+{
+  "name": "flowstate-logo",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, white + photo strip",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "c8c25664f91d590a2345d6b4d1237a8113b6bc116a41c2185ad7162914d72940",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/flowstate-logo.png",
+    "width": 601,
+    "height": 460,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "180,100,660,500"
+    ]
+  },
+  "report": {
+    "bbox": [
+      220,
+      137,
+      569,
+      428
+    ],
+    "background": {
+      "rgb": [
+        240,
+        244,
+        245
+      ],
+      "noise_p90": 69.9,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.03
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        180,
+        100,
+        660,
+        500
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 5.57,
+    "fringe_score": 241.4,
+    "halo_ratio": 0.17,
+    "soft_edge_ratio": 1.6,
+    "touches_border": false,
+    "confidence": 0.535
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

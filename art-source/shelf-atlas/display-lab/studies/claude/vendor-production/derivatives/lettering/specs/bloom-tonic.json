@@ -1,0 +1,47 @@
+{
+  "name": "bloom-tonic",
+  "source": {
+    "board": "The tasting counter",
+    "order": 7,
+    "reference": "bloom-tonic/bloom-tonic-pack.png",
+    "prompt": "retail/bloom-tonic-kiosk.txt",
+    "proposed_use": "Bloom Tonic",
+    "notes": "Elegant serif for the tonic; the name is set over two lines. Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#0f3b40",
+    "stroke": "#c9d3d4",
+    "stroke_width": 3
+  },
+  "lines": [
+    {
+      "text": "Bloom",
+      "arc": 380,
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 400,
+      "italic": true,
+      "size": 116,
+      "tracking": 0.04,
+      "case": "as-is",
+      "fill": "#f4a3bd"
+    },
+    {
+      "text": "Tonic",
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 400,
+      "italic": false,
+      "size": 54,
+      "tracking": 0.42,
+      "case": "upper",
+      "fill": "#f6e9ee"
+    }
+  ],
+  "mark_lines": 2
+}

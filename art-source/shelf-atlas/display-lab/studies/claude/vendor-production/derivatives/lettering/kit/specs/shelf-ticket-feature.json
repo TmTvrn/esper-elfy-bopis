@@ -1,0 +1,10 @@
+{
+  "name": "shelf-ticket-feature",
+  "source": {"proposed_use": "Shelf ticket matching the floor label atlas", "files": ["art-source/shelf-atlas/display-lab/floor/game-shelf.js", "art-source/shelf-atlas/display-lab/lab/labels.js"],
+    "notes": "Floor tickets (lab/labels.js): solid rectangle, centred text, weight 600 system-ui, size = 0.72 x height, shrunk to 92 % of the width. game-shelf.js feature ticket: ivory #fff1cb on hot #ef3d46, name and price separated by two spaces, prices as $0.00. Inter SemiBold stands in for system-ui."},
+  "canvas": [480, 48],
+  "badge": {"shape": "rect", "fill": "#ef3d46", "bleed": true},
+  "lines": [{"text": "{{NAME}}  ${{PRICE}}", "font": "Inter", "fallback": ["system-ui"], "weight": 600, "size": 34.56,
+             "fit": 441.6, "case": "upper", "fill": "#fff1cb", "x": 240, "y": 36.6, "anchor": "middle"}],
+  "example": {"NAME": "Chromabyte", "PRICE": "3.99"}
+}

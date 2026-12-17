@@ -1,0 +1,46 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-template.svg",
+  "output_size": [
+    380,
+    64
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "template"
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false,
+      "file": "Inter-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter",
+      "weight": 700,
+      "italic": false,
+      "file": "Inter-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "placeholders": [
+    "STUDY"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/specs/study-mark.json",
+  "spec_sha256": "067aa24b7c14a8bc90fa7a004682eb670063c17ab670fa10ddb18fc5b9cb94fe",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/floor/shift-ticket.js",
+      "commit": "5bc9d633d67c60eaa090c1f24d98110021ab621a",
+      "sha256": "96147d3fc4c60a504a3031723b46e7219cc5717302fb8dfa59deafbd47376bd6",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Study mark for every practice derivative",
+  "board": null,
+  "prompt": null,
+  "notes": "Ruby #c02c46 from the floor palette (shift-ticket.js) on paper #fff2b9."
+}

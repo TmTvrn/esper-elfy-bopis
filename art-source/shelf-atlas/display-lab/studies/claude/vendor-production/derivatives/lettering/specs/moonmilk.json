@@ -1,0 +1,57 @@
+{
+  "name": "moonmilk",
+  "source": {
+    "board": "The snack market",
+    "order": 6,
+    "reference": "moonmilk/moonmilk-pour.png",
+    "prompt": "retail/moonmilk-night-shakes.txt",
+    "proposed_use": "Moonmilk · night shakes",
+    "reference_2": "moonmilk/moonmilk-collection.png",
+    "notes": "Both Proposed-use lines (night shakes, sky sleeve) share one roundel."
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#1d2452",
+    "stroke": "#eba3ae",
+    "stroke_width": 5
+  },
+  "lines": [
+    {
+      "text": "Moonmilk",
+      "arc": 430,
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 700,
+      "italic": false,
+      "size": 104,
+      "tracking": 0.08,
+      "case": "upper",
+      "fill": "#f6e6d6"
+    },
+    {
+      "text": "Night shakes",
+      "font": "Caladea",
+      "weight": 400,
+      "size": 52,
+      "tracking": 0.06,
+      "case": "as-is",
+      "fill": "#eba3ae",
+      "round": 0,
+      "italic": true
+    },
+    {
+      "text": "Sky sleeve",
+      "font": "Caladea",
+      "weight": 400,
+      "size": 40,
+      "tracking": 0.06,
+      "case": "as-is",
+      "fill": "#eba3ae",
+      "round": 0,
+      "italic": true,
+      "gap": 18
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 775.61 155.53" width="775.61" height="155.53">
+<!-- sunbraid · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "sunbraid", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="sunbraid-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="108" font-weight="800" letter-spacing="4.32" x="387.8" y="110.57" text-anchor="middle" xml:space="preserve">SUNBRAID</text>
+</defs>
+<path id="badge" d="M6,6H769.61L723.67,77.77L769.61,149.53H6L51.93,77.77Z" fill="#f6b47c" stroke="#9c3b1b" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 8" stroke-linecap="round"/>
+<g id="sunbraid-line-1-layers"><use xlink:href="#sunbraid-line-1" fill="#9c3b1b" stroke="#9c3b1b" stroke-width="9" stroke-linejoin="round"/></g>
+</svg>

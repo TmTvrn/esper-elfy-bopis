@@ -1,0 +1,61 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/moonmilk/moonmilk-outlined.svg",
+  "output_size": [
+    673.28,
+    673.28
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": true,
+      "file": "Caladea-Italic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "MOONMILK",
+    "Night shakes",
+    "Sky sleeve"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/moonmilk.json",
+  "spec_sha256": "86364be077bdeee191d51f806f160155b8dbe6929f03112745c625c87b3352a9",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-pour.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "fe8f57e8f555c44ea3110b13cf7f99a4792bedd771ef7580f20fcc3e243871f9",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-collection.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "1187fa0902b492c5607c7437e65ebdca84cac214ce71c7eebbea72d861629fbd",
+      "pixels": [
+        1280,
+        896
+      ]
+    }
+  ],
+  "proposed_use": "Moonmilk · night shakes",
+  "board": "The snack market",
+  "prompt": "retail/moonmilk-night-shakes.txt",
+  "notes": "Both Proposed-use lines (night shakes, sky sleeve) share one roundel."
+}

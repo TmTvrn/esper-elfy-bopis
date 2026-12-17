@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 714.72 214.71" width="714.72" height="214.71">
+<!-- veinlight · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "veinlight", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="veinlight-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="96" font-weight="400" letter-spacing="19.2" x="357.36" y="103.63" text-anchor="middle" xml:space="preserve">VEINLIGHT</text>
+</defs>
+<path id="badge" d="M18.16,6H696.56Q708.72,6 708.72,18.16V107.35C708.72,164.11 483.85,188.44 357.36,208.71C230.87,188.44 6,164.11 6,107.35V18.16Q6,6 18.16,6Z" fill="#3a2418" stroke="#dcae4a" stroke-width="4" stroke-linejoin="round"/>
+<g id="veinlight-line-1-layers"><use xlink:href="#veinlight-line-1" fill="#dcae4a"/></g>
+</svg>

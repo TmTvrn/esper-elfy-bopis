@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="180.00mm" height="593.25mm" viewBox="-15.00 -21.00 180.00 593.25">
+<title>Sunbraid toasted twists · stand-up pouch with carry loop · real mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-21.00" width="180.00" height="593.25" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,537.37 -3.00,536.15 -3.00,524.70 -1.83,524.00 -3.00,523.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 146.15,-3.00 147.37,-2.88 148.68,-2.48 149.90,-1.83 150.96,-0.96 151.83,0.10 152.48,1.32 152.88,2.63 153.00,3.85 153.00,15.30 151.83,16.00 153.00,16.70 153.00,523.30 151.83,524.00 153.00,524.70 153.00,536.15 152.88,537.37 152.48,538.68 151.83,539.90 150.96,540.96 149.90,541.83 148.68,542.48 147.37,542.88 146.15,543.00 3.85,543.00 2.63,542.88 1.32,542.48 0.10,541.83 -0.96,540.96 -1.83,539.90 -2.48,538.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.296625"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-front"><rect x="0.00" y="0.00" width="150.00" height="230.00" style="fill:#f3ead7;stroke:none"/><text x="75.00" y="115.00" transform="rotate(0 75.00 115.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:18.00px;fill:#6b5a43">FRONT</text><text x="75.00" y="131.20" transform="rotate(0 75.00 115.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:7.20px;fill:#8c7a60">150.0 × 230.0</text></g>
+  <g id="art-bottom"><rect x="0.00" y="230.00" width="150.00" height="80.00" style="fill:#f3ead7;stroke:none"/><text x="75.00" y="270.00" transform="rotate(0 75.00 270.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:9.60px;fill:#6b5a43">BOTTOM</text><text x="75.00" y="278.64" transform="rotate(0 75.00 270.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.84px;fill:#8c7a60">150.0 × 80.0</text></g>
+  <g id="art-back"><rect x="0.00" y="310.00" width="150.00" height="230.00" style="fill:#f3ead7;stroke:none"/><text x="75.00" y="425.00" transform="rotate(180 75.00 425.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:18.00px;fill:#6b5a43">BACK</text><text x="75.00" y="441.20" transform="rotate(180 75.00 425.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:7.20px;fill:#8c7a60">150.0 × 230.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="140.00" height="220.00" style="fill:none;stroke:#2e3192;stroke-width:0.35595;stroke-dasharray:1.77975 1.77975"/>
+  <rect x="5.00" y="235.00" width="140.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.35595;stroke-dasharray:1.77975 1.77975"/>
+  <rect x="5.00" y="315.00" width="140.00" height="220.00" style="fill:none;stroke:#2e3192;stroke-width:0.35595;stroke-dasharray:1.77975 1.77975"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 150.00,0.00 150.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="top_seal"/>
+  <polygon points="0.00,530.00 150.00,530.00 150.00,540.00 0.00,540.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="top_seal"/>
+  <polygon points="0.00,10.00 8.00,10.00 8.00,230.00 0.00,230.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="side_seal_left"/>
+  <polygon points="142.00,10.00 150.00,10.00 150.00,230.00 142.00,230.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="side_seal_right"/>
+  <polygon points="0.00,310.00 8.00,310.00 8.00,530.00 0.00,530.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="side_seal_left_back"/>
+  <polygon points="142.00,310.00 150.00,310.00 150.00,530.00 142.00,530.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="side_seal_right_back"/>
+  <polygon points="0.00,206.00 8.00,206.00 36.00,270.00 8.00,334.00 0.00,334.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="gusset_seal"/>
+  <polygon points="150.00,206.00 142.00,206.00 114.00,270.00 142.00,334.00 150.00,334.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.35595" data-name="gusset_seal"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,270.00 L150.00,270.00 M150.00,310.00 L0.00,310.00 M150.00,230.00 L0.00,230.00" style="fill:none;stroke:#00a651;stroke-width:0.59325;stroke-dasharray:4.746 2.373"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,536.78 L0.00,536.00 L0.00,526.40 L4.00,524.00 L0.00,521.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L146.00,0.00 L146.78,0.08 L147.53,0.30 L148.22,0.67 L148.83,1.17 L149.33,1.78 L149.70,2.47 L149.92,3.22 L150.00,4.00 L150.00,13.60 L146.00,16.00 L150.00,18.40 L150.00,521.60 L146.00,524.00 L150.00,526.40 L150.00,536.00 L149.92,536.78 L149.70,537.53 L149.33,538.22 L148.83,538.83 L148.22,539.33 L147.53,539.70 L146.78,539.92 L146.00,540.00 L4.00,540.00 L3.22,539.92 L2.47,539.70 L1.78,539.33 L1.17,538.83 L0.67,538.22 L0.30,537.53 L0.08,536.78" style="fill:none;stroke:#e4002b;stroke-width:0.59325"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="121.50,144.90 121.28,149.86 120.61,154.77 119.50,159.59 117.96,164.26 116.01,168.75 113.66,173.01 110.94,177.00 107.88,180.68 104.50,184.01 100.83,186.97 96.92,189.53 92.79,191.65 88.50,193.32 84.07,194.53 79.56,195.26 75.00,195.50 70.44,195.26 65.93,194.53 61.50,193.32 57.21,191.65 53.08,189.53 49.17,186.97 45.50,184.01 42.12,180.68 39.06,177.00 36.34,173.01 33.99,168.75 32.04,164.26 30.50,159.59 29.39,154.77 28.72,149.86 28.50,144.90 28.72,146.64 29.39,148.36 30.50,150.04 32.04,151.68 33.99,153.25 36.34,154.74 39.06,156.14 42.12,157.42 45.50,158.59 49.17,159.63 53.08,160.52 57.21,161.26 61.50,161.85 65.93,162.27 70.44,162.52 75.00,162.61 79.56,162.52 84.07,162.27 88.50,161.85 92.79,161.26 96.92,160.52 100.83,159.63 104.50,158.59 107.88,157.42 110.94,156.14 113.66,154.74 116.01,153.25 117.96,151.68 119.50,150.04 120.61,148.36 121.28,146.64" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:0.7119;stroke-dasharray:3 1.5" data-panel="front"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="49.00,24.00 48.86,25.04 48.46,26.00 47.83,26.83 47.00,27.46 46.04,27.86 45.00,28.00 43.96,27.86 43.00,27.46 42.17,26.83 41.54,26.00 41.14,25.04 41.00,24.00 41.14,22.96 41.54,22.00 42.17,21.17 43.00,20.54 43.96,20.14 45.00,20.00 46.04,20.14 47.00,20.54 47.83,21.17 48.46,22.00 48.86,22.96" style="fill:#ffffff;stroke:#92278f;stroke-width:0.7119" data-name="eyelet"/>
+  <polygon points="49.00,516.00 48.86,517.04 48.46,518.00 47.83,518.83 47.00,519.46 46.04,519.86 45.00,520.00 43.96,519.86 43.00,519.46 42.17,518.83 41.54,518.00 41.14,517.04 41.00,516.00 41.14,514.96 41.54,514.00 42.17,513.17 43.00,512.54 43.96,512.14 45.00,512.00 46.04,512.14 47.00,512.54 47.83,513.17 48.46,514.00 48.86,514.96" style="fill:#ffffff;stroke:#92278f;stroke-width:0.7119" data-name="eyelet_back"/>
+  <polygon points="109.00,24.00 108.86,25.04 108.46,26.00 107.83,26.83 107.00,27.46 106.04,27.86 105.00,28.00 103.96,27.86 103.00,27.46 102.17,26.83 101.54,26.00 101.14,25.04 101.00,24.00 101.14,22.96 101.54,22.00 102.17,21.17 103.00,20.54 103.96,20.14 105.00,20.00 106.04,20.14 107.00,20.54 107.83,21.17 108.46,22.00 108.86,22.96" style="fill:#ffffff;stroke:#92278f;stroke-width:0.7119" data-name="eyelet"/>
+  <polygon points="109.00,516.00 108.86,517.04 108.46,518.00 107.83,518.83 107.00,519.46 106.04,519.86 105.00,520.00 103.96,519.86 103.00,519.46 102.17,518.83 101.54,518.00 101.14,517.04 101.00,516.00 101.14,514.96 101.54,514.00 102.17,513.17 103.00,512.54 103.96,512.14 105.00,512.00 106.04,512.14 107.00,512.54 107.83,513.17 108.46,514.00 108.86,514.96" style="fill:#ffffff;stroke:#92278f;stroke-width:0.7119" data-name="eyelet_back"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 146.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.59325;stroke-dasharray:7.119 3.5595"/>
+  <text x="60.00" y="14.50" style="font-family:sans-serif;font-size:3.75px;fill:#4b2c69">tear line</text>
+  <polyline points="45.00,24.00 45.58,18.15 47.28,12.52 50.06,7.33 53.79,2.79 58.33,-0.94 63.52,-3.72 69.15,-5.42 75.00,-6.00 80.85,-5.42 86.48,-3.72 91.67,-0.94 96.21,2.79 99.94,7.33 102.72,12.52 104.42,18.15 105.00,24.00" style="fill:none;stroke:#4b2c69;stroke-width:0.59325;stroke-dasharray:7.119 3.5595"/>
+  <text x="33.00" y="-9.00" style="font-family:sans-serif;font-size:3.75px;fill:#4b2c69">braided carry loop (fitted after sealing)</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="562.06" style="font-family:sans-serif;font-size:2.48px;fill:#333">Sunbraid toasted twists · stand-up pouch with carry loop · real mm</text>
+  <text x="-11.00" y="565.15" style="font-family:sans-serif;font-size:2.48px;fill:#333">W=150.0 H=230.0 gusset=40.0 seal=8.0 top_seal=10.0 loop=True · mm</text>
+  <text x="-11.00" y="568.25" style="font-family:sans-serif;font-size:2.48px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

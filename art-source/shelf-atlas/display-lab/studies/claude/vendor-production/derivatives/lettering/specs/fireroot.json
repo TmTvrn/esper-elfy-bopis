@@ -1,0 +1,42 @@
+{
+  "name": "fireroot",
+  "source": {
+    "board": "The tasting counter",
+    "order": 3,
+    "reference": "fireroot/fireroot-pack.png",
+    "prompt": "retail/fireroot-kiosk.txt",
+    "proposed_use": "Fireroot pickles"
+  },
+  "badge": {
+    "shape": "shield",
+    "fill": "#c8a174",
+    "stroke": "#f2621f",
+    "stroke_width": 8
+  },
+  "lines": [
+    {
+      "text": "Fireroot",
+      "outline": {
+        "color": "#1c1410",
+        "width": 5
+      },
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 100,
+      "tracking": 0.03,
+      "case": "upper",
+      "fill": "#f2621f",
+      "round": 0
+    },
+    {
+      "text": "pickles",
+      "font": "Inter",
+      "weight": 800,
+      "size": 42,
+      "tracking": 0.14,
+      "case": "upper",
+      "fill": "#1c1410",
+      "round": 0
+    }
+  ]
+}

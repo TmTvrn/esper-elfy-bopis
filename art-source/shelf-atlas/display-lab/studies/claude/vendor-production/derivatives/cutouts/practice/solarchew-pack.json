@@ -1,0 +1,72 @@
+{
+  "name": "solarchew-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "pack, tabletop",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solarchew/solarchew-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "1187afb11a803190839e566ce77375a3875bbc63fa1bdf7bbfbf449a01c3edc2",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/solarchew-pack.png",
+    "width": 501,
+    "height": 722,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "480,110,510,740"
+    ]
+  },
+  "report": {
+    "bbox": [
+      503,
+      130,
+      469,
+      690
+    ],
+    "background": {
+      "rgb": [
+        219,
+        183,
+        166
+      ],
+      "noise_p90": 8.35,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.063
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        480,
+        110,
+        510,
+        740
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 28.38,
+    "fringe_score": 88.02,
+    "halo_ratio": 0.091,
+    "soft_edge_ratio": 1.82,
+    "touches_border": false,
+    "confidence": 0.684
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

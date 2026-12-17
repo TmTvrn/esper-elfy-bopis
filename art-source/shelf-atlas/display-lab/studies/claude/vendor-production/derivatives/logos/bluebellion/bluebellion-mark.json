@@ -1,0 +1,79 @@
+{
+  "brand": "Bluebellion",
+  "slug": "bluebellion",
+  "board": "The tasting counter",
+  "proposed_use": "Bluebellion flakes and spread",
+  "status": "practice",
+  "case": "name kept; references are early generated mockups, emblem rebuilt from the cue",
+  "cue_preserved": "Curling spoon mark shared by both jars; pale blue band, indigo, yellow seal star.",
+  "references": [
+    {
+      "id": "bluebellion/bluebellion-flakes.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-flakes.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "edb011e6295e7feb2131394e06c2c8aa827fe96103891ad2bfad3b387d77a4bd",
+      "pixels": "1280×896",
+      "used_for": "visual cue only"
+    },
+    {
+      "id": "bluebellion/bluebellion-spread.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-spread.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "d04af781d3ab1642d33d27cbf8456d80d39345b75137ece47e7d1aa843d0fac6",
+      "pixels": "1024×1024",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bluebellion-kiosk.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Bold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"BLUEBELLION\", outlined to paths, tracking 0.03 em"
+    }
+  ],
+  "palette": {
+    "pale": "#bfd9f2",
+    "indigo": "#2b2f7a",
+    "yellow": "#f5c842",
+    "ink": "#2b2f7a"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#dbe9f8"
+  },
+  "mono_colour": "#2b2f7a",
+  "files": {
+    "bluebellion-mark.svg": {
+      "bytes": 5538,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bluebellion-mark-reverse.svg": {
+      "bytes": 5546,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bluebellion-mark-mono.svg": {
+      "bytes": 3949,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bluebellion-emblem.svg": {
+      "bytes": 3467,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "bluebellion-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

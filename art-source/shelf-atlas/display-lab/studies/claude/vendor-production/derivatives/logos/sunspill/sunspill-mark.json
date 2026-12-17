@@ -1,0 +1,72 @@
+{
+  "brand": "Sunspill",
+  "slug": "sunspill",
+  "board": "The snack market",
+  "proposed_use": "Sunspill · popcorn drizzle",
+  "status": "practice",
+  "case": "renamed (SolGhee -> Sunspill); emblem rebuilt from the named cue only",
+  "cue_preserved": "Left package silhouette: upright drop, rounded apex, plump belly, short flat foot; small ivory egg sticker fully surrounded by yellow; fine orange sun with undulating rays.",
+  "references": [
+    {
+      "id": "solghee/solghee-drop.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solghee/solghee-drop.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "8ba8cb2e902fc57b6a931786c5f154c972007c02a596ffc2484de77ad1a16628",
+      "pixels": "1280×896",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solghee-sunspill.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Black",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"SUNSPILL\", outlined to paths, tracking 0.04 em"
+    }
+  ],
+  "palette": {
+    "yellow": "#f5c518",
+    "gloss": "#fbe17a",
+    "ivory": "#fbf3e1",
+    "orange": "#e8701a",
+    "ink": "#4a2a1c"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#fbf3e1"
+  },
+  "mono_colour": "#4a2a1c",
+  "files": {
+    "sunspill-mark.svg": {
+      "bytes": 5549,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunspill-mark-reverse.svg": {
+      "bytes": 5557,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunspill-mark-mono.svg": {
+      "bytes": 3694,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunspill-emblem.svg": {
+      "bytes": 3548,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "sunspill-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

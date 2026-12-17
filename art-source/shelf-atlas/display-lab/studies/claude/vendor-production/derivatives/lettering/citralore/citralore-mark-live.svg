@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 648.46 151.14" width="648.46" height="151.14">
+<!-- citralore · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "citralore", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": true, "file": "Caladea-BoldItalic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="citralore-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="112" font-weight="700" font-style="italic" letter-spacing="3.36" x="324.23" y="104.7" text-anchor="middle" xml:space="preserve">Citralore</text>
+</defs>
+<path id="badge" d="M4,4H644.46L598.66,75.57L644.46,147.14H4L49.81,75.57Z" fill="#16a3a5"/>
+<g id="citralore-line-1-layers"><use xlink:href="#citralore-line-1" fill="#fff6e6" stroke="#fff6e6" stroke-width="6" stroke-linejoin="round"/><use xlink:href="#citralore-line-1" fill="#e0583f"/></g>
+</svg>

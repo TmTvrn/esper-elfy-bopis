@@ -1,0 +1,67 @@
+{
+  "name": "steven-casteel-orange-blue-flock",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "plush flock, black",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-orange-blue-flock.png",
+    "commit": "2dcb480050504cc73d1d8ba2c9ae3a493433b530",
+    "sha256": "f1b85716ba76beb942f2c831d58104721ec3104765ced1c5c537f58b7b867161",
+    "width": 1254,
+    "height": 1254
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/steven-casteel-orange-blue-flock.png",
+    "width": 1063,
+    "height": 869,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--choke",
+      "2"
+    ]
+  },
+  "report": {
+    "bbox": [
+      129,
+      202,
+      1031,
+      837
+    ],
+    "background": {
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "noise_p90": 0.92,
+      "ring_px": 19,
+      "ring_outlier_fraction": 0.0
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 94,
+      "shadow": "keep",
+      "choke": 2.0
+    },
+    "alpha_coverage_pct": 44.42,
+    "fringe_score": 262.63,
+    "halo_ratio": 0.023,
+    "soft_edge_ratio": 1.57,
+    "touches_border": false,
+    "confidence": 0.969
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

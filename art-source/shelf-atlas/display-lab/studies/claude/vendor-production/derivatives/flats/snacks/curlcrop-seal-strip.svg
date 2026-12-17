@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="160.00mm" height="106.00mm" viewBox="-15.00 -15.00 160.00 106.00">
+<title>Curlcrop seal strip · crosses the lid seam · real mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="106.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="21.00,63.00 -3.00,63.00 -3.00,-3.00 21.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-front"><rect x="0.00" y="0.00" width="18.00" height="60.00" style="fill:#f3ead7;stroke:none"/><text x="9.00" y="30.00" transform="rotate(0 9.00 30.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:2.16px;fill:#6b5a43">FRONT</text><text x="9.00" y="31.94" transform="rotate(0 9.00 30.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:0.86px;fill:#8c7a60">18.0 × 60.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="3.00" y="3.00" width="12.00" height="54.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 18.00,0.00 18.00,60.00 0.00,60.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="adhesive"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,22.00 L18.00,22.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M18.00,60.00 L0.00,60.00 L0.00,0.00 L18.00,0.00 L18.00,60.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="81.53" style="font-family:sans-serif;font-size:2.19px;fill:#333">Curlcrop seal strip · crosses the lid seam · real mm</text>
+  <text x="-11.00" y="84.26" style="font-family:sans-serif;font-size:2.19px;fill:#333">W=18.0 H=60.0 D=0.0 glue=0.0 · mm</text>
+  <text x="-11.00" y="87.00" style="font-family:sans-serif;font-size:2.19px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 3 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

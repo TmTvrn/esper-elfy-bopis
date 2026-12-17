@@ -1,0 +1,60 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/bluebellion/bluebellion-live.svg",
+  "output_size": [
+    630.37,
+    227.06
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 700,
+      "italic": false,
+      "file": "Inter-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Bluebellion",
+    "flakes  ·  spread"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/bluebellion.json",
+  "spec_sha256": "dd1c74671202b85004c8c2a45494babd6f14d56f41451e09e4e584555cf4a68f",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-flakes.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "edb011e6295e7feb2131394e06c2c8aa827fe96103891ad2bfad3b387d77a4bd",
+      "pixels": [
+        1280,
+        896
+      ]
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bluebellion/bluebellion-spread.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "d04af781d3ab1642d33d27cbf8456d80d39345b75137ece47e7d1aa843d0fac6",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Bluebellion flakes · Bluebellion spread",
+  "board": "The tasting counter",
+  "prompt": "retail/bluebellion-kiosk.txt",
+  "notes": "One lockup carries both Proposed-use products. Split the second line per jar."
+}

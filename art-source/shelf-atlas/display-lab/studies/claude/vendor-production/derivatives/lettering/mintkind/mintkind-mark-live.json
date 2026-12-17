@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/mintkind/mintkind-mark-live.svg",
+  "output_size": [
+    516.13,
+    154.14
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "variant": "mark: first 1 line(s), no arc, pill badge"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Mintkind"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/mintkind.json",
+  "spec_sha256": "42f572d7d822b1c9f9bc50a95f82197fe54b63763a83c78e3e1fe31b83afdfbc",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mintkind/mintkind-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "6806b29755e631e38b9760ef3cdcce81d066763fa6cfc4776bdcd05bff337012",
+      "pixels": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Mintkind",
+  "board": "Sweets and small finds",
+  "prompt": "retail/mintkind-kiosk.txt",
+  "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+}
