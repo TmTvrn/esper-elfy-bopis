@@ -1,13 +1,16 @@
 // The sewing kits of scene 025 and the nursery window boxes of 014.
+import { stitchKit } from './stitch-kits.js'
 const pi=Math.PI,cream='#fff0cd',yellow='#ffc84c',mint='#7be8ba',ink='#241833'
-function cartons({box,art},ids,base,trim){
+function cartons(kit,ids,base,trim,finish){
+  const {box,art}=kit
   box(0,.04,.271,1.772,.08,.492,base)
   box(0,.06,.519,1.771,.019,.017,trim)
   const pitch=1.706/ids.length
   for(const [i,id] of ids.entries()){
     const x=(i+.5-ids.length/2)*pitch,z=.487-.022*(i%2)
     box(x,.259,z-.189,pitch-.009,.358,.378,base)
-    art(id,x,.259,z+.007,0,pitch-.024,.339)
+    if(finish)finish(kit,id,x,.259,z,0,pitch-.024,.339)
+    else art(id,x,.259,z+.007,0,pitch-.024,.339)
   }
   box(0,.47,.269,1.775,.064,.498,base)
   box(0,.485,.521,1.769,.016,.017,trim)
@@ -41,7 +44,7 @@ export function stitchEnd(kit){
     }
   }
   box(0,1.257,.031,1.743,1.61,.035,mauve)
-  cartons(kit,['025-01','025-02','025-03','025-04','025-05','025-02'],berry,cream)
+  cartons(kit,['loom','loom','zip','curl','tuft','tuft'],berry,cream,stitchKit)
   for(const s of [-1,1]){
     box(.864*s,1.273,.216,.046,1.549,.385,rose)
     for(let i=0;i<14;i++)box(.863*s,.583+.107*i,.419,.016,.06,.014,cream)

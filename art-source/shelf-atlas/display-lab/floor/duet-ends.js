@@ -99,7 +99,7 @@ export function elementEnd(kit){
   const deep='#192b72',blue='#2168d4',cyan='#43e8ff',snow='#e1fbff'
   const wine='#751939',ember='#d72821',orange='#ff7317',sun='#ffe153'
   const sets=[
-    ['017-07',.214],['017-04',.349],['013-02',.398],
+    ['017-08',.214],['017-04',.349],['013-02',.398],
     ['013-01',.276],['013-04',.25],['013-03',.207]
   ]
   const {disc,post}=counter(kit,sets,ink,cyan)

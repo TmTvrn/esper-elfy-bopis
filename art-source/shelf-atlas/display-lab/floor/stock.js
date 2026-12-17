@@ -26,11 +26,20 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   const extras=[], details=[], stations=[]
   const find=n=>bays.find(b=>+b.id===n)
   const bank=new Map(bays.map(b=>[+b.id,b.prims.filter(p=>img(p)&&!p.duplicate)]))
+  const prints=new Map([...bank.values()].flat().filter(p=>p.source).map(p=>[p.source,p]))
+  const source=id=>prints.get(id)
   // Put hands-on sound kits by the Try Me samples and water channels by
   // Discovery Lab. Keep the ordered Canal Lock Set on its marked shelf.
   const related=new Map([
     [17,[33,34].flatMap(n=>bank.get(n).filter(p=>p.source?.startsWith('003-')))],
-    [21,bank.get(30).filter(p=>p.source?.startsWith('027-')&&p.source!=='027-03')]
+    [21,bank.get(30).filter(p=>p.source?.startsWith('027-')&&p.source!=='027-03')],
+    // Keep the original catalogue intact. Replenish the theatre with the
+    // two hatchling sets, Cuddle Corner with cloud toys and blinking stones,
+    // and Hero Hall with Frostbound's field teams in place of polar animals.
+    [18,bank.get(40).filter(p=>['014-07','014-08'].includes(p.source))],
+    [40,bank.get(40).filter(p=>['008-02','008-03','008-04','008-05'].includes(p.source))],
+    [35,bank.get(35).map(p=>p.source==='017-06'?source('017-04'):
+      ['017-05','017-07'].includes(p.source)?source('017-08'):p)]
   ])
   function fixture(n,x,z,level,ry=0,title=find(n).title){
     const y=STEP*level
@@ -95,8 +104,6 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
     return {box,label,face,run,base,pop,trim,type,stock,fixture}
   }
 
-  const prints=new Map([...bank.values()].flat().filter(p=>p.source).map(p=>[p.source,p]))
-  const source=id=>prints.get(id)
   boltCrew({fixture,solid,details,source,accents})
   // From 003, keep synths with the keyboard and the mechanical orchestra
   // with the glass case. Repeat the front-facing packs at hand height.

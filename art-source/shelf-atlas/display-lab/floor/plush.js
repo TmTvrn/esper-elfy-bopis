@@ -1,4 +1,5 @@
 import { liloon } from './liloon.js'
+import { stitchKit } from './stitch-kits.js'
 
 // Attic islands. Atlas 124 sets the rounded footprint and colour bands.
 // Atlas 134 supplies the Moon Buddies, rover showcase and rocket cartons.
@@ -312,19 +313,20 @@ function softStudio({put,box,ball,solid,label,art,logo,figure}) {
     const a=sign*pi/2
     const row=(items,start,h)=>{
       const step=1.854/items.length
-      for(const [index,[number,w0,h0]] of items.entries()) {
-        const w=h*w0/h0, u=(index-(items.length-1)/2)*step
+      for(const [index,project] of items.entries()) {
+        const w=Math.min(h*.852,step-.08), u=(index-(items.length-1)/2)*step
         const y=floor+start+h/2, zz=z-sign*u
-        box(x+sign*.882,y,zz,.281,h,w+.04,peach)
-        art?.('025-'+String(number).padStart(2,'0'),x+sign*1.026,y,zz,a,w,h)
+        // Recess the tray so the raised felt stays behind the shelf lip.
+        box(x+sign*.871,y,zz,.218,h,w+.04,peach)
+        stitchKit({put,art},project,x+sign*.98,y,zz,a,w,h-.017)
       }
     }
     if(sign<0) {
-      row([[4,157,250],[5,159,216]],.15,.705)
-      row([[1,127,164],[2,110,160],[3,95,139]],.951,.61)
+      row(['loom','curl'],.15,.705)
+      row(['tuft','zip','tuft'],.951,.61)
     } else {
-      row([[21,98,150],[22,118,195],[23,144,224]],.15,.705)
-      row([[18,106,145],[19,110,171],[20,144,196]],.951,.61)
+      row(['zip','loom','zip'],.15,.705)
+      row(['curl','tuft','curl'],.951,.61)
     }
     // Palettes follow the two pink, white and apricot rows in the study.
     for(const [i,colors] of [[wood,'#fbaaee',mint],[milk,'#ff9145','#be826b',peach]].entries()) {

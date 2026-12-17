@@ -125,7 +125,9 @@ test('island stock and tour photos point back to the original atlas', () => {
     assert.ok([p.x,p.y,p.z,p.ry,p.w,p.d,p.h].every(Number.isFinite))
     assert.ok(p.w>0 && p.h>0 && p.d>0)
   }
-  for(const key of ['023-02','003-08','045-04','007-03','025-01','035-07','047-15','047-16']){
+  // The archived teddy sewing kit (025-01) stays in the source catalogue.
+  // Authored Soft Studio projects ship with the actual thread packet.
+  for(const key of ['023-02','003-08','045-04','007-03','025-13','035-07','047-15','047-16']){
     assert.ok(facings.some(p=>p.source===key),key)
   }
   assert.equal(new Set(tour.map(s=>s.key)).size,tour.length)

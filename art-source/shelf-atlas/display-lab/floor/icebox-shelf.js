@@ -68,8 +68,8 @@ export function icebox({box,put,ball,figure,logo,label,art}){
   tray(1.357,.677,3.177,navy)
   box(1.352,.691,.653,3.169,.033,.013,aqua)
   label('SNOW GLOBE SURPRISE',1.947,.654,.665,0,1.638,.113,berry,frost)
-  // Short kits in front of the open door, then a window box and arctic toys.
-  for(const [i,id] of ['010-04','010-07','010-08','icebox_cubey_3d','saint_rime_3d','017-01','017-07'].entries()){
+  // Short kits in front of the open door, then a truck and its field base.
+  for(const [i,id] of ['010-04','010-07','010-08','icebox_cubey_3d','saint_rime_3d','017-01','017-03'].entries()){
     const x=-.857+i*.537,v=.633-.061*(i%3)
     box(x,.383,v-.411,.515,.475,.052,red)
     if(id.includes('_')){

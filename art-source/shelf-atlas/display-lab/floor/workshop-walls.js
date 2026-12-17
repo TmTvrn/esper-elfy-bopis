@@ -249,7 +249,32 @@ function windwonder(api) {
   deck(cx,1.434,1.509,5.349,.26,wine)
   sign('CLOCKWORK   VILLAGE',cx,1.306,1.521,3.374,.218,wine,gold)
   shelf(cx,.179,1.396,5.352,.5,[3,2,3,4,4,3,2,3,2,3])
-  shelf(cx,.777,1.374,5.352,.378,[9,9,9,9,9,9,9])
+  // The airship boxes carry keyholes on their wings. Between them, keys
+  // match the two perforated lobes on Windup Envoy's winder (Gallery 329).
+  deck(cx,.777,1.415,5.352,.092,walnut)
+  box(cx,.711,1.424,5.352,.026,.021,brass)
+  for(let i=-3;i<=3;i++){
+    const x=cx+i*.757
+    box(x,.966,1.181,.738,.378,.36,walnut)
+    if(i%2){
+      api.art('032-04',x,.966,1.37,0,.361*139/129,.361)
+      for(const s of [-1,1]){
+        const u=x+s*.279
+        disc(u,.966,1.371,.142,.025,brass)
+        disc(u,.984,1.39,.054,.021,night)
+        box(u,.947,1.391,.031,.058,.014,night)
+      }
+      box(x,.732,1.441,.134,.052,.019,ivory)
+      continue
+    }
+    box(x,.966,1.366,.709,.323,.019,i?teal:wine)
+    box(x+.091,.966,1.387,.351,.068,.03,brass)
+    for(const s of [-1,1]){
+      disc(x-.142,.966+s*.065,1.395,.158,.041,gold)
+      disc(x-.142,.966+s*.065,1.42,.076,.018,night)
+      box(x+.195+s*.059,.913,1.391,.049,.099,.033,gold)
+    }
+  }
   deck(cx,3.261,1.842,5.435,.117,maple)
   for(let j=0;j<17;j++)ball(cx+.318*(j-8),3.107,1.767,.065,ivory)
   box(cx,3.78,.929,5.391,1.234,1.32,walnut)

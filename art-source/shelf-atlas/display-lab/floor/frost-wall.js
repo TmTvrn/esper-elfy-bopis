@@ -71,19 +71,66 @@ function expedition({box,put,ball,art,figure,logo,label}){
     put('gem',x,y,1.066,.049,.188,.047,white,0,0,half)
   }
 
+  // The accessories drop out of their trays, one below each matching
+  // window box. Their high points stay inside the white deck nosing.
+  function fieldKit(name,x){
+    const violet='#8056bf',copper='#df7536',lilac='#c69cfa'
+    const accent=name==='hail'?violet:glass
+    box(x,.588,1.436,.717,.661,.046,accent)
+    box(x,.592,1.463,.645,.549,.012,night)
+    for(const s of [-1,1]){
+      box(x+s*.284,.849,1.477,.074,.074,.015,white,0,0,.785)
+      box(x+s*.284,.327,1.477,.074,.074,.015,white,0,0,.785)
+    }
+    if(name==='hail'){
+      // Thunderbud (741). Set the loose hailstones over the copper belt.
+      for(const [u,y,d] of [[-.185,.588,.152],[-.07,.71,.154],[.097,.763,.125],
+        [.217,.649,.133],[.109,.554,.164],[-.027,.571,.104]]){
+        put('gem',x+u,y,1.483,d,d,.043,lilac)
+        put('gem',x+u-.012,y+.014,1.504,d*.569,d*.577,.023,white)
+      }
+      box(x,.42,1.482,.54,.089,.032,copper)
+      box(x,.42,1.504,.158,.143,.023,lamp)
+      box(x,.42,1.52,.092,.072,.01,violet)
+    }else if(name==='fire'){
+      // Isolde Coldfire (77). Clear blue slivers lock around a white core.
+      for(const [u,y,w,h,r] of [[-.12,.554,.142,.318,.498],[.146,.591,.125,.336,-.321],
+        [.018,.62,.237,.445,-.139]]){
+        put('gem',x+u,y,1.483,w,h,.041,glass,0,0,r)
+        put('gem',x+u-.004,y-.022,1.498,w*.634,h*.712,.028,light,0,0,r)
+      }
+      put('gem',x,.556,1.515,.103,.251,.023,white,0,0,-.213)
+      box(x,.395,1.479,.406,.065,.031,lilac)
+      box(x,.423,1.491,.455,.028,.026,white)
+    }else{
+      for(const side of [-1,1]){
+        const u=x+side*.149
+        box(x+side*.074,.742,1.474,.033,.234,.013,light,0,0,side*.695)
+        put('bead',u,.496,1.488,.188,.253,.065,lilac,0,0,side*.136)
+        put('bead',u-side*.086,.514,1.493,.094,.122,.055,lilac,0,0,side*.33)
+        box(u,.639,1.487,.195,.089,.042,white)
+        put('gem',u,.498,1.52,.059,.098,.014,white)
+      }
+    }
+  }
   function row(x,w,y,h,ids){
     const dx=w/ids.length
     box(x,y-.056,.798,w,.11,1.481,white)
     for(const [i,n] of ids.entries()){
       const u=x+dx*(i+.5-ids.length/2)
-      box(u,y+h/2,1.096,dx-.018,h,.732,lake)
-      art('017-0'+n,u,y+h/2,1.471,0,dx-.038,h-.017)
+      if(typeof n==='number'){
+        box(u,y+h/2,1.096,dx-.018,h,.732,lake)
+        art('017-0'+n,u,y+h/2,1.471,0,dx-.038,h-.017)
+      }else{
+        box(u,y+h/2,1.073,dx-.018,h,.686,lake)
+        fieldKit(n,u)
+      }
       box(u,y-.055,1.546,.183,.052,.021,i%2?tangerine:lake)
     }
   }
   row(-1.526,2.963,.256,.663,[1,1,2,3])
   row(-2.298,1.418,1.038,.669,[3,4])
-  row(1.492,2.976,.256,.663,[4,5,6,7])
+  row(1.492,2.976,.256,.663,[4,'hail','fire','mittens'])
 
   // Lightbox field station under the snowcat, including its toy-sized
   // orange entry ladder and a guide on the landing pad.

@@ -614,7 +614,7 @@ function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){
   const h=rack(-.934,-.378,1.718,1.488,2,.608,ids,berry,gold)
   rack(.872,-.505,1.873,1.33,4,.603,ids,wood,gold)
   hero(-.931,h,-.447,1.702,.149)
-  const y=rack(.038,.742,3.493,.778,2,.354,inventory(32,7,8,9),wood,gold,6)
+  const y=rack(.038,.742,3.493,.778,2,.354,inventory(32,7,8,4),wood,gold,6)
   // The brass podium steps up from the little wind-up parade.
   disk(1.079,y+.069,.727,1.178,.137,.762,wood)
   disk(1.079,y+.154,.727,1.211,.041,.793,gold)

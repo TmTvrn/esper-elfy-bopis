@@ -1,4 +1,5 @@
 import { liloon } from './liloon.js'
+import { stitchKit } from './stitch-kits.js'
 
 // Attic rear wall. Coordinates run left to right along the customer's view.
 // 134 supplies the launch windows and travel posters, 025 the sewing kits.
@@ -19,7 +20,8 @@ function shop({put,box,art,label},scene,body,accent){
     for(const [i,id] of ids.entries()){
       const u=x+(i+.5)*dx-w/2
       box(u,y+h/2,z-.234,dx-.018,h,.456,i%2?cream:accent)
-      packet(id,u,y+h/2,z,dx-.04,h-.026)
+      if(typeof id==='number')packet(id,u,y+h/2,z,dx-.04,h-.026)
+      else stitchKit({put,art},id,u,y+h/2,z-.006,0,dx-.04,h-.026)
       if(!(i%2))box(u,y-.057,z+.097,.152,.072,.021,cream)
     }
   }
@@ -135,8 +137,8 @@ function patchwork(api){
     for(const a of [-1,1])for(const b of [-1,1])disc(u+a*.114*d,y+b*.114*d,z+.114,d*.128,plum,.024)
   }
   // A mint-green sewing machine pulling a strip of patches through its foot.
-  row(3.253,.231,1.343,5.053,.815,[1,1,5,5,2,4,4,3,3])
-  row(3.253,1.181,1.295,5.053,.775,[4,4,5,5,5,1,1,2])
+  row(3.253,.231,1.343,5.053,.815,['curl','curl','loom','loom','zip','loom','loom','curl','curl'])
+  row(3.253,1.181,1.295,5.053,.775,['loom','loom','curl','curl','curl','curl','loom','loom'])
   box(3.254,2.128,.761,5.178,.329,1.435,berry)
   sign('STITCH   &   STYLE',3.247,2.119,1.491,3.638,.259)
   box(3.278,2.418,1.104,4.739,.273,1.198,aqua)
@@ -177,7 +179,10 @@ function patchwork(api){
     disc(x,y,1.523,.175,cream,.021)
   }
   // A fitted sewing basket with a scalloped rim and a stack of fleece.
-  for(let i=0;i<2;i++)row(-3.255,.237+.799*i,1.349,5.234,.664,[17,18,19,20,21,22,23,17,19,20,22])
+  for(let i=0;i<2;i++){
+    const a=i?'zip':'tuft',b=i?'tuft':'zip'
+    row(-3.255,.237+.799*i,1.349,5.234,.664,[a,a,b,b,b,a,b,b,b,a,a])
+  }
   box(-3.245,2.058,.74,5.336,.506,1.426,plum)
   sign('PATCHWORK  PALS',-3.246,2.043,1.467,3.233,.253)
   for(let i=0;i<17;i++)oval(-.744-i*.313,2.343,1.423,.341,.284,.223,cream)
