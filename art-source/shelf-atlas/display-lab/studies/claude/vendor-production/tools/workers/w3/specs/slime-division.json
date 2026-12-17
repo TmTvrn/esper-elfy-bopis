@@ -1,0 +1,12 @@
+{
+ "name": "slime-division",
+ "source": {"job": "toys/slime-division-tubs", "notes": "Two-tier lockup as printed. Line 3 is the tub tab: JELLYKEEP on the lime tub (face.png); change it to QUIVER GLOP for the violet tub (face-2.png). Product line from the queue title."},
+ "lines": [
+  {"text": "SLIME", "font": "Inter Display", "weight": 900, "size": 120, "tracking": 0.02, "case": "upper", "fill": "#a6e22e", "round": 10,
+   "outline": {"color": "#2a1638", "width": 14}},
+  {"text": "DIVISION", "font": "Inter Display", "weight": 900, "size": 72, "tracking": 0.06, "case": "upper", "fill": "#d9dde2",
+   "outline": {"color": "#2a2a2e", "width": 10}, "gap": 12},
+  {"text": "JELLYKEEP", "font": "Inter", "weight": 800, "size": 34, "tracking": 0.06, "case": "upper", "fill": "#f29a1e", "gap": 16},
+  {"text": "Ready-made slime", "font": "Inter", "weight": 600, "size": 26, "tracking": 0.02, "case": "as-is", "fill": "#c9c9c9"}
+ ]
+}

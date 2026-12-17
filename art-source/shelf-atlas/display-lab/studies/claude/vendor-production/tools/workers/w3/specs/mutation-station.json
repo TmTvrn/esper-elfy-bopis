@@ -1,0 +1,11 @@
+{
+ "name": "mutation-station",
+ "source": {"job": "toys/mutation-station-letter-kit", "notes": "Two-line title as printed on the master (no corrections needed). The master builds each letter from kit parts; this flat set is the editable fallback for tickets and small sizes. Product line from the queue title."},
+ "lines": [
+  {"text": "MUTATION", "font": "Inter Display", "weight": 900, "size": 120, "tracking": 0.04, "case": "upper", "fill": "#f28a1a", "round": 8,
+   "outline": {"color": "#1e3fae", "width": 14}},
+  {"text": "STATION", "font": "Inter Display", "weight": 900, "size": 120, "tracking": 0.04, "case": "upper", "fill": "#ef6f6c", "round": 8,
+   "outline": {"color": "#1e3fae", "width": 14}, "gap": 20},
+  {"text": "Build the A", "font": "Inter", "weight": 700, "size": 40, "tracking": 0.03, "case": "as-is", "fill": "#9fd22a"}
+ ]
+}

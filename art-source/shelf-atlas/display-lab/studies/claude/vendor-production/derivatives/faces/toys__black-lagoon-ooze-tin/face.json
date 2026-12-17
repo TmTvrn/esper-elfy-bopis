@@ -1,0 +1,81 @@
+{
+ "job_id": "toys/black-lagoon-ooze-tin",
+ "title": "Black Lagoon tin",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/face.png",
+ "output_sha256": "a7141f270d018cdd5a69f9f3286bb5714fae77013b370e1581fff460a60f516c",
+ "output_size": [
+  512,
+  512
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Lid print: affine ellipse-to-disc warp (ellipse from cv2.fitEllipse on the brushed rim) with circular alpha. The ooze fold and tin hide ~12% of the lower lid (plain black enamel and rim only); that area is filled by left-right mirroring, then by the top rim band, then Telea inpaint for the remainder.",
+ "placement": {
+  "board": "hideout",
+  "note": "Two sleeves at the far end of the translucent canopy."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "ellipse": {
+  "cx": 574.7,
+  "cy": 308.8,
+  "a": 263.7,
+  "b": 255.5,
+  "rot_deg": -2.0
+ },
+ "disc_px": 512,
+ "occluder_polygon_src": [
+  [
+   600,
+   620
+  ],
+  [
+   603,
+   548
+  ],
+  [
+   612,
+   516
+  ],
+  [
+   630,
+   500
+  ],
+  [
+   655,
+   489
+  ],
+  [
+   686,
+   489
+  ],
+  [
+   706,
+   497
+  ],
+  [
+   726,
+   509
+  ],
+  [
+   760,
+   519
+  ],
+  [
+   805,
+   560
+  ],
+  [
+   805,
+   620
+  ]
+ ],
+ "occluded_cut_y": 549,
+ "filled_fraction": 0.032
+}

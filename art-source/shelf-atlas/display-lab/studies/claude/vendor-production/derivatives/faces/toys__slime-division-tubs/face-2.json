@@ -1,0 +1,37 @@
+{
+ "job_id": "toys/slime-division-tubs",
+ "title": "Ready-made slime",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face-2.png",
+ "output_sha256": "01e90e2337da42fd0fdaf088947885bf94b9737ac9c93dee5519d07c07c92e32",
+ "output_size": [
+  528,
+  223
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/slime-division-tubs/slime-division-tubs_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Orthographic cylinder unwrap of the curved front wrap (cv2.remap). Column u maps to x = cx + R sin(theta); label edges are ellipses y = edge + b cos(theta), fitted by eye and saturation profiles. Covers theta +/-70 deg of the visible front; the seam side is out of view.",
+ "placement": {
+  "board": "hideout",
+  "note": "Three twin-tub packs below the specimen line."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "tub": "QUIVER GLOP (violet tub, right)",
+ "cylinder": {
+  "cx": 818,
+  "R": 216,
+  "top": 397,
+  "bot": 610,
+  "b_top": 45,
+  "b_bot": 55,
+  "tmax_deg": 70
+ },
+ "unwrap_width_px": 528,
+ "unwrap_height_px": 223
+}

@@ -1,0 +1,38 @@
+{
+ "job_id": "toys/black-lagoon-ooze-tin",
+ "title": "Black Lagoon tin",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/mark.png",
+ "output_sha256": "b004d23cf363c9b22f3fe559bd153265f8cb177306e721ce72ff12e4cbdb0c41",
+ "output_size": [
+  389,
+  348
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "BLACK LAGOON lettering, sun disc, wake lines and varnish ripples keyed off the black enamel of face.png (Lab distance to a quadratic enamel surface fitted to the board, t0=17 t1=34, specks <30 px removed); rim masked out beyond r=222",
+ "placement": {
+  "board": "hideout",
+  "note": "Two sleeves at the far end of the translucent canopy."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "from": "face.png",
+ "face_crop": [
+  55,
+  70,
+  457,
+  425
+ ],
+ "bbox_in_crop": [
+  4,
+  7,
+  393,
+  355
+ ]
+}

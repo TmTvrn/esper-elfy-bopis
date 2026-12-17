@@ -1,0 +1,44 @@
+{
+ "job_id": "toys/gunkworks-mixing-kit",
+ "title": "Make your own goo",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png",
+ "output_sha256": "3370c3c34785e4deb0127f696b389eb8b6eff418e49ec1d565c482e81f905baf",
+ "output_size": [
+  107,
+  540
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+ "master_size": [
+  864,
+  1152
+ ],
+ "method": "cv2 4-corner warp of the right side flap (GLOOP LAB mark, 01 tab); heavily foreshortened, stretched from ~50 px",
+ "placement": {
+  "board": "hideout",
+  "note": "Four mixing kits below the Squish Press."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "quad": [
+  [
+   744,
+   371
+  ],
+  [
+   790,
+   350
+  ],
+  [
+   786,
+   900
+  ],
+  [
+   739,
+   934
+  ]
+ ],
+ "aspect_source": "plan.tsv depth 200 mm"
+}

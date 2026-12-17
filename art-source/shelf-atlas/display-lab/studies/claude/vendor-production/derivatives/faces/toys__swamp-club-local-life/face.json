@@ -1,0 +1,31 @@
+{
+ "job_id": "toys/swamp-club-local-life",
+ "title": "Four small discoveries",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png",
+ "output_sha256": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+ "output_size": [
+  1081,
+  716
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Die-cut logo face: the master is already a true RGBA die-cut (clean alpha, checked on black and magenta). Alpha < 8 zeroed, trimmed to alpha > 32 bbox + 8 px. No warp (front-facing).",
+ "placement": {
+  "board": "plants",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W3",
+ "bbox_src": [
+  42,
+  71,
+  1123,
+  787
+ ]
+}

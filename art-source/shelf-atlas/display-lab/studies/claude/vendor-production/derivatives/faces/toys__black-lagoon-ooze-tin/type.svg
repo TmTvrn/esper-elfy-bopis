@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 578.28 578.28" width="578.28" height="578.28">
+<!-- black-lagoon · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "black-lagoon", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="black-lagoon-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="263.9" text-anchor="middle" xml:space="preserve">BLACK</text>
+<text id="black-lagoon-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="365.56" text-anchor="middle" xml:space="preserve">LAGOON</text>
+</defs>
+<circle id="badge" cx="289.14" cy="289.14" r="273.14" fill="#111214" stroke="#a9adb2" stroke-width="8" stroke-linejoin="round"/>
+<g id="black-lagoon-line-1-layers"><use xlink:href="#black-lagoon-line-1" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#black-lagoon-line-1" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="black-lagoon-line-2-layers"><use xlink:href="#black-lagoon-line-2" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#black-lagoon-line-2" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round"/></g>
+</svg>

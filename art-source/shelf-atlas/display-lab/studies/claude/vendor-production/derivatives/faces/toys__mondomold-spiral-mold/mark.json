@@ -1,0 +1,39 @@
+{
+ "job_id": "toys/mondomold-spiral-mold",
+ "title": "Spiral press",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/mark.png",
+ "output_sha256": "399cb129377f111abf1ff2ccc5d62aabdcd0b7cb2babbb0d511f99efd20f7f6d",
+ "output_size": [
+  455,
+  84
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Dough-rope wordmark cut from the ivory label of face.png by colour against a quadratic label surface (chroma +14 or L -22 vs the fitted ivory, opened 3 px, closed 5 px, specks < 25 px dropped, holes < 60 px filled, 0.8 px feather). NOTE: the master wordmark reads \"Moindomold\" (inherited from the reference); this raster mark keeps that spelling, so use type.svg (\"Mondomold\") wherever the name must read correctly.",
+ "placement": {
+  "board": "garden",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W3",
+ "from": "face.png",
+ "face_crop": [
+  88,
+  76,
+  552,
+  170
+ ],
+ "bbox_in_crop": [
+  2,
+  5,
+  457,
+  89
+ ],
+ "board_lab": null
+}

@@ -1,0 +1,12 @@
+{
+ "name": "black-lagoon",
+ "source": {"job": "toys/black-lagoon-ooze-tin", "notes": "Two lines BLACK over LAGOON as printed on the lid (master text is correct). The lid carries no product line by brief; the queue title is 'Black Lagoon tin', so none is added."},
+ "badge": {"shape": "roundel", "fill": "#111214", "stroke": "#a9adb2", "stroke_width": 8},
+ "padding": 40,
+ "lines": [
+  {"text": "BLACK", "font": "Inter Display", "weight": 900, "size": 104, "tracking": 0.03, "case": "upper", "fill": "#f1ead0", "round": 10,
+   "outline": {"color": "#1f9e9a", "width": 12}},
+  {"text": "LAGOON", "font": "Inter Display", "weight": 900, "size": 104, "tracking": 0.03, "case": "upper", "fill": "#f1ead0", "round": 10,
+   "outline": {"color": "#1f9e9a", "width": 12}, "gap": 14}
+ ]
+}
