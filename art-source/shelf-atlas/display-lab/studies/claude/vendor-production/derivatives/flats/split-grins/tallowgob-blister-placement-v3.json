@@ -1,0 +1,118 @@
+{
+ "status": "ready",
+ "figure": "Tallowgob",
+ "figure_id": "apron_ghoul",
+ "row": "upper",
+ "card_mm": [
+  658.67,
+  735.0
+ ],
+ "units": "game mm",
+ "coords": "front/back box = [x, y, w, h] from the card panel top-left, y down; lip = package frame (origin card bottom centre, z toward shoppers)",
+ "rule": "name sits on the free card shoulder LEFT of the head, 10 mm clear of the opaque figure as projected from the 0.95 m and 1.62 m eyes 1.4 m out and orthographically, above the plinth line and below the euro slot",
+ "head_bbox_mm": [
+  -105.7,
+  576.06,
+  172.28,
+  633,
+  96.15
+ ],
+ "plinth_occlusion_line_from_card_top": 527.59,
+ "bubble_top_from_card_top": 92.0,
+ "name_height_mm": 84,
+ "name_position": "shoulder left of the head, vertical (reads bottom to top)",
+ "v2_header_name_projected_overlap_fraction": 0.634,
+ "logo_projected_overlap_fraction": 0.0,
+ "logo_moved_from": [
+  82.0,
+  33.5,
+  165.33,
+  46.5
+ ],
+ "items": [
+  {
+   "element": "split-grins mark (Astra, referenced)",
+   "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "panel": "front",
+   "box": [
+    38.0,
+    33.5,
+    165.33,
+    46.5
+   ]
+  },
+  {
+   "element": "front name plate (shoulder left of the head, vertical (reads bottom to top))",
+   "file": "tallowgob/tallowgob-name-outlined.svg",
+   "panel": "front",
+   "box": [
+    10,
+    97,
+    84,
+    364.98
+   ],
+   "rot": -90,
+   "note": "box is the footprint; artwork rotated -90 deg, reads bottom to top",
+   "rule": "wholly on the card outside the bubble + 10 mm flange with >= 4 mm margin; short side >= 48 px at the 1.62 m view"
+  },
+  {
+   "element": "second reading: shelf-lip strip (card foot folded forward, standing at the plinth front edge)",
+   "file": "tallowgob/tallowgob-name-outlined.svg",
+   "panel": "lip",
+   "size_mm": [
+    130.35,
+    30.0
+   ],
+   "package_frame_center_mm": [
+    0,
+    153.0,
+    320.15
+   ],
+   "note": "Needs the plinth top to run at least 40 mm in front of the bubble; the plinth itself is Astra's cabinet geometry and is not changed."
+  },
+  {
+   "element": "side line (header strip on the back, blister cards have no side panel)",
+   "file": "tallowgob/tallowgob-side-outlined.svg",
+   "panel": "back",
+   "box": [
+    205.82,
+    33.5,
+    247.03,
+    46
+   ],
+   "sheet_box": [
+    963.53,
+    33.5,
+    247.03,
+    46
+   ]
+  },
+  {
+   "element": "back panel: name + {{BLURB}}",
+   "file": "tallowgob/tallowgob-back-live.svg",
+   "panel": "back",
+   "box": [
+    40.0,
+    115.86,
+    578.67,
+    185.29
+   ],
+   "blurb_area": [
+    50,
+    343.5,
+    558.67,
+    351.5
+   ],
+   "sheet_box": [
+    797.71,
+    115.86,
+    578.67,
+    185.29
+   ]
+  }
+ ],
+ "supersedes": [
+  "v2 (header band)",
+  "derivatives/lettering/split-grins/tallowgob/tallowgob-placement.json blister front items"
+ ]
+}

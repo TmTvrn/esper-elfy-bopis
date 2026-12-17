@@ -1,0 +1,111 @@
+{
+ "status": "ready",
+ "figure": "Madame Devoura",
+ "figure_id": "maw_maiden",
+ "row": "lower",
+ "card_mm": [
+  658.67,
+  667.0
+ ],
+ "units": "game mm",
+ "coords": "front/back box = [x, y, w, h] from the card panel top-left, y down; lip = package frame (origin card bottom centre, z toward shoppers)",
+ "rule": "name sits on the free card shoulder LEFT of the head, 10 mm clear of the opaque figure as projected from the 0.95 m and 1.62 m eyes 1.4 m out and orthographically, above the plinth line and below the euro slot",
+ "head_bbox_mm": [
+  -69.14,
+  516.19,
+  43.53,
+  565,
+  6.09
+ ],
+ "plinth_occlusion_line_from_card_top": 509.0,
+ "bubble_top_from_card_top": 92.0,
+ "name_height_mm": 40.5,
+ "name_position": "header band (clear of the figure in all three projections)",
+ "v2_header_name_projected_overlap_fraction": 0.0,
+ "logo_projected_overlap_fraction": 0.0,
+ "logo_moved_from": null,
+ "items": [
+  {
+   "element": "split-grins mark (Astra, referenced)",
+   "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "panel": "front",
+   "box": [
+    82.0,
+    33.5,
+    165.33,
+    46.5
+   ]
+  },
+  {
+   "element": "front name plate (header band (clear of the figure in all three projections))",
+   "file": "madame-devoura/madame-devoura-name-outlined.svg",
+   "panel": "front",
+   "box": [
+    349.33,
+    36.5,
+    269.33,
+    40.5
+   ],
+   "rule": null
+  },
+  {
+   "element": "second reading: shelf-lip strip (card foot folded forward, standing at the plinth front edge)",
+   "file": "madame-devoura/madame-devoura-name-outlined.svg",
+   "panel": "lip",
+   "size_mm": [
+    192.83,
+    30.0
+   ],
+   "package_frame_center_mm": [
+    0,
+    153.0,
+    453.1
+   ],
+   "note": "Needs the plinth top to run at least 40 mm in front of the bubble; the plinth itself is Astra's cabinet geometry and is not changed."
+  },
+  {
+   "element": "side line (header strip on the back, blister cards have no side panel)",
+   "file": "madame-devoura/madame-devoura-side-outlined.svg",
+   "panel": "back",
+   "box": [
+    142.12,
+    33.5,
+    374.44,
+    46
+   ],
+   "sheet_box": [
+    899.83,
+    33.5,
+    374.44,
+    46
+   ]
+  },
+  {
+   "element": "back panel: name + {{BLURB}}",
+   "file": "madame-devoura/madame-devoura-back-live.svg",
+   "panel": "back",
+   "box": [
+    40.0,
+    145.61,
+    578.67,
+    125.78
+   ],
+   "blurb_area": [
+    50,
+    343.5,
+    558.67,
+    283.5
+   ],
+   "sheet_box": [
+    797.71,
+    145.61,
+    578.67,
+    125.78
+   ]
+  }
+ ],
+ "supersedes": [
+  "v2 (header band)",
+  "derivatives/lettering/split-grins/madame-devoura/madame-devoura-placement.json blister front items"
+ ]
+}
