@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // Atlas 001. The aquarium runs behind the stock, from a tower of luminous
 // jellies to a walk-in-scale version of the boxed exploration submarine.
 const ink='#0a1941',deep='#082e61',blue='#125196',sea='#1082ad',aqua='#18d6d1'
@@ -197,7 +199,7 @@ function reef(api){
     box(x,y+.05,z-.33,w,.1,.661,ink)
     box(x,y+h-.063,z-.33,w,.126,.66,paper)
     put('rod',x,y+.11,z-.218,w-.118,.022,.462,trim)
-    tag(model.replaceAll('_',' ').toUpperCase(),x,y+.052,z+.015,w-.049,.086,ink,paper)
+    tag(nameplate(model),x,y+.052,z+.015,w-.049,.086,ink,paper)
     logo('abyss',x,y+h-.062,z+.012,.483,.13)
     const a=model==='aegis_maru'?.119:model==='jelly_ballerina'?.485:-(x+.38)*.127
     figure(model,x,y+.123,z-.204,Math.min(h-.27,w-.137),a)

@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // Private reference bays, in wall coordinates. The art remains tied to its
 // catalog crop, while the furnishings and characters are loose 3D pieces.
 import { STOCK } from '../catalog/catalog.js'
@@ -250,7 +252,7 @@ function manorSets({box,put,figure,label,logo},side) {
     const y=wide?.434:.364
     put('rod',x,(y+.337)/2,z-.174,.393,y-.337,.389,c)
     logo('dollhouse',x,.952,z+.017,.403,.117)
-    label(id.replaceAll('_',' ').toUpperCase(),x,.266,z+.017,0,.417,.109,base,ivory)
+    label(nameplate(id),x,.266,z+.017,0,.417,.109,base,ivory)
     figure(id,x,y,z-.151,wide?.393:.492,turns[id]??-.127*x)
   }
 }

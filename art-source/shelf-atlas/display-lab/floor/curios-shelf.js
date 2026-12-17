@@ -7,17 +7,17 @@ const {PI,sin,cos}=Math
 
 // Catalog order determines the number printed on each lid.
 const editions=[
-  ['molting_saint_3d','Molting Saint',jade,silk,.576,0],
+  ['molting_saint_3d','Molting Monarch',jade,silk,.576,0],
   ['quillon_hush','Quillon Hush',dusk,apricot,.589,.017],
   ['vitra','Vitra',pine,gold,.609,.111],
   ['mimeograph','Mimeograph',iris,sea,.547,-.167],
-  ['gear_widow','Gear Widow',jade,ivory,.588,-.213],
+  ['gear_widow','Matron Caliper',jade,ivory,.588,-.213],
   ['hollow_courier_3d','Hollow Courier',dusk,apricot,.53,.065],
   ['taper_3d','Taper',pine,sea,.527,-.576],
   ['sclera_magus_3d','Sclera Seer',jade,silk,.549,-.498],
-  ['stitched_seraph_3d','Seraph + Nil',iris,apricot,.539,-.619],
+  ['stitched_seraph_3d','Sentinel + Nil',iris,apricot,.539,-.619],
   ['attendant_3d','Attendant',dusk,gold,.555,-.678],
-  ['chochin_3d','Chōchin',pine,moss,.527,-.24]
+  ['chochin_3d','Lanternbloom',pine,moss,.527,-.24]
 ]
 
 export function curios(kit){
@@ -71,7 +71,7 @@ export function curios(kit){
     [.39,1.314,.229,.54,ebony],[.512,1.372,.034,.565,gold],[.556,1.268,.057,.52,jade]])
     oval(proof,y,.347,w,h,d,c)
   box(proof,.388,.609,1.206,.166,.043,ink)
-  label('MOLTING SAINT',proof,.388,.642,0,1.142,.143,ink,ivory)
+  label('MOLTING MONARCH',proof,.388,.642,0,1.142,.143,ink,ivory)
   figure(editions[0][0],proof,.589,.368,1.744,0)
 
   // Narrow companion sets are turned slightly inward on either side

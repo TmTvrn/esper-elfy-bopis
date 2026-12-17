@@ -360,96 +360,96 @@ geyser	Geyser	775	figure	Splashworks	A fountain arcs up from a stack of scallope
 fulgur	Fulgur	777	figure	Science	Branching violet light runs across a glass chest between crooked sand tubes
 must	Must	778	mini	Tiny Batch	Round purple grapes form the shoulders and hands above a pale green sash
 nebula	Nebula	779	hero	Moon Buddies	A dark jelly figure holds a galaxy in its chest and a gold orbit on one wrist
-abbot_barnacle_3d	Abbot Barnacle	companion	hero	Noise Parade	The spiral shell organ and red player read clearly facing left, opposite the sprite
-acolyte_nil_3d	Acolyte Nil	companion	hold	Afterlight	A fine purple puppet silhouette loses both pale eyes inside the hood
-anubis_3d	Anubis	companion	hero	Studio Arcade	Long black ears, a blue suit and a tiny microphone make a clear game-show host
-bastion_brow_3d	Bastion Brow	companion	part	Bastion Jaw playset	The preview duplicates the entire fortress around the brow piece
-bastion_jaw_3d	Bastion Jaw	companion	part	Bastion Jaw playset	The toothed lower jaw faces left and duplicates the jaw on the full fortress
-bastion_tusk_3d	Bastion Tusk	companion	part	Bastion Jaw playset	The preview duplicates the entire fortress with a tiny lower fitting
-bastion_wall_3d	Bastion Wall	companion	hero	Bastion Jaw playset	The stone fortress and tooth gate face left with a shorter wall than the sprite
-brunhilde_3d	Brunhilde	companion	figure	Noise Parade	A flared trumpet mouth and red fan crest sell a singer despite faint eye detail
-bulwark_3d	Bulwark	companion	figure	Robot Commander	The reverse knees and silver hull survive but the magenta visor looks striped and the canopy empty
+abbot_barnacle_3d	Brinekeeper Barnacle	companion	hero	Noise Parade	The spiral shell organ and red player read clearly facing left, opposite the sprite
+acolyte_nil_3d	Novice Nil	companion	hold	Afterlight	A fine purple puppet silhouette loses both pale eyes inside the hood
+anubis_3d	The Gravehost	companion	hero	Studio Arcade	Long black ears, a blue suit and a tiny microphone make a clear game-show host
+bastion_brow_3d	The Bastion Jaw · Brow	companion	part	Bastion Jaw playset	The preview duplicates the entire fortress around the brow piece
+bastion_jaw_3d	The Bastion Jaw · Fang Gate	companion	part	Bastion Jaw playset	The toothed lower jaw faces left and duplicates the jaw on the full fortress
+bastion_tusk_3d	The Bastion Jaw · Tusk	companion	part	Bastion Jaw playset	The preview duplicates the entire fortress with a tiny lower fitting
+bastion_wall_3d	The Bastion Jaw · Fortress Wall	companion	hero	Bastion Jaw playset	The stone fortress and tooth gate face left with a shorter wall than the sprite
+brunhilde_3d	Dame Clarion	companion	figure	Noise Parade	A flared trumpet mouth and red fan crest sell a singer despite faint eye detail
+bulwark_3d	The Bulwark	companion	figure	Robot Commander	The reverse knees and silver hull survive but the magenta visor looks striped and the canopy empty
 captain_sump_3d	Captain Sump	companion	figure	Abyss Club	The brass diving bell remains bold though the large blue eye breaks into triangular bands
-cerebrax_3d	Cerebrax	companion	figure	Discovery Lab	The pink brain is distinct while most of the transparent dome is invisible
-clerk_of_rime_3d	Clerk Of Rime	companion	hold	Frostbound	A black and white diagonal replaces the face on the icy pane
-eclipse_heart_3d	Eclipse Heart	companion	hero	Moon Buddies	A violet core hangs in tilted gold and purple rings with the fine outer rays missing
-el_dorado_3d	El Dorado	companion	figure	Noise Parade	The gold troubadour retains the hat and instrument but loses the outlined eyes
-el_dorado_hat_3d	El Dorado Hat	companion	part	El Dorado accessory pack	The wide gold brim matches the extra hat for the boxy musician
-gale_warden_3d	Gale Warden	companion	figure	Cloud Racers	Four pale rotor sails silhouette the steel blue head and long narrow legs
+cerebrax_3d	The Magnificent Cerebrax	companion	figure	Discovery Lab	The pink brain is distinct while most of the transparent dome is invisible
+clerk_of_rime_3d	The Clerk of Rime	companion	hold	Frostbound	A black and white diagonal replaces the face on the icy pane
+eclipse_heart_3d	The Eclipse Heart	companion	hero	Moon Buddies	A violet core hangs in tilted gold and purple rings with the fine outer rays missing
+el_dorado_3d	The Molten Minstrel	companion	figure	Noise Parade	The gold troubadour retains the hat and instrument but loses the outlined eyes
+el_dorado_hat_3d	The Molten Minstrel · Ring-Moon Hat	companion	part	El Dorado accessory pack	The wide gold brim matches the extra hat for the boxy musician
+gale_warden_3d	The Gale Warden	companion	figure	Cloud Racers	Four pale rotor sails silhouette the steel blue head and long narrow legs
 gigawatt_gail_3d	Gigawatt Gail	companion	hero	Little Inventors	An amber eye and bright orange spiral arm punctuate a squat navy body
-grinning_pyrocumulus_3d	Grinning Pyrocumulus	companion	hold	Cloud Choir	The raised ash cloud keeps its orange underside but the face and broad grin disappear
-hollow_courier_3d	Hollow Courier	companion	figure	Afterlight	Pink eyes and a crimson hem stand out over a dark bell coat with a tiny red satchel
-idol_hand_3d	Idol Hand	companion	part	Grand Idol Thrum playset	A faceted amber palm jewel matches the carved head but the cuff motifs are absent
-idol_head_3d	Idol Head	companion	hero	Grand Idol Thrum playset	Wide ear panels and orange eyes anchor a golden head with matching palm pieces
+grinning_pyrocumulus_3d	The Grinning Pyrocumulus	companion	hold	Cloud Choir	The raised ash cloud keeps its orange underside but the face and broad grin disappear
+hollow_courier_3d	The Hollow Courier	companion	figure	Afterlight	Pink eyes and a crimson hem stand out over a dark bell coat with a tiny red satchel
+idol_hand_3d	Grand Idol Thrum · Hand	companion	part	Grand Idol Thrum playset	A faceted amber palm jewel matches the carved head but the cuff motifs are absent
+idol_head_3d	Grand Idol Thrum · Head	companion	hero	Grand Idol Thrum playset	Wide ear panels and orange eyes anchor a golden head with matching palm pieces
 lady_nimbus_3d	Lady Nimbus	companion	figure	Cloud Choir	A bright blue storm globe tops a violet cloud skirt and two sweeping wings
-lamplighter_3d	Lamplighter	companion	figure	Moon Buddies	A tiny lantern on long brass stilts needs a dark backer to show the star wand
+lamplighter_3d	The Lamplighter	companion	figure	Moon Buddies	A tiny lantern on long brass stilts needs a dark backer to show the star wand
 little_tubbs_3d	Little Tubbs	companion	mini	Studio Arcade	A round ember stoker in a little cap shows a white grin beside Madame Vesper
-madame_perigee_3d	Madame Perigee	companion	hero	Moon Buddies	Four floating orbital hoops form a skirt with a bright pink center and silver moons
+madame_perigee_3d	Madame Perigee, the Astrolabe Witch	companion	hero	Moon Buddies	Four floating orbital hoops form a skirt with a bright pink center and silver moons
 madame_vesper_3d	Madame Vesper	companion	figure	Studio Arcade	A needle-thin violet gown and swept head pair with the round Little Tubbs stoker
-maestro_ohm_3d	Maestro Ohm	companion	hero	Noise Parade	The brass horn head and blue-tipped baton read well, though only one eye shows in profile
-molting_saint_3d	Molting Saint	companion	figure	Afterlight	The pale bell skirt and black wings contrast beneath a ring framing the pearl eyes
+maestro_ohm_3d	Conductor Ohm	companion	hero	Noise Parade	The brass horn head and blue-tipped baton read well, though only one eye shows in profile
+molting_saint_3d	The Molting Monarch	companion	figure	Afterlight	The pale bell skirt and black wings contrast beneath a ring framing the pearl eyes
 pilot_quib_3d	Pilot Quib	companion	hold	Robot Commander	The lilac pilot loses the clear bowl and its eyes become dark diagonal slashes
-quakewright_3d	Quakewright	companion	hero	Build & Rescue	A blue excavator robot balances two ribbed arms around a bright turquoise chest grille
-saint_rime_3d	Saint Rime	companion	figure	Frostbound	An ice lantern with long raised legs keeps its dangling blue beads but the eyes are blocky
-sclera_magus_3d	Sclera Magus	companion	figure	Afterlight	One large vertical red eye and a pointed collar give the narrow robe a strong profile
-scrivener_3d	Scrivener	companion	figure	Ink Parade	The ivory pen beak and trailing scroll show clearly against the dark cape
-sommelier_3d	Sommelier	companion	figure	Tiny Batch	A silver-wrapped pink bottle balances a tiny tray beneath a curled stopper
-sommelier_head_3d	Sommelier Head	companion	part	Sommelier accessory pack	This cream cork and curled gold loop match the head already on the full figure
-stitched_seraph_3d	Stitched Seraph	companion	figure	Afterlight	The stone puppet turns sideways to reveal a gold glove and violet light between its ribs
-taper_3d	Taper	companion	mini	Afterlight	Small flames cap a slender tower of layered pink wax with upraised hands
+quakewright_3d	The Quakewright	companion	hero	Build & Rescue	A blue excavator robot balances two ribbed arms around a bright turquoise chest grille
+saint_rime_3d	Elder Rime	companion	figure	Frostbound	An ice lantern with long raised legs keeps its dangling blue beads but the eyes are blocky
+sclera_magus_3d	The Sclera Seer	companion	figure	Afterlight	One large vertical red eye and a pointed collar give the narrow robe a strong profile
+scrivener_3d	The Scrivener	companion	figure	Ink Parade	The ivory pen beak and trailing scroll show clearly against the dark cape
+sommelier_3d	The Decanter	companion	figure	Tiny Batch	A silver-wrapped pink bottle balances a tiny tray beneath a curled stopper
+sommelier_head_3d	The Decanter · Skull Stopper	companion	part	Sommelier accessory pack	This cream cork and curled gold loop match the head already on the full figure
+stitched_seraph_3d	The Stitched Sentinel	companion	figure	Afterlight	The stone puppet turns sideways to reveal a gold glove and violet light between its ribs
+taper_3d	Taper, the Living Wick	companion	mini	Afterlight	Small flames cap a slender tower of layered pink wax with upraised hands
 the_ladder_3d	The Ladder	companion	figure	Robot Commander	A round copper cab balances on thin brass legs that need a contrasting backer
 thornwire_3d	Thornwire	companion	figure	Little Inventors	An electric blue cage sits over splayed wire legs that point down in this pose
-thunderbell_3d	Thunderbell	companion	hero	Cloud Choir	A candy-striped jelly dome with blue eyes and vivid dangling threads reads as a bell
-tolling_hollow_3d	Tolling Hollow	companion	figure	Noise Parade	The open bronze bell shows a pink pearl between folded gold petals
-tolling_hollow_small_3d	Tolling Hollow Small	companion	part	Tolling Hollow bell set	The small gold bell hangs upright beside its larger partner
-unborn_sun_3d	Unborn Sun	companion	hero	Moon Buddies	An orange star curls inside three golden rings with angular slashes for eyelids
-vesper_maw_3d	Vesper Maw	companion	figure	Moon Buddies	A spotted grin projects below long blue limbs wrapped around a starry round body
-weeping_palm_3d	Weeping Palm	companion	figure	Little Wild	A bronze walking trunk and turquoise leaf canopy frame tiny yellow eyes
+thunderbell_3d	The Thunderbell	companion	hero	Cloud Choir	A candy-striped jelly dome with blue eyes and vivid dangling threads reads as a bell
+tolling_hollow_3d	The Tolling Hollow	companion	figure	Noise Parade	The open bronze bell shows a pink pearl between folded gold petals
+tolling_hollow_small_3d	The Tolling Hollow · Small Bell	companion	part	Tolling Hollow bell set	The small gold bell hangs upright beside its larger partner
+unborn_sun_3d	The Unborn Sun	companion	hero	Moon Buddies	An orange star curls inside three golden rings with angular slashes for eyelids
+vesper_maw_3d	The Vesper Maw	companion	figure	Moon Buddies	A spotted grin projects below long blue limbs wrapped around a starry round body
+weeping_palm_3d	The Weeping Frond	companion	figure	Little Wild	A bronze walking trunk and turquoise leaf canopy frame tiny yellow eyes
 anchor_annie_3d	Anchor Annie	companion	hero	Abyss Club	Two gold anchors frame a stocky blue calf with a red bow and curled ears
-anchor_annie_ball_3d	Anchor Annie Ball	companion	part	Anchor Annie playset	The blue ball with gold anchors repeats the fittings on the matching calf
-ash_cartographer_3d	Ash Cartographer	companion	existing	Sky Forge	The angular orange surveyor keeps the back scrolls, long legs and pointed crest
-attendant_3d	Attendant	companion	figure	Afterlight	A curtain of sea-green hair hides the face above a floating robe and small pail
-bishop_bubblegulp_3d	Bishop Bubblegulp	companion	hero	Bubbleworks	A pink amphibian in a striped cap sits above twin turquoise streams in a stone bowl
-brazier_knight_3d	Brazier Knight	companion	existing	Sky Forge	The refreshed preview restores the arms, boots and red cape beneath the flame crest
-brood_heart_3d	Brood Heart	companion	figure	Hatchwood	A spiked cream shell with a central oval reads as a large closed hatching egg
-brood_pod_3d	Brood Pod	companion	part	Brood Heart hatch set	The separate orange pod with pale fins pairs with the round shell
-chochin_3d	Chochin	companion	mini	Afterlight	A ribbed lantern keeps its tongue but the green eye becomes a banded slit
-copycat_marcel_3d	Copycat Marcel	companion	hold	Pocket Circus	The folded mime pose survives but dark triangles break up the white mask
-cutter_kites_3d	Cutter Kites	companion	figure	Cloud Racers	A blue swept wing and cyan side lens give this little flyer a clear silhouette
-cutter_kites_twin_3d	Cutter Kites Twin	companion	figure	Cloud Racers	The matching twin has a purple lens for the other lane of a racing pair
-drain_wyrm_3d	Drain Wyrm	companion	part	Splashworks drain playset	The separate head and dangling plug face sideways and need the matching drain
-drowned_bather_3d	Drowned Bather	companion	hold	Splashworks	The striped shell remains bright but the face disappears behind a solid blue globe
-four_phases_3d	Four Phases	companion	hold	Moon Buddies	A pale figure turns away with no visible eyes or dark cape in this phase
+anchor_annie_ball_3d	Anchor Annie · Cannonball	companion	part	Anchor Annie playset	The blue ball with gold anchors repeats the fittings on the matching calf
+ash_cartographer_3d	The Ash Cartographer	companion	existing	Sky Forge	The angular orange surveyor keeps the back scrolls, long legs and pointed crest
+attendant_3d	The Attendant	companion	figure	Afterlight	A curtain of sea-green hair hides the face above a floating robe and small pail
+bishop_bubblegulp_3d	Baron Bubblegulp	companion	hero	Bubbleworks	A pink amphibian in a striped cap sits above twin turquoise streams in a stone bowl
+brazier_knight_3d	The Brazier Knight	companion	existing	Sky Forge	The refreshed preview restores the arms, boots and red cape beneath the flame crest
+brood_heart_3d	The Brood Heart	companion	figure	Hatchwood	A spiked cream shell with a central oval reads as a large closed hatching egg
+brood_pod_3d	The Brood Heart · Larva Pod	companion	part	Brood Heart hatch set	The separate orange pod with pale fins pairs with the round shell
+chochin_3d	The Lanternbloom	companion	mini	Afterlight	A ribbed lantern keeps its tongue but the green eye becomes a banded slit
+copycat_marcel_3d	Copycat Mirro	companion	hold	Pocket Circus	The folded mime pose survives but dark triangles break up the white mask
+cutter_kites_3d	The Cutter Kites · Cyan Eye	companion	figure	Cloud Racers	A blue swept wing and cyan side lens give this little flyer a clear silhouette
+cutter_kites_twin_3d	The Cutter Kites · Violet Eye	companion	figure	Cloud Racers	The matching twin has a purple lens for the other lane of a racing pair
+drain_wyrm_3d	The Drain Wyrm · Head	companion	part	Splashworks drain playset	The separate head and dangling plug face sideways and need the matching drain
+drowned_bather_3d	The Drowned Bather	companion	hold	Splashworks	The striped shell remains bright but the face disappears behind a solid blue globe
+four_phases_3d	The Four Phases	companion	hold	Moon Buddies	A pale figure turns away with no visible eyes or dark cape in this phase
 frostbyte_3d	Frostbyte	companion	figure	Frostbound	The dark coat and bright ice horns survive, though the knees uncross and the face turns left
-harvester_3d	Harvester	companion	hold	Moss & Moon	The teal head survives but both long hooked forearms vanish in the front view
-icebox_cubey_3d	Icebox Cubey	companion	mini	Frostbound	A raised ice cube and chunky blue tray grid read well beside Papa despite simplified face squares
-icebox_gran_3d	Icebox Gran	companion	hold	Frostbound	A black triangle replaces the face and glasses above the pink shawl, with no hands visible
-icebox_papa_3d	Icebox Papa	companion	hero	Frostbound	A rounded white fridge with mismatched magnet eyes and a red robe anchors the family
-ion_gremlin_3d	Ion Gremlin	companion	hero	Electronics	Bright pink legs and gold goggle eyes stand out beneath a compact blue jacket
-kiln_cantor_3d	Kiln Cantor	companion	existing	Sky Forge	An orange furnace window sits beneath a long brown chimney on three short legs
+harvester_3d	The Harvester	companion	hold	Moss & Moon	The teal head survives but both long hooked forearms vanish in the front view
+icebox_cubey_3d	Cubey	companion	mini	Frostbound	A raised ice cube and chunky blue tray grid read well beside Papa despite simplified face squares
+icebox_gran_3d	Grandma Freezerburn	companion	hold	Frostbound	A black triangle replaces the face and glasses above the pink shawl, with no hands visible
+icebox_papa_3d	Papa Fridge	companion	hero	Frostbound	A rounded white fridge with mismatched magnet eyes and a red robe anchors the family
+ion_gremlin_3d	The Ion Gremlin	companion	hero	Electronics	Bright pink legs and gold goggle eyes stand out beneath a compact blue jacket
+kiln_cantor_3d	The Kiln Warbler	companion	existing	Sky Forge	An orange furnace window sits beneath a long brown chimney on three short legs
 lady_gloss_3d	Lady Gloss	companion	figure	Palace Charms	A fan and silver spiral crown balance the broad faceted purple gown
-lady_gloss_glass_3d	Lady Gloss Glass	companion	part	Lady Gloss mirror set	The preview duplicates Lady Gloss without the striped mirror overlay
-lucky_bull_3d	Lucky Bull	companion	hero	Studio Arcade	A red vest, gold belt and waving hand distinguish the bull despite the fragmented eyes
-midas_jinn_3d	Midas Jinn	companion	hold	Studio Arcade	The blue figure still rises from a gold vessel but its eyes break into horizontal stripes
-mother_drain_3d	Mother Drain	companion	mini	Splashworks	A cream hood with tiny blue eyes, a tall silver ladle and a trailing plug read clearly
-ouroboros_engine_3d	Ouroboros Engine	companion	hero	Alpine Express	A silver train with stacked pink lights and little brass wheels suits a circular track
-ouroboros_engine_rail_3d	Ouroboros Engine Rail	companion	part	Ouroboros Engine train set	The gold ring and center hub remain, though the connecting spokes are absent
-ozeki_kappa_3d	Ozeki Kappa	companion	figure	Orbit League	The barrel belly, blue limbs and red belt read well against the dark turtle shell
-pallbearers_3d	Pallbearers	companion	figure	Afterlight	Four purple hats and thin bone legs frame the long pink seed casket in a single group
-pallbearers_coffin_3d	Pallbearers Coffin	companion	part	Pallbearers set	The separate pink casket lies level and matches the one the porters already carry
-plague_cherubs_3d	Plague Cherubs	companion	mini	Cabinet 13	The round pink puff and dangling bead suit a trio, though the wings look nearly edge-on
-pompom_pyra_3d	Pompom Pyra	companion	figure	Orbit League	Two bright orange pom-poms frame a blue newt whose tail disappears in front view
-proprietress_3d	Proprietress	companion	figure	Splashworks	The brass mirror and dark tiered dress remain distinct despite the loss of the mint glow
-ronin_rewind_3d	Ronin Rewind	companion	hold	Windwonder	The front view hides the clock moth’s trailing ribbon and leaves stray flecks beside its legs
-ser_aurelian_3d	Ser Aurelian	companion	figure	Relay Knights	A divided gold and plum shell gives the raised arm pose a distinctive silhouette
+lady_gloss_glass_3d	Lady Gloss · Reflection	companion	part	Lady Gloss mirror set	The preview duplicates Lady Gloss without the striped mirror overlay
+lucky_bull_3d	The Lucky Bull	companion	hero	Studio Arcade	A red vest, gold belt and waving hand distinguish the bull despite the fragmented eyes
+midas_jinn_3d	The Gilt Wraith	companion	hold	Studio Arcade	The blue figure still rises from a gold vessel but its eyes break into horizontal stripes
+mother_drain_3d	Little Mother Drain	companion	mini	Splashworks	A cream hood with tiny blue eyes, a tall silver ladle and a trailing plug read clearly
+ouroboros_engine_3d	The Tailbiter Engine	companion	hero	Alpine Express	A silver train with stacked pink lights and little brass wheels suits a circular track
+ouroboros_engine_rail_3d	The Tailbiter Engine · Ring Rail	companion	part	Ouroboros Engine train set	The gold ring and center hub remain, though the connecting spokes are absent
+ozeki_kappa_3d	The Brimdish Brawler	companion	figure	Orbit League	The barrel belly, blue limbs and red belt read well against the dark turtle shell
+pallbearers_3d	The Pallbearers	companion	figure	Afterlight	Four purple hats and thin bone legs frame the long pink seed casket in a single group
+pallbearers_coffin_3d	The Pallbearers · Seed Casket	companion	part	Pallbearers set	The separate pink casket lies level and matches the one the porters already carry
+plague_cherubs_3d	The Plague Puffs	companion	mini	Cabinet 13	The round pink puff and dangling bead suit a trio, though the wings look nearly edge-on
+pompom_pyra_3d	Pom-Pom Pyra	companion	figure	Orbit League	Two bright orange pom-poms frame a blue newt whose tail disappears in front view
+proprietress_3d	The Proprietress	companion	figure	Splashworks	The brass mirror and dark tiered dress remain distinct despite the loss of the mint glow
+ronin_rewind_3d	Rogue Rewind	companion	hold	Windwonder	The front view hides the clock moth’s trailing ribbon and leaves stray flecks beside its legs
+ser_aurelian_3d	Ser Aurelian, the Half-Gilt Duelist	companion	figure	Relay Knights	A divided gold and plum shell gives the raised arm pose a distinctive silhouette
 sever_3d	Sever	companion	hold	Abyss Club twins	The front view hides the hunter’s long yellow scarf, weakening the pairing with Siphon
 siphon_3d	Siphon	companion	figure	Abyss Club twins	A bright cyan flask and single eye stand out against the pointed purple hood
-snowglobe_oracle_3d	Snowglobe Oracle	companion	hold	Frostbound	The globe looks nearly black behind a central gold prong and five tassel tips float free
-sphinxrechaun_3d	Sphinxrechaun	companion	figure	Puzzle Palace	The head-on view hides the riddle beast’s spotted sides and curling tail
-sphinxrechaun_pots_3d	Sphinxrechaun Pots	companion	part	Sphinxrechaun puzzle set	Three tiny striped pots sit far apart and need the matching riddle beast for context
-spore_abbot_3d	Spore Abbot	companion	figure	Little Wild	The indigo mushroom cap sparkles with blue lamps above a speckled, fragmented stem
+snowglobe_oracle_3d	The Frostglass Oracle	companion	hold	Frostbound	The globe looks nearly black behind a central gold prong and five tassel tips float free
+sphinxrechaun_3d	The Riddlehoard	companion	figure	Puzzle Palace	The head-on view hides the riddle beast’s spotted sides and curling tail
+sphinxrechaun_pots_3d	The Riddlehoard · Golden Eggs	companion	part	Sphinxrechaun puzzle set	Three tiny striped pots sit far apart and need the matching riddle beast for context
+spore_abbot_3d	The Spore Elder	companion	figure	Little Wild	The indigo mushroom cap sparkles with blue lamps above a speckled, fragmented stem
 the_soak_3d	The Soak	companion	mini	Gloop Lab	The lime dome loses its pale floating spots and the smile breaks into fine dots
-tide_contessa_3d	Tide Contessa	companion	figure	Palace Charms	A coral bodice and flowing blue gown read well at doll scale despite a dark stripe across the eyes
-widow_cake_3d	Widow Cake	companion	hero	Cabinet 13	Three fluted pink tiers and a tiny ivory rider stand out despite the faded icing eyes
-widow_cake_wheel_3d	Widow Cake Wheel	companion	part	Widow Cake set	The pink striped wheel faces forward and hides the glaze drips along its rim
+tide_contessa_3d	The Tide Countess	companion	figure	Palace Charms	A coral bodice and flowing blue gown read well at doll scale despite a dark stripe across the eyes
+widow_cake_3d	The Widow Cake	companion	hero	Cabinet 13	Three fluted pink tiers and a tiny ivory rider stand out despite the faded icing eyes
+widow_cake_wheel_3d	The Widow Cake · Rolling Tier	companion	part	Widow Cake set	The pink striped wheel faces forward and hides the glaze drips along its rim
 zip_zephyr_3d	Zip Zephyr	companion	hold	Cloud Racers	The long red scarf and lower arms are unclear and one yellow antenna tip floats free

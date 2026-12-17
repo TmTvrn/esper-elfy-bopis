@@ -1,21 +1,10 @@
+import { turn } from './wing.js'
+
 // Small sculptures on the outside cheeks of the three electronics bays.
 // Face each one into the aisle, including its figure and raised trim.
 const {cos,sin,PI}=Math
 const sides=[-1,1],ink='#161537',cream='#fff2d0',gold='#ffbf33',brass='#a05528'
 const purple='#673eb6',lilac='#ba96ff',ice='#88f7fd',cyan='#1ccedc',rose='#ff5679'
-
-function turn(kit,x,z,angle){
-  const c=cos(angle),s=sin(angle)
-  const X=(u,v)=>x+c*u+s*v,Z=(u,v)=>z-s*u+c*v
-  const put=(kind,u,y,v,w,h,d,color,rx=0,a=0,rz=0)=>
-    kit.put(kind,X(u,v),y,Z(u,v),w,h,d,color,rx,angle+a,rz)
-  const box=(...p)=>put('box',...p)
-  const disc=(u,y,v,d,t,color)=>put('rod',u,y,v,d,t,d,color,PI/2)
-  const oval=(u,y,v,w,h,d,color,rz=0)=>put('bead',u,y,v,w,h,d,color,0,0,rz)
-  const figure=(id,u,y,v,size)=>kit.figure(id,X(u,v),y,Z(u,v),size,angle)
-  const logo=(key,u,y,v,w,h)=>kit.logo(key,X(u,v),y,Z(u,v),w,h,angle)
-  return {put,box,disc,oval,figure,logo}
-}
 
 // 09 • Signal Club. Pull apart the two button wells of the controller
 // from 147. Each side carries a figure on its own shoulder button.

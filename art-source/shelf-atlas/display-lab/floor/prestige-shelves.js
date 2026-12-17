@@ -24,7 +24,7 @@ export function timeTrial(kit){
   const disk=(x,y,z,d,t,c)=>put('rod',x,y,z,d,t,d,c,PI/2)
   casework(kit,ink,dark,aqua)
   const cast=[
-    ['ronin_rewind_3d','RONIN REWIND',berry,pink,1.003,.153,.352,2.418,5],
+    ['ronin_rewind_3d','ROGUE REWIND',berry,pink,1.003,.153,.352,2.418,5],
     ['cerebrax_3d','CEREBRAX',grape,orchid,1.313,0,.361,2.631,7],
     ['harvester_3d','HARVESTER',pool,aqua,1.123,-.108,.348,2.487,4]
   ]
@@ -151,7 +151,7 @@ export function pocketCircus(kit){
     box(x,.417,z-.188,w,.618,.376,book?wine:red)
     art(id,x,.417,z+.01,0,w-.012,.607)
   }
-  const performers=[[midas,'MIDAS JINN',blue],[bunny,'SNICKERLING',grape],[marcel,'COPYCAT MARCEL',ink]]
+  const performers=[[midas,'GILT WRAITH',blue],[bunny,'SNICKERLING',grape],[marcel,'COPYCAT MIRRO',ink]]
   performers.forEach(([id,name,tint],i)=>{
     const x=-1.111+i*.789,z=.589+.033*(i%2)
     box(x,.417,z-.407,.765,.618,.034,tint)

@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // Fold City's towers (021) meet the lantern tree from 026. The big casts
 // stand over their own boxed miniatures, as in the robot study (023).
 const ink='#101934',ice='#cbf7ff',cream='#fff5be',orange='#ff7619',gold='#ffc539'
@@ -42,7 +44,7 @@ function build({box,put,ball,logo,label,figure,art}){
     lamp(x,y+h*.86,z,w*.695,.028,d*.38,ice)
     logo('metal',x,y+h*.929,v+.011,w*.628,h*.144)
     label(String(i+1).padStart(2,'0'),x-w*.381,y+h*.932,v+.013,0,w*.115,h*.094,orange,ink)
-    label(model.replace('_',' ').toUpperCase(),x,y+h*.068,v+.015,0,w*.91,h*.109,ink,edge)
+    label(nameplate(model),x,y+h*.068,v+.015,0,w*.91,h*.109,ink,edge)
     put('rod',x,y+h*.151,z,w*.693,h*.034,d*.844,edge)
     const size=h*(i===0&&s>0?.755:.655)
     figure(model,x,y+h*.168,z+.026,size,-s*[.21,.14,.05,.14,.1,.12][i])

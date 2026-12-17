@@ -1,3 +1,5 @@
+import { nameplate as name } from './nameplate.js'
+
 // Atlas 044's gothic doll windows, the little rooms of 093 and the
 // gold proscenium of 009. The two open doors frame Mab's own toy stage.
 const ink='#150f27',berry='#351139',plum='#65195f',velvet='#902862',rose='#f36391'
@@ -17,9 +19,6 @@ function build({box,put,ball,logo,figure,label,art}){
   const round=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   const inset=(x,y,z,w,h,c)=>put('rod',x,y,z,w,.043,h,c,PI/2)
   const jewel=(x,y,z,w,h,c)=>put('gem',x,y,z,w,h,.078,c)
-  const names={seam_stalker:'Hushlurk',apron_ghoul:'Tallowgob',flesh_cabinet:'Dreadhinge',
-    frill_gulper:'Mirebelly',maw_maiden:'Madame Devoura',ribcage_brute:'Gorehusk'}
-  const name=id=>(names[id]??id.replaceAll('_',' ')).toUpperCase()
   const mab=-1.168
 
   // A stepped pair of shelves. Broad monsters take three windows per

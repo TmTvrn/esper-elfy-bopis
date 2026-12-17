@@ -167,6 +167,6 @@ export function rampart(kit){
   for(const k of sides)box(k*2.438,1.368,.334,.923,.072,.615,iron)
   carton(-1,true,'ser_aurelian_3d','SER AURELIAN',.818,-.18,.358)
   carton(1,true,'pledge_link','PLEDGE LINK',.763,-.23,.389)
-  carton(-1,false,'rivet_brute','RIVET BRUTE',.727,-.21,.36)
-  carton(1,false,'hazard_ogre','HAZARD OGRE',.748,-.41,.333)
+  carton(-1,false,'rivet_brute','COVERBREAKER',.727,-.21,.36)
+  carton(1,false,'hazard_ogre','SNORKMAW',.748,-.41,.333)
 }

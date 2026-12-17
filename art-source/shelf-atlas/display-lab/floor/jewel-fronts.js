@@ -1,3 +1,5 @@
+import { turn } from './wing.js'
+
 // Aisle-facing fittings. All three pairs sit inside the returns. Their
 // shelves turn toward the center so the original cards keep a clear view.
 const pi=Math.PI,cream='#fff4ce',peach='#ffc592',gold='#ffbe4b',bronze='#bd672f'
@@ -5,14 +7,7 @@ const red='#e42159',rose='#fa638b',pink='#ffb7bd',berry='#871748',wine='#521a43'
 const lilac='#b797f0',iris='#684697',plum='#302044',teal='#0e6975',mint='#7ce9cb'
 
 function wing(kit,x,z,yaw){
-  const c=Math.cos(yaw),s=Math.sin(yaw)
-  const X=(u,v)=>x+c*u+s*v,Z=(u,v)=>z-s*u+c*v
-  const put=(type,u,y,v,w,h,d,tint,rx=0,a=0,rz=0)=>
-    kit.put(type,X(u,v),y,Z(u,v),w,h,d,tint,rx,yaw+a,rz)
-  const box=(...p)=>put('box',...p)
-  const figure=(id,u,y,v,k,a=0)=>kit.figure(id,X(u,v),y,Z(u,v),k,yaw+a)
-  const oval=(u,y,v,w,h,d,col,a=0)=>put('bead',u,y,v,w,h,d,col,0,0,a)
-  const ball=(u,y,v,d,col)=>put('bulb',u,y,v,d,d,d,col)
+  const {put,box,figure,oval,ball}=turn(kit,x,z,yaw)
   const disk=(u,y,v,r,t,col)=>put('rod',u,y,v,2*r,t,2*r,col,pi/2)
   function strip(u,y,U,Y,v,w,d,col){
     box((u+U)/2,(y+Y)/2,v,Math.hypot(U-u,Y-y)+w*.24,w,d,col,0,0,Math.atan2(Y-y,U-u))

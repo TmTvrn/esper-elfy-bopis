@@ -178,7 +178,7 @@ function starline({put,box,solid,ball,label,art,figure,logo}) {
   sign('box',0,-.326,.597,2.402,.039,.193,gold)
   logo('star',x+.713*sin(view),floor+3.024,z+.713*cos(view),view,2.633,.841)
 
-  // Galaxy Stirrer mixes a real miniature spiral. The low sample bench
+  // Eddy Spiral mixes a real miniature spiral. The low sample bench
   // lets shoppers look down into it, with the smaller casts on the rim.
   const stir='galaxy_stirrer',cx=2.354,cz=29.784
   solid('Starline',cx-1.094,cx+1.094,cz-.699,cz+.699,floor,floor+2.511)
@@ -193,7 +193,7 @@ function starline({put,box,solid,ball,label,art,figure,logo}) {
     put('rod',u,floor+.569,v,.396,.061,.396,j%2?rose:sky)
     figure(stir,u,floor+.601,v,.381,a+.06)
   }
-  label('GALAXY STIRRER',cx,floor+.33,cz-1.045,pi,1.226,.219,milk,ocean)
+  label('EDDY SPIRAL',cx,floor+.33,cz-1.045,pi,1.226,.219,milk,ocean)
   for(let i=0;i<12;i++){
     const a=i*pi/6
     ball(cx+1.051*sin(a),floor+.116,cz+1.051*cos(a),.067,i%2?rose:mint)

@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // The Galaxy Rangers carton and the yellow sales bursts come from 079.
 // The open cases and the carded line follow the two scales of 043.
 const ink='#100e29',blue='#102378',royal='#1451c6',sky='#188cea',cyan='#46f5fc'
@@ -60,7 +62,7 @@ export function heroHall(kit){
     put('rod',x,.114+base/2,z-.206,.557,base,.424,paper)
     put('rod',x,.108+base,z-.206,.571,.013,.433,trim)
     logo('heroes',x,.859,z+.018,.504,.133)
-    label(id.replaceAll('_',' ').toUpperCase(),x,.171,z+.028,0,.623,.096,ink,white)
+    label(nameplate(id),x,.171,z+.028,0,.623,.096,ink,white)
     figure(id,x,.116+base,z-.208,size,yaw)
   })
   // A sealed Galaxy Rangers carton caps the row of open windows.
@@ -121,8 +123,8 @@ export function heroHall(kit){
     box(x,1.092,.613,w-.134,.141,.051,ink)
     label(text,x,1.091,.648,0,w-.202,.118,ink,rim)
   }
-  stage(-2.157,1.216,1.234,blue,cyan,'JET KNUCKLE')
-  stage(-.664,1.408,1.117,wine,gold,'RIFT BRUTE')
+  stage(-2.157,1.216,1.234,blue,cyan,nameplate('jet_knuckle'))
+  stage(-.664,1.408,1.117,wine,gold,nameplate('rift_brute'))
   for(let i=-2;i<=2;i++){
     put('gem',-.664+.152*i,1.279,.609,.072,.124,.046,flame,0,0,i*.236)
   }
@@ -159,7 +161,7 @@ export function heroHall(kit){
     box(x,1.098,z+.173,.654,.103,.351,ink)
     box(x,1.77,z+.103,.622,.117,.202,paper)
     logo('heroes',x,1.769,z+.215,.411,.108)
-    label(id.replaceAll('_',' ').toUpperCase(),x,1.098,z+.36,0,.613,.089,ink,white)
+    label(nameplate(id),x,1.098,z+.36,0,.613,.089,ink,white)
     figure(id,x,1.15,z+.192,size,yaw)
   })
 }

@@ -193,19 +193,44 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
   figure('gloaming_daub',.932,3.728,.153,1.281,-.17)
 }
 
-function tread({rack,box,disk,hero,banner}){
+function tread({rack,box,disk,hero,banner,figure,ball}){
   const ids=inventory(23,1,2,3,4,5)
   rack(0,-.644,3.55,.846,3,.576,ids,ink,gold,5)
   const h=rack(-1.108,.52,1.33,1.47,4,.45,ids,blue,gold,2)
   hero(-1.1,h,.36,1.53,-.09)
-  rack(.673,.49,2.19,1.422,1,.47,ids,ink,gold,3)
+  const deck=rack(.673,.49,2.19,1.422,1,.47,ids,ink,gold,3)
   for(let j=0;j<10;j++)box(-.42+j*.216,1.919-.132*j,.611,.106,.12,.85,gold,0,0,-.55)
   for(const v of [.17,1.049])box(.58,1.234,v,2.481,.124,.123,blue,0,0,-.55)
+  // A level carriage rides the ladder. Its two axles follow the incline,
+  // with a taller bracket at the downhill end to keep the bus upright.
+  const lift=.269,top=1.976
+  box(lift,top-.054,.609,.896,.108,.862,ink)
+  box(lift,top-.012,.609,.934,.026,.89,cherry)
+  for(const sign of [-1,1]){
+    const x=lift+sign*.316,y=1.919-(x+.42)*.132/.216+.138
+    box(x,(top-.047+y)/2,.609,.109,top-.047-y,.746,blue)
+    for(const v of [.229,.989]){
+      disk(x,y,v,.201,.109,.201,ink,half)
+      disk(x,y,v+(v>.6?.063:-.063),.122,.034,.122,gold,half)
+    }
+    box(lift+sign*.426,top+.048,.609,.054,.104,.863,gold)
+  }
+  for(let j=-2;j<=2;j++)box(lift+j*.109,top-.063,1.049,.063,.077,.018,gold,0,0,-.41)
+  figure('busling',lift,top+.001,.609,.789,-1.62)
+  // The next driver waits in the clear triangle below the upper rungs.
+  disk(-.051,deck+.03,.785,.733,.059,.679,cherry)
+  disk(-.051,deck+.067,.785,.668,.017,.642,paper)
+  figure('rollergeist',-.051,deck+.076,.785,.682,.33)
   for(let j=0;j<3;j++){
-    const u=.184+j*.568
+    const u=.406+j*.538
     box(u,2.188,-.52,.478,.37,.44,gold)
     box(u+.107,2.457,-.52,.24,.2,.38,ink)
-    for(const k of [-1,1])disk(u+k*.15,2.038,-.271,.23,.059,.23,ink,half)
+    box(u+.107,2.464,-.324,.171,.109,.015,sky)
+    for(const k of [-1,1]){
+      disk(u+k*.15,2.038,-.271,.23,.059,.23,ink,half)
+      disk(u+k*.15,2.038,-.233,.104,.032,.104,paper,half)
+    }
+    ball(u-.146,2.244,-.291,.063,[cherry,gold,mint][j])
   }
   banner('CLIMB  THE  RUNGS',.694,2.976,-.65,1.94,.42,ink,gold)
   for(const u of [-.13,1.51])box(u,2.4,-.838,.061,1.02,.061,gold)
@@ -547,26 +572,44 @@ function clockmaker({rack,hero,box,disk,bead,figure,logo,ball}){
   }
 }
 
-function jewels({rack,hero,put,box,disk,banner}){
+function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
   const ids=inventory(36,3,4,5,6,8,13,14)
   const y=rack(-.267,-.355,2.766,1.366,3,.513,ids,berry,gold,4)
-  hero(-.514,y,-.291,2.143,.17)
-  // The tallest jewel is off the counter, half-way up a freestanding chain.
+  hero(-.514,y,-.291,2.143,-.222)
+  // The pearl drop hangs clear of the open locket from the ramp. Its
+  // brass stand also supports the crest seen on either side of the aisle.
   rack(1.445,.023,.68,2.081,4,.485,ids,plum,gold,1)
-  disk(1.401,3.295,-.513,.063,2.419,.063,gold)
-  box(1.068,4.439,-.472,1.018,.044,.26,gold)
-  for(let i=0;i<8;i++)put('bead',.708,4.383-i*.131,-.451,.093,.139,.093,paper)
-  put('gem',.708,3.074,-.451,.766,.932,.642,pink)
+  const post=1.632,drop=1.112
+  disk(post,2.157,-.412,.264,.077,.277,gold)
+  disk(post,3.295,-.412,.066,2.419,.066,gold)
+  box(.514,4.439,-.394,2.359,.062,.27,gold)
+  for(const x of [-.484,1.263]){
+    disk(x,4.589,-.393,.043,.288,.043,gold)
+    ball(x,4.403,-.394,.117,paper)
+  }
+  crest(logo,'charms',.438,4.804,-.394,.151,2.512,.78)
+  for(let i=0;i<8;i++)put('bead',drop,4.364-i*.131,-.318,.101,.142,.101,paper)
+  disk(drop,3.508,-.318,.184,.106,.189,gold)
+  put('gem',drop,3.074,-.318,.766,.932,.642,pink)
   for(let j=0;j<3;j++){
     const u=-1.201+j*.921
     const h=rack(u,.811,.891,.868,1+j%2,.406,ids,ink,pink,2)
     for(let i=0;i<10;i++){
       const a=i*pi/5
       disk(u+Math.cos(a)*.309,h+.043,.813+Math.sin(a)*.278,.103,.097,.103,gold)
+      const t=a+pi/10
+      ball(u+Math.cos(t)*.309,h+.065,.813+Math.sin(t)*.278,.094,paper)
     }
     put('gem',u,h+.123,.83,.343,.294,.36,pop[j])
+    if(j===1){
+      // A tiny pearl stand seats Nacrelle over the centre bracelet.
+      disk(u,h+.223,.83,.354,.059,.349,gold)
+      disk(u,h+.26,.83,.306,.028,.311,paper)
+      figure('nacrelle',u,h+.274,.83,.584,-.49)
+    }
   }
-  banner('PALACE',1.443,2.3,.59,.824,.302,berry)
+  banner('CHARM BAR',1.443,2.3,.59,.824,.302,berry)
+  for(const k of [-1,1])disk(1.443+k*.257,2.221,.59,.041,.203,.041,gold)
 }
 
 function vanity({rack,hero,box,disk,bead,ball,put,logo}){
@@ -690,7 +733,7 @@ function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
   }
 }
 
-function orchard({rack,hero,logo,put,disk,bead,ball,box}){
+function orchard({rack,hero,logo,put,disk,bead,ball,box,figure}){
   const ids=inventory(14,1,2,3,4,5,6,7)
   const h=rack(-.727,-.141,2.025,1.993,2,.482,ids,'#402349',gold,4)
   hero(-.726,h,-.064,2.541,.217)
@@ -701,16 +744,33 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box}){
     const u=1.619-j*.419,v=Math.sin(j*2)*.313
     bead(u,5.006-u*.08+v,v,1.31,1.171,1.249,j%3?jade:leaf)
     if(j%2===0){
-      disk(u,4.129+.22*Math.cos(j),v,.019,1.414,.022,gold)
-      put('gem',u,3.486+.22*Math.cos(j),v,.227,.457,.227,paper)
+      // Vary the strands so the crystals clear both the crest and the
+      // little dragon's horns, including on the approach from the ramp.
+      const tip=[3.939,3.903,3.686,4.083][j/2],anchor=5.006-u*.08+v
+      disk(u,(anchor+tip)/2,v,.019,anchor-tip,.022,gold)
+      put('gem',u,tip,v,.227,.457,.227,paper)
+      disk(u,tip+.187,v,.108,.066,.106,gold)
     }
   }
   const shelf=rack(1.047,.978,1.391,1.115,1,.563,ids,berry,gold,2)
   for(let i=0;i<3;i++){
-    const u=.606+i*.429
+    const u=1.047+(i-1)*.474
     disk(u,shelf+.059,1.022,.427,.117,.427,wood)
-    bead(u,shelf+.342,1.022,.354,.584,.395,[mint,pink,gold][i])
-    ball(u-.059,shelf+.46,1.162,.055,paper)
+    if(i===1){
+      // The pink egg is opening. Nest the small visitor in its shell,
+      // with a low jagged edge so the eyes are visible from either side.
+      bead(u,shelf+.196,1.022,.451,.256,.423,pink)
+      disk(u,shelf+.276,1.022,.442,.036,.431,berry)
+      for(let j=0;j<7;j++){
+        const a=j*2*pi/7
+        put('gem',u+.191*Math.cos(a),shelf+.289,1.022+.189*Math.sin(a),
+          .184,j%2?.184:.126,.081,pink,0,half-a)
+      }
+      figure('garden_sentry',u,shelf+.294,1.022,.589,-.19)
+    }else{
+      bead(u,shelf+.342,1.022,.354,.584,.395,i?gold:mint)
+      ball(u-.059,shelf+.46,1.162,.055,paper)
+    }
   }
   logo('hatch',1.042,3.215,.403,1.776,.534)
   logo('hatch',1.042,3.215,-.894,1.776,.534,pi)

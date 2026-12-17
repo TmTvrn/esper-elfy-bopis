@@ -74,7 +74,7 @@ export function expeditionEnd(kit){
   cord(-.55,.747,-.02,.576,.465,.024,amber)
   cord(-.02,.576,.498,.747,.465,.024,amber)
   box(0,.629,.491,.768,.146,.042,pine)
-  label('RANGER GECKO',0,.629,.525,0,.703,.111,pine,paper)
+  label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
   figure('ranger_gecko',-.155,.8,.286,.718,-.045)
 
   // The enamel compass on the pack's left shoulder. A pair of small

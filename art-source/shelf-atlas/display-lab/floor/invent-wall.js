@@ -68,8 +68,8 @@ function bench({put,box,ball,art,label,logo,figure}){
   box(0,1.348,.814,6.139,.158,1.524,copper)
   box(0,1.424,.814,6.146,.069,1.535,gold)
   for(const x of [-2.843,2.843])for(let i=0;i<3;i++)box(x+(i-1)*.118,1.335,1.582,.064,.108,.015,ink,0,0,-.58)
-  tag('GOGGLE STRIDER',-2.038,1.328,1.585,1.075,.127)
-  tag('GAUGE BOILER',2.053,1.328,1.585,1.057,.127)
+  tag('PERISCOUT',-2.038,1.328,1.585,1.075,.127)
+  tag('GAUGEWRIGHT',2.053,1.328,1.585,1.057,.127)
   tag('BUILD YOUR OWN',0,1.328,1.584,1.514,.126)
 
   // Centre pegboard. A pinned parts drawing shows the wheel, axle and

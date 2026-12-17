@@ -30,7 +30,7 @@ const ends=[
   [16,1,'frostfire','Frostfire',13,elementEnd,2.32,-.04],
   [44,-1,'idol','Grand Idol Thrum',37,idolEnd],
   [34,-1,'caps','Snap Caps',60,snapEnd,2.31,-.04],
-  [42,-1,'expedition','Little Wild • Ranger Gecko',29,expeditionEnd,2.32,.07],
+  [42,-1,'expedition','Little Wild • Moplurk',29,expeditionEnd,2.32,.07],
   [41,1,'stitches','Soft Studio • Stitch by stitch',25,stitchEnd,2.35,-.24],
   [23,1,'nursery','Hatchwood • The night nursery',14,nurseryEnd,2.35,.15],
   [22,-1,'quarry','Bolt Crew • Crystal quarry',23,quarryEnd,2.23,-.27],

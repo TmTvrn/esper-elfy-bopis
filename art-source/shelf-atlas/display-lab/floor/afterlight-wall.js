@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // The lantern sets of atlas 009 and the warm bedtime display in 118.
 // The gold lantern and moon on the wordmark grow into working-size lamps.
 const ink='#171432',night='#291854',iris='#4e3597',lilac='#9e82fc',mist='#d5d3ff'
@@ -58,7 +60,7 @@ function build({put,box,ball,logo,figure,label,art}){
     oval(x,y+.689,z,.641,.068,.645,c)
     oval(x,y+.727,z,.667,.022,.659,gold)
     box(x,y+.069,z+.308,.607,.116,.049,ink)
-    label(id.replaceAll('_',' ').toUpperCase(),x,y+.072,z+.338,0,.596,.103,ink,milk)
+    label(nameplate(id),x,y+.072,z+.338,0,.596,.103,ink,milk)
     box(x,y+.712,z+.236,.518,.117,.166,night)
     logo('afterlight',x,y+.714,z+.333,.448,.137)
     figure(id,x,y+.147,z+.069,.466,facing[id]??-.133*x)

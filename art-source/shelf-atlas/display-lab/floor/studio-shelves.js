@@ -1,3 +1,5 @@
+import { nameplate } from './nameplate.js'
+
 // Rear of the two attic gondolas. The warm baker's counter and the
 // jewel-toned catwalk share only the joinery and the small round insets.
 const {sin,cos,PI}=Math
@@ -62,7 +64,7 @@ export function tinyBatch(kit){
     box(x,.173,z-.23,.689,.108,.465,c)
     box(x,.833,z-.232,.689,.115,.471,milk)
     for(let j=-3;j<=3;j++)box(x+j*.094,.226,z+.009,.094,.033,.023,j%2?milk:tint)
-    label(id.replaceAll('_',' ').toUpperCase(),x,.17,z+.025,0,.617,.081,c,milk)
+    label(nameplate(id),x,.17,z+.025,0,.617,.081,c,milk)
     logo('tiny-batch',x,.832,z+.026,.494,.123)
     figure(id,x,.231,z-.204,size,a)
   }
@@ -207,7 +209,7 @@ export function dressCircle(kit){
     box(x,.849,z-.229,.752,.102,.454,paper)
     oval(x,.229,z-.209,.661,.027,.436,gold)
     logo('dress-circle',x,.845,z+.009,.547,.135)
-    label(id.replaceAll('_',' ').toUpperCase(),x,.17,z+.025,0,.589,.091,paper,milk)
+    label(nameplate(id),x,.17,z+.025,0,.589,.091,paper,milk)
     figure(id,x,.244,z-.218,size,yaw)
   }
 

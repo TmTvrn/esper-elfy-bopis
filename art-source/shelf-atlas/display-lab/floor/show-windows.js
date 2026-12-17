@@ -9,6 +9,8 @@ import { skyAndWater } from './science-front.js'
 import { consoles, videoGames, handhelds } from './electro-fronts.js'
 import { modelKits, buildingSets, crafts } from './maker-fronts.js'
 import { discovery, rescue, hatchery, arcade } from './original-fronts.js'
+import { playsets, robots } from './play-fronts.js'
+import { tryMe, plushTheater } from './theater-fronts.js'
 import { featureKit } from './feature-kit.js'
 import { anchors } from './anchors.js'
 import { trackWindow, flightWindow, brickWindow, marbleWindow, boilerWindow,
@@ -18,7 +20,9 @@ import { trackWindow, flightWindow, brickWindow, marbleWindow, boilerWindow,
 export const windows=[
   [1,'Hero Hall • Fire and foam',79,actions],
   [2,'Deep Glow • Crystal couriers',2,sets],
+  [3,'Motor Pool • Skyline circuit',46,playsets],
   [4,'Vinyl Vault • Monster capsules',20,softVinyl],
+  [5,'Robot Commander • Twin docking bays',133,robots],
   [6,'Dress Circle • Perfume bows',44,fashion],
   [7,'Little Homes • Pocket parlors',44,miniWorlds],
   [8,'Palace Charms • Pearl lockets',36,accessories],
@@ -30,6 +34,8 @@ export const windows=[
   [14,'Fold City • Clock towers',21,buildingSets],
   [15,'Ink Parade • Paint palettes',22,crafts],
   [16,'Sky & Water • Science bench',13,skyAndWater],
+  [17,'Noise Parade • Sound check',3,tryMe],
+  [18,'Plush Theater • The flying act',15,plushTheater],
   [19,'Prize Claw',30,pocketToys],
   [20,'Cabinet 13 • Court of fools',9,collectors],
   [21,'Discovery Lab • Tide and thunder',13,discovery],
@@ -70,7 +76,7 @@ export const windowTour=windows.map(([id,name,ref])=>{
 
 export function buildWindow(ctx,b){
   const item=windows.find(([id])=>id===+b.id)
-  if(!item)return
+  if(!item)throw Error('Missing shop window '+b.id)
   const [dept,name,,build]=item
   const {x:u=0,y:baseY=0,w=6,h=2.8}=b.opening??{}
   const v=b.opening?-.19:0
