@@ -1,0 +1,73 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {casting} from './casting.mjs'
+import {toyHomes} from './toy-homes.mjs'
+
+const rows=casting()
+const {summary,ledger,substitutions,proposals,stopsLosingAllModels,differences}=toyHomes(rows)
+const byId=new Map(ledger.map(r=>[r.id,r]))
+const use=(id,key)=>byId.get(id).secondary.find(s=>s.key===key)
+
+test('each placed model has one live home and every copy is accounted for once',()=>{
+  assert.equal(ledger.length,summary.placed)
+  assert.equal(byId.size,ledger.length)
+  for(const row of rows){
+    const result=byId.get(row.id)
+    if(!row.sites.length){
+      assert.equal(result,undefined)
+      continue
+    }
+    assert.ok(row.sites.some(s=>s.key===result.home.key),row.id)
+    const counts=sites=>sites.map(s=>[s.key,s.count]).sort()
+    assert.deepEqual(counts([result.home,...result.secondary]),counts(row.sites),row.id)
+    assert.ok(result.reason.length>10)
+  }
+  assert.equal(ledger.reduce((n,r)=>n+r.copies,0),summary.copies)
+  assert.equal(summary.multipleStops,rows.filter(r=>r.sites.length>1).length)
+})
+
+test('a shared department cannot hide a second game, and a missing code does not imply a second product',()=>{
+  assert.equal(use('vertex_bruiser','replay').role,'retail overlap')
+  assert.ok(differences.reviewBeyondRecordedDepartments.includes('vertex_bruiser'))
+  assert.equal(use('patchgrowl','studio').family,'same line')
+  assert.equal(use('crinkleton','prize-acts').family,'same line')
+  assert.equal(use('gauge_boiler','front29').role,'preview')
+  assert.equal(use('gauge_boiler','front13').role,'borrowed window')
+  assert.deepEqual(byId.get('mab_milktooth').local,['cabinet ×2'])
+  assert.equal(byId.get('mab_milktooth').secondary.length,0)
+})
+
+test('the podium, pawn, fitted parts and crane load stay separate from retail stock',()=>{
+  for(const id of ['voltkin','pipkin_wisp','scoreblaze'])assert.equal(use(id,'kiosk').role,'winner')
+  for(const id of ['globbo_prime','springjeer'])assert.equal(use(id,'games').role,'pawn')
+  assert.equal(use('pilot_quib_3d','robotShop').role,'cockpit part')
+  assert.equal(use('hazard_ogre','lift').role,'moving load')
+  assert.equal(byId.get('hazard_ogre').home.key,'rampart')
+  assert.equal(use('busling','island-claw').role,'track demonstration')
+})
+
+test('proposals touch only secondary overlaps and flag the loss of both controller figures',()=>{
+  for(const {id,stop,home} of proposals){
+    assert.notEqual(stop,home)
+    assert.equal(use(id,stop).family,'different line')
+  }
+  assert.deepEqual(stopsLosingAllModels,['front9'])
+  assert.deepEqual(proposals.map(p=>p.id).sort(),['scoreblaze','voltkin'])
+  assert.equal(use('tidebauble','front11'),undefined)
+  assert.equal(use('crinkleton','front14'),undefined)
+  assert.equal(use('rollergeist','island-claw'),undefined)
+})
+
+test('a new multi-stop toy requires explicit review instead of a size-based guess',()=>{
+  assert.throws(()=>toyHomes([{id:'new',sites:[{key:'big',max:2},{key:'small',max:1}]}]),/Review primary shelf for new/)
+})
+
+test('the private pilot log stays separate from pending proposals and retains each proposed home',()=>{
+  const homes={slate_porter:'quarry',quakewright_3d:'quarry',globbo_prime:'titans',snickerling:'circus',tidebauble:'tide'}
+  assert.deepEqual(Object.fromEntries(substitutions.map(s=>[s.id,s.home])),homes)
+  assert.deepEqual(substitutions.map(s=>s.stop).sort(),['caps','caps','front21','lift','lift'])
+  for(const {id,removed,prop} of substitutions){
+    assert.ok(removed&&prop,id)
+    assert.ok(!proposals.some(p=>p.id===id),id)
+  }
+})

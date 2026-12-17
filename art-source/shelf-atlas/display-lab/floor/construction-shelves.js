@@ -74,7 +74,30 @@ export function liftCrew(kit){
     put('rod',u,1.822,.36,.165,.073,.165,red)
     ball(u,1.873,.362,.093,yellow)
     box(u,.776,.396,.841,.096,.445,c)
-    figure(['slate_porter','quakewright_3d','arc_welder'][j],u,.824,.4,[.628,.732,.531][j],[-.097,.12,-.113][j])
+    // From load to hook to operator. Keep both stone characters in
+    // the quarry, where their crystal samples can be seen together.
+    if(j===0){
+      box(u,.853,.403,.661,.058,.338,gold)
+      for(const s of [-1,0,1])box(u+s*.248,.852,.576,.097,.041,.018,ink)
+      for(let i=0;i<3;i++){
+        const y=.964+.161*i
+        for(const s of [-1,1])box(u+s*.145,y,.395,.284,.153,.307,(i+(s>0))%2?stone:'#a2baca')
+      }
+      for(const s of [-1,1]){
+        box(u+s*.221,1.124,.405,.049,.501,.326,yellow)
+        box(u+s*.221,1.021,.582,.084,.084,.034,red)
+      }
+    }else if(j===1){
+      for(const s of [-1,1])bar(u+s*.184,1.536,u+s*.089,1.325,.407,.025,stone)
+      box(u,1.321,.401,.371,.161,.21,yellow)
+      for(const k of [-1,0,1])box(u+k*.114,1.321,.514,.058,.147,.014,ink,0,0,-.42)
+      box(u,1.202,.394,.102,.118,.116,red)
+      disk(u,1.127,.425,.153,gold,.117)
+      for(let i=0;i<9;i++){
+        const a=PI/2+i*.489,b=a+.489
+        bar(u+.126*cos(a),1.008+.126*sin(a),u+.126*cos(b),1.008+.126*sin(b),.421,.064,yellow,.106)
+      }
+    }else figure('arc_welder',u,.824,.4,.531,-.113)
     for(const s of [-1,1])box(u+s*.418,1.22,.337,.032,.971,.347,c)
   }
   box(1.459,1.765,.334,2.836,.042,.47,white)

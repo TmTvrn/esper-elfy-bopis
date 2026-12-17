@@ -20,7 +20,7 @@ export function discovery(kit){
   const ocean='#155174',pool='#09a6c6',foam='#a1ffec',copper='#ff853e'
   for(const s of sides){
     const x=s*2.088
-    // Rise behind the crests of the existing wave. The two castings can
+    // Rise behind the crests of the existing wave. The two models can
     // be seen over the low point of each crest from the shopping aisle.
     box(x,2.391,-.469,.688,.082,.477,ocean)
     drum(x,2.544,-.375,.255,.24,.228,copper)
@@ -29,7 +29,18 @@ export function discovery(kit){
     drum(x,2.744,-.303,.683,.03,.559,foam)
     for(const t of sides)drum(x+t*.27,2.449,-.574,.053,.037,.053,gold)
   }
-  figure('tidebauble',-2.088,2.759,-.261,.547,.45)
+  // The canal's tiny test boat has a copper hull and two ribbed sails.
+  const boat=-2.088
+  for(const [y,w,c] of [[2.788,.36,ocean],[2.833,.474,copper],[2.875,.553,gold]])
+    drum(boat,y,-.284,w,.052,.231,c)
+  box(boat,3.132,-.26,.026,.497,.031,ink)
+  for(const side of sides)for(let i=0;i<8;i++){
+    const w=(8-i)*.026
+    box(boat+side*(.015+w/2),2.926+i*(side===1?.04:.05),-.252,w,side===1?.04:.05,.039,
+      side===1?foam:i===2||i===3?copper:paper)
+  }
+  box(boat-.059,3.344,-.265,.119,.054,.026,copper)
+  for(const s of sides)disc(boat+s*.097,2.836,-.17,.043,.021,ocean)
   figure('thunderbell_3d',2.088,2.759,-.257,.521,-.45)
   // A single slender stem carries the bubbles from the submerged pump.
   rail(-1.848,2.72,-1.63,3.066,-.135,.021,.024,pool)

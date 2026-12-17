@@ -234,7 +234,8 @@ export function mast(b,kit){
   const {box,label,base,pop,trim}=kit
   const [,form]=designs[+b.id-1],side=+b.id%2?1:-1
   const top=Math.max(2.85,...b.prims.map(p=>p.y+(p.h||0)))
-  const y=top+[.432,.49,.561][b.level],z=.42
+  // Let the boat's pennant and the sun read below the Discovery Lab plate.
+  const y=top+[.432,.49,.561][b.level]+(b.id==='21'?.39:0),z=.42
   const w=Math.min(3.46,1.677+b.title.length*.125)
   const title=-side*.224,num=-side*(w/2+.786)
   // An enamel station plate, a stepped arcade cabinet or a pitched roof.

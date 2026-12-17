@@ -66,7 +66,11 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
 
 for(const [id,homes,front,neighbor] of [
   ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','papier'],
-  ['tidebauble',{tide:6,front31:1,front21:1},'front11','pipkin_wisp']
+  ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
+  ['slate_porter',{quarry:1},'lift','arc_welder'],
+  ['quakewright_3d',{quarry:1},'lift','hazard_ogre'],
+  ['globbo_prime',{titans:10,games:1},'caps','dispensary_kiosk'],
+  ['snickerling',{circus:5,tricks:2,front43:1},'caps','dispensary_kiosk']
 ]){
   test(`${id} keeps its home displays and ${neighbor} stays at ${front}`,()=>{
     const sites=model=>rows.find(r=>r.id===model).sites
@@ -74,3 +78,8 @@ for(const [id,homes,front,neighbor] of [
     assert.equal(sites(neighbor).find(s=>s.key===front)?.count,1)
   })
 }
+
+test('Tide and thunder keeps the bell beside the canal after the boat substitution',()=>{
+  const cast=rows.filter(r=>r.sites.some(s=>s.key==='front21'))
+  assert.deepEqual(cast.map(r=>r.id),['thunderbell_3d'])
+})

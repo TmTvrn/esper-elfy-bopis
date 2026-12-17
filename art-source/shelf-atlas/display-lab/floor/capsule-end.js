@@ -40,7 +40,7 @@ export function snapEnd({box,put,figure,art,logo,ball}){
   }
   dial(x,.59,.445,.208)
   figure('dispensary_kiosk',x,.718,.321,.601,.04)
-  // Field of prizes and the two winners. Cheeks of a capsule are a
+  // Field of prizes and the two samples. Cheeks of a capsule are a
   // matched pair of flattened shells with a contrasting equator.
   function prize(u,h,z,w,c,base){
     put('bead',u,h+w*.101,z,w*.985,w*.784,w*.985,c)
@@ -65,7 +65,19 @@ export function snapEnd({box,put,figure,art,logo,ball}){
     disk(center,y+.25,.119,.472,.021,j?plum:violet)
     round(center,y+.034,.293,.42,.068,.366,c)
     round(center,y+.066,.293,.388,.02,.329,milk)
-    figure(j?'globbo_prime':'snickerling',center,y+.076,.29,.403,-.12*side)
+    // Enlarged samples match the two shells visitors can win.
+    const h=y+.271
+    prize(center,h,.288,.395,j?purple:red,j?violet:blue)
+    disk(center,h,.491,.23,.023,ink)
+    if(j){
+      for(let i=0;i<5;i++){
+        const a=2*PI*i/5
+        put('gem',center+.045*Math.sin(a),h+.045*Math.cos(a),.516,.068,.117,.026,yellow,0,0,-a)
+      }
+    }else {
+      for(const i of [-1,0,1])box(center+.059*i,h,.517,.032,i?.117:.169,.023,i?milk:green,0,0,-.36)
+      for(const s of [-1,1])round(center,h+s*.083,.288,.359,.019,.359,yellow)
+    }
     prize(.47-side*.246,y+.089,.365,.151,j?yellow:red,j?red:blue)
   }
   box(0,1.894,.16,1.726,.399,.175,plum)

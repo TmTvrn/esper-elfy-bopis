@@ -71,7 +71,7 @@ export const windowTour=windows.map(([id,name,ref])=>{
   const l=anchors.findIndex(list=>list.some(([n])=>n===id))
   const [,x,z,q]=anchors[l].find(([n])=>n===id)
   const a=q*Math.PI/2,d=({3:3.37,14:3.38,19:3.06})[id]??3.89,u=id===19?.17:0
-  return ['front'+id,name,ref,l,x+d*Math.sin(a)+u*Math.cos(a),z+d*Math.cos(a)-u*Math.sin(a),x,z,1.76]
+  return ['front'+id,name,ref,l,x+d*Math.sin(a)+u*Math.cos(a),z+d*Math.cos(a)-u*Math.sin(a),x,z,id===21?2.37:1.76]
 })
 
 export function buildWindow(ctx,b){
