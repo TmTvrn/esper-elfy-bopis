@@ -24,7 +24,7 @@ function fixtures(build){
     mesh.scale.set(w,h,d)
     mesh.updateMatrixWorld()
     parts.push(mesh)
-    if(type==='box'&&h<.01&&d>2&&w>.84)lanes.push({x,y,z,w,d})
+    if(type==='box'&&h<.01&&d>1.5&&w>.84)lanes.push({x,y,z,w,d})
   }
   build({put,solid:()=>{},
     box:(...args)=>put('box',...args),
@@ -116,5 +116,20 @@ test('three cart approaches stay clear of dining furniture, parked carts and the
     for(const b of areas)if(b.maxY>floor+.04&&b.minY<floor+2.2)
       assert.ok(x+w/2<=b.minX||x-w/2>=b.maxX||z+d/2<=b.minZ||z-d/2>=b.maxZ,b.area)
     areas.push({area:'occupied queue',minX:x-w/2,maxX:x+w/2,minY:floor,maxY:floor+1.8,minZ:z-d/2,maxZ:z+d/2})
+  }
+})
+
+test('four serving marks leave turning space even when a family stops at Chimepuff Picnic',()=>{
+  const {world}=buildFloor()
+  const spots=picnic.parts.filter(m=>m.geometry===shape.rod&&Math.abs(m.scale.x-.638)<1e-6)
+  assert.equal(spots.length,4)
+  for(const {x,z,d} of picnic.lanes){
+    const line=spots.filter(m=>m.position.x===x).map(m=>m.position.z).sort((a,b)=>a-b)
+    assert.equal(line.length,2)
+    assert.ok(line[0]-.319>=z-d/2&&line[1]+.319<=z+d/2&&line[1]-line[0]>=1.07)
+    const rails=world.solids.filter(s=>s.area==='Rail'&&s.minY===STEP&&s.minZ>z&&s.minX<x&&s.maxX>x)
+    const width=Math.min(...rails.map(s=>s.minZ))-z-d/2
+    // An adult stopped next to a Luna basket, plus a cart turning behind.
+    assert.ok(Number.isFinite(width)&&width>=.5+.809+1.44,width)
   }
 })

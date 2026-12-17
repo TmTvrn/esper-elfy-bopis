@@ -102,8 +102,10 @@ export function terrace(api){
   }
 
   // Two 86 cm lanes end at the counter. Keep them between the cart
-  // parking spaces, outside the clear 2.39 m promenade behind the queue.
-  for(const s of sides)picnicLane({box,put},s*.51,0,2.35,s>0)
+  // parking spaces, outside the clear promenade behind the queue. The
+  // 1.90 m inlays keep both waiting spots at the same pitch and leave
+  // 2.80 m to the rail, so a family can stop at a table and still be passed.
+  for(const s of sides)picnicLane({box,put},s*.51,0,2.18,s>0,1.9)
 
   // Snack Express satellite car. Recessed tray return and waste slot at right.
   solid(0,.71,2.32,.94,2.47)
