@@ -1,0 +1,99 @@
+{
+  "job_id": "retail/moonmilk-night-shakes",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    682,
+    164
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      236.0,
+      68.0
+    ],
+    [
+      918.0,
+      68.0
+    ],
+    [
+      918.0,
+      232.0
+    ],
+    [
+      236.0,
+      232.0
+    ]
+  ],
+  "crop_polygon": [
+    [
+      236,
+      232
+    ],
+    [
+      236,
+      122
+    ],
+    [
+      300,
+      112
+    ],
+    [
+      360,
+      96
+    ],
+    [
+      420,
+      82
+    ],
+    [
+      500,
+      72
+    ],
+    [
+      577,
+      68
+    ],
+    [
+      655,
+      72
+    ],
+    [
+      735,
+      82
+    ],
+    [
+      795,
+      96
+    ],
+    [
+      855,
+      112
+    ],
+    [
+      918,
+      122
+    ],
+    [
+      918,
+      232
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); polygon alpha; front-on arched counter header (MOONMILK / Night shakes on pale birch), arch die-cut from a hand-placed polygon; no warp needed",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Moonmilk · night shakes"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

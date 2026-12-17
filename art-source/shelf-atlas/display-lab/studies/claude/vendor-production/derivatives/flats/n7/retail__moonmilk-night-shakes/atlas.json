@@ -1,0 +1,36 @@
+{
+ "job_id": "retail/moonmilk-night-shakes",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 2.3977,
+ "faces": {
+  "wrap": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    193
+   ],
+   "size_mm": [
+    420.4070449666731,
+    80.62257748298549
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.99219,
+    0.19629
+   ],
+   "uv_gl": [
+    0.00781,
+    0.80371,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up; faces upright as seen on the shelf",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__moonmilk-night-shakes/flat.svg"
+}

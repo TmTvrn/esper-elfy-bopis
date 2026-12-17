@@ -1,0 +1,58 @@
+{
+ "job_id": "retail/solghee-sunspill",
+ "status": "ready",
+ "worker": "N7-B",
+ "carrier": "egg sticker (single kiss-cut label)",
+ "carrier_reason": "The squeeze drop carries one matte ivory egg sticker fully surrounded by yellow; the pack body itself is unprinted, so the sticker is the carrier.",
+ "sticker_mm": [
+  40.0,
+  48.0
+ ],
+ "drop_mm_assumed": {
+  "h": 118,
+  "belly_d": 62
+ },
+ "provisional_size": true,
+ "flood_colour": "#f1ebdd",
+ "face_px_per_mm": 0.16,
+ "back_copy": {
+  "text": "A fine orange sun on ivory paper, set on a golden drop of popcorn drizzle.",
+  "words": 15,
+  "where": "sheet liner beside the sticker (the sticker is single-sided)",
+  "source": "solghee-sunspill_master.txt (codex/vendor-production@3fc7db0): fine orange sun, ivory egg sticker, golden drop",
+  "claims": "none"
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85"
+ },
+ "notes": "Earlier practice preset derivatives/flats/snacks/sunspill-drop-label.svg used the same 40 x 48 egg; this one carries the approved master art.",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "11fc89b934d081f864b32e3680daf0e61a8cfa814b3e2833adc1bfc327915efe"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7carrier.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "branch": "claude/vendor-production",
+  "renderer": "cairosvg"
+ },
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ]
+}

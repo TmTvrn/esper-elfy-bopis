@@ -1,0 +1,57 @@
+{
+  "job_id": "retail/solghee-sunspill",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    690,
+    878
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      864,
+      0
+    ],
+    [
+      864,
+      1152
+    ],
+    [
+      0,
+      1152
+    ]
+  ],
+  "method": "whole squeeze drop on transparency (tools/cutout.py --mode flat --shadow drop): the pack body that carries the sticker, for a cutout facing",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.662,
+    "fringe": null,
+    "halo_ratio": 0.115,
+    "bbox": [
+      183,
+      162,
+      658,
+      846
+    ]
+  },
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Sunspill · popcorn drizzle"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

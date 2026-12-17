@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/lumnal-prismelt",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lumnal-prismelt/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    185,
+    343
+  ],
+  "alpha": true,
+  "crop_rect": [
+    340,
+    146,
+    200,
+    340
+  ],
+  "method": "crop + tools/cutout.py --mode flat --pad 8 the suspended blush-to-blue double-pointed prism, the brand emblem, keyed off the black field",
+  "cutout_report": {
+    "mode": "flat",
+    "confidence": 0.65,
+    "halo_ratio": 0.063,
+    "bbox": [
+      12,
+      0,
+      169,
+      327
+    ]
+  },
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Prismelt · twin ice"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

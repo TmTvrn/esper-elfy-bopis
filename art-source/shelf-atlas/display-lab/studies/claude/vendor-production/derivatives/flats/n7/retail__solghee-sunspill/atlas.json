@@ -1,0 +1,36 @@
+{
+ "job_id": "retail/solghee-sunspill",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 21.0,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    840,
+    1008
+   ],
+   "size_mm": [
+    40.0,
+    48.0
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.82812,
+    0.99219
+   ],
+   "uv_gl": [
+    0.00781,
+    0.00781,
+    0.82812,
+    0.99219
+   ]
+  }
+ },
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up; faces upright as seen on the shelf",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solghee-sunspill/flat.svg"
+}

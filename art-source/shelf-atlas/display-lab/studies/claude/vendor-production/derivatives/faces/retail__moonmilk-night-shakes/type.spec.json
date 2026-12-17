@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  682,
+  164
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "MOONMILK",
+   "x": 341,
+   "y": 76,
+   "size": 87.87878787878788,
+   "fill": "#1e2a44",
+   "tracking": 0.02,
+   "fit": 450
+  },
+  {
+   "text": "Night shakes",
+   "x": 341,
+   "y": 128,
+   "weight": 400,
+   "size": 51.515151515151516,
+   "fill": "#1e2a44",
+   "fit": 280
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/moonmilk-night-shakes",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e"
+ }
+}
