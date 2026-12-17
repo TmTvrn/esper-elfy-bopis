@@ -4,8 +4,28 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dieline.json",
-   "commit": null,
    "sha256": "5ff8bf6c88c74b46dc7ee57d09b52004706a5ddfea197607da3b0a4d6d78bf44"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dressed.svg",
+   "sha256": "46800cff71f43787f5650013e5adc55e38a8a97519e115a1805f7e9615bf2948"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-name-outlined.svg",
+   "sha256": "5b4c1dc2d24cb7ffab4b7f2d03ac1d04cb2561047262aaf323d8c09937d4568c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-side-outlined.svg",
+   "sha256": "3d8ac22edbec6c541e1dc46698d2202d357d48b08bf41522a666ee4dda27a5bf"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-back-live.svg",
+   "sha256": "113831572fbf580d7f69607c54be3e42d3dcef4e76b76399d91e6bfea40b1f5a"
   }
  ],
  "output": {
@@ -88,14 +108,15 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/fits/v2/tmp-mirebelly-blister.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dressed.svg (art layer only, rasterised at 3 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:48:34Z"
- }
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-dieline.json --px-per-mm 3 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/blister-atlas.png"
 }

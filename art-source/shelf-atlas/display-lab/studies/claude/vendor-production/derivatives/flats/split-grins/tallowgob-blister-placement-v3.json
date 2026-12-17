@@ -8,17 +8,15 @@
   735.0
  ],
  "units": "game mm",
- "coords": "front/back box = [x, y, w, h] from the card panel top-left, y down; lip = package frame (origin card bottom centre, z toward shoppers)",
+ "coords": "Every position states its origin. origin \"top\" = die layout (card panel, y down from the card top). origin \"base\" = shelf (y up from the local carton base, z forward from the carton front datum).",
  "rule": "name sits on the free card shoulder LEFT of the head, 10 mm clear of the opaque figure as projected from the 0.95 m and 1.62 m eyes 1.4 m out and orthographically, above the plinth line and below the euro slot",
- "head_bbox_mm": [
-  -105.7,
-  576.06,
-  172.28,
-  633,
-  96.15
- ],
- "plinth_occlusion_line_from_card_top": 527.59,
- "bubble_top_from_card_top": 92.0,
+ "head_bbox_mm": {
+  "origin": "base",
+  "x_min": -105.7,
+  "y_min": 576.06,
+  "x_max": 172.28,
+  "y_max": 633
+ },
  "name_height_mm": 84,
  "name_position": "shoulder left of the head, vertical (reads bottom to top)",
  "v2_header_name_projected_overlap_fraction": 0.634,
@@ -39,7 +37,9 @@
     33.5,
     165.33,
     46.5
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
    "element": "front name plate (shoulder left of the head, vertical (reads bottom to top))",
@@ -53,22 +53,25 @@
    ],
    "rot": -90,
    "note": "box is the footprint; artwork rotated -90 deg, reads bottom to top",
-   "rule": "wholly on the card outside the bubble + 10 mm flange with >= 4 mm margin; short side >= 48 px at the 1.62 m view"
+   "rule": "wholly on the card outside the bubble + 10 mm flange with >= 4 mm margin; short side >= 48 px at the 1.62 m view",
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
-   "element": "second reading: shelf-lip strip (card foot folded forward, standing at the plinth front edge)",
-   "file": "tallowgob/tallowgob-name-outlined.svg",
-   "panel": "lip",
+   "element": "second reading: separate vertical front plate (Astra cabinet surround)",
+   "file": "derivatives/flats/fits/split-grins/v2/tallowgob/front-plate.svg",
+   "panel": "front plate",
    "size_mm": [
-    130.35,
-    30.0
+    515.0,
+    105.0
    ],
-   "package_frame_center_mm": [
+   "origin": "base",
+   "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+   "center_mm": [
     0,
-    153.0,
-    320.15
-   ],
-   "note": "Needs the plinth top to run at least 40 mm in front of the bubble; the plinth itself is Astra's cabinet geometry and is not changed."
+    57.0,
+    63.0
+   ]
   },
   {
    "element": "side line (header strip on the back, blister cards have no side panel)",
@@ -85,7 +88,9 @@
     33.5,
     247.03,
     46
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
    "element": "back panel: name + {{BLURB}}",
@@ -108,11 +113,25 @@
     115.86,
     578.67,
     185.29
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   }
  ],
  "supersedes": [
   "v2 (header band)",
   "derivatives/lettering/split-grins/tallowgob/tallowgob-placement.json blister front items"
- ]
+ ],
+ "plinth_occlusion_line": {
+  "origin": "top",
+  "mm_from_card_top": 527.59,
+  "mm_above_card_base": 207.41
+ },
+ "bubble_top": {
+  "origin": "top",
+  "mm_from_card_top": 92.0,
+  "mm_above_card_base": 643.0
+ },
+ "blister_status": "provisional: needs continuous fascia",
+ "blister_status_reason": "The blister card hides only what is behind its bubble. With the bubble front on the carton datum, the round plinth (foremost +50) and the gap down to the front plate at +63 stay exposed beside and below the bubble, so the blister alternative needs a continuous fascia from card to plate. The open live display (lower row and Hushlurk) and the cartons do not."
 }

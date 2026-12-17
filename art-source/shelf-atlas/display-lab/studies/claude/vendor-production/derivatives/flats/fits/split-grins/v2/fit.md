@@ -1,21 +1,21 @@
-# Split Grins v2: six-figure fits
+# Split Grins v2: six-figure fits (v2b)
 
-This applies Astra's fit decisions from issue #1 (20:33 and 20:37). v1 stays in `../`. All six figures are the `loop.glb` original meshes at their `measure.mjs` shelf scale and yaw. Upper row: shelf 959, card and carton 658.67 × 735, which the next board's underside at 1714 caps. Lower row: shelf 179, 658.67 × 667. Bubble clearance stays at 10 mm. Cabinet geometry is untouched. Game mm.
+Astra's decisions from issue #1 (20:33/20:37, then 20:53/20:57). v1 stays in `../`. Figures are the `loop.glb` originals at their `measure.mjs` shelf scale and yaw. Bubble clearance is 10 mm. Cabinet geometry is untouched: Astra fits the nameplates, surrounds and drawers.
 
-Each `<figure>/carton|blister/renders/` folder holds front views at 1.62 m and 0.95 m (1.4 m out), a 3/4 view and a top-down cutaway, each in colour and gray, plus a sheet.
+**Coordinates.** Every number states its origin. `origin: top` is the die layout: y runs down from the top of the carton or card panel. `origin: base` is the shelf: y runs up from the local carton base, x from the carton centre line and z forward from the carton front datum. The upper shelf is at 959 mm (the next board's underside is 1714, so the card stays 735) and the lower shelf at 179 mm.
 
 ## Packs
 
-| figure | row | carton D | window W × H (front-local x, y) | source |
-|---|---|---|---|---|
-| Mab Milktooth | upper | 190 | 446.9 × 550.0 @ 105.9, 90.0 | kept from v1 (recessed glazing + 190 centred carton clear both casts) |
-| Hushlurk | upper | 335 | 515.0 × 522.0 @ 71.8, 90.0 | Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5 |
-| Tallowgob | upper | 290 | 432.8 × 522.0 @ 113.0, 90.0 | kept from v1 |
-| Mirebelly | lower | 455 | 446.0 × 478.0 @ 106.3, 94.0 | Astra display edition: 446x478, centred depth 455, foremost z -2.45 |
-| Madame Devoura | lower | 425 | 430.0 × 450.0 @ 114.3, 94.0 | Astra display edition: 430x450, centred depth 425, foremost z +1.39 |
-| Gorehusk | lower | 485 | 514.0 × 478.0 @ 72.3, 94.0 | Astra display edition: 514x478, centred depth 485, foremost z +20.87 |
+| figure | row | carton D | window, die (origin: top) x, y, w, h | window, shelf (origin: base) sill to top | source |
+|---|---|---|---|---|---|
+| Mab Milktooth | upper | 190 | 105.9, 90.0, 446.9, 550.0 | 95 to 645 | kept from v1 (recessed glazing + 190 centred carton clear both casts) |
+| Hushlurk | upper | 335 | 71.8, 90.0, 515.0, 522.0 | 123 to 645 | Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5 |
+| Tallowgob | upper | 290 | 113.0, 90.0, 432.8, 522.0 | 123 to 645 | kept from v1 |
+| Mirebelly | lower | 455 | 106.3, 94.0, 446.0, 478.0 | 95 to 573 | Astra display edition: 446x478, centred depth 455, foremost z -2.45 |
+| Madame Devoura | lower | 425 | 114.3, 94.0, 430.0, 450.0 | 123 to 573 | Astra display edition: 430x450, centred depth 425, foremost z +1.39 |
+| Gorehusk | lower | 485 | 72.3, 94.0, 514.0, 478.0 | 95 to 573 | Astra display edition: 514x478, centred depth 485, foremost z +20.87 |
 
-Lower-row window tops sit at 573, so the header band is 94 mm deep. Window bottoms are at max(95, base − 35), as in v1. Each figure stays at its measured x with **no tray offset**. Only z is centred.
+Hushlurk checks out: a 522 mm opening starting 90 mm below the top of the 735 card (origin: top) ends 645 mm above the box base (origin: base). Each figure stays at its measured x with **no tray offset**, and is centred in z only.
 
 ## Clearances (mm, fail under 5)
 
@@ -28,25 +28,33 @@ Lower-row window tops sit at 573, so the header band is 94 mm deep. Window botto
 | Madame Devoura | 14.26 / 21.72 / 8 | 128.6 / 136.06 / 102 / 16.2 / 16.2 | 9.98 / 10 / 10 | 8 pass | 9.98 pass |
 | Gorehusk | 40.93 / 15.97 / 190.45 | 113.27 / 88.3 / 284.45 / 16.9 / 16.9 | 9.99 / 10 / 10 | 15.97 pass | 9.99 pass |
 
-All 12 pass. Madame Devoura's 450 mm opening leaves 8 mm above her head (top 565 against a 573 window top). That passes but is the tightest. Hushlurk's display-edition right edge (+242.5) clears the 515 window by 15 mm.
+## Names
 
-## Blister names (v3 placement)
+- **Front plate, the second reading position (all six).** The name goes on Astra's separate vertical front plate: 515 × 105 mm of print, centred 57 mm above the local carton base (origin: base), 63 mm in front of the carton front (Mab keeps her existing plate at +59). Artwork is in `<fig>/front-plate.svg` and `.png`. Placement is in `derivatives/flats/split-grins/<fig>-blister-placement-v3.json`. The plinth-lip strip is gone, and the round plinth (centred −209, foremost +50) is drawn unextended, so no blank plinth overhangs.
+- **Blister front name.** It sits in the header band when no projection reaches it (lower row), otherwise on the free shoulder left of the head, wholly outside the bubble, the 10 mm flange and a 4 mm margin (Mab and Tallowgob vertical, Hushlurk horizontal).
+- **All six blisters are marked `provisional: needs continuous fascia`.** With the bubble front on the carton datum, the plinth and the gap down to the front plate stay exposed beside and below the bubble. The live display stays open on the lower row and Hushlurk.
 
-The name goes in the header band when no projection of the figure reaches it: orthographic, and from 0.95 m and 1.62 m eyes 1.4 m out. Otherwise it goes on the free card shoulder **left of the head**, at the largest size that stays 10 mm clear of every projection, above the plinth occlusion line and below the euro slot. A second name strip straddles the plinth's front top edge, 40 mm in front of the bubble (the card foot folded forward). That assumes Astra's plinth runs at least 40 mm in front of the bubble.
+### Occlusion at 0.95 m and 1.62 m (fraction of each name hidden: opaque ‖ behind clear PET)
 
-| figure | front name | plate mm (short side) | 0.95 m: logo / name / lip, opaque ‖ behind PET | 1.62 m: same |
+| figure | pack | logo | front name | front-plate name |
 |---|---|---|---|---|
-| Mab Milktooth | shoulder left of the head, vertical (reads bottom to top) | 81 × 460 (81) | 0 / 0 / 0 ‖ 0.366 / 0.132 / 0 | 0 / 0 / 0 ‖ 0 / 0.095 / 0 |
-| Hushlurk | shoulder left of the head | 245 × 63 (63) | 0 / 0 / 0 ‖ 0.177 / 0.363 / 0 | 0 / 0 / 0 ‖ 0 / 0 / 0 |
-| Tallowgob | shoulder left of the head, vertical (reads bottom to top) | 84 × 365 (84) | 0 / 0 / 0 ‖ 0.763 / 0.385 / 0 | 0 / 0 / 0 ‖ 0 / 0.239 / 0 |
-| Mirebelly | header band (clear of the figure in all three projections) | 269 × 40 (40) | 0 / 0 / 0 ‖ 0 / 0 / 0 | 0 / 0 / 0 ‖ 0 / 0 / 0 |
-| Madame Devoura | header band (clear of the figure in all three projections) | 269 × 40 (40) | 0 / 0 / 0 ‖ 0 / 0 / 0 | 0 / 0 / 0 ‖ 0 / 0 / 0 |
-| Gorehusk | header band (clear of the figure in all three projections) | 269 × 40 (40) | 0 / 0 / 0 ‖ 0 / 0 / 0 | 0 / 0 / 0 ‖ 0 / 0 / 0 |
+| Mab Milktooth | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 1 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mab Milktooth | blister | 0 ‖ 0.263 · 0 ‖ 0 | 0 ‖ 0.084 · 0 ‖ 0.062 | 0 ‖ 0 · 0 ‖ 0 |
+| Hushlurk | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 0.804 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Hushlurk | blister | 0 ‖ 0.03 · 0 ‖ 0 | 0 ‖ 0.252 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Tallowgob | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 0.799 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Tallowgob | blister | 0 ‖ 0.455 · 0 ‖ 0 | 0 ‖ 0.255 · 0 ‖ 0.16 | 0 ‖ 0 · 0 ‖ 0 |
+| Mirebelly | carton | 0 ‖ 0 · 0 ‖ 0 | 0.915 ‖ 0 · 0.538 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mirebelly | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Madame Devoura | carton | 0 ‖ 0 · 0 ‖ 0 | 0.734 ‖ 0 · 0.358 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Madame Devoura | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Gorehusk | carton | 0 ‖ 0 · 0 ‖ 0 | 0.924 ‖ 0 · 0.532 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Gorehusk | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
 
-- With the head over the old header name, the projected overlap was 40.5% (Hushlurk) and 63.4% (Tallowgob). Mab's ring arm reached 1% of it. All three now use the shoulder.
-- Tallowgob's raised arms also crossed the grins mark (7.9% at 0.95 m), so the mark slides along the header band to a clear spot.
-- **v2.1 fix.** The v2 shoulder plates ran into the bubble footprint, which is a die-cut hole in the card, so Tallowgob read only "TALL…". Each shoulder plate now sits wholly on the card outside the bubble and its 10 mm flange, with at least a 4 mm margin. Mab and Tallowgob go vertical in the left strip (reading bottom to top, 81 and 84 mm wide). Hushlurk fits horizontally above the bubble's left shoulder (63 mm tall). Every short side is at least 48 px at the 1.62 m view (Mab 81 px, Hushlurk 53 px, Tallowgob 70 px).
-- **Opaque occlusion is 0% for every probe from both eyes.** Behind-plastic counts separately. The bubble's side wall projects up to about 55 mm outward from a centred eye, so part of the shoulder plate reads through clear PET: Mab 13% / 10%, Hushlurk 36% / 0%, Tallowgob 39% / 24% (0.95 m / 1.62 m). At 0.95 m the crown also puts the header logo behind PET (Mab 37%, Hushlurk 18%, Tallowgob 76%). Nothing is hidden, but a fair share is read through plastic. The lip strip is 0% in both classes.
-- Placement files: `derivatives/flats/split-grins/<fig>-blister-placement-v3.json` for all six. Each card's projected occupancy is in `<fig>/occupancy-card.png`.
+Each cell shows 0.95 m · 1.62 m.
 
-Sources and per-view probe pixel counts are in `fit.json`.
+- **The front-plate name is fully visible (0 ‖ 0) for every figure and both packs, from both eyes.**
+- **The plate hides the carton's printed name.** That band sits below the window, and the plate covers 36–100% of it from these eyes, so on the shelf the front plate carries the name. For the cartons with a 95 mm sill, the plate (top 109.5 above base) also covers the lowest 14.5 mm of the window, though not the figure: the base is at 123 or 158.
+- The blister shoulder names and header logos are never hidden by anything opaque. At 0.95 m part of them reads through the clear bubble wall (see the table).
+
+Every atlas JSON lists only repo-relative sources with sha256 values. `tools/workers/fits/render_art.py <kind>-dressed.svg <kind>-dieline.json --px-per-mm S -o <kind>-atlas.png` rebuilds each atlas pixel-identically. The Split Grins mark is read from 3fc7db0.

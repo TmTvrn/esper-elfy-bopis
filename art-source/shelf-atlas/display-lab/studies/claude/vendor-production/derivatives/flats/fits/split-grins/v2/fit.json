@@ -1,7 +1,7 @@
 {
  "version": "v2",
  "decisions": "Astra, issue #1 20:33 and 20:37: keep the 735 card (upper shelf 959, next board underside 1714); keep the 10 mm bubble clearance; display-edition openings and centred depths for Hushlurk, Mirebelly, Madame Devoura and Gorehusk; Mab and Tallowgob kept; names on the free shoulder left of the head where the head hides the header; shelf-lip strip as the second reading position; cabinet geometry untouched.",
- "units": "game mm; package frame origin = bottom centre of the FRONT face (carton) or the card (blister), x right, y up, z toward shoppers",
+ "units": "game mm. origin \"top\" = die layout (y down from the panel top). origin \"base\" = shelf (y up from the local carton base, x from the carton centre line, z forward from the carton front datum).",
  "fail_rule": "any clearance under 5 mm",
  "occlusion_test": "pixel masks from the renders: each probe (logo, front name, lip name) is drawn white with the figure and plinth as black depth occluders, from eyes at 0.95 m and 1.62 m, 1.4 m out; hidden_fraction = occluded probe pixels / probe pixels; v2.1 adds the bubble walls and the 10 mm PET flange as a second, clear occluder class: behind_plastic_fraction = probe pixels seen only through clear PET (readable, but behind plastic), reported apart from opaque hidden_fraction",
  "shelves_m": {
@@ -23,12 +23,6 @@
    "D": 190,
    "base": 123,
    "note": "kept from v1 (recessed glazing + 190 centred carton clear both casts)",
-   "window_front_local_xywh": [
-    105.9,
-    90.0,
-    446.86,
-    550.0
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -55,7 +49,8 @@
       211.43,
       633,
       -16.83
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 121.82,
@@ -82,26 +77,73 @@
       "logo": {
        "probe_px": 22483,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 56492,
+       "hidden_px": 56492,
+       "hidden_fraction": 1,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0
+      },
+      "name_front_plate": {
+       "probe_px": 63244,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
        "probe_px": 30708,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 42946,
+       "hidden_px": 42946,
+       "hidden_fraction": 1,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0
+      },
+      "name_front_plate": {
+       "probe_px": 47882,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      59.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mab/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
     }
    },
    "blister": {
@@ -130,7 +172,8 @@
       211.43,
       633,
       166.34
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.99,
@@ -153,23 +196,23 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 7056,
+       "probe_px": 7310,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 2581,
-       "behind_plastic_fraction": 0.366,
-       "clear_fraction": 0.634
+       "behind_plastic_px": 1926,
+       "behind_plastic_fraction": 0.263,
+       "clear_fraction": 0.737
       },
       "name_shoulder": {
-       "probe_px": 38697,
+       "probe_px": 39094,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 5099,
-       "behind_plastic_fraction": 0.132,
-       "clear_fraction": 0.868
+       "behind_plastic_px": 3271,
+       "behind_plastic_fraction": 0.084,
+       "clear_fraction": 0.916
       },
-      "name_lip": {
-       "probe_px": 8580,
+      "name_front_plate": {
+       "probe_px": 61760,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -179,7 +222,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 9409,
+       "probe_px": 9338,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -187,15 +230,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 40726,
+       "probe_px": 40782,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 3870,
-       "behind_plastic_fraction": 0.095,
-       "clear_fraction": 0.905
+       "behind_plastic_px": 2540,
+       "behind_plastic_fraction": 0.062,
+       "clear_fraction": 0.938
       },
-      "name_lip": {
-       "probe_px": 6624,
+      "name_front_plate": {
+       "probe_px": 47482,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -206,25 +249,64 @@
     },
     "bubble_depth": 176.34,
     "name_position": "shoulder left of the head, vertical (reads bottom to top)",
-    "name_box": [
-     10,
-     97,
-     81,
-     459.96
-    ],
-    "placement_v3": "derivatives/flats/split-grins/mab-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      118.0,
-      216.84
-     ],
-     "size": [
-      170.35622317596568,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      10,
+      97,
+      81,
+      459.96
      ]
     },
-    "name_rot": -90
+    "placement_v3": "derivatives/flats/split-grins/mab-blister-placement-v3.json",
+    "name_rot": -90,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      59.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mab/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -176.34"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      105.9,
+      90.0,
+      446.86,
+      550.0
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -223.43,
+     "x1": 223.43,
+     "y_sill": 95.0,
+     "y_top": 645.0
+    }
    }
   },
   "Hushlurk": {
@@ -234,12 +316,6 @@
    "D": 335,
    "base": 158,
    "note": "Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5",
-   "window_front_local_xywh": [
-    71.83,
-    90,
-    515,
-    522
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -266,7 +342,8 @@
       236.96,
       633,
       -28.66
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 130.67,
@@ -294,26 +371,73 @@
       "logo": {
        "probe_px": 21862,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 54152,
+       "hidden_px": 54152,
+       "hidden_fraction": 1,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0
+      },
+      "name_front_plate": {
+       "probe_px": 61008,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
        "probe_px": 29519,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 42410,
+       "hidden_px": 34102,
+       "hidden_fraction": 0.804,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.196
+      },
+      "name_front_plate": {
+       "probe_px": 47340,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "hushlurk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
     }
    },
    "blister": {
@@ -342,7 +466,8 @@
       236.96,
       633,
       287.68
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.99,
@@ -365,23 +490,23 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 4054,
+       "probe_px": 4975,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 716,
-       "behind_plastic_fraction": 0.177,
-       "clear_fraction": 0.823
+       "behind_plastic_px": 151,
+       "behind_plastic_fraction": 0.03,
+       "clear_fraction": 0.97
       },
       "name_shoulder": {
-       "probe_px": 8554,
+       "probe_px": 10549,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 3108,
-       "behind_plastic_fraction": 0.363,
-       "clear_fraction": 0.637
+       "behind_plastic_px": 2658,
+       "behind_plastic_fraction": 0.252,
+       "clear_fraction": 0.748
       },
-      "name_lip": {
-       "probe_px": 4224,
+      "name_front_plate": {
+       "probe_px": 48490,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -391,7 +516,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 5745,
+       "probe_px": 6222,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -399,15 +524,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 10881,
+       "probe_px": 12233,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 3304,
+      "name_front_plate": {
+       "probe_px": 38610,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -418,25 +543,64 @@
     },
     "bubble_depth": 297.68,
     "name_position": "shoulder left of the head",
-    "name_box": [
-     10,
-     99,
-     244.96,
-     63
-    ],
-    "placement_v3": "derivatives/flats/split-grins/hushlurk-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      153.0,
-      338.18
-     ],
-     "size": [
-      116.6480686695279,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      10,
+      99,
+      244.96,
+      63
      ]
     },
-    "name_rot": 0
+    "placement_v3": "derivatives/flats/split-grins/hushlurk-blister-placement-v3.json",
+    "name_rot": 0,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "hushlurk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -297.68"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      71.83,
+      90,
+      515,
+      522
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -257.5,
+     "x1": 257.5,
+     "y_sill": 123.0,
+     "y_top": 645.0
+    }
    }
   },
   "Tallowgob": {
@@ -446,12 +610,6 @@
    "D": 290,
    "base": 158,
    "note": "kept from v1",
-   "window_front_local_xywh": [
-    112.95,
-    90.0,
-    432.76,
-    522.0
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -478,7 +636,8 @@
       172.97,
       633,
       -15.18
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 124.95,
@@ -505,26 +664,73 @@
       "logo": {
        "probe_px": 21256,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 52900,
+       "hidden_px": 52900,
+       "hidden_fraction": 1,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0
+      },
+      "name_front_plate": {
+       "probe_px": 59618,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
        "probe_px": 28812,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 40778,
+       "hidden_px": 32586,
+       "hidden_fraction": 0.799,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.201
+      },
+      "name_front_plate": {
+       "probe_px": 45548,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "tallowgob/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
     }
    },
    "blister": {
@@ -553,7 +759,8 @@
       172.97,
       633,
       269.65
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.99,
@@ -576,23 +783,23 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 4056,
+       "probe_px": 5116,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 3096,
-       "behind_plastic_fraction": 0.763,
-       "clear_fraction": 0.237
+       "behind_plastic_px": 2329,
+       "behind_plastic_fraction": 0.455,
+       "clear_fraction": 0.545
       },
       "name_shoulder": {
-       "probe_px": 18570,
+       "probe_px": 21905,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 7158,
-       "behind_plastic_fraction": 0.385,
-       "clear_fraction": 0.615
+       "behind_plastic_px": 5587,
+       "behind_plastic_fraction": 0.255,
+       "clear_fraction": 0.745
       },
-      "name_lip": {
-       "probe_px": 4516,
+      "name_front_plate": {
+       "probe_px": 47456,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -602,7 +809,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 6428,
+       "probe_px": 6237,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -610,15 +817,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 23317,
+       "probe_px": 23441,
        "hidden_px": 0,
        "hidden_fraction": 0,
-       "behind_plastic_px": 5571,
-       "behind_plastic_fraction": 0.239,
-       "clear_fraction": 0.761
+       "behind_plastic_px": 3754,
+       "behind_plastic_fraction": 0.16,
+       "clear_fraction": 0.84
       },
-      "name_lip": {
-       "probe_px": 4010,
+      "name_front_plate": {
+       "probe_px": 37682,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -629,25 +836,64 @@
     },
     "bubble_depth": 279.65,
     "name_position": "shoulder left of the head, vertical (reads bottom to top)",
-    "name_box": [
-     10,
-     97,
-     84,
-     364.98
-    ],
-    "placement_v3": "derivatives/flats/split-grins/tallowgob-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      153.0,
-      320.15
-     ],
-     "size": [
-      130.34907010014305,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      10,
+      97,
+      84,
+      364.98
      ]
     },
-    "name_rot": -90
+    "placement_v3": "derivatives/flats/split-grins/tallowgob-blister-placement-v3.json",
+    "name_rot": -90,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "tallowgob/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -279.65"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      112.95,
+      90.0,
+      432.76,
+      522.0
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -216.38,
+     "x1": 216.38,
+     "y_sill": 123.0,
+     "y_top": 645.0
+    }
    }
   },
   "Mirebelly": {
@@ -657,12 +903,6 @@
    "D": 455,
    "base": 123,
    "note": "Astra display edition: 446x478, centred depth 455, foremost z -2.45",
-   "window_front_local_xywh": [
-    106.33,
-    94,
-    446,
-    478
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -689,7 +929,8 @@
       208.36,
       500.55,
       -17.42
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 184.49,
@@ -716,26 +957,73 @@
       "logo": {
        "probe_px": 33955,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 45424,
+       "hidden_px": 41574,
+       "hidden_fraction": 0.915,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.085
+      },
+      "name_front_plate": {
+       "probe_px": 50692,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
        "probe_px": 29252,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
        "probe_px": 30972,
+       "hidden_px": 16670,
+       "hidden_fraction": 0.538,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.462
+      },
+      "name_front_plate": {
+       "probe_px": 33504,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mirebelly/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
     }
    },
    "blister": {
@@ -764,7 +1052,8 @@
       208.36,
       500.55,
       430.16
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.98,
@@ -787,7 +1076,7 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 4781,
+       "probe_px": 6121,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -795,15 +1084,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 6720,
+       "probe_px": 8522,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 3068,
+      "name_front_plate": {
+       "probe_px": 40164,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -813,7 +1102,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 4516,
+       "probe_px": 4681,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -821,15 +1110,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 6457,
+       "probe_px": 6538,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 1530,
+      "name_front_plate": {
+       "probe_px": 19884,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -840,25 +1129,64 @@
     },
     "bubble_depth": 440.16,
     "name_position": "header band (clear of the figure in all three projections)",
-    "name_box": [
-     349.33,
-     36.5,
-     269.33,
-     40.5
-    ],
-    "placement_v3": "derivatives/flats/split-grins/mirebelly-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      118.0,
-      480.66
-     ],
-     "size": [
-      117.43919885550787,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      349.33,
+      36.5,
+      269.33,
+      40.5
      ]
     },
-    "name_rot": 0
+    "placement_v3": "derivatives/flats/split-grins/mirebelly-blister-placement-v3.json",
+    "name_rot": 0,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "mirebelly/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -440.16"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      106.33,
+      94,
+      446,
+      478
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -223.0,
+     "x1": 223.0,
+     "y_sill": 95.0,
+     "y_top": 573.0
+    }
    }
   },
   "Madame Devoura": {
@@ -868,12 +1196,6 @@
    "D": 425,
    "base": 158,
    "note": "Astra display edition: 430x450, centred depth 425, foremost z +1.39",
-   "window_front_local_xywh": [
-    114.33,
-    94,
-    430,
-    450
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -900,7 +1222,8 @@
       193.28,
       565,
       -16.2
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 128.6,
@@ -925,28 +1248,75 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 38007,
+       "probe_px": 33338,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
-       "probe_px": 50854,
+       "probe_px": 45114,
+       "hidden_px": 33098,
+       "hidden_fraction": 0.734,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.266
+      },
+      "name_front_plate": {
+       "probe_px": 50222,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 33100,
+       "probe_px": 29422,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
-       "probe_px": 34962,
+       "probe_px": 30882,
+       "hidden_px": 11058,
+       "hidden_fraction": 0.358,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.642
+      },
+      "name_front_plate": {
+       "probe_px": 32726,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "madame-devoura/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 123.0,
+     "window_band_behind_plate_mm_ortho": 0
     }
    },
    "blister": {
@@ -975,7 +1345,8 @@
       193.28,
       565,
       402.6
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.98,
@@ -998,7 +1369,7 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 5382,
+       "probe_px": 6126,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1006,15 +1377,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 7857,
+       "probe_px": 8528,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 5526,
+      "name_front_plate": {
+       "probe_px": 39030,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1024,7 +1395,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 5101,
+       "probe_px": 5268,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1032,15 +1403,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 7353,
+       "probe_px": 7428,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 3023,
+      "name_front_plate": {
+       "probe_px": 22186,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1051,25 +1422,64 @@
     },
     "bubble_depth": 412.6,
     "name_position": "header band (clear of the figure in all three projections)",
-    "name_box": [
-     349.33,
-     36.5,
-     269.33,
-     40.5
-    ],
-    "placement_v3": "derivatives/flats/split-grins/madame-devoura-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      153.0,
-      453.1
-     ],
-     "size": [
-      192.82546494992846,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      349.33,
+      36.5,
+      269.33,
+      40.5
      ]
     },
-    "name_rot": 0
+    "placement_v3": "derivatives/flats/split-grins/madame-devoura-blister-placement-v3.json",
+    "name_rot": 0,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "madame-devoura/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -412.6"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 158
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      114.33,
+      94,
+      430,
+      450
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -215.0,
+     "x1": 215.0,
+     "y_sill": 123.0,
+     "y_top": 573.0
+    }
    }
   },
   "Gorehusk": {
@@ -1079,12 +1489,6 @@
    "D": 485,
    "base": 123,
    "note": "Astra display edition: 514x478, centred depth 485, foremost z +20.87",
-   "window_front_local_xywh": [
-    72.33,
-    94,
-    514,
-    478
-   ],
    "carton": {
     "renders": [
      "carton/renders/front_eye_1620.png",
@@ -1111,7 +1515,8 @@
       241.03,
       382.55,
       -16.9
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "wall_left": 113.27,
@@ -1136,28 +1541,75 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 34597,
+       "probe_px": 30549,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
-       "probe_px": 46406,
+       "probe_px": 41026,
+       "hidden_px": 37894,
+       "hidden_fraction": 0.924,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.076
+      },
+      "name_front_plate": {
+       "probe_px": 45864,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 29778,
+       "probe_px": 26384,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       },
       "name": {
-       "probe_px": 31196,
+       "probe_px": 27918,
+       "hidden_px": 14846,
+       "hidden_fraction": 0.532,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 0.468
+      },
+      "name_front_plate": {
+       "probe_px": 30226,
        "hidden_px": 0,
-       "hidden_fraction": 0
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
       }
      }
+    },
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "gorehusk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "front_plate_vs_window": {
+     "plate_top_above_base": 109.5,
+     "window_sill_above_base": 95.0,
+     "window_band_behind_plate_mm_ortho": 14.5
     }
    },
    "blister": {
@@ -1186,7 +1638,8 @@
       241.03,
       382.55,
       461.21
-     ]
+     ],
+     "origin": "base"
     },
     "clearances_mm": {
      "bubble_plan": 9.99,
@@ -1209,7 +1662,7 @@
     "occlusion": {
      "front_cart_950": {
       "logo": {
-       "probe_px": 4781,
+       "probe_px": 5324,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1217,15 +1670,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 6720,
+       "probe_px": 7557,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 3318,
+      "name_front_plate": {
+       "probe_px": 36902,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1235,7 +1688,7 @@
      },
      "front_eye_1620": {
       "logo": {
-       "probe_px": 4516,
+       "probe_px": 4676,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1243,15 +1696,15 @@
        "clear_fraction": 1
       },
       "name_shoulder": {
-       "probe_px": 6457,
+       "probe_px": 6529,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
        "behind_plastic_fraction": 0,
        "clear_fraction": 1
       },
-      "name_lip": {
-       "probe_px": 1664,
+      "name_front_plate": {
+       "probe_px": 20604,
        "hidden_px": 0,
        "hidden_fraction": 0,
        "behind_plastic_px": 0,
@@ -1262,27 +1715,66 @@
     },
     "bubble_depth": 471.21,
     "name_position": "header band (clear of the figure in all three projections)",
-    "name_box": [
-     349.33,
-     36.5,
-     269.33,
-     40.5
-    ],
-    "placement_v3": "derivatives/flats/split-grins/gorehusk-blister-placement-v3.json",
-    "lip_strip": {
-     "center": [
-      0,
-      118.0,
-      511.71000000000004
-     ],
-     "size": [
-      118.55937052932762,
-      30.0
+    "name_box": {
+     "origin": "top",
+     "frame": "die: card panel, y down from the card top",
+     "xywh": [
+      349.33,
+      36.5,
+      269.33,
+      40.5
      ]
     },
-    "name_rot": 0
+    "placement_v3": "derivatives/flats/split-grins/gorehusk-blister-placement-v3.json",
+    "name_rot": 0,
+    "front_plate": {
+     "origin": "base",
+     "center_mm": [
+      0,
+      57.0,
+      63.0
+     ],
+     "print_mm": [
+      515,
+      105
+     ],
+     "art": "gorehusk/front-plate.svg",
+     "frame": "x from the carton centre line, y up from the local carton base, z forward from the carton front datum"
+    },
+    "card_position": {
+     "origin": "base",
+     "note": "bubble front on the carton datum, card at z = -471.21"
+    },
+    "plinth": {
+     "kind": "round cabinet plinth (Astra), not extended",
+     "origin": "base",
+     "centre_z": -209,
+     "foremost_z": 50,
+     "height": 123
+    },
+    "status": "provisional: needs continuous fascia"
+   },
+   "window": {
+    "die": {
+     "origin": "top",
+     "frame": "carton FRONT panel, x from its left edge, y down from the carton top",
+     "xywh": [
+      72.33,
+      94,
+      514,
+      478
+     ]
+    },
+    "shelf": {
+     "origin": "base",
+     "frame": "x from the carton centre line, y up from the box base",
+     "x0": -257.0,
+     "x1": 257.0,
+     "y_sill": 95.0,
+     "y_top": 573.0
+    }
    }
   }
  },
- "revision_v2_1": "Shoulder name plates for Mab, Hushlurk and Tallowgob now sit wholly on the card outside bubble + flange with >= 4 mm margin (v2 plates ran into the bubble footprint, which is a die-cut hole in the card, so only \"TALL...\" survived). Mab and Tallowgob go vertical in the left strip; Hushlurk stays horizontal above the bubble shoulder. Short side >= 48 px at the 1.62 m view."
+ "revision": "v2b (Astra 20:53/20:57): the plinth-lip strip is removed and the name goes on the separate vertical front plate (515 x 105 print, centred y 57 above the local carton base, z +63 from the carton front; Mab keeps +59). The blister renders use Astra's round plinth (centred -209, foremost +50) without extension, with the bubble front on the carton datum. Every coordinate states origin top (die) or base (shelf). Atlas provenance is repo-relative and reproducible with tools/workers/fits/render_art.py (pixel-identical)."
 }

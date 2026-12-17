@@ -4,8 +4,28 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dieline.json",
-   "commit": null,
    "sha256": "8a60bb0c80046c06c38ffe4c520be06376c71ad9963f6eda88551c35fc671a24"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dressed.svg",
+   "sha256": "ab07ebb6a032ceac6cc294a173e206182718500aaf04f2c5634fa0fc9f8d73bf"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-name-outlined.svg",
+   "sha256": "5b4c1dc2d24cb7ffab4b7f2d03ac1d04cb2561047262aaf323d8c09937d4568c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-side-outlined.svg",
+   "sha256": "3d8ac22edbec6c541e1dc46698d2202d357d48b08bf41522a666ee4dda27a5bf"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mirebelly/mirebelly-back-outlined.svg",
+   "sha256": "78103eb316f8bce3cbf8fded65206f3e8a95404aa4962fe0dcef1d9646f32da8"
   }
  ],
  "output": {
@@ -195,14 +215,15 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/fits/v2/tmp-mirebelly-carton.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dressed.svg (art layer only, rasterised at 2.64045 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:48:33Z"
- }
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dieline.json --px-per-mm 2.64045 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-dieline.json --px-per-mm 2.64045 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mirebelly/carton-atlas.png"
 }
