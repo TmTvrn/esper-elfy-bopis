@@ -1,5 +1,6 @@
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
+import { addPrivacy } from './privacy.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
@@ -34,7 +35,7 @@ const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
 const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
 const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
-const rooms={holding:'Pickup room',snacks:'Snack Express',checkout:'Owl Post Checkout'}
+const rooms={holding:'Pickup room',snacks:'Snack Express',checkout:'Owl Post Checkout',guest:'Family Restroom',shuttle:'Luna Line',terrace:'Lily Pad Picnic'}
 const visitRoom=Object.hasOwn(rooms,query.get('visit')) ? query.get('visit') : null
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
@@ -130,6 +131,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const tiles=miniatures(bays)
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
+  const privacy=addPrivacy(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
@@ -208,13 +210,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     for(const pose of moving)pose(time)
     wheel(time); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
+    privacy(p)
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
     }
     if (exploring && !ticket) {
       const l=levelOf(player), r=rampAt(player)
-      const address=player.x<-30 ? 'Crew & shipping' : player.z<0 ? 'Forecourt' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
+      const address=player.z<0 ? 'Forecourt' : player.x<-30 ? 'Crew & shipping' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
       // A tour stop can be just inside another department's pickup zone.
       const view=showcases[display]
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
@@ -317,7 +320,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   function jump(stop) {
     leaveTrain()
     tour=stops.indexOf(stop)
-    moveTo(stop.x,0,stop.z,stop.yaw,stop.pitch)
+    moveTo(stop.x,stop.y??0,stop.z,stop.yaw,stop.pitch)
     spot=stop.name
   }
   window.addEventListener('keydown',e=>{
@@ -385,6 +388,14 @@ const views = {
   skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
   signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
+  picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
+  solar:{from:[-47.75,1.62,5.75],to:[-47.75,1.69,4]},
+  lunar:{from:[-43.25,1.62,5.75],to:[-43.25,1.69,4]},
+  pond:{from:[15.25,1.53,3.99],to:[15.25,1.24,.62]},
+  westLot:{from:[-74,1.62,-17],to:[-61,1.89,-9]},
+  crewGate:{from:[-33.8,1.62,-5],to:[-34.2,1.91,0]},
+  crossing:{from:[9.6,1.62,-12.3],to:[7.85,1.39,0]},
+  freightRoad:{from:[-60,1.62,52],to:[-48,2.19,52]},
   till:{from:[-7.1,1.53,10.89],to:[-9.38,1.39,8.77]},
   dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
   coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
@@ -400,7 +411,7 @@ const views = {
   attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
   toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
 }
-const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks','checkout'].map((key,i)=>[key,stops[i]]))
+const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks','checkout','guest','shuttle','terrace'].map((key,i)=>[key,stops[i]]))
 for(const stop of showcases)places[stop.key]=stop
 for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
   views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}

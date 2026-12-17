@@ -3,12 +3,14 @@
 import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
 import { staffStops as crewStops } from './staff.js'
 import { holdingStop } from './holding.js'
+import { guestStop } from './guest.js'
 import { till } from './checkout.js'
 import { snackStop } from './snacks.js'
 import { arrivalStops } from './arrival.js'
-import { stage } from './site.js'
+import { stage, shuttleStop } from './site.js'
 import { items, stops as pickupStops } from './pickup-route.js'
 
+const grounds = [...arrivalStops,shuttleStop]
 const staffStops = [...crewStops,holdingStop]
 const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
 const width = 1344, height = 756, card = 416, unit = 6.14
@@ -24,7 +26,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Find checkout under the upper ramp, snacks beside the entrance and the pickup room in the crew wing.'
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
   canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -209,10 +211,16 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       text('ENTRY',X(0),Y(0)+14,11,ink)
       box(X(snackStop.x)-29,Y(0)+5,58,18,5,ink)
       text('SNACKS',X(snackStop.x),Y(0)+14,11,gold)
+      box(X(guestStop.x)-14,Y(2.4)-8,28,16,5,ink)
+      text('WC',X(guestStop.x),Y(2.4),11,gold)
       box(X(till.x)-19,Y(till.z)-9,38,18,5,ink)
       text('PAY',X(till.x),Y(till.z),11,gold)
       box(X(stage.x)-23,Y(stage.z)-9,46,18,5,ink)
       text('SHOW',X(stage.x),Y(stage.z),11,gold)
+    }
+    if (i===1) {
+      box(X(0)-29,Y(1.8)-9,58,18,5,ink)
+      text('PICNIC',X(0),Y(1.8),11,gold)
     }
     wheel(i)
     for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
@@ -262,14 +270,14 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   }
   function site() {
     const crew = player.z >= 0
-    const places = [...arrivalStops,...staffStops]
-    const near = (crew ? staffStops : arrivalStops).reduce((a,b) => {
+    const places = [...grounds,...staffStops]
+    const near = (crew ? staffStops : grounds).reduce((a,b) => {
       const dist = p => Math.hypot(p.x-player.x,p.z-player.z)
       return dist(a)<dist(b) ? a : b
     })
     const badge = (s,x,y,r) => {
       const crewId = staffStops.indexOf(s)+1
-      const key = crewId || 'ABC'[arrivalStops.indexOf(s)]
+      const key = crewId || 'ABCD'[grounds.indexOf(s)]
       const bg = crewId ? levels[2].dark : levels[0].dark
       dot(x,y,r+1.5,paper)
       dot(x,y,r,near===s ? gold : bg)
@@ -279,15 +287,27 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     text('Grounds & crew',73,124,28,ink,'left')
     text('01    /    Ground level',74,154,15,levels[0].dark,'left')
     ctx.save()
-    ctx.translate(94,-9)
-    box(X(30),Y(0),80*unit,31*unit,5,'#c4dad7')
+    // Fit the extended west roads and the airship pier into the grounds map.
+    ctx.translate(49,87)
+    ctx.scale(.82,.82)
+    box(X(-78),Y(-12),6*unit,8*unit,2,'#93b8b6')
+    box(X(-50),Y(55),15*unit,6*unit,2,'#c8abdc')
+    box(X(6),Y(-31),12*unit,10*unit,3,'#8abaaf')
+    box(X(30),Y(0),108*unit,31*unit,5,'#c4dad7')
     box(X(2.7),Y(0),5.4*unit,31*unit,1,'#8abaaf')
-    for (const z of [-12,-19.8]) line([[X(30),Y(z)],[X(-50),Y(z)]],paper,1.5,[5,7])
+    box(X(-31.8),Y(0),2*unit,10*unit,1,'#8abaaf')
+    box(X(10.6),Y(-3),2*unit,7*unit,1,'#8abaaf')
+    for(let z=-11;z>-21;z-=1.3)box(X(2.55),Y(z),5.1*unit,3,0,paper)
+    for (const z of [-12,-19.8]) line([[X(30),Y(z)],[X(-78),Y(z)]],paper,1.5,[5,7])
     box(X(-30),Y(58),20*unit,58*unit,4,'#f4dbb6')
     box(X(-30),Y(58),20*unit,12*unit,4,'#d3bbe5')
     trace(0)
     store(0)
     route(0)
+    text('WEST LOT',X(-62),Y(-15.9),13,ink)
+    box(X(-42.2)-24,Y(-6.5)-9,48,18,4,ink)
+    text('CREW',X(-42.2),Y(-6.5),11,gold)
+    text('AIR',X(0),Y(-38.2),12,ink)
     for (const s of places) badge(s,X(s.x),Y(s.z),9.5)
     pointer(X(player.x),Y(player.z),player.yaw)
     ctx.restore()
@@ -304,7 +324,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       badge(s,x,y,15)
       text(s.name,x+29,y,18,ink,'left',720,206)
     }
-    arrivalStops.forEach((s,k)=>row(s,740,174+44*k))
+    grounds.forEach((s,k)=>row(s,k<3 ? 740 : 1038,174+44*(k%3)))
     staffStops.forEach((s,k)=>row(s,k<6 ? 740 : 1038,389+46*(k%6)))
     line([[719,648],[1288,648]],'#c3a984',1.5,[3,5])
     text(crew ? 'The gold side doors lead back to the shop.' : 'Follow the central walkway to the gold entrance.',724,672,16,ink,'left',680)
