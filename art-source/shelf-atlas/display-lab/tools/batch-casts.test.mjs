@@ -153,7 +153,10 @@ const vendorBounds={
   jelly_gardener:[.563,1,.194],wickerwight:[.760,1,.455],jelly_diva:[.709,1,.480],
   apron_ghoul:[.788,1,.440],
   mercury_juggler:[.733,1,.239],zippermaw:[.726,1,.591],gullet_chemist:[.851,1,.394],
-  keg_bruiser:[.897,1,.548],tide_reeler:[1,.959,.671],bubble_wisp:[.777,1,.441]
+  keg_bruiser:[.897,1,.548],tide_reeler:[1,.959,.671],bubble_wisp:[.777,1,.441],
+  cinder_imp:[.941,1,.421],spiral_stitcher:[.896,1,.363],gear_widow:[.740,1,.254],
+  tracewalker:[1,.938,.627],shadow_twin:[.299,1,.267],scythe_dancer:[1,.947,.182],
+  lantern_jackal:[.793,1,.536],spore_piper:[1,.961,.578]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -221,7 +224,7 @@ for(const [i,[name,edition]] of editions.entries()){
       assert.deepEqual(crossings,[])
       assert.equal(groups.length,({
         orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6,
-        mercury_juggler:9,bubble_wisp:4,tide_reeler:10
+        mercury_juggler:9,bubble_wisp:4,tide_reeler:10,spore_piper:13
       })[id]??1)
     }
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
