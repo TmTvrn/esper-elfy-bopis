@@ -220,7 +220,9 @@ function troupe({box,disk,bead,ball,figure}){
       disk(x,h+.376,z,.335,.025,.335,blue)
       disk(x,h+.529,z,.152,.031,.152,gold)
     }
-    figure(id,x,h+(balance ? .544 : .241),z,size,yaw)
+    // The drum top is at .2415. Put the juggler’s soles on the cap.
+    const base=balance ? .544 : id==='mercury_juggler' ? .2415 : .241
+    figure(id,x,h+base,z,size,yaw)
   }
   // Light bulbs climbing out of the drum beside the juggler.
   for(let j=0;j<6;j++){

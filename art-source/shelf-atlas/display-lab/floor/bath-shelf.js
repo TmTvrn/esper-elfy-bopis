@@ -162,8 +162,9 @@ export function bathBrigade({box,ball,put,figure,art,logo,rotor}){
   // A water ribbon coils out of Tide Reeler's fist, echoing the prow.
   figure('lantern_vow',-.789,1.195,.348,.809,.073)
   figure('tide_reeler',.168,1.195,.345,.776,-.104)
-  jet(.528,1.866,.358,-.716,.177,.137,.053)
-  for(const [x,y,d] of [[-.226,1.582,.092],[.778,1.517,.097],[.719,1.721,.138]])
+  jet(.528,1.961,.358,-.716,.177,.137,.053)
+  bubble(-.251,1.659,.512,.092)
+  for(const [x,y,d] of [[.778,1.517,.097],[.719,1.721,.138]])
     bubble(x,y,.37,d)
 
   // Scatter foam at the waterline and trail bubbles upward past the title.

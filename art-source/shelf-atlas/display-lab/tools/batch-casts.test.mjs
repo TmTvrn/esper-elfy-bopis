@@ -58,7 +58,10 @@ for(const pack of packs){
 }
 // The bubble legs in Lather's separate glass node reach the floor. Measure
 // the original body and shell together, including both in the triangle count.
-assert.deepEqual([...glassParts.keys()].sort(),['jelly_ballerina','jelly_diva','jelly_gardener','jellykeep','lather','orbit_raver','orbitot','rain_belle'])
+assert.deepEqual([...glassParts.keys()].sort(),[
+  'gullet_chemist','jelly_ballerina','jelly_diva','jelly_gardener','jellykeep',
+  'lather','orbit_raver','orbitot','rain_belle','tide_reeler'
+])
 for(const [id,shell] of glassParts){
   const points=[],v=new T.Vector3()
   for(const g of [originals.get(id),shell]){
@@ -148,7 +151,9 @@ const vendorBounds={
   jellykeep:[1,.922,.987],tail_twins:[1,.918,.512],
   ring_matron:[.802,1,.411],redline_lurker:[1,.806,.453],viper_diva:[.657,1,.207],
   jelly_gardener:[.563,1,.194],wickerwight:[.760,1,.455],jelly_diva:[.709,1,.480],
-  apron_ghoul:[.788,1,.440]
+  apron_ghoul:[.788,1,.440],
+  mercury_juggler:[.733,1,.239],zippermaw:[.726,1,.591],gullet_chemist:[.851,1,.394],
+  keg_bruiser:[.897,1,.548],tide_reeler:[1,.959,.671],bubble_wisp:[.777,1,.441]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -214,7 +219,10 @@ for(const [i,[name,edition]] of editions.entries()){
     if(edition===approved&&(fifth||vendor||id==='crinkleton'||id==='ranger_gecko')){
       const {groups,crossings}=castContacts(model)
       assert.deepEqual(crossings,[])
-      assert.equal(groups.length,({orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6})[id]??1)
+      assert.equal(groups.length,({
+        orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6,
+        mercury_juggler:9,bubble_wisp:4,tide_reeler:10
+      })[id]??1)
     }
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
     else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)

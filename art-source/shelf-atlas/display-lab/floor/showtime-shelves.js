@@ -67,8 +67,9 @@ export function orchestra(kit){
       post(u,1.335+h/2,.089,.071,h,i%2?brass:gold)
       post(u,1.335+h,.089,.081,.046,cream)
     }
-    box(x,1.316,.345,.806,.056,.54,brass)
-    box(x,1.329,.613,.802,.035,.035,gold)
+    // Room for Stave Rumble's cask between the gallery and the curtain.
+    box(x,1.316,.345,.77,.056,.54,brass)
+    box(x,1.329,.613,.768,.035,.035,gold)
     for(const t of [-1,1])post(x+t*.36,1.067,.224,.044,.453,brass)
     if(s<0){
       for(const t of [-1,1]){
@@ -125,7 +126,7 @@ export function orchestra(kit){
   for(const s of [-1,1]){
     box(2.887*s,1.667,.298,.086,1.851,.576,ink)
     for(let i=0;i<3;i++){
-      const x=s*(2.582+i*.119)
+      const x=s*(2.614+i*.103)
       oval(x,1.693,.414,.187,1.82,.261,i%2?wine:red,s*(i-1)*.043)
       pad(x,1.422,.414,.198,.088,.282,gold)
     }
