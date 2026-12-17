@@ -1,3 +1,4 @@
+import {crossX,cartZ} from './counter-walk.js'
 // A circuit from Luna Line, around Ink Parade, past the two Star Post
 // counters and back to the airship. Both branches share the front walk.
 // Distances run from the scanner in metres, not seconds or frame numbers.
@@ -40,7 +41,7 @@ function walkingRoom(c,{x,z}){
 }
 const reader=till.z-.18
 const north=[
-  [-5.45,2.62],[-1.13,2.62,1.58],[-1.13,-33.5,1.12],
+  [-5.45,cartZ],[-1.13,cartZ,1.58],[-1.13,-33.5,1.12],
   [1.13,-33.5,1.12],[1.13,15.69,2.45],[-4.18,15.69]
 ]
 
@@ -50,8 +51,8 @@ const north=[
 function circuit(lane){
   const controls=[
     [lane.x,reader],
-    ...lane.side<0?[[left,7.94,.33],[-12.16,6.98,.49],[-12.16,2.62,1.95]]
-      :[[right,2.62,1.83]],
+    ...lane.side<0?[[left,7.94,.33],[-12.16,6.98,.49],[-12.16,cartZ,1.95]]
+      :[[right,cartZ,1.83]],
     ...north,
     ...lane.side<0?[[-12,15.69,1.83],[-12,12.02,.47],[left,11.02,.39]]
       :[[right,15.69,1.7]],
@@ -144,8 +145,12 @@ export function avoidShoppers(p,carts){
   for(const {pose} of carts){
     if(abs(pose.x-p.x)>1.5||abs(pose.z-p.z)>1.5)continue
     const gap=space(pose,p.x,p.z)
-    if(gap>=-.045)continue
-    const threshold=min(-.045,space(pose,p.prevX,p.prevZ))
+    // Across the front walk, leave the full side buffer to a cart
+    // already on the crossing. Stepping into its braking margin by even
+    // a few centimetres can make a cart stop across both walking lanes.
+    const margin=abs(p.x-crossX)<1.12&&abs(pose.z-cartZ)<.04&&pose.fx>.999?0:-.045
+    if(gap>=margin)continue
+    const threshold=min(margin,space(pose,p.prevX,p.prevZ))
     if(gap>=threshold)continue
     if(passCorner(p,carts))return
     // Stay inside this frame's swept rectangle, even beside the counter.

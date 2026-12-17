@@ -1,3 +1,4 @@
+import {markCounterWalk} from './counter-walk.js'
 import { addMarbles } from './marbles.js'
 import { addBubbles } from './bubbles.js'
 import { addTabletop } from './tabletop.js'
@@ -38,6 +39,7 @@ export function buildSite(overrides) {
   holding(api)
   snacks(api)
   checkout(api)
+  markCounterWalk(api)
   guest(api)
   terrace(api)
   arrival(api)

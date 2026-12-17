@@ -25,7 +25,7 @@ function routeSigns() {
   }
   marquee(0,3.47,.41,0,6,.92,'EXIT    ✦    LUNA LINE','#087b81',paper)
   marquee(-15.5,2.97,2.82,0,3.6,.79,'STAGING   03',ink)
-  marquee(-8.86,3.58,1.09,0,6.3,.66,'✦    DRIVE UP    ✦',ink,gold)
+  marquee(-8.86,3.58,1.09,0,6.3,.66,'PICKUP   ✦   DRIVE UP',ink,gold)
   marquee(13,STEP*2+2.68,30.54,180,3,.71,'RESERVE   R1',ink,gold)
   marquee(0,STEP+3.29,29,180,6,.91,'THE LOOP   •   02',levels[1].dark,paper,
     {text:'‹   03  ATTIC     •     01  STATION   ›',color:ink})
