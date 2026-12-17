@@ -2,6 +2,7 @@
 // the approaching aisle so that the relationship to the stock is visible.
 import { featureKit } from './feature-kit.js'
 import { islandCasts } from './island-casts.js'
+import { airMail, twoPlayer, paperCastle } from './story-island.js'
 import { STEP } from './levels.js'
 
 const pi=Math.PI,half=pi/2
@@ -389,7 +390,7 @@ function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
     box(x+.422*Math.sin(a),3.218,-.23+.422*Math.cos(a),.229,.194,.036,sky,0,a)
   }
   disk(x,3.417,-.23,.965,.118,.965,gold)
-  crest(logo,'sky',x,2.704,-.23,.237,1.943,.634)
+  airMail({box,disk,bead,logo})
   for(const s of [-1,1]){
     bead(x+s*.271,3.523,-.258,.566,.211,.482,paper)
     disk(x+s*.227,4.43,.145,.017,.93,.017,ink)
@@ -445,24 +446,32 @@ function pad({rack,hero,box,disk,ball,logo}){
   rack(-.55,-.65,2.56,.868,3,.582,ids,ink,sky,4)
   const h=rack(1.189,.112,.96,2.447,3,.574,ids,plum,mint,2)
   rack(-.473,.712,2.312,.888,1,.568,ids,ink,plum,4)
-  // A gamepad bolted to the backboard over two separately stocked stations.
-  box(-.108,3.029,-.652,3.46,2.31,.165,ink)
+  twoPlayer({box,disk,ball,logo})
   for(const k of [-1,1]){
-    box(-.108+k*1.671,3.029,-.561,.064,2.268,.043,sky)
-    box(-.108,3.029+k*1.082,-.56,3.356,.066,.046,mint)
-    const u=-.47+k*.587
+    const u=-.47+k*.587,tint=k<0?'#fe486c':mint
     box(u,1.29,.292,1.068,.89,.161,ink)
-    box(u,1.316,.383,.958,.671,.047,k>0?plum:blue)
-    for(let i=0;i<6;i++)box(u+(i-2.5)*.151,1.115+Math.sin(i+k)*.075,.42,.136,.058,.032,mint)
-    box(u-.195,1.4,.433,.131,.126,.053,gold)
+    box(u,1.316,.383,.997,.711,.047,tint)
+    box(u,1.316,.413,.951,.668,.028,k>0?'#401a6d':'#162c6e')
+    // Each station carries one half of the heart on the return. Two
+    // little runners climb inward to meet at the central screen seam.
+    for(let j=0;j<5;j++){
+      const x=u+k*(.369-j*.184),y=1.031+j*.061
+      box(x,y,.441,.164,.046,.039,tint)
+      if(j===1){
+        box(x,y+.137,.447,.17,.165,.041,tint)
+        for(const d of [-1,1]){
+          box(x+d*.044,y+.04,.447,.049,.063,.04,paper)
+          box(x+d*.042,y+.152,.473,.029,.068,.013,ink)
+        }
+      }
+    }
+    for(let j=1;j<=3;j++)box(u-k*(.408-.027*j),1.266+.057*j,.444,.054*j,.057,.037,cherry)
+    box(u-k*.299,1.495,.444,.097,.059,.037,pink)
     disk(u-.271,.913,.798,.048,.316,.048,ink)
     ball(u-.271,1.079,.798,.184,cherry)
     for(let j=0;j<3;j++)disk(u+.056+j*.127,.787,.818,.104,.075,.104,pop[j])
   }
-  for(const sign of [-1,1])box(-.11+sign*.937,4.146,-.293,.057,.067,.714,mint)
   hero(-.127,h+.108,.079,2.565)
-  box(-.11,4.302,.035,2.296,.308,.082,plum)
-  crest(logo,'two-player',-.113,4.395,.033,.062,2.786,.805)
 }
 
 function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
@@ -771,21 +780,7 @@ function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
   // 009's gilt header sits below a pop-up spread. Keep the narrow edge
   // of each paper tower visible when walking around the lantern.
   box(-.469,3.964,-.121,2.644,.141,1.795,wood)
-  crest(logo,'theater',-.529,3.926,-.121,.926,2.685,.862)
-  for(const s of [-1,1]){
-    const x=-.47+s*.614
-    box(x,4.608,-.09,1.292,.743,1.121,paper,0,0,s*.215)
-    box(x,4.275,-.09,1.349,.124,1.16,berry,0,0,s*.215)
-    for(let i=0;i<3;i++)for(const k of [-1,1])
-      box(x,4.504+i*.126,-.09+k*.575,.892,.028,.026,wood,0,0,s*.215)
-    for(let i=0;i<3;i++){
-      const u=-.47+s*(.184+i*.361),v=i%2?.162:-.166,y=5.508-.2*i
-      disk(u,(4.832+y)/2,v,.278,y-4.832,.278,s>0?plum:blue)
-      put('spire',u,y+.178,v,.393,.446,.393,s>0?cherry:berry)
-      box(u,y-.097,v,.067,.121,.301,gold)
-      ball(u,y+.394,v,.081,gold)
-    }
-  }
+  paperCastle({box,bead,disk,put,ball,logo})
   for(let i=0;i<9;i++)ball(-1.608+.283*i,1.392,.992,.087,paper)
   // The reverse of the stage is another shadow scene seen through a
   // theatre proscenium, with a cut-paper treeline against the amber moon.
