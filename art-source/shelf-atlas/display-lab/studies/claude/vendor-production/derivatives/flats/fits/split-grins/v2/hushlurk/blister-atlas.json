@@ -8,16 +8,12 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-dressed.svg",
-   "sha256": "211d6f4fd0d151f09ba669fa3a603f70e5e666e4f004d732db7511c8cff79067"
+   "sha256": "95b2608c77c65ea4a9665cabc32c87589d5bf48c1d72e25d154bdc8875445a70"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
-  },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-name-outlined.svg",
-   "sha256": "01217ae1dfab4cdc0123d081f3becd293336faf14fe17d944e4db089a3764eb7"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-side-outlined.svg",
@@ -32,7 +28,7 @@
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "1bcf6b7fe38dc8229947eea6aee660376a48183bf5fbd736e0f42534f1a2b99b",
+  "sha256": "9ae39c00387f090fabd84431533a90df63607638b7b7950769a1caa03001a211",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5311,

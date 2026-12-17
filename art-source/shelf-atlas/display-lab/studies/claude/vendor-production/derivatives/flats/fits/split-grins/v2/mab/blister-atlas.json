@@ -8,16 +8,12 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mab/blister-dressed.svg",
-   "sha256": "3add92ea640f602fdbeca271d36b8d5f06aaaaeceb1e51de34634b34a1123166"
+   "sha256": "3c1c22bc10295177df28746a3cbaddf61c19247217475de596ae481297286d79"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
-  },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mab/mab-name-outlined.svg",
-   "sha256": "27056376a22396c574582ecb00f3a708b90b61b9e93eb7656dea4192ddcf6c34"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/mab/mab-side-outlined.svg",
@@ -32,7 +28,7 @@
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/mab/blister-atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a476b57def6f9917dcc68f9cc5e6cee373dfbb69e9751906fa9dfc20d2b0323c",
+  "sha256": "856aa470d6158faa24a34bed70ad48c965ddbe697f29bedd34be758321be5f35",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5311,

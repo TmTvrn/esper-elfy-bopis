@@ -17,9 +17,6 @@
   "x_max": 84.04,
   "y_max": 633
  },
- "name_height_mm": 63,
- "name_position": "shoulder left of the head",
- "v2_header_name_projected_overlap_fraction": 0.405,
  "logo_projected_overlap_fraction": 0.0,
  "logo_moved_from": null,
  "items": [
@@ -33,20 +30,6 @@
     165.33,
     46.5
    ],
-   "origin": "top",
-   "frame": "die: card panel, x from the left edge, y down from the card top"
-  },
-  {
-   "element": "front name plate (shoulder left of the head)",
-   "file": "hushlurk/hushlurk-name-outlined.svg",
-   "panel": "front",
-   "box": [
-    10,
-    99,
-    244.96,
-    63
-   ],
-   "rule": "wholly on the card outside the bubble + 10 mm flange with >= 4 mm margin; short side >= 48 px at the 1.62 m view",
    "origin": "top",
    "frame": "die: card panel, x from the left edge, y down from the card top"
   },
@@ -126,5 +109,7 @@
   "mm_above_card_base": 643.0
  },
  "blister_status": "provisional: needs continuous fascia",
- "blister_status_reason": "The blister card hides only what is behind its bubble. With the bubble front on the carton datum, the round plinth (foremost +50) and the gap down to the front plate at +63 stay exposed beside and below the bubble, so the blister alternative needs a continuous fascia from card to plate. The open live display (lower row and Hushlurk) and the cartons do not."
+ "blister_status_reason": "The blister card hides only what is behind its bubble. With the bubble front on the carton datum, the round plinth (foremost +50) and the gap down to the front plate at +63 stay exposed beside and below the bubble, so the blister alternative needs a continuous fascia from card to plate. The open live display (lower row and Hushlurk) and the cartons do not.",
+ "name_source": "front plate",
+ "naming": "One naming treatment visible from the front: the separate front plate. The printed card name was removed (Astra, issue #1, 23:21); the hang hole and the clear bubble window are unchanged."
 }

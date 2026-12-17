@@ -7,7 +7,7 @@ Astra's decisions from issue #1 (20:33/20:37, then 20:53/20:57). v1 stays in `..
 ## Packs
 
 | figure | row | carton D | window, die (origin: top) x, y, w, h | window, shelf (origin: base) sill to top | source |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | Mab Milktooth | upper | 190 | 105.9, 90.0, 446.9, 550.0 | 95 to 645 | kept from v1 (recessed glazing + 190 centred carton clear both casts) |
 | Hushlurk | upper | 335 | 71.8, 90.0, 515.0, 522.0 | 123 to 645 | Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5 |
 | Tallowgob | upper | 290 | 113.0, 90.0, 432.8, 522.0 | 123 to 645 | kept from v1 |
@@ -30,31 +30,32 @@ Hushlurk checks out: a 522 mm opening starting 90 mm below the top of the 735 ca
 
 ## Names
 
-- **Front plate, the second reading position (all six).** The name goes on Astra's separate vertical front plate: 515 × 105 mm of print, centred 57 mm above the local carton base (origin: base), 63 mm in front of the carton front (Mab keeps her existing plate at +59). Artwork is in `<fig>/front-plate.svg` and `.png`. Placement is in `derivatives/flats/split-grins/<fig>-blister-placement-v3.json`. The plinth-lip strip is gone, and the round plinth (centred −209, foremost +50) is drawn unextended, so no blank plinth overhangs.
-- **Blister front name.** It sits in the header band when no projection reaches it (lower row), otherwise on the free shoulder left of the head, wholly outside the bubble, the 10 mm flange and a 4 mm margin (Mab and Tallowgob vertical, Hushlurk horizontal).
-- **All six blisters are marked `provisional: needs continuous fascia`.** With the bubble front on the carton datum, the plinth and the gap down to the front plate stay exposed beside and below the bubble. The live display stays open on the lower row and Hushlurk.
+- **One naming treatment from the front: the front plate.** Following Astra (issue #1, 23:21), the printed figure name is removed from every carton front (the band below the window) and from every blister card. The name now appears only on Astra's separate vertical front plate: 515 × 105 mm of print, centred 57 mm above the local carton base (origin: base), 63 mm in front of the carton front (Mab keeps her plate at +59). Artwork is in `<fig>/front-plate.svg` and `.png`.
+- **Vacated area.** These fronts carry no illustrated scene, so the plum board simply continues where the carton name was, and the front plate covers that band. The side lines and the back panel still carry the name. The hang hole and the clear window or bubble are untouched.
+- **Blisters** remain `provisional: needs continuous fascia`.
+- **Game-view check** (`game-view-check.jpg` and `-gray.jpg`): each carton's clear front at 0.95 m, and each blister on its hook rail at 0.95 m and 3/4. Neither `measure.mjs` nor the cabinet notes define a hook-rail fixture, so a plain 6 mm rod on a back rail runs through the euro slot (309.3, 15.2, 40 × 14.3 mm, origin: top). Renders are in `<fig>/blister-hook-rail/renders/`. Exactly one name reads from the front in every view.
 
 ### Occlusion at 0.95 m and 1.62 m (fraction of each name hidden: opaque ‖ behind clear PET)
 
-| figure | pack | logo | front name | front-plate name |
+| figure | pack | logo | front-plate name |
 |---|---|---|---|---|
-| Mab Milktooth | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 1 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Mab Milktooth | blister | 0 ‖ 0.263 · 0 ‖ 0 | 0 ‖ 0.084 · 0 ‖ 0.062 | 0 ‖ 0 · 0 ‖ 0 |
-| Hushlurk | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 0.804 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Hushlurk | blister | 0 ‖ 0.03 · 0 ‖ 0 | 0 ‖ 0.252 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Tallowgob | carton | 0 ‖ 0 · 0 ‖ 0 | 1 ‖ 0 · 0.799 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Tallowgob | blister | 0 ‖ 0.455 · 0 ‖ 0 | 0 ‖ 0.255 · 0 ‖ 0.16 | 0 ‖ 0 · 0 ‖ 0 |
-| Mirebelly | carton | 0 ‖ 0 · 0 ‖ 0 | 0.915 ‖ 0 · 0.538 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Mirebelly | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Madame Devoura | carton | 0 ‖ 0 · 0 ‖ 0 | 0.734 ‖ 0 · 0.358 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Madame Devoura | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Gorehusk | carton | 0 ‖ 0 · 0 ‖ 0 | 0.924 ‖ 0 · 0.532 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
-| Gorehusk | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mab Milktooth | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mab Milktooth | blister | 0 ‖ 0.263 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Hushlurk | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Hushlurk | blister | 0 ‖ 0.03 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Tallowgob | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Tallowgob | blister | 0 ‖ 0.455 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mirebelly | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Mirebelly | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Madame Devoura | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Madame Devoura | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Gorehusk | carton | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
+| Gorehusk | blister | 0 ‖ 0 · 0 ‖ 0 | 0 ‖ 0 · 0 ‖ 0 |
 
 Each cell shows 0.95 m · 1.62 m.
 
 - **The front-plate name is fully visible (0 ‖ 0) for every figure and both packs, from both eyes.**
-- **The plate hides the carton's printed name.** That band sits below the window, and the plate covers 36–100% of it from these eyes, so on the shelf the front plate carries the name. For the cartons with a 95 mm sill, the plate (top 109.5 above base) also covers the lowest 14.5 mm of the window, though not the figure: the base is at 123 or 158.
+- **(Before the name was removed, the plate hid the carton's printed name.)** That band sits below the window, and the plate covers 36–100% of it from these eyes, so on the shelf the front plate carries the name. For the cartons with a 95 mm sill, the plate (top 109.5 above base) also covers the lowest 14.5 mm of the window, though not the figure: the base is at 123 or 158.
 - The blister shoulder names and header logos are never hidden by anything opaque. At 0.95 m part of them reads through the clear bubble wall (see the table).
 
 Every atlas JSON lists only repo-relative sources with sha256 values. `tools/workers/fits/render_art.py <kind>-dressed.svg <kind>-dieline.json --px-per-mm S -o <kind>-atlas.png` rebuilds each atlas pixel-identically. The Split Grins mark is read from 3fc7db0.
