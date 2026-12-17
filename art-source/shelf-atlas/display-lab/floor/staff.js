@@ -40,14 +40,18 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
       box(a,y,b,along?w:.2,h,along?.2:d,c)
     }
   }
-  function gate(x,z,w,ry,name,color=teal) {
+  function gate(x,z,w,ry,name,color=teal,post='Crew gate post') {
     const across = Math.abs(Math.sin(ry)) > .5
+    const foot=post==='Crew entry post'?.3:.29
     for (const i of [-1,1]) {
       const a=x+(across?0:i*w/2), b=z+(across?i*w/2:0)
+      block(post,a,b,foot,foot,3.06)
       box(a,1.53,b,.26,3.06,.26,color)
-      box(a,.16,b,.29,.32,.29,ink)
+      box(a,.16,b,foot,.32,foot,ink)
       box(a,2.84,b,.31,.15,.31,gold)
     }
+    const dx=across?.18:w/2+.19,dz=across?w/2+.19:.18
+    solid('Crew lintel',x-dx,x+dx,z-dz,z+dz,2.8375,4.9)
     box(x,3.95,z,across?.24:w,1.9,across?w:.24,skin)
     box(x,3.25,z,across?.33:w+.36,.76,across?w+.36:.33,color)
     box(x,2.88,z,across?.36:w+.38,.085,across?w+.38:.36,gold)
@@ -63,10 +67,9 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   // The jambs sit outside the three-metre crew walk.
   wall(-50,0,-35.85,0)
   wall(-32.55,0,-30,0)
-  gate(-34.2,0,3.3,pi,'CREW ONLY',teal)
+  gate(-34.2,0,3.3,pi,'CREW ONLY',teal,'Crew entry post')
   plate('STAFF EXIT',-34.2,3.26,.18,0,3.42,.65,teal)
   for(const x of [-35.85,-32.55]){
-    block('Crew entry post',x,0,.3,.3,3.06)
     put('bulb',x,2.24,-.16,.094,.83,.07,mint)
   }
   box(-34.2,.008,2.34,2.58,.012,4.68,teal)
@@ -77,10 +80,9 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   for (const {x,c,name} of rooms) {
     wall(x-2.25,washDepth,x-washGate/2,washDepth,c)
     wall(x+washGate/2,washDepth,x+2.25,washDepth,c)
-    gate(x,washDepth,washGate,0,name.toUpperCase()+'  /  WC',c)
+    gate(x,washDepth,washGate,0,name.toUpperCase()+'  /  WC',c,'Washroom post')
     for(const k of [-1,1]){
       const u=x+k*washGate/2
-      block('Washroom post',u,washDepth,.29,.29,3.06)
       // Recessed sliding panels leave the whole turning space free.
       box(u+k*.57,1.4,washDepth-.11,1.01,2.8,.04,c)
       box(u+k*.19,1.22,washDepth-.15,.055,.52,.045,gold)
@@ -328,29 +330,80 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     }
   }
 
-  // Three freestanding pallet rows with side aisles and both ends open.
-  for (const [r,c] of [teal,red,blue].entries()) {
-    const x=-47.92+4.14*r
-    block('Pallet rack',x,31.75,1.9,11.66,4.41)
-    for (let i=0;i<=4;i++) {
-      const z=26.03+2.86*i
-      for (const j of [-1,1]) box(x+j*.87,2.15,z,.14,4.3,.14,c)
+  // The fork openings in the SimReady pallet run along its local Z.
+  // A quarter turn presents the 1.016 m end to the rack aisle.
+  function load(x,y,z,across,tint,high){
+    const dx=across?1.15:.946,dz=across?.946:1.15
+    const height=high?.918:.77
+    if(y<.05)block(across?'Floor pallet':'Outbound pallet',x,z,across?1.219:1.016,across?1.016:1.219,y+.15+height)
+    prop('pallet',x,y,z,1.016,.15,1.219,across?side:0)
+    for(const s of [-1,1]){
+      parcel(x,y+.15,z+s*dz*.25,dx,high?.915:.766,dz*.47,tint)
+      box(x+s*dx*.32,y+.15+height/2,z,.035,height,dz,tint)
     }
-    for (const y of [.2,1.57,2.94,4.31]) box(x,y,31.75,1.9,.19,11.62,gold)
-    for (let i=0;i<4;i++) for (let j=0;j<3;j++) {
-      if ((r*7+i*3+j)%11===0) continue
-      const z=27.46+2.86*i, y=.295+1.37*j
-      prop('pallet',x,y,z,1.68,.15,2.48)
-      for(const k of [-1,1]) {
-        parcel(x,y+.15,z+k*.57,1.51,.78+.17*((i+j+r)%2),1.07,[violet,teal,c][(i+j+r)%3])
+  }
+
+  // Floor pallets take the hand jack. The walk-behind stacker serves
+  // both raised decks. Adjacent rows have 3.64 m between their guards.
+  for (const [r,c] of [teal,red,blue].entries()) {
+    const x=-49.07+5.04*r,letter='ABC'[r]
+    const center=31.88,zAt=i=>center+1.43*(i-4)
+    // Model the open floor bays separately from the upper decks.
+    solid('Pallet rack',x-.7,x+.7,center-5.83,center+5.83,1.32,4.41)
+    for(let i=0;i<=8;i++){
+      const z=zAt(i)
+      for(const k of [-1,1]){
+        const a=x+k*.626
+        block('Rack upright',a,z,.148,.148,1.32)
+        box(a,2.15,z,.126,4.3,.126,c)
+        box(a,.167,z,.148,.334,.148,ink)
+        for(const y of [.119,.268])box(a,y,z,.15,.047,.15,gold)
       }
     }
-    for(const k of [-1,1]) plate('RACK  ' + 'ABC'[r],x,3.95,31.75+k*5.89,k>0?0:pi,1.96,.65,c)
+    for(const y of [1.38,2.78,4.18]){
+      box(x,y,center,1.393,.12,11.58,gold)
+      for(const k of [-1,1])box(x+k*.694,y,center,.014,.082,11.57,ink)
+    }
+    for(let i=0;i<8;i++){
+      const z=zAt(i+.5)
+      for(let j=0;j<3;j++){
+        if((r+i+j)%3===0)continue
+        load(x,[0,1.44,2.84][j],z,true,[violet,teal,c][(i+j)%3],(i+j+r)%2)
+      }
+      // Bay numbers remain visible when a receiving slot is empty.
+      for(const k of [-1,1]){
+        if(!r&&k===-1)continue
+        plate(letter+'0'+(i+1),x+k*.705,1.38,z,k*side,.371,.105,ink,paper)
+      }
+    }
+    for(const k of [-1,1]){
+      const z=center+k*5.82,angle=k>0?0:pi
+      box(x,3.953,z,1.4,.848,.072,ink)
+      plate('RACK  '+letter,x,4.043,z+k*.04,angle,1.342,.501,c)
+      plate('↑  STACKER',x,3.702,z+k*.04,angle,1.236,.181,ink,mint)
+      for(const s of [-1,1])box(x+s*.629,3.704,z+k*.038,.044,.175,.039,gold)
+    }
   }
 
   block('Receiving station',-31.36,31.5,2.22,8.66,2.46)
   box(-31.21,.59,31.5,1.98,1.18,8.6,blue)
   box(-31.32,1.18,31.5,2.18,.15,8.64,gold)
+  // The apron doubles as storage for parcel labels and the scanner kit.
+  box(-32.225,.12,31.5,.056,.19,8.55,ink)
+  for(const k of [-1,1]){
+    for(let j=0;j<3;j++){
+      const z=31.5+k*(1.29+1.09*j)
+      box(-32.228,.646,z,.071,.763,1.045,ink)
+      box(-32.267,.646,z,.031,.695,.984,teal)
+      box(-32.302,.84,z,.073,.074,.436,gold)
+      box(-32.289,.54,z,.029,.148,.341,paper)
+    }
+    for(let j=0;j<3;j++)box(-32.216,.538+.11*j,31.5+k*(.502+.044*j),.038,.062,.236,mint,-k*.36)
+  }
+  const seal=31.5
+  for(const [x,d,c] of [[-32.25,.571,ink],[-32.29,.461,gold],[-32.33,.365,teal]])
+    box(x,.635,seal,.053,d,d,c,pi/4)
+  put('gem',-32.379,.635,seal,.164,.398,.261,mint)
   for (const k of [-1,1]) for(const j of [-1,1]) parcel(-31.32,1.255,31.5+2.64*k+.64*j,1.34,.94,1.17,k>0?teal:red)
   box(-31.23,1.64,31.5,.16,.86,.26,ink)
   box(-31.23,2.06,31.5,.16,.78,1.52,ink)
@@ -359,13 +412,71 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   prop('keyboard',-31.99,1.255,31.5,.827,.065,.293,-side)
   prop('mouse',-32.017,1.255,32.163,.109,.068,.186,-side-.1)
   prop('paper',-31.427,1.255,32.538,.5,.093,.376,-side+.12)
-  plate('RECEIVING',-30.15,3.31,31.5,-side,5.72,.86,blue)
+  plate('RECEIVING',-30.15,3.135,31.5,-side,5.72,.86,blue)
 
-  // Parked beside the bench with the handle towards shipping.
-  block('Pallet jack',-31.4,37.48,1.05,2.265,1.55)
-  prop('jack',-31.4,0,37.48,1.05,1.55,2.265)
-  for (const k of [-1,1]) box(-31.4+k*.715,.009,37.48,.076,.018,2.55,gold)
-  box(-31.4,.009,36.205,1.504,.018,.073,gold)
+  // Park both tools to the west of the through lane. Forks point away
+  // from the shipping cross aisle. Leave space behind each tiller.
+  const parkX=-37.04
+  function bay(z,d,color){
+    box(parkX,.007,z,1.468,.014,d,color)
+    for(const k of [-1,1]){
+      box(parkX+k*.714,.016,z,.043,.013,d,gold)
+      box(parkX+k*.456,.021,z+d/2-.28,.217,.011,.081,mint,0,k*.49)
+    }
+    box(parkX,.016,z-d/2,1.466,.013,.049,gold)
+  }
+  const jackZ=37.78
+  bay(jackZ,2.153,teal)
+  block('Pallet jack',parkX,jackZ,.68,1.6,1.18)
+  prop('jack',parkX,0,jackZ,.68,1.18,1.6)
+
+  // Twin telescoping rails and a narrow carriage. The lowered forks
+  // slide below a pallet deck, the nested mast extends to the 2.84 m row.
+  const sz=33.85, mastZ=sz+.229
+  bay(sz,2.448,blue)
+  block('Stacker',parkX,sz,.932,2.19,2.268)
+  for(const k of [-1,1]){
+    const u=parkX+k*.355
+    box(u,1.059,mastZ,.115,2.118,.157,ink)
+    box(u-k*.083,1.202,mastZ,.063,1.827,.086,gold)
+    box(u-k*.135,1.191,mastZ-.064,.045,1.778,.052,ice)
+    box(u,1.104,mastZ+.084,.064,1.947,.013,red)
+    const fork=parkX+k*.222
+    box(fork,.054,sz-.48,.144,.04,1.164,dark)
+    box(fork,.076,sz-.48,.154,.024,1.168,gold)
+    box(fork,.303,sz+.145,.151,.56,.096,red)
+    put('rod',fork,.039,sz-.963,.076,.147,.076,ink,0,0,side)
+    put('rod',u,.119,sz+.629,.236,.147,.236,ink,0,0,side)
+  }
+  for(const y of [.363,.572,2.044])box(parkX,y,mastZ-.042,.792,.083,.182,ink)
+  box(parkX,2.106,mastZ,.886,.064,.189,gold)
+  put('bulb',parkX,2.201,mastZ,.132,.13,.132,peach)
+  box(parkX,.452,sz+.528,.824,.68,.633,red)
+  box(parkX,.189,sz+.528,.831,.108,.651,dark)
+  box(parkX,.807,sz+.528,.878,.077,.648,gold)
+  plate('STACKER',parkX,.559,sz+.851,0,.729,.196,ink,mint)
+  for(const k of [-1,1]){
+    plate('STACKER',parkX+k*.418,.559,sz+.528,k*side,.586,.163,ink,mint)
+    for(let j=-1;j<=1;j++)box(parkX+k*.418,.342,sz+.528+j*.122,.019,.113,.051,gold,-.46)
+  }
+  rod(parkX,.852,sz+.852,.072,.699,ink,.425)
+  box(parkX,1.171,sz+.995,.457,.112,.126,ink)
+  for(const k of [-1,1])box(parkX+k*.192,1.131,sz+.995,.068,.166,.113,gold)
+  put('bulb',parkX,1.209,sz+1.053,.084,.073,.071,red)
+
+  // Mark the old parking area as part of the turn into the lift. Paint
+  // stays below the step threshold, clear of the cross aisle and shutters.
+  const turnX=-31.91,turnZ=37.619
+  box(turnX,.007,turnZ,2.988,.014,3.068,dark)
+  for(let i=-4;i<=4;i++)
+    box(turnX+i*.296,.019,turnZ,.112,.009,2.881,gold,0,.142)
+  for(const k of [-1,1]){
+    box(turnX+k*1.477,.019,turnZ,.036,.009,3.072,gold)
+    box(turnX,.019,turnZ+k*1.517,2.988,.009,.036,gold)
+  }
+  box(-30.154,1.761,37.434,.008,.926,2.672,ink)
+  plate('LIFT  TURN',-30.165,1.917,37.434,-side,2.584,.457,ink,paper)
+  plate('KEEP  CLEAR',-30.165,1.498,37.434,-side,2.584,.321,ink,gold)
 
   // Level threshold from warehouse to truck apron, framed by signal lamps.
   for (const [x,c] of [[-46,red],[-36.5,teal]]) {
@@ -391,11 +502,14 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   }
   box(-41.25,4.56,46,9.55,.82,.37,ink)
   plate('03    /    SHIPPING',-41.25,4.55,45.78,pi,6.42,.64,ink,gold)
+  // Each marked shipping pocket holds two standard loads, forks north.
   for (const x of [-48.15,-35.1]) {
-    block('Outbound pallet',x,44,2.54,2.56,1.6)
-    prop('pallet',x,0,44,2.52,.2,2.52)
-    for (const i of [-1,1]) for(const j of [-1,1]) parcel(x+i*.601,.2,44+j*.601,1.11,.74,1.09,j>0?red:blue)
-    parcel(x,.94,44,1.56,.66,1.57,teal)
+    box(x,.005,44,2.54,.01,2.56,dark)
+    for(const k of [-1,1]){
+      const u=x+.609*k
+      box(u,.012,43.171,1.048,.011,.063,gold)
+      load(u,.012,44.122,false,k<0?teal:red,true)
+    }
   }
   // Midnight loading apron. Far buildings are shallow silhouettes on a
   // starry cyclorama rather than a false exit behind the truck.

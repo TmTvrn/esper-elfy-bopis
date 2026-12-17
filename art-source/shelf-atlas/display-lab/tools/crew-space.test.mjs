@@ -68,6 +68,19 @@ test('locker hall and both store openings remain clear of furniture',()=>{
   sweep(1.3,[-34.2,40.7],[-28,40.7])
 })
 
+test('framed break, dispatch and stock entrances still fit the crew circuit',()=>{
+  assert.equal(fixtures('Crew gate post').length,8)
+  const lintels=world.solids.filter(s=>s.area==='Crew lintel')
+  assert.equal(lintels.length,7)
+  assert.ok(lintels.every(s=>s.minY>=2.8))
+  sweep(.91,[-44.55,5.2],[-44.55,7.65])
+  sweep(.91,[-41.15,10.15],[-38.9,10.15])
+  sweep(.91,[-41.35,19.8],[-38.9,19.8])
+  sweep(1.49,[-34.2,23.35],[-34.2,26])
+  walk(front,stop('Break room'),point(-39,10.15),stop('Dispatch office'),point(-34.2,23.8),
+    stop('Receiving'),stop('Pallet stock'),stop('Shipping dock'),rear)
+})
+
 test('the lowered tail lift connects to receiving and the dock stays open to crew',()=>{
   assert.equal(fixtures('Lift guide').length,2)
   const guards=fixtures('Dock guard').sort((a,b)=>a.minX-b.minX)
@@ -75,9 +88,8 @@ test('the lowered tail lift connects to receiving and the dock stays open to cre
   assert.ok(guards[2].minX-guards[1].maxX>=8.4)
   const [truck]=fixtures('Parcel Express')
   assert.ok(truck.minZ-Math.max(...guards.map(s=>s.maxZ))>=3)
-  // The parked jack measures 1.05 × 2.265 m. A 1.45 m radius includes
-  // its 1.25 m half-diagonal plus room for a small overhang. No operator
-  // or oversized rack pallet is included in this geometric check.
+  // Retain a 2.9 m corridor for a turning trolley. receiving.test.mjs
+  // also checks the motion of the load, jack and operator at each turn.
   sweep(1.45,[-32,52],[-32,48.2],[-39.25,48.2],[-39.25,40.7],[-34.2,40.7],[-34.2,31.5])
   walk(rear,stop('Shipping dock'),stop('Parcel Express'),point(-32.8,52),stop('Receiving'),rear)
 })
