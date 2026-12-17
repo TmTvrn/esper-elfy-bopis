@@ -1,0 +1,37 @@
+{
+  "job_id": "studies/finish-packed-beads",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b",
+  "master_px": [
+    1672,
+    941
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.txt",
+  "output_px": [
+    489,
+    223
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "FOAMLINE",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    105,
+    522,
+    489,
+    225
+  ],
+  "keys_hsv_opencv": [
+    "V < 85",
+    "(H >= 4) & (H <= 20) & (S > 150) & (V > 100)"
+  ],
+  "method": "HSV colour key inside rect [105, 522, 602, 745], closed 7 px, enclosed holes filled=True, 0.9 px blur. FOAMLINE badge: dark plate plus orange LINE; cream letters and F emblem recovered by hole filling."
+}

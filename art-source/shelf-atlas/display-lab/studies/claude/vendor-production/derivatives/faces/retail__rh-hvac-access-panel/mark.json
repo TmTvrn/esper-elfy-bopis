@@ -1,0 +1,33 @@
+{
+  "job_id": "retail/rh-hvac-access-panel",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rh-hvac-access-panel/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/rh-hvac-access-panel/rh-hvac-access-panel_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f1878e4a96c98d60b2c6f538ca76b3698d3b10da5c96ac0f0e4cf6fea0ef7f7c",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/rh-hvac-access-panel/rh-hvac-access-panel_master.txt",
+  "output_px": [
+    69,
+    87
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "plants",
+    "title": "Service wall",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    665,
+    496,
+    69,
+    87
+  ],
+  "method": "OpenCV GrabCut inside rect [662, 492, 738, 590], feather 1 px. Small enamel maker plate on the door, about 70 px native."
+}

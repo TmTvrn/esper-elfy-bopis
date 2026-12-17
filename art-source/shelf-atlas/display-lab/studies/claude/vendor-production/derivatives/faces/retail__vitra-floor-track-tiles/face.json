@@ -1,0 +1,40 @@
+{
+  "job_id": "retail/vitra-floor-track-tiles",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "7bedd21e82300663d39eec918ff5ca560335d6ca10c050a7dc7e7866ce3f4f98",
+  "master_px": [
+    1344,
+    756
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.txt",
+  "output_px": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "placement": {
+    "board": "ride",
+    "title": "Copper turn tile",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "kind": "seamless tileable texture swatch (finish study), not a pack face",
+  "crop_rect": [
+    456,
+    556,
+    128,
+    128
+  ],
+  "texel_size": [
+    128,
+    128
+  ],
+  "power_of_two": true,
+  "method": "native crop (no resampling) made seamless by blending with its half-period roll under a centre-weighted pyramid mask; tile 2x2 to check",
+  "material": "dark navy marbled tile with warm veins"
+}

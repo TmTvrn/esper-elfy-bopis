@@ -1,0 +1,49 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/type-outlined.svg",
+  "output_size": [
+    599.83,
+    162.75
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "FOAMLINE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/type-spec.json",
+  "spec_sha256": "5c49a15c3212fc8334a977ed084ba3c74c7d42608e2963c3f5a3ee764afe231c",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b",
+      "pixels": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "proposed_use": "FOAMLINE",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-packed-beads.txt",
+  "notes": "Dark badge with F emblem, white FOAM and orange LINE.",
+  "job_id": "studies/finish-packed-beads",
+  "placement": {
+    "board": "materials",
+    "title": "FOAMLINE",
+    "note": null
+  }
+}

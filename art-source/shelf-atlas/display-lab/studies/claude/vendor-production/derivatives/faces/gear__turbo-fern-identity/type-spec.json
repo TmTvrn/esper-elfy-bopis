@@ -1,0 +1,43 @@
+{
+  "name": "turbo-shift",
+  "source": {
+    "board": "track",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/turbo-fern-identity.txt",
+    "proposed_use": "Speed badge trial",
+    "notes": "Leaning chartreuse Turbo over connected turquoise Shift, black outline, as the master. Queue title Speed badge trial is the study name."
+  },
+  "lines": [
+    {
+      "text": "Turbo",
+      "size": 140,
+      "fill": "#d7f01c",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#0b0b0b",
+        "width": 10
+      }
+    },
+    {
+      "text": "Shift",
+      "size": 120,
+      "fill": "#2fd3e6",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#0b0b0b",
+        "width": 10
+      }
+    }
+  ],
+  "badge": {
+    "shape": "pill",
+    "fill": "#101012",
+    "stroke": "#ff2e9a",
+    "stroke_width": 5
+  }
+}

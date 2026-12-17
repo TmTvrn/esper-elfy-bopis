@@ -1,0 +1,40 @@
+{
+  "job_id": "studies/finish-packed-beads",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b",
+  "master_px": [
+    1672,
+    941
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.txt",
+  "output_px": [
+    256,
+    256
+  ],
+  "alpha": false,
+  "placement": {
+    "board": "materials",
+    "title": "FOAMLINE",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "kind": "seamless tileable texture swatch (finish study), not a pack face",
+  "crop_rect": [
+    1008,
+    606,
+    256,
+    256
+  ],
+  "texel_size": [
+    256,
+    256
+  ],
+  "power_of_two": true,
+  "method": "native crop (no resampling) made seamless by blending with its half-period roll under a centre-weighted pyramid mask; tile 2x2 to check",
+  "material": "packed cream and orange foam beads under clear coat"
+}

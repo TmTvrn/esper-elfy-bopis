@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/melt-house-counter",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b",
+  "master_px": [
+    1344,
+    756
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.txt",
+  "output_px": [
+    1294,
+    705
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "food",
+    "title": "Ice cream counter",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      24,
+      26
+    ],
+    [
+      1318,
+      26
+    ],
+    [
+      1318,
+      731
+    ],
+    [
+      24,
+      731
+    ]
+  ],
+  "method": "flat 2:1 counter-sign print, cropped inside the cream mat; identity warp"
+}

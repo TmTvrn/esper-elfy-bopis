@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/type-outlined.svg",
+  "output_size": [
+    769.06,
+    250.78
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "SV SweepVolt",
+    "SV-42"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/type-spec.json",
+  "spec_sha256": "32861465f98296b0c843177ee7af8fe2cebc825cabc6572fdeb88faec152ee7f",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077",
+      "pixels": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "SweepVolt SV-42",
+  "board": "facilities",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/gritvow-sweepvolt.txt",
+  "notes": "Miniature SV then SweepVolt in one heavy italic line (Sweep silver, Volt yellow); model SV-42 in black on a yellow inlay.",
+  "job_id": "studies/gritvow-sweepvolt",
+  "placement": {
+    "board": "facilities",
+    "title": "SweepVolt SV-42",
+    "note": null
+  }
+}

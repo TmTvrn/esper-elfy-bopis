@@ -1,0 +1,36 @@
+{
+  "name": "sweepvolt",
+  "source": {
+    "board": "facilities",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/gritvow-plate.txt",
+    "proposed_use": "SV maker’s plate",
+    "notes": "Miniature SV then SweepVolt in one heavy italic line (Sweep silver, Volt yellow); model SV-42 in black on a yellow inlay."
+  },
+  "lines": [
+    {
+      "text": "SV SweepVolt",
+      "font": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "size": 100,
+      "case": "as-is",
+      "fill": "#cfd3d8"
+    },
+    {
+      "text": "SV-42",
+      "font": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "size": 56,
+      "case": "upper",
+      "fill": "#f3c11b"
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#141414",
+    "stroke": "#f3c11b",
+    "stroke_width": 6,
+    "rx": 10
+  }
+}

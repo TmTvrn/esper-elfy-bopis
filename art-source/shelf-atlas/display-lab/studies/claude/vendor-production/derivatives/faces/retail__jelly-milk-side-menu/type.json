@@ -1,0 +1,59 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/type.svg",
+  "output_size": [
+    437.47,
+    513.1
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Jelly",
+    "milk",
+    "Jelly Drink",
+    "Pudding Cup"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/type-spec.json",
+  "spec_sha256": "c6840a3067d80530a9d5c0a3b26599e3c0099d9483178cc1085f3f0f5c2b49dc",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "e09da821077b2273354bf0a0b88c7c73c9c2f0e37963bb4c5fbaa767ff7db97f",
+      "pixels": [
+        1344,
+        756
+      ]
+    }
+  ],
+  "proposed_use": "Drink and pudding menu",
+  "board": "food",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/jelly-milk-side-menu.txt",
+  "notes": "Jewel-pink Jelly over opaque cream milk on plum. The master logo is one word, Jellymilk; it is set here on two lines for an editable lockup.",
+  "job_id": "retail/jelly-milk-side-menu",
+  "placement": {
+    "board": "food",
+    "title": "Drink and pudding menu",
+    "note": null
+  }
+}

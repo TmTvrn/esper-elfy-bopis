@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 289.25 339.61" width="289.25" height="339.61">
+<!-- rh-hvac · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "rh-hvac", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="rh-hvac-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" x="144.63" y="135.8" text-anchor="middle" xml:space="preserve">RH</text>
+<text id="rh-hvac-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="10" x="144.63" y="180.11" text-anchor="middle" xml:space="preserve">HVAC</text>
+</defs>
+<path id="badge" d="M23.08,6.5H266.18Q282.75,6.5 282.75,23.08V169.8C282.75,261.25 194.35,300.45 144.63,333.11C94.9,300.45 6.5,261.25 6.5,169.8V23.08Q6.5,6.5 23.08,6.5Z" fill="#16243f" stroke="#c9ced6" stroke-width="5" stroke-linejoin="round"/>
+<g id="rh-hvac-line-1-layers"><use xlink:href="#rh-hvac-line-1" fill="#1f4fa0" stroke="#1f4fa0" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#rh-hvac-line-1" fill="#f08a1c"/></g>
+<g id="rh-hvac-line-2-layers"><use xlink:href="#rh-hvac-line-2" fill="#ffffff"/></g>
+</svg>

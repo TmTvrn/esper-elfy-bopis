@@ -1,0 +1,44 @@
+{
+  "name": "melt-house",
+  "source": {
+    "board": "food",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/melt-house-counter.txt",
+    "proposed_use": "Ice cream counter",
+    "notes": "Chocolate script Melt House on ivory with the red ICE CREAM plaque line. Script approximated with Caladea bold italic."
+  },
+  "lines": [
+    {
+      "text": "Melt",
+      "size": 120,
+      "fill": "#4a2414",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "as-is",
+      "italic": true
+    },
+    {
+      "text": "House",
+      "size": 120,
+      "fill": "#4a2414",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "as-is",
+      "italic": true
+    },
+    {
+      "text": "ICE CREAM",
+      "size": 40,
+      "fill": "#c8202a",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "upper",
+      "tracking": 0.18
+    }
+  ],
+  "badge": {
+    "shape": "roundel",
+    "fill": "#fbf1dc",
+    "stroke": "#8fc6d6",
+    "stroke_width": 6
+  }
+}

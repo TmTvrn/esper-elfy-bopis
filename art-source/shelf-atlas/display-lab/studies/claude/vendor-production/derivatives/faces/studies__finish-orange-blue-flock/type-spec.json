@@ -1,0 +1,34 @@
+{
+  "name": "fuzzy-theory",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-orange-blue-flock.txt",
+    "proposed_use": "Fuzzy Theory",
+    "notes": "Fuzzy rainbow capitals."
+  },
+  "lines": [
+    {
+      "text": "FUZZY",
+      "size": 100,
+      "fill": "#2b6cf0",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "round": 6
+    },
+    {
+      "text": "THEORY",
+      "size": 100,
+      "fill": "#ff7a1a",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "round": 6
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#232026",
+    "rx": 20
+  }
+}

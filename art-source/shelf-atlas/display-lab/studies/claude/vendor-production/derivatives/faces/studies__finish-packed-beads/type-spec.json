@@ -1,0 +1,25 @@
+{
+  "name": "foamline",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-packed-beads.txt",
+    "proposed_use": "FOAMLINE",
+    "notes": "Dark badge with F emblem, white FOAM and orange LINE."
+  },
+  "lines": [
+    {
+      "text": "FOAMLINE",
+      "size": 100,
+      "fill": "#ff6a1a",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "upper",
+      "italic": true
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#1b2230",
+    "rx": 16
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bloblight",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-bloblight.txt",
+    "proposed_use": "BlobLight",
+    "notes": "Rounded multicolour BlobLight on the lamp base."
+  },
+  "lines": [
+    {
+      "text": "BlobLight",
+      "size": 110,
+      "fill": "#ff8a2a",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#2a3cff",
+        "width": 6
+      },
+      "round": 6
+    }
+  ]
+}
