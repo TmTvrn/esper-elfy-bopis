@@ -143,11 +143,11 @@ export function hatchery(kit){
   }
 }
 
-// 024 · Orbital game. A model of the violet orbit in 067 framed by
-// two lunar capsules from 011. The side buttons echo the equalizer bars.
+// 024 · Orbital game. The violet orbit in 067 runs between a pilot
+// and the crescent target. The side buttons echo the equalizer bars.
 export function arcade(kit){
   const {put,box,ball,figure}=kit
-  const {drum}=fittings(kit)
+  const {drum,disc,oval,rail}=fittings(kit)
   const sky='#67fff0',coral='#ff6866',plum='#6633c7',blue='#354692',lilac='#cb89ff'
   box(0,2.398,-.238,2.871,.096,.766,ink)
   box(0,2.417,.152,2.827,.031,.022,sky)
@@ -158,7 +158,25 @@ export function arcade(kit){
     for(let j=0;j<3;j++)ball(x+(j-1)*.102,2.49,.09,.044,[gold,sky,coral][j])
   }
   figure('pilot_quib_3d',-.989,2.552,-.203,.521,.19)
-  figure('orbitot',.989,2.552,-.203,.552,-.2)
+  // A ball has just cleared the right flipper. The golden crescent
+  // marks the high-value bumper on the upper edge of the playfield.
+  const moon=.989
+  box(moon,2.737,-.329,.435,.374,.068,blue)
+  disc(moon,2.878,-.332,.533,.103,sky)
+  disc(moon,2.878,-.263,.491,.042,ink)
+  disc(moon,2.898,-.231,.39,.036,gold)
+  disc(moon+.052,2.948,-.205,.328,.022,ink)
+  put('gem',moon+.074,2.946,-.175,.046,.151,.035,paper)
+  put('gem',moon+.074,2.946,-.17,.139,.041,.036,paper)
+  for(const s of sides){
+    const u=moon+s*.203
+    disc(u,2.688,-.253,.101,.083,coral)
+    disc(u,2.688,-.193,.056,.04,paper)
+    rail(u,2.688,moon+s*.045,2.611,-.146,.065,.074,coral)
+    oval(u,2.688,-.143,.086,.086,.082,gold)
+  }
+  ball(moon+.106,2.797,-.122,.097,sky)
+  ball(moon+.091,2.819,-.081,.026,paper)
   drum(0,2.489,-.181,.485,.086,.397,plum)
   drum(0,2.535,-.181,.383,.035,.326,lilac)
   drum(0,2.569,-.181,.108,.041,.104,sky)

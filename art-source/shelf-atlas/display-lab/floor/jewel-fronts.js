@@ -244,7 +244,7 @@ export function miniWorlds(kit){
   roofline(kit)
   for(const side of [-1,1]){
     const left=side<0,wall=left?pink:mint,trim=left?red:teal,roof=left?teal:rose
-    const {box,put,oval,ball,disk,strip,figure}=wing(kit,2.59*side,.084,-side*.42)
+    const {box,put,oval,ball,disk,strip,figure,star}=wing(kit,2.59*side,.084,-side*.42)
     kit.box(2.928*side,1.485,.169,.19,.073,.207,teal)
     box(0,1.494,0,.747,.086,.482,trim)
     box(0,1.511,.245,.743,.032,.018,peach)
@@ -280,15 +280,30 @@ export function miniWorlds(kit){
       put('rod',0,1.575,.042,.497,.018,.304,peach)
       figure('loungelev',-.019,1.584,.075,.514,-.458)
     }else{
-      // The chandelier hangs directly over a tiny tea table and cup.
-      put('rod',0,2.128,.078,.017,.196,.019,gold)
-      figure('chandelurk',0,1.723,.079,.416,.213)
-      put('rod',0,1.557,.047,.216,.038,.162,trim)
-      put('rod',0,1.607,.047,.049,.089,.047,gold)
-      put('rod',0,1.657,.047,.407,.038,.238,rose)
-      put('rod',-.109,1.704,.071,.072,.063,.071,cream)
-      disk(-.069,1.709,.071,.021,.023,cream)
-      disk(-.069,1.709,.086,.01,.012,wall)
+      // A nursery rocker faces the wing chair. Each curved runner rests
+      // on its central shoe, with a gold handhold at the pony's neck.
+      for(const z of [-.036,.148]){
+        box(0,1.554,z,.156,.034,.035,berry)
+        for(const s of [-1,1]){
+          strip(s*.074,1.554,s*.191,1.588,z,.033,.035,berry)
+          strip(s*.191,1.588,s*.26,1.657,z,.033,.035,berry)
+          strip(s*.155,1.578,s*.09,1.788,z,.052,.056,cream)
+          ball(s*.257,1.656,z,.047,gold)
+        }
+      }
+      oval(.011,1.789,.055,.36,.208,.25,cream)
+      oval(.189,1.756,.055,.107,.218,.108,red,.477)
+      oval(.028,1.876,.055,.2,.077,.28,teal)
+      oval(-.1,1.894,.055,.139,.327,.171,cream,.307)
+      for(let j=0;j<3;j++)ball(-.063+.021*j,1.997-.056*j,.06,.108,berry)
+      oval(-.168,1.992,.061,.233,.145,.195,cream,.407)
+      put('spire',-.151,2.071,.048,.079,.122,.061,berry,0,0,.27)
+      strip(-.211,1.922,-.257,2.013,.118,.018,.053,teal)
+      oval(-.244,1.952,.061,.087,.114,.153,rose,.428)
+      disk(-.177,2,.161,.019,.021,plum)
+      put('rod',-.127,1.924,.062,.032,.258,.032,bronze,pi/2)
+      ball(-.127,1.924,.195,.052,gold)
+      star(.166,2.001,-.131,.144)
     }
   }
 }

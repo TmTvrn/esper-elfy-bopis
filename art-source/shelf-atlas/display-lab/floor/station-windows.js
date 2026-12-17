@@ -151,7 +151,7 @@ export function tumbleWindow(kit){
 
 export function bubbleWindow(kit){
   const {ball,figure,logo,put}=kit
-  const {disk}=joinery(kit,'#29135c',mint)
+  const {disk,bar}=joinery(kit,'#29135c',mint)
   function orb(x,y,d){
     disk(x,y,.073,d,sky)
     disk(x,y,.092,d*.933,blue)
@@ -167,7 +167,29 @@ export function bubbleWindow(kit){
     put('rod',x,.122,.322,d,.064,.5,sky)
     put('rod',x,.167,.322,d-.06,.033,.462,mint)
   }
-  figure('drip_harpist',-.559,.187,.36,.627,.147)
+  // Soap bubbles slide down the strings of a golden lyre. Its arms
+  // flare around the two outside pegs before curling back inward.
+  const hub=-.56
+  put('rod',hub,.217,.346,.398,.067,.271,honey)
+  put('rod',hub,.246,.346,.462,.033,.289,gold)
+  put('bead',hub,.316,.347,.517,.174,.198,pink)
+  bar(hub-.28,.784,hub+.28,.784,.34,.054,.086,gold)
+  for(const s of [-1,1]){
+    const x=hub+.295*s
+    bar(hub+.129*s,.31,x,.534,.339,.074,.087,gold)
+    bar(x,.522,x,.786,.339,.072,.091,gold)
+    disk(x,.808,.355,.14,gold,.093)
+    disk(x,.808,.416,.075,jade,.036)
+    ball(x,.808,.443,.039,paper)
+  }
+  for(let i=-2;i<=2;i++){
+    const x=hub+i*.092
+    bar(x,.341,x,.804,.341,.013,.016,paper)
+    ball(x,.801,.341,.046,pink)
+    const y=.549+.1*sin(i*1.3)
+    ball(x,y,.36,.084,i%2?mint:sky)
+    ball(x-.011,y+.017,.397,.021,paper)
+  }
   figure('tidebauble',.446,.187,.353,.497,-.34)
   logo('bubbles',.417,.988,.509,1.206,.458)
 }

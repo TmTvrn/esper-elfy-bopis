@@ -80,12 +80,24 @@ export function pixelsWindow(kit){
     box(x,y,.381,.022,.056,.014,milk)
   }
   for(const [x,y] of [[-.167,.642],[.431,.979],[.047,.917],[-.49,.502]])star(x,y,.362,.084,sky)
-  // Marcel on the lower step, with a splat guarding the last coin.
+  // The lower platform springs up to the coins. The splat guards
+  // the last jump from the step on the right.
   for(const [x,y,w] of [[-.39,.253,.373],[-.115,.295,.173],[.279,.341,.612]]){
     box(x,(y+.175)*.5,.439,w,y-.175,.291,blue)
     box(x,y-.017,.449,w,.034,.298,mint)
   }
-  figure('copycat_marcel_3d',-.38,.253,.463,.562,.16)
+  const launch=-.37
+  box(launch,.281,.431,.278,.056,.184,berry)
+  for(let i=0;i<4;i++){
+    const s=i%2?-1:1
+    box(launch,.328+i*.046,.433,.195,.024,.033,mint,0,0,.247*s)
+  }
+  box(launch,.492,.434,.297,.052,.176,berry)
+  box(launch,.53,.432,.295,.024,.175,gold)
+  // Stepped arrow at the top of the jump in the same chunky pixel
+  // grid as the cabinet buttons. Leave a quiet gap below the coin row.
+  for(const [j,w] of [3,3,7,5,3,1].entries())
+    box(launch,.601+j*.037,.449,w*.035,.038,.063,j<2?sky:mint)
   figure('chrome_splat',.212,.341,.472,.54,-.25)
   // Recessed D-pad, two action keys and a short speaker grille.
   disc(-.781,.677,.401,.307,.042,blue)
@@ -231,7 +243,7 @@ export function vinylWindow(kit){
 }
 
 // 039 • Odd Squad • Bubble trouble. The display flask and lime goo
-// of 020 become a bubble trumpet with a specimen in the top chamber.
+// of 020 become a bubble trumpet with a dipping wand in the top chamber.
 export function oddWindow(kit){
   const {box,put,ball,figure,logo}=kit
   const {oval,drum,base,stroke}=scene(kit,'#411270')
@@ -265,7 +277,22 @@ export function oddWindow(kit){
   drum(x,1.764,.28,.48,.109,.387,pool)
   drum(x,1.831,.306,.585,.064,.422,orange)
   drum(x,1.908,.293,.454,.094,.401,berry)
-  figure('bubblepox',x,1.022,.348,.535,-.39)
+  // The handle is tipped toward the pump. The striped film bows
+  // through the brass hoop, catching a broad white reflection.
+  drum(x+.141,1.056,.33,.223,.069,.169,ink)
+  stroke(x+.14,1.072,x+.036,1.247,.336,.07,.078,orange)
+  const u=x-.049,y=1.421
+  for(let i=0;i<12;i++){
+    const a=i*PI/6,b=a+PI/6
+    stroke(u+.239*cos(a),y+.239*sin(a),u+.239*cos(b),y+.239*sin(b),
+      .338,.052,.068,gold)
+  }
+  oval(u,y,.341,.448,.448,.235,sky)
+  oval(u,y+.01,.385,.397,.391,.184,violet)
+  oval(u,y+.056,.42,.382,.304,.142,berry)
+  oval(u,y+.091,.441,.316,.217,.112,sky)
+  oval(u-.095,y+.126,.499,.145,.061,.023,milk,.616)
+  ball(u+.119,y-.082,.476,.048,milk)
   for(const [u,y,d] of [[-.543,1.72,.146],[-.35,1.876,.109],[.588,1.745,.134],[.481,1.896,.076]]){
     oval(u,y,.337,d,d,d,sky)
     ball(u-d*.216,y+d*.231,.337+d*.38,d*.222,milk)

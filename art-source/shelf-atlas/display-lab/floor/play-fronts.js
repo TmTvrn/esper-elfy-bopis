@@ -28,14 +28,25 @@ export function playsets({box,put,ball,figure}){
     for(const t of sides)box(x+t*.447,2.712,-.451,.072,.046,.228,pool)
   }
 
-  // Space vehicles on the left. The fuchsia glider clears the domed
-  // station, held above the track by a single slim sample pin.
+  // The Space Base kit launches from the left. A plume of exhaust
+  // holds a tiny rocket clear of the miniature skyline.
   put('bead',-1.881,3.042,-.722,.152,.124,.148,ice)
   put('rod',-1.881,3.12,-.722,.018,.087,.018,navy)
   ball(-1.881,3.165,-.722,.042,gold)
-  put('rod',-2.242,2.8,-.48,.233,.028,.163,pool)
-  put('rod',-2.242,2.859,-.48,.03,.091,.03,ice)
-  figure('chromadrift',-2.242,2.904,-.48,.421,.413)
+  const tilt=-.65, x=-2.309, y=3.048
+  const X=(u,v)=>x+u*Math.cos(tilt)-v*Math.sin(tilt)
+  const Y=(u,v)=>y+u*Math.sin(tilt)+v*Math.cos(tilt)
+  for(const [u,v,d] of [[-.115,2.84,.108],[-.191,2.858,.142],[-.252,2.825,.078]])
+    ball(x+u,v,-.47,d,paper)
+  put('spire',X(0,-.21),Y(0,-.21),-.47,.121,.17,.121,gold,0,0,tilt+Math.PI)
+  put('rod',X(0,-.132),Y(0,-.132),-.47,.14,.068,.14,navy,0,0,tilt)
+  for(const s of sides)
+    put('bead',X(s*.1,-.1),Y(s*.1,-.1),-.465,.09,.191,.091,red,0,0,tilt+s*.49)
+  put('bead',x,y,-.47,.211,.35,.208,paper,0,0,tilt)
+  put('spire',X(0,.16),Y(0,.16),-.47,.187,.149,.187,red,0,0,tilt)
+  for(const [z,d,c] of [[-.373,.125,navy],[-.358,.084,ice]])
+    put('rod',X(0,.022),Y(0,.022),z,d,.017,d,c,Math.PI/2)
+  ball(x-.006,y+.041,-.345,.029,paper)
 
   // Race sets on the right. Two lights on a bent arm over the curb.
   box(1.919,2.932,-.402,.037,.292,.04,ink)

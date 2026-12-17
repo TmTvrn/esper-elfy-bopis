@@ -65,9 +65,13 @@ test('a new multi-stop toy requires explicit review instead of a size-based gues
 })
 
 test('the private pilot log stays separate from pending proposals and retains each proposed home',()=>{
-  const homes={slate_porter:'quarry',quakewright_3d:'quarry',globbo_prime:'titans',snickerling:'circus',tidebauble:'tide'}
+  const homes={slate_porter:'quarry',quakewright_3d:'quarry',globbo_prime:'titans',snickerling:'circus',tidebauble:'tide',
+    chromadrift:'island-skycity',chandelurk:'dollhouse',encore:'choir',orbitot:'moonport',
+    drip_harpist:'splash',copycat_marcel_3d:'tricks',bubblepox:'goo'}
   assert.deepEqual(Object.fromEntries(substitutions.map(s=>[s.id,s.home])),homes)
-  assert.deepEqual(substitutions.map(s=>s.stop).sort(),['caps','caps','front21','lift','lift'])
+  assert.deepEqual(substitutions.map(s=>s.stop).sort(),[
+    'caps','caps','front17','front21','front24','front3','front31','front34','front39','front7','lift','lift'
+  ])
   for(const {id,removed,prop} of substitutions){
     assert.ok(removed&&prop,id)
     assert.ok(!proposals.some(p=>p.id===id),id)

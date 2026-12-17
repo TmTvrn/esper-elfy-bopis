@@ -115,7 +115,14 @@ const pilot=[
   ['quakewright_3d','lift','Striped lifting hook'],
   ['globbo_prime','caps','Purple star capsule'],
   ['snickerling','caps','Striped capsule'],
-  ['tidebauble','front21','Copper-hulled sailboat']
+  ['tidebauble','front21','Copper-hulled sailboat'],
+  ['chromadrift','front3','Skyline rocket'],
+  ['chandelurk','front7','Nursery rocking pony'],
+  ['encore','front17','Flower gramophone'],
+  ['orbitot','front24','Crescent pinball target'],
+  ['drip_harpist','front31','Golden bubble lyre'],
+  ['copycat_marcel_3d','front34','Pixel springboard'],
+  ['bubblepox','front39','Soap-film wand']
 ]
 
 // Pending only. Together these changes would empty the controller window.

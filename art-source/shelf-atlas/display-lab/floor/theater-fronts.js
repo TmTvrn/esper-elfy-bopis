@@ -58,13 +58,29 @@ export function tryMe(kit){
       line(.28,2.006,.218,2.093,.104,.021,.026,ice)
       line(.218,2.093,.135,2.053,.104,.021,.026,ice)
       box(.137,2.045,.104,.064,.037,.052,scarlet,0,0,.362)
-      figure('encore',-.039,2.017,.047,.512,-.213)
-      // A single pair of notes floats to the open side of Encore's mic.
-      for(const [x,y] of [[-.254,2.369],[-.159,2.406]]){
-        bead(x,y,-.061,.069,.047,.028,sun,0,0,.376)
-        box(x+.028,y+.067,-.06,.012,.129,.018,sun)
+      // The rear bearing feeds a flower-shaped gramophone horn. The
+      // tonearm still clears the spindle and the record's printed label.
+      pad(-.039,2.024,.038,.123,.015,.09,pink)
+      pad(-.039,2.045,.038,.033,.033,.033,ivory)
+      line(-.268,1.957,-.268,2.129,-.063,.048,.048,gold)
+      line(-.268,2.129,-.211,2.216,-.063,.047,.048,gold)
+      line(-.211,2.216,.028,2.29,-.063,.05,.048,gold)
+      const x=.065,y=2.303
+      for(let i=0;i<9;i++){
+        const a=2*PI*i/9
+        bead(x-.142*sin(a),y+.142*cos(a),.056,.124,.159,.134,i%3?gold:ivory,0,0,a)
       }
-      line(-.226,2.492,-.131,2.529,-.06,.029,.018,sun)
+      disc(x,y,.027,.324,.174,sun)
+      disc(x,y,.123,.299,.029,gold)
+      disc(x,y,.143,.259,.018,'#e97323')
+      disc(x,y,.16,.18,.019,pink)
+      disc(x,y,.174,.097,.013,navy)
+      // A pair of notes floats beside the horn.
+      for(const [x,y] of [[-.254,2.369],[-.159,2.406]]){
+        bead(x,y,-.061,.069,.047,.028,ice,0,0,.376)
+        box(x+.028,y+.067,-.06,.016,.129,.018,ice)
+      }
+      line(-.226,2.492,-.131,2.529,-.06,.029,.018,ice)
       ball(.218,2.436,-.074,.039,ice)
     }
   }

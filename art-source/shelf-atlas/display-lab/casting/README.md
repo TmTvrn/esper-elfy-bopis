@@ -4,7 +4,7 @@
 
 To see **current placements**, run `node tools/casting.mjs` from the display lab. Use `--all`, `--placed` or `--unused` for a tab-separated list, or `--json` for individual stops, counts and sizes. The script reads the actual floor, counts a repeated character once and excludes the eight Blockhead Bullies. Shardling is the original amethyst crawler. An engine and a separate rail count as two model files but one character.
 
-The current floor uses **432 of 454** source models in **760** placements. That covers 345 gallery figures and 87 boss and companion models, including nine separate parts or poses. The 22 reserves include six redundant parts and 16 designs held for scale, readability or theme. The [reference folder](refs/) holds the 361 original Gallery JPEGs from Save Sparky’s `assets/refs` at `1dd77aad` (CC0). Match the roster’s first column to the filename, for example [Shardling](refs/amethyst_crawler.jpg). The 93 boss and companion models have no corresponding Gallery JPEGs.
+The current floor uses **432 of 454** source models in **753** placements. That covers 345 gallery figures and 87 boss and companion models, including nine separate parts or poses. The 22 reserves include six redundant parts and 16 designs held for scale, readability or theme. The [reference folder](refs/) holds the 361 original Gallery JPEGs from Save Sparky’s `assets/refs` at `1dd77aad` (CC0). Match the roster’s first column to the filename, for example [Shardling](refs/amethyst_crawler.jpg). The 93 boss and companion models have no corresponding Gallery JPEGs.
 
 Ladder Track now gives Busling a three-stop climb instead of repeating the Motor Pool race. A bus stop replaces Rollergeist on the deck. The other two islands with new props are Orchard Dragons, where the egg shelf names the nursery, and Cozy Construct, where the cushions form an arch.
 
@@ -12,7 +12,9 @@ Two right-hand displays now use handmade props. In [Fold City](http://127.0.0.1:
 
 Two quarry figures now stay beside their crystals. Lift Crew demonstrates a strapped stone pallet and a striped hook in those bays. The Snap Caps machine keeps the dispenser but shows a star capsule and a striped one where two characters used to stand.
 
-Run `node tools/toy-homes.mjs --all` for one proposed home per placed ID, `--props` for the five substitutions and two controller ideas, or `--json` for the full report. Search a single ID with `node tools/toy-homes.mjs mab_milktooth`. The current proposal flags 53 IDs across different toy lines. It treats a window for the same product, a fitted part, a game pawn and a repeated box separately. The original roster and Gallery numbering stay intact.
+Seven more windows now show what the set does. Follow the rocket launch at Skyline Circuit, the rocking pony in the miniature nursery, the flower gramophone at Sound Check, the crescent target at the orbital game, a golden lyre strung with bubbles, an arcade springboard and a wand dipped in a soap film. Each window keeps at least one inspectable figure. Orbitot stays at Moon Buddies and still has a separate review at `front40`.
+
+Run `node tools/toy-homes.mjs --all` for one proposed home per placed ID, `--props` for the twelve substitutions and two controller ideas, or `--json` for the full report. Search a single ID with `node tools/toy-homes.mjs mab_milktooth`. The current proposal flags 47 IDs across different toy lines. It treats a window for the same product, a fitted part, a game pawn and a repeated box separately. The original roster and Gallery numbering stay intact.
 
 For a cloud checkout that shows text pointers, run `git lfs pull --include="art-source/shelf-atlas/display-lab/casting/refs/*.jpg"` from the repository root on `codex/design-guide`.
 
