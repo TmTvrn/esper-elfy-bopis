@@ -1,0 +1,58 @@
+// These are second uses for existing artwork. They never enter the original queue.
+import {readFileSync, existsSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {resolve,dirname} from 'node:path'
+import {fileURLToPath,pathToFileURL} from 'node:url'
+
+const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'../../../..')
+const jobs=JSON.parse(readFileSync(resolve(here,'../../queue/queue.json'))).tasks
+const folder='art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/'
+const style='Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.'
+export function briefs(){
+  const [header,...rows]=readFileSync(resolve(here,'briefs.tsv'),'utf8').trimEnd().split(/\r?\n/)
+  const names=header.split('\t'),slots=new Set(),used=new Set()
+  const list=rows.map(line=>{
+    const fields=line.split('\t')
+    assert.equal(fields.length,names.length,line)
+    const job=Object.fromEntries(names.map((n,i)=>[n,fields[i]]))
+    const {wave,lane,slug,parent,aspect,illustration}=job
+    const slot=wave+'/'+lane
+    assert.match(wave,/^\d\d-[a-z-]+$/)
+    assert.match(lane,/^[1-9]$/)
+    assert.match(slug,/^[a-z0-9-]+$/)
+    assert.ok(!slots.has(slot)&&!used.has(slug),slug)
+    slots.add(slot)
+    used.add(slug)
+    const base=jobs.find(t=>t.id===parent)
+    assert.ok(base?.masters?.length,parent)
+    const image=base.masters[0].image
+    assert.match(image,/^art-source\/shelf-atlas\/display-lab\/studies\/(neon\/vendor-art|astra\/production)\//)
+    assert.ok(['2:1','1:1'].includes(aspect))
+    return {...job,image,destination:folder+wave+'/'+slug+'/',prompt:[style,illustration,'Aspect '+aspect+'.'].join('\n\n')}
+  })
+  for(const wave of new Set(list.map(b=>b.wave)))
+    assert.equal(list.filter(b=>b.wave===wave).length,9,wave)
+  return list
+}
+
+export function sourceHash(image){
+  const input=readFileSync(resolve(root,image))
+  assert.ok(input.length>1024&&!input.subarray(0,43).toString().startsWith('version https://git-lfs'), 'Hydrate source with Git LFS first '+image)
+  return createHash('sha256').update(input).digest('hex')
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const all=briefs(),key=process.argv[2]
+  if(!key||key==='--check'){
+    for(const b of all){
+      if(key==='--check')sourceHash(b.image)
+      console.log([b.wave,b.lane,b.slug,b.aspect,b.application,b.image].join('\t'))
+    }
+  }else{
+    const job=all.find(b=>b.slug===key)
+    assert.ok(job,'Unknown surface '+key)
+    const sha256=existsSync(resolve(root,job.image))?sourceHash(job.image):null
+    console.log(JSON.stringify({...job,sha256},null,2))
+  }
+}

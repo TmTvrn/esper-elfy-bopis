@@ -1,5 +1,7 @@
 # Neon’s first nine Nano Banana 3 briefs
 
+The original run is complete. Use the [current Nano 2K briefs](surfaces/README.md) for new work.
+
 Use these for position 1 in each [Neon queue](../queue/queue.json). Keep the full job ID when you report the result. The [drafts](../../../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/) carry the full reference lists. Read [brand direction](../../../docs/bopis-brand-direction.md), [brand notes](../../../docs/bopis-brand-notes.md) and [floor revisions](../../../docs/bopis-floor-plan-revisions.md) before staging a scene. These are concept proposals for review.
 
 | Lane | Job and brief | Intended use |
