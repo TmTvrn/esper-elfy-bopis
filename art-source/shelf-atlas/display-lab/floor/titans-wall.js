@@ -61,7 +61,9 @@ function arena({box,put,ball,art,label,figure,logo}){
     box(x,.826,.977,.567,.121,.721,k?cherry:azure)
     box(x,.825,1.342,.289,.038,.026,paper)
     // The last carton holds the Power punch fighter from window 36.
-    figure(j===7?'knuckle_vesper':champs[k],x,.887,1.068,k ? .492 : .427,(3.5-j)*.069)
+    // Leave headroom under the ring for Voltkin’s upper coils.
+    const size=j===7?.492:k?.45:.427
+    figure(j===7?'knuckle_vesper':champs[k],x,.887,1.068,size,(3.5-j)*.069)
   }
 
   // Raised show ring. Side ropes leave the nearest edge open so both

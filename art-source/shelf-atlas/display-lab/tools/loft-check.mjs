@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import {buildFloor} from '../floor/plan.js'
+import {buildSite} from '../floor/site.js'
 
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
@@ -91,7 +92,9 @@ export function castStudy(id,pack){
       if(rx||rz||!['rod','box'].includes(type))return
       surfaces.push({x,y:y+h/2,z,w,d,ry,type})
     }
-    decorate({put,box:(...a)=>put('box',...a),label(){},ball(){}})
+    const api={put,box:(...a)=>put('box',...a),label(){},ball(){},face(){}}
+    buildSite(api)
+    decorate(api)
     for(const mount of mounts){
       const local=surfaces.filter(p=>Math.abs(p.y-mount.y)<.008)
       for(const foot of feet){
@@ -105,5 +108,5 @@ export function castStudy(id,pack){
       }
     }
   }
-  return {dimensions,shells,surface,supports,points}
+  return {dimensions,shells,surface,supports,points,indices:g.index.array}
 }
