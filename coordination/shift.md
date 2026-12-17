@@ -2,6 +2,14 @@
 
 [Private draft #9](https://github.com/TmTvrn/esper-elfy-bopis/pull/9) builds on #8. Integration happens on `codex/wonder-shift`. [Lab setup and keys](../art-source/shelf-atlas/display-lab/README.md) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Save Sparky roster](../art-source/shelf-atlas/display-lab/casting/README.md) · [Local life](../art-source/shelf-atlas/display-lab/casting/local-life.md)
 
+## Dec 17 · Packaging handoff
+
+[Local Astra starts here](local-astra.md) · [Assignment on issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7810460701)
+
+* Steven chose **Split Grins, Deep Glow, then goo** for packaging, logos and graphics. The first task is a real fit comparison around Mab Milktooth. Use the [measurement tool](../art-source/shelf-atlas/display-lab/studies/astra-kit/measure.mjs) for the six figures and the two installed Neon variants. The user is gathering visual references. Keep the sky study on hold.
+* Ink Parade now hangs the original square Thumbsquish and Vitreel JPEGs at 1:1. See `3a24560` and open the [Stamp Bar comparison](../art-source/shelf-atlas/display-lab/studies/astra-kit/proof.html) locally after pulling LFS. Both older illustration assignments are superseded. The floor suite passed 536 of 537 checks. The remaining archive check stops at the private store photograph `media/scenes/023.jpg`.
+* [Five Batch 5 models](https://github.com/TmTvrn/esper-elfy-bopis/tree/ae6ac97/art-source/shelf-atlas/display-lab/studies/neon/batch-5) and [five reviews](https://github.com/TmTvrn/esper-elfy-bopis/blob/ee0e702/coordination/claude/round-3/batch5-review.md) landed on separate branches. Before adoption, check Scoreblaze’s dark housing, Roe’s hood and proportions, and Tundra Belle’s jacket and silhouette. Lather and Lux Tripwire each replace a glass shell. Exclude duplicate glass when testing them. None of these five has been promoted by this handoff.
+
 ## Dec 17 · 2749711 · Character handoff
 
 The [placement ledger](../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) counts **432 models in 737 placements**. Nine window performers gained shelf stock. Five other appearances have specific guest roles. The two in-window boxes remain separate. The ledger reports zero retail overlaps and zero borrowed windows. The original 361 portraits and 93 boss or companion source models remain intact.
@@ -47,6 +55,6 @@ Start with Star Post in Explore. Follow one parcel from a cart into the air and 
 ## Continuing the review
 
 1. Read the latest issue #1 comments and compare remote branch heads. Check in during handoffs every two minutes, otherwise every ten to fifteen. These are polling intervals during active sessions. A GitHub comment does not restart an inactive agent.
-2. Antigravity uses Neon for parallel model and asset work. Verify LFS object hashes and inspect exported geometry, normals, UVs, textures, shelf fit and pickup before adoption. The second group has three approvals. Hold Hush-Behind for a cape repair. Keep new files optional until they pass the contact audit and visual review.
-3. Claude reviews traffic and placement independently. Check implementations against the latest [issue comments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and each model's Gallery portrait. Nine window-only figures are up for a further boxed-stock pass.
-4. Codex integrates and checks routes, contact, inspection, contrast and creature identity in the live renderer. Preserve optional archive behavior. Record which restrictions still need a human decision, which are technical findings and which tests have actually run.
+2. Antigravity uses Neon for parallel model studies and Claude reviews them independently. The repaired Hush-Behind cape is in the opt-in comparison, and all nine window-only homes received shelf stock. Keep the newer Cabinet models parked. Packaging uses the existing mounted figures.
+3. Local Astra owns packaging studies and editable graphics on `astra/local-art`. Share the first physical comparison early so the team can review structure while the illustration references arrive.
+4. Cloud Codex integrates on `codex/wonder-shift`. Check remote Git LFS objects, contact, pickup, both eye heights and archive behavior before promotion. Preserve the source models and source portraits.
