@@ -4,7 +4,7 @@ const ink='#21173f', grape='#643699', violet='#985bd8', paper='#fff4cc'
 const gold='#ffbe49', coral='#ff647c', jade='#087b81', mint='#70f8d9'
 const pi=Math.PI
 export const till={x:-9.6,z:8.8,width:2.2,depth:1.3}
-export const checkoutStop={name:'Owl Post Checkout',x:till.x,z:13.68,yaw:0,pitch:.018}
+export const checkoutStop={name:'Star Post Checkout',x:till.x,z:13.68,yaw:0,pitch:.018}
 export const lanes=[
   {side:-1,number:'01',name:'EXPRESS',paint:grape,light:coral},
   {side: 1,number:'02',name:'FAMILY',paint:jade,light:mint}
@@ -30,7 +30,7 @@ export function checkout({box,put,ball,label,solid}){
   box(x,.352,z+.012,1.034,.686,1.18,grape)
   for(const y of [.085,.666])box(x,y,z+.012,1.041,.079,1.219,gold)
   for(const side of [-1,1]){
-    label('OWL POST',x,.416,z+side*.611+.012,side===1?0:pi,.87,.191,grape,paper)
+    label('STAR POST',x,.416,z+side*.611+.012,side===1?0:pi,.87,.191,grape,paper)
     box(x,.257,z+side*.607+.012,.2,.026,.016,gold)
     for(const k of [-1,1]){
       put('gem',x+k*.184,.254,z+side*.61+.012,.08,.089,.039,mint)
@@ -123,28 +123,11 @@ export function checkout({box,put,ball,label,solid}){
       box(u+s*.312,.477+j*.044,v,.015,.206,.093,gold,.32,0,0)
       box(u+s*.32,.477+j*.044,v,.006,.157,.059,light,.32,0,0)
     }
-    // Twin clockwork owls. Each porter turns a little toward its own lane.
-    const head=x+s*.256
-    for(const k of [-1,1]){
-      oval(head+k*.083,.725,z+.273,.127,.099,.211,gold)
-      for(const dx of [-.02,.02])box(head+k*.083+dx,.722,z+.379,.01,.024,.044,ink)
+    // The live Folds rest in individual ink wells on the central desk.
+    const anchor=x+s*.254
+    for(const [y,d,h,c] of [[.729,.464,.048,gold],[.78,.398,.068,paint],[.82,.45,.04,light]]){
+      pole(anchor,y,z+.184,d,h,c)
     }
-    oval(head,1.013,z+.125,.465,.699,.502,paint)
-    oval(head,1.015,z+.29,.393,.534,.226,paper)
-    oval(head,1.441,z+.185,.59,.541,.489,violet)
-    for(let i=-1;i<=1;i++)put('gem',head+i*.074,1.028+.047*Math.abs(i),z+.399,.06,.1,.026,paint)
-    for(const k of [-1,1]){
-      put('spire',head+k*.201,1.69,z+.152,.194,.221,.164,paint,0,0,-k*.37)
-      const eye=head+k*.127+.035*s
-      disk(eye,1.48,z+.4,.27,.081,gold)
-      disk(eye,1.48,z+.448,.224,.036,paper)
-      disk(eye+.028*s,1.47,z+.469,.123,.025,ink)
-      ball(eye+.028*s-.018,1.502,z+.49,.036,paper)
-    }
-    put('gem',head+s*.041,1.35,z+.477,.123,.171,.147,gold)
-    put('bead',head+s*.253,1.119,z+.25,.174,.49,.238,paint,0,0,s*.91)
-    box(head,1.255,z+.376,.33,.079,.092,light)
-    ball(head,1.206,z+.431,.096,gold)
 
     // Flush inlaid queue markers leave the cross aisle open.
     box(lane.x,.012,z+.625,1.18,.012,2.45,paint)

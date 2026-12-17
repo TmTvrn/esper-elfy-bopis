@@ -6,7 +6,7 @@ const url=new URL('../../../../game/node_modules/three/build/three.module.js',im
 const hook=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
 const {makeShopper}=await import('../floor/star-shoppers.js')
 const {checkout,lanes,till}=await import('../floor/checkout.js')
-const {owlPostTraffic,transfer}=await import('../floor/shopper-parade.js')
+const {starPostTraffic,transfer}=await import('../floor/shopper-parade.js')
 const T=await import('three')
 hook.deregister()
 
@@ -60,7 +60,7 @@ for(const kind of [0,1,2]){
 for(const reduced of [true,false]){
   test(reduced?'reduced motion parks the carts and suppresses the stamp':'the register stamps a parcel and customers move only while enabled',()=>{
     const scene=new T.Scene()
-    const traffic=owlPostTraffic(scene,reduced)
+    const traffic=starPostTraffic(scene,reduced)
     const group=scene.getObjectByName('Luna Line shoppers')
     const customers=group.children.filter(c=>c.userData.gift)
     const snapshot=()=>customers.map(c=>[...c.position.toArray(),...c.userData.gift.position.toArray()])
@@ -73,7 +73,7 @@ for(const reduced of [true,false]){
     traffic.enable(true)
     traffic.draw(1)
     assert.equal(group.visible,true)
-    assert.equal(scene.getObjectByName('Owl Post stamp 02').visible,!reduced)
+    assert.equal(scene.getObjectByName('Star Post stamp 02').visible,!reduced)
     const arrived=snapshot()
     advance()
     if(reduced)assert.deepEqual(snapshot(),arrived)
@@ -87,3 +87,33 @@ for(const reduced of [true,false]){
     assert.deepEqual(snapshot(),stopped)
   })
 }
+
+test('the Star Post clerks stay on the desk, stamp at the scan and remain on duty with the queue hidden',()=>{
+  for(const reduced of [true,false]){
+    const scene=new T.Scene()
+    const traffic=starPostTraffic(scene,reduced)
+    const clerks=lanes.map(({number})=>scene.getObjectByName('Fold '+number))
+    const height=()=>clerks.map(o=>new T.Box3().setFromObject(o,true).max.y)
+    const rest=height()
+    traffic.enable(true)
+    let lowest=Infinity,highest=0
+    for(let i=0;i<=480;i++){
+      traffic.step(1/60)
+      traffic.draw(1)
+      for(const [j,o] of clerks.entries()){
+        const bounds=new T.Box3().setFromObject(o,true)
+        assert.ok(bounds.min.y>.79 && bounds.max.y<2.01)
+        assert.ok(bounds.min.z>till.z-.35 && bounds.max.z<till.z+.61)
+        if(j===0)assert.ok(bounds.max.x<till.x && bounds.min.x>till.x-.594,[bounds.min.x-till.x,bounds.max.x-till.x].join(' '))
+        else assert.ok(bounds.min.x>till.x && bounds.max.x<till.x+.594)
+        lowest=Math.min(lowest,bounds.max.y)
+        highest=Math.max(highest,bounds.max.y)
+        if(reduced)assert.equal(bounds.max.y,rest[j])
+      }
+    }
+    if(!reduced)assert.ok(highest-lowest>.13)
+    traffic.enable(false)
+    assert.deepEqual(height(),rest)
+    assert.ok(clerks.every(o=>o.visible && o.parent===scene))
+  }
+})

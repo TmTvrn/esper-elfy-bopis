@@ -1,6 +1,7 @@
 // A single fixed-step queue supplies both checkout lanes. All motion is
 // local to Explore, so neither of the two order simulations consumes it.
 import {BoxGeometry,Group,MeshBasicMaterial,OctahedronGeometry} from 'three'
+import {postFold} from './post-folds.js'
 import {lanes,till} from './checkout.js'
 import {shopperFlow,avoidShoppers} from './shopper-route.js'
 import {makeShopper} from './star-shoppers.js'
@@ -31,7 +32,7 @@ function register(root,lane){
   for(const [w,h] of [[.122,.037],[.045,.148]])part(stamp,gem,0xfff7c0,0,0,0,w,h,.049)
   part(stamp,gem,0xffac32,0,0,.046,.038,.051,.026)
   const star=bake(stamp,paint),marks=bake(guides,paint)
-  star.name='Owl Post stamp '+lane.number
+  star.name='Star Post stamp '+lane.number
   root.add(star,marks)
   return (c,paused)=>{
     const f=c?1-c.service/c.total:0
@@ -55,7 +56,7 @@ function roadHeight(x,z){
 }
 
 // Keep the parcel ahead of the driver's goggles until it clears the
-// basket. The smaller moth rides in the basket and needs headroom too.
+// basket. The smaller Luma rides in the basket and needs headroom too.
 export function transfer(gift,rest,base,y,s,f){
   const pass=rise(f,.145,.31)*(1-rise(f,.68,.83))
   const loft=rise(f,.015,.145)*(1-rise(f,.24,.36))+rise(f,.555,.68)*(1-rise(f,.83,.985))
@@ -64,12 +65,13 @@ export function transfer(gift,rest,base,y,s,f){
   gift.position.y=mix(rest.y,.945-y+base,pass)+loft*(.81-.31*pass)
 }
 
-export function owlPostTraffic(scene,reduced){
+export function starPostTraffic(scene,reduced){
   const root=new Group()
   root.name='Luna Line shoppers'
   root.visible=false
   scene.add(root)
   const flow=shopperFlow()
+  const clerks=lanes.map(lane=>postFold(scene,lane))
   const registers=lanes.map(lane=>register(root,lane))
   const visitors=flow.carts.map(c=>{
     const group=makeShopper(c.kind)
@@ -90,7 +92,11 @@ export function owlPostTraffic(scene,reduced){
   })
   let enabled=false
   return {
-    enable(value){enabled=!!value;root.visible=enabled},
+    enable(value){
+      enabled=!!value
+      root.visible=enabled
+      if(!enabled)clerks.forEach(pose=>pose())
+    },
     get enabled(){return enabled},
     step(dt,player){
       if(!enabled)return
@@ -100,7 +106,11 @@ export function owlPostTraffic(scene,reduced){
     draw(alpha){
       if(!enabled)return
       visitors.forEach(pose=>pose(alpha))
-      registers.forEach((pose,i)=>pose(flow.carts.find(c=>c.service>0 && c.path.lane===lanes[i]),reduced))
+      registers.forEach((pose,i)=>{
+        const c=flow.carts.find(c=>c.service>0 && c.path.lane===lanes[i])
+        pose(c,reduced)
+        if(!reduced)clerks[i](c?1-c.service/c.total:0,flow.time)
+      })
     }
   }
 }

@@ -1,4 +1,4 @@
-// A circuit from Luna Line, around Ink Parade, past the two Owl Post
+// A circuit from Luna Line, around Ink Parade, past the two Star Post
 // counters and back to the airship. Both branches share the front walk.
 // Distances run from the scanner in metres, not seconds or frame numbers.
 import {lanes,till} from './checkout.js'

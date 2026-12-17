@@ -1,8 +1,8 @@
-// Owl Post customers ride in small shopping carts. All measurements below
+// Star Post customers ride in small shopping carts. All measurements below
 // are in centimetres until the parts are baked. +Z is forward.
 import {
   BoxGeometry, CylinderGeometry, Group, MeshBasicMaterial, OctahedronGeometry,
-  SphereGeometry, Vector3
+  ExtrudeGeometry, Path, Shape, SphereGeometry, Vector3
 } from 'three'
 import { bake, part } from './wonder.js'
 
@@ -122,7 +122,7 @@ function parcel(g,c,ribbon,x,y,z,size){
 function driver(g,coat,skin){
   part(g,oval,coat,0,64,-25,21,26,18)
   for(const s of sides){
-    // Boots rest on the footboard. Paws grip the same bar as the bin.
+    // Boots rest on the footboard. Hands grip the same bar as the bin.
     part(g,button,ink,11*s,44,-14,8,10,11)
     part(g,button,ink,11*s,35,-8,8,11,8)
     part(g,button,coat,11*s,32,-5,8,7,11)
@@ -143,120 +143,214 @@ function eye(g,x,y,z,w,h,color=ink){
   part(g,button,aqua,x+w*.28,y-h*.4,z+2.7,w*.16,w*.16,.6)
 }
 
-function moonRabbit(g,head){
-  const fur=0xffe3ad, pink=0xff978b
-  driver(g,0x6853c3,fur)
-  parcel(g,aqua,rose,15.6,47,26,6)
-  part(g,oval,cream,0,64,-11,12,16,6)
-  // A loose red neckerchief and a star clasp.
-  part(g,oval,rose,0,84,-25,23,7.6,20)
-  part(g,oval,coral,0,88,-25,22,5,20)
-  part(g,button,rose,-17,79,-11,5,12,5).rotation.z=-.59
-  part(g,button,rose,0,83,-5.8,5.5,5.5,2.5)
-  star(g,0,83,-3.4,6,gold)
-  for(const s of sides){
-    // Shorter ear folds back. Each pink inset follows its outer ear.
-    const ear=new Group()
-    ear.position.set(s*11,13,0)
-    ear.rotation.set(s===1?-.45:-.1,0,-s*.25)
-    head.add(ear)
-    part(ear,bulb,fur,0,15,0,8.4,21,6)
-    part(ear,bulb,pink,0,17,2.5,5.4,16,4.1)
-    part(ear,bead,cream,-.8,20,5.25,1.9,10,1.05)
+// Pellune's hearing organs are open loops. Each holds a loose soundstone
+// through the narrow axis of its sail. The two sizes catch different notes.
+function soundSail(head,s){
+  const o=new Group()
+  o.position.set(s*9.1,9,-2)
+  o.rotation.set(s===1?-.68:-.1,s*.39,-s*(s===1?.395:.24),'YXZ')
+  if(s===1)o.scale.set(.95,.90,1)
+  head.add(o)
+  const rim=new Shape()
+  rim.moveTo(0,-2)
+  rim.bezierCurveTo(-2,11,-11,17,-10.5,26)
+  rim.quadraticCurveTo(-10,36,0,43)
+  rim.quadraticCurveTo(10,36,10.5,26)
+  rim.bezierCurveTo(11,17,2,11,0,-2)
+  const hollow=new Path()
+  hollow.moveTo(0,12)
+  hollow.quadraticCurveTo(6.35,20,6.35,26)
+  hollow.quadraticCurveTo(6,33,0,37)
+  hollow.quadraticCurveTo(-6,33,-6.35,26)
+  hollow.quadraticCurveTo(-6.35,20,0,12)
+  rim.holes.push(hollow)
+  const shape=new ExtrudeGeometry(rim,{
+    depth:3.9,bevelThickness:1.41,bevelSize:.8,bevelSegments:1,curveSegments:5
+  }).translate(0,0,-1.95)
+  part(o,shape,coral,0,0,0)
+  for(const face of sides){
+    part(o,gem,cream,0,7,face*3,2.4,5.1,1.12)
+    for(const edge of sides){
+      part(o,gem,gold,edge*8.39,26,face*3,2,7,1)
+      part(o,button,cream,edge*7.32,32.5,face*3.21,1.03)
+    }
+    part(o,gem,white,0,39.41,face*3.33,2.1,2.41,.72)
   }
-  part(head,bulb,fur,0,0,0,25,21,21)
-  for(const s of sides){
-    part(head,bulb,fur,11*s,-5,5,15.8,12,15)
-    part(head,bead,pink,17*s,-6,18,5.1,2.6,1.6)
-    eye(head,s*10,2,19,4.7,6.6)
-    part(head,bead,brass,s*10,10,16,4,1.2,1.35).rotation.z=-s*.2
-  }
-  part(head,bulb,ink,0,-11,19,4,4.5,1.6)
-  part(head,cube,white,0,-10,21,4.3,4.6,1.3)
-  for(const s of sides)part(head,bulb,white,4.3*s,-7,19.4,6.3,4.6,3.3)
-  part(head,bead,rose,0,-4,22,3.3,2.4,2)
-  star(head,0,12,17,4,gold)
+  part(o,gem,0x106f8c,0,25,0,4.8,8.1,4.83)
+  part(o,gem,aqua,0,26,0,4.87,7.16,4.91)
+  for(const face of sides)part(o,gem,white,-.6,27,face*4.2,1.6,3.1,1)
 }
 
-function puddlePilot(g,head){
-  const skin=0x2bd6a3, moss=0x088271, lemon=0xffd74a
-  driver(g,lemon,skin)
+function pellune(g,head){
+  const pulp=0xff9951, amber=0xffc04b, shadow=0x722559, sea=0x008899
+  driver(g,0x5544a9,pulp)
+  parcel(g,aqua,rose,15.6,47,26,6)
+  part(g,oval,cream,0,64,-11,12,16,6)
+  // Scalloped collar flares into the disk of a single liquid eye.
+  part(g,oval,sea,0,81,-25,23,9,19)
+  part(g,oval,aqua,0,86,-25,22,5,21)
+  part(g,button,sea,-17,77,-11,5,12,5).rotation.z=-.59
+  part(g,button,ink,0,81,-5.8,5.8,5.8,2.5)
+  star(g,0,81,-3.4,6,gold)
+  for(const s of sides)soundSail(head,s)
+  part(head,bulb,pulp,0,.5,-2,23,21,18.9)
+  part(head,bulb,amber,0,3,0,21.7,19.4,19.7)
+  for(const s of sides){
+    // The paired curls underneath the lens point down and out.
+    for(let i=0;i<3;i++){
+      const x=(22.2-3*i)*s
+      const curl=part(head,oval,[coral,pulp,amber][i],x,-3-i*4,1+i*2,5.1,10-i,7)
+      curl.rotation.z=-s*(1.26-i*.17)
+      part(head,gem,cream,x+s*(6.8-i),-5-i*5,4+i*2,3.6,2.6,2.9)
+    }
+    part(head,oval,cream,s*8,-1,8,12.5,15,10).rotation.z=-s*.31
+    for(let j=0;j<3;j++){
+      const a=.85+j*.34
+      part(head,button,shadow,s*17.78*sin(a),2+16*cos(a),14.6,1.42)
+    }
+    // Superposed scales continue over the nape, visible in the queue.
+    for(let j=0;j<3;j++){
+      const a=.43+j*.40
+      part(head,gem,j===1?coral:amber,s*17.3*sin(a),-.8,-18.6*cos(a),6,14,4).rotation.y=-s*a
+    }
+  }
+  part(head,oval,shadow,0,1,13.51,16,15.1,7.3)
+  part(head,bulb,sea,0,2,15.95,13.9,13.9,6.24)
+  part(head,bulb,aqua,0,2.95,16.7,13.42,12.65,6.66)
+  part(head,bulb,ink,0,4,18.03,10.5,10.9,6.32)
+  star(head,.66,3.7,24.5,5.5,gold)
+  part(head,button,white,-5.72,9.64,22.55,3.04,3.05,2)
+  part(head,button,white,6.3,-.94,23.26,1.73,1.66,1.01)
+  part(head,gem,cream,0,18.2,11.8,3.8,4.9,2.78)
+  part(head,gem,cream,0,1,-21.27,5.4,8,1.9)
+  part(head,gem,coral,0,1,-22.31,2.53,4.09,1.4)
+}
+
+// Vellu. The high curl gathers loose drops. The two pressure lenses
+// beside the big sight lens read the weather in opposite directions.
+function vellu(g,head){
+  const tide=0x26d4bd, foam=0x96ffe0, deep=0x067e94, lemon=0xffd74a
+  driver(g,lemon,tide)
   parcel(g,rose,lemon,-15.6,47,26,6)
-  // Yellow rain slicker and a rolled hood with two drawstrings.
   part(g,oval,brass,0,79,-27,24,9,22)
   part(g,oval,lemon,0,81,-26,24,8,22)
   for(const s of sides){
     bar(g,cream,[s*9,80,-7],[s*7,68,-7],1)
     part(g,button,coral,s*7,68,-7,2)
   }
-  part(head,bulb,skin,0,-2,0,28,20,21)
-  part(head,bulb,0xbaf9b8,0,-10,4,24,12,18)
-  part(head,bulb,moss,0,6,-3,28.7,5,20.3)
-  // Twin porthole goggles. The rims sit in raised eye sockets.
-  for(const s of sides){
-    const x=s*13
-    part(head,bulb,skin,x,12,4,15.8,16,16)
-    part(head,disk,navy,x,12,15,13.8,13.8,8)
-    part(head,disk,gold,x,12,19,13.3,13.3,4)
-    part(head,disk,navy,x,12,21,11.6,11.6,2)
-    part(head,disk,aqua,x,12,22,10.5,10.5,1.4)
-    eye(head,x,12,22,6.9,8)
-    part(head,bead,cream,x-5,18,23,3.4,1,1).rotation.z=.6
-    part(head,bead,gold,x*1.98,6,10,3)
-    part(head,bead,coral,19*s,-4,16,5,2.5,2)
-    part(head,bead,moss,3*s,-.1,21.1,1,1.4,.8)
-    bar(head,ink,[s*8,-10.5,21.05],[s*14,-8.5,18.7],1.15)
-    part(head,bead,ink,14*s,-8.5,18.7,1.15)
-    for(let i=0;i<3;i++)part(head,bead,cream,s*(21+2*i),-i*.85,14-2*i,1)
-  }
-  part(head,bulb,ink,0,-10.5,21,9.7,1.65,1.7)
-  part(head,bead,coral,0,-12.1,21,3.8,2.3,1.9)
-  part(head,cube,gold,0,12,20,6,3,2)
-}
-
-function antenna(head,s,dx,dy){
-  const start=[s*7,14,0], bend=[s*10,14+dy*.67,2], tip=[dx*s,14+dy,2]
-  bar(head,ink,start,bend,1.7)
-  bar(head,ink,bend,tip,1.6)
-  part(head,bead,gold,...tip,3.6,5,3.6).rotation.z=-s*.43
-  part(head,bead,cream,dx*s,16+dy,4,1.8)
-}
-
-function mothFamily(g,head){
-  const fur=0x494486, mint=0x4cdec5, saffron=0xff9d37
-  driver(g,navy,fur)
-  // Narrow, folded wings fan around the seat. Each reverse bears the
-  // same eyespot the baby has between its antennae.
-  for(const s of sides){
-    for(const upper of [false,true]){
-      const a=s*(upper?-.26:.33), y=upper?92:68
-      part(g,disk,ink,s*20,y,-41,12,upper?24:18,8).rotation.z=a
-      for(const face of [-1,1]){
-        part(g,disk,mint,s*20,y,-41+4*face,10.5,upper?22:16,2).rotation.z=a
-        part(g,disk,fur,s*20,y,-41+5*face,8.5,upper?20:14,2).rotation.z=a
-      }
-      if(upper)part(g,button,gold,s*28,y+9,-35,2,5,2).rotation.z=a
-      part(g,button,coral,s*21,y,-47,7,9,4)
-      part(g,button,ink,s*21,y,-49,5,6.8,4)
-      star(g,s*21,y,-53,4,gold)
+  part(head,bulb,tide,0,0,0,23,22,20)
+  part(head,bulb,foam,0,-11,3,18,11,17)
+  // The crest rolls back over a hollow, tapering to a free tip.
+  const crest=[[-11,9,-5,14],[-11,20,-6,11],[-5,29,-5,9],
+    [5,34,-3,7],[14,33,0,6],[19,27,3,4],[17,23,5,3]]
+  for(const [i,[x,y,z,r]] of crest.entries()){
+    part(head,bead,tide,x,y,z,r,r,r*1.38)
+    if(i){
+      const [u,h,v,R]=crest[i-1]
+      bar(head,tide,[u,h,v],[x,y,z],r)
+      bar(head,foam,[u-2,h,v+1.32*R],[x-2,y,z+1.32*r],r*.24)
     }
-    antenna(head,s,18,18)
   }
-  // A fluffy round collar, a mask of pale velvet and a soft tuft.
-  for(let i=0;i<10;i++){
-    const a=i*PI/5
-    part(g,bead,cream,16*sin(a),84,-24+14*cos(a),8,9,8)
+  for(const [x,y,z,r] of [[-22,34,3,4.6],[-14,43,-4,2.6],[8,46,1,3.2],[28,21,5,3],[-26,21,7,2]]){
+    part(head,bead,tide,x,y,z,r,r*1.24,r)
+    part(head,button,white,x-.3*r,y+.4*r,z+.8*r,.33*r)
   }
-  part(head,bulb,fur,0,0,0,25,21,20)
-  part(head,bead,0xb2aaff,0,15,8,11,9,8)
+  part(head,bulb,deep,0,2,-1,26,5,21)
+  // The narrow pupil in the large lens splits as pressure rises.
+  // Repeat the three marks along the back of the pressure band.
+  part(head,disk,navy,0,2,-21,6.5,6.5,4)
+  part(head,disk,gold,0,2,-23,5.7,5.7,2)
+  part(head,disk,deep,0,2,-24,4.2,4.2,1.5)
+  part(head,button,foam,0,2,-25,1.4,3,1)
   for(const s of sides){
-    part(head,bulb,cream,10*s,-2,13,13.5,15,9).rotation.z=-s*.21
-    eye(head,11*s,0,21,6,9.4)
-    part(head,bead,saffron,16*s,-10,19,4,2,1.6)
+    part(head,button,foam,2.8*s,2,-25,.7,1.75,.7)
+    for(const [x,y,z,r] of [[9,3,-20,2.4],[15,1,-17,1.5],[19,3,-14,1]]){
+      part(head,button,aqua,x*s,y,z,r)
+    }
+    part(head,bead,tide,s*19,0,1,10,12,13)
+    part(head,bead,deep,s*25,1,3,4,5,8)
+    part(head,button,gold,s*28.5,1,4,2.6)
+    part(head,bead,coral,s*13,-9,15,4.4,2.4,2)
+    part(head,bead,cream,s*17,-7,13,1.3)
+    const lens=new Group()
+    lens.position.set(s*21,1,12)
+    lens.rotation.y=s*.63
+    head.add(lens)
+    part(lens,disk,navy,0,0,0,9.8,9.8,8)
+    part(lens,disk,gold,0,0,4,9.2,9.2,3)
+    part(lens,disk,deep,0,0,5.6,7.3,7.3,1)
+    part(lens,bead,aqua,0,0,6.1,5.7,5.7,2)
+    part(lens,button,ink,0,0,8,3.2,4.6,1.2)
+    part(lens,button,white,-1.1,1.8,9,1.45)
   }
-  part(head,gem,gold,0,-6,22,3.6,4.5,3.2)
-  star(head,0,13,16,4.3,mint)
-  // A smaller passenger peeks above the bin rail in a striped cocoon.
+  part(head,disk,navy,0,5,16,15.4,15.4,9)
+  part(head,disk,gold,0,5,21,14.6,14.6,4)
+  part(head,disk,navy,0,5,23,12.8,12.8,2)
+  part(head,disk,foam,0,5,24,11.6,11.6,1.4)
+  part(head,bulb,deep,0,5,24.7,9.5,10.7,2.5)
+  for(const s of sides)part(head,oval,ink,s*4.2,5,26,3,6,2)
+  part(head,oval,ink,0,5,26,3,8.7,2.6)
+  part(head,button,white,-2.5,9.5,28,2.6)
+  part(head,button,aqua,3.1,1.7,28,1.2)
+  part(head,bead,cream,-7,12,25,3.4,1,1).rotation.z=.67
+  part(head,bead,ink,0,-12,19,7.5,4.9,2)
+  part(head,bead,coral,0,-14,20,4.6,2.4,1.4)
+  part(head,cube,cream,3,-10,21,2.8,2.9,1)
+}
+
+// Lumae. Each face hangs inside an open crystal chime. A new voice
+// starts with a single prism and grows two matching chords as it matures.
+function lumae(g,head){
+  const dusk=0x494486, lilac=0xb2aaff, mint=0x4cdec5, saffron=0xff9d37
+  driver(g,navy,dusk)
+  part(g,oval,dusk,0,79,-25,25,10,21)
+  for(let i=0;i<9;i++){
+    const a=2*PI*i/9
+    part(g,gem,cream,18*sin(a),82,-24+16*cos(a),8,11,8)
+    part(g,gem,i?mint:gold,20*sin(a),78,-24+18*cos(a),4,7,4)
+  }
+  function chime(face,small){
+    // The indigo facets continue around the hollow on both faces.
+    for(const s of sides){
+      for(const [x,y,w,h,a] of [[15,20,8,19,.94],[24,4,7,16,.1],[15,-12,8,18,-.94]]){
+        part(face,gem,dusk,s*x,y,0,w,h,13).rotation.z=s*a
+        for(const side of sides)
+          part(face,gem,lilac,s*x,y,side*8,w*.65,h*.74,6).rotation.z=s*a
+      }
+      for(const side of sides)part(face,gem,mint,s*25,4,side*12,6,9,5)
+      part(face,gem,mint,s*30,4,0,2.5,8,7)
+      part(face,gem,cream,s*31,4,0,2,5,4.5)
+      if(!small){
+        bar(face,gold,[s*26,-1,10],[s*28,-12,10],.7)
+        part(face,gem,saffron,s*28,-14,10,4,7,4)
+        part(face,gem,cream,s*28,-13,13,1.7,3,1)
+      }
+    }
+    part(face,gem,ink,0,28,0,12,14,9)
+    for(const side of sides){
+      part(face,gem,saffron,0,29,side*3,9,12,9)
+      part(face,gem,cream,0,29,side*10,5,8,3)
+    }
+    part(face,gem,mint,0,42,4,4,6,4)
+    part(face,bulb,cream,0,3,1,17.8,15,14)
+    // A nested chime is visible from behind, even on the tiny rider.
+    part(face,oval,dusk,0,3,-4.4,15.6,13.7,11)
+    part(face,gem,mint,0,3,-14,7,11,5)
+    part(face,gem,cream,0,3,-17,4,8,3)
+    for(const s of sides)part(face,gem,gold,s*9,3,-13,2.5,4,3)
+    part(face,bulb,ink,0,3,7,16.7,13.8,11)
+    for(const s of sides){
+      part(face,oval,gold,s*7,4,16,5.8,7.6,2.4).rotation.z=-s*.18
+      part(face,bead,ink,s*7,4,18,3.6,5.4,1.8)
+      part(face,button,white,s*7-1,6,19.6,1.85)
+      part(face,bead,coral,s*10,-2,15,3,1.4,2)
+    }
+    part(face,bead,cream,0,-3.8,16.5,3.6,2.4,1.8)
+    part(face,bead,ink,0,-2.2,17.1,4,2.1,1.7)
+    star(face,0,15,14,3.4,mint)
+  }
+  chime(head,false)
+  // A smaller rider in a striped sling, tucked beside the wrapped gift.
   const baby=new Group()
   baby.position.set(11.75,0,34)
   baby.scale.x=.88
@@ -264,21 +358,16 @@ function mothFamily(g,head){
   part(baby,oval,ink,0,57,0,12,16,13)
   part(baby,oval,coral,0,61,0,12.6,9,13)
   part(baby,oval,saffron,0,65,0,12.5,6,13)
-  part(baby,bulb,fur,0,75,0,13,12,12)
-  for(const s of sides){
-    const x=5*s
-    part(baby,bead,cream,x,74,8,6.3,7.5,5)
-    eye(baby,x,75,12,3,4.3)
-    bar(baby,ink,[x,82,0],[x+s*3,91,0],1)
-    part(baby,button,gold,x+s*3,91,0,2.5)
-  }
-  part(baby,gem,gold,0,71,13,2,2,2)
-  star(baby,0,83,8,2.7,mint)
+  const little=new Group()
+  little.position.set(0,74,4)
+  little.scale.set(.4,.417,.49)
+  baby.add(little)
+  chime(little,true)
 }
 
 const axle=wheelset()
-const customers=[moonRabbit,puddlePilot,mothFamily]
-const names=['Moon Rabbit','Puddle Pilot','Moth Family']
+const customers=[pellune,vellu,lumae]
+const names=['Pellune','Vellu','Lumae']
 // One removable present per cart. The box sits on the 42 cm shelf,
 // clear of the rails, smaller purchases and the passenger beside it.
 const gifts=[
@@ -317,6 +406,11 @@ export function makeShopper(kind){
   group.userData.gift=gift
   group.userData.pose=(distanceMetres,seconds,paused=false)=>{
     const t=seconds+kind*1.46
+    // Pellune bobs on the spring of its collar, with a short rebound.
+    if(kind===0){
+      const beat=sin(3.12*t)
+      head.position.y=1.055+(paused?0:.013*beat-.005*cos(6.24*t))
+    }
     front.rotation.x=rear.rotation.x=paused?0:distanceMetres/(radius*.01)
     head.rotation.set(paused?0:.029*sin(t*2.5),paused?0:.13*sin(t*1.19),paused?0:.056*sin(t*1.77),'YXZ')
   }

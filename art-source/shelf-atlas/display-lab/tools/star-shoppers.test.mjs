@@ -112,3 +112,19 @@ test('the wrapped gift can rise clear of the cart and move sideways above the sm
     assert.deepEqual(makeShopper(kind).userData.gift.position,rest)
   }
 })
+
+test('the three visitors have different local forms and Pellune springs back to rest',()=>{
+  const party=kinds.map(makeShopper)
+  assert.deepEqual(party.map(o=>o.name),['Pellune','Vellu','Lumae'])
+  assert.equal(new Set(party.map(o=>o.children.find(c=>c.name==='Head').geometry)).size,3)
+  const {pose}=party[0].userData
+  const head=party[0].getObjectByName('Head')
+  pose(0,0,true)
+  const rest=head.position.y
+  pose(1,.5)
+  assert.ok(head.position.y>rest+.01)
+  pose(4,1.6)
+  assert.ok(head.position.y<rest)
+  pose(4,1.6,true)
+  assert.equal(head.position.y,rest)
+})

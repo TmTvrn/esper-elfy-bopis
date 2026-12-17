@@ -1,4 +1,4 @@
-import { owlPostTraffic } from './shopper-parade.js'
+import { starPostTraffic } from './shopper-parade.js'
 import { skyRay } from './sky-ray.js'
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
@@ -92,7 +92,7 @@ if(visitRoom) {
   byId('brief').textContent=visitRoom==='lanternLift'
     ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
     : visitRoom==='checkout'
-    ? 'Choose Explore store. Watch the shoppers at Owl Post, then follow them to Luna Line. Press 0 to show or hide shoppers.'
+    ? 'Choose Explore store. Watch the shoppers at Star Post, then follow them to Luna Line. Press 0 to show or hide shoppers.'
     : visitRoom==='cargo'
     ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
     : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
@@ -155,7 +155,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   distant.catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
-  const crowd=owlPostTraffic(scene,reduced)
+  const crowd=starPostTraffic(scene,reduced)
   const shoppers=query.get('shoppers')
   const withTraffic=shoppers==='1'||(shoppers!=='0'&&(!cameras.fixed||['rush','post','departures'].includes(query.get('shot'))))
   crowd.enable(cameras.fixed && withTraffic)
@@ -393,7 +393,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       }
       if(e.code==='Digit0'){
         crowd.enable(!crowd.enabled)
-        toast(crowd.enabled?'Owl Post   ·   Shoppers visible':'Owl Post   ·   Shoppers hidden')
+        toast(crowd.enabled?'Star Post   ·   Shoppers visible':'Star Post   ·   Shoppers hidden')
         return
       }
       if(e.code==='KeyH'){
@@ -486,6 +486,8 @@ const views = {
   crewGate:{from:[-33.8,1.62,-5],to:[-34.2,1.91,0]},
   crossing:{from:[9.6,1.62,-12.3],to:[7.85,1.39,0]},
   freightRoad:{from:[-60,1.62,52],to:[-48,2.19,52]},
+  folds:{from:[-9.6,1.415,11.49],to:[-9.6,1.375,8.8]},
+  seal:{from:[-8.09,1.835,10.192],to:[-9.6,1.31,9.11]},
   rush:{from:[-9.47,1.28,5.15],to:[-9.63,1.41,8.74]},
   post:{from:[-6.15,1.59,7.18],to:[-8.78,1.12,8.87]},
   departures:{from:[-4.54,1.26,1.71],to:[-7.73,1.04,3.51]},
