@@ -14,9 +14,9 @@ hook.deregister()
 
 test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world,extras,bays}=buildFloor(), scene=new Scene(), tracked=[]
-  const spin=addRotors(scene,accents,m=>tracked.push({mesh:m,bounds:m.geometry.boundingBox.clone()}))
+  const spin=addRotors(scene,accents,(m,range)=>tracked.push({mesh:m,range,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle'])
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle','pinwheel'])
   assert.equal(tracked.length,rotors.length)
   assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
@@ -39,6 +39,10 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
     // Every vertex sweeps a circle about local Z. Check its full extrema
     // against the box captured at rest, including angles between frames.
     const {min,max}=bounds
+    if(rotor==='pinwheel'){
+      assert.equal(tracked[i].range,16)
+      assert.ok(max.z<=.335,'folded tips exceed the pinwheel casing')
+    }
     const limit=Math.min(-min.x,-min.y,max.x,max.y)
     const p=mesh.geometry.attributes.position
     assert.ok(p.count>0)

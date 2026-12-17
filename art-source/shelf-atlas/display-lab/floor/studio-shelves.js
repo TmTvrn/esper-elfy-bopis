@@ -171,9 +171,8 @@ export function tinyBatch(kit){
 const models=[
   ['perfumoan',purple,milk,.524,.132],
   ['jelly_diva',wine,blush,.542,.05],
-  ['nacrelle',jade,gem,.537,.05],
-  ['viper_diva',wine,blush,.544,-.19],
-  ['prisma_donna',purple,mint,.536,-.124],
+  ['viper_diva',jade,mint,.544,-.19],
+  ['prisma_donna',purple,blush,.536,-.124],
   ['ring_matron',jade,mint,.541,-.222],
   ['dame_thornveil',plum,lilac,.54,-.11]
 ]
@@ -194,22 +193,24 @@ export function dressCircle(kit){
   // Each window box has a scalloped top, a pair of pearl clasps and
   // a colored medallion that matches the jewel in the front lip.
   for(const [i,[id,paper,tint,size,yaw]] of models.entries()){
-    const x=(i-3)*.814,z=.594-.033*(i%2)
-    box(x,.512,z-.493,.793,.782,.055,paper)
-    disk(x,.553,z-.456,.679,tint)
+    const x=(i-2.5)*.944,z=.594-.033*(i%2)
+    box(x,.512,z-.493,.928,.782,.055,paper)
+    disk(x,.553,z-.456,.679,i===3?velvet:tint)
     for(const k of [-1,1]){
-      const edge=x+.374*k
+      const edge=x+.436*k
       box(edge,.488,z-.369,.041,.73,.266,paper)
       box(edge,.479,z-.236,.021,.671,.022,gold)
       ball(edge,.722,z-.219,.048,milk)
-      bean(x+k*.32,.822,z-.217,.134,.105,.416,paper,.308*k)
-      jewel(x+.338*k,.174,z+.009,.062,tint)
+      bean(x+k*.382,.822,z-.217,.134,.105,.416,paper,.308*k)
+      jewel(x+.398*k,.174,z+.009,.062,tint)
+      sparkle(x+k*.344,.597,z-.428,.107)
+      for(const h of [.361,.407,.453])ball(edge,h,z-.219,.027,tint)
     }
-    box(x,.169,z-.235,.792,.101,.465,paper)
-    box(x,.849,z-.229,.752,.102,.454,paper)
-    oval(x,.229,z-.209,.661,.027,.436,gold)
-    logo('dress-circle',x,.845,z+.009,.547,.135)
-    label(nameplate(id),x,.17,z+.025,0,.589,.091,paper,milk)
+    box(x,.169,z-.235,.928,.101,.465,paper)
+    box(x,.853,z-.229,.88,.109,.454,paper)
+    oval(x,.229,z-.209,.746,.027,.436,gold)
+    logo('dress-circle',x,.845,z+.009,.583,.151)
+    label(nameplate(id),x,.17,z+.025,0,.695,.098,paper,milk)
     figure(id,x,.244,z-.218,size,yaw)
   }
 
@@ -247,20 +248,31 @@ export function dressCircle(kit){
         }
       }
     }
-    const [id,,,,angle]=models[k<0?0:6]
-    figure(id,x-.043*k,1.708,.384,k<0?.607:.772,angle)
+    const [id,,,,angle]=models.at(k<0?0:-1)
+    figure(id,x-.043*k,1.703,.384,k<0?.607:.772,angle)
     jewel(x,2.554,.313,.183,gem)
   }
 
   // The high sweep of the curtain frames a mirrored jade fan. The
-  // larger runway dolls stand left and right of a three-part staircase.
+  // two leading pairs stand in the same order as their window boxes.
   box(0,1.86,.047,3.989,1.685,.026,plum)
   for(let i=-6;i<=6;i++){
     const a=i*.183
     put('gem',.884*sin(a),1.134+.884*cos(a),.072,.322,1.399,.023,i%2?jade:gem,0,0,-a)
   }
-  disk(0,1.628,.102,.962,velvet)
-  disk(0,1.628,.118,.894,peach)
+  // The mask on the lid matches the two kits at the ends of the stage.
+  disk(0,1.628,.102,.962,gold)
+  disk(0,1.628,.118,.894,velvet)
+  for(const k of [-1,1]){
+    bean(.12*k,1.635,.144,.29,.199,.052,gold,k*.246)
+    bean(.12*k,1.635,.164,.249,.157,.044,rose,k*.246)
+    bean(.12*k,1.636,.192,.143,.068,.021,velvet,k*.246)
+    put('gem',k*.23,1.719,.161,.098,.231,.041,gold,0,0,-k*.553)
+    for(let i=0;i<3;i++)
+      ball(k*(.073+.051*i),1.517+.019*i,.173,.028,milk)
+  }
+  jewel(0,1.694,.184,.094,gem)
+  jewel(0,1.427,.148,.079,blush)
   for(const k of [-1,1]){
     // Raised folds, tiebacks and a line of footlights on the rosette.
     for(let j=0;j<4;j++){
@@ -291,11 +303,10 @@ export function dressCircle(kit){
     }
     figure(id,x,y+.005,z,d,yaw)
   }
-  riser(1,-1.431,1.169,.88,1.041,.378)
-  riser(5,1.427,1.169,.884,.997,.366)
-  riser(2,-.737,1.33,.477,.56,.341)
-  riser(4,.737,1.33,.477,.613,.341)
-  riser(3,0,1.146,.886,.859,.461)
+  riser(1,-1.416,1.169,.88,1.041,.378)
+  riser(2,-.472,1.259,.876,.816,.407)
+  riser(3,.472,1.259,.876,.771,.391)
+  riser(4,1.416,1.169,.884,.986,.366)
   for(const k of [-1,1])for(let i=0;i<5;i++)
     ball(k*(1.118+.153*i),1.08,.616,.045,sugar)
   label('JEWEL  RUNWAY',0,.974,.653,0,1.744,.095,velvet,milk)

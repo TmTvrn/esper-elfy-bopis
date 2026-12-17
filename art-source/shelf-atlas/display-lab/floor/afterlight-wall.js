@@ -8,17 +8,84 @@ const bronze='#ac5432',gold='#ffb929',honey='#ffdf75',milk='#fff3bd'
 const {cos,sin,PI}=Math
 const lamps=[
   ['lampstalker','glim','foxfire','wickwarden_tallow','ember_wick','nightgrin','dreamdoor','fume'],
-  ['papier','nod_corker','moon_harlequin','selene','nebula','nebulurk','dozer','comethorn']
+  ['papier','star_lantern','moon_harlequin','selene','nebula','rain_chimes','moon_pillow','comethorn']
 ]
 
 function build({put,box,ball,logo,figure,label,art}){
   const oval=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
-  const disk=(x,y,z,d,c)=>put('rod',x,y,z,d,.045,d,c,PI/2)
-  const glow=(x,y,z,w,h,c)=>put('bulb',x,y,z,w,h,.055,c)
+  const disk=(x,y,z,d,c,t=.045)=>put('rod',x,y,z,d,t,d,c,PI/2)
+  const glow=(x,y,z,w,h,c,t=.055)=>put('bulb',x,y,z,w,h,t,c)
   function star(x,y,z,h,c=milk){
     put('gem',x,y,z,h*.288,h,.064,c)
     put('gem',x,y,z,h*.817,h*.264,.067,c)
     ball(x,y,z+.037,h*.171,ice)
+  }
+
+  // A moon resting on two quilted cushions. Taper the padded segments
+  // toward the horns, with the gold piping showing along the outer edge.
+  // The little boxed one shares the outline, star and double pillow.
+  function moonPillow(x,y,z,size){
+    const sample=size===1
+    function part(type,u,v,d,w,h,t,c,a=0){
+      put(type,x+size*u,y+size*v,z+size*d,size*w,size*h,size*t,c,0,0,a)
+    }
+    for(const [v,w,c] of [[.091,1.153,iris],[.209,1.089,aqua]]){
+      part('bead',0,v,0,w,.186,.624,c)
+      part('bead',0,v,.014,w+.026,.044,.629,gold)
+      for(const s of [-1,1]){
+        part('bead',s*(w*.5-.097),v+.023,0,.228,.198,.542,c,s*.226)
+        if(sample)part('bulb',s*(w*.5-.032),v+.056,.177,.063,.063,.063,milk)
+      }
+    }
+    if(sample)for(let i=-3;i<=3;i++){
+      const z=.313*Math.sqrt(1-(i*.214)**2)
+      part('gem',i*.121,.15,z,.122,.137,.059,i%2?mint:lilac)
+      part('bulb',i*.121,.15,z+.023,.031,.031,.031,milk)
+    }
+    const n=sample?10:6
+    for(let i=-n;i<=n;i++){
+      const t=i/n,a=t*2.133,w=.484-.392*t*t,r=.408+.14*t*t
+      const u=.143-r*cos(a),v=.883+r*sin(a)
+      const h=.127+.142*(1-t*t)+.071*Math.abs(t)
+      part('bead',u,v,0,w+.049,h+.044,.352-.218*t*t,gold,-a)
+      part('bulb',u+.014,v,.089,w,h,.244-.132*t*t,honey,-a)
+    }
+    // Closed embroidered eye and a rose cheek. Keep the hollow centre
+    // open except for the little star hanging from the upper tip.
+    for(const i of [-1,0,1])part('box',-.251+.059*i,.913+.019*Math.abs(i),.215,.071,.028,.035,ink,.483*i)
+    part('bulb',-.343,.824,.207,.113,.064,.03,'#ff888e')
+    part('rod',.42,1.167,0,.027,.306,.027,gold)
+    star(x+size*.42,y+size*.917,z,size*.324,ice)
+    if(sample){
+      // Gold stitching catches the light along the rolled hem.
+      for(let i=-5;i<=5;i++){
+        const a=i*.229
+        part('box',.143-.55*cos(a),.883+.55*sin(a),.194,.019,.064,.017,'#de7627',-a)
+      }
+      for(let i=-1;i<=1;i++)part('box',-.247+.043*i,.884,.221,.019,.052,.024,ink,i*.36)
+      for(let i=0;i<3;i++)part('bulb',.42,1.082+i*.089,.015,.042,.042,.042,ice)
+    }
+  }
+  // Three boxed lights take the places of visiting toys. They use the
+  // same bases and nameplates as the character lamps beside them.
+  function lampKit(id,x,y,z){
+    if(id==='moon_pillow')moonPillow(x,y,z,.342)
+    else if(id==='rain_chimes'){
+      oval(x,y+.189,z-.064,.029,.378,.029,iris)
+      for(let i=-1;i<=1;i++){
+        const v=y+.383-.04*Math.abs(i)
+        put('bead',x+.101*i,v,z,.192,.157,.158,ice)
+        oval(x+.092*i,y+.24,z,.013,.187,.013,gold)
+        put('gem',x+.092*i,y+.079+.045*Math.abs(i),z,.089,.141,.096,i?gold:mint)
+      }
+    }else if(id==='star_lantern'){
+      glow(x,y+.239,z-.094,.39,.39,night)
+      oval(x,y+.36,z+.063,.019,.125,.019,gold)
+      for(const s of [-1,1])oval(x+s*.187,y+.235,z,.023,.342,.023,gold)
+      for(const h of [.061,.404])oval(x,y+h,z,.438,.057,.327,gold)
+      put('spire',x,y+.454,z,.324,.071,.246,bronze)
+      star(x,y+.237,z+.063,.301,honey)
+    }else figure(id,x,y,z,.466,facing[id]??-.133*x)
   }
 
   // A small cutaway lantern in each carton. The rim and switch match
@@ -39,9 +106,9 @@ function build({put,box,ball,logo,figure,label,art}){
     oval(x,1.061,1.286,.085,1.867,.085,gold)
     for(const y of [.227,.95,1.173,1.854])ball(x,y,1.291,.105,mint)
   }
-  const facing={dozer:-.237,comethorn:-.597,papier:-.149,moon_harlequin:.036,
-    nebulurk:-.486,nightgrin:-.566,wickwarden_tallow:.202,foxfire:-.33,
-    lampstalker:-.094,nod_corker:.035,dreamdoor:-.456}
+  const facing={comethorn:-.597,papier:-.149,moon_harlequin:.036,
+    nightgrin:-.566,wickwarden_tallow:.202,foxfire:-.33,
+    lampstalker:-.094,dreamdoor:-.456}
   lamps.forEach((row,j)=>row.forEach((id,i)=>{
     const x=center+(i-3.5)*.68,y=j?1.105:.18
     const z=1.136-.061*j+.084*cos((i-3.5)*1.548)
@@ -63,7 +130,7 @@ function build({put,box,ball,logo,figure,label,art}){
     label(nameplate(id),x,y+.072,z+.338,0,.596,.103,ink,milk)
     box(x,y+.712,z+.236,.518,.117,.166,night)
     logo('afterlight',x,y+.714,z+.333,.448,.137)
-    figure(id,x,y+.147,z+.069,.466,facing[id]??-.133*x)
+    lampKit(id,x,y+.147,z+.069)
   }))
   label('COLLECTIBLE   NIGHT LIGHTS',center,2.028,1.587,0,2.988,.167,ink,mint)
   for(const s of [-1,1])for(let i=0;i<6;i++)
@@ -113,17 +180,18 @@ function build({put,box,ball,logo,figure,label,art}){
   // The crescent is made of two overlapping disks of different depths.
   // A trail of gilt stars traces its outside edge down to the cloud bank.
   const moon=-.341
-  disk(moon,3.593,.257,3.004,bronze)
-  disk(moon,3.593,.302,2.928,gold)
-  glow(moon,3.593,.357,2.829,2.829,honey)
-  disk(moon-.403,3.772,.405,2.63,iris)
-  glow(moon-.404,3.772,.458,2.48,2.48,lilac)
+  // Thin layers keep the rear sweep of the harlequin's coat clear.
+  disk(moon,3.593,.221,3.004,bronze,.022)
+  disk(moon,3.593,.248,2.928,gold,.022)
+  glow(moon,3.593,.273,2.829,2.829,honey,.024)
+  disk(moon-.403,3.772,.3,2.63,iris,.022)
+  glow(moon-.404,3.772,.327,2.48,2.48,lilac,.024)
   for(let i=-4;i<=4;i++){
     const a=i*.282
-    star(moon+1.225*cos(a),3.593+1.225*sin(a),.496,i%2?.153:.242,bronze)
+    star(moon+1.225*cos(a),3.593+1.225*sin(a),.353,i%2?.153:.242,bronze)
   }
   stand(-.495,2.435,1.96,.975)
-  figure('moon_harlequin',-.515,2.446,.976,2.262,.071)
+  figure('moon_harlequin',-.515,2.446,.96,2.148,.071)
 
   // The chain meets the miniature lantern hanging from the A. The front
   // stays open so Papier's paper fans can project beyond the lamp frame.
@@ -145,11 +213,10 @@ function build({put,box,ball,logo,figure,label,art}){
   band(3.919,.029,.164,.029,gold)
   put('gem',lamp,2.505,.934,.19,.212,.157,honey)
 
-  // Dozer dreams up a magician. A curved trail of bubbles leads the eye
-  // from the pillow to the dangling star on Comethorn's nightcap.
+  // Comethorn appears in a trail of bubbles above the sleeping moon.
   stand(1.557,2.41,1.566,.964)
-  figure('dozer',1.551,2.419,1.036,1.579,facing.dozer)
-  // The two boxed shadow sets make bookends on Dozer's cloud.
+  moonPillow(1.551,2.419,1.036,1)
+  // The two boxed shadow sets make bookends on the cloud.
   for(const [id,x,a] of [['009-02',.685,.133],['009-04',2.43,-.297]]){
     oval(x,2.425,1.285,.551,.073,.48,gold)
     box(x,2.737,1.267,.445,.555,.304,night,0,a)

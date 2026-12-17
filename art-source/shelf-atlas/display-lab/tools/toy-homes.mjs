@@ -8,6 +8,8 @@ import {casting,totals} from './casting.mjs'
 // Start with the one-home review, then account for changed displays,
 // compound toys and secondary appearances that do not offer separate stock.
 const choices={
+  stock_still:['optics','The weather apparatus previews the optical range at Prism Play.'],
+  ash_cartographer_3d:['forge','The survey crew previews the Sky Forge building set.'],
   tracewalker:['signal','The copper circuit board previews its Signal Club set on the wired controller.'],
   ion_gremlin_3d:['signal','The controller previews the goggle-eyed gremlin from Signal Club.'],
   chrome_splat:['front34','The chrome splash reads as a coin in Coin chase.'],
@@ -37,7 +39,7 @@ const choices={
   orbitot:['moonport','The dome robot sells the Moon Buddies launch set. The plush rack carries the same line.'],
   nightgrin:['afterlight','A luminous grin suits the night lights.'],
   scoreblaze:['synth','The LED body echoes the keyboard. Sound check previews Noise Parade and Pixel Play awards a prize.'],
-  tidebauble:['tide','The shell and bottle snout identify the named Bubbleform display. Charm pets now uses a pixel fish.'],
+  tidebauble:['tide','The shell and bottle snout identify the named Bubbleform display. Charm pets now uses a Buzzglow pixel sprite.'],
   nacrelle:['front8','The shell belongs with pearl lockets. The charm bar shows the same jewelry line.'],
   nebulurk:['front24','The galaxy ghost gives the orbital game a space opponent.'],
   springjeer:['odd','Keep the Game Night pawn. Audit the two large Odd Squad samples separately from the small stock.'],
@@ -73,12 +75,12 @@ const choices={
   silt_mender:['front27','The brick press needs its mortar worker.'],
   gloaming_daub:['island-crayons','The palette window previews the printing press.'],
   lumi_velvet:['front41','The drum float names Lumi.'],
-  tundra_belle:['front46','The carousel is built around the snowflake motif. Recompose the jewel stair before moving its centerpiece.'],
+  tundra_belle:['front46','The carousel is built around the snowflake motif.'],
   dewdrop_minnow:['splash','The fish belongs to the canal race and Splashworks stock.'],
   blot:['island-crayons','The paint palette previews the same Ink Parade line.'],
   cinderling:['front1','Fire and foam needs both halves of the pair.'],
   selene:['afterlight','The crescent head fits the night lights.'],
-  papier:['afterlight','The lantern suits Night Lights. Keep the left clock populated until it has a matching paper mechanism.'],
+  papier:['afterlight','The lantern suits Night Lights.'],
   verdigris:['robotShop','The docking window previews the workshop.'],
   spume:['front1','The foam half of the fire and foam pair balances Cinderling.'],
   cerebrax_3d:['trial','Provisional. Time Trial stocks three copies but Brainstorm also fits. No Gallery JPEG. Review both.'],
@@ -94,11 +96,11 @@ const choices={
 // These associations are deliberate. Department IDs alone conflate
 // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
 const related={
-  signal:['front9'],
+  signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35'],
   motor:['front25','front3'],patchwork:['studio'],'island-bookhouse':['story-end'],
   'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],
-  front8:['island-harp'],bit:['front33'],circus:['tricks'],runway:['front6'],robotShop:['front5'],
+  front8:['island-harp','charms'],bit:['front33'],circus:['tricks'],runway:['front6'],robotShop:['front5'],
   'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15']
 }
 const special={
@@ -120,7 +122,7 @@ const pilot=[
   ['snickerling','caps','Striped capsule'],
   ['tidebauble','front21','Copper-hulled sailboat'],
   ['chromadrift','front3','Skyline rocket'],
-  ['chandelurk','front7','Nursery rocking pony'],
+  ['chandelurk','front7','Loungelev nursery rocker'],
   ['encore','front17','Flower gramophone'],
   ['orbitot','front24','Crescent pinball target'],
   ['drip_harpist','front31','Golden bubble lyre'],
@@ -178,7 +180,12 @@ export function toyHomes(rows=casting()){
     return {id,stop,prop,home:row?.home.key,removed:!!removed}
   })
   const proposals=ledger.flatMap(r=>r.secondary.filter(s=>s.prop).map(s=>({id:r.id,home:r.home.key,stop:s.key,prop:s.prop})))
-  const retained=new Set(ledger.flatMap(r=>[r.home.key,...r.secondary.filter(s=>!s.prop).map(s=>s.key)]))
+  // Check the whole stop after removals. A crane that still has a load
+  // can nonetheless have lost its last inspectable model on the shelf.
+  const retained=ledger.flatMap(r=>[r.home,...r.secondary.filter(s=>!s.prop)])
+  const occupied=new Set(retained.map(s=>s.key))
+  const pickable=new Set(retained.filter(s=>s.pickable>0).map(s=>s.key))
+  const stopsWithoutPickable=[...new Set(rows.flatMap(r=>r.sites.map(s=>s.key)))].filter(k=>!pickable.has(k)).sort()
   const count=test=>ledger.filter(test).length
   const recorded=r=>r.departments.length>1
   const review=r=>r.review==='cross-line review'
@@ -191,7 +198,7 @@ export function toyHomes(rows=casting()){
     crossLine:count(review),
     retailOverlap:count(r=>r.secondary.some(s=>s.role==='retail overlap')),
     borrowedWindow:count(r=>r.secondary.some(s=>s.role==='borrowed window'))},
-    differences,substitutions,proposals,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!retained.has(k)))],ledger}
+    differences,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
 }
 
 function print(report,arg){
@@ -199,6 +206,7 @@ function print(report,arg){
   const {summary:s,proposals,stopsLosingAllModels,ledger}=report
   console.log('NONCANONICAL HOME PROPOSALS | '+s.placed+' models in '+s.copies+' placements | '+s.repeated+' repeated | '+s.multipleStops+' at several stops | '+s.multipleRecordedDepartments+' in several recorded departments')
   console.log(s.crossLine+' IDs to review across toy lines | '+s.retailOverlap+' with retail overlap | '+s.borrowedWindow+' with borrowed windows (counts may overlap)')
+  if(report.stopsWithoutPickable.length)console.log('No inspectable model left at '+report.stopsWithoutPickable.join(', '))
   if(!arg||arg==='--all'){
     console.log('Extra reviews from shared or missing department codes: '+report.differences.reviewBeyondRecordedDepartments.join(', '))
     console.log('Linked roles across departments, including provisional choices: '+report.differences.linkedAcrossDepartments.join(', '))

@@ -224,22 +224,50 @@ export function keyWindow(kit){
 export function bedtimeWindow(kit){
   const {logo,figure,ball,box,put}=kit
   const {disk}=joinery(kit,navy,pink)
-  disk(0,.917,.076,1.447,'#3b2872')
-  disk(-.174,.971,.093,1.069,gold)
-  disk(-.042,1.089,.108,1.012,'#3b2872')
-  for(let j=0;j<11;j++){
-    const a=PI*j/12+.268
-    const x=.688*cos(a),y=.866+.662*sin(a)
-    ball(x,y,.131,j%2?.035:.055,j%3?paper:pink)
-  }
-  for(const [x,y,d] of [[-.451,.265,.499],[.419,.334,.57],[0,.255,.521]]){
-    put('bead',x,y,.317,d,.517*d,.5,pink)
-    put('bead',x,y+.071,.32,d,.522*d,.502,paper)
-  }
-  figure('orbitot',.209,.444,.318,.699,-.22)
+  // Nod Corker's flask becomes the night light. Keep the centre open
+  // so even the little bottle in Nod's hand is visible from the aisle.
+  const violet='#53228a',lilac='#c88dff',aqua='#65fffb'
+  disk(0,.748,.058,1.278,violet)
+  disk(0,.748,.073,1.19,'#2b1758')
+  const glass=[[0,.161],[.209,.186],[.392,.276],[.539,.419],[.616,.57],[.641,.75],
+    [.608,.944],[.526,1.082],[.387,1.199],[.211,1.279],[.189,1.381]]
   for(const s of [-1,1]){
-    box(.598*s,.182,.275,.071,.197,.08,pink)
-    ball(.598*s,.192,.56,.066,lemon)
+    for(let i=1;i<glass.length;i++){
+      const [x,y]=glass[i-1],[u,v]=glass[i]
+      const width=Math.hypot(u-x,v-y),a=Math.atan2(v-y,s*(u-x))
+      box(s*(x+u)/2,(y+v)/2,.109,width+.022,.094,.083,'#0d96b5',0,0,a)
+      box(s*(x+u)/2,(y+v)/2,.159,width+.011,.047,.039,aqua,0,0,a)
+    }
+    // A pair of warm highlights on the belly of the bottle.
+    put('bulb',s*.51,.935,.181,.049,.205,.044,paper,0,0,s*.419)
+    ball(s*.448,1.054,.181,.046,paper)
+    for(let j=0;j<3;j++){
+      const x=s*(.625+.055*(j%2)),y=1.184+j*.152
+      put('gem',x,y,.081,.111,.132,.041,j===1?pink:gold)
+    }
   }
-  logo('cuddle',0,1.798,.421,1.522,.482)
+  // The tilted cork lets a few wisps escape towards the moon on the sign.
+  for(const [z,w,y,h,c] of [[.19,.524,1.356,.117,honey],[.19,.565,1.383,.069,gold],
+    [.194,.493,1.311,.033,pink]])put('rod',0,y,z,w,h,.284,c)
+  put('rod',.185,1.486,.217,.215,.186,.181,honey,0,0,-.439)
+  put('rod',.219,1.554,.217,.224,.045,.192,gold,0,0,-.439)
+  for(const [x,y,d] of [[-.074,1.431,.101],[-.162,1.491,.127],[-.319,1.514,.089],[-.426,1.588,.057]]){
+    ball(x,y,.215,d,lilac)
+    ball(x-d*.187,y+d*.149,.215+d*.427,d*.287,paper)
+  }
+  // Soft scallops, piped edge and a pull switch under the flask.
+  put('rod',0,.146,.306,1.285,.128,.488,plum)
+  put('rod',0,.21,.306,1.307,.045,.511,gold)
+  for(let i=-2;i<=2;i++){
+    const x=i*.238,y=.247+.021*(i%2)
+    put('bead',x,y,.309,.39,.178,.462,pink)
+    put('bead',x,y+.044,.328,.384,.148,.456,paper)
+  }
+  box(0,.189,.552,.086,.154,.037,plum)
+  disk(0,.174,.571,.143,gold,.048)
+  disk(0,.174,.605,.083,lemon)
+  // Angle the single eye to the right-hand approach and bring the
+  // flask forward enough to clear the back of the miniature night sky.
+  figure('nod_corker',-.011,.369,.381,.699,-.111)
+  logo('cuddle',0,1.805,.421,1.522,.482)
 }

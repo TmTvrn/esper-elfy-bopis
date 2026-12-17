@@ -3,13 +3,14 @@
 const ink='#271737',wine='#741547',ruby='#c92859',rose='#f4638e',peach='#ffb69b'
 const gold='#ffc461',brass='#b65c38',pearl='#fff3d5',lilac='#c195ff',iris='#653894'
 const blue='#30377b',pool='#126c80',aqua='#84f1db'
+const midnight='#152550',lagoon='#064960',foam='#c3ffea',opal='#efcafa'
 const {sin,cos,PI}=Math
 const dolls=[
   ['mira_shoal','MIRA',pool,aqua,.701,-.4],
   ['clover_dell','CLOVER',wine,peach,.695,-.1],
   ['bijou_elytra','BIJOU',iris,lilac,.688,-.34],
   ['kiki_voltage','KIKI',blue,gold,.711,.25],
-  ['lumi_velvet','LUMI',pool,peach,.644,0],
+  ['nacrelle','NACRELLE',pool,pearl,.682,-.222],
   ['nova_twinkle','NOVA',iris,gold,.673,-.48],
   ['truffle_dot','TRUFFLE',wine,aqua,.692,.07],
   ['senna_prick','SENNA',blue,lilac,.631,-.58],
@@ -44,17 +45,23 @@ function build({box,put,ball,logo,label,art,figure}){
       art('036-'+String(id).padStart(2,'0'),x,.462,z+.004,0,.385,.551)
       box(x,.071,1.455,.118,.042,.012,pearl)
     })
-    for(const x of [.26*s,.774*s]){
-      const c=x<0?aqua:rose
-      box(x,.464,1.127,.497,.586,.233,gold)
-      box(x,.461,1.252,.446,.54,.023,ink)
-      for(const u of [x-.103,x+.103]){
-        ball(u,.627,1.298,.073,pearl)
-        post(u,.548,1.299,.018,.104,.018,gold)
-        jewel(u,.403,1.303,.165,.245,c)
-      }
+    const x=.774*s
+    const c=x<0?aqua:rose
+    box(x,.464,1.127,.497,.586,.233,gold)
+    box(x,.461,1.252,.446,.54,.023,ink)
+    for(const u of [x-.103,x+.103]){
+      ball(u,.627,1.298,.073,pearl)
+      post(u,.548,1.299,.018,.104,.018,gold)
+      jewel(u,.403,1.303,.165,.245,c)
     }
   }
+
+  // A pocket version of the dancer fits between the earring trays.
+  box(0,.474,.979,.941,.594,.05,pool)
+  for(const s of [-1,1])box(s*.448,.473,1.154,.045,.592,.347,gold)
+  box(0,.225,1.16,.941,.108,.413,lagoon)
+  label('NACRE',0,.224,1.371,0,.734,.097,pool,pearl)
+  figure('nacre',0,.28,1.294,.437,.02)
 
   // Each dress has a different color lining. A matching charm closes
   // the scalloped tab, with the doll's name printed on the drawer below.
@@ -75,121 +82,140 @@ function build({box,put,ball,logo,label,art,figure}){
   })
   ledge(1.992,.129)
 
-  // Foldout vanity at left with petite bottles and a separate high niche
-  // for the rose geode. Its oval knobs echo the larger drawer pull.
-  for(const [i,id] of ['sillage','prism_heddle','dame_clast'].entries()){
-    const x=-2.772,y=2.002+i*.917,c=i===1?pool:iris
-    box(x,y+.439,.304,.899,.874,.266,c)
-    box(x,y+.046,.818,.943,.092,1.228,peach)
-    ball(x,y+.047,1.424,.094,gold)
-    for(const s of [-1,1]){
-      post(x+s*.426,y+.478,.514,.055,.803,.055,gold)
-      put('bead',x+s*.425,y+.824,.506,.112,.164,.112,pearl)
-    }
-    figure(id,x,y+.093,.968,[.709,.737,.759][i],[-.42,.15,.1][i])
-  }
-  box(-2.772,4.765,.805,.951,.091,1.231,peach)
-
-  // Enamel music box. The mirror behind the dancing horse is made of
-  // inset ovals and a loop of pearls with four-point glints in the glass.
-  const center=-1.191
-  box(center,3.451,.116,2.225,2.926,.024,ruby)
-  for(const [z,w,h,c] of [[.158,2.221,2.883,brass],[.202,2.154,2.768,gold],
-    [.246,1.979,2.562,iris],[.286,1.814,2.407,blue]]){
-    oval(center,3.526,z,w,h,.041,c)
-  }
-  for(let j=0;j<36;j++){
-    const a=j*PI/18
-    ball(center+1.033*sin(a),3.526+1.32*cos(a),.264,j%3?.077:.117,pearl)
-  }
-  for(const [u,y,k] of [[-.47,4.244,.264],[.643,3.42,.196],[-.683,3.843,.168],[.079,4.547,.177]]){
-    star(center+u,y,.341,k)
-  }
-  for(const [y,w,h,d,c] of [[2.051,2.184,.118,1.296,gold],[2.242,2.077,.264,1.245,ruby],
-    [2.409,2.184,.07,1.296,gold],[2.469,1.953,.05,1.216,pearl]]){
-    post(center,y,.798,w,h,d,c)
-  }
-  for(let i=-2;i<=2;i++){
-    const a=i*PI/6
-    jewel(center+1.02*sin(a),2.24,.809+.617*cos(a),.14,.205,i%2?aqua:lilac)
-  }
-  figure('tundra_belle',center,2.495,.855,1.969,-.04)
-
-  // Pearl stairs curve out into the aisle then back to the top landing.
-  // Every other step carries a larger gemstone doll. The front of each
-  // riser has a matching faceted jewel set into its fluted gold stem.
-  box(1.598,3.434,.128,3.322,2.884,.05,iris)
-  const steps=[
-    ['opaline',.651,-.14,rose],['nacre',.903,0,pearl],['blush',.924,-.26,rose],
-    ['rime',.91,-.1,aqua],['veil',.824,-.06,lilac],
-  ]
-  for(let i=0;i<=8;i++){
-    const x=.244+.321*i,y=2.11+.224*i
-    const regular=i%2===0,w=regular?.761:.344,d=regular?.798:.239
-    // The intermediate treads come forward around each doll's feet.
-    const v=.737+.26*sin(i*PI/8)+(regular?0:.347)
-    const base=y-2.101
-    if(i){
-      post(x,1.992+base*.5,v,.184,base,.184,brass)
-      post(x,2.051,v,.278,.115,.278,gold)
-      put('spire',x,y-.213,v,.295,.222,.222,gold,PI)
-    }
-    post(x,y-.077,v,w,.069,d,regular?ruby:peach)
-    post(x,y-.029,v,w+.011,.039,d+.014,gold)
-    post(x,y-.013,v,w-.059,.026,d-.049,pearl)
-    if(!regular)continue
-    const [id,size,a,c]=steps[i/2]
-    figure(id,x,y+.001,v,size,a)
-    if(i){
-      post(x,2.021+base*.5,v,.221,.249,.221,gold)
-      jewel(x,2.021+base*.5,v+.128,.245,.298,c)
+  // A scallop big enough to stand in. Each rib casts a gilt shadow,
+  // catches a band of a second colour, then turns to milk at the lip.
+  // The lower halves disappear into the dark enamel of the recess.
+  function fluting(x,y,z,rx,ry,n,step){
+    for(let i=-n;i<=n;i++){
+      const a=i*step, dx=rx*sin(a),dy=ry*cos(a)
+      const w=rx*step*1.42,h=Math.hypot(dx,dy)
+      const tilt=-Math.atan2(dx,dy)
+      const rib=(f,d,t,l,c)=>put('bead',x+dx*f,y+dy*f,z+d,w*t,h*l,.094,c,0,0,tilt)
+      const hue=[foam,opal,peach,lilac][Math.abs(i)%4]
+      rib(.62,0,1.06,.81,gold)
+      rib(.615,.043,.906,.774,hue)
+      rib(.755,.077,.622,.386,i%2?aqua:opal)
+      rib(.851,.104,.472,.244,pearl)
     }
   }
-
-  // A crescent pendant hangs from twin strands in the empty space above
-  // the first steps. Selene is the sister piece to the Afterlight lamp.
-  const moon=.673
-  for(const s of [-1,1])for(let i=0;i<10;i++){
-    const t=i/9
-    ball(moon+s*(.141+.638*t*t),4.781+.692*t,.47,.073,i%3?pearl:gold)
-  }
-  oval(moon,4.079,.287,1.487,1.521,.103,gold)
-  oval(moon+.079,4.142,.361,1.28,1.32,.055,ink)
-  star(moon+.364,4.438,.424,.17)
-  post(moon,3.447,.713,.809,.078,.786,gold)
-  figure('selene',moon,3.487,.763,1.164,.45)
-  for(const [x,y] of [[1.697,4.111],[2.36,4.746],[-2.757,5.035]]){
-    post(x,(y+5.607)*.5,.595,.019,5.607-y,.019,gold)
-    ball(x,y+.194,.596,.103,pearl)
-    jewel(x,y,.595,.247,.352,aqua)
+  // A pearl cabochon in a gilt socket. The high spot faces the windows.
+  function cabochon(x,y,z,d){
+    oval(x,y,z,d,d,.036,gold)
+    put('bead',x,y,z+.032,.84*d,.84*d,.46*d,opal)
+    ball(x-d*.081,y+d*.056,z+.032+d*.061,d*.64,pearl)
+    ball(x-d*.222,y+d*.178,z+.032+d*.334,d*.185,'#ffffff')
   }
 
-  // The open lid has a fan of gold-edged scallops and two miniature
-  // turrets. Each tower wears the matching drop from the earring trays.
-  for(let i=-3;i<=3;i++){
-    const x=i*.855,h=5.689-.087*i*i
-    for(const [depth,w,c] of [[.212,1.424,gold],[.264,1.343,i%2?ruby:wine]]){
-      const z=depth-.012*Math.abs(i)
-      oval(x,h,z,w,1.728-(depth-.212)*2,.081,c)
-      box(x,(4.718+h)/2,z,w,h-4.717,.072,c)
-    }
+  // Nacre stands between the two flights of the Jewel Stair. Her
+  // graduated necklace comes back as a second loop inside the shell.
+  box(0,3.475,.128,6.477,2.964,.047,midnight)
+  fluting(0,3.229,.22,1.467,1.883,10,.154)
+  for(const [z,w,h,c] of [[.353,2.113,2.918,gold],[.388,2.02,2.823,lagoon],[.421,1.767,2.604,midnight]]){
+    oval(0,3.416,z,w,h,.032,c)
   }
   for(const s of [-1,1]){
-    const x=s*3.154
-    post(x,3.619,.239,.205,3.252,.205,brass)
-    post(x,5.195,.239,.269,.123,.269,gold)
-    put('spire',x,5.512,.245,.274,.519,.274,lilac)
-    ball(x,5.816,.245,.112,pearl)
-    jewel(s*2.685,5.24,.722,.458,.731,rose)
+    for(let i=0;i<13;i++){
+      const a=(i+.5)*.174
+      ball(s*.954*sin(a),3.416+1.335*cos(a),.451,.048+.079*i/12,pearl)
+    }
+    for(let i=0;i<4;i++){
+      const x=s*(1.136+.073*i)
+      put('bead',x,2.694+.079*i,.531,.177,.978-.087*i,.138,i%2?foam:lilac,0,0,-s*.245)
+    }
+    star(s*.735,3.819,.471,.174)
+    star(s*.632,2.91,.471,.248)
+  }
+  for(const [y,w,h,d,c] of [[2.031,2.29,.078,1.28,gold],[2.21,2.227,.28,1.251,lagoon],
+    [2.369,2.292,.038,1.28,gold],[2.411,2.149,.046,1.246,foam]]){
+    post(0,y,.792,w,h,d,c)
+  }
+  for(const s of [-1,1])for(let i=0;i<4;i++){
+    const a=.517+.201*i
+    cabochon(s*1.104*sin(a),2.216,.793+.627*cos(a),.207-.032*i)
+  }
+  box(0,2.21,1.412,.875,.235,.075,gold)
+  label('NACRE',0,2.21,1.454,0,.836,.197,midnight,pearl)
+  figure('nacre',.096,2.435,.889,2.049,.02)
+
+  // Two rising flights offer six smaller dolls. Each intervening tread
+  // projects towards the viewer, clear of the long skirts either side.
+  const flights=[
+    [['opaline',.623,-.14,rose],['prism_heddle',.774,.15,aqua],['sillage',.704,-.42,lilac]],
+    [['blush',.866,-.26,rose],['rime',.845,-.1,aqua],['veil',.778,-.06,lilac]]
+  ]
+  for(const [side,row] of flights.entries()){
+    const s=side?1:-1
+    for(let i=0;i<3;i++){
+      const x=s*(1.531+.662*i)
+      oval(x,2.648+.248*i,.184,.717,.959,.047,i===2?pool:blue)
+    }
+    for(let i=0;i<=4;i++){
+      const x=s*(1.531+.331*i),y=2.127+.132*i,v=.831+.133*sin(i*PI/4)+(i%2?.349:0)
+      const w=i%2?.334:.726,d=i%2?.241:.763
+      const h=y-.109-1.992
+      post(x,1.992+h/2,v,.19,h,.19,brass)
+      if(i){
+        post(x,2.036,v,.286,.088,.286,gold)
+        put('spire',x,y-.19,v,.292,.176,.264,gold,PI)
+      }
+      post(x,y-.074,v,w,.07,d,ruby)
+      post(x,y-.028,v,w+.012,.036,d+.013,gold)
+      post(x,y-.012,v,w-.044,.024,d-.047,pearl)
+      if(i%2)continue
+      const [id,size,a,c]=row[i/2]
+      figure(id,x,y+.001,v,size,a)
+      if(i)jewel(x,1.992+h/2,v+.126,.212,.256,c)
+    }
+
+    // Two pendants hang from the lid. Nova's crescent holds three
+    // satellite moons. Blush stands inside a split rose quartz geode.
+    const x=s*2.254,moon=s<0
+    for(const k of [-1,1])for(let j=0;j<8;j++){
+      const t=j/7
+      ball(x+k*(.103+.432*t*t),4.822+.518*t,.492,.075,j%3?pearl:gold)
+    }
+    oval(x,4.084,.272,1.746,1.696,.128,gold)
+    if(moon){
+      oval(x+.118,4.157,.365,1.489,1.486,.073,blue)
+      for(const [u,y,d] of [[.485,4.49,.152],[.606,4.307,.106],[.671,4.125,.064]]){
+        ball(x+u,y,.471,d,pearl)
+        ball(x+u+.027,y+.018,.497,d*.794,blue)
+      }
+      star(x-.43,4.496,.456,.192)
+    }else{
+      oval(x,4.084,.368,1.627,1.586,.071,wine)
+      for(const k of [-1,1])for(let j=0;j<5;j++){
+        const a=k*(.603+j*.384)
+        put('gem',x+.654*sin(a),4.084+.64*cos(a),.463,.328,.583,.133,j%2?rose:lilac,0,0,-a)
+        put('gem',x+.649*sin(a),4.084+.63*cos(a),.517,.145,.368,.061,j%2?peach:opal,0,0,-a)
+      }
+      star(x-.386,4.456,.59,.197)
+      star(x+.486,4.025,.59,.164)
+    }
+    box(x,3.48,.445,.248,.096,.283,brass)
+    post(x,3.489,.761,1.023,.101,.921,gold)
+    post(x,3.553,.761,.962,.027,.859,moon?aqua:peach)
+    figure(moon?'nova_twinkle':'blush',x-.073*s,3.568,.808,1.006,moon?-.48:-.26)
+  }
+
+  // The raised lid repeats Nacre's scalloped headdress above the wordmark.
+  // Two turret earrings echo the handmade pairs on the counter below.
+  oval(0,5.584,.239,5.487,1.841,.113,brass)
+  oval(0,5.584,.315,5.341,1.726,.064,wine)
+  fluting(0,5.139,.466,3.211,2.072,10,.138)
+  cabochon(0,6.608,.743,.797)
+  for(const s of [-1,1]){
+    post(s*3.164,3.641,.27,.168,3.292,.168,brass)
+    post(s*3.164,5.322,.27,.244,.128,.244,gold)
+    put('spire',s*3.164,5.649,.27,.228,.532,.228,lilac)
+    ball(s*3.164,5.931,.27,.124,pearl)
+    jewel(s*2.735,5.384,.774,.483,.73,s<0?aqua:rose)
     for(let i=0;i<=10;i++){
       const a=i*PI/10
-      ball(s*2.685+.407*cos(a),5.247+.508*sin(a),.704,.087,pearl)
+      ball(s*2.735+.399*cos(a),5.391+.501*sin(a),.738,.086,pearl)
     }
-  }
-  jewel(0,6.59,.459,.514,.778,lilac)
-  for(const s of [-1,1]){
-    jewel(s*.836,6.379,.452,.379,.581,aqua)
-    star(s*1.56,6.04,.412,.326)
+    star(s*.748,6.578,.745,.371)
+    star(s*1.564,6.279,.745,.219)
   }
   logo('charms',0,5.571,1.199,4.818,1.458)
 }

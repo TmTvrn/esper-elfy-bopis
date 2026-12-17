@@ -2,6 +2,7 @@
 // matte paddles follow the same light as their stationary cradle.
 import { BoxGeometry, CylinderGeometry, Group, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry, TorusGeometry } from 'three'
 import { bake, part } from './wonder.js'
+import { pinwheel } from './paper-pinwheel.js'
 
 const tau=2*Math.PI
 function paddleWheel(group){
@@ -79,7 +80,7 @@ export function liftDeck(rider){
 export function addRotors(scene,accents,track){
   const moving=accents.filter(p=>p.rotor).map(({rotor,x,y,z,ry,radius,speed})=>{
     const group=new Group(),optic=rotor==='lens'
-    const draw={lens:kaleidoscope,paddle:paddleWheel,orrery}[rotor]
+    const draw={lens:kaleidoscope,paddle:paddleWheel,orrery,pinwheel}[rotor]
     draw(group)
     const material=optic?new MeshBasicMaterial({vertexColors:true}):new MeshLambertMaterial({vertexColors:true})
     const mesh=bake(group,material,true)
@@ -92,7 +93,7 @@ export function addRotors(scene,accents,track){
     g.boundingBox.min.x=g.boundingBox.min.y=-1.04
     g.boundingBox.max.x=g.boundingBox.max.y=1.04
     scene.add(mesh)
-    track(mesh)
+    track(mesh,rotor==='pinwheel'?16:undefined)
     return {mesh,speed}
   })
   return time=>{for(const {mesh,speed} of moving)mesh.rotation.z=time*speed}

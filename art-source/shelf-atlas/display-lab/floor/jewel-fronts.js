@@ -280,30 +280,43 @@ export function miniWorlds(kit){
       put('rod',0,1.575,.042,.497,.018,.304,peach)
       figure('loungelev',-.019,1.584,.075,.514,-.458)
     }else{
-      // A nursery rocker faces the wing chair. Each curved runner rests
-      // on its central shoe, with a gold handhold at the pony's neck.
+      // The nursery rocker inherits Loungelev's three mint rings and
+      // tufted seat (351). Its raised arm holds a nursery mobile of
+      // colored crystal leaves inspired by Opaline (722).
       for(const z of [-.036,.148]){
         box(0,1.554,z,.156,.034,.035,berry)
         for(const s of [-1,1]){
           strip(s*.074,1.554,s*.191,1.588,z,.033,.035,berry)
           strip(s*.191,1.588,s*.26,1.657,z,.033,.035,berry)
-          strip(s*.155,1.578,s*.09,1.788,z,.052,.056,cream)
           ball(s*.257,1.656,z,.047,gold)
         }
       }
-      oval(.011,1.789,.055,.36,.208,.25,cream)
-      oval(.189,1.756,.055,.107,.218,.108,red,.477)
-      oval(.028,1.876,.055,.2,.077,.28,teal)
-      oval(-.1,1.894,.055,.139,.327,.171,cream,.307)
-      for(let j=0;j<3;j++)ball(-.063+.021*j,1.997-.056*j,.06,.108,berry)
-      oval(-.168,1.992,.061,.233,.145,.195,cream,.407)
-      put('spire',-.151,2.071,.048,.079,.122,.061,berry,0,0,.27)
-      strip(-.211,1.922,-.257,2.013,.118,.018,.053,teal)
-      oval(-.244,1.952,.061,.087,.114,.153,rose,.428)
-      disk(-.177,2,.161,.019,.021,plum)
-      put('rod',-.127,1.924,.062,.032,.258,.032,bronze,pi/2)
-      ball(-.127,1.924,.195,.052,gold)
-      star(.166,2.001,-.131,.144)
+      box(0,1.559,.056,.089,.03,.224,bronze)
+      put('rod',0,1.634,.056,.114,.147,.118,teal)
+      for(let j=0;j<3;j++)put('rod',0,1.594+j*.044,.056,.182+.075*j,.026,.218+.024*j,mint)
+      box(0,1.721,.056,.386,.059,.277,bronze)
+      box(0,1.847,-.035,.347,.313,.062,berry)
+      for(const s of [-1,1]){
+        box(s*.16,1.854,-.034,.037,.324,.085,gold,0,0,-s*.1)
+        for(let j=0;j<2;j++){
+          box(s*.074,1.799+.075*j,.005,.14,.072,.072,red)
+          ball(s*.074,1.835,.041,.026,peach)
+        }
+        oval(s*.074,1.768,.101,.17,.092,.213,rose)
+        box(s*.169,1.8,.078,.059,.117,.194,berry)
+        box(s*.173,1.86,.079,.067,.034,.218,gold)
+        strip(s*.051,1.954,s*.116,1.965,.007,.018,.021,cream)
+        strip(0,2.019,s*.163,1.998,-.023,.029,.077,gold)
+      }
+      box(0,1.925,.011,.072,.021,.017,plum)
+      strip(.17,1.861,.216,1.944,.154,.044,.045,berry)
+      ball(.218,1.943,.154,.056,gold)
+      for(let j=-2;j<=2;j++){
+        const a=j*.433-.338
+        put('gem',.217+.088*Math.sin(a),1.946+.088*Math.cos(a),.149,
+          .048,.137,.044,[rose,gold,cream,mint,lilac][j+2],0,0,-a)
+      }
+      star(-.218,2.036,-.118,.133)
     }
   }
 }

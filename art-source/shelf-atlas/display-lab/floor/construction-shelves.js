@@ -1,3 +1,5 @@
+import {turn} from './wing.js'
+
 // 034 and 021. Turn the lower shelf into the strip of boxed sets under
 // the sample city. The two demonstrators come from separate toy lines.
 const ink='#101939',navy='#132b5c',stone='#627791',white='#fff5d9',gold='#ffb61f'
@@ -104,10 +106,10 @@ export function liftCrew(kit){
 }
 
 export function foldCity(kit){
-  const {box,put,ball,logo,figure}=kit
+  const {box,ball,logo,figure,rotor}=kit
   const {disk,bar}=counter(kit,jade,white,['021-01','021-02','021-03','021-04','021-08','021-20','021-06','021-19'])
-  // Folded rooftops climb to the left, with the lamp creature spanning
-  // the gap between two towers. Every block sits on the same open book.
+  // Folded rooftops climb to the left. Every block sits on the same
+  // open book, with a wind-powered tram at the start of the line.
   function tower(x,y,w,h,z,c,roof,steps){
     box(x,y+h/2,z,w,h,.196,c)
     box(x+w*.332,y+h/2,z+.105,w*.333,h,.019,roof)
@@ -131,13 +133,23 @@ export function foldCity(kit){
       bar(0,y,s*2.881,y+.126,.337,.04,c,.57)
   }
   // 021's off-centre skyline. A turquoise paper bridge crosses a river
-  // of bright pages, with one bent leaf making a little airport.
+  // of bright pages to the clock tower from the front of the bay.
   tower(-2.514,1,.586,1.24,.159,orange,red,5)
   tower(-1.916,.974,.507,1.419,.172,blue,aqua,6)
   tower(-1.371,.948,.488,.872,.17,red,gold,3)
   tower(-.901,.935,.41,.618,.17,orange,red,2)
   tower(1.659,.965,.525,.489,.176,berry,gold,2)
-  tower(2.246,.993,.547,.637,.168,blue,red,3)
+  const clock=2.246
+  tower(clock,.993,.547,.913,.168,blue,red,3)
+  // Cant the dial toward the aisle mouth so the time is readable
+  // past the sun and the arch of the neighbouring sports counter.
+  const face=turn(kit,clock,.457,-.611)
+  disk(clock,1.663,.355,.144,navy,.158)
+  face.disc(0,1.663,0,.381,.062,navy)
+  face.disc(0,1.663,.043,.324,.025,white)
+  face.line(0,1.663,.069,1.608,.067,.029,.023,navy)
+  face.line(0,1.663,.044,1.779,.067,.021,.023,navy)
+  face.disc(0,1.663,.084,.052,.019,red)
   for(const u of [-.55,.954]){
     box(u,1.166,.231,.077,.599,.251,red)
     for(const s of [-1,1])bar(u,1.438,u+s*.455,1.001,.381,.022,gold)
@@ -147,14 +159,37 @@ export function foldCity(kit){
     const u=-.753+.279*j
     box(u,.92,.417,.182,.048,.165,j%2?aqua:lake)
   }
-  box(-1.99,1.08,.474,1.231,.124,.292,blue)
-  figure('lampstalker',-2.022,1.142,.426,.46,.077)
+  // Creased windscreens, headlamps and two articulated carriages. The
+  // brass disks ride on the folded edge of the blue page.
+  box(-2.01,1.046,.474,1.442,.093,.292,navy)
+  box(-2.01,1.081,.624,1.442,.022,.017,aqua)
+  box(-2.01,1.169,.46,.271,.086,.147,navy)
+  for(const s of [-1,1]){
+    const x=-2.01+s*.309
+    for(const t of [-1,1]){
+      const u=x+t*.169
+      disk(u,1.146,.465,.107,ink,.235)
+      disk(u,1.146,.591,.071,gold)
+      box(u,1.282,.47,.102,.134,.181,navy)
+      box(u,1.304,.566,.071,.064,.019,mint)
+    }
+    box(x,1.208,.466,.538,.096,.231,red)
+    box(x,1.21,.583,.547,.025,.014,white)
+    box(x,1.293,.469,.286,.146,.186,gold)
+    for(const t of [-1,1])box(x+.064*t,1.298,.568,.099,.098,.02,navy)
+    box(x,1.354,.464,.476,.045,.221,white)
+    bar(x+s*.241,1.351,x+s*.311,1.211,.47,.042,gold,.217)
+    ball(x+s*.256,1.215,.59,.046,white)
+  }
+  // The stalk clears the buildings. A full turn clears the carriage
+  // roofs and the front edge of the shelf.
+  disk(-1.972,1.976,.356,.209,navy,.139)
+  rotor('pinwheel',-1.972,1.976,.428,.487,-.863)
   figure('scrivenfang',.055,1.044,.339,.646,-.21)
-  figure('vitreel',2.59,1.115,.426,.941,-.113)
-  disk(2.548,2.225,.11,.468,gold)
+  disk(2.548,2.35,.11,.339,gold)
   for(let i=0;i<8;i++){
     const a=PI*i/4
-    bar(2.548+.25*sin(a),2.225+.25*cos(a),2.548+.342*sin(a),2.225+.342*cos(a),.114,.021,gold)
+    bar(2.548+.187*sin(a),2.35+.187*cos(a),2.548+.268*sin(a),2.35+.268*cos(a),.114,.021,gold)
   }
   logo('fold',.563,2.231,.494,2.616,.915)
 }

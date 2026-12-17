@@ -29,6 +29,23 @@ test('the updated toy windows keep a local sample and the featured toys keep the
   }
 })
 
+test('the nursery rocker echoes the three mint rings of Loungelev and the crystal mobile',()=>{
+  const details=[],accents=[]
+  const bay=bays.find(b=>+b.id===7)
+  buildWindow({details,accents,fixture:()=>({fixture:{}})},bay)
+  const rings=[],leaves=[]
+  for(const build of details)build({put(type,x,y,z,w,h,d,tint){
+    const side=(x-bay.x)*Math.cos(bay.ry)-(z-bay.z)*Math.sin(bay.ry)
+    if(side<0)return
+    if(type==='rod'&&tint==='#7ce9cb')rings.push(w)
+    if(type==='gem'&&d>.035)leaves.push(tint)
+  }})
+  assert.equal(rings.length,3)
+  assert.ok(rings[0]<rings[1]&&rings[1]<rings[2])
+  assert.equal(new Set(leaves).size,5)
+  assert.deepEqual(accents.filter(a=>a.model).map(a=>a.model),['loungelev'])
+})
+
 test('each new window prop fills its mount without overhanging or hitting stock',()=>{
   for(const [id,,,,[u,y,v]] of examples){
     const bay=bays.find(b=>+b.id===id)

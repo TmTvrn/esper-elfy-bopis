@@ -137,10 +137,10 @@ export function videoGames(kit){
 // diorama inside the display. Both hang above the counter standees.
 export function handhelds(kit){
   for(const s of sides){
-    const sea=s>0,rim=sea?'#0ca4be':'#eb4e9d',shell=sea?'#67e3c4':'#edabed'
-    const face=sea?'#124693':'#6a379b',light=sea?ice:'#ffe7a7'
+    const buzz=s>0,rim=buzz?'#0ca4be':'#eb4e9d',shell=buzz?'#67e3c4':'#edabed'
+    const face=buzz?'#124693':'#6a379b',light=buzz?ice:'#ffe7a7'
     const x=s*2.552,z=-.085
-    const {put,box,disc,oval,figure}=turn(kit,x,z,-s*.527)
+    const {put,box,disc,oval,figure,line}=turn(kit,x,z,-s*.527)
     kit.box(2.779*s,2.589,z-.044,.472,.065,.073,ink)
     kit.box(2.937*s,2.526,z-.044,.154,.219,.142,rim)
     // A gold clip loop, in front of the short hook.
@@ -151,38 +151,49 @@ export function handhelds(kit){
     disc(0,2.044,-.017,.899,.147,rim)
     disc(0,2.044,.063,.858,.062,light)
     disc(0,2.044,.097,.827,.049,shell)
-    for(const j of sides){
-      if(sea){
-        oval(j*.267,2.358,.004,.188,.269,.112,rim,-j*.641)
-        oval(j*.267,2.358,.063,.127,.234,.065,shell,-j*.641)
-        oval(j*.396,1.917,.048,.156,.222,.116,gold,j*.406)
-      }else{
-        put('spire',j*.256,2.388,.013,.252,.291,.135,rim,0,0,-j*.328)
-        put('spire',j*.256,2.388,.083,.184,.183,.051,light,0,0,-j*.328)
-        oval(j*.225,1.702,.037,.204,.135,.177,rim,-j*.185)
+    if(buzz){
+      // Mold Buzzglow's zigzag electrodes into the clip itself.
+      for(const j of sides){
+        const path=[[.216,2.353],[.284,2.448],[.192,2.451],[.242,2.547]]
+        for(const [i,[x,y]] of path.slice(1).entries()){
+          const [u,v]=path[i]
+          line(u*j,v,x*j,y,.042,.078,.078,face)
+          line(u*j,v,x*j,y,.087,.046,.036,gold)
+        }
+        disc(j*.242,2.547,.091,.063,.043,cream)
+        box(j*.406,1.977,.037,.103,.146,.118,rim)
+        for(const k of sides)box(j*.463,1.977+k*.038,.036,.074,.036,.059,gold)
       }
+    }else{
+      // Follow Pipkin Wisp's single bent crest and faceted blue hands.
+      line(-.224,2.348,-.277,2.474,.042,.13,.105,rim)
+      line(-.277,2.474,-.187,2.501,.043,.093,.101,rim)
+      line(-.241,2.41,-.268,2.466,.104,.049,.029,light)
+      for(const j of sides)put('gem',j*.38,1.921,.055,.22,.161,.17,ice,0,0,-j*.337)
     }
     box(0,2.09,.132,.593,.471,.052,face)
     box(0,2.09,.162,.539,.43,.031,light)
     box(0,2.09,.183,.502,.401,.021,ink)
-    if(sea){
-      // Raised pixels on the aquarium screen. Each run uses one block.
-      const palette={r:rose,g:gold,w:cream,b:ice}
-      const fish=[
-        '..b....rr......',
-        '......rrrr...gg',
-        '....gggggg..ggg',
-        'b..ggwgggggrrrr',
-        '..ggg.ggrrrgrr.',
-        '..ggggggrrgggrr',
-        '...wwwwwwgg.ggg',
-        '....wwwwrr...gg',
-        '.......rr......'
+    if(buzz){
+      // Gallery 6. Two coiled tubes and a pink waveform on a dark
+      // screen. Each run of raised pixels uses one block.
+      const palette={r:'#ff3ca1',b:ice}
+      const sprite=[
+        '..bbbb...bbbb..',
+        '.b....b.b....b.',
+        '.b.bb.b.b.bb.b.',
+        '.b.b..b.b.b..b.',
+        '.b..bb..b..bb..',
+        '..bb.....bb....',
+        '...............',
+        '.r...r...r...r.',
+        '..r.r.r.r.r.r..',
+        '...r...r...r...'
       ]
-      for(const [row,pixels] of fish.entries()){
+      for(const [row,pixels] of sprite.entries()){
         for(const {index,[0]:run} of pixels.matchAll(/([a-z])\1*/g)){
           const n=run.length
-          box((index+n/2-7.5)*.031,2.09+(4-row)*.031,.211,n*.031,.031,.035,palette[run[0]])
+          box((index+n/2-7.5)*.031,2.09+(4.5-row)*.031,.211,n*.031,.031,.035,palette[run[0]])
         }
       }
     }else{

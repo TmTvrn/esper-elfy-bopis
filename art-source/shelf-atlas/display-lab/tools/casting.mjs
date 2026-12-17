@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { buildFloor } from '../floor/plan.js'
 import { tour } from '../floor/tour.js'
+import { inRoster, canInspect } from '../floor/pickable.js'
 import { levels } from '../floor/levels.js'
 
 const actors=new URL('../casting/roster.tsv',import.meta.url)
-const otherGame=new Set(['pincer','rotor','wizard','stepper','poles','mimic','die','bonk'])
 // Sites built before featureKit lack a display ID. Four permanent
 // attractions have fixed approach views.
 const attractions={orbitot:'plush',galaxy_stirrer:'starline',patchgrowl:'studio',scoreblaze:'synth'}
@@ -21,7 +21,7 @@ export function casting(){
   const {accents,extras}=buildFloor()
   const fixtures=new Map(extras.map(p=>[p.level+'/'+p.x+'/'+p.z,p]))
   for(const item of accents){
-    if(!item.model||otherGame.has(item.model))continue
+    if(!inRoster(item.model))continue
     const row=byId.get(item.model==='shardling'?'amethyst_crawler':item.model)
     if(!row)throw Error('Unknown character '+item.model)
     const fixture=fixtures.get(item.display)
@@ -36,10 +36,11 @@ export function casting(){
     const {name,level}=stop
     let visit=row.sites.find(s=>s.key===key)
     if(!visit){
-      visit={key,name,level,department:fixture?.id,count:0,max:0}
+      visit={key,name,level,department:fixture?.id,count:0,pickable:0,max:0}
       row.sites.push(visit)
     }
     visit.count++
+    if(canInspect(item))visit.pickable++
     visit.max=Math.max(visit.max,+item.size.toFixed(3))
   }
   return roster

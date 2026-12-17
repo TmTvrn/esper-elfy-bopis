@@ -12,8 +12,8 @@ function fittings({put,box}){
   return {disc,drum,oval,rail}
 }
 
-// 021 · Tide and thunder. The smiling sun from Sky Science (013) and
-// a train of bubbles bookend the Splashworks flume already on the cap.
+// 021 · Tide and thunder. The smiling sun from Sky Science (013)
+// sends a rainbow through the Prism Play viewer above the flume.
 export function discovery(kit){
   const {box,ball,figure}=kit
   const {drum,disc,oval,rail}=fittings(kit)
@@ -41,7 +41,17 @@ export function discovery(kit){
   }
   box(boat-.059,3.344,-.265,.119,.054,.026,copper)
   for(const s of sides)disc(boat+s*.097,2.836,-.17,.043,.021,ocean)
-  figure('thunderbell_3d',2.088,2.759,-.257,.521,-.45)
+  // A little tabletop version of Color Lab. Stock Still's two lenses
+  // study the rainbow between the cloud and the end of the waterway.
+  const scope=2.137
+  const spectrum=['#a576ff','#288fff',foam,gold,'#ff544d']
+  for(const [i,color] of spectrum.entries()){
+    const r=.272+.039*i
+    const point=j=>[scope+r*cos(j*PI/14),2.918+r*sin(j*PI/14)]
+    for(let j=0;j<14;j++)rail(...point(j),...point(j+1),-.489,.043,.043,color)
+    for(const s of sides)box(scope+s*r,2.819,-.489,.043,.21,.043,color)
+  }
+  figure('stock_still',scope,2.759,-.211,.535,-.347)
   // A single slender stem carries the bubbles from the submerged pump.
   rail(-1.848,2.72,-1.63,3.066,-.135,.021,.024,pool)
   for(const [x,y,d,c] of [[-1.797,2.753,.099,foam],[-1.723,2.899,.164,'#3dc6fb'],[-1.632,3.056,.114,foam]]){
@@ -58,8 +68,8 @@ export function discovery(kit){
     oval(x+u,y+v,-.081,d*1.48,d,.121,paper)
 }
 
-// 022 · Robot lift. The articulated yellow crane in 023 hands off a
-// parcel between the two machines on the original red truss bridge.
+// 022 · Robot lift. Quakewright and a little tracked hauler work the
+// same turquoise seam as the Bolt Crew crystal quarry endcap.
 export function rescue(kit){
   const {box,ball,figure}=kit
   const {drum,disc,rail}=fittings(kit)
@@ -73,8 +83,25 @@ export function rescue(kit){
     box(s*1.349,2.508,-.397,.087,.14,.101,steel)
     ball(s*1.349,2.604,-.397,.099,sky)
   }
-  figure('dome_mech',-.971,2.484,-.174,.664,.245)
-  figure('rivet_warden',.971,2.484,-.174,.535,-.35)
+  figure('quakewright_3d',-.971,2.484,-.174,.582,.245)
+  // The first crystal is on board, braced by the lugs of the tipper.
+  // The smaller tread is on the left so the bed can tilt to unload.
+  const cab=1.142,bed=.824
+  box(.967,2.616,-.168,.597,.124,.316,steel)
+  for(const [x,d] of [[.752,.188],[.952,.202],[1.171,.238]]){
+    disc(x,2.484+d/2,-.168,d,.352,ink)
+    disc(x,2.484+d/2,.019,d*.714,.03,yellow)
+    disc(x,2.484+d/2,.047,d*.376,.031,steel)
+  }
+  box(cab,2.804,-.172,.239,.24,.272,rust)
+  box(cab,2.827,-.031,.191,.146,.028,ink)
+  box(cab-.031,2.839,-.012,.113,.096,.017,sky)
+  box(cab,2.939,-.162,.27,.041,.292,yellow)
+  ball(cab+.042,2.988,-.184,.079,paper)
+  box(bed,2.708,-.148,.349,.081,.298,yellow)
+  for(const s of sides)rail(bed+s*.141,2.7,bed+s*.188,2.844,.009,.054,.051,yellow)
+  for(let j=-1;j<=1;j++)box(bed+j*.088,2.707,.017,.04,.068,.019,ink,0,0,.48)
+  kit.put('gem',bed,2.856,-.162,.235,.294,.224,sky,0,0,.16)
   const x=-.421,z=-.131
   drum(x,2.485,z,.31,.094,.312,yellow)
   box(x,2.708,z,.191,.408,.143,steel)
@@ -87,10 +114,9 @@ export function rescue(kit){
     disc(u,v,-.015,.105,.037,yellow)
     disc(u,v,.011,.047,.027,paper)
   }
-  // The blue parcel is suspended just off the deck between plated jaws.
+  // The second crystal is suspended just off the deck between plated jaws.
   box(.287,2.887,z,.036,.224,.041,steel)
-  box(.287,2.633,z,.224,.189,.204,sky)
-  box(.287,2.633,-.023,.061,.194,.018,paper)
+  kit.put('gem',.287,2.636,z,.242,.271,.232,sky,0,0,-.127)
   for(const s of sides){
     rail(.287,2.799,.287+s*.146,2.707,-.006,.043,.062,yellow)
     rail(.287+s*.146,2.707,.287+s*.109,2.608,-.005,.05,.065,steel)

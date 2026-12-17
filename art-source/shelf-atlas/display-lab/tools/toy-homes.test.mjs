@@ -34,7 +34,11 @@ test('a shared department cannot hide a second game, and a missing code does not
   assert.equal(use('patchgrowl','studio').family,'same line')
   assert.equal(use('crinkleton','prize-acts').family,'same line')
   assert.equal(use('gauge_boiler','front29').role,'preview')
-  assert.equal(use('gauge_boiler','front13').role,'borrowed window')
+  assert.equal(use('gauge_boiler','front13'),undefined)
+  for(const [id,stop] of [['stock_still','front21'],['ash_cartographer_3d','front13'],['scrivenfang','front14'],['quakewright_3d','front22']]){
+    assert.equal(use(id,stop).role,'preview',id)
+  }
+  assert.equal(use('nacrelle','charms').family,'same line')
   assert.deepEqual(byId.get('mab_milktooth').local,['cabinet ×2'])
   assert.equal(byId.get('mab_milktooth').secondary.length,0)
 })
@@ -96,4 +100,15 @@ test('both controller samples now preview Signal Club, leaving the high scores a
   const log=execFileSync(process.execPath,[script,'--props'],{encoding:'utf8'})
   assert.doesNotMatch(log,/front9|Hold for recasting.*front9/)
   if(!proposals.length)assert.doesNotMatch(log,/Pending prop studies/)
+})
+
+test('a moving crane load cannot replace the last inspectable figure on a shelf',()=>{
+  const whole=toyHomes(rows)
+  assert.deepEqual(whole.stopsWithoutPickable,[])
+  assert.equal(use('hazard_ogre','lift').pickable,0)
+  const onlyLoad=rows.filter(row=>row.id==='hazard_ogre')
+  assert.deepEqual(toyHomes(onlyLoad).stopsWithoutPickable,['lift'])
+  for(const row of rows)for(const site of row.sites){
+    assert.ok(Number.isInteger(site.pickable) && site.pickable>=0 && site.pickable<=site.count,row.id)
+  }
 })

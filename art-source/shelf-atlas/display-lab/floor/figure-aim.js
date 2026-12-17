@@ -2,7 +2,7 @@ import {Box3, DoubleSide, Matrix4, Ray, Vector3} from 'three'
 import {STEP} from './levels.js'
 import {shelfScreens} from './visibility.js'
 
-const bullies=new Set(['pincer','rotor','wizard','stepper','poles','mimic','die','bonk'])
+import {canInspect} from './pickable.js'
 // Wide wall shots can put the full-size model just behind a shelf lip.
 const reach=8.25, shelfReach=6.35, tolerance=Math.tan(.8*Math.PI/180)
 const cell=x=>Math.floor(x/3)
@@ -38,7 +38,7 @@ export function createAim(extras=[]){
     placements.forEach((placement,i)=>{
       // A transparent shell and its interior use the same model ID.
       const id=placement.model||model?.replace(/_shell$/,'')
-      if(!id||placement.motion||placement.logo||bullies.has(id))return
+      if(!canInspect(placement,id))return
       const matrix=new Matrix4()
       mesh.getMatrixAt(i,matrix)
       matrix.premultiply(mesh.matrixWorld)

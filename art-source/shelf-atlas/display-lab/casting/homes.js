@@ -23,7 +23,7 @@ function site(row,id){
   text.append(make('strong',title),make('small',[floors[row.level],count,row.role].filter(Boolean).join(' · ')))
   const walk=new URLSearchParams({visit:row.key,toy:id})
   group.append(badge,text)
-  if(row.role!=='moving load')group.append(link('Inspect','../floor/?'+walk))
+  if(row.pickable>0)group.append(link('Inspect','../floor/?'+walk))
   group.append(link('Cart view','../floor/?shot='+encodeURIComponent(row.key)+'&eye=cart'))
   return group
 }

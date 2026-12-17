@@ -7,8 +7,8 @@ const blue='#1755a6',ice='#a2f7ff',aqua='#1dd4dc',rose='#ff64a4'
 
 const teal='#046872',mint='#73edd4',vermilion='#f34831',lemon='#ffdd4c',orange='#ff8126'
 
-// 13 • Lift Crew. A model rescue helicopter lowering a clockwork porter
-// and a little six-wheel pump truck with a brass pressure gauge on top.
+// 13 • Two emergency kits. Lift Crew drops a life ring from the air.
+// Sky Forge sends the Ash Cartographer overland to survey the fire.
 export function modelKits(kit){
   const dark='#10254e',tire='#121329'
   for(const side of [-1,1]){
@@ -24,12 +24,12 @@ export function modelKits(kit){
         box(s*(.298+.08*i),1.672,.201,.04,.117,.018,lemon,0,0,-s*.507)
       }
     }
-    logo('lift',0,1.677,.222,.505,.172)
+    logo(pilot?'lift':'forge',0,1.677,.222,.505,.172)
     if(pilot){
       // Dark indigo display arm behind the aircraft. The sling hangs
-      // between the two landing skids, clear of the wind-up key.
-      box(.093,2.07,-.153,.072,.653,.064,dark)
-      box(.093,2.401,-.079,.136,.071,.209,dark)
+      // between the two landing skids, clear of the striped ring.
+      box(-.055,2.07,-.153,.052,.653,.064,dark)
+      box(-.055,2.401,-.079,.136,.071,.209,dark)
       const axle=.091
       bead(axle,2.414,.007,.626,.316,.31,scarlet)
       bead(.239,2.431,.036,.329,.249,.299,ice)
@@ -56,7 +56,18 @@ export function modelKits(kit){
       box(axle,2.254,.043,.496,.029,.048,navy)
       box(axle,1.807,.018,.531,.048,.329,gold)
       box(axle,1.825,.022,.484,.021,.289,navy)
-      figure('windup_envoy',axle,1.835,.027,.388,-.121)
+      // Four bands of canvas wrap the float. Leave the center open so
+      // a visitor can see through it even at the height of the cart.
+      const ring=(i,r)=>[axle+r*sin(i*PI/8),2.023+r*cos(i*PI/8)]
+      for(let i=0;i<16;i++){
+        const a=i*PI/8
+        const c=i%4===0?ivory:i%4===1?orange:vermilion
+        box(...ring(i,.135),.068,.072,.081,i%4===0?.107:.094,c,0,0,-a)
+      }
+      for(const s of [-1,1]){
+        line(axle+s*.164,1.837,axle+s*.074,1.901,.023,.029,.167,aqua)
+        line(axle+s*.176,1.836,axle+s*.142,1.842,.112,.026,.029,lemon)
+      }
       ball(.334,2.37,.123,.053,lemon)
     }else{
       for(const j of [-1,0,1]){
@@ -82,7 +93,14 @@ export function modelKits(kit){
         for(let i=0;i<3;i++)box(x,2.081+.044*i,.164,.227,.023,.024,i===1?ivory:mint)
       }
       box(.139,2.219,.016,.634,.047,.323,lemon)
-      figure('gauge_boiler',.145,2.242,.044,.426,.211)
+      figure('ash_cartographer_3d',.185,2.242,.025,.447,.211)
+      // Brass sight on a folding tripod. The pale lens looks over the
+      // cab so it reads separately from the surveyor's orange coat.
+      for(const s of [-1,1])line(-.124,2.401,-.124+s*.059,2.247,.112,.018,.022,ivory)
+      line(-.194,2.431,-.069,2.399,.122,.069,.072,brass)
+      disc(-.173,2.426,.167,.103,.055,gold)
+      disc(-.173,2.426,.204,.071,.03,teal)
+      ball(-.183,2.441,.221,.027,ice)
       box(-.474,2.009,.032,.071,.063,.254,ivory)
       ball(-.465,2.072,.149,.068,lemon)
       put('rod',.469,2.134,.017,.049,.235,.048,brass)
@@ -136,7 +154,7 @@ export function buildingSets(kit){
     bead(0,2.655,.018,.081,.09,.081,trim)
     if(left){
       pad(0,2.293,.036,.024,.096,.024,brass)
-      figure('papier',0,1.883,.026,.403,-.325)
+      figure('scrivenfang',0,1.87,.034,.387,-.141)
     }else{
       // A folded paper bob on a ribbon, just past the bottom of its swing.
       const x=.048,y=2.035

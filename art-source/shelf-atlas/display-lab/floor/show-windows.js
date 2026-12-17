@@ -30,7 +30,7 @@ export const windows=[
   [10,'Spellbound • Living bookends',75,videoGames],
   [11,'Pocket Pixels • Charm pets',60,handhelds],
   [12,'Twin Tabletop Games',70,electronics],
-  [13,'Lift Crew • Airlift kits',34,modelKits],
+  [13,'Lift Crew & Sky Forge • Airlift kits',34,modelKits],
   [14,'Fold City • Clock towers',21,buildingSets],
   [15,'Ink Parade • Paint palettes',22,crafts],
   [16,'Sky & Water • Science bench',13,skyAndWater],
