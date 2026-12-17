@@ -8,17 +8,15 @@ const pink='#ff237c',white='#fff9e9',ice='#9befff',plum='#572479',paper='#ffffff
 const boxes=[
   ['maul_granite','GRANITE',.54,.16],
   ['lode_bristle','BRISTLE',.54,.56],
-  ['deepvein_kol','KOL',.523,-.34],
   ['kuro_one_stroke','KURO',.559,-.44],
   ['cinder_voe','VOE',.545,.48],
   ['hoarfrost_pane','PANE',.51,-.094],
   ['hollow_dray','DRAY',.555,-.48],
 ]
 const cards=[
-  ['knotwright_belay','BELAY',.662,.12],
-  ['plumb_deepwell','DEEPWELL',.635,.12],
-  ['frizz_carder','FRIZZ CARDER',.636,-.316],
-  ['gloamstitch','GLOAMSTITCH',.654,.23],
+  ['knotwright_belay','BELAY',.662,.12,0,0,ice],
+  ['frizz_carder','FRIZZ CARDER',.636,-.316,0,1,pink],
+  ['gloamstitch','GLOAMSTITCH',.654,.23,1,1,white],
 ]
 
 function build({put,box,figure,art,logo,label}){
@@ -47,7 +45,7 @@ function build({put,box,figure,art,logo,label}){
     box(s*2.402,2.248,1.229,.055,4.383,.016,saffron)
   }
 
-  // Flat refill kits below seven open boxes, each with its own nameplate.
+  // Flat refill kits below six open boxes, each with its own nameplate.
   shelf(.166,.166,pink)
   for(let i=0;i<10;i++){
     const x=(i-4.5)*.464,v=i%3===2?1.279:1.349
@@ -57,50 +55,100 @@ function build({put,box,figure,art,logo,label}){
   }
   shelf(.742,.12,saffron)
   boxes.forEach(([model,title,size,angle],i)=>{
-    const x=(i-3)*.665,edge=i%2?saffron:pink
-    const sky=i===4?'#9470dd':i%2?blue:plum
-    box(x,1.135,.71,.644,.778,.063,cobalt)
-    box(x,1.129,.748,.58,.676,.019,sky)
+    const x=(i-2.5)*.774,edge=i%2?saffron:pink
+    const sky=model==='cinder_voe'?'#9470dd':i%2?blue:plum
+    box(x,1.135,.71,.749,.778,.063,cobalt)
+    box(x,1.129,.748,.674,.676,.019,sky)
     // The track wraps behind the lineup as a single rising stripe.
-    box(x,1.013+i*.051,.769,.572,.076,.017,i%2?ice:'#df81c3',0,0,.091)
-    box(x,.802,1.037,.644,.114,.685,ink)
+    box(x,1.013+i*.059,.769,.665,.076,.017,i%2?ice:'#df81c3',0,0,.091)
+    box(x,.802,1.037,.749,.114,.685,ink)
+    // Shallow side folds keep both end figures visible from a cart
+    // close to the middle of the run, especially Dray's trailing foot.
     for(const s of [-1,1]){
-      box(x+s*.305,1.133,1.031,.036,.764,.682,cobalt)
-      box(x+s*.306,1.133,1.381,.032,.75,.021,edge)
+      box(x+s*.356,1.133,.875,.036,.764,.365,cobalt)
+      box(x+s*.357,1.133,1.065,.032,.75,.021,edge)
     }
-    box(x,1.483,1.041,.644,.091,.69,ink)
-    logo('relay',x+.053,1.478,1.393,.427,.136)
-    tag('0'+(i+1),x-.228,1.48,1.399,.117,.104,saffron,ink)
-    tag(title,x,.802,1.386,.548,.114,ink,paper)
-    // Bring the outside cartons forward on the shelf. The long tongs
-    // need the full depth of their tray and sit farther to the right.
-    const dx=i===6?.075:x*.021
-    figure(model,x+dx,.86,i===6?1.058:1.145,size,angle)
+    box(x,1.483,1.041,.749,.091,.69,ink)
+    logo('relay',x+.06,1.478,1.393,.489,.136)
+    tag('0'+(i+1),x-.272,1.48,1.399,.126,.104,saffron,ink)
+    tag(title,x,.802,1.386,.636,.114,ink,paper)
+    // A baton sits upright in its own clip on the outside of each tray.
+    // Dray's tongs need the full depth, well behind the nameplate.
+    const side=Math.sign(x),u=x+side*.287
+    box(u,1.143,1.258,.084,.597,.051,ink)
+    baton(u,1.136,1.319,.354,0)
+    for(const s of [-1,1])box(u,1.136+s*.06,1.31,.091,.022,.103,edge)
+    const offset=model==='hollow_dray'?.036:model==='maul_granite'?-.024:-side*.052
+    figure(model,x+offset,.86,model==='hollow_dray'?1.058:1.145,size,angle)
   })
   shelf(1.71,.171,white)
   tag('LODE  BRISTLE',-1,1.602,1.456,1.79,.119,ink,saffron)
   tag('TOOL  TEAM',1.364,1.602,1.456,1.297,.119,ink,ice)
 
-  // Four hang cards. The pink baton rides in a side pocket on each one.
+  // Three hang cards. The pink baton rides in a side pocket on each one.
   // Pegs run from the wall through the oval slots above the figures.
-  const edge=[ice,saffron,pink,white]
-  cards.forEach(([model,title,size,angle],i)=>{
-    const x=.91+.954*(i%2),y=1.765+.986*Math.floor(i/2)
-    const c=edge[i],u=x+.35,peg=x+.264
+  cards.forEach(([model,title,size,angle,col,row,c],i)=>{
+    const x=.91+.954*col,y=1.765+.986*row
+    const u=x+.35,peg=x+.264
     box(x,y+.421,.644,.913,.843,.054,c)
-    box(x,y+.443,.676,.848,.742,.014,i%2?cobalt:ink)
+    box(x,y+.443,.676,.848,.742,.014,col?cobalt:ink)
     box(peg,y+.856,.644,.341,.149,.054,c)
     box(peg,y+.877,.683,.163,.043,.024,ink)
     put('rod',peg,y+.877,.466,.029,.706,.029,white,Math.PI/2)
     box(peg,y+.894,.815,.029,.061,.029,white)
     box(x,y+.059,.938,.909,.116,.575,c)
-    tag(String(i+8).padStart(2,'0'),x-.369,y+.059,1.234,.132,.117,saffron,ink)
+    tag(String(boxes.length+i+1).padStart(2,'0'),x-.369,y+.059,1.234,.132,.117,saffron,ink)
     tag(title,x+.063,y+.059,1.234,.734,.117,ink,paper)
-    figure(model,x-.086,y+.118,.96,size,angle)
+    // The upper shelf sits above the viewer. Bring its pair forward
+    // and continue the racing stripes on the exposed underside.
+    if(row)for(let j=0;j<3;j++){
+      box(x-.158+j*.164,y-.002,.934,.084,.011,.355,[blue,saffron,ink][j],0,-.376)
+    }
+    figure(model,x-.086,y+.118,row?1.028:.96,size,angle)
     box(u,y+.449,.723,.125,.491,.078,blue)
     baton(u,y+.449,.805,.398,0)
     for(const s of [-1,1])box(u,y+.451+s*.087,.799,.12,.026,.113,white)
   })
+
+  // Bristle's red and blue poles form the winner's cup under the
+  // last card. The handoff baton lies across its silver pole shoes.
+  const cup=1.864
+  for(const s of [-1,1])box(cup+s*.307,2.222,.27,.043,.819,.307,cobalt)
+  box(cup,2.222,.448,.898,.973,.057,saffron)
+  box(cup,2.222,.487,.846,.923,.036,ink)
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6
+    put('gem',cup+.221*Math.cos(a),2.268+.221*Math.sin(a),.523,.384,.119,.031,i%2?cobalt:plum,0,0,a)
+  }
+  // Stepped enamel base, gilded stem and split magnetic bow.
+  for(const [y,w,h,d,c] of [[1.749,.847,.078,.568,saffron],[1.846,.791,.123,.527,cobalt],
+    [1.924,.719,.034,.482,ice],[1.975,.27,.068,.25,saffron],[2.024,.389,.031,.301,white]]){
+    put('rod',cup,y,.934,w,h,d,c)
+  }
+  tag('POLAR  CUP',cup,1.845,1.217,.631,.111,ink,saffron)
+  const radius=.239,step=Math.PI/10
+  for(const s of [-1,1]){
+    const tint=s<0?'#fa2754':blue
+    for(let i=0;i<5;i++){
+      const a=(i+.5)*step
+      const x=cup+s*radius*Math.sin(a),y=2.288-radius*Math.cos(a)
+      box(x,y,.952,.097,.119,.131,tint,0,0,s*a)
+      box(x,y,1.021,.081,.022,.012,s<0?'#ffae71':ice,0,0,s*a)
+    }
+    const x=cup+s*radius
+    box(x,2.36,.952,.119,.158,.131,tint)
+    box(x,2.42,.952,.13,.036,.141,saffron)
+    box(x,2.467,.952,.119,.058,.131,white)
+    box(x,2.354,1.022,.062,.017,.013,white)
+    if(s<0)box(x,2.354,1.022,.017,.062,.013,white)
+  }
+  // The star medal hangs from two fine ribbons around the baton.
+  for(const s of [-1,1])box(cup+s*.064,2.457,.937,.033,.208,.028,saffron,0,0,-s*.392)
+  disk(cup,2.279,.94,.256,.042,saffron)
+  disk(cup,2.279,.966,.218,.015,ink)
+  put('gem',cup,2.279,.993,.082,.193,.046,ice)
+  put('gem',cup,2.279,.995,.169,.063,.047,white)
+  baton(cup,2.562,.952,.708,Math.PI/2)
 
   // Oversized comic panel. Two rings frame the crest and the white-edged
   // lightning travels behind the toy from the low left up to the handoff.
