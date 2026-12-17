@@ -159,3 +159,19 @@ test('the boatyard and other new rooms preserve every existing display link',asy
   assert.ok(tour.some(s=>s.key==='tide'&&s.name.includes('Bubbleform')))
   for(const s of tour)assert.ok(!Object.hasOwn(featureStops,s.key),'Duplicate visit key '+s.key)
 })
+
+test('all 18 upper sail panels terminate on a single, finite masthead',()=>{
+  const {racer}=pondSample({bus:{emit(){}},reduced:false})
+  const cloth=racer.getObjectByName('Violet spinnaker').geometry
+  const {position,normal}=cloth.attributes
+  const indices=[...cloth.index.array]
+  assert.equal(indices.length,3*18*31)
+  for(let i=0;i<indices.length;i+=3){
+    const triangle=indices.slice(i,i+3)
+    assert.ok(triangle.every(k=>k>=0&&k<position.count))
+    assert.equal(new Set(triangle).size,3)
+  }
+  assert.equal(indices.filter(k=>k===position.count-1).length,18)
+  assert.ok(normal.array.every(Number.isFinite))
+  assert.ok(position.array.every(Number.isFinite))
+})

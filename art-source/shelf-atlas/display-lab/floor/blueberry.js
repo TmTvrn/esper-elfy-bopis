@@ -55,7 +55,8 @@ function sail(){
     const sheen=.15+.61*Math.exp(-((a-.24-.26*b)**2)/.018)
     light.push(.19+.32*b+sheen*.47,.058+.146*b+sheen*.44,.66+.19*b+sheen*.29)
     if(i<cols&&j<rows){
-      index.push(n,n+1,n+cols+1)
+      // The entire last row fans out from one shared vertex.
+      index.push(n,n+1,j===rows-1?rows*(cols+1):n+cols+1)
       if(j<rows-1)index.push(n+1,n+cols+2,n+cols+1)
     }
   }
