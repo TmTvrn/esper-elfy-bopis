@@ -6,6 +6,7 @@ import {
 } from 'three'
 import {bake,part,strut} from './wonder.js'
 import {terrainSite} from './terrain-feature.js'
+import {terrainPlay} from './terrain-play.js'
 
 const {PI,sin,cos,abs,min,max,sign}=Math
 const ink=0x142344,navy=0x203869,blue=0x106b9c,sky=0x39b1cb,ice=0x75f2eb
@@ -119,9 +120,9 @@ function campsite(g){
   }
   dot(g,coral,x,1.687,1.049,.049,.025)
   dot(g,cream,x,1.687,1.071,.024,.023)
-  for(const [r,h,z,c] of [[.115,.288,1.08,navy],[.092,.034,1.227,teal],[.069,.021,1.255,gold],[.043,.02,1.274,blue]]){
-    dot(g,c,x,1.109,z,r,h)
-  }
+}
+
+function canteen(g){
   for(const [h,r,c] of [[1.113,.087,teal],[1.209,.049,gold],[1.249,.063,navy]]){
     const height=c===teal?.178:.038
     part(g,drum,c,-1.633,h,1.162,r,height,r)
@@ -147,11 +148,14 @@ function grove(g){
     bead(plant,gold,0,.061,.084,.066,.089,.064)
     bead(plant,cream,-.017,.082,.136,.023,.032,.019)
   }
+}
+
+function wall(g){
+  const x=1.286
   for(let k=0;k<6;k++){
     const xx=x+.129*(k-2.5)
     block(g,stone,xx,1.09,1.166-.022*abs(k-2.5),.124,.134,.084)
     block(g,oat,xx,1.16,1.166-.022*abs(k-2.5),.12,.024,.097)
-    if(k>0&&k<5)bead(g,lemon,xx,1.131,1.212-.022*abs(k-2.5),.029,.021,.011)
   }
 }
 
@@ -213,7 +217,8 @@ function flag(g,s){
   for(const y of [.021,.165])part(g,drum,gold,0,y,0,.036,.028,.036)
 }
 
-export default function motion({scene,track,player,reduced}){
+export default function motion(ctx){
+  const {scene,track,player,reduced}=ctx
   const group=new Group(),paint=new MeshPhongMaterial({vertexColors:true,shininess:12})
   group.name='Archways • The fork in the trail'
   group.position.set(terrainSite.x,terrainSite.y,0)
@@ -224,17 +229,23 @@ export default function motion({scene,track,player,reduced}){
     group.add(batch)
     return batch
   }
-  cast(g=>{lid(g);terrain(g);gateway(g);campsite(g);grove(g)})
+  cast(g=>{lid(g);terrain(g);gateway(g);canteen(g);wall(g)})
+  const tent=cast(campsite),bowl=cast(grove)
+  tent.name='ZipZap • pocket tent'
+  bowl.name='Lantern Terrace • loop bowl'
+  const play=terrainPlay(group,tent,bowl,ctx)
   const rover=cast(scout),signals=[-1,1].map(s=>cast(g=>flag(g,s)))
+  rover.name='Archways • orange scout'
   const p=new Vector3(),dir=new Vector3()
   let last=0,travel=0
   function update(t){
     const dt=min(.1,max(0,t-last))
     last=t
+    const trip=play(t)
     if(!group.visible)return
     const dx=player.x-terrainSite.x
     const nearby=abs(player.y-terrainSite.y)<.4 && abs(dx)<2.86 && player.z<5.57
-    const target=nearby?max(-1,min(1,dx/1.14)):reduced?0:sin(t*.775)*1.14
+    const target=trip?(travel>.338?1:-1):nearby?max(-1,min(1,dx/1.14)):reduced?0:sin(t*.775)*1.14
     const delta=max(-1,min(1,target))-travel
     travel+=reduced?delta:sign(delta)*min(abs(delta),dt*.876)
     const u=.288+.712*abs(travel)

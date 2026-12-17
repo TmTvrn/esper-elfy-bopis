@@ -89,6 +89,48 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Move all six cushions on the play mat, then take a claim card from the rack.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pogoform.webp)
 
+## Walk under the moon vine
+
+[Visit Lunar Vine](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lunarvine). Turn the gold wheel on the short pillar. Watch the trailing vine climb above the aisle. Take a trellis kit from the base, then walk under the arch toward Seed Games.
+
+![Turn the wheel to unfurl a canopy of hanging lights above the path to Seed Games.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lunarvine.webp)
+
+## Try the lamps and peek under a cushion
+
+[Visit Pillow Forts](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pillowforts). Unzip the picnic, hug the pillow and find the face behind Snugbug’s cushion. Pull the star on Peppermoon. The two BlobLights have independent controls. [Look from the cart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pillowforts-cart.webp) for the packs on the lower shelf.
+
+![Five samples share a wall with the six-piece sofa and four Cozy Construct boxes.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pillowforts.webp)
+
+## Build a raceway under the Marble Guild
+
+[Visit Soft courses](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=softcourse). Pull back the jelly track. Flip the violet stepping stone and try the marble run. The open samples sit beside the packages, so another visitor can keep playing after the last box sells.
+
+![Peel the track, match the stepping stones and roll a ball down the foam channel.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/softcourse.webp)
+
+## Choose a path at Archways
+
+[Visit Archways](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=terrain). Move sideways to steer the little orange scout. Try the tent and quilt, turn the trail tiles, unload the cart and light the lanterns. All four kits are stocked under their own half of the trail.
+
+![Guide the scout into camp or the grove, unfold the tent and plant the lantern terrace.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/terrain.webp)
+
+## Make camp at Field Club
+
+[Visit Field Club](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=fieldclub). Press E on the shelter. Twist the mug to join the orange trail, then try to pass the spoon to the three-eyed cook. Slide an orange route into the beacon once all three symbols line up.
+
+![Unfold the amber shelter, twist the nesting mug and catch a falling jar with a three-eyed camp cook.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/fieldclub.webp)
+
+## Find a crystal creature by lamplight
+
+[Visit Trail Map](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=trailmap). Draw the blue river zipper down the orange pack. Take the field guide out, open the map and follow the trail to Vitreel. Slide the field card under the lamp to find its luminous tracks.
+
+![Unzip the river on the daypack and follow the blue shards in the Vitreel guide.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/trailmap.webp)
+
+## Bank a board at Orbit League
+
+[Visit Glide Bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay). Use the gold tickets to lean the Arc Forge, snap on the two Gloss Garage shells or lift the Zoomkin. Find the matching carton beside each sample. The tallest boxes at the ends are from the original Orbit League collection.
+
+![Tilt the board, clip the guards around both ends and lift the scooter off the ground.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/glidebay.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

@@ -1,3 +1,9 @@
+import trailmap from './trailmap-feature.js'
+import glidebay from './glidebay-feature.js'
+import fieldclub from './fieldclub-feature.js'
+import softcourse from './softcourse-feature.js'
+import pillowforts from './pillowforts-feature.js'
+import lunarvine from './lunarvine-feature.js'
 import atomizers from './atomizers-feature.js'
 import pogoform from './pogoform-feature.js'
 import stillgrove from './stillgrove-feature.js'
@@ -38,7 +44,7 @@ import terrain from './terrain-feature.js'
 
 // Art, geometry and camera share a key. This file is also used in Node
 // to serve the list of prints and to reconstruct the walkable plan.
-export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,sproutlab,gardenbench,seedgames,stillgrove,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,pour,foodline,orbitloom,terrain}
+export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,softcourse,glidebay,pour,foodline,fieldclub,trailmap,orbitloom,terrain}
 export const featureStops=Object.fromEntries(Object.entries(features)
   .filter(([,item])=>item.stop).map(([key,item])=>[key,item.stop]))
 export const featurePrints=Object.values(features).flatMap(item=>item.prints??[])

@@ -1,5 +1,7 @@
 // 031's two halves of the same play. The catcher dives across a net above
 // the ball bin and the skater launches from the little stadium opposite.
+import {glideRail} from './glidebay-feature.js'
+
 const ink='#1a1538',night='#321669',violet='#5929a4',purple='#8042e8',lime='#ccfa3f'
 const orange='#ff7615',white='#fff6e0',green='#17b676',steel='#aba4d7',aqua='#61faff'
 const mitt='mitt_bolide',skater='orbit_raver',half=Math.PI/2
@@ -18,7 +20,9 @@ function showdown({box,put,ball,figure,logo,art,label}){
     box(2.995*k,2.393,.203,.101,4.724,.181,purple)
     box(2.995*k,2.393,.296,.034,4.724,.039,lime)
   }
-  for(const [i,id] of [8,8,8,8,6,6,17,17].entries()){
+  // Keep one of every original carton at the ends of the lower run.
+  glideRail({box,label})
+  for(const [i,id] of [[0,8],[6,6],[7,17]]){
     const x=(i-3.5)*.75
     pack(id,x,.229,.737,.618)
     if(i%2===0)box(x,.113,1.539,.164,.077,.039,white)

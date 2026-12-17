@@ -1,3 +1,9 @@
+import trailmap from './trailmap-live.js'
+import glidebay from './glidebay-live.js'
+import fieldclub from './fieldclub-live.js'
+import softcourse from './softcourse-live.js'
+import pillowforts from './pillowforts-live.js'
+import lunarvine from './lunarvine-live.js'
 import atomizers from './atomizers-live.js'
 import pogoform from './pogoform-live.js'
 import stillgrove from './stillgrove-live.js'
@@ -36,4 +42,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,sproutlab,gardenbench,seedgames,stillgrove,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,pour,foodline,orbitloom,terrain]
+export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,pillowforts,sproutlab,gardenbench,seedgames,stillgrove,lunarvine,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,softcourse,glidebay,pour,foodline,fieldclub,trailmap,orbitloom,terrain]

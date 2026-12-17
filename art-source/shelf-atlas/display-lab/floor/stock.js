@@ -132,7 +132,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   for(const [id,x,y,z,ry,w,h] of art){
     const scene=id.slice(0,3)
     if(!arrangements.has(scene)){
-      const [num,title]=({'025':[41,'Soft Studio'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],
+      const [num,title]=({'025':[41,'Soft Studio'],'040':[40,'Pillow Forts'],'035':[31,'Bubbleform'],'007':[28,'Loopworks'],
         '047':[44,'Game Night'],'134':[43,'Starline'],'011':[43,'Starline']})[scene]
       const level=Math.floor(y/STEP)
       const {face}=fixture(num,x,z,level,0,title)
@@ -155,7 +155,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
     const n=+b.id, h=b.rear, kit=fixture(n,b.x,b.z,b.level,b.ry,b.title)
     const {box,run,base,pop,trim,type}=kit
     box(0,.12,-h-.04,6.09,2.68,.08,base)
-    if(!b.wall&&!rearShelf(ctx,b)){
+    if(!b.wall&&n!==40&&!rearShelf(ctx,b)){
       const top=run(0,-b.back,5.98,pi,4,.56)
       box(0,top,-b.back+.12,6,.122,.14,base)
       box(0,top+.122,-b.back+.12,6,.043,.139,trim)

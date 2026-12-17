@@ -25,6 +25,9 @@ vendorFiles.add(vendorPrint('gearbench'))
 vendorFiles.add(vendorPrint('traildeck'))
 vendorFiles.add(vendorPrint('powerbay'))
 vendorFiles.add(vendorPrint('softcourse'))
+vendorFiles.add(vendorPrint('glidebay'))
+vendorFiles.add(vendorPrint('patchjam'))
+vendorFiles.add(vendorPrint('pocketjam'))
 vendorFiles.add(vendorPrint('foodline'))
 const jobFace=(key,plate='face')=>vendorFiles.add(lab+
   'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
@@ -64,12 +67,30 @@ for(const id of ['mudberry-garden-club-clay-letters','neat-and-green-flock-rolle
   'plant-room-trail-display','tom-neff-tile-mist-alcove'])jobFace('gear__'+id)
 jobFace('gear__garden-eden','face-2')
 jobFace('retail__tulip-turbo-seed-race')
+for(const id of ['gear__arrowhead-ranch-trail-shelter','gear__campoodle-nesting-flask',
+  'gear__bunker-boy-trail-beacon','gear__ravine-club-trail-pack','retail__buck-wild-camp-kitchen',
+  'studies__field-office-press-pocket-guide','studies__nightcrawler-field-lamp'])jobFace(id)
 for(const id of ['gear__pogoform-play-furniture','gear__bloblight-lamp-pair','studies__snugbug-nook',
   'toys__peppermoon-crescent-light','toys__phantom-picnic-pouch','toys__plushtosh-pillow-wrap']){
   jobFace(id)
   jobFace(id,'mark')
   if(id!=='gear__pogoform-play-furniture')jobFace(id,'face-2')
 }
+for(const id of ['gear__basement-ufo-star-jacket','gear__cloudberry-rain-loop-cape',
+  'retail__velvet-zip-letter-pockets','gear__blinkcase-orbit-charm','retail__velvet-comet-orbit-pouch']){
+  jobFace(id)
+  jobFace(id,'face-2')
+  jobFace(id,'mark')
+}
+for(const id of ['retail__bohemian-blends-hangtag','gear__clink-club-chime-bracelet','toys__loopie-charm-stand']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+jobFace('retail__odd-orchid-apparel','mark')
+jobFace('gear__charmstorm-letter-studio')
+vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark-small-outlined.svg')
+for(const key of ['packier','packier-card'])vendorFiles.add(lab+'studies/astra/finishing/packier/'+key+'.webp')
+vendorFiles.add(vendorPrint('moonmilk'))
 vendorFiles.add(vendorPrint('dipper'))
 for(const id of ['earth-love-rootlight','spartan-pod-guard','relax-ripple'])toyFace(id)
 toyFace('spartan-pod-guard','mark')
