@@ -163,7 +163,12 @@ function rooms({box,put,ball,figure}) {
       put('gem',x,high+.657,1.131,.097,.235,.102,gold)
     }else{
       box(x,high+.896,.769,.506,1.241,.051,i<0?grape:teal)
-      figure(i<0?'huskwing':'sidelong',x,high+.342,i<0?1.056:1.098,1.132,i<0?-.161:-.723)
+      // Sit each cloak on its own gilt-edged velvet stand. The drawer
+      // top is at +.319 and the hems land exactly 23 mm above it.
+      const front=i<0?1.056:1.098, support=front-(i<0?0:.085)
+      put('rod',x,high+.324,support,.504,.01,.504,gold)
+      put('rod',x,high+.3355,support,.491,.013,.491,i<0?grape:teal)
+      figure(i<0?'huskwing':'sidelong',x,high+.342,front,1.132,i<0?-.161:-.723)
     }
   }
   box(2.24,high+.164,.83,1.754,.31,.745,rose)

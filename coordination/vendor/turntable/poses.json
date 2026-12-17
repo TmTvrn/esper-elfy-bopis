@@ -108,5 +108,17 @@
   "rivet_brute":        { "yaw":  29, "pitch":  8, "color": "#f5bd7c" },
   "tide_reeler":        { "yaw":  22, "pitch":  9, "color": "#89e0ff" },
   "bubble_wisp":        { "yaw":  10, "pitch": 12, "color": "#ffc4dd" },
-  "valet_sine":         { "yaw":  17, "pitch": 14, "color": "#dedff3" }
+  "valet_sine":         { "yaw":  17, "pitch": 14, "color": "#dedff3" },
+  "bell_jester":        { "yaw":  33, "pitch": 11, "color": "#ffbc80" },
+  "cinder_imp":         { "yaw":  17, "pitch": 17, "color": "#ff9e7e" },
+  "spiral_stitcher":    { "yaw":  13, "pitch": 10, "color": "#c5f279" },
+  "gear_widow":         { "yaw":  21, "pitch": 14, "color": "#ccdbf2" },
+  "tracewalker":        { "yaw": -25, "pitch": 21, "color": "#87ffcc" },
+  "shadow_twin":        { "yaw": -19, "pitch": 12, "color": "#c7ade2" },
+  "scythe_dancer":      { "yaw":   5, "pitch":  9, "color": "#ffdc68" },
+  "lantern_jackal":     { "yaw":  28, "pitch": 22, "color": "#ffe0a6" },
+  "spore_piper":        { "yaw":  26, "pitch":  8, "color": "#daff72" },
+  "huskwing":           { "yaw":  18, "pitch":  7, "color": "#f5829e" },
+  "sidelong":           { "yaw":  16, "pitch":  7, "color": "#eccd7e" },
+  "mirrorwight":        { "yaw":  -4, "pitch":  8, "color": "#ccd8ff" }
 }

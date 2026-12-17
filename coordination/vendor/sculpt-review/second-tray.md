@@ -43,3 +43,27 @@ Lady Aloft holds a full skirt off the floor with a raised heel. Stringfellow use
 ![The five figures at a simulated aisle distance alongside their full-size views](aisle-size-casts.webp)
 
 [Seven textured casts from Periscout to Orbitot](neon-02/README.md) · [Nine more from Groundkeep to Pluvia Grey](neon-03/README.md) · [Build an offline comparison tray](../turntable/README.md)
+
+## Another ten across 33 placements
+
+A single face can appear on a large display, in a small box and in a window. The smaller studies below show where the silhouette has to carry the expression alone.
+
+### The pocket toys and the workshop
+
+![Keybrat, Stumbleshanks and Twitchbit at three stages](pocket-casts.webp)
+
+![The workshop pair of Gloaming Daub and Mountain Pell](workshop-casts.webp)
+
+![Compare the five toys at the scale of a shelf label](pocket-and-workshop-stamps.webp)
+
+### Hands, mirrors and hems
+
+![The gesture of Springjeer and Valet Sine](gesture-casts.webp)
+
+Mirrorwight needs light through the middle of its mirror. The slit pupils under Huskwing’s hood and Sidelong’s two gold buttons distinguish the capes. The large cloaks land on low stands. Sidelong’s is set 85 mm farther back to support the long tail on the earlier toy too.
+
+![Mirrorwight, Huskwing and Sidelong beside the Gallery originals and the earlier toys](manor-casts.webp)
+
+![Two rows of small and full-size views](manor-and-gesture-stamps.webp)
+
+See also [the fourth group of fitted figures](neon-04/), [the fifth group](neon-05/) and [the sixth group](neon-06/).
