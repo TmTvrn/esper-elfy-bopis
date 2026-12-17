@@ -1,0 +1,53 @@
+{
+ "job_id": "toys/loopie-charm-stand",
+ "title": "Chain and spiral stand",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+ "output_size": [
+  954,
+  1204
+ ],
+ "kind": "face",
+ "face": "presentation box, top-down",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   92,
+   82
+  ],
+  [
+   1030,
+   86
+  ],
+  [
+   1046,
+   1290
+  ],
+  [
+   76,
+   1286
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 100.0,
+  "source": null
+ },
+ "alpha_params": null,
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Slight three-quarter angle corrected from the four outer box corners."
+}

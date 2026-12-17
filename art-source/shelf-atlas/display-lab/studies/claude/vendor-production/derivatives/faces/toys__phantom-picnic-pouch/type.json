@@ -1,0 +1,65 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/type.svg",
+ "output_size": [
+  631.42,
+  347.97
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  },
+  {
+   "family": "Inter",
+   "weight": 600,
+   "italic": false,
+   "file": "Inter-SemiBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "PHANTOM",
+  "PICNIC",
+  "GUESTS FOR TWO"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/type.spec.json",
+ "spec_sha256": "10aa56570096392da669ad970b0832a16008a622536938e13fb856b6f8095073",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+   "pixels": [
+    1152,
+    864
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "8a77490ae0aa625119170e608a366c2cca93fd39944576a0fcf6a6903554a267"
+  }
+ ],
+ "proposed_use": "Pack lettering for Guests for Two (toys/phantom-picnic-pouch)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/phantom-picnic-pouch",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "PICNIC gingham fill simplified to solid red; GUESTS FOR TWO set as on the bottom rail."
+}

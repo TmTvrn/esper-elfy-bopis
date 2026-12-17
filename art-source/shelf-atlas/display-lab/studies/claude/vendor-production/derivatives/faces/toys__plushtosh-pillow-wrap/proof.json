@@ -1,0 +1,35 @@
+{
+ "job_id": "toys/plushtosh-pillow-wrap",
+ "title": "Pillow wrap",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "kind": "proof",
+ "tool": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/face.png"
+ ],
+ "inputs": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/mark.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/type-outlined.svg"
+ ]
+}

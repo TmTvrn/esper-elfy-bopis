@@ -1,0 +1,35 @@
+{
+ "job_id": "toys/loopie-charm-stand",
+ "title": "Chain and spiral stand",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "kind": "proof",
+ "tool": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png"
+ ],
+ "inputs": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/type-outlined.svg"
+ ]
+}

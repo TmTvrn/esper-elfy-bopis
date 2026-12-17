@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 469.7 349.42" width="469.7" height="349.42">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": true, "file": "Caladea-BoldItalic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" font-style="italic" x="234.85" y="136.21" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" font-style="italic" x="234.85" y="280.32" text-anchor="middle" xml:space="preserve">Comet</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#d9a441" stroke="#d9a441" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#8a1538"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#d9a441" stroke="#d9a441" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#1c2a8c"/></g>
+</svg>

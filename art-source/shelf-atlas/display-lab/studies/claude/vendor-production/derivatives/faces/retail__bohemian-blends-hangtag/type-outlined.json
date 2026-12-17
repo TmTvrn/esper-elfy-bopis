@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/type-outlined.svg",
+ "output_size": [
+  661.51,
+  286.74
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "BOHEMIAN",
+  "BLENDS"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/type.spec.json",
+ "spec_sha256": "d7b0744f8c1b7a812b8362915042bc1cc44d4a13e0381b1ec17b6e1330c7efc9",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4d9226f5d5c29457adbad5a83d65cdf34cabf10fe36fc45febc5123d95015c59",
+   "pixels": [
+    1122,
+    1402
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "80d39603ef6a122b6514bf5ce5bf64445cf14c1e59cc537ead6fe948f038889e"
+  }
+ ],
+ "proposed_use": "Pack lettering for Spiral knit tag (retail/bohemian-blends-hangtag)",
+ "board": "apparel",
+ "prompt": null,
+ "notes": null,
+ "job_id": "retail/bohemian-blends-hangtag",
+ "kind": "type",
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Groovy swash caps approximated with Caladea Bold in the tag gold."
+}

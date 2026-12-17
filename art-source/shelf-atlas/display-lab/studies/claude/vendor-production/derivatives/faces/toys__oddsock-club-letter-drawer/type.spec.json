@@ -1,0 +1,34 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 12,
+ "fill": "#f0623a",
+ "outline": {
+  "color": "#f6efe2",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "Oddsock",
+   "size": 130
+  },
+  {
+   "text": "Club",
+   "size": 130,
+   "case": "upper",
+   "fill": "#3a7ad8"
+  }
+ ],
+ "corrections": "Striped, checked and spotted sock letters simplified to two solid colours.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Sock drawer alphabet (toys/oddsock-club-letter-drawer)",
+  "board": "early",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.txt"
+  ],
+  "notes": null
+ }
+}

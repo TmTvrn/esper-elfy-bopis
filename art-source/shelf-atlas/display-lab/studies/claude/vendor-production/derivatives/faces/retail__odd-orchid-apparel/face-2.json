@@ -1,0 +1,92 @@
+{
+ "job_id": "retail/odd-orchid-apparel",
+ "title": "Two friends in knits",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+ "master_size": [
+  1344,
+  756
+ ],
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/face-2.png",
+ "output_size": [
+  732,
+  701
+ ],
+ "kind": "face",
+ "face": "knitwear photo panel",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   585,
+   28
+  ],
+  [
+   1317,
+   28
+  ],
+  [
+   1317,
+   729
+  ],
+  [
+   585,
+   729
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 99.8,
+  "source": [
+   "poly"
+  ]
+ },
+ "alpha_params": {
+  "poly": [
+   [
+    [
+     607,
+     28
+    ],
+    [
+     1295,
+     28
+    ],
+    [
+     1317,
+     50
+    ],
+    [
+     1317,
+     707
+    ],
+    [
+     1295,
+     729
+    ],
+    [
+     607,
+     729
+    ],
+    [
+     585,
+     707
+    ],
+    [
+     585,
+     50
+    ]
+   ]
+  ]
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Rounded photo panel."
+}

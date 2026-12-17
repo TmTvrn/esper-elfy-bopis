@@ -1,0 +1,35 @@
+{
+ "job_id": "toys/fuzzy-theory-plush-and-clip",
+ "title": "Plush and pocket twin",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "kind": "proof",
+ "tool": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png"
+ ],
+ "inputs": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/type-outlined.svg"
+ ]
+}

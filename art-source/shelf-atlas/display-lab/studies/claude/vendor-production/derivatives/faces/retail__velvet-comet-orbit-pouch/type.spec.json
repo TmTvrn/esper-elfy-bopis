@@ -1,0 +1,37 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "italic": true,
+ "case": "as-is",
+ "lines": [
+  {
+   "text": "Velvet",
+   "size": 130,
+   "fill": "#8a1538",
+   "outline": {
+    "color": "#d9a441",
+    "width": 4
+   }
+  },
+  {
+   "text": "Comet",
+   "size": 130,
+   "fill": "#1c2a8c",
+   "outline": {
+    "color": "#d9a441",
+    "width": 4
+   }
+  }
+ ],
+ "corrections": "Swash script approximated with Caladea Bold Italic, burgundy over cobalt with gold bevel.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Hidden orbit pocket (retail/velvet-comet-orbit-pouch)",
+  "board": "charms",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.txt"
+  ],
+  "notes": null
+ }
+}

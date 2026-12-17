@@ -1,0 +1,56 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/type-outlined.svg",
+ "output_size": [
+  830.72,
+  231.66
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Plushtosh"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/type.spec.json",
+ "spec_sha256": "f0cdd8a771bc528ac8eb5088f7f7a5aaffe7a4a889fb994ace51cfeb122c5bf0",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+   "pixels": [
+    1152,
+    864
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "dbf3bf9b4f0e67351bd72c9c8ab7ff354a9867fee42d4fa5d177c59c1b452ec6"
+  }
+ ],
+ "proposed_use": "Pack lettering for Pillow wrap (toys/plushtosh-pillow-wrap)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/plushtosh-pillow-wrap",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Alternating felt colours simplified to blue with a cream stitch-line outline."
+}

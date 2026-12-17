@@ -1,0 +1,36 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 10,
+ "lines": [
+  {
+   "text": "Charmstorm",
+   "size": 130,
+   "fill": "#ec3d9a",
+   "outline": {
+    "color": "#ffffff",
+    "width": 5
+   }
+  },
+  {
+   "text": "studio",
+   "size": 70,
+   "font": "Caladea",
+   "weight": 700,
+   "fill": "#2a1a3a",
+   "round": 0
+  }
+ ],
+ "corrections": "Master reads \"Charmsiorm\": the t is a bead stack. Re-set correctly as Charmstorm; studio from the bead tiles.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Letter bead studio (gear/charmstorm-letter-studio)",
+  "board": "charms",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.txt"
+  ],
+  "notes": null
+ }
+}

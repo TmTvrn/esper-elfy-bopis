@@ -1,0 +1,28 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "case": "as-is",
+ "lines": [
+  {
+   "text": "Odd",
+   "size": 120,
+   "fill": "#e2d43a"
+  },
+  {
+   "text": "Orchid",
+   "size": 120,
+   "fill": "#e58bc7"
+  }
+ ],
+ "corrections": "Mixed-colour flocked letters simplified to yellow and pink.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Two friends in knits (retail/odd-orchid-apparel)",
+  "board": "apparel",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.txt"
+  ],
+  "notes": null
+ }
+}

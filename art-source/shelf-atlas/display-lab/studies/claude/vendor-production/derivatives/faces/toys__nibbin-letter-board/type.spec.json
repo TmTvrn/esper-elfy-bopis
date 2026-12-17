@@ -1,0 +1,34 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 10,
+ "lines": [
+  {
+   "text": "Nibbin",
+   "size": 130,
+   "fill": "#2f7d6e"
+  },
+  {
+   "text": "Rock & Roll",
+   "size": 40,
+   "font": "Inter",
+   "weight": 600,
+   "case": "upper",
+   "tracking": 0.1,
+   "fill": "#24584c",
+   "round": 0
+  }
+ ],
+ "corrections": "Multicolour wells simplified to deep teal; ROCK & ROLL set as on the bottom rail.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Rock & Roll (toys/nibbin-letter-board)",
+  "board": "early",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.txt"
+  ],
+  "notes": null
+ }
+}

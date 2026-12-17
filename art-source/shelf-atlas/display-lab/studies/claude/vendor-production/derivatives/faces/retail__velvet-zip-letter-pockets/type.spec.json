@@ -1,0 +1,33 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 10,
+ "fill": "#ec2a8a",
+ "outline": {
+  "color": "#1a1020",
+  "width": 6
+ },
+ "lines": [
+  {
+   "text": "Velvet",
+   "size": 130
+  },
+  {
+   "text": "Zip",
+   "size": 130,
+   "fill": "#8a3fd8"
+  }
+ ],
+ "corrections": "Patchwork letters simplified to hot pink and violet.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Initial pockets (retail/velvet-zip-letter-pockets)",
+  "board": "apparel",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.txt"
+  ],
+  "notes": null
+ }
+}

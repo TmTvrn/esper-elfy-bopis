@@ -1,0 +1,29 @@
+{
+ "font": "Inter Display",
+ "weight": 800,
+ "case": "as-is",
+ "round": 10,
+ "tracking": 0.0,
+ "fill": "#f39a2b",
+ "outline": {
+  "color": "#5a2f7a",
+  "width": 6
+ },
+ "lines": [
+  {
+   "text": "BlobLight",
+   "size": 140
+  }
+ ],
+ "corrections": "Capital B and L, L given a clear foot per prompt; multicolour gel simplified to amber with plum outline.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Two pools of light (gear/bloblight-lamp-pair)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.txt"
+  ],
+  "notes": null
+ }
+}

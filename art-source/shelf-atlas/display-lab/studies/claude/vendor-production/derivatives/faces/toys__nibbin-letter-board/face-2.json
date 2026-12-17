@@ -1,0 +1,53 @@
+{
+ "job_id": "toys/nibbin-letter-board",
+ "title": "Rock & Roll",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+ "output_size": [
+  916,
+  162
+ ],
+ "kind": "face",
+ "face": "top header panel",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   117,
+   104
+  ],
+  [
+   1033,
+   104
+  ],
+  [
+   1033,
+   266
+  ],
+  [
+   117,
+   266
+  ]
+ ],
+ "alpha": {
+  "present": false,
+  "coverage_pct": 100.0,
+  "source": null
+ },
+ "alpha_params": null,
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Header with the Nibbin mark."
+}

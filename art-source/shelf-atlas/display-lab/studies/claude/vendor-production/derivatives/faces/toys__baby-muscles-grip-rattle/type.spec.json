@@ -1,0 +1,30 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "upper",
+ "fill": "#1d2747",
+ "round": 6,
+ "tracking": 0.01,
+ "lines": [
+  {
+   "text": "Baby",
+   "size": 124
+  },
+  {
+   "text": "Muscles",
+   "size": 124,
+   "fit": 520
+  }
+ ],
+ "corrections": "Name only; navy chunky caps matched to the card.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Big flex rattle (toys/baby-muscles-grip-rattle)",
+  "board": "early",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.txt"
+  ],
+  "notes": null
+ }
+}

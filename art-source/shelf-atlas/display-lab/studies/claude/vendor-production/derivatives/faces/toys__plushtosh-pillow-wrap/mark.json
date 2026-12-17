@@ -1,0 +1,53 @@
+{
+ "job_id": "toys/plushtosh-pillow-wrap",
+ "title": "Pillow wrap",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/mark.png",
+ "output_size": [
+  879,
+  606
+ ],
+ "kind": "mark",
+ "mark": "lavender plush with cushion and heart",
+ "mark_params": {
+  "rect": [
+   135,
+   50,
+   890,
+   640
+  ],
+  "mode": "sat",
+  "s_min": 28,
+  "h_range": [
+   105,
+   179
+  ],
+  "v_min": 60,
+  "hole_max": 0.2
+ },
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+ "source_rect_xywh": [
+  135,
+  50,
+  890,
+  640
+ ],
+ "method": "HSV saturation mask, holes filled, largest components",
+ "cutout_report": null,
+ "cutout_params": null,
+ "tool": "scratchpad w9/facekit.py",
+ "notes": null
+}

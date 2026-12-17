@@ -1,0 +1,26 @@
+job_id	status	outputs	face_px	note
+toys/baby-muscles-grip-rattle	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	666x890	Die-cut card keyed off white; mark is the rattle by saturation (white cable ties dropped).
+toys/fuzzy-theory-plush-and-clip	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	588x718	face = cradle (polygon), face-2 = hang card with euro slot; per-letter terry colours simplified in type.
+gear/bloblight-lamp-pair	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	955x370	face = wordmark sign cut from wall, face-2 = lamp pair crop; mark = amber lamp body (base and pale inner glow partly lost).
+gear/pogoform-play-furniture	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1344x756	Whole flat sign; mark = plush wordmark.
+studies/snugbug-nook	partial	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1063x686	Uses master die-cut alpha. Mark (sleepy cushion) has a clipped top edge and a quilt fleck; needs a hand mask before seal use.
+toys/peppermoon-crescent-light	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	492x972	Opaque carton + header; mark = crescent lamp in shade.
+toys/phantom-picnic-pouch	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	912x658	Carton silhouette masked in place (near frontal); face-2 = GUESTS FOR TWO rail.
+toys/plushtosh-pillow-wrap	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1066x150	face = tray front with felt letters (150 px tall strip); face-2 = full tray tile; mark = plush by hue.
+toys/nibbin-letter-board	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	916x659	Opaque carton + header; mark keyed with chroma.
+toys/oddbean-learning-goods-slider-panel	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1272x648	Tray with chamfered corners; mark = seven letter toys by saturation.
+toys/oddsock-club-letter-drawer	partial	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	717x584	Lid perspective-corrected. Mark (sock-cuff U) is a by-eye polygon with loose cream-tray edges; needs a hand mask.
+toys/soft-apocalypse-blocks	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1520x842	Product keyed off green sweep; mark = opaque SOFT block row.
+gear/basement-ufo-star-jacket	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	Whole poster + logo cutout; mark = saucer patch.
+gear/cloudberry-rain-loop-cape	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	Whole poster + logo by saturation; mark = cloud pocket.
+retail/bohemian-blends-hangtag	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	661x944	Tag polygon (thin dark sliver on top-right chamfer); mark kept on its gradient ground.
+retail/odd-orchid-apparel	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1344x756	Whole graphic + photo panel; mark = logo and crescent. Brand check: the two residents read close to human; flag for Astra.
+retail/velvet-zip-letter-pockets	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	Whole board; face-2 logo is an opaque crop (silver letters would not key); mark = V pocket.
+toys/packier-expedition-pack	skipped	notes.md	-	Astra-processed design (README skip list; DELIVERY.md: use the Packier redraw). See notes.md.
+gear/blinkcase-orbit-charm	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	Whole still + logo cutout; mark = clear orbit charm (indigo inside the ring).
+gear/charmstorm-letter-studio	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	Whole kit; mark is an opaque lettering band. Type fixes the master misspelling Charmsiorm to Charmstorm.
+gear/clink-club-chime-bracelet	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1096x1192	Card keyed off pink, slot punched; mark keeps a pink sliver of the hang slot.
+retail/velvet-comet-orbit-pouch	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	Whole card + mark cutout; mark = quilted pouch.
+studies/static-bloom-ear-cuffs	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	Whole poster (wordmark is full bleed, so no separate logo face); mark = cuff pair, inner band partly lost.
+toys/loopie-charm-stand	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	954x1204	Box perspective-corrected; mark = script by saturation with a faint cream glow fringe.
+retail/dead-battery-society-fragrance	skipped	-	-	Not a W9 job. Logged per DELIVERY.md: the Dead Battery Society sleeve joint needs an illustration pass. Not fixed here.

@@ -1,0 +1,29 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 12,
+ "lines": [
+  {
+   "text": "Cloudberry",
+   "size": 130,
+   "fill": "#1f4aa8"
+  },
+  {
+   "text": "Rain",
+   "size": 130,
+   "fill": "#1fa69c"
+  }
+ ],
+ "corrections": "Jelly multicolour letters simplified to navy and teal.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Listening loop cape (gear/cloudberry-rain-loop-cape)",
+  "board": "apparel",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.txt"
+  ],
+  "notes": null
+ }
+}

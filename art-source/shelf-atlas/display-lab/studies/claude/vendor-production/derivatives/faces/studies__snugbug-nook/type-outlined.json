@@ -1,0 +1,65 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/type-outlined.svg",
+ "output_size": [
+  624.45,
+  421.2
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 700,
+   "italic": false,
+   "file": "InterDisplay-Bold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Snugbug",
+  "Home",
+  "Pillow Forts"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/type.spec.json",
+ "spec_sha256": "2b1f409c2830c4bbc143f8da904648002257fe7a80a751a97510d88c3fabfd23",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50",
+   "pixels": [
+    1152,
+    864
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4fce99693c6a7e27ed08530d79aa8c436bb09ce532901a41559c35c36c0be9fd"
+  }
+ ],
+ "proposed_use": "Pack lettering for Nest of nap cushions (studies/snugbug-nook)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "studies/snugbug-nook",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Snugbug Home set as two stacked colours (navy, sage); Pillow Forts department line added below."
+}

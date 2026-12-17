@@ -1,0 +1,28 @@
+{
+ "font": "Inter Display",
+ "weight": 800,
+ "case": "lower",
+ "round": 10,
+ "fill": "#e86ad8",
+ "outline": {
+  "color": "#d8dbe6",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "blinkcase",
+   "size": 130
+  }
+ ],
+ "corrections": "Rainbow chrome simplified to orchid pink with a silver rim; the stray accent over the final e is dropped.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Orbit zip charm (gear/blinkcase-orbit-charm)",
+  "board": "charms",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.txt"
+  ],
+  "notes": null
+ }
+}
