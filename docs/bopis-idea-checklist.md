@@ -40,5 +40,12 @@ Check an item when its idea appears in a reviewed BOPIS asset. Add a link to tha
 - [ ] **Ride-ons and play areas** · Check a usable Zoomkin trial path, the FOAMLINE play area and Pogoform next to Cozy Construct.
 - [ ] **Electronics and music** · Compare ChargePoint and Reset near games. Check Patchbay’s neon cable, silver disc and Fix & Flow companion at the music display.
 - [ ] **Food** · Review the plant burger menu, Jelly Milk queue board, Melt House and blue coffee as neighbors. Compare a Red Mill color study. Check Sunpogo cans separately in the checkout coolers.
-- [ ] **Service brands** · Compare Abe’s terrain tiles, Vibrance balancing tree, 3 Aces splash game and Lord of the Dings chimes. Check that the play is clear with the original service copy removed.
+- [ ] **Service brands** · Compare Abe’s terrain tiles, Vibrance balancing tree, Lord of the Dings chimes and the Precision Finish model paints. Check that the play is clear with the original service copy removed.
+- [ ] **Miniatures** · Shape a tabletop alien tree and build a lighted landscape beneath it. Remove the Elk & Bear name and animal details.
+- [ ] **Facilities** · Check a small RH HVAC badge on one or two access panels and consider the Power Pro’s mark for a dock.
+- [ ] **Bolt Crew** · Check Twin Claws against the existing crane. Move a notched violet ring into the white and lime Salvage Truck, then tip it out. Try the folding service bench beside them.
+- [ ] **Water play** · Show the 3 Aces blaster with three distinct sprays. Match its colored collars to a companion set of targets.
+- [ ] **Garden details** · Fit the Stillgrove bowl to its terrace. Compare Garden Eden at pot and bed scale. Test the flock roller and folding cart as accessories.
+- [ ] **Hidden workshop** · Walk through Mike’s rock arch to collectibles and goo. Look back toward the entrance. Compare the miniature Latch hideout with the full-size experience.
+- [ ] **Music graphics** · Try Jireh’s raised silver and lime brush type on the RIFT echo drums. Discard all hauling imagery.
 - [ ] **Next pass** · Review the remaining [source folders](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) for viable products. Keep unresolved names and uses open until selected.

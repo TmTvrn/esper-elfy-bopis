@@ -14,7 +14,22 @@ Steven asked for distinct biomes with the enveloping, walk-under feel of **Rainf
 | Under the canopy | A cluster of folded, lantern-like seed chambers hangs from the high branches. One splits open above a matching toy pot. Use [The Plant Room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/) for dark greens, clay and fine brass framing. | The camera, cart turns, sightline to the shelf face, reach and space to turn a package. Keep low growth on the fixture. |
 | On the way to camping and hiking | The dense canopy thins into a few wind-bent specimens. A seed silhouette becomes a trail patch on a [Ravine Club](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/) pack. If the departments stay apart, repeat the patch at both ends. | Through traffic and the edge of the adjacent department. The trail display needs its own recognizable skyline. |
 
+**At hand height.** Try a bonsai-style alien tree and a miniature landscaping kit below the matching full-scale canopy. Adapt Yard Solutions and Elk & Bear into local toy identities. Retain the sculpted wood and illuminated stonework. Leave out the animal names, antlers, claws and Earth trees.
+
+**Plant display details.** Try the two [Garden Eden](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/garden-eden/) marks at different distances. Set the small ivory GE by the first curled shoot and wrap the wide gold-edged name around the terrace. Put a miniature tree in a removable bowl beneath its full-size counterpart. Stillgrove is the proposed name for the tree and landscape kits. Try the [Tom Neff](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tom-neff-tile/) copper arch and teal diamonds around a misting chamber behind glass. Keep the walking surface dry.
+
 **Try the same principle elsewhere.** A translucent fold above the goo display could catch a reflection from the mixing kit. A low arch of sewn Pogoform modules might frame a fort entrance. Give each place its own material and a clear break before the next one. These are experiments for review.
+
+## A hidden workshop at the corner
+
+Steven’s reference is the walk through a Disneyland-style tunnel into a Batcave-like retreat. He wants a cooler, darker corner that older kids and adult collectors would love exploring, with goopy toys beyond the entrance. Keep the space welcoming to everyone. Use [Mike’s Garage Door](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mikes-garage/) for architecture. The following sequence is a proposal.
+
+1. **From the bright aisle** two warm lamps rake across fractured slate. The charcoal shutter sits overhead, its four amber panes still visible. The narrow seam between two strata points toward one lit collectible in the distance.
+2. **In the passage** let the ceiling appear lower through dark paint and angled ribs. Keep the floor level and the opening generous. A thin light traces the route along one wall. Near the midpoint, [Dream Works](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dream-works/) inlays frame a peek into a tabletop world. The last layer of stone becomes a model-sized ridge inside the case.
+3. **At the reveal** let the room open out around one cool white display of dark collectibles. Green light along the opposite edge picks out the Gunkworks kit and the translucent Slime Division tubs. Use neutral shelf lighting for package names. Make this a sightline study before deciding which displays would move.
+4. **On the way out** try a working miniature of the entry at hand height. [Matt’s Garage Door](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/matts-garage/) supplies the silhouette and a spring-shaped pull. The proposed Latch toy opens to reveal its own hidden workshop.
+
+Keep a bright alternate approach, a view back out and an unobstructed cart turn at both mouths. Check for blocked camera angles, pickup prompts and labels lost against the dark walls. Use original shapes and local characters throughout. Leave the source businesses, regional landmarks and superhero symbols out of the set.
 
 ## Other space to reserve
 
@@ -23,6 +38,12 @@ Steven asked for distinct biomes with the enveloping, walk-under feel of **Rainf
 - **Soft play.** Place Pogoform where shoppers can compare a sofa and a fort beside Pillow Forts and Cozy Construct. Leave a place to walk around the assembled example.
 - **Apparel.** Give the large Odd Orchid portraits a long sightline. Set Bohemian Blends on a fixture where its orange and magenta tags are visible up close. Leave room for charms, beauty and fragrance nearby.
 - **Small fixtures.** Place compact ChargePoint packs near Video Games, Patchbay with Noise Parade and Gunkworks in the goo section. Test a separate ready-made slime assortment alongside the kit.
+
+## Building details
+
+Steven suggested making the HVAC system visible for realism. Give one or two genuine access panels a small [RH HVAC badge](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rh-hvac/). The orange R, blue H, sun and snowflake should look like a manufacturer’s plate. Omit the landscape, quote button and contact details.
+
+A proposed location is a service wall where a return grille and a short duct run explain what the panel serves. Check the placement against the canopy in section. Keep it visually quieter than wayfinding. A separate [Power Pro’s](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/power-pros/) emblem could mark the charging dock at the ride-on demo.
 
 ## Check the revised plan
 

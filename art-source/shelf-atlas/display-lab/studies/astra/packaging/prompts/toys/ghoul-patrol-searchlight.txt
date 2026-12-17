@@ -1,0 +1,12 @@
+Ghoul Patrol • Pocket searchlight game • Draft
+“Night Sweep” and the light-reveal mechanism are working proposals.
+
+References
+../../references/ghoul-patrol/ghoul-patrol-logo.png
+
+Prompt
+Create a single studio photograph of a pocket game in a die-cut retail card. Show the entire pack straight on against warm gray. The game sits snugly in a matte black tray with a shallow clear cover and one circular opening for a thumb dial. Leave enough space around its silhouette to see the broad violet outline.
+
+Build the reference mark into the top edge of the game itself. Preserve the white, hollow-eyed letters of “GHOUL,” a few bright lime drips and the slanted orange brushwork of “PATROL.” Turn the eyeball inside the O into a real ridged dial with a green iris and one triangular index mark. Angle the mark toward the lower left. Make the lettering clean enough to read from across an aisle.
+
+Below the dial, a green wedge of light shines through a smoked purple map of stacked transit platforms connected by looping tracks. In the lit wedge, reveal a hidden white ghost shaped like a hollow folded ribbon with three dark eye holes. Let its trailing edge disappear precisely at the boundary of the light. Leave the unlit part of the map dark. Print “NIGHT SWEEP” once in white on the lower card. Show crisp molded edges and the contact shadow beneath the raised dial. No hands, characters outside the game, extra lettering, web controls or floating effects.

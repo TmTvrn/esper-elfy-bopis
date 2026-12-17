@@ -33,6 +33,9 @@ Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids,
 | Home and outdoors | Explore a Pogoform section beside Pillow Forts and Cozy Construct. Pair Ravine Club packs with camping and hiking. Try alien specimens among plant toys and outdoor gear. Refine BlobLight lamps. |
 | Ride-ons | Steven wants the scale and freedom of a Toys “R” Us bike and ride-on department. Plan for players to try the products. Consider hoverboards, pogo sticks, a Zoomkin hover scooter and a local tree-and-gear emblem. |
 | Electronics and music | Consider small ChargePoint battery packs near Video Games. Use Patchbay’s socket mark and stacked graphics for an unfamiliar synth beside Noise Parade. |
+| Crafts | Move Precision Finish into model painting. Preserve the silver and red lettering and spray ribbons. Use the painted toy on the package as the demonstration. |
+| Construction and water play | Try C&B’s twin arms on the existing yellow Bolt Crew crane and NoCo’s white and lime skip as its companion. Adapt the three 3 Aces sprays into a toy water blaster. |
+| Collector corner | Explore an immersive passage into darker collectibles and goo. Treat Mike’s rock entrance as full-size architecture and try Matt’s peaked badge as a miniature playable hideout. |
 | Proposed food row | A plant-based quick-service burger restaurant needs a new name and a full menu sign. Keep Secret Menu’s visual language. Put Melt House next door and The Daily Pour beside it. Jelly Milk goes on the burger side menu and potentially on a sandwich board beside the restaurant register line. Allow for this in a future floor plan. |
 | Store checkout | Sunpogo cans go in the refrigerated endcaps. SipZip is a separate reusable bottle range. The Jelly Milk queue belongs to the burger restaurant. |
 
