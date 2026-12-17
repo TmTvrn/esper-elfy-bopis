@@ -1,3 +1,4 @@
+import {features,featureStops} from './features.js'
 import {markCounterWalk} from './counter-walk.js'
 import { addMarbles } from './marbles.js'
 import { addBubbles } from './bubbles.js'
@@ -27,7 +28,7 @@ const [crew,sun,moon,lounge,office,picking,packing,stockroom,receiving,dock,truc
 export const visitRooms={
   holding:holdingStop, snacks:snackStop, checkout:checkoutStop, guest:guestStop,
   tasting:tastingStop, listening:listeningStop, solweft:solweftStop, patchbay:patchbayStop,
-  salvage:salvageStop,
+  salvage:salvageStop,...featureStops,
   shuttle:shuttleStop, terrace:terraceStop, lanternLift:liftStop, lounge, receiving,
   cargo:{name:'Freight Lift',x:-31.90,z:40.42,yaw:Math.PI,pitch:.14}
 }
@@ -50,6 +51,7 @@ export function buildSite(overrides) {
   solweft(api)
   patchbay(api)
   salvageBench(api)
+  for(const item of Object.values(features))item.build?.(api)
   checkout(api)
   markCounterWalk(api)
   guest(api)

@@ -18,6 +18,13 @@ const desks = new Map(queue.studios.map(s=>[s.id,s.name]))
 
 // A floor visit is a view into the lab. It has no image-generation job.
 const rooms = [
+  ['milktooth','Cabinet 13','Sidestep to find a third shoe behind Mab in the folded window carton.'],
+  ['zipper','Soft Apocalypse','Press E to squeeze the letters. Listen for four different answers.'],
+  ['pitlane','Veyr Twin Circuit','Step to either side of the Veyr to boost the racer in that eye.'],
+  ['pour','Café in the Loop','Press E to fill the ring cup and watch the blue coffee ripple.'],
+  ['orbitloom','Orbit Loom','Press E to change the weave. Find the clasp on the other side.'],
+  ['terrain','The field club','Guide the orange scout through the arch to raise a flag at camp or in the grove.'],
+  ['chill','Star Post','Find the little cooler on the way to checkout. Match each can to its ingredient.'],
   ['salvage','Bolt Crew salvage yard','Follow the violet loop as a toy crane, press and forklift send folded panels around the recovery line.'],
   ['mix','Goo Crew','Follow the overhead drops from Gunkworks through Slime Division to the dark tins of Black Lagoon.'],
   ['patchbay','Bend the beat','Face the synth and press E for a chord. Move sideways to change the high note.'],

@@ -14,6 +14,7 @@ cabinetFiles.add(study(stageFile))
 const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
 const allow = [
+  /^art-source\/shelf-atlas\/display-lab\/rally\/(?:index\.html|rally\.(?:css|js)|cards\.js|cards\/[a-z]+-[123]\.webp)$/,
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
@@ -79,7 +80,7 @@ http.createServer(async (req, res) => {
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
+  if (rel === lab || rel === lab + 'rally/' || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
   if (rel === lab + 'casting/homes.json') {
     if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')

@@ -6,6 +6,10 @@ Use the private branch `codex/vendor-production` for integrated work. Keep the [
 
 Browse the [visual catalog](gallery/README.md) to compare original images, prompts and shelf photographs. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
 
+## Take the Stamp Rally
+
+[Play the picture hunt](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/rally/) or [enter the 3D route](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pitlane&rally=1). Forty-two pictures, fourteen clues, one printable souvenir sheet. Choose Explore store, then G or Shift G to move through the fourteen scenes. The [guide](rally/README.md) covers the offline edition.
+
 ## Explore the floor
 
 From the repository root run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` with the game dependencies and the art-source Git LFS files installed. These are the private display lab's test aisles. The boxes show the new art. They have no checkout or inventory behavior yet.
@@ -19,6 +23,13 @@ From the repository root run `node art-source/shelf-atlas/display-lab/tools/serv
 | [Patchbay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=patchbay) | Face the synth in Explore and press E. Move sideways and play again to bend the top note of the chord. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/patchbay.webp) |
 | [Goo Crew](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=mix) | Follow the lit drops between the three slime counters. Look for the dark tins under the Black Lagoon sign. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/mix.webp) |
 | [Stillgrove](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=canopy) | Watch for the overhead branches and the tiny pod on the counter to open together. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/canopy.webp) |
+| [Veyr Twin Circuit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pitlane&rally=1) | Step to either side of the Veyr to boost the racer in that eye. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pitlane.webp) |
+| [The Daily Pour](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pour&rally=1) | Press E to pour blue coffee into the cup with a hollow foot. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pour.webp) |
+| [Archways](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=terrain&rally=1) | Sidestep to guide the orange scout to camp or to the grove. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/terrain.webp) |
+| [Orbit Loom](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orbitloom&rally=1) | Press E to change the weave. Find the clasp on the other side. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/orbitloom.webp) |
+| [Soft Apocalypse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=zipper&rally=1) | Press E to squeeze the letters. Listen for four different answers. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zipper.webp) |
+| [Mab Milktooth](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=milktooth&rally=1) | Sidestep past Mab’s window and look for a third red shoe. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/milktooth.webp) |
+| [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill&rally=1) | Find the little cooler on the way to checkout. Match each can to its ingredient. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) |
 
 ## Production records
 

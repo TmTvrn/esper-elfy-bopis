@@ -1,3 +1,6 @@
+import {rally} from './rally-route.js'
+import {features} from './features.js'
+import {performances} from './features-live.js'
 import { addGamePreview } from './game-shelf.js'
 import { jawbox } from './jawbox-site.js'
 import { counterDispatch } from './counter-porters.js'
@@ -72,6 +75,7 @@ const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
 const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
 const visitRoom=Object.hasOwn(visitRooms,query.get('visit')) ? query.get('visit') : null
+const firstStop=(destination||visitRoom)&&query.get('rally')==='1'?rally.findIndex(s=>s.key===query.get('visit')):-1
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
@@ -85,6 +89,10 @@ byId('headline').textContent = 'Last one in the Attic!'
 byId('brief').textContent = 'Two ramps up. One moonlit greenhouse left. Race to Hatchwood on floor 03 for Tumbo’s Night kit, or try reserve R1. Bring it down to staging, then to pickup 03.'
 document.querySelector('footer').innerHTML = '<span><b>WASD</b> Move</span><span><b>Mouse / Trackpad / IJKL</b> Look</span><span><b>Shift</b> Run</span><span><b>Z</b> Precision</span><span><b>E / Click</b> Scan</span><span><b>Tab</b> Directory</span><span><b>Esc</b> Pause</span>'
 const links = document.createElement('nav')
+const rallyLink=document.createElement('a')
+rallyLink.href=new URL('../rally/',import.meta.url)
+rallyLink.textContent='Stamp Rally ↗'
+links.append(rallyLink)
 for(const [path,title] of [['../../research/index.html','Collector archive'],['../?lowmem','Display studies'],['../catalog/','Other concept crops']]) {
   const a=document.createElement('a')
   a.href=new URL(path,import.meta.url)
@@ -133,10 +141,21 @@ if(visitRoom) {
     ? 'Choose Explore store. Face the synth, press E to play a chord, then step sideways and play again to hear it bend.'
     : visitRoom==='salvage'
     ? 'Choose Explore store. Follow one piece of scrap from the digging tray to the forklift.'
-    : visitRoom==='cargo'
+    : features[visitRoom]?.brief ?? (visitRoom==='cargo'
     ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
-    : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
+    : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.')
 }
+function describeStop(index){
+  const {key,stop,hint}=rally[index]
+  rallyLink.href=new URL('../rally/#'+key,import.meta.url)
+  document.querySelector('.hero b').textContent='✦   STAMP RALLY   '+(index+1)+' / '+rally.length
+  byId('headline').textContent=stop
+  byId('brief').textContent='Choose Explore store. '+hint+' Press G to advance or Shift G to go back.'
+  const hero=document.querySelector('.hero img')
+  hero.src=new URL('../rally/cards/'+key+'-1.webp',import.meta.url)
+  hero.alt=stop+' collector card'
+}
+if(firstStop>=0)describeStop(firstStop)
 const trial=document.createElement('button')
 trial.id='pickup-start'
 trial.dataset.mode='pickup'
@@ -157,8 +176,9 @@ function menuView(scene, renderer) {
   cover.fov=61
   cover.position.set(0,1.98,5.6)
   cover.lookAt(0,5.88,20)
-  if(visitRoom){
-    const {from,to}=views[visitRoom==='lanternLift'?'balconyLift':visitRoom]
+  if(visitRoom||firstStop>=0){
+    const key=visitRoom||destination.key
+    const {from,to}=views[({lanternLift:'balconyLift',garden:'canopy',goo:'mix'})[key]||key]
     cover.position.set(...from)
     cover.lookAt(...to)
   }
@@ -213,6 +233,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   moving.push(gooMix({scene,track,player,reduced}))
   moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(salvageLine({scene,track,reduced}))
+  for(const perform of performances){
+    const animate=perform({scene,track,bus,player,controls,cameras,reduced})
+    if(animate)moving.push(animate)
+  }
   const vendors=addVendors(scene,track,moving,reduced).then(paint)
   vendors.catch(e=>console.error('Vendor displays',e))
   const theater=addJawbox(scene,track,moving,reduced).then(paint)
@@ -323,7 +347,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       const help=riding ? 'Look around as you ride. The doors open on arrival.'
         : aboard ? '1 The Station   ·   2 The Loop   ·   3 The Attic   ·   Exit toward '+(cargo?'the shutters':l?'the front windows':'the wheel')
         : atDock ? 'Walk toward the shutter. Inside, choose 1, 2 or 3.'
-        : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.' : shortcuts
+        : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.' : rallyAt>=0?'G Next   ·   Shift G Back   ·   '+rally[rallyAt].hint : shortcuts
       if(browse.lastChild.textContent!==help)browse.lastChild.textContent=help
       const address=directoryAddress(player)
       // A tour stop can be just inside another department's pickup zone.
@@ -331,7 +355,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
       const [gallery,...details]=(caption||'').split(' • ')
       const local=address.endsWith('   '+gallery)||address===gallery?details.join(' • '):caption
-      const badge=walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
+      const badge=rallyAt>=0?'Stamp Rally   '+(rallyAt+1)+'/'+rally.length+'   ·   '
+        : walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
       const text=riding?liftName+'   →   '+levels[ride.target].name
         : aboard?(cargo?address:address+'   /   '+liftName)
         :r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(local?'   /   '+local:'')
@@ -384,6 +409,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     if(exploring) {
       display=tour=-1
       walking=route.includes(visitIndex)
+      rallyAt=firstStop
+      if(rallyAt>=0)describeStop(rallyAt)
       if(destination){
         lookAtDisplay(visitIndex)
         if(requestedToy){
@@ -407,7 +434,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     spot=zone?.name||''
     if(/^\d\d/.test(spot)) current=Number(spot.slice(0,2))
   })
-  let tour=-1, display=-1, walking=false
+  let tour=-1, display=-1, walking=false, rallyAt=-1
   const ref=document.createElement('figure')
   ref.className='reference'
   ref.hidden=true
@@ -443,6 +470,17 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     if(exploring) {
       const ride=currentRide()
       if(ride.target!==undefined)return
+      if(rallyAt>=0){
+        if(e.code==='KeyG'){
+          ref.hidden=true
+          display=-1
+          rallyAt=(rallyAt+(e.shiftKey?-1:1)+rally.length)%rally.length
+          jump(places[rally[rallyAt].key])
+          describeStop(rallyAt)
+          return
+        }
+        if(/^(Key[NFUXQO]|Digit[1-9]|BracketLeft|BracketRight)$/.test(e.code))rallyAt=-1
+      }
       if(!ticket&&(inCar(player)||inFreightCar(player))&&/^Digit[1-3]$/.test(e.code)){
         if(cameras.active!==cameras.eyes)return
         ref.hidden=true
@@ -593,6 +631,7 @@ views.canopy=canopyView
 views.mix=mixView
 views.patchbay=patchbayView
 views.salvage=salvageView
+for(const [key,item] of Object.entries(features))if(item.view)views[key]=item.view
 views.solweftReturn=returnView
 const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {

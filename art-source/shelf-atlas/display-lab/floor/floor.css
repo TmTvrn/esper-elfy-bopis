@@ -99,7 +99,7 @@
 }
 #start .brand { font-size:clamp(14px,1.55vw,19px) }
 #view.tone-study { filter:grayscale(1) }
-#start nav { display:flex; gap:1.5rem; margin:1rem auto 0; font-size:.84rem; justify-content:center }
+#start nav { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin:1rem auto 0; font-size:.84rem; justify-content:center }
 #start nav a { color:var(--mint); text-underline-offset:.24em }
 #start .brand { letter-spacing:.11em }
 .ring-hint { position:fixed; left:50%; bottom:max(12%, 6.6rem); transform:translateX(-50%); padding:.58em 1em; border-radius:22px; background:var(--gold); color:var(--ink); font-size:.96rem; font-weight:850; box-shadow:0 3px 0 #4e2338; white-space:pre; pointer-events:none }
