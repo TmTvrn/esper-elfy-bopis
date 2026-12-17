@@ -1,7 +1,7 @@
 {
  "root": "shift7",
  "sha": "d9d0ba8",
- "seconds": 53.29,
+ "seconds": 60.16,
  "rows": [
   {
    "name": "route.A1.shopper",
@@ -1444,6 +1444,18 @@
    "detail": "only at front38; no retail display"
   },
   {
+   "name": "stock.animalFaces",
+   "metric": 1190,
+   "pass": true,
+   "detail": "391 flagged pictures; top bay 07 163, bay 01 105, bay 42 69"
+  },
+  {
+   "name": "stock.unreviewedPictures",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
    "name": "lane01.reverse.w60",
    "metric": 3.333,
    "pass": true,
@@ -1508,6 +1520,30 @@
    "metric": 1.524,
    "pass": true,
    "detail": "landing 5.88 m deep x 38.78 m wide; side-by-side gaps passing along it"
+  },
+  {
+   "name": "guide.doorToPickup.stalls",
+   "metric": 22,
+   "pass": false,
+   "detail": "of 60 phases; first at -1.29,1.68"
+  },
+  {
+   "name": "guide.doorToCheckout.stalls",
+   "metric": 0,
+   "pass": true,
+   "detail": "60 traffic phases"
+  },
+  {
+   "name": "guide.doorToLift.stalls",
+   "metric": 0,
+   "pass": true,
+   "detail": "60 traffic phases"
+  },
+  {
+   "name": "guide.pickupToDoor.stalls",
+   "metric": 0,
+   "pass": true,
+   "detail": "60 traffic phases"
   }
  ]
 }

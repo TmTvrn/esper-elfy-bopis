@@ -104,3 +104,23 @@ The full patch, with all context, is in `/tmp/claude-0/s/188646723268/scratchpad
 ## Remote
 
 At the end of this run, `codex/wonder-shift` is at **88d77d8**, past 45480f9.
+
+## Codex exit at dd5a7ae compared with our patch
+
+Commit c8f3e32, served on port 5211. Captures are in `/tmp/claude-0/s/188646723268/scratchpad/r8/`: `s-exit*.png`, `s-post_eye_cart.png` and `x-{in0,till}-eye-{c,g}.png`.
+
+| Item | Our patch (5638632) | dd5a7ae (c8f3e32) | Measured at dd5a7ae |
+|---|---|---|---|
+| Door marquee | "EXIT ✦ LUNA LINE", jade on paper | **Identical** (`signs.js:26`) | From the wheel (new `?shot=exit`, (0, 14.69)): cap about 12 px at 720p, **about 18 px at 1080p**, gray **4.75:1**. From the till exit (−7.65, 4.0): about 35 → **52 px** (`x-till-eye-c.png`). |
+| Ticket backs | "↙ CHECKOUT", "LANTERN LIFT ↘": text with arrows, 1.315 × 0.335 m | **Better.** Both faces print the name on wider 1.742 m tickets with 1.537 × 0.366 m labels. Lit bulbs on both faces. The arrow is a **pin on the back** that points down and outward. | CHECKOUT back about 9 px (**about 14 px at 1080p**), gray **10.8:1**. LIFT back about 7–9 px, **9.6:1**. Both larger than ours (10 px at 1080p). |
+| Floor arrows | Paper disc with grape chevrons | **Identical** (`bolt.js`) | Disc against floor **3.02:1**, chevron against disc about 7.5:1 (`x-in0-eye-c.png`) |
+| `?shot=post` | Re-aim proposed | **Done.** `post` now starts at (−7.61, 1.61, 12.84). It shows both paper clerks with their faces, the STAR POST CHECKOUT topper with its receipt curls, and the 01 EXPRESS and 02 FAMILY badges (`s-post_eye_cart.png`). | — |
+| `?shot=exit` | — | New view from the compass back to the door | — |
+
+**Covered:** everything in exit.patch, plus larger ticket backs and the post view. **Still missing (minor):**
+
+- The floor disc contrast only just clears 3:1. A darker floor ring around each disc would add margin.
+- The compact HUD still does not say "Q Checkout".
+- From outside at (0, −8), the tickets are still only about 6 px.
+
+None of these needs exit.patch, so **I am not rebasing it**. It no longer applies at dd5a7ae because the same lines have already landed.

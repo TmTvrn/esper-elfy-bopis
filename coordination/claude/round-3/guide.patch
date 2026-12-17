@@ -1,0 +1,52 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/levels.js b/art-source/shelf-atlas/display-lab/floor/levels.js
+index 8e6c488..314acb2 100644
+--- a/art-source/shelf-atlas/display-lab/floor/levels.js
++++ b/art-source/shelf-atlas/display-lab/floor/levels.js
+@@ -43,6 +43,7 @@ function cross(points,i,up,at){
+ // Search each landing independently. The two ramps are the only links.
+ // The same polyline drives both the overhead map and the dots on the slope.
+ export function floorPlanner({ solids }) {
++  let ground
+   const plans = levels.map((_, i) => {
+     const base = STEP * i
+     const flat = solids.filter(s => s.maxY > base + 0.05 && s.minY < base + 1.8)
+@@ -67,8 +68,30 @@ export function floorPlanner({ solids }) {
+       voidBox(shaft.right,10.8)
+       voidBox(shaft.left,shaft.right,shaft.back)
+     }
++    if(i===0)ground=flat
+     return createRoutePlanner({ solids: flat })
+   })
++  // Star Post carts leave eastbound along z 2.62, then turn out through the
++  // doors at x -1.13. They stop for anyone ahead of them and a walker cannot
++  // pass within 1 m of a cart, so a westbound walk on either leg meets them
++  // head-on and both wait. Plan westbound 01 walks around that band: out of
++  // the doors along x >= 0, behind the stream at z 3.65 and across it at
++  // x -4. These boxes are route hints, not collision solids. The plain
++  // search still serves every other walk and any end inside the band.
++  const band=[[-12.2,-4.6,1.87],[-3.4,-.38,.12]].map(([minX,maxX,minZ])=>({minX,maxX,minZ,maxZ:3.4,minY:0,maxY:2}))
++  const westward=createRoutePlanner({ solids:[...ground,...band] })
++  const plan=(floor,from,goal)=>{
++    if(floor===0&&goal.x<from.x-1){
++      // A goal inside the band is approached square from its nearer edge.
++      const b=band.find(b=>goal.x>b.minX-PLAYER.halfWidth&&goal.x<b.maxX+PLAYER.halfWidth&&
++        goal.z>b.minZ-PLAYER.halfWidth&&goal.z<b.maxZ+PLAYER.halfWidth)
++      const edge=b&&{x:goal.x,z:goal.z-b.minZ<b.maxZ-goal.z?b.minZ-.27:b.maxZ+.27}
++      const part=westward(from,edge||goal)
++      if(part.length&&(!edge||plans[0].canSee(edge.x,edge.z,goal.x,goal.z)))
++        return edge?[...part,{x:goal.x,z:goal.z}]:part
++    }
++    return plans[floor](from,goal)
++  }
+   return (from, to) => {
+     const points = [], target = levelOf(to)
+     let position = from, floor = levelOf(from)
+@@ -78,7 +101,7 @@ export function floorPlanner({ solids }) {
+       floor=levelOf(position)
+     }
+     const append = goal => {
+-      const part = plans[floor](position, goal)
++      const part = plan(floor, position, goal)
+       for (const p of part) points.push({ ...p, y: STEP * floor })
+       return part.length > 0
+     }

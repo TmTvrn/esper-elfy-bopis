@@ -163,6 +163,12 @@ export async function recheck(ROOT,{only}={}){
     const windowOnly=report.ledger.filter(l=>[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
     row('stock.windowOnlyCount',windowOnly.length,true,'figures shown only in windows (review list)')
     for(const l of windowOnly)row('stock.windowOnly.'+l.id,1,false,'only at '+l.home.key+'; no retail display')
+    // Earth-animal package faces (flagged-cells.json review). The count is
+    // tracked against the baseline; any picture not yet reviewed fails.
+    const { animalFaces }=await import('./animal-faces.mjs')
+    const af=await animalFaces(ROOT)
+    row('stock.animalFaces',af.flaggedFaces,true,`${af.flaggedPictures} flagged pictures; top ${af.fixtures.slice(0,3).map(([f,n])=>f.split(' ').slice(0,2).join(' ')+' '+n).join(', ')}`)
+    row('stock.unreviewedPictures',af.unreviewed.length,!af.unreviewed.length,af.unreviewed.slice(0,5).map(u=>u.key).join(' '))
   }
   if(want('lane01')){
     // Walk lane 01 against its flow: from the front cross aisle north along the
