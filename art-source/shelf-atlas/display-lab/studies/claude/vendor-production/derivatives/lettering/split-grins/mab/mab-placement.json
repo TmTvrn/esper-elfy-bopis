@@ -140,16 +140,16 @@
           "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
           "panel": "front",
           "box": [
-            236.0,
+            82.00083333333332,
             33.5,
-            186.67,
-            52.5
+            165.33333333333334,
+            46.5
           ],
           "sheet_box": [
-            236.0,
+            82.00083333333332,
             33.5,
-            186.67,
-            52.5
+            165.33333333333334,
+            46.5
           ]
         },
         {
@@ -157,16 +157,16 @@
           "file": "mab/mab-name-outlined.svg",
           "panel": "front",
           "box": [
-            88.0,
-            640.0,
-            482.68,
-            85.0
+            349.335,
+            36.5,
+            269.335,
+            40.5
           ],
           "sheet_box": [
-            88.0,
-            640.0,
-            482.68,
-            85.0
+            349.335,
+            36.5,
+            269.335,
+            40.5
           ]
         },
         {
@@ -211,7 +211,98 @@
         }
       ],
       "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-blister-card.json",
-      "dieline_sha256": "bb740e7f3a07dc758bdfe3c86b02a6c91a92489a2cb238e2d78b5dccda6ad5cf"
+      "dieline_sha256": "bb740e7f3a07dc758bdfe3c86b02a6c91a92489a2cb238e2d78b5dccda6ad5cf",
+      "revision": {
+        "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-blister-placement-v2.json",
+        "sha256": "2c9eb6d968b8ef1be98ac46f42c2358df468868c3643a9f3bc06ccfb754de33b",
+        "kind": "blister-card placement revision (F1 fit pass)",
+        "reason": "The existing 561 mm Cabinet 13 plinth stands in front of the card bottom and hid the front name plate. The plinth is a fixture, not part of our insert, so the name moves to the header band beside the grins mark.",
+        "header_band_mm_from_card_top": [
+          33.5,
+          80.0
+        ],
+        "fit_notes": "derivatives/flats/fits/split-grins/fit.md",
+        "art_fit": "lettering is scaled to fit inside each box, keeping its aspect, and centred"
+      },
+      "superseded": {
+        "items": [
+          {
+            "element": "split-grins mark (Astra, referenced)",
+            "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+            "panel": "front",
+            "box": [
+              236.0,
+              33.5,
+              186.67,
+              52.5
+            ],
+            "sheet_box": [
+              236.0,
+              33.5,
+              186.67,
+              52.5
+            ]
+          },
+          {
+            "element": "front name plate",
+            "file": "mab/mab-name-outlined.svg",
+            "panel": "front",
+            "box": [
+              88.0,
+              640.0,
+              482.68,
+              85.0
+            ],
+            "sheet_box": [
+              88.0,
+              640.0,
+              482.68,
+              85.0
+            ]
+          },
+          {
+            "element": "side line (header strip on the back, blister cards have no side panel)",
+            "file": "mab/mab-side-outlined.svg",
+            "panel": "back",
+            "box": [
+              163.83,
+              33.5,
+              331.01,
+              46
+            ],
+            "sheet_box": [
+              921.54,
+              33.5,
+              331.01,
+              46
+            ]
+          },
+          {
+            "element": "back panel: name + {{BLURB}}",
+            "file": "mab/mab-back-live.svg",
+            "panel": "back",
+            "box": [
+              40.0,
+              137.4,
+              578.67,
+              142.21
+            ],
+            "blurb_area": [
+              50,
+              343.5,
+              558.67,
+              351.5
+            ],
+            "sheet_box": [
+              797.71,
+              137.4,
+              578.67,
+              142.21
+            ]
+          }
+        ],
+        "note": "Superseded by the F1 fit pass: the Cabinet 13 plinth hides the card bottom, so the front name plate moved to the header band beside the SPLIT GRINS logo. See derivatives/flats/fits/split-grins/fit.md and derivatives/flats/split-grins/mab-blister-placement-v2.json."
+      }
     }
   }
 }

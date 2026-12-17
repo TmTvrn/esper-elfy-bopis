@@ -24,16 +24,16 @@
           "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
           "panel": "front",
           "box": [
-            236.0,
+            82.00083333333332,
             33.5,
-            186.67,
-            52.5
+            165.33333333333334,
+            46.5
           ],
           "sheet_box": [
-            236.0,
+            82.00083333333332,
             33.5,
-            186.67,
-            52.5
+            165.33333333333334,
+            46.5
           ]
         },
         {
@@ -41,16 +41,16 @@
           "file": "mirebelly/mirebelly-name-outlined.svg",
           "panel": "front",
           "box": [
-            178.62,
-            580.0,
-            301.43,
-            77.0
+            349.335,
+            36.5,
+            269.335,
+            40.5
           ],
           "sheet_box": [
-            178.62,
-            580.0,
-            301.43,
-            77.0
+            349.335,
+            36.5,
+            269.335,
+            40.5
           ]
         },
         {
@@ -95,7 +95,98 @@
         }
       ],
       "dieline": null,
-      "derived_panel": "658.67 x 667.0 game mm card (lower-row height from studies/astra/packaging/prompts/split-grins/README.md); window bottom assumed at H - 95 and the euro slot at y 15.2-29.5 as on the upper cards. Re-place once a lower-row dieline exists."
+      "derived_panel": "658.67 x 667.0 game mm card (lower-row height from studies/astra/packaging/prompts/split-grins/README.md); window bottom assumed at H - 95 and the euro slot at y 15.2-29.5 as on the upper cards. Re-place once a lower-row dieline exists.",
+      "superseded": {
+        "items": [
+          {
+            "element": "split-grins mark (Astra, referenced)",
+            "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+            "panel": "front",
+            "box": [
+              236.0,
+              33.5,
+              186.67,
+              52.5
+            ],
+            "sheet_box": [
+              236.0,
+              33.5,
+              186.67,
+              52.5
+            ]
+          },
+          {
+            "element": "front name plate",
+            "file": "mirebelly/mirebelly-name-outlined.svg",
+            "panel": "front",
+            "box": [
+              178.62,
+              580.0,
+              301.43,
+              77.0
+            ],
+            "sheet_box": [
+              178.62,
+              580.0,
+              301.43,
+              77.0
+            ]
+          },
+          {
+            "element": "side line (header strip on the back, blister cards have no side panel)",
+            "file": "mirebelly/mirebelly-side-outlined.svg",
+            "panel": "back",
+            "box": [
+              218.29,
+              33.5,
+              222.09,
+              46
+            ],
+            "sheet_box": [
+              976.0,
+              33.5,
+              222.09,
+              46
+            ]
+          },
+          {
+            "element": "back panel: name + {{BLURB}}",
+            "file": "mirebelly/mirebelly-back-live.svg",
+            "panel": "back",
+            "box": [
+              40.0,
+              105.82,
+              578.67,
+              205.36
+            ],
+            "blurb_area": [
+              50,
+              343.5,
+              558.67,
+              283.5
+            ],
+            "sheet_box": [
+              797.71,
+              105.82,
+              578.67,
+              205.36
+            ]
+          }
+        ],
+        "note": "Superseded by the F1 fit pass: the Cabinet 13 plinth hides the card bottom, so the front name plate moved to the header band beside the SPLIT GRINS logo. See derivatives/flats/fits/split-grins/fit.md and derivatives/flats/split-grins/mirebelly-blister-placement-v2.json."
+      },
+      "revision": {
+        "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mirebelly-blister-placement-v2.json",
+        "sha256": "3feb677fc2e08d20e5b07566d3bb7118a25c25255eaf85f6b0bd4d29b7608c68",
+        "kind": "blister-card placement revision (F1 fit pass, header-band rule applied by W15)",
+        "reason": "Same rule as the upper-row v2 files: the Cabinet 13 plinth stands in front of the card bottom, so the name plate moves to the header band beside the grins mark. Front geometry copied from mab/hushlurk/tallowgob v2 (identical in all three).",
+        "header_band_mm_from_card_top": [
+          33.5,
+          80.0
+        ],
+        "art_fit": "lettering is scaled to fit inside each box, keeping its aspect, and centred",
+        "fit_notes": "derivatives/flats/fits/split-grins/fit.md"
+      }
     }
   }
 }

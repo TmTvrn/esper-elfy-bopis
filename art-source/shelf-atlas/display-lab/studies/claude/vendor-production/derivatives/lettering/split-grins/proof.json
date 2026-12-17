@@ -3,10 +3,10 @@
   "kind": "readability proof",
   "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/proof.png",
   "size": [
-    1178,
-    2675
+    1548,
+    5283
   ],
-  "rule": "front name plate rendered 48 px tall (about cart-height read size); panel shown at the same scale",
+  "rule": "front name plate rendered 48 px tall (about cart-height read size); blister-card front shown at the same scale, using the v2 header-band placement for mab, hushlurk and tallowgob",
   "tool": "scratchpad w15/grins_type.py",
-  "repo_head": "74458d436c53867a576920217dc0cd87d0210b78"
+  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d"
 }
