@@ -221,6 +221,6 @@ export function crafts(kit){
       ball(x-.012,y+.015,-.027,.015,ivory)
     }
     logo('printshop',0,2.136,.208,.463,.144)
-    figure(left?'gloaming_daub':'blot',0,2.203,.092,left?.42:.402,left?-.245:.221)
+    figure(left?'gloaming_daub':'blot',0,2.2035,.092,left?.42:.402,left?-.245:.221)
   }
 }
