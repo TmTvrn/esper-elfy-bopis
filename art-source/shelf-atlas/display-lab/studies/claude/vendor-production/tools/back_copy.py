@@ -120,9 +120,9 @@ def local_bbox(e):
 
 
 # ------------------------------------------------------------------ job data
-def load_job(jd):
-    fj = json.load(open(os.path.join(jd, 'flat.json')))
-    for n in ('dieline.json', 'flat-dieline.json'):
+def load_job(jd, stem='flat'):
+    fj = json.load(open(os.path.join(jd, f'{stem}.json')))
+    for n in ((f'{stem}-dieline.json',) if stem != 'flat' else ('dieline.json', 'flat-dieline.json')):
         if os.path.exists(os.path.join(jd, n)):
             return fj, json.load(open(os.path.join(jd, n))), os.path.join(jd, n)
     if isinstance(fj.get('dieline'), dict):
@@ -232,10 +232,10 @@ def text_el(lines, x, y, fs, fill, weight=500, anchor='middle', cls='copy', lh=1
 
 
 # ------------------------------------------------------------------ core
-def process(jd, blurb, render=False):
-    fj, dl, dlpath = load_job(jd)
+def process(jd, blurb, render=False, stem='flat'):
+    fj, dl, dlpath = load_job(jd, stem)
     job = fj['job_id']
-    path = os.path.join(jd, 'flat.svg')
+    path = os.path.join(jd, f'{stem}.svg')
     raw = open(path).read()
     tree = ET.ElementTree(ET.fromstring(raw))
     root = tree.getroot()
@@ -436,12 +436,16 @@ def process(jd, blurb, render=False):
 
         if role == 'spine' and type_svg:
             ta = svg_aspect(type_svg)
-            if ush > 1.6 * usw and ta > 1.5:   # tall spine, wide lettering: read bottom to top
-                tw = min(ush * 0.8, usw * 0.8 * ta); th = tw / ta
-                g.append(inline_svg(type_svg, -tw / 2, -th / 2, tw, th, rot=-90)); placed.append('lettering (rotated)')
+            a0, a1 = max(free, key=lambda ab: ab[1] - ab[0])   # largest clear stretch (whole panel if no art)
+            fh = a1 - a0; yc = (a0 + a1) / 2
+            if fh < 0.15 * ush:
+                placed.append('no room beside the spine art')
+            elif fh > 1.6 * usw and ta > 1.5:   # tall spine, wide lettering: read bottom to top
+                tw = min(fh * 0.8, usw * 0.8 * ta); th = tw / ta
+                g.append(inline_svg(type_svg, -tw / 2, yc - th / 2, tw, th, rot=-90)); placed.append('lettering (rotated)')
             else:
-                tw = min(usw * 0.85, ush * 0.6 * ta); th = tw / ta
-                g.append(inline_svg(type_svg, -tw / 2, -th / 2, tw, th)); placed.append('lettering')
+                tw = min(usw * 0.85, fh * 0.6 * ta); th = tw / ta
+                g.append(inline_svg(type_svg, -tw / 2, yc - th / 2, tw, th)); placed.append('lettering')
         if role == 'top' and type_svg and not has_image:
             ta = svg_aspect(type_svg)
             tw = min(usw * 0.8, ush * 0.7 * ta); th = tw / ta
@@ -505,8 +509,8 @@ def process(jd, blurb, render=False):
     fj['copy'] = {'blurb': blurb, 'rules': 'Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line',
                   'tool': 'tools/back_copy.py', 'provisional_size': prov, 'report': report}
     if render:
-        fj.update(render_job(jd, fj, dl, dlpath))
-    json.dump(fj, open(os.path.join(jd, 'flat.json'), 'w'), indent=1, ensure_ascii=False)
+        fj.update(render_job(jd, fj, dl, dlpath, stem))
+    json.dump(fj, open(os.path.join(jd, f'{stem}.json'), 'w'), indent=1, ensure_ascii=False)
     return report
 
 
@@ -561,20 +565,21 @@ def _free(top, bot, left, right, boxes):
 
 
 # ------------------------------------------------------------------ rendering
-def render_job(jd, fj, dl, dlpath):
+def render_job(jd, fj, dl, dlpath, stem='flat'):
+    aname = 'atlas' if stem == 'flat' else 'atlas-' + stem[5:]
     import cairosvg
     from PIL import Image
     scratch = os.environ.get('BACK_COPY_SCRATCH') or os.path.join(os.path.expanduser('~'), '.cache', 'back_copy')
     os.makedirs(scratch, exist_ok=True)
-    tag = os.path.basename(os.path.normpath(jd))
-    svg = open(os.path.join(jd, 'flat.svg')).read()
+    tag = os.path.basename(os.path.normpath(jd)) + ('' if stem == 'flat' else '-' + stem)
+    svg = open(os.path.join(jd, f'{stem}.svg')).read()
     absdir = os.path.abspath(jd)
     svg_abs = re.sub(r'((?:xlink:)?href)="(?!#|data:|/|https?:)([^"]+)"',
                      lambda m: f'{m.group(1)}="{os.path.normpath(os.path.join(absdir, m.group(2)))}"', svg)
     vb = [float(v) for v in dl['viewBox']]
     view = os.path.join(scratch, f'{tag}-view.svg'); open(view, 'w').write(svg_abs)
     png = cairosvg.svg2png(url=view, output_width=round(vb[2]), output_height=round(vb[3]), unsafe=True)
-    Image.open(io.BytesIO(png)).convert('RGB').save(os.path.join(jd, 'flat.png'), optimize=True)
+    Image.open(io.BytesIO(png)).convert('RGB').save(os.path.join(jd, f'{stem}.png'), optimize=True)
     # art only, for the atlas
     art_only = re.sub(r'(<g\b[^>]*id="layer-(?!art")[a-z_]+")', r'\1 style="display:none"', svg_abs)
     s = min(4.0, 7000 / max(vb[2], vb[3]))
@@ -587,11 +592,11 @@ def render_job(jd, fj, dl, dlpath):
         dlpath_use = dlpath
     py = sys.executable
     subprocess.run([py, os.path.join(HERE, 'flat_to_texture.py'), dlpath_use, '--art', ap, '-o',
-                    os.path.join(jd, 'atlas.png'), '--status', 'ready'], check=True, capture_output=True)
-    aj = json.load(open(os.path.join(jd, 'atlas.json')))
+                    os.path.join(jd, f'{aname}.png'), '--status', 'ready'], check=True, capture_output=True)
+    aj = json.load(open(os.path.join(jd, f'{aname}.json')))
     aj['sources'] = [x for x in aj.get('sources', []) if scratch not in json.dumps(x)]
     aj['art_note'] = f'Art raster rendered from flat.svg (art layer only, linked face PNGs) at {s:.2f} px/mm by tools/back_copy.py; the temporary raster is not kept.'
-    json.dump(aj, open(os.path.join(jd, 'atlas.json'), 'w'), indent=1)
+    json.dump(aj, open(os.path.join(jd, f'{aname}.json'), 'w'), indent=1)
     return {'atlas_size': [aj['output']['width'], aj['output']['height']], 'atlas_px_per_mm': aj['px_per_mm']}
 
 
@@ -611,6 +616,11 @@ def main(argv=None):
         row = deck.get(fj['job_id'])
         try:
             rep = process(jd, row['blurb'] if row else None, a.render)
+            for var in sorted(glob.glob(os.path.join(jd, 'flat-*.svg'))):   # colour/variant flats
+                stem = os.path.basename(var)[:-4]
+                if stem.endswith('-dieline') or not os.path.exists(os.path.join(jd, stem + '.json')):
+                    continue
+                rep.setdefault('variants', []).append(process(jd, row['blurb'] if row else None, a.render, stem))
             rep['blurb'] = bool(row)
             print(fj['job_id'], 'ok', rep['removed'], 'removed', len(rep['moved_front']), 'moved', '' if row else 'NO BLURB')
         except Exception as e:   # keep going; report

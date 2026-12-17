@@ -2,6 +2,23 @@
 """W9 face-extraction driver. usage: facekit.py JOBS.py JOB_ID [JOB_ID ...]
 JOBS.py defines JOBS = {job_id: cfg}. Writes only under derivatives/faces/<job>/.
 """
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import hashlib, json, os, subprocess, sys, glob, shutil, tempfile, importlib.util
 from pathlib import Path
 import numpy as np, cv2
@@ -10,10 +27,10 @@ from PIL import Image, ImageDraw
 REPO = Path('/home/user/esper-elfy-bopis')
 VP = REPO / 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP / 'derivatives/faces'
-SRC = Path('/tmp/claude-0/s/188646723268/scratchpad/vpsrc')
+SRC = Path(_MASTERS)
 COMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
-QUEUE = json.load(open('/tmp/claude-0/s/188646723268/scratchpad/queue.json'))
+PY = _sys.executable
+QUEUE = json.load(open(_QUEUE))
 TASKS = {t['id']: t for t in QUEUE['tasks']}
 MINE = set(json.load(open(FACES / 'worker-jobs.json')).get('9', []))
 sys.path.insert(0, str(VP / 'tools'))
@@ -162,7 +179,7 @@ def run(cfgs, jid):
                    method='cv2.getPerspectiveTransform + warpPerspective (premultiplied), ' +
                           ('alpha from ' + '+'.join(fc['alpha'].keys()) + ' in master space' if fc.get('alpha') else 'opaque rectangle'),
                    aspect_basis=fc.get('aspect_basis', 'measured edge lengths' if not (fc.get('size') or fc.get('aspect')) else 'set'),
-                   tool='scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)', notes=fc.get('notes'))
+                   tool='tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)', notes=fc.get('notes'))
         p.with_suffix('.json').write_text(json.dumps(rec, indent=1) + '\n')
         written.append((p, res))
     face_p = out / 'face.png'
@@ -174,7 +191,7 @@ def run(cfgs, jid):
         im = Image.open(srcimg).convert('RGBA')
         x, y, w, h = mk['rect']
         crop = im.crop((x, y, x + w, y + h))
-        tmpd = Path(tempfile.mkdtemp(dir='/tmp/claude-0/s/188646723268/scratchpad/w9'))
+        tmpd = Path(tempfile.mkdtemp(dir=(_SCR + '/w9')))
         cp = tmpd / 'crop.png'
         if mk.get('mode') == 'gc':
             arr = np.array(crop.convert('RGB'))
@@ -240,7 +257,7 @@ def run(cfgs, jid):
                    mark=mk.get('label'), mark_params={k: v for k, v in mk.items() if k not in ('label', 'notes')}, source_image=(rel(srcimg) if mk.get('src', 'master') != 'master' else m['image']),
                    source_rect_xywh=mk['rect'], method=('tools/cutout.py ' + kw['mode']) if rep else ({'sat': 'HSV saturation mask, holes filled, largest components', 'gc': 'cv2.grabCut with inner rect, 8 iterations'}.get(mk.get('mode'), 'polygon mask')),
                    cutout_report={k: rep[k] for k in ('mode', 'alpha_coverage_pct', 'fringe', 'halo_ratio', 'confidence') if k in rep} if rep else None,
-                   cutout_params=(rep or {}).get('params'), tool='scratchpad w9/facekit.py', notes=mk.get('notes'))
+                   cutout_params=(rep or {}).get('params'), tool='tools/workers/w9/facekit.py', notes=mk.get('notes'))
         mark_p.with_suffix('.json').write_text(json.dumps(rec, indent=1) + '\n')
         shutil.rmtree(tmpd, ignore_errors=True)
     # type
@@ -272,7 +289,7 @@ def run(cfgs, jid):
                        corrections=ty.get('corrections'))
             (out / f'{dst}.json').write_text(json.dumps(rec, indent=1, ensure_ascii=False) + '\n')
         import cairosvg
-        type_png = Path(tempfile.mkdtemp(dir='/tmp/claude-0/s/188646723268/scratchpad/w9')) / 'type.png'
+        type_png = Path(tempfile.mkdtemp(dir=(_SCR + '/w9'))) / 'type.png'
         cairosvg.svg2png(url=str(out / 'type-outlined.svg'), write_to=str(type_png), output_height=300)
     # proof
     neigh = [p for p in sorted(glob.glob(str(FACES / '*/face.png')))

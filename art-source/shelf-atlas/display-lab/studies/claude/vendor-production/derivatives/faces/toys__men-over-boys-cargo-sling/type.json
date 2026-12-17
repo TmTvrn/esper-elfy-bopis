@@ -31,12 +31,18 @@
     "BOLT CREW",
     "CARGO SLING"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__men-over-boys-cargo-sling.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/type.spec.json",
   "spec_sha256": "b5f98ab6e3cf8c35ed36908c89469127330e02ad79c854343e30240c2d3b626e",
   "sources": [],
   "proposed_use": "Cargo Sling",
   "board": "salvage",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/men-over-boys-cargo-sling"
+  "job_id": "toys/men-over-boys-cargo-sling",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": null,
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+  }
 }

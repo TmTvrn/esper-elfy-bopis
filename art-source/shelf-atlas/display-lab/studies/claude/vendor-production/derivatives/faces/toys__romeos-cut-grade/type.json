@@ -31,12 +31,18 @@
     "BOLT CREW",
     "CUT & GRADE"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__romeos-cut-grade.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.spec.json",
   "spec_sha256": "dc11371c4970603180e8af58d911f67d653d0fa673c493318b77bc59c793504e",
   "sources": [],
   "proposed_use": "Cut & Grade",
   "board": "salvage",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/romeos-cut-grade"
+  "job_id": "toys/romeos-cut-grade",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": null,
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+  }
 }

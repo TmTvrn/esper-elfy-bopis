@@ -31,12 +31,18 @@
     "BOLT CREW",
     "SALVAGE TRUCK"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__noco-salvage-truck.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/type.spec.json",
   "spec_sha256": "de83317fcf33cc69aed45a8e0e58a7544c8b81e4044f059b8c77ab98637a514a",
   "sources": [],
   "proposed_use": "Bolt Crew · Salvage Truck",
   "board": "construction",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/noco-salvage-truck"
+  "job_id": "toys/noco-salvage-truck",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": null,
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+  }
 }

@@ -24,12 +24,18 @@
     "QUANTUM",
     "COOKIES"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-retail__quantum-cookies-pack.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/type.spec.json",
   "spec_sha256": "d759c7387ede1069dca971ca8a08273c6f067162964efa29e78f0dac68f3c318",
   "sources": [],
   "proposed_use": "Quantum Cookies · complete the portal",
   "board": "treats",
   "prompt": null,
   "notes": null,
-  "job_id": "retail/quantum-cookies-pack"
+  "job_id": "retail/quantum-cookies-pack",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": null,
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+  }
 }

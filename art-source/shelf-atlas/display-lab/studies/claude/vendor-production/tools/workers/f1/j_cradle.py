@@ -1,3 +1,20 @@
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 from build import *
 NEON_COMMIT = '82bc214d51dd84eedf54e01e42ae947cbe89b23d'
 NP = 'art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/crystal-cradle'
@@ -54,8 +71,8 @@ i = svg.index('<g id="layer-tooling"')
 svg = svg[:i] + layer + svg[i:]
 svg = svg.replace('<title>', f'<!-- Dressed by BOPIS F1 over Neon crystal-cradle-dieline.svg @ {NEON_COMMIT[:7]} (geometry, Neon ink and tooling layers copied unchanged). -->\n<title>', 1)
 open(f'{OUT}/dressed.svg', 'w').write(svg)
-open('/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-cradle.svg', 'w').write(svg.replace(f'href="{rel}/', f'href="{fdir}/'))
-png = cairosvg.svg2png(url='/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-cradle.svg', output_width=486 * 3, output_height=428 * 3, unsafe=True)
+open((_SCR + '/f1/tmp-cradle.svg'), 'w').write(svg.replace(f'href="{rel}/', f'href="{fdir}/'))
+png = cairosvg.svg2png(url=(_SCR + '/f1/tmp-cradle.svg'), output_width=486 * 3, output_height=428 * 3, unsafe=True)
 im = Image.open(io.BytesIO(png)).convert('RGBA'); bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
 bg.convert('RGB').save(f'{OUT}/dressed.png', optimize=True)
 fj = json.load(open(f'{fdir}/face.json'))
@@ -72,6 +89,6 @@ prov = {'kind': 'dressed structural flat', 'status': 'ready', 'worker': 'F1', 'o
                          'rear': 'flood with portal, duet hole and cord slot clear; {{BLURB}} on plinth, study mark in mulberry band',
                          'lid': 'flood on 20 mm rim only; 76x76 skylight and its frame clear; type on the front rim'},
         'dominant_colour': dom, 'layer': 'layer-bopis-dressing between Neon layer-artwork and layer-tooling',
-        'tool': 'scratchpad f1/j_cradle.py'}
+        'tool': 'tools/workers/f1/j_cradle.py'}
 json.dump(prov, open(f'{OUT}/dressed.json', 'w'), indent=1)
 print(cands, dom)

@@ -1,17 +1,34 @@
 """W15: Split Grins figure lettering, placement and previews."""
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import json, os, subprocess, hashlib, io
 import cairosvg
 from PIL import Image, ImageDraw, ImageOps, ImageFont
 
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+PY = _sys.executable
 REPO = '/home/user/esper-elfy-bopis'
 VP = REPO + '/art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FLATS = VP + '/derivatives/flats/split-grins'
 OUT = VP + '/derivatives/lettering/split-grins'
-SRC = '/tmp/claude-0/s/188646723268/scratchpad/vpsrc'
+SRC = _MASTERS
 GRINS_REL = 'art-source/shelf-atlas/display-lab/studies/astra/finishing/grins'
 GRINS = SRC + '/' + GRINS_REL
-SPECS = '/tmp/claude-0/s/188646723268/scratchpad/w15/specs'
+SPECS = (_SCR + '/w15/specs')
 os.makedirs(SPECS, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 SRC_COMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
 HEAD = subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
@@ -196,7 +213,7 @@ def composite(fig, pl, ppm=0.75):
     json.dump({'status': 'ready', 'kind': 'composite preview', 'figure': name, 'output': {'path': rel(out), 'width': prev.width, 'height': prev.height, 'px_per_mm': ppm},
                'sources': [{'path': rec.get('dieline'), 'sha256': rec.get('dieline_sha256')} for rec in pl.values()] +
                           [{'path': GRINS_REL + '/split-grins.webp', 'commit': SRC_COMMIT, 'sha256': sha(GRINS + '/split-grins.webp'), 'use': 'referenced for preview only, not copied'}],
-               'note': 'Plum tint on printable panels is a preview aid only.', 'tool': 'scratchpad w15/grins_type.py', 'repo_head': HEAD},
+               'note': 'Plum tint on printable panels is a preview aid only.', 'tool': 'tools/workers/w15/grins_type.py', 'repo_head': HEAD},
               open(out[:-4] + '.json', 'w'), indent=2)
     return out
 
@@ -249,7 +266,7 @@ def proof(allplans):
     for r in rows: s.paste(r, (10, y)); y += r.height
     p = os.path.join(OUT, 'proof.png'); s.save(p, optimize=True)
     json.dump({'status': 'ready', 'kind': 'readability proof', 'output': rel(p), 'size': list(s.size), 'rule': 'front name plate rendered 48 px tall (about cart-height read size); panel shown at the same scale',
-               'tool': 'scratchpad w15/grins_type.py', 'repo_head': HEAD}, open(p[:-4] + '.json', 'w'), indent=2)
+               'tool': 'tools/workers/w15/grins_type.py', 'repo_head': HEAD}, open(p[:-4] + '.json', 'w'), indent=2)
 
 if __name__ == '__main__':
     main()

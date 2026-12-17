@@ -1,0 +1,40 @@
+{
+  "lines": [
+    {
+      "text": "CHROMABYTE",
+      "font": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "size": 120,
+      "tracking": 0.0,
+      "case": "upper",
+      "fill": "#fbefd6",
+      "shadow": {
+        "type": "drop",
+        "dx": 6,
+        "dy": 6,
+        "color": "#ee7a1c"
+      }
+    },
+    {
+      "text": "Tricolor crisps",
+      "font": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "size": 52,
+      "tracking": 0.01,
+      "case": "as-is",
+      "fill": "#f6c618",
+      "gap": 24
+    }
+  ],
+  "background": "#2a0b2e",
+  "padding": 30,
+  "name": "type",
+  "source": {
+    "board": "tasting",
+    "proposed_use": "Chromabyte",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

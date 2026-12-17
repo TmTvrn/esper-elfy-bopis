@@ -50,7 +50,7 @@ img.save(out / 'mark.png', optimize=True)
 prev = {k: mj.get(k) for k in ('method', 'status') if k in mj}
 mj['method'] = (mj.get('method') or '') + f"; W14 local fix: cv2.grabCut seeded from a hand-traced polygon in box {cfg['box']} (master px), alpha = " + ("grabCut (replaces previous in box)" if cfg.get("replace") else "min(previous, grabCut)") + ", 1 px choke"
 mj['status'] = 'ready'
-mj['cleanup'] = {'worker': 'W14', 'tool': 'scratchpad w14/local.py', 'box': cfg['box'], 'seed_poly': cfg['poly'], 'band_px': band,
+mj['cleanup'] = {'worker': 'W14', 'tool': 'tools/workers/w14/local.py', 'box': cfg['box'], 'seed_poly': cfg['poly'], 'band_px': band,
                  'mark_origin_in_master': [int(ox), int(oy)], 'note': cfg.get('note'), 'previous': prev}
 (out / 'mark.json').write_text(json.dumps(mj, indent=1, ensure_ascii=False) + '\n')
 # proof via fix's proof code path

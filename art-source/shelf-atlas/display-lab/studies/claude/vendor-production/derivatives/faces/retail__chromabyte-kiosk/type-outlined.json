@@ -31,12 +31,18 @@
     "CHROMABYTE",
     "Tricolor crisps"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-retail__chromabyte-kiosk.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/type.spec.json",
   "spec_sha256": "f196bd311e4f8c9dd85007c9061747481ea1a51555f80b299cbe871dee8609d2",
   "sources": [],
   "proposed_use": "Chromabyte",
   "board": "tasting",
   "prompt": null,
   "notes": null,
-  "job_id": "retail/chromabyte-kiosk"
+  "job_id": "retail/chromabyte-kiosk",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": null,
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+  }
 }

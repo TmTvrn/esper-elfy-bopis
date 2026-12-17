@@ -1,0 +1,31 @@
+{
+  "lines": [
+    {
+      "text": "THRUM",
+      "font": "Caladea",
+      "weight": 400,
+      "size": 120,
+      "tracking": 0.55,
+      "case": "upper",
+      "fill": "#5a1424"
+    },
+    {
+      "text": "Nectar",
+      "font": "Caladea",
+      "weight": 400,
+      "italic": true,
+      "size": 48,
+      "tracking": 0.12,
+      "case": "as-is",
+      "fill": "#b8802a",
+      "gap": 20
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "nectar",
+    "proposed_use": "Thrum \u00b7 nectar",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

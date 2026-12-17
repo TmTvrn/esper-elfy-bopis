@@ -1,3 +1,20 @@
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import json
 from pathlib import Path
 D = Path('/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/mixed-rows')
@@ -43,6 +60,6 @@ L += ['## Notes', '',
  '- **Lip risk.** Packs whose lettering sits on the bottom rail (for example Pop Ops cartons and several build sets) lose part of the product line behind a 38 mm price channel. Either raise them on a riser or use a 20 mm lip on that shelf.',
  '- **Small packs.** Pouches, cans and blisters under 60 px tall at 2 m (Four small discoveries, the Black Lagoon tin, several charms) need a peg or riser near eye height, or a facing of two or three, to read from the aisle.',
  '- **Sizes.** These come from face-specs and plan. Some faces are partial prints (header strips, label wraps), so they draw shorter than their package. That is honest to the face file, but those packs need the full pack art before final placement.',
- '- **Next.** Astra owns the floor code and can place these orders on the named fixtures. Re-run with `/tmp/claude-0/s/188646723268/scratchpad/w16/mixed.py` (claude/vendor-production) once face-specs is complete.', '']
+ ('- **Next.** Astra owns the floor code and can place these orders on the named fixtures. Re-run with `' + _SCR + '/w16/mixed.py` (claude/vendor-production) once face-specs is complete.'), '']
 (D / 'README.md').write_text('\n'.join(L))
 print(len(L))

@@ -1,19 +1,36 @@
 #!/usr/bin/env python3
 """W13: game derivatives for every ready face job; family sheets; README; status. Idempotent; re-run as jobs finish."""
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import json, os, subprocess, glob, hashlib, re
 from pathlib import Path
 REPO=Path('/home/user/esper-elfy-bopis')
 VP=REPO/'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES=VP/'derivatives/faces'; OUT=VP/'derivatives/game/faces'
-PY='/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'; TOOL=str(VP/'tools/game_derivative.py')
-SRC=Path('/tmp/claude-0/s/188646723268/scratchpad/vpsrc')
-Q={t['id']:t for t in json.load(open('/tmp/claude-0/s/188646723268/scratchpad/queue.json'))['tasks']}
+PY=_sys.executable; TOOL=str(VP/'tools/game_derivative.py')
+SRC=Path(_MASTERS)
+Q={t['id']:t for t in json.load(open(_QUEUE))['tasks']}
 WJ=json.load(open(FACES/'worker-jobs.json'))
 FAM={'1':'cabinet-portal','2':'cabinet-portal','3':'ooze','4':'water','5':'salvage-construction','6':'ride',
      '7':'botany','8':'music','9':'plush','10':'gifts','11':'signs','12':'kiosk'}
 job2fam={j:FAM[w] for w,js in WJ.items() for j in js}
 import re as _re
-for _f in glob.glob('/tmp/claude-0/s/188646723268/scratchpad/face-w*.txt'):
+for _f in glob.glob((_SCR + '/face-w*.txt')):
     for _m in _re.finditer(r'^W(\d+): (.+)$', open(_f).read(), _re.M):
         for _j in _m.group(2).split(','): job2fam[_j.strip()]=FAM.get(_m.group(1),'?')
 for _f in glob.glob(str(FACES/'_status/W*.tsv')):

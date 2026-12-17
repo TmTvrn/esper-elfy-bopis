@@ -48,6 +48,12 @@
  "alpha_params": null,
  "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
  "aspect_basis": "measured edge lengths",
- "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
- "notes": "Flat campaign art; kept whole and opaque."
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Flat campaign art; kept whole and opaque.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
 }

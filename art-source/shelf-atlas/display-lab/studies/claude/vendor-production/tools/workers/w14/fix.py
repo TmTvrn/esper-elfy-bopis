@@ -5,6 +5,23 @@ CFG: {"poly": [[x,y],...] master px, "band": 6, "holes": [[poly],...], "fg": "su
       "force_fg": [[poly],...], "force_bg": [[poly],...], "note": "..."}
 Writes mark.png (or --dry preview on magenta), updates mark.json, regenerates proof.jpg.
 """
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import json, sys, subprocess, hashlib, tempfile
 from pathlib import Path
 import numpy as np, cv2
@@ -13,8 +30,8 @@ from PIL import Image, ImageDraw
 REPO = Path('/home/user/esper-elfy-bopis')
 VP = REPO / 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP / 'derivatives/faces'
-SRC = Path('/tmp/claude-0/s/188646723268/scratchpad/vpsrc')
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+SRC = Path(_MASTERS)
+PY = _sys.executable
 
 
 def polymask(shape, polys, val=255):
@@ -94,13 +111,13 @@ def run(job, cfg, dry=None):
                      f'inside eroded polygon = {"sure" if cfg.get("fg", "sure") == "sure" else "probable"} fg, {band} px band probable), 1 px choke, 0.7 px feather',
               seed_poly=poly, seed_band_px=band, seed_holes=cfg.get('holes'), force_fg=cfg.get('force_fg'), force_bg=cfg.get('force_bg'),
               crop_box_xywh=[int(x0 + l0), int(y0 + t0), int(img.width), int(img.height)],
-              status='ready', cleanup={'worker': 'W14', 'tool': 'scratchpad w14/fix.py', 'note': cfg.get('note'), 'previous': prev})
+              status='ready', cleanup={'worker': 'W14', 'tool': 'tools/workers/w14/fix.py', 'note': cfg.get('note'), 'previous': prev})
     (out / 'mark.json').write_text(json.dumps(mj, indent=1, ensure_ascii=False) + '\n')
     # proof
     pj = json.loads((out / 'proof.json').read_text()) if (out / 'proof.json').exists() else {}
     neigh = [str(REPO / p) for p in pj.get('neighbors', []) if (REPO / p).exists()]
     import cairosvg
-    tp = Path(tempfile.mkdtemp(dir='/tmp/claude-0/s/188646723268/scratchpad/w14')) / 'type.png'
+    tp = Path(tempfile.mkdtemp(dir=(_SCR + '/w14'))) / 'type.png'
     cmd = [PY, str(VP / 'tools/face_proof.py'), '--job', mj.get('job_id', job), '--master', str(master),
            '--face', str(out / 'face.png'), '--mark', str(out / 'mark.png'), '--out', str(out / 'proof.jpg')]
     if (out / 'type-outlined.svg').exists():

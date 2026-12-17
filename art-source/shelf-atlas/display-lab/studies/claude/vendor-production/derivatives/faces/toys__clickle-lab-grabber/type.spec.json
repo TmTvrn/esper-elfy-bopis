@@ -1,0 +1,50 @@
+{
+  "lines": [
+    {
+      "text": "Clickle",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.02,
+      "case": "as-is",
+      "fill": "#ff4fa3",
+      "outline": {
+        "color": "#1c3fae",
+        "width": 12
+      }
+    },
+    {
+      "text": "LAB",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 60,
+      "tracking": 0.3,
+      "case": "upper",
+      "fill": "#ffffff",
+      "outline": {
+        "color": "#1c3fae",
+        "width": 8
+      }
+    },
+    {
+      "text": "Grabber",
+      "font": "Inter",
+      "weight": 700,
+      "size": 40,
+      "tracking": 0.12,
+      "case": "upper",
+      "fill": "#1a1a1a",
+      "outline": {
+        "color": "#ffd23a",
+        "width": 10
+      }
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Build a grabber",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

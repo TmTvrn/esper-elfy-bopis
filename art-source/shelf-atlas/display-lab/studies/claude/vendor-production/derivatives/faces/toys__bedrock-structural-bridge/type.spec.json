@@ -1,0 +1,47 @@
+{
+  "lines": [
+    {
+      "text": "BEDROCK",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 110,
+      "tracking": 0.06,
+      "case": "upper",
+      "fill": "#e9e1cf",
+      "outline": {
+        "color": "#5b5546",
+        "width": 6
+      }
+    },
+    {
+      "text": "STRUCTURAL",
+      "font": "Inter",
+      "weight": 600,
+      "size": 30,
+      "tracking": 0.4,
+      "case": "upper",
+      "fill": "#e9e1cf",
+      "outline": {
+        "color": "#5b5546",
+        "width": 4
+      }
+    },
+    {
+      "text": "Lift Bridge",
+      "font": "Inter Display",
+      "weight": 600,
+      "size": 72,
+      "tracking": 0.08,
+      "case": "upper",
+      "fill": "#c79a62",
+      "gap": 40
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Lift Bridge",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

@@ -52,7 +52,7 @@
  "method": "cv2.grabCut seeded from a hand-traced polygon (GC_INIT_WITH_MASK: outside dilated polygon = bg, inside eroded polygon = sure fg, 5 px band probable), 1 px choke, 0.7 px feather",
  "cutout_report": null,
  "cutout_params": null,
- "tool": "scratchpad w9/facekit.py",
+ "tool": "tools/workers/w9/facekit.py",
  "notes": " Needs a hand mask before seal use.",
  "seed_poly": [
   [
@@ -164,7 +164,7 @@
  ],
  "cleanup": {
   "worker": "W14",
-  "tool": "scratchpad w14/fix.py",
+  "tool": "tools/workers/w14/fix.py",
   "note": "Cushion retraced in full (previous colour key clipped the top hump and kept a quilt fleck).",
   "previous": {
    "method": "HSV saturation mask, holes filled, largest components",
@@ -175,6 +175,18 @@
     532,
     235
    ]
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/fix.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
   }
+ },
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
  }
 }

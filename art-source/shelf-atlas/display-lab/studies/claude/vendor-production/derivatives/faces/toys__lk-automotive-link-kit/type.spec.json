@@ -1,0 +1,24 @@
+{
+  "lines": [
+    {
+      "text": "Link Kit",
+      "font": "Inter Display",
+      "weight": 700,
+      "size": 110,
+      "tracking": 0.14,
+      "case": "upper",
+      "fill": "#c9a47a",
+      "outline": {
+        "color": "#1c2740",
+        "width": 6
+      }
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Link Kit",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

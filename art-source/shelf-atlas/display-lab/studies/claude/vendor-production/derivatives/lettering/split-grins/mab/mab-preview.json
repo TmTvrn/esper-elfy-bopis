@@ -25,6 +25,12 @@
     }
   ],
   "note": "Plum tint on printable panels is a preview aid only.",
-  "tool": "scratchpad w15/grins_type.py",
-  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d"
+  "tool": "tools/workers/w15/grins_type.py",
+  "repo_head": "a34fbb75122944f86b4d9c2286c51d974cf5803d",
+  "tool_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w15/grins_type.py",
+    "branch": "claude/vendor-production",
+    "commit": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  }
 }

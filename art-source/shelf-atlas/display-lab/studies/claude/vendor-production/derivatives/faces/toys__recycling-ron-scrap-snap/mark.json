@@ -29,7 +29,7 @@
  "face": "Bolt Crew wordmark",
  "cleanup": {
   "worker": "W14",
-  "tool": "scratchpad w14/local.py",
+  "tool": "tools/workers/w14/local.py",
   "box": [
    628,
    0,
@@ -95,6 +95,12 @@
   "previous": {
    "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [14, 0, 762, 237], params {'open_': 41}, clipped boxes [[0, 0, 378, 44], [0, 0, 42, 80], [500, 0, 760, 46]]; W14 local fix: cv2.grabCut seeded from a hand-traced polygon in box [358, 0, 540, 58] (master px), alpha = grabCut (replaces previous in box), 1 px choke",
    "status": "ready"
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/local.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
   }
  }
 }

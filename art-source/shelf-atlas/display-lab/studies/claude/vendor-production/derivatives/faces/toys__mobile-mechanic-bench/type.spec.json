@@ -1,0 +1,38 @@
+{
+  "lines": [
+    {
+      "text": "BOLT CREW",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#f6c612",
+      "outline": {
+        "color": "#1f3fae",
+        "width": 14
+      }
+    },
+    {
+      "text": "Fold-out Service Bay",
+      "font": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "size": 64,
+      "tracking": 0.04,
+      "case": "upper",
+      "fill": "#efe2c0",
+      "outline": {
+        "color": "#141414",
+        "width": 8
+      }
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Fold-out service bay",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

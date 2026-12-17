@@ -195,15 +195,18 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/fits/tmp-hushlurk-window-carton.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/hushlurk/window-carton/dressed.svg",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/hushlurk/window-carton/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/hushlurk/window-carton/atlas.png",
    "--status",
-   "ready"
+   "ready",
+   "--px-per-mm",
+   "3"
   ],
-  "made": "2026-12-17T20:34:39Z"
+  "made": "2026-12-17T20:34:39Z",
+  "art_note": "The original run passed a temporary raster render of dressed.svg at 3 px/mm. Regenerate with --art dressed.svg --px-per-mm 3 (flat_to_texture.py rasterises SVG art with cairosvg)."
  },
  "art_note": "Art = #65195f board + six-figure lettering placement (hushlurk-placement.json; blister front from hushlurk-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
 }
