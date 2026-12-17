@@ -125,6 +125,17 @@ const css = `
 #study .close { font-size:14px; font-weight:650; margin-top:1.8vh }
 `
 
+export function describePrint(p) {
+  // A spine is the same product. Show the front in the inspector.
+  if (p.game) return {title:p.game.title,kind:'Z-PIX 64',detail:p.game.publisher,uv:p.game.cover.uv}
+  const stock = catalog.get(p.source), original = ORIGINAL_ITEMS[p.img]
+  const meta = stock || original || ITEMS[p.img]
+  if (!meta) return
+  const kind = original ? 'Original package' : stock && stock.kind !== 'research' ? 'Concept crop' : 'Collector photo'
+  const detail = meta.id?.replace(/^research-/, '') || meta.year || p.img.replace(/\.webp$/, '')
+  return {title:meta.title, kind, detail, uv:p.uv, stock}
+}
+
 export function addInspection({ player, controls, cameras, bays, bus, loop, lab, study }) {
   const style = document.createElement('style')
   style.textContent = css
@@ -174,11 +185,9 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
       return reveal(hit)
     }
     const { bay, p }=hit
-    const stock = catalog.get(p.source), original = ORIGINAL_ITEMS[p.img]
-    const meta = stock || original || ITEMS[p.img]
+    const meta = describePrint(p)
     if (!meta) return
-    const kind = original ? 'Original package' : stock && stock.kind !== 'research' ? 'Concept crop' : 'Collector photo'
-    const detail = meta.id?.replace(/^research-/, '') || meta.year || p.img.replace(/\.webp$/, '')
+    const {stock, kind, detail} = meta
     ui.querySelector('.shelf').textContent = bay.id + '   /   ' + bay.title
     ui.querySelector('h3').textContent = meta.title
     ui.querySelector('.source').textContent = kind + '   ·   ' + detail
@@ -195,7 +204,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
       image.onload = () => {
         if (request !== image) return
         const w = image.naturalWidth, h = image.naturalHeight
-        const [u0,v0,u1,v1] = p.uv
+        const [u0,v0,u1,v1] = meta.uv
         const cut = full ? stock.crop : [w*u0,h*(1-v1),w*(u1-u0),h*(v1-v0)]
         // Printed tiles are square. Restore the original proportions on the card.
         const aspect = stock ? stock.crop[2]/stock.crop[3] : cut[2]/cut[3]

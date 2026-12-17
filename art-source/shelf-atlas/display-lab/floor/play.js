@@ -1,3 +1,4 @@
+import { addGamePreview } from './game-shelf.js'
 import { jawbox } from './jawbox-site.js'
 import { counterDispatch } from './counter-porters.js'
 import { archiveMode } from './pickup-route.js'
@@ -159,6 +160,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const wheel=addWonder(scene,0,20), train=addTrain(scene)
   const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
   const tiles=miniatures(archive.bays)
+  if(!archiveMode)addGamePreview(tiles)
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)

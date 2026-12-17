@@ -3,6 +3,7 @@ import { ORIGINAL_ITEMS } from './originals.js'
 import { plushStage, prizeCounter } from './plush-playbills.js'
 import { shelfAddress } from './department-signs.js'
 import { collectorDisplay, families, wallPrint } from './visitor-prints.js'
+import { gameShelf } from './game-shelf.js'
 
 // A product in a stack is indexed by its crop ID. The separately painted
 // boxes can share that ID, so keep those by their own image path instead.
@@ -134,6 +135,7 @@ export function presentStock(archive){
       })
       return {...b,prims}
     }
+    if(b.id==='10')return gameShelf(b)
     if(b.id==='18')return {...b,prims:plushStage(b.prims,fit)}
     if(b.id==='19')return {...b,prims:prizeCounter(b.prims,fit)}
     const stack=stacks.find(s=>s.id===b.id),lot=lots[b.id]

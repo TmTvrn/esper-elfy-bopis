@@ -63,7 +63,31 @@ export class LabScene {
     this.boxes.visible = !enabled
   }
   async distantArt(file, tiles) {
-    const shared = await new THREE.TextureLoader().loadAsync(assetUrl(file).href)
+    // Live-only sheets may supply a tiny fourth entry for a free cell.
+    // Load only their preview here. Full prints stay on the normal queue.
+    const overlays=[...tiles].filter(([key,tile])=>tile[3]&&this.images.has(key))
+    const loader=new THREE.ImageLoader()
+    const [base,...art]=await Promise.all([
+      loader.loadAsync(assetUrl(file).href),
+      ...overlays.map(([,tile])=>loader.loadAsync(assetUrl(tile[3]).href).catch(error=>{
+        // Losing one live thumbnail must not blank the entire store.
+        console.warn('Missing shelf preview',tile[3],error)
+        return null
+      })),
+    ])
+    let source=base
+    if(art.some(Boolean)){
+      source=document.createElement('canvas')
+      source.width=base.width
+      source.height=base.height
+      const ctx=source.getContext('2d')
+      ctx.drawImage(base,0,0)
+      overlays.forEach(([, [x,y,w]],i)=>{
+        if(art[i])ctx.drawImage(art[i],x+1,y+1,w-2,w-2)
+      })
+    }
+    const shared = new THREE.Texture(source)
+    shared.needsUpdate=true
     shared.colorSpace = THREE.SRGBColorSpace
     shared.anisotropy = 4
     for(const m of this.miniMaterials) {

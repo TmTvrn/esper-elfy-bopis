@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {STOCK} from '../catalog/catalog.js'
 import {ORIGINAL_ITEMS} from '../floor/originals.js'
 import {miniatures} from '../floor/miniatures.js'
+import {addGamePreview,gameSheet} from '../floor/game-shelf.js'
 import {buildFloor} from '../floor/plan.js'
 import {presentStock} from '../floor/presentation.js'
 import {inspectionTarget} from '../floor/inspect.js'
@@ -15,6 +16,7 @@ const source=structuredClone([archive.bays,archive.extras])
 const store=presentStock(archive)
 const indexed=new Map(STOCK.map(p=>[p.id,p]))
 const plates=miniatures(archive.bays)
+addGamePreview(plates)
 const prints=new Map(archive.bays.flatMap(b=>b.prims.filter(p=>p.source).map(p=>[p.source,p])))
 const changed=store.bays.filter((b,i)=>b!==archive.bays[i])
 const street=changed.find(b=>b.id==='07')
@@ -23,7 +25,7 @@ test('the archive retains every price, facing and tile while live play uses the 
   assert.deepEqual([archive.bays,archive.extras],source)
   assert.deepEqual([...prints.keys()].sort(),[...indexed.keys()].sort())
   assert.deepEqual(changed.map(b=>b.id).sort(),[
-    '01','02','04','05','06','07','08','09','17','18','19','20','22','23',
+    '01','02','04','05','06','07','08','09','10','17','18','19','20','22','23',
     '25','26','27','28','29','30','31','32','33','34','35','36','37','38','39',
     '40','41','42','43','44','45','46','47',
   ])
@@ -70,6 +72,14 @@ test('each live facing points to the right crop or a separately painted package'
   const original=new Set(archive.bays.flatMap(b=>b.prims))
   for(const p of [...changed.flatMap(b=>b.prims),...refills]){
     if(!p.img)continue
+    if(p.game){
+      assert.equal(p.img,gameSheet)
+      assert.equal(p.title,p.game.title)
+      const panel=p.isSpine?p.game.spine:p.game.cover
+      assert.deepEqual(p.uv,panel.uv)
+      assert.deepEqual(p.crop,panel.crop)
+      continue
+    }
     // Unmodified collector photos and the untouched parts of the original
     // package shelves resolve their metadata from the original image key.
     if(!p.source&&original.has(p))continue
