@@ -16,7 +16,7 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world,extras,bays}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,(m,range)=>tracked.push({mesh:m,range,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle','pinwheel'])
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle','paddle','pinwheel'])
   assert.equal(tracked.length,rotors.length)
   assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
@@ -50,6 +50,30 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
       assert.ok(Math.hypot(p.getX(j),p.getY(j))<=limit && min.z<=p.getZ(j) && p.getZ(j)<=max.z,name)
     }
   }
+})
+
+test('the canal wheel sits on its copper pin and clears the flume, lock and sign',()=>{
+  const {accents,extras}=buildFloor(),scene=new Scene()
+  const booth=extras.find(b=>b.title==='Discovery Lab')
+  const wheels=accents.filter(a=>a.rotor==='paddle' && a.display===booth.level+'/'+booth.x+'/'+booth.z)
+  assert.equal(wheels.length,1)
+  const [wheel]=wheels
+  addRotors(scene,wheels,()=>{})
+  // Transform the full swept cylinder into shelf space. Only the axle
+  // can enter it, including between the animation's sampled frames.
+  const {x,y,z}=new Vector3(wheel.x-booth.x,wheel.y-booth.y,wheel.z-booth.z)
+    .applyAxisAngle(new Vector3(0,1,0),-booth.ry)
+  const {min,max}=scene.children[0].geometry.boundingBox,scale=wheel.radius
+  const touched=booth.prims.filter(p=>{
+    if(p.kind!=='box'||p.z+p.d/2<=z+min.z*scale||p.z-p.d/2>=z+max.z*scale)return false
+    const dx=x-p.x,dy=y-p.y-p.h/2,c=Math.cos(p.rz),s=Math.sin(p.rz)
+    const u=Math.max(0,Math.abs(dx*c+dy*s)-p.w/2),v=Math.max(0,Math.abs(dy*c-dx*s)-p.h/2)
+    return Math.hypot(u,v)<scale*max.x
+  })
+  assert.equal(touched.length,1)
+  const [pin]=touched
+  assert.equal(pin.color,'#ff853e')
+  assert.ok(Math.hypot(x-pin.x,y-pin.y-pin.h/2)<1e-6)
 })
 
 test('the looping locomotive runs on its wheels through the whole circuit',()=>{

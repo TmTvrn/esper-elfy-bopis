@@ -167,7 +167,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       const top=run(sign*(end-.025),z,width,sign*pi/2,rows,step,type,.18,.5)
       endSign(b,kit,sign,z,width,top,end)
     }
-    mast(b,kit)
+    mast(b,kit,accents)
     buildWindow(ctx,b)
   }
 

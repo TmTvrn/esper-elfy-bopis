@@ -1,3 +1,5 @@
+import {crown} from './crest-studies.js'
+
 // Department names come from the directory. These triples specify fascia,
 // accent and enamel colours. The silhouettes share the shelf's solid batch.
 const paper='#fff4d5',ink='#171530'
@@ -31,6 +33,14 @@ export const address=b=>b.id+'   '+b.title.toUpperCase()
 // Close to the pickup shelves the overhead address leaves the frame. Set
 // the same number and title into the existing board or the shelf cornice.
 export function shelfAddress(b){
+  if(b.id==='07'){
+    const text=new Map([
+      ['Collect every pony','Build a tiny street'],
+      ['Ponies, lockets & dolls: one step at a time','MINI WORLDS   •   07']
+    ])
+    for(const p of b.prims)if(text.has(p.text))Object.assign(p,{text:text.get(p.text),bg:'#562352',fg:paper})
+    return
+  }
   if(!['17','21','30'].includes(b.id))return
   const [base,,trim]=palette(b.id)
   const ticket=text=>b.prims.find(p=>p.kind==='label'&&p.text===text)
@@ -68,17 +78,7 @@ function emblem({box,base,pop,trim},form,x,y,z){
     box(x+u,y+v-h*.5,z,w,h,layer,c,0,a)
   }
   const dot=(u,v,size,c)=>piece(u,v,size,size,c,Math.PI/4)
-  if(form==='waterwheel'){
-    // Discovery Lab echoes the eight paddles on the canal lock below.
-    for(let i=0;i<4;i++)piece(0,.159,.879,.065,paper,i*Math.PI/4)
-    for(let i=0;i<8;i++){
-      const a=i*Math.PI/4
-      piece(.447*Math.cos(a),.159+.447*Math.sin(a),.133,.233,trim,a)
-    }
-    dot(0,.159,.274,ink)
-    dot(0,.159,.142,paper)
-    for(let i=-2;i<=2;i++)piece(.186*i,-.425,.213,.085,trim,i%2?-.394:.394)
-  }else if(form==='clock'){
+  if(form==='clock'){
     // The clock and folded gable from the Fold City building set.
     piece(0,.001,.711,.794,trim)
     dot(0,.351,.559,trim)
@@ -167,14 +167,6 @@ function emblem({box,base,pop,trim},form,x,y,z){
     dot(0,.113,.269,pop)
     dot(0,.143,.124,paper)
     for(const k of [-1,1])piece(k*.248,-.249,.155,.041,base)
-  }else if(form==='pocket'){
-    piece(0,0,.624,.914,trim)
-    piece(.024,.14,.578,.473,base)
-    piece(.024,.14,.421,.311,pop)
-    dot(-.059,.18,.109,paper)
-    for(const a of [0,Math.PI/2])piece(-.141,-.245,.192,.063,base,a)
-    for(const k of [-1,1])dot(.149+k*.056,-.247+k*.046,.086,k===1?pop:base)
-    piece(0,-.379,.173,.036,paper)
   }else if(form==='stick'){
     piece(0,-.259,.967,.278,trim)
     piece(0,-.324,.808,.069,base)
@@ -230,28 +222,32 @@ function emblem({box,base,pop,trim},form,x,y,z){
   }
 }
 
-export function mast(b,kit){
+export function mast(b,kit,accents){
   const {box,label,base,pop,trim}=kit
   const [,form]=designs[+b.id-1],side=+b.id%2?1:-1
   const top=Math.max(2.85,...b.prims.map(p=>p.y+(p.h||0)))
   // Let the boat's pennant and the sun read below the Discovery Lab plate.
   const y=top+[.432,.49,.561][b.level]+(b.id==='21'?.39:0),z=.42
   const w=Math.min(3.46,1.677+b.title.length*.125)
-  const title=-side*.224,num=-side*(w/2+.786)
+  const custom=crown(+b.id,kit,y,z)
+  const title=custom?({7:.025,11:.125,21:-.19})[+b.id]:-side*.224
+  const num=custom?({7:-2.375,11:-2.362,21:-2.528})[+b.id]:-side*(w/2+.786)
   // An enamel station plate, a stepped arcade cabinet or a pitched roof.
   for(const u of [num,side*1.57]){
     box(u,2.664,-b.rear-.04,.108,y-2.563,.107,trim)
     box(u,y-.116,(z-b.rear-.04)/2,.098,.143,z+b.rear+.04,base)
   }
-  box(0,y-.319,z,4.265,.641,.166,pop)
-  if(b.level===0){
-    box(0,y-.27,z,4.504,.538,.185,base)
-    for(const k of [-1,1])box(k*2.228,y-.342,z,.166,.666,.168,trim)
-  }else if(b.level===1){
-    box(0,y-.239,z,4.526,.481,.18,base)
-    for(let j=-1;j<=1;j++)box(j*.581,y+.319,z,.495,.099,.144,j?pop:trim)
-  }else{
-    for(const k of [-1,1])box(k*1.014,y+.385,z,2.129,.138,.179,trim,0,-k*.124)
+  if(!custom){
+    box(0,y-.319,z,4.265,.641,.166,pop)
+    if(b.level===0){
+      box(0,y-.27,z,4.504,.538,.185,base)
+      for(const k of [-1,1])box(k*2.228,y-.342,z,.166,.666,.168,trim)
+    }else if(b.level===1){
+      box(0,y-.239,z,4.526,.481,.18,base)
+      for(let j=-1;j<=1;j++)box(j*.581,y+.319,z,.495,.099,.144,j?pop:trim)
+    }else{
+      for(const k of [-1,1])box(k*1.014,y+.385,z,2.129,.138,.179,trim,0,-k*.124)
+    }
   }
   box(num,y-.399,z,.895,.801,.229,trim)
   // A violet enamel pin at the top of every number plate. Its pale
@@ -259,9 +255,9 @@ export function mast(b,kit){
   for(const [w,d,c] of [[.236,.239,paper],[.161,.257,'#7042c1']]){
     box(num,y+.513-w/2,z,w,w,d,c,0,Math.PI/4)
   }
-  box(title,y-.267,z,w+.063,.536,.205,base)
+  if(!custom)box(title,y-.267,z,w+.063,.536,.205,base)
   label(b.id,num,y-.336,z+.119,.784,.672,ink,paper)
-  label(b.title.toUpperCase(),title,y-.242,z+.108,w,.484,base,paper)
+  label(b.title.toUpperCase(),title,y-.242,z+.108,b.id==='11'?2.524:w,.484,custom?'#141738':base,paper)
   // Keep the rear face at the back of the rack. Otherwise the top shelf
   // masks it when the customer is looking up from picking distance.
   const back=-b.back+.173
@@ -270,8 +266,13 @@ export function mast(b,kit){
   label(b.id,num,y-.336,back-.093,.784,.672,ink,paper,Math.PI)
   box(num,y-.398,back,.899,.796,.169,trim)
   label(b.title.toUpperCase(),title,y-.242,back-.079,w,.484,base,paper,Math.PI)
-  emblem(kit,form,side*2.165,y+.171,z)
-  if(+b.id===21)canal(kit)
+  if(!custom)emblem(kit,form,side*2.165,y+.171,z)
+  if(+b.id===21){
+    canal(kit)
+    const u=-.222,v=.342,c=Math.cos(b.ry),s=Math.sin(b.ry)
+    accents.push({rotor:'paddle',display:b.level+'/'+b.x+'/'+b.z,x:b.x+u*c+v*s,
+      y:b.y+2.57,z:b.z-u*s+v*c,ry:b.ry,radius:.36,speed:-.786})
+  }
   if(+b.id===17)marbleRun(kit,-b.rear)
 }
 
@@ -285,12 +286,8 @@ function canal({box}){
   box(-1.243,2.768,.101,.509,.091,.303,copper)
   box(-.788,2.633,.125,.67,.092,.144,foam,0,-.173)
   box(-.529,2.481,.113,.16,.187,.08,foam)
-  for(let i=0;i<8;i++){
-    const a=i*Math.PI/4,u=Math.cos(a),v=Math.sin(a)
-    box(-.222+.179*u,2.594+.179*v,.218,.31,.047,.11,copper,0,a)
-    box(-.222+.335*u,2.542+.335*v,.222,.073,.151,.22,paper,0,a)
-  }
-  box(-.222,2.538,.294,.164,.164,.137,deep,0,Math.PI/4)
+  box(-.222,2.513,.089,.139,.429,.132,deep)
+  box(-.222,2.529,.178,.085,.082,.244,copper)
   for(const u of [.304,1.357]){
     box(u,2.478,.094,.083,.361,.168,deep)
     box(u,2.782,.102,.148,.073,.207,copper)
