@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/romeos-cut-grade",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    925,
+    300
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "salvage",
+    "note": "Excavator and digging tray with a cutout cover.",
+    "title": "Cut & Grade"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    122,
+    500,
+    912,
+    350
+  ],
+  "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [98, 476, 1058, 864]",
+  "face": "Bolt Crew lockup with CUT & GRADE plinth plate"
+}

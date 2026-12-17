@@ -1,0 +1,42 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/type-outlined.svg",
+  "output_size": [
+    844.23,
+    320.59
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BOLT CREW",
+    "CARGO SLING"
+  ],
+  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__men-over-boys-cargo-sling.json",
+  "spec_sha256": "b5f98ab6e3cf8c35ed36908c89469127330e02ad79c854343e30240c2d3b626e",
+  "sources": [],
+  "proposed_use": "Cargo Sling",
+  "board": "salvage",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/men-over-boys-cargo-sling"
+}

@@ -1,0 +1,48 @@
+{
+  "job_id": "toys/clickle-lab-grabber",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    592,
+    138
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Build a grabber"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      290,
+      660
+    ],
+    [
+      872,
+      660
+    ],
+    [
+      880,
+      798
+    ],
+    [
+      278,
+      798
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
+  "face": "card cradle front"
+}

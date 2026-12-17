@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/men-over-boys-cargo-sling",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    198,
+    100
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "salvage",
+    "note": "Crate with carrying straps.",
+    "title": "Cargo Sling"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    576,
+    256,
+    198,
+    100
+  ],
+  "method": "rectangular crop",
+  "face": "Bolt Crew name plate badge (plate kept opaque; logo too small to key cleanly)"
+}

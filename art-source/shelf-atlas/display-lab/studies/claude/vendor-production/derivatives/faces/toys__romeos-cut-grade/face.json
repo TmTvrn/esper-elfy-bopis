@@ -1,0 +1,61 @@
+{
+  "job_id": "toys/romeos-cut-grade",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    1054,
+    816
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "salvage",
+    "note": "Excavator and digging tray with a cutout cover.",
+    "title": "Cut & Grade"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "no warp (object photographed straight on); tools/cutout.py cutout() on the master, which already carries a source alpha",
+  "face": "whole display object (no carton): excavator, dig tray and logo plinth",
+  "cutout_report": {
+    "mode": "source-alpha",
+    "alpha_coverage_pct": 51.86,
+    "fringe_score": 135.38,
+    "halo_ratio": 0.067,
+    "confidence": 0.966,
+    "bbox": [
+      49,
+      30,
+      1054,
+      816
+    ]
+  }
+}
