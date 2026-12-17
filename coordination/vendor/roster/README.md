@@ -1,8 +1,8 @@
 # Save Sparky · choosing the next sculpt
 
-[Next candidates](next.md) · [All models and placements](inventory.tsv) · [Current claims](claims.tsv) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818394977)
+[Next candidates](next.md) · [All models and placements](inventory.tsv) · [Current claims](claims.tsv) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7821349954)
 
-Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv). The numbers have gaps. Neon takes the pictured 1–120 group, Astra the higher numbers. The separate boss, companion and part records have no Gallery JPEG. Use the packed figure and any available model source when reviewing those. Keep the 15 part records with their parent designs.
+Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv). Some numbers repeat and some are missing. Use the model ID to claim a figure. Neon takes pictured entries 1–120, then 121–250 by original triangle count. Astra takes 251 and up after the five existing claims for Springjeer and the Dollhouse. The separate boss, companion and part records have no Gallery JPEG. Use the packed figure and any available model source when reviewing those. Keep the 15 part records with their parent designs.
 
 1. Check the team thread before claiming a group. Add the exact model IDs to `claims.tsv` and remove them when the group ships or changes hands. The shortlist skips those IDs. Claims never change the recorded state of a model.
 2. Open a portrait or pack from the shortlist. The home links require the [private lab](../../../art-source/shelf-atlas/display-lab/README.md) on port 5199. Choose Explore store. Compare a staged replacement with the existing shelf and hand view. Use `&cast=original` to inspect a packed fallback. Shardling has its own geometry throughout.

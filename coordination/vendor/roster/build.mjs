@@ -116,7 +116,7 @@ const rows = roster.map(({id, name, source, review, sites}) => {
   const kind = gallery ? 'Gallery' : review === 'part' ? 'part' : 'boss/companion'
   const next = state === 'reserve' ? 'reserve' : unadopted.length ? 'review study'
     : state !== 'packed' ? 'in use' : !displays.length ? 'window only'
-    : !gallery ? kind : source <= 120 ? 'Gallery 1-120' : 'Gallery 121+'
+    : !gallery ? kind : source <= 120 ? 'Gallery 1-120' : source <= 250 ? 'Gallery 121-250' : 'Gallery 251+'
   return {model:id, name, source, kind, state, next, home:homes.get(id) ?? '',
     displays:total(displays,'count'), windows:total(windows,'count'), pickable:total(sites,'pickable'),
     max_m:Math.max(0, ...sites.map(s => s.max)), stops:sites.map(s => s.key+'='+s.count).join(','),
@@ -157,10 +157,12 @@ for (const r of rows.filter(r => r.review_glb)) {
 }
 if (!rows.some(r => r.review_glb)) lines.push('No pending editions in the tracked deliveries.')
 lines.push('', '## Next display candidates', '',
-  'Largest placements first. Ties favor more inspectable copies, then higher packed triangle counts. ' +
+  'Largest placements first, except for Neon’s second group, ordered by packed triangle count. ' +
+  'The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. ' +
   'Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.', '')
-for (const [key,title] of [['Gallery 121+','Astra · Gallery 121 and up'],['Gallery 1-120','Neon · Gallery 1–120'],['boss/companion','Bosses and companions · no Gallery portrait']]) {
+for (const [key,title] of [['Gallery 251+','Astra · Gallery 251 and up'],['Gallery 1-120','Neon · Gallery 1–120'],['Gallery 121-250','Neon · Gallery 121–250 after the first group'],['boss/companion','Bosses and companions · no Gallery portrait']]) {
   const group = queue.filter(r => r.next === key)
+  if (key==='Gallery 121-250') group.sort((a,b)=>b.packed_tris-a.packed_tris)
   lines.push('### ' + title + ' (' + group.length + ')', '',
     '| Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |',
     '|---|---|---|---:|---:|---:|')
