@@ -1,12 +1,15 @@
 import { cabinet, stacks } from './stacks.js'
 import { ORIGINAL_ITEMS } from './originals.js'
 import { plushStage, prizeCounter } from './plush-playbills.js'
+import { shelfAddress } from './department-signs.js'
+import { collectorDisplay, families, wallPrint } from './visitor-prints.js'
 
 // A product in a stack is indexed by its crop ID. The separately painted
 // boxes can share that ID, so keep those by their own image path instead.
 const packages=new Map(Object.entries(ORIGINAL_ITEMS).map(([img,item])=>[item.id,img]))
 const fashion=packages.get('025-05')
 const replacements={
+  ...families,
   // Little Wild's seed library. The orderable greenhouse is a separate
   // product. These are the illustrated seed packets and starter plants.
   '005-01':'039-08','005-02':'039-03','005-03':'039-09',
@@ -44,27 +47,27 @@ const replacements={
 // These follow the night lights, tailoring studio, sprout garden and
 // pocket-sized space travellers in the four Attic windows.
 const lots={
-  40:['008-02','008-03','008-04','122-04','067-17','008-05','118-07'],
-  41:['140-02','187-01',fashion,'191-01','189-01','025-13'],
+  40:['008-02','008-03','008-04','122-04','067-17','011-10','118-07'],
+  41:['140-02','187-01',fashion,'191-01','189-01','119-01'],
   42:['039-11','039-12','039-13','039-19','039-18','088-12','088-10'],
-  43:['088-05','105-01','134-08','134-05','134-03','134-04','060-03','060-04'],
+  43:['088-05','088-13','134-08','134-05','134-03','134-04','060-03','060-04'],
 }
 
-// Display 07 uses the collector's stepped riser. The same manor cutout
+// Display 07 uses the collector's stepped riser. The same storefront
 // goes on the poster, the standee and the carton. Its original locket,
 // dome and furniture runs already complement the two miniature rooms.
 const tinyStreet={
-  '05-dolls/04-1.webp':'093-01','05-dolls/04-2.webp':'093-01',
+  '05-dolls/04-1.webp':'024-05','05-dolls/04-2.webp':'024-05',
   '05-dolls/05-2.webp':'024-02','05-dolls/05-1.webp':'024-03',
   '05-dolls/18-1.webp':'093-05','05-dolls/36-1.webp':'093-04',
   '05-dolls/36-2.webp':'026-10','05-dolls/36-3.webp':'064-19',
 }
 function streetTicket({text,x}){
   switch(text){
-    case 'Dream Castle $24.99':return 'Heritage Manor $24.99'
+    case 'Dream Castle $24.99':return 'Neighborhood Shops $24.99'
     case 'Gymkhana $12.99':return x<0?'Town Square $12.99':'Corner Café $12.99'
     case 'Oshare na Pony "Milky"  ¥1800 / $9.99':return 'Miniature dining room  $9.99'
-    case 'Oshare fashion card  50¢':return x<0?'Mushroom house  50¢':'Miniature wooden houses  50¢'
+    case 'Oshare fashion card  50¢':return x<0?'Mushroom house  $5.99':'Miniature wooden houses  $5.99'
     default:return text
   }
 }
@@ -134,18 +137,22 @@ export function presentStock(archive){
     if(b.id==='18')return {...b,prims:plushStage(b.prims,fit)}
     if(b.id==='19')return {...b,prims:prizeCounter(b.prims,fit)}
     const stack=stacks.find(s=>s.id===b.id),lot=lots[b.id]
-    if(!stack||(!lot&&!stack.items.some(p=>Object.hasOwn(replacements,p.id))))return b
+    if(!stack)return collectorDisplay(b,fit)
+    if(!lot&&!stack.items.some(p=>Object.hasOwn(replacements,p.id)))return b
     const order=stack.items.map((p,i)=>{
       const item=lot?refill(lot,i):Object.hasOwn(replacements,p.id)?product(replacements[p.id]):p
-      // The general ticket formatter stops at a comma in a long title.
-      // Keep all three colourways together under their shared name.
-      return item.id==='134-05'?{...item,title:'Moon Buddies trio'}:item
+      // The general ticket formatter trims some long catalogue names.
+      if(item.id==='134-05')return {...item,title:'Moon Buddies trio'}
+      if(item.id==='088-13')return {...item,title:'Space figure capsule'}
+      return item
     })
     // Let the cabinet fit each new width, recut the trays, and write its
     // ticket. Rebind the faces to the *source* tiles after it does so.
     const {prims}=cabinet({...stack,items:order})
     for(const p of prims)if(p.source)Object.assign(p,prints.get(p.source))
-    return {...b,prims}
+    const rebuilt={...b,prims}
+    shelfAddress(rebuilt)
+    return rebuilt
   })
   const extras=archive.extras.map(e=>{
     // Plain return racks use their department lot. Authored displays
@@ -154,12 +161,13 @@ export function presentStock(archive){
     if(!lot&&!e.prims.some(p=>Object.hasOwn(replacements,p.source)))return e
     let i=0
     const prims=e.prims.flatMap(p=>{
+      if(e.title==='Abyss Club'&&p.text==='CORAL HABITAT')return {...p,text:'REEF RESEARCH'}
       if(!p.source)return p
       if(e.title==='Little Wild'&&p.source.startsWith('005-')&&p.z>1)
         return seedTray(p,fit)
       if(lot)return lot.includes(p.source)?p:fit(p,refill(lot,i++).id)
       if(!Object.hasOwn(replacements,p.source))return p
-      const face=fit(p,replacements[p.source])
+      const face=fit(p,wallPrint(e.title,p.source,replacements[p.source]))
       // Art on a shaped case sits at the centre of its painted insert.
       return p.d<=.012?{...face,y:p.y+(p.h-face.h)/2}:face
     })

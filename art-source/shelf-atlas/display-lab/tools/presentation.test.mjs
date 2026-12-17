@@ -6,6 +6,9 @@ import {miniatures} from '../floor/miniatures.js'
 import {buildFloor} from '../floor/plan.js'
 import {presentStock} from '../floor/presentation.js'
 import {inspectionTarget} from '../floor/inspect.js'
+import {goal,items,scan} from '../floor/pickup-route.js'
+import {address} from '../floor/department-signs.js'
+import {PLAYER} from '../../../../game/src/game/player-state.js'
 
 const archive=buildFloor()
 const source=structuredClone([archive.bays,archive.extras])
@@ -19,8 +22,11 @@ const street=changed.find(b=>b.id==='07')
 test('the archive retains every price, facing and tile while live play uses the same footprint',()=>{
   assert.deepEqual([archive.bays,archive.extras],source)
   assert.deepEqual([...prints.keys()].sort(),[...indexed.keys()].sort())
-  assert.deepEqual(changed.map(b=>b.id).sort(),
-    ['07','18','19','26','27','28','32','35','36','39','40','41','42','43','45','46','47'])
+  assert.deepEqual(changed.map(b=>b.id).sort(),[
+    '01','02','04','05','06','07','08','09','17','18','19','20','22','23',
+    '25','26','27','28','29','30','31','32','33','34','35','36','37','38','39',
+    '40','41','42','43','44','45','46','47',
+  ])
   for(const key of ['world','job','poses','accents','stations'])assert.equal(store[key],archive[key])
   assert.ok(archive.bays.find(b=>b.id==='07').prims.some(p=>p.text?.includes('Gymkhana')))
   for(const [i,e] of store.extras.entries())if(e!==archive.extras[i]){
@@ -43,6 +49,10 @@ test('the archive retains every price, facing and tile while live play uses the 
     for(const [j,p] of e.prims.entries()){
       const old=original.prims[j]
       if(old===p)continue
+      if(e.title==='Abyss Club'&&old.text==='CORAL HABITAT'){
+        assert.deepEqual(p,{...old,text:'REEF RESEARCH'})
+        continue
+      }
       assert.ok(old.img&&p.img&&old.source,e.title)
       assert.ok(p.w<=old.w+1e-6&&p.h<=old.h+1e-6&&p.y>=old.y-1e-6&&p.y+p.h<=old.y+old.h+1e-6)
       for(const k of ['x','z','d','ry','rx','rz'])assert.equal(p[k],old[k])
@@ -57,13 +67,14 @@ test('the archive retains every price, facing and tile while live play uses the 
 
 test('each live facing points to the right crop or a separately painted package',()=>{
   const refills=store.extras.flatMap((e,i)=>e.prims.filter(p=>!archive.extras[i].prims.includes(p)))
+  const original=new Set(archive.bays.flatMap(b=>b.prims))
   for(const p of [...changed.flatMap(b=>b.prims),...refills]){
     if(!p.img)continue
-    if(!p.source&&!ORIGINAL_ITEMS[p.img]){
-      assert.match(p.img,/^(05-dolls\/(06-1|08-1|25-[12]|26-[16]|38-2)|09-plush\/3[34]-1)\.webp$/)
-      continue
-    }
+    // Unmodified collector photos and the untouched parts of the original
+    // package shelves resolve their metadata from the original image key.
+    if(!p.source&&original.has(p))continue
     const item=p.source?indexed.get(p.source):ORIGINAL_ITEMS[p.img]
+    assert.ok(item,p.img)
     assert.equal(p.title,item.title)
     const [w,h]=item.crop?item.crop.slice(2):[item.w,item.h]
     assert.ok(Math.abs(p.w/(p.face==='top'?p.d:p.h)-w/h)<1e-6,p.title)
@@ -89,7 +100,8 @@ test('the four plush lots have distinct products and matching shelf tickets',()=
       assert.equal(homes.get(id)??b.id,b.id,p.title)
       homes.set(id,b.id)
       assert.ok(Math.abs(ticket.x-p.x)<ticket.w/2&&ticket.y<p.y)
-      const expected=p.source==='134-05'?'Moon Buddies trio':p.title.split(' · ').at(-1)
+      const short={'134-05':'Moon Buddies trio','088-13':'Space figure capsule'}
+      const expected=short[p.source]??p.title.split(' · ').at(-1)
       assert.equal(ticket.text.replace('\n',' ').toLowerCase(),expected.toLowerCase())
     }
   }
@@ -117,8 +129,11 @@ test('Mini Worlds fills the steps of the tiny street and keeps the lockets and d
   assert.ok(packs.some(p=>p.img==='05-dolls/06-1.webp')&&packs.some(p=>p.img==='05-dolls/08-1.webp'))
   assert.ok(!packs.some(p=>/^05-dolls\/(04|05|18|36)-/.test(p.img)))
   assert.ok(!labels.some(t=>/pony|Oshare|Gymkhana|Dream Castle/i.test(t)))
-  for(const s of ['Town Square','Corner Café','Heritage Manor','Miniature dining room','Mushroom house','Miniature wooden houses'])
+  for(const s of ['Town Square','Corner Café','Neighborhood Shops','Miniature dining room','Mushroom house  $5.99','Miniature wooden houses  $5.99'])
     assert.ok(labels.some(t=>t.startsWith(s)),s)
+  const shops=packs.filter(p=>p.source==='024-05')
+  assert.equal(shops.filter(p=>p.kind==='card').length,2)
+  assert.equal(shops.filter(p=>p.kind==='pack').length,12)
   const b=street,c=Math.cos(b.ry),s=Math.sin(b.ry)
   for(const p of packs.filter(p=>p.source))for(const eye of [.95,1.62]){
     const aim={x:b.x+c*p.x+s*3.3,y:b.y,z:b.z-s*p.x+c*3.3,yaw:b.ry,
@@ -179,4 +194,82 @@ test('the mask, garden and puppet sets use the same replacements on all visible 
   assert.ok(new Set(inventory('Palace Charms')).size>=6)
   assert.ok(inventory('Cabinet 13 • Split Grins').includes('120-03'))
   assert.ok(inventory('Cabinet 13 • Split Grins').includes('019-08'))
+})
+
+test('the live pickup cards, sights and labels agree on all three counters',()=>{
+  const displays=[...store.bays,...store.extras]
+  const counts={'17':9,'21':10,'30':1}
+  assert.deepEqual(items.map(i=>i.key),['30','21','17'])
+  for(const {key,label,source,uv,print} of items){
+    const b=store.bays.find(b=>b.id===key)
+    const same=p=>p.img===source&&p.uv.every((v,i)=>Math.abs(v-uv[i])<1e-6)
+    assert.equal(b.prims.filter(same).length,counts[key])
+    assert.equal(b.prims.filter(p=>p.text===address(b)).length,1)
+    assert.ok(b.prims.some(p=>p.text?.toLowerCase().includes(label.toLowerCase())),label)
+    for(const turn of [true,false]){
+      const pose=goal(key)
+      assert.equal(scan(pose,store.world.solids,displays,turn),key)
+      const {bay,p}=inspectionTarget(displays,pose,PLAYER.eyeHeight,turn)
+      assert.equal(bay,b)
+      assert.ok(same(p))
+      assert.ok(Math.abs(b.x+p.z+p.d/2-print.x)<.002)
+      assert.ok(Math.abs(p.y+p.h/2-print.y)<.002)
+      assert.ok(Math.abs(b.z-p.x-print.z)<.002)
+    }
+  }
+})
+
+test('the collector stands keep their cards on the hooks and packs on their supports',()=>{
+  const ids=['01','02','04','05','06','08','09','17','20','22','23']
+  for(const b of changed.filter(b=>ids.includes(b.id))){
+    const old=archive.bays.find(o=>o.id===b.id)
+    assert.equal(b.prims.length,old.prims.length)
+    for(const [i,p] of b.prims.entries()){
+      const src=old.prims[i]
+      if(!src.img||p===src)continue
+      assert.ok(p.source||p.text==='ORBIT LEAGUE   •   STARTING SIX')
+      assert.equal(p.x,src.x)
+      assert.ok(p.w<=src.w+1e-6&&p.h<=src.h+1e-6&&(p.d||0)<=(src.d||0)+1e-6)
+      if(b.id==='01')assert.ok(Math.abs(p.y+p.h-src.y-src.h)<1e-6)
+      else assert.equal(p.y,src.y)
+      if(p.img)assert.equal(p.z,src.z)
+    }
+    const text=b.prims.map(p=>p.text||'').join(' ')
+    assert.doesNotMatch(text,/TMNT|TURTLES|Swan Lake|RAPHAEL|Mighty Beanz|Godzilla|Plush moose|Pecking chicken|N\.E\.O|Woodland Friends/i)
+  }
+  const figures=store.bays.find(b=>b.id==='02').prims.filter(p=>p.source==='076-01')
+  assert.equal(figures.length,52)
+  for(const lower of figures.filter(p=>p.y<.6||p.y===.98)){
+    const upper=figures.find(p=>p.x===lower.x&&p.z===lower.z&&p.y>lower.y)
+    assert.ok(Math.abs(lower.y+lower.h-upper.y)<1e-6)
+  }
+  const robot=store.bays.find(b=>b.id==='22'),egg=store.bays.find(b=>b.id==='23')
+  assert.equal(robot.prims.filter(p=>p.source==='090-01').length,16)
+  assert.ok(robot.prims.some(p=>p.source==='090-01'&&p.kind==='card'))
+  assert.ok(robot.prims.some(p=>p.text===indexed.get('090-01').title))
+  assert.equal(egg.prims.filter(p=>p.source==='014-04').length,12)
+  assert.ok(egg.prims.some(p=>p.text===indexed.get('014-04').title))
+})
+
+test('old stock stays off the live walls, return shelves and collector plates',()=>{
+  const displays=[...store.bays,...store.extras]
+  const retired=/^(002-0[5-8]|003-0[257]|008-05|011-01|012-0[1-9]|015-0[37]|021-(0[6-9]|1[89])|027-07|035-1[1-6]|043-0[1-4]|050-07|060-(0[126]|10)|105-01|121-01)$/
+  const photos=/^(02-figures\/0(30|36|37|39|40|43|45)|03-sofubi\/0(25|29)|05-dolls\/(35-2|02-1|32-1)|06-digital\/12-0[134]|09-plush\/(22-1|36-1|45-1)|10-archives\/32-01|pack-study\/(cutouts\/121-01|study-02\/07\/026-03))\./
+  for(const b of displays)for(const p of b.prims)if(p.img){
+    assert.ok(!retired.test(p.source)&&!photos.test(p.img),p.source??p.img)
+    if(p.img==='03-sofubi/014.webp')assert.notEqual(p.crop[0],288)
+    if(p.img==='08-touch/003.webp')assert.notEqual(p.crop[0],90)
+    if(b.title==='Fluff Parade')assert.notEqual(p.source,'025-13')
+  }
+  for(const d of displays)for(const p of d.prims)if(p.text)
+    assert.doesNotMatch(p.text,/Coral Habitat|Machine Man Dolphin|Star and animal gift boxes/i)
+  const runs=title=>displays.filter(d=>d.title===title).flatMap(b=>b.prims.filter(p=>p.source).map(p=>p.source))
+  for(const id of ['031-11','031-12','031-13','031-14']){
+    assert.ok(runs('Tiny Titans').includes(id))
+    for(const title of ['Vinyl Vault','Robot Commander'])assert.ok(!runs(title).includes(id))
+  }
+  assert.ok(runs('Deep Glow').includes('002-09'))
+  assert.ok(runs('Abyss Club').includes('001-04'))
+  assert.ok(runs('Wreck Divers').includes('001-08'))
+  assert.ok(!runs('Sky Forge').includes('002-09'))
 })
