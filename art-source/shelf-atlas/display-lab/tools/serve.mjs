@@ -16,6 +16,8 @@ const vendorFiles=new Set(printIds.map(vendorPrint))
 const rainfilm=lab+'prints/motion/sipzip.webm'
 vendorFiles.add(rainfilm)
 vendorFiles.add(study('vendor-art/structural/crystal-cradle/crystal-cradle-front.webp'))
+for(const key of ['mab','hushlurk','tallowgob','mirebelly','madame-devoura','gorehusk'])
+  vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/lettering/split-grins/'+key+'/'+key+'-name-outlined.svg')
 const allow = [
   /^art-source\/shelf-atlas\/display-lab\/rally\/(?:index\.html|rally\.(?:css|js)|cards\.js|cards\/[a-z]+-[123]\.webp)$/,
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
@@ -62,7 +64,7 @@ function floorPage(html) {
     .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
-const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
+const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 // Build only on the first guide request. Other pages still work when
 // the optional casting study is absent or the placements need review.
 let homes
@@ -110,6 +112,7 @@ http.createServer(async (req, res) => {
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
+  if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
   if(rel===rainfilm){
     const {size}=fs.statSync(file)
     const range=req.headers.range
