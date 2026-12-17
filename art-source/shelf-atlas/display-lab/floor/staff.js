@@ -5,10 +5,15 @@ const ink = '#211d47', dark = '#342b58', skin = '#ffe7bb', paper = '#fff6d8', wo
 const red = '#ce3d48', peach = '#ff7963', gold = '#ffbb41', teal = '#127378', mint = '#79e0bc'
 const violet = '#7146ac', blue = '#2873a2', ice = '#9fddf1', night = '#282044'
 
+const washDepth=4, washGate=2.16
+const rooms=[
+  {name:'Sun',x:-47.75,i:-1,c:red},
+  {name:'Moon',x:-43.25,i:1,c:violet}
+]
+
 export const staffStops = [
   { name: 'Crew lockers', x:-38.3, z:4.65, yaw:0, pitch:-.13 },
-  { name: 'Sun washroom', x:-47.7, z:2.7, yaw:0, pitch:-.25 },
-  { name: 'Moon washroom', x:-43.2, z:2.7, yaw:0, pitch:-.25 },
+  ...rooms.map(({name,x})=>({name:name+' washroom',x,z:washDepth-.4,yaw:0,pitch:-.16})),
   { name: 'Break room', x:-44.55, z:7.65, yaw:pi, pitch:-.08 },
   { name: 'Dispatch office', x:-41.35, z:19.8, yaw:side, pitch:-.08 },
   { name: 'Picking', x:-34.55, z:8.15, yaw:-side, pitch:-.16 },
@@ -52,15 +57,32 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   box(-40,-.1,23,20,.2,46,'#ecbd8c')
   box(-40,5.01,23,20,.22,46,ink)
   wall(-50,0,-50,46)
-  wall(-50,0,-30,0)
+  // The jambs sit outside the three-metre crew walk.
+  wall(-50,0,-35.85,0)
+  wall(-32.55,0,-30,0)
+  gate(-34.2,0,3.3,pi,'CREW ONLY',teal)
+  plate('STAFF EXIT',-34.2,3.26,.18,0,3.42,.65,teal)
+  for(const x of [-35.85,-32.55]){
+    block('Crew entry post',x,0,.3,.3,3.06)
+    put('bulb',x,2.24,-.16,.094,.83,.07,mint)
+  }
+  box(-34.2,.008,2.34,2.58,.012,4.68,teal)
   wall(-50,46,-46,46)
   wall(-36.5,46,-30,46)
   // Each washroom opens directly onto the same hall as the lockers.
-  for (const x of [-45.5,-41]) wall(x,0,x,3.1)
-  for (const [x, tint, title] of [[-47.75,red,'SUN  /  WC'],[-43.25,violet,'MOON  /  WC']]) {
-    wall(x-2.25,3.1,x-.94,3.1,tint)
-    wall(x+.94,3.1,x+2.25,3.1,tint)
-    gate(x,3.1,1.88,0,title,tint)
+  for (const x of [-45.5,-41]) wall(x,0,x,washDepth)
+  for (const {x,c,name} of rooms) {
+    wall(x-2.25,washDepth,x-washGate/2,washDepth,c)
+    wall(x+washGate/2,washDepth,x+2.25,washDepth,c)
+    gate(x,washDepth,washGate,0,name.toUpperCase()+'  /  WC',c)
+    for(const k of [-1,1]){
+      const u=x+k*washGate/2
+      block('Washroom post',u,washDepth,.29,.29,3.06)
+      // Recessed sliding panels leave the whole turning space free.
+      box(u+k*.57,1.4,washDepth-.11,1.01,2.8,.04,c)
+      box(u+k*.19,1.22,washDepth-.15,.055,.52,.045,gold)
+      for(const j of [-1,0,1])put('gem',u+k*.63,1.53+j*.41,washDepth-.145,.24,.3,.043,paper)
+    }
   }
   wall(-50,6.4,-45.8,6.4,red)
   wall(-43.3,6.4,-40,6.4,red)
@@ -85,11 +107,13 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     }
   }
   box(-34.2,.008,22.7,2.58,.012,36,teal)
-  for (const z of [4.7,40.7]) box(-40,.015,z,19.8,.012,2.36,teal)
+  // The front band follows the narrowest part of the locker hall.
+  box(-40,.015,5.2,19.8,.012,1.92,teal)
+  box(-40,.015,40.7,19.8,.012,2.36,teal)
   for (let z=6.5;z<40;z+=1.5) {
     for(const x of [-35.35,-33.05]) box(x,.022,z,.084,.01,1.02,gold)
   }
-  for (const z of [4.7,40.7]) for (let x=-49;x<-30;x+=1.1) rod(x,.026,z,.12,.012,mint)
+  for (const z of [5.2,40.7]) for (let x=-49;x<-30;x+=1.1) rod(x,.026,z,.12,.012,mint)
 
   function seat(x,z,c) {
     block('Stool',x,z,.56,.56,.59)
@@ -108,14 +132,45 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     }
     put('gem',x,1.6,z,.29,.53,.29,gold)
   }
-  // Twin sun and moon rooms have mirrored fittings and different tile colors.
-  for (const [x,i,c] of [[-47.75,-1,red],[-43.25,1,violet]]) {
-    box(x,.006,1.55,4.27,.012,2.87,c)
-    for (let k=-4;k<=4;k++) {
-      box(x+k*.45,1.68,.107,.42,.72,.032,k%2 ? c : paper)
-      box(x+k*.45,.015,1.57,.34,.01,2.6,k%2 ? skin : paper)
+  // The sunrise and bedtime mosaics face the two open doorways.
+  for (const {x,i,c} of rooms) {
+    const day=i<0, sky=day?'#ff966d':'#38255d', glow=day?gold:ice
+    const t=x+i*1.12, s=x-i*1.14
+    box(x,.006,2,4.27,.012,3.74,c)
+    for(let a=-4;a<=4;a++) for(let b=0;b<8;b++){
+      const tile=(a+b)%2 ? paper : day?'#ffd6a1':'#d1cbff'
+      box(x+a*.465,.015,.385+b*.46,.446,.01,.441,tile)
     }
-    const t=x+i*1.08, s=x-i*1.14
+    // Enamel border and a smiling sun or a sleeping crescent above the tank.
+    box(x,2.02,.126,4.27,1.92,.048,sky)
+    for(const y of [1.09,2.96])box(x,y,.168,4.28,.067,.044,gold)
+    for(let k=-5;k<=5;k++)put('gem',x+k*.382,2.8,.17,.128,.143,.05,paper)
+    const face=(u,y,z,w,color)=>rod(u,y,z,w,.042,color,side)
+    if(day){
+      for(let k=0;k<12;k++){
+        const a=k*pi/6
+        put('gem',t+.596*Math.sin(a),2.04+.596*Math.cos(a),.19,.122,.248,.067,gold,0,0,-a)
+      }
+    }else{
+      for(const [u,y] of [[-.58,2.45],[.56,2.46],[-.63,1.73],[.52,1.84]]){
+        for(const [w,h] of [[.21,.065],[.058,.26]])put('gem',t+u,y,.222,w,h,.045,paper)
+      }
+    }
+    face(t,2.04,.195,.932,day?gold:ice)
+    if(!day)face(t+.174,2.205,.245,.702,sky)
+    const fx=day?t:t-.135, fy=day?2.04:1.91
+    for(const k of [-1,1]){
+      if(day)oval(fx+k*.159,fy+.063,.242,.081,.149,.044,ink)
+      else box(fx+k*.115,fy+.035,.238,.103,.035,.029,ink,0,0,k*.28)
+      face(fx+k*(day?.262:.181),fy-.044,.259,day?.113:.081,day?red:peach)
+      box(fx+k*.042,fy-.107,.251,.102,.033,.024,ink,0,0,k*.39)
+    }
+    // A wall rail, brackets and a roll of paper beside the bowl.
+    block('Washroom rail',x+i*2.026,.94,.24,1.22,1.02)
+    for(const v of [.39,1.46])box(x+i*2.066,.91,v,.168,.111,.096,gold)
+    box(x+i*1.996,.91,.93,.08,.085,1.14,ink)
+    rod(x+i*2.024,.658,1.28,.18,.2,paper,0,side)
+    box(x+i*1.997,.545,1.37,.15,.209,.019,paper)
     block('Washroom stall',t,.78,1.04,1.33,1.08)
     box(t,.69,.36,.82,.91,.42,paper)
     box(t,1.16,.37,.86,.07,.47,skin)
@@ -124,7 +179,6 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     oval(t,.6,.95,.8,.18,.99,paper)
     oval(t,.66,.95,.55,.085,.69,ink)
     oval(t,.681,.95,.48,.06,.59,ice)
-    box(t+i*.88,.86,.91,.12,.09,1.15,ink)
     block('Sink',s,.64,1.27,1.02,1.05)
     box(s,.54,.56,1.22,.91,.83,c)
     box(s,.96,.6,1.32,.12,.95,paper)
@@ -135,12 +189,12 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     rod(s,1.93,.23,.97,.073,ice,side)
     box(s,1.94,.273,.12,.72,.022,paper,0,0,-.64)
     prop('dispenser',s+i*.54,1.02,.405,.15,.29,.15,-i*.22)
-    box(x,1.325,.132,.58,.66,.022,c)
+    box(x,1.325,.165,.58,.66,.022,c)
     prop('dryer',x,1.065,.286,.456,.52,.286)
     block('Washroom bin',x,.42,.422,.434,.54)
     prop('bin',x,.02,.42,.422,.52,.434)
-    box(x,2.78,.24,3.5,.18,.25,ink)
-    put('bulb',x,2.69,.25,3.31,.14,.22,paper)
+    box(x,3.14,.24,4.08,.18,.25,ink)
+    put('bulb',x,3.05,.25,3.9,.14,.22,paper)
   }
   // Each locker has a vent, personal color, handle and an enamel pin.
   block('Crew lockers',-38.35,.72,4.82,1.25,2.6)
@@ -156,7 +210,7 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   block('Locker bench',-38.4,2.42,2.88,.56,.55)
   for (const x of [-39.45,-37.35]) box(x,.24,2.42,.17,.45,.52,ink)
   box(-38.4,.51,2.42,2.88,.14,.56,wood)
-  plant(-35.17,1.04)
+  plant(-31,1.04)
 
   // Comet Café. A curved banquette and little tables face the vending cabinet.
   box(-45,.005,10.93,9.69,.009,8.66,'#f6c3ae')
@@ -315,11 +369,20 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
     for (let j=0;j<6;j++) box(x,.29+j*.65,45.91,.45,.3,.45,gold)
     ball(x,4.12,45.65,.38,c===red?peach:mint)
     for(const k of [-1,1]) {
-      const a=x+(x<-40?1:-1)
-      rod(a,.55,46+k*1.07,.32,1.1,gold)
-      rod(a,.87,46+k*1.07,.34,.22,ink)
-      block('Dock guard',a,46+k*1.07,.34,.34,1.11)
+      const a=x+(x < -40 ? .36 : -.36)
+      rod(a,.55,46+k*.48,.32,1.1,gold)
+      rod(a,.87,46+k*.48,.34,.22,ink)
+      block('Dock guard',a,46+k*.48,.34,.34,1.11)
     }
+  }
+  // Separate the two trolley streams and keep the apron turn unobstructed.
+  for(const x of [-45.23,-41.25,-37.27]){
+    for(let j=0;j<6;j++)box(x,.014,42.62+j*.94,.083,.014,.66,x===-41.25?paper:gold)
+  }
+  for(const k of [-1,1]){
+    const x=-41.25+k*1.99
+    for(const z of [43.5,47.8])for(const j of [-1,1])
+      box(x+j*.235,.017,z,.624,.015,.14,k<0?mint:gold,0,k*j*.61)
   }
   box(-41.25,4.56,46,9.55,.82,.37,ink)
   plate('03    /    SHIPPING',-41.25,4.55,45.78,pi,6.42,.64,ink,gold)
@@ -332,12 +395,43 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   // Midnight loading apron. Far buildings are shallow silhouettes on a
   // starry cyclorama rather than a false exit behind the truck.
   box(-40,-.1,52,20,.2,12,'#575277')
-  for(const x of [-50,-30]) {
-    box(x,3.4,52,.23,6.8,12,night)
-    block('Apron wall',x,52,.23,12,6.8)
-    box(x,1,52,.27,2,12,teal)
-    box(x,1.95,52,.3,.15,12,gold)
+  for(const [x,z,d] of [[-30,52,12],[-50,47.5,3],[-50,56.5,3]]) {
+    box(x,3.4,z,.23,6.8,d,night)
+    block('Apron wall',x,z,.23,d,6.8)
+    box(x,1,z,.27,2,d,teal)
+    box(x,1.95,z,.3,.15,d,gold)
   }
+
+  // West freight tunnel. A straight reverse puts the lift beside the
+  // receiving aisle. The shutter marks the edge of the playable world.
+  box(-57.5,-.1,52,15,.2,6,'#575277')
+  box(-57.5,6.85,52,15,.2,6,night)
+  for(const k of [-1,1]){
+    const z=52+k*3.1
+    block('Freight tunnel wall',-57.5,z,15,.2,6.8)
+    box(-57.5,3.4,z,15,6.8,.2,night)
+    box(-57.5,1,z,15,2,.21,teal)
+    box(-57.5,1.98,z,15,.09,.22,gold)
+    box(-57.5,.008,52+k*2.67,15,.016,.117,gold)
+    for(let i=0;i<7;i++){
+      const x=-51.28-i*2
+      box(x,.01,52+k*2.45,.99,.016,.136,paper)
+      box(x,2.02,52+k*2.97,.26,4.04,.105,ink)
+      put('bulb',x,2.13,52+k*2.89,.15,.94,.125,mint)
+    }
+  }
+  for(let j=0;j<4;j++){
+    const x=-50.45-j*4.45
+    box(x,6.38,52,.45,.7,6,violet)
+    put('bulb',x,5.97,52,.32,.19,3.6,paper)
+  }
+  box(-50,5.65,52,.27,1.02,6,teal)
+  plate('WEST  /  FREIGHT',-49.85,5.64,52,side,5.44,.84,teal,paper)
+  block('Freight shutter',-65.1,52,.2,6.4,6.8)
+  box(-65.1,3.4,52,.2,6.4,6.8,ink)
+  for(let j=0;j<17;j++)box(-64.976,.16+j*.309,52,.046,.28,5.96,j%2?blue:teal)
+  plate('PARCEL EXPRESS',-64.93,3.12,52,side,5.13,.91,ink,gold)
+  for(const k of [-1,1])ball(-64.94,2.35,52+k*.32,.27,peach)
   box(-40,3.4,58,20,6.8,.2,night)
   block('Freight skyline',-40,58,20,.24,6.8)
   box(-40,6.85,52,20,.2,12,night)
@@ -356,7 +450,8 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   for (const x of [-46.48,-33.52]) box(x,.008,52,.17,.014,5.15,gold)
   // The Parcel Express rides on chunky cog tires. A three-pane bubble cab
   // and brass parcel wings repeat the wheel's station trim at truck scale.
-  block('Parcel Express',-40.05,52,12.09,4.41,4.68)
+  // Include the nose grille, axle gems, lift guides and roof beacon.
+  block('Parcel Express',-39.89,52,12.44,4.66,4.78)
   oval(-40.1,.022,52,13.45,.045,5.12,'#332c51')
   box(-40.17,1.21,52,11.24,.71,3.21,ink)
   box(-40.17,1.62,52,11.54,.31,3.48,gold)
@@ -370,6 +465,20 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   box(-34.21,3,52,.14,2.62,3.13,dark)
   for (let i=0;i<8;i++) box(-34.106,1.93+.3*i,52,.073,.257,3.03,skin)
   box(-34.02,1.45,52,.31,.37,3.7,red)
+  // A lowered rear tail lift gives the side-parked van a level transfer
+  // surface. The leaf stays below the 5 cm step limit. The lift is scenery.
+  box(-32.82,.016,52,2.08,.032,2.94,ink)
+  for(let j=0;j<10;j++)box(-33.74+j*.204,.036,52,.19,.008,2.81,'#9899bd')
+  box(-31.82,.037,52,.09,.01,2.94,gold)
+  for(const k of [-1,1]){
+    const z=52+k*1.51
+    box(-33.82,.89,z,.17,1.78,.16,ink)
+    block('Lift guide',-33.82,z,.17,.16,1.78)
+    box(-33.716,1.1,z,.052,1.33,.082,gold)
+    box(-32.82,.038,52+k*1.435,2.08,.01,.068,gold)
+    for(let j=0;j<4;j++)box(-33.4+j*.44,.039,52+k*1.19,.232,.012,.098,ink,0,k*.55)
+  }
+  plate('TAIL LIFT',-33.995,2.48,52,side,1.98,.48,ink,gold)
   // Rounded nose, split windscreen and sun visor.
   box(-43.64,2.24,52,3.31,2.04,3.35,red)
   oval(-45.02,2,52,2.01,1.5,3.46,peach)

@@ -206,9 +206,9 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   buildSite({put,box,ball,label,face:()=>{}})
   decorate({put,box,ball,label})
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
-  for(const [z,text] of [[4.7,'CREW   •   RESTROOMS'],[40.7,'SHIPPING   •   DOCK']]) {
+  for(const [z,text] of [[4.7,'CREW ONLY'],[40.7,'SHIPPING   •   DOCK']]) {
     box(-30,4.1,z,.34,1.8,3.4,ink)
-    label(text,-29.8,3.75,z,Math.PI/2,3.35,.64,ink,milk)
+    label(text,-29.8,z===4.7?3.88:3.75,z,Math.PI/2,3.35,.64,ink,milk)
     if(z===4.7) {
       box(-29.8,3.23,z,.116,.464,3.4,gold)
       label('‹   PICKUP ROOM',-29.73,3.23,z,Math.PI/2,3.3,.412,gold,ink)
