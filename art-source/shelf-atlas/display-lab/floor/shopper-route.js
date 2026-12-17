@@ -140,8 +140,8 @@ function passCorner(p,carts){
 
 // Cancel only the blocked component of a stride. A player placed by a
 // tour shortcut inside a cart can always walk away from it.
-export function avoidShoppers(p,carts){
-  if(p.y>=1.66)return
+export function avoidShoppers(p,carts,deck=0){
+  if(p.y>=deck+1.66||p.y+PLAYER.height<=deck)return
   for(const {pose} of carts){
     if(abs(pose.x-p.x)>1.5||abs(pose.z-p.z)>1.5)continue
     const gap=space(pose,p.x,p.z)

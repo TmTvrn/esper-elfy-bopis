@@ -5,6 +5,7 @@ import {postFold} from './post-folds.js'
 import {lanes,till} from './checkout.js'
 import {shopperFlow,avoidShoppers} from './shopper-route.js'
 import {makeShopper} from './star-shoppers.js'
+import {browsing} from './browsing.js'
 import {part,bake} from './wonder.js'
 
 const {atan2,hypot,min,max,abs}=Math
@@ -65,11 +66,12 @@ export function transfer(gift,rest,base,y,s,f){
   gift.position.y=mix(rest.y,.945-y+base,pass)+loft*(.81-.31*pass)
 }
 
-export function starPostTraffic(scene,reduced){
+export function starPostTraffic(scene,reduced,track){
   const root=new Group()
   root.name='Luna Line shoppers'
   root.visible=false
   scene.add(root)
+  const aisles=browsing(root,reduced,track)
   const flow=shopperFlow()
   const clerks=lanes.map(lane=>postFold(scene,lane))
   const registers=lanes.map(lane=>register(root,lane))
@@ -100,11 +102,15 @@ export function starPostTraffic(scene,reduced){
     get enabled(){return enabled},
     step(dt,player){
       if(!enabled)return
-      if(player)avoidShoppers(player,flow.carts)
+      if(player){
+        avoidShoppers(player,flow.carts)
+        aisles.step(player)
+      }
       if(!reduced)flow.step(dt,player)
     },
     draw(alpha){
       if(!enabled)return
+      aisles.draw(flow.time)
       visitors.forEach(pose=>pose(alpha))
       registers.forEach((pose,i)=>{
         const c=flow.carts.find(c=>c.service>0 && c.path.lane===lanes[i])

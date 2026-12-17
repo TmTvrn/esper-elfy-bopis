@@ -172,7 +172,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   distant.catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
-  const crowd=starPostTraffic(scene,reduced)
+  const crowd=starPostTraffic(scene,reduced,track)
   const shoppers=query.get('shoppers')
   const withTraffic=shoppers==='1'||(shoppers!=='0'&&(!cameras.fixed||['rush','post','departures'].includes(query.get('shot'))))
   crowd.enable(cameras.fixed && withTraffic)

@@ -53,7 +53,7 @@ function wheelset(){
     }
     part(g,hub,gold,32*s,0,0,1.8,2.8,2.8)
   }
-  return bakePart(g,'Wheels')
+  return g
 }
 
 function basket(g,accent){
@@ -119,7 +119,7 @@ function parcel(g,c,ribbon,x,y,z,size){
   part(g,button,ribbon,x,y+a*1.13,z,.29*a)
 }
 
-function driver(g,coat,skin){
+function driver(g,coat,skin,reach=false){
   part(g,oval,coat,0,64,-25,21,26,18)
   for(const s of sides){
     // Boots rest on the footboard. Hands grip the same bar as the bin.
@@ -128,6 +128,7 @@ function driver(g,coat,skin){
     part(g,button,coat,11*s,32,-5,8,7,11)
     part(g,button,brass,11*s,28,-5,8,3,11)
     part(g,button,coat,17*s,69,-19,8.5,10,9)
+    if(reach && s>0)continue
     bar(g,coat,[17*s,69,-20],[21*s,60,-11],7)
     part(g,button,coat,21*s,60,-11,7)
     bar(g,coat,[21*s,60,-11],[19*s,65,-1],6)
@@ -201,6 +202,7 @@ function pellune(g,head){
   part(g,button,sea,-17,77,-11,5,12,5).rotation.z=-.59
   part(g,button,ink,0,81,-5.8,5.8,5.8,2.5)
   star(g,0,81,-3.4,6,gold)
+  if(!head)return
   for(const s of sides)soundSail(head,s)
   part(head,bulb,pulp,0,.5,-2,23,21,18.9)
   part(head,bulb,amber,0,3,0,21.7,19.4,19.7)
@@ -247,6 +249,7 @@ function vellu(g,head){
     bar(g,cream,[s*9,80,-7],[s*7,68,-7],1)
     part(g,button,coral,s*7,68,-7,2)
   }
+  if(!head)return
   part(head,bulb,tide,0,0,0,23,22,20)
   part(head,bulb,foam,0,-11,3,18,11,17)
   // The crest rolls back over a hollow, tapering to a free tip.
@@ -320,9 +323,9 @@ function vellu(g,head){
 
 // Lumae. Each face hangs inside an open crystal chime. A new voice
 // starts with a single prism and grows two matching chords as it matures.
-function lumae(g,head){
+function lumae(g,head,child){
   const dusk=0x494486, lilac=0xb2aaff, mint=0x4cdec5, saffron=0xff9d37
-  driver(g,navy,dusk)
+  driver(g,navy,dusk,!!child)
   part(g,oval,dusk,0,79,-25,25,10,21)
   for(let i=0;i<9;i++){
     const a=2*PI*i/9
@@ -369,7 +372,7 @@ function lumae(g,head){
     part(face,bead,ink,0,-2.2,17.1,4,2.1,1.7)
     star(face,0,15,14,3.4,mint)
   }
-  chime(head,false)
+  if(head)chime(head,false)
   // A smaller rider in a striped sling, tucked beside the wrapped gift.
   const baby=new Group()
   baby.position.set(11.75,0,34)
@@ -378,16 +381,19 @@ function lumae(g,head){
   part(baby,oval,ink,0,57,0,12,16,13)
   part(baby,oval,coral,0,61,0,12.6,9,13)
   part(baby,oval,saffron,0,65,0,12.5,6,13)
-  const little=new Group()
-  little.position.set(0,74,4)
-  little.scale.set(.4,.417,.49)
-  baby.add(little)
+  const little=child??new Group()
+  if(!child){
+    little.position.set(0,74,4)
+    little.scale.set(.4,.417,.49)
+    baby.add(little)
+  }
   chime(little,true)
 }
 
-const axle=wheelset()
+const axle=bakePart(wheelset(),'Wheels')
 const customers=[pellune,vellu,lumae]
 const names=['Pellune','Vellu','Lumae']
+const trims=[coral,aqua,gold]
 // One removable present per cart. The box sits on the 42 cm shelf,
 // clear of the rails, smaller purchases and the passenger beside it.
 const gifts=[
@@ -399,7 +405,7 @@ const templates=[]
 
 function build(kind){
   const body=new Group(), head=new Group()
-  basket(body,[coral,aqua,gold][kind])
+  basket(body,trims[kind])
   customers[kind](body,head)
   const {color,ribbon,x,size}=gifts[kind]
   const wrapping=new Group()
@@ -410,11 +416,45 @@ function build(kind){
   return [bakePart(body,'Cart'),bakePart(head,'Head'),gift]
 }
 
+function template(kind){
+  return templates[kind]??=build(kind)
+}
+
+// The parked carts need neither turning axles nor a separate parcel. Bake
+// those into the chassis with the purchases, keeping only live joints free.
+export function parkedShopper(kind,load){
+  const body=new Group(),group=new Group()
+  const small=kind===2?new Group():null
+  basket(body,trims[kind])
+  customers[kind](body,null,small)
+  for(const s of sides){
+    const pair=wheelset()
+    pair.position.set(0,radius,s*34)
+    body.add(pair)
+  }
+  if(small){
+    const {color,ribbon,x,size}=gifts[kind]
+    parcel(body,color,ribbon,x,42+.84*size,34,size)
+  }
+  load?.(body)
+  const head=template(kind)[1].clone()
+  head.position.set(0,1.055,-.24)
+  group.name=names[kind]
+  group.add(bakePart(body,'Cart'),head)
+  const child=small&&bakePart(small,'Passenger')
+  if(child){
+    child.scale.set(.352,.417,.49)
+    child.position.set(.1175,.74,.38)
+    group.add(child)
+  }
+  return {group,head,child}
+}
+
 // Only the painted geometry is shared. Each shopper owns the angle of
 // each joint, so two instances can queue independently without drift.
 export function makeShopper(kind){
   if(!Number.isInteger(kind)||!customers[kind])throw RangeError('Unknown shopper '+kind)
-  const [cart,driver,present]=templates[kind]??=build(kind)
+  const [cart,driver,present]=template(kind)
   const group=new Group(), head=driver.clone()
   group.name=names[kind]
   head.position.set(0,1.055,-.24)
