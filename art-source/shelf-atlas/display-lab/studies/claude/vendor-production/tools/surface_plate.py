@@ -204,6 +204,31 @@ def neon_meta(mfile, master):
     return out or None
 
 
+def contrast_band(pair, mfile):
+    """If the pairing lockup is light and the master is light, return a deep colour from the master's palette."""
+    if not pair.endswith('.png'):
+        return None
+    import numpy as np
+    def lum_of(p, alpha_only):
+        a = np.asarray(Image.open(p).convert('RGBA').resize((128, 128))).astype(float)
+        m = a[..., 3] > 128 if alpha_only else np.ones(a.shape[:2], bool)
+        rgb = a[..., :3][m]
+        return rgb, (0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2])
+    _, lm = lum_of(pair, True); rgb, lb = lum_of(mfile, False)
+    if lm.mean() < 170 or lb.mean() < 150:
+        return None
+    # darkest well-saturated colour of the master (the deepest plum/rose for Petalwhip)
+    mx, mn = rgb.max(1), rgb.min(1); sat = (mx - mn) / np.maximum(mx, 1)
+    cand = rgb[(sat > 0.25)]
+    if len(cand) < 20:
+        cand = rgb
+    lc = 0.2126 * cand[:, 0] + 0.7152 * cand[:, 1] + 0.0722 * cand[:, 2]
+    deep = cand[lc <= np.percentile(lc, 3)].mean(0)
+    k = min(1.0, 70 / max(1.0, float(0.2126 * deep[0] + 0.7152 * deep[1] + 0.0722 * deep[2])))   # deepen to about L 70
+    deep = deep * k
+    return '#%02x%02x%02x' % tuple(int(v) for v in deep)
+
+
 def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None, briefs_path=None, out=None,
           stand_in=False, size=None, regen=None):
     B = briefs(briefs_path)
@@ -252,7 +277,14 @@ def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None,
         faces.append(('top', [0, 0, W, H]))
         if pair:
             pw, ph = asset_size(pair); mw = r * 0.55; mh = mw * ph / pw
-            pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, cy + r - rim / 2 - mh - 1.5, mw, mh, 'xMidYMid meet'))
+            my = cy + r - rim / 2 - mh - 1.5
+            band = contrast_band(pair, mfile)
+            if band:   # light lockup on a light lid: a deep band from the master's own palette under it
+                bx, bw = cx - mw / 2 - mh * 0.35, mw + mh * 0.7
+                pairing.append(f'<rect id="pairing-band" x="{bx:.2f}" y="{my - mh * 0.12:.2f}" width="{bw:.2f}" height="{mh * 1.24:.2f}" '
+                               f'rx="{mh * 0.62:.2f}" fill="{band}"><title>contrast band, colour from the master palette</title></rect>')
+                crop_note += f'; pairing lockup set on a {band} band (darkest master palette colour) for contrast'
+            pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, my, mw, mh, 'xMidYMid meet'))
     elif tpl == 'drop':
         cx, cy = W / 2, H / 2
         d = drop_path(cx, cy, W, H)

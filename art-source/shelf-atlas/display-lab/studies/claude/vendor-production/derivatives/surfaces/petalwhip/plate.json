@@ -29,7 +29,7 @@
   ]
  },
  "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg",
- "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid)",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid); pairing lockup set on a #6d3a47 band (darkest master palette colour) for contrast",
  "crop_rect": null,
  "neon": {
   "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/metadata.json",
@@ -69,5 +69,5 @@
   "proof.jpg": "96 px shelf row in colour and gray"
  },
  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
- "made": "2026-12-17T23:56:56Z"
+ "made": "2026-12-17T23:58:23Z"
 }

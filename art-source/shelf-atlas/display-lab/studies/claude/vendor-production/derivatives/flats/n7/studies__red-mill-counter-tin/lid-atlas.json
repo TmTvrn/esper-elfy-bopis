@@ -4,12 +4,12 @@
   "sources": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid-dieline.json",
-      "commit": null,
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
       "sha256": "49752e1dfa53d5440d50100997cb348c221a616ac322cdb1a3297a809f8d67c4"
     },
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/lid.svg",
-      "commit": null,
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
       "sha256": "2fe6991bee99b27c7eaecbf3703feccdc52f9d2e9a9a9efe95bb23e4ccf5ad09",
       "note": "art layer of lid.svg rendered at 6 px/mm"
     }
