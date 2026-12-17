@@ -1,0 +1,106 @@
+{
+  "name": "face",
+  "title": "Solarchew",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/face.png",
+    "commit": null,
+    "sha256": "f1a9a1b26bdd797b096ffa97e8582ea4b9a055c78068faf16a780b74cd259c7d",
+    "bytes": 910030,
+    "width": 562,
+    "height": 810,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
+    "made": "2026-12-17T22:54:30Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 196446,
+      "sha256": "9cf97e6eb24a7ad54caae0d3cc1b0158ac7025ff0b95151ec6e9af3f1152ef9f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        157,
+        0,
+        710,
+        1024
+      ],
+      "uv": [
+        0.15332,
+        0.0,
+        0.84668,
+        1.0
+      ],
+      "aspect_h_over_w": 1.442254
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1140957,
+      "sha256": "9de739d48366345fdfbea0f0196d058190e7eb7bfdea17ab46f2fdf895cc0207",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        157,
+        0,
+        710,
+        1024
+      ],
+      "uv": [
+        0.15332,
+        0.0,
+        0.84668,
+        1.0
+      ],
+      "aspect_h_over_w": 1.442254
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61920,
+      "sha256": "ecc3f246b4b3c48a6c1ce74db62ced28393e540ea4d455597da759ecdc951ac2",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        78,
+        0,
+        355,
+        512
+      ],
+      "uv": [
+        0.152344,
+        0.0,
+        0.845703,
+        1.0
+      ],
+      "aspect_h_over_w": 1.442254
+    }
+  ]
+}

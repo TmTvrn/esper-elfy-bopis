@@ -1,0 +1,22 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "italic": true,
+ "case": "as-is",
+ "fill": "#fbf1df",
+ "tracking": -0.01,
+ "background": "#e0196e",
+ "lines": [
+  {
+   "text": "Solarchew",
+   "size": 140
+  }
+ ],
+ "name": "type",
+ "source": {
+  "board": "treats",
+  "proposed_use": "Solarchew",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+  "notes": "Chunky ivory brush letters on hot pink; Inter Display Black Italic stands in for the brush face. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png."
+ }
+}

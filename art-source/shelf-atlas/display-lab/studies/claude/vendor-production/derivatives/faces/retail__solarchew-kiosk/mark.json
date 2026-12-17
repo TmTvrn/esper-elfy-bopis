@@ -1,0 +1,40 @@
+{
+ "job_id": "retail/solarchew-kiosk",
+ "title": "Solarchew",
+ "brand": "Solarchew",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/mark.png",
+ "output_size": [
+  450,
+  189
+ ],
+ "output_sha256": "c6e35e32c41463fb458aac0a3d1a0f7fe622fa59b10462676feb23f6da0a2159",
+ "kind": "mark",
+ "face": "ivory Solarchew brush wordmark with swoosh",
+ "crop_rect_xyxy": [
+  98,
+  802,
+  548,
+  992
+ ],
+ "method": "ink alpha from the green channel (ivory high, hot pink low), ramp 80..170, recoloured ivory #fbf1df"
+}

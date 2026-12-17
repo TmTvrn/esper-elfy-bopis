@@ -1,0 +1,74 @@
+{
+ "job_id": "retail/solarchew-kiosk",
+ "title": "Solarchew",
+ "brand": "Solarchew",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "carrier flat",
+ "template": "pouch",
+ "form": "stand-up zip pouch with tear strip",
+ "dims_game_mm": {
+  "w": 270,
+  "h": 360,
+  "d": 90
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "real_mm": {
+  "pouch width": 108,
+  "pouch height": 144,
+  "gusset (open)": 36
+ },
+ "copy": "Tear the strip to wake the sun. Sugar-dusted jewel cubes inside.",
+ "flood": "#e0196e",
+ "ink": "#fbf1df",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/face.png",
+   "sha256": "f1a9a1b26bdd797b096ffa97e8582ea4b9a055c78068faf16a780b74cd259c7d"
+  },
+  {
+   "file": "mark-2.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/mark-2.png",
+   "sha256": "39c7990c9ba4ec0926a087753cabc62ab5a8bbec424127b65a68f5ec210688db"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/mark.png",
+   "sha256": "c6e35e32c41463fb458aac0a3d1a0f7fe622fa59b10462676feb23f6da0a2159"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/type.svg",
+  "sha256": "53d5bf957f8b0364597af688747d665793caf016a51e17d043ecd6eb2a7945fc",
+  "embedded": "inline live SVG, ids prefixed per instance"
+ },
+ "outputs": {
+  "flat.svg": "layered; face PNGs linked by relative path",
+  "flat.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "dieline.json": "panel rects in mm"
+ },
+ "flags": []
+}

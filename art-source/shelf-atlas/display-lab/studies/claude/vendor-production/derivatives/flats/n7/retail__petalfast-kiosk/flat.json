@@ -1,0 +1,74 @@
+{
+ "job_id": "retail/petalfast-kiosk",
+ "title": "Petalwhip",
+ "brand": "Petalwhip",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "carrier flat",
+ "template": "label",
+ "form": "screen-print wrap on a three-lobed glass jar",
+ "dims_game_mm": {
+  "circ": 760,
+  "h": 150
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "real_mm": {
+  "jar width": 110,
+  "jar height": 85,
+  "print band height": 60,
+  "body girth": 304
+ },
+ "copy": "Whipped blossom mousse. Lift the cap: a folded scoop clips inside, ready at the stall.",
+ "flood": "#ef6b95",
+ "ink": "#ffffff",
+ "faces": [
+  {
+   "file": "face-2.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/face-2.png",
+   "sha256": "84b75a5191957122d7c41e0e6165ef8523a1932c2597deaedde31e91be8276ab"
+  },
+  {
+   "file": "mark-small.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark-small.png",
+   "sha256": "e3372d41b7e45ff13075f612bc2852ccea6788ad601d5a539871a560282d7903"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark.png",
+   "sha256": "484de3b8daa29338f3331e0c0186e713fd25ccc570cc4871a7c8e56852d66972"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/type.svg",
+  "sha256": "c58c72c9e4a531041c3503fe9d6dad152c49ebfe86d2b81349a811066b60cf7e",
+  "embedded": "inline live SVG, ids prefixed per instance"
+ },
+ "outputs": {
+  "flat.svg": "layered; face PNGs linked by relative path",
+  "flat.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "dieline.json": "panel rects in mm"
+ },
+ "flags": []
+}

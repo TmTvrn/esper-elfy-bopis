@@ -1,0 +1,114 @@
+{
+  "name": "mark",
+  "title": "Ghost Cream",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/mark.png",
+    "commit": null,
+    "sha256": "d916361aee4c375f115bbb914e65abbfb648a9bd01eaeea0b3dc5d41e762d275",
+    "bytes": 14955,
+    "width": 349,
+    "height": 418,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:52:20Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 121754,
+      "sha256": "9dc929e3977fe4038c9d96f8b7a362ca35362216d26172fe4bf7a9bed4fe0b7b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        84,
+        0,
+        855,
+        1024
+      ],
+      "uv": [
+        0.082031,
+        0.0,
+        0.916992,
+        1.0
+      ],
+      "aspect_h_over_w": 1.197661
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 302365,
+      "sha256": "a41914a18bda77d5dfcb2cc911578e8fe6c92fbafc3c28ad3b93ce6d13f00b43",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        84,
+        0,
+        855,
+        1024
+      ],
+      "uv": [
+        0.082031,
+        0.0,
+        0.916992,
+        1.0
+      ],
+      "aspect_h_over_w": 1.197661
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 45312,
+      "sha256": "652383bc7e369401eea600bf4590530522d9a94a33c4178e150ae5704070f92a",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        42,
+        0,
+        427,
+        512
+      ],
+      "uv": [
+        0.082031,
+        0.0,
+        0.916016,
+        1.0
+      ],
+      "aspect_h_over_w": 1.199063
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    349,
+    418
+  ]
+}

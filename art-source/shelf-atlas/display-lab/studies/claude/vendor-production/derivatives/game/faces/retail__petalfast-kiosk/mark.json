@@ -1,0 +1,114 @@
+{
+  "name": "mark",
+  "title": "Petalwhip",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark.png",
+    "commit": null,
+    "sha256": "484de3b8daa29338f3331e0c0186e713fd25ccc570cc4871a7c8e56852d66972",
+    "bytes": 111791,
+    "width": 644,
+    "height": 402,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "1982ddf3baad7dace0283d5c93df461988392abf",
+    "made": "2026-12-17T22:54:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 199468,
+      "sha256": "b35a09d54b1802333e783a055588a8f3ad79c5e0e9af8e97198a8b4552d692ab",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        192,
+        1024,
+        639
+      ],
+      "uv": [
+        0.0,
+        0.188477,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.624023
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 322856,
+      "sha256": "38d36543620793df10a78651591ad06703665dd7fb90c940eeae40826cce35ab",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        192,
+        1024,
+        639
+      ],
+      "uv": [
+        0.0,
+        0.188477,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.624023
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62776,
+      "sha256": "73067379fb723b4ba1d82f9270bb795d2a9568a323bfc5b43d26d97b5b1c8c38",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        96,
+        512,
+        320
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    644,
+    402
+  ]
+}
