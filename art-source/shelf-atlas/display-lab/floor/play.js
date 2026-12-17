@@ -1,3 +1,4 @@
+import { presentStock } from './presentation.js'
 import { picnicSong } from './picnic-song.js'
 import { addJawbox } from './jawbox.js'
 import { visitorHelp } from './visitor-help.js'
@@ -41,8 +42,10 @@ import { addDirectory, directoryAddress } from './directory.js'
 import { miniatures } from './miniatures.js'
 import { addPickup } from './pickup.js'
 
-const plan=buildFloor(), { world, bays, job } = plan
 const query = new URLSearchParams(location.search)
+const archive=buildFloor()
+const plan=query.get('archive')==='1'?archive:presentStock(archive)
+const { world, bays, job }=plan
 const byId = id => document.getElementById(id)
 const walkId=query.get('walk')
 const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
@@ -150,7 +153,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const race=addSpeedway(scene)
   const wheel=addWonder(scene,0,20), train=addTrain(scene)
   const lab = new LabScene(renderer, { scene, maxTex: query.has('detail') ? 1024 : 512, range: 14 })
-  const tiles=miniatures(bays)
+  const tiles=miniatures(archive.bays)
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)
