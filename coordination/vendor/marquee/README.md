@@ -30,9 +30,9 @@ The default take is `catcher`. The other four are `bottles`, `cobalt`, `fuchsia`
 
 ## In the store
 
-One muted, inline VP9 video supplies both outward-facing screens. The playback code checks distance, camera visibility, floor, map and tab visibility. Visit another aisle to pause the decoder. Come back to resume. Reduced motion and unsupported codecs keep the printed poster, as does an autoplay failure. The nearby sample still plays the short rain song on request.
+The [Blueberry Current launch](../boatyard/README.md) follows SipZip. One muted VP9 player supplies both outward-facing screens, changing clips at the end of each film. If the second clip is missing or damaged, SipZip loops alone. The playback code checks distance, camera visibility, floor, map and tab visibility. Visit another aisle to pause the decoder. Come back to resume. Reduced motion and unsupported codecs keep the printed poster, as does an autoplay failure. The nearby sample still plays the short rain song on request.
 
-Check the Chromium response for a normal request and a single byte range. They should be HTTP 200 and 206 respectively. The server grants access only to the named movie. Run the geometry, playback, shopping and shelf-loading checks after changing it.
+Check the Chromium response for a normal request and a single byte range. They should be HTTP 200 and 206 respectively. The server grants access only to the two named movies. Run the geometry, playback, shopping and shelf-loading checks after changing it.
 
 ```sh
 cd art-source/shelf-atlas/display-lab

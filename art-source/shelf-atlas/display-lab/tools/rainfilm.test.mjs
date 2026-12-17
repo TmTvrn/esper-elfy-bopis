@@ -29,14 +29,14 @@ test('the two fronts share one silent reel, face opposite traffic and leave clea
   assert.equal(frame.children.length,3)
 })
 
-function screening(){
+function screening(regatta=false){
   const play=[],clip=Object.assign(new EventTarget(),{
     pauses:0,pause(){this.pauses++},
     play(){return new Promise((resolve,reject)=>play.push({resolve,reject}))}
   })
   const still={},texture={},material=new MeshBasicMaterial()
   material.map=still
-  const tick=filmPlayer({clip,still,material,texture})
+  const tick=filmPlayer({clip,still,material,texture,regatta})
   return {tick,play,clip,still,texture,material}
 }
 test('load once on first view and use the correct color conversion for each texture',()=>{
@@ -95,4 +95,41 @@ test('both private assets are present and the playback file uses VP9',()=>{
   assert.ok(clip.includes('V_VP9'))
   const poster=readFileSync(new URL('../prints/vendors/rain-sign.webp',import.meta.url))
   assert.equal(poster.subarray(8,12).toString(),'WEBP')
+})
+
+test('the two films share a screen, alternate on their last frames and pause out of sight',()=>{
+  const {tick,play,clip,still,texture,material}=screening(true)
+  tick(true)
+  assert.match(clip.src,/sipzip\.webm$/)
+  assert.equal(clip.loop,false)
+  clip.dispatchEvent(new Event('playing'))
+  clip.dispatchEvent(new Event('ended'))
+  assert.equal(play.length,2)
+  assert.match(clip.src,/blueberry\.webm$/)
+  assert.equal(material.map,still)
+  clip.dispatchEvent(new Event('playing'))
+  assert.equal(material.map,texture)
+  tick(false)
+  clip.dispatchEvent(new Event('ended'))
+  assert.equal(play.length,2)
+  tick(true)
+  clip.dispatchEvent(new Event('ended'))
+  assert.match(clip.src,/sipzip\.webm$/)
+  assert.equal(play.length,4)
+})
+
+test('a missing second film leaves the original running',async()=>{
+  const {tick,play,clip,material,texture}=screening(true)
+  tick(true)
+  clip.dispatchEvent(new Event('ended'))
+  clip.dispatchEvent(new Event('error'))
+  assert.equal(clip.loop,true)
+  assert.match(clip.src,/sipzip\.webm$/)
+  clip.dispatchEvent(new Event('playing'))
+  play[1].reject(new DOMException('Decoding','NotSupportedError'))
+  await setImmediate()
+  assert.equal(material.map,texture)
+  const clipBytes=readFileSync(new URL('../prints/motion/blueberry.webm',import.meta.url))
+  assert.equal(clipBytes.readUInt32BE(0),0x1a45dfa3)
+  assert(clipBytes.includes('V_VP9'))
 })

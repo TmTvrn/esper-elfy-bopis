@@ -91,7 +91,10 @@ export function cinema(material){
 // One silent decoder feeds both faces. Avoid loading any frames when the
 // player cannot see the sign or has requested still art. A blocked codec
 // or missing optional media leaves the original printed poster in place.
-export function filmPlayer({clip,still,material,texture}){
+export function filmPlayer({clip,still,material,texture,regatta=false}){
+  const first=new URL('../prints/motion/sipzip.webm',import.meta.url).href
+  const second=new URL('../prints/motion/blueberry.webm',import.meta.url).href
+  clip.loop=!regatta
   let attempted=false,live=false,failed=false,sequence=0
   // Three decodes a VideoTexture in the shader. Recompile when changing
   // between still and video, otherwise the film receives gamma twice.
@@ -103,9 +106,18 @@ export function filmPlayer({clip,still,material,texture}){
   const poster=()=>display(still)
   function fail(){
     if(failed)return
-    failed=true
     clip.pause()
     poster()
+    // A damaged second reel should never take the primary film offline.
+    if(regatta&&clip.src===second){
+      regatta=false
+      clip.loop=true
+      sequence++
+      clip.src=first
+      play()
+      return
+    }
+    failed=true
   }
   const play=()=>{
     if(!live||failed)return
@@ -117,6 +129,13 @@ export function filmPlayer({clip,still,material,texture}){
     }catch{fail()}
   }
   clip.addEventListener('error',fail)
+  clip.addEventListener('ended',()=>{
+    if(!regatta||failed||!live)return
+    sequence++
+    poster()
+    clip.src=clip.src===first?second:first
+    play()
+  })
   clip.addEventListener('playing',()=>{if(live&&!failed)display(texture)})
   return function frame(visible){
     if(live===visible||failed)return
@@ -128,7 +147,7 @@ export function filmPlayer({clip,still,material,texture}){
     }
     if(!attempted){
       attempted=true
-      clip.src=new URL('../prints/motion/sipzip.webm',import.meta.url).href
+      clip.src=first
     }
     play()
   }
@@ -148,10 +167,11 @@ export default function rainfilm({scene,track,cameras,reduced,controls}){
   const clip=document.createElement('video')
   if(!clip.canPlayType('video/webm; codecs="vp9"'))return
   clip.preload='none'
-  clip.muted=clip.defaultMuted=clip.playsInline=clip.loop=true
+  clip.muted=clip.defaultMuted=clip.playsInline=true
   const texture=new VideoTexture(clip)
   texture.colorSpace=SRGBColorSpace
-  const tick=filmPlayer({clip,still,material,texture})
+  const regatta=!!document.querySelector('meta[name="lab-sailfilm"]')
+  const tick=filmPlayer({clip,still,material,texture,regatta})
   const eye=new Vector3()
   const pause=()=>tick(false)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})

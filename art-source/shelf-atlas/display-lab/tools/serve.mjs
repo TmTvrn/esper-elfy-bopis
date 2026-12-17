@@ -15,6 +15,8 @@ const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
 const rainfilm=lab+'prints/motion/sipzip.webm'
 vendorFiles.add(rainfilm)
+const sailfilm=lab+'prints/motion/blueberry.webm'
+vendorFiles.add(sailfilm)
 vendorFiles.add(vendorPrint('goowells-kit'))
 vendorFiles.add(vendorPrint('gunkworks-kit'))
 vendorFiles.add(vendorPrint('monster-maker'))
@@ -77,6 +79,7 @@ function floorPage(html) {
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
     ${installed(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
+    ${installed(sailfilm)?'<meta name="lab-sailfilm" content="installed">':''}
     <meta name="lab-toys" content="${toys.join(',')}">
     <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
@@ -135,7 +138,7 @@ http.createServer(async (req, res) => {
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   if(rel.endsWith('.svg'))res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'")
-  if(rel===rainfilm){
+  if(rel===rainfilm||rel===sailfilm){
     const {size}=fs.statSync(file)
     const range=req.headers.range
     let start=0,end=size-1

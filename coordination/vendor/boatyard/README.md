@@ -22,3 +22,18 @@ The shop and the game use [one boat](../../../art-source/shelf-atlas/display-lab
 The 468 × 400 × 200 mm outer dimensions and six prints come directly from the [approved layout](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer/atlas.json). The insert and side-opening motion are a digital fit study. The earlier [outline proxy](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/blueberry-current/v2/fit.md) had much more space behind the hull than the sculpt actually needs. This study uses the real model’s 178 mm depth. The back of the hull clears the insert by about 1.9 mm. The test checks the boat triangles against each accessory with an extra 3 mm safety gap, along with the end flap at 101 positions. A physical sample would still need fold allowances, shipping restraints and material tests.
 
 The exported HTML contains the print, the original Blueberry Current wordmark, game audio, scene and Three.js license. It has no external requests or store photography. Leave the private export outside the repository.
+
+## Ready, set, puff!
+
+[Watch the 14-second spot](../../../art-source/shelf-atlas/display-lab/prints/motion/blueberry.webm) · [Two films and nine exhibits](../showroom/README.md)
+
+The box tips open, the tray slides out and the inside flap shows how to release the bulb. A wave takes us to the same lagoon you can play in. The film uses the third gate and the game's own pressure and travel equations. The winning run lands at the center of the ring. The next wave hides the change back to a closed carton.
+
+Build the private film edition separately from the playable page. Install Chromium, Playwright for Python and FFmpeg with libx264 and libvpx-vp9. From the repository root run
+
+```sh
+node coordination/vendor/boatyard/build.mjs /tmp/launch.html --film
+python3 coordination/vendor/boatyard/render.py /tmp/launch.html /tmp/Blueberry-Launch.mp4 /tmp/blueberry.webm
+```
+
+The renderer sends 336 frames drawn by Three.js to FFmpeg in one pass. The private MP4 is 1440 × 900. The shop copy is 960 × 600. Both play silently at 24 frames per second.

@@ -64,16 +64,51 @@ export function flag(color,pole=0xffac10){
   return bake(stem,m)
 }
 
+// The inside of the tab is the first thing a child sees when opening
+// the carton. Two pictograms explain which end blows and which end sails.
+function flapGuide(){
+  const page=document.createElement('canvas')
+  page.width=320
+  page.height=640
+  const c=page.getContext('2d')
+  c.translate(320,0)
+  c.scale(-1,1)
+  c.fillStyle='#fff4d8'
+  c.fillRect(0,0,320,640)
+  function path(d,color){c.fillStyle=color;c.fill(new Path2D(d))}
+  c.fillStyle='#123c8e'
+  c.fillRect(20,24,280,592)
+  c.fillStyle='#53dce5'
+  c.fillRect(28,32,264,576)
+  path('M28 192 Q145 148 292 194 L292 320 L28 320Z','#27b3d6')
+  path('M28 461 Q143 442 292 474 L292 608 L28 608Z','#2bb2d4')
+  // Pear-shaped bellows, the direction of the puff, and the mast.
+  path('M61 187 C68 94 137 136 179 157 L197 157 L197 187 L179 187 C128 203 66 254 61 187Z','#f32859')
+  path('M224 137 L272 171 L224 209 L224 190 L205 190 L205 154 L224 154Z','#fff4d8')
+  path('M83 440 L247 440 L218 474 L97 474Z','#173887')
+  path('M134 438 L134 335 Q224 371 221 415 L144 425 L144 438Z','#4923bf')
+  path('M129 436 L129 326 L137 326 L137 436Z','#ef7c22')
+  c.textAlign='center'
+  c.font='900 39px sans-serif'
+  c.fillStyle='#102a70'
+  c.fillText('SQUEEZE',160,284,215)
+  c.fillText('SET SAIL',160,551,205)
+  const map=new T.CanvasTexture(page)
+  map.colorSpace=T.SRGBColorSpace
+  return new T.MeshBasicMaterial({map,side:T.BackSide})
+}
+
 function board(name,width,height,coords,material){
   const panel=new T.PlaneGeometry(width,height)
   const [u,v,U,V]=coords,attr=panel.attributes.uv
   for(let i=0;i<attr.count;i++)
     attr.setXY(i,u+(U-u)*attr.getX(i),v+(V-v)*attr.getY(i))
-  // A second, slightly inset surface is blank folded card on the inside.
+  // A second, slightly inset surface represents the inside of the board.
   const box=new T.Mesh(panel,material)
   box.name='Carton • '+name
   const liner=new T.Mesh(new T.PlaneGeometry(width,height),
-    new T.MeshLambertMaterial({color:0xffefcf,side:T.BackSide}))
+    name==='right'&&typeof document!=='undefined'?flapGuide():
+      new T.MeshLambertMaterial({color:0xffefcf,side:T.BackSide}))
   liner.position.z=-.0004
   box.add(liner)
   return box

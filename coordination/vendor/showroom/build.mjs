@@ -54,9 +54,13 @@ export async function catalog(){
 }
 export async function page(){
   const toys=await catalog()
-  const clip=readFileSync(new URL('prints/motion/sipzip.webm',lab))
-  assert.equal(clip.readUInt32BE(),0x1a45dfa3)
-  const data=JSON.stringify({toys,film:uri(clip,'video/webm')}).replaceAll('<','\\u003c')
+  const films={}
+  for(const [id,file] of [['marquee','sipzip'],['boatyard','blueberry']]){
+    const clip=readFileSync(new URL('prints/motion/'+file+'.webm',lab))
+    assert.equal(clip.readUInt32BE(),0x1a45dfa3)
+    films[id]=uri(clip,'video/webm')
+  }
+  const data=JSON.stringify({toys,films}).replaceAll('<','\\u003c')
   return read('index.html').replace('/*SKIN*/',()=>read('wheel.css'))
     .replace('/*SHOW*/',()=>read('wheel.js')).replace('/*DATA*/',()=>data)
 }

@@ -11,9 +11,9 @@ const {Box3,Vector3,Triangle}=await import('three')
 const {openCarton,dims,pump}=await import('./product.js')
 const {lagoon}=await import('./lagoon.js')
 hooks.deregister()
+const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' vs '+y)
 
 test('the gauge, scoring and resting position agree on every pass',()=>{
-  const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' vs '+y)
   assert.equal(gates.length,5)
   for(const gate of gates){
     for(const cycle of [0,2,4]){
@@ -114,4 +114,22 @@ test('one offline page contains the approved logo, die and Three license',async(
   assert.equal((html.match(/data:image\/webp;base64,/g)||[]).length,2)
   assert.ok(html.includes('Permission is hereby granted'))
   assert.ok(!/\/\*TOY\*\/|@@LOGO@@|\/\*PRINT\*\/|<script[^>]+src=|<link[^>]+href=/.test(html))
+})
+
+test('the 14 second film uses the working toy and its landing rule',async()=>{
+  const {seconds,storyboard,target}=await import('./spot-times.mjs')
+  const html=await page(true)
+  assert(html.includes('<canvas id="frame"'))
+  assert(html.includes('Permission is hereby granted'))
+  assert(!html.includes('/*PRINT*/'))
+  const sample=t=>storyboard(t/seconds)
+  assert.equal(seconds*24,336)
+  assert.equal(sample(0).unpack,0)
+  assert.equal(sample(4.63).unpack,1)
+  assert.equal(sample(7.91).p,target.center)
+  assert.equal(sample(8).surge.x,start)
+  assert.equal(sample(10).surge.x,distance(target.center))
+  assert.equal(sample(10).surge.v,0)
+  for(const t of [5.6,12.86])close(sample(t).wave,.5)
+  for(const name of ['unpack','hero','push','scale','a'])close(sample(0)[name],sample(seconds)[name])
 })

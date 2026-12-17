@@ -1,6 +1,6 @@
 # The Wonder Wheel · After Hours
 
-One private HTML file opens with the silent SipZip spot and links nine playable exhibits. Select a toy along the bottom or use the arrows. Use **See the aisle** to look up at the in-store screen. The first button under each description opens the real toy. Use **Collection** to return, or the top arrows to switch directly. Each change starts a fresh exhibit.
+One private HTML file opens with the silent SipZip spot and links nine playable exhibits. Select Blueberry Current to watch the sail racer launch. Pick any other toy along the bottom or use the arrows. Use **See the aisle** to look up at the in-store screen. The first button under each description opens the real toy. Use **Collection** to return, or the top arrows to switch directly. Each change starts a fresh exhibit.
 
 [Film and character](../marquee/README.md) · [Sail racer](../boatyard/README.md) · [Fan pin](../deepglow/README.md) · [Pump and paddle](../gunkworks/README.md) · [Twin wells](../goowells/README.md) · [Monster Maker](../monster-maker/README.md) · [Canal Races](../canal/README.md) · [The Daily Pour](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/pour/README.md) · [Nine sculpt comparisons](../turntable/README.md)
 
@@ -15,11 +15,11 @@ node coordination/vendor/showroom/build.mjs /tmp/Wonder-Wheel-After-Hours.html
 
 The individual toys use WebGL 2. Each retains its own interaction settings, controls, artwork and software license. Only the current exhibit has a live 3D scene. Opening a different one releases the previous document. The lobby pauses its film when a toy opens, the tab is hidden or another preview replaces it. With reduced motion, the first screen shows the shelf photograph and waits for **Watch the film**.
 
-The builder reads the cropped store **renders** and the shipped WebM, then invokes the individual private builders. It excludes the photo archive. Keep the generated file outside Git. All art, scripts, audio and video play offline.
+The builder reads the cropped store **renders** and both WebM films, then invokes the individual private builders. It excludes the photo archive. Keep the generated file outside Git. All art, scripts, audio and video play offline.
 
 ## Check a build
 
-1. With networking disabled, open the exported document. Play and pause the spot. Swap to the aisle view.
+1. With networking disabled, open the exported document. Play and pause SipZip, select Blueberry Current, then swap its film for the aisle view.
 2. At desktop width, open SipZip and use the arrows next to its name to try all nine exhibits. Confirm the real canvas appears in each, including the folding room. Return to the collection from Sculpt Studio.
 3. On a phone, turn on reduced motion. Open Blueberry Current, switch to the carton and open it. Return to the pool, try a squeeze, and go back to the collection.
 4. Check Safari or Chromium on the destination device when presenting. Video support can vary. The shop capture stays available when the codec cannot play.

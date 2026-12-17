@@ -26,10 +26,11 @@ function pack(input,args){
   const bytes=execFileSync('magick',[fileURLToPath(input),...args,'webp:-'],{maxBuffer:6*1024*1024})
   return 'data:image/webp;base64,'+bytes.toString('base64')
 }
-export async function page(){
+export async function page(film=false){
   const {atlas,uv}=print()
-  const html=await buildToy({base:import.meta.url,entry:'toy.js',template:'toy.html'})
-  return html.replace('@@LOGO@@',()=>pack(new URL('faces/'+id+'mark.png',source),['-thumbnail','500x350>','-quality','94']))
+  const name=film?'spot':'toy'
+  const html=await buildToy({base:import.meta.url,entry:name+'.js',template:name+'.html'})
+  return html.replace('@@LOGO@@',()=>pack(new URL('faces/'+id+'mark.png',source),['-thumbnail',film?'730x480>':'500x350>','-quality','94']))
     .replace('/*PRINT*/',()=>JSON.stringify({uv,map:pack(atlas,['-quality','93'])}))
 }
-await writeToy(import.meta.url,page)
+await writeToy(import.meta.url,()=>page(process.argv[3]==='--film'))

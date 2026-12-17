@@ -1,13 +1,16 @@
 const $=id=>document.getElementById(id)
 const index=$('data')
-const {toys,film}=JSON.parse(index.textContent)
+const {toys,films}=JSON.parse(index.textContent)
 index.remove()
 const video=$('movie'),shelf=$('choices'),home=$('home'),room=$('room'),viewer=$('viewer')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tiles=[]
 shelf.style.setProperty('--seats',toys.length)
 let at=0,mode='browse',movieChosen=!reduced.matches,paused=reduced.matches
-const wantsFilm=()=>!at&&mode==='browse'&&movieChosen
+const unavailable=new Set()
+let loaded
+const canPlay=()=>Object.hasOwn(films,toys[at].id)&&!unavailable.has(toys[at].id)
+const wantsFilm=()=>canPlay()&&mode==='browse'&&movieChosen
 const image=entry=>entry.title+' on the Wonder Wheel shop floor'
 const performanceLabels=['Play film','Pause film']
 
@@ -19,7 +22,13 @@ function showPause(){
 function projection(){
   const enabled=wantsFilm()
   $('pause').hidden=video.hidden=!enabled
-  $('alternate').hidden=at!==0||!!video.error
+  $('alternate').hidden=!canPlay()
+  if(enabled&&loaded!==toys[at].id){
+    loaded=toys[at].id
+    video.setAttribute('aria-label',loaded==='marquee'?'SipZip catches five drops of rain in a blue visor':
+      'Blueberry Current opens its carton and sails between the flags.')
+    video.src=films[loaded]
+  }
   $('alternate').textContent=enabled?'See the aisle':'Watch the film'
   if(enabled&&!paused&&!document.hidden){
     video.play().catch(()=>{if(wantsFilm())showPause()})
@@ -27,8 +36,7 @@ function projection(){
   showPause()
 }
 video.onplay=video.onpause=showPause
-video.onerror=()=>{movieChosen=false;projection()}
-video.src=film
+video.onerror=()=>{unavailable.add(loaded);projection()}
 $('alternate').onclick=()=>{
   movieChosen=!movieChosen
   if(movieChosen)paused=false
@@ -41,7 +49,9 @@ reduced.addEventListener('change',()=>{
 })
 
 function select(i,focus=false){
+  const before=at
   at=(i+toys.length)%toys.length
+  if(at!==before)movieChosen=!reduced.matches
   const info=toys[at]
   document.documentElement.style.setProperty('--accent',info.accent)
   $('number').textContent=String(at+1).padStart(2,'0')

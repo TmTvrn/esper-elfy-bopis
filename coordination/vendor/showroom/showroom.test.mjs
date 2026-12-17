@@ -3,11 +3,11 @@ import test from 'node:test'
 import {Script} from 'node:vm'
 import {page,program} from './build.mjs'
 
-test('each aisle opens a distinct offline toy and the silent loop comes with the file',async()=>{
+test('each aisle opens a distinct offline toy and each silent loop comes with the file',async()=>{
   const html=await page()
   const embedded=html.match(/<script id="data" type="application\/json">([^<]+)<\/script>/)
   assert.ok(embedded)
-  const {toys,film}=JSON.parse(embedded[1])
+  const {toys,films}=JSON.parse(embedded[1])
   assert.equal(toys.length,9)
   assert.ok(toys.some(t=>t.id==='monster-maker'))
   assert.deepEqual(toys.map(t=>t.id),program.map(t=>t.id))
@@ -19,7 +19,9 @@ test('each aisle opens a distinct offline toy and the silent loop comes with the
     assert.ok(!t.app.includes('shelf-atlas/research/photos/'))
     assert.ok(!t.app.includes('shelf-atlas/media/scenes/'))
   }
-  assert.equal(Buffer.from(film.split(',')[1],'base64').readUInt32BE(),0x1a45dfa3)
+  assert.deepEqual(Object.keys(films),['marquee','boatyard'])
+  assert.notEqual(films.marquee,films.boatyard)
+  for(const film of Object.values(films))assert.equal(Buffer.from(film.split(',')[1],'base64').readUInt32BE(),0x1a45dfa3)
   const shell=html.replace(embedded[0],'')
   assert.equal(shell.match(/<script>/g).length,1)
   assert.ok(!shell.includes('/*SKIN*/'))
