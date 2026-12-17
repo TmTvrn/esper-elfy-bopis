@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 580.32 189.69" width="580.32" height="189.69">
+<!-- eclipse-atelier · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "eclipse-atelier", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="eclipse-atelier-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="40" x="290.16" y="86.36" text-anchor="middle" xml:space="preserve">ECLIPSE</text>
+<text id="eclipse-atelier-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="34" font-weight="400" letter-spacing="17" x="290.16" y="121.96" text-anchor="middle" xml:space="preserve">ATELIER</text>
+<text id="eclipse-atelier-line-3" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="24" font-weight="400" letter-spacing="9.6" x="290.16" y="147.09" text-anchor="middle" xml:space="preserve">CLOAK</text>
+</defs>
+<rect id="badge" x="5" y="5" width="570.32" height="179.69" rx="2" fill="#1a1716" stroke="#6b5638" stroke-width="2" stroke-linejoin="round"/>
+<g id="eclipse-atelier-line-1-layers"><use xlink:href="#eclipse-atelier-line-1" fill="#b8925a"/></g>
+<g id="eclipse-atelier-line-2-layers"><use xlink:href="#eclipse-atelier-line-2" fill="#a3865a"/></g>
+<g id="eclipse-atelier-line-3-layers"><use xlink:href="#eclipse-atelier-line-3" fill="#e8e0d0"/></g>
+</svg>

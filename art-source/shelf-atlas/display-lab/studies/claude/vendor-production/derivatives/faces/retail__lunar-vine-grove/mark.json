@@ -1,0 +1,34 @@
+{
+  "job_id": "retail/lunar-vine-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "output_size": [
+    480,
+    412
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [12, 18, 495, 430]); alpha keyed (sat, {'t0': 70, 't1': 120, 'min_area': 40, 'hull': 3000})",
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Lunar Vine · trailing garden"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "vine ring with glass seed pods",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    12,
+    18,
+    495,
+    430
+  ]
+}

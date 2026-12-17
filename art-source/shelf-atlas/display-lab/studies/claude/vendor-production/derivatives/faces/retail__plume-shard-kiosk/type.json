@@ -1,0 +1,65 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/type.svg",
+  "output_size": [
+    1019.28,
+    137.19
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 200,
+      "italic": false,
+      "file": "InterDisplay-ExtraLight.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "PLUME \u25c6 SHARD"
+  ],
+  "spec": {
+    "name": "plume-shard-card",
+    "lines": [
+      {
+        "text": "Plume \u25c6 Shard",
+        "font": "Inter Display",
+        "weight": 200,
+        "size": 84,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#c9c9cf"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Thin wide capitals with a lozenge divider as on the card.",
+      "job": "retail/plume-shard-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "vendors"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#151517",
+      "stroke": "#77777f",
+      "stroke_width": 2,
+      "rx": 2
+    }
+  },
+  "spec_sha256": "a2e08d6d038eacf3fbe46863158429a7e79cccb43e1731c14e9680c14fd6e922",
+  "sources": [],
+  "proposed_use": null,
+  "board": "vendors",
+  "prompt": null,
+  "notes": "Thin wide capitals with a lozenge divider as on the card.",
+  "job_id": "retail/plume-shard-kiosk",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580"
+}

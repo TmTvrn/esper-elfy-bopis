@@ -1,0 +1,101 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/type.svg",
+  "output_size": [
+    543.81,
+    364.25
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "DEAD",
+    "BATTERY",
+    "SOCIETY"
+  ],
+  "spec": {
+    "name": "dead-battery-society",
+    "lines": [
+      {
+        "text": "Dead",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 120,
+        "tracking": 0.0,
+        "case": "upper",
+        "fill": "#a8e61c",
+        "round": 6,
+        "outline": {
+          "color": "#111",
+          "width": 10
+        }
+      },
+      {
+        "text": "Battery",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 96,
+        "tracking": 0.0,
+        "case": "upper",
+        "fill": "#ffffff",
+        "outline": {
+          "color": "#111",
+          "width": 10
+        }
+      },
+      {
+        "text": "Society",
+        "font": "Inter Display",
+        "weight": 700,
+        "size": 30,
+        "tracking": 0.4,
+        "case": "upper",
+        "fill": "#ffffff"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Bulky gradient-free stand-in for the DEAD / BATTERY / SOCIETY stack.",
+      "job": "retail/dead-battery-society-fragrance",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "scent"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#1a1a1a",
+      "stroke": "#4cd02a",
+      "stroke_width": 4,
+      "rx": 18
+    }
+  },
+  "spec_sha256": "febe4220404267989aedc9db12422ace71d143378c1dbf31a559ce008bd1aaba",
+  "sources": [],
+  "proposed_use": null,
+  "board": "scent",
+  "prompt": null,
+  "notes": "Bulky gradient-free stand-in for the DEAD / BATTERY / SOCIETY stack.",
+  "job_id": "retail/dead-battery-society-fragrance",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac"
+}

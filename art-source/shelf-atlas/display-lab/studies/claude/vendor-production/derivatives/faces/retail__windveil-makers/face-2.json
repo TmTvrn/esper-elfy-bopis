@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/windveil-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    228,
+    80
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      268,
+      688
+    ],
+    [
+      493,
+      657
+    ],
+    [
+      507,
+      735
+    ],
+    [
+      281,
+      768
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Windveil · folding fan"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "brushed plaque WINDVEIL"
+}

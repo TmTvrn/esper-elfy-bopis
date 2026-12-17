@@ -1,0 +1,75 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/type-outlined.svg",
+  "output_size": [
+    736.33,
+    168.03
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 400,
+      "italic": false,
+      "file": "InterDisplay-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "PULSE GARDEN",
+    "RHYTHM LAMP"
+  ],
+  "spec": {
+    "name": "pulse-garden",
+    "lines": [
+      {
+        "text": "Pulse Garden",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 80,
+        "tracking": 0.1,
+        "case": "upper",
+        "fill": "#d8dde2"
+      },
+      {
+        "text": "Rhythm lamp",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 30,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#f07a62"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Light sans capitals as on the base; product line from the queue title.",
+      "job": "retail/prana-pulse-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#1e2a3c",
+      "stroke": "#3c4f66",
+      "stroke_width": 3,
+      "rx": 10
+    }
+  },
+  "spec_sha256": "3e6fa90710d100ced0645f6d5896b7b8af44652daa1b8a8543134ca1d965abfd",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Light sans capitals as on the base; product line from the queue title.",
+  "job_id": "retail/prana-pulse-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82"
+}

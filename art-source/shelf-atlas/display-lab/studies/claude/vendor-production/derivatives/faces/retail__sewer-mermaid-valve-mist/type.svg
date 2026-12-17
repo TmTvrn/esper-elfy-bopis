@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 656.83 184.31" width="656.83" height="184.31">
+<!-- drainlight · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "drainlight", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": true, "file": "InterDisplay-ExtraBoldItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="drainlight-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
+</defs>
+
+<g id="drainlight-line-1-layers"><use xlink:href="#drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round"/></g>
+</svg>

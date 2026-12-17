@@ -1,0 +1,82 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/type-outlined.svg",
+  "output_size": [
+    656.81,
+    178.72
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 300,
+      "italic": false,
+      "file": "InterDisplay-Light.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 400,
+      "italic": false,
+      "file": "InterDisplay-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "VIRELIGHT",
+    "BROOCH"
+  ],
+  "spec": {
+    "name": "virelight",
+    "lines": [
+      {
+        "text": "Virelight",
+        "font": "Inter Display",
+        "weight": 300,
+        "size": 90,
+        "tracking": 0.22,
+        "case": "upper",
+        "fill": "#c79a4a"
+      },
+      {
+        "text": "Brooch",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 32,
+        "tracking": 0.4,
+        "case": "upper",
+        "fill": "#3fd6c8"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Light wide sans capitals in gold as on the sign; product line from the queue title.",
+      "job": "retail/virelight-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#0c1a1a",
+      "stroke": "#8a6a32",
+      "stroke_width": 3,
+      "rx": 4
+    }
+  },
+  "spec_sha256": "ce9e4ccc2f41d94c0171202b344b57fd9284005035933a6dca7a401135dce1fe",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Light wide sans capitals in gold as on the sign; product line from the queue title.",
+  "job_id": "retail/virelight-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b"
+}

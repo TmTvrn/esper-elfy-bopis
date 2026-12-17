@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/eclipse-atelier-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "output_size": [
+    922,
+    113
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      100,
+      1272
+    ],
+    [
+      1020,
+      1272
+    ],
+    [
+      1022,
+      1385
+    ],
+    [
+      98,
+      1385
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "grove",
+    "note": "Reverse view of the cape and companion cartons.",
+    "title": "Eclipse Atelier · cloak"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "plinth band: ECLIPSE ATELIER"
+}

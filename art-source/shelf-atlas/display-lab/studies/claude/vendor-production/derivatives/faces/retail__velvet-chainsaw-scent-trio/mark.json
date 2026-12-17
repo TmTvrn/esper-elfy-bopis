@@ -1,0 +1,34 @@
+{
+  "job_id": "retail/velvet-chainsaw-scent-trio",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    845,
+    453
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [14, 14, 859, 476]); alpha keyed (bg, {'col': (22, 10, 14), 't0': 70, 't1': 120, 'min_area': 150})",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Heart-pull scent trio"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "Velvet CHAINSAW lettering",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    14,
+    14,
+    859,
+    476
+  ]
+}

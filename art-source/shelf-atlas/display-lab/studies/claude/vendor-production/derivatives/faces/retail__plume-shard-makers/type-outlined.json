@@ -1,0 +1,82 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/type-outlined.svg",
+  "output_size": [
+    712.53,
+    167.03
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 300,
+      "italic": false,
+      "file": "InterDisplay-Light.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 400,
+      "italic": false,
+      "file": "InterDisplay-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "PLUME SHARD",
+    "SHOULDER CLASP"
+  ],
+  "spec": {
+    "name": "plume-shard",
+    "lines": [
+      {
+        "text": "Plume Shard",
+        "font": "Inter Display",
+        "weight": 300,
+        "size": 80,
+        "tracking": 0.14,
+        "case": "upper",
+        "fill": "#d8d8dc"
+      },
+      {
+        "text": "Shoulder clasp",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 30,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#9fd4c4"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Brushed-metal plaque capitals; product line from the queue title.",
+      "job": "retail/plume-shard-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "makers"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#2a2b2e",
+      "stroke": "#55565c",
+      "stroke_width": 2,
+      "rx": 2
+    }
+  },
+  "spec_sha256": "6cf07c4c2b9146b2a0d811ac8fa6268ef48b1020fc860996539ae7a19e38b1ec",
+  "sources": [],
+  "proposed_use": null,
+  "board": "makers",
+  "prompt": null,
+  "notes": "Brushed-metal plaque capitals; product line from the queue title.",
+  "job_id": "retail/plume-shard-makers",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee"
+}

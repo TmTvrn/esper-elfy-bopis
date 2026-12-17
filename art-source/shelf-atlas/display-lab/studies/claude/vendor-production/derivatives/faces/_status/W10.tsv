@@ -1,0 +1,22 @@
+job_id	status	outputs	face_px	note
+retail/root-rising-grove	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	355x402	face=back-wall sign panel (perspective-corrected); mark=tree-and-roots emblem; rug skipped (cut off by frame edge)
+retail/ember-glass-grove	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	172x184	face=hanging blade sign (small: 172x184 native); face-2=fascia board; mark=flame (egg outline lost in keying)
+retail/plume-shard-makers	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	297x69	face=plinth plaque PLUME SHARD; mark=feather clasp cutout (grabcut)
+retail/windveil-makers	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	869x638	face=fan (arc fitted through guard tips + handle polygon); face-2=WINDVEIL plaque; mark=spiral roundel from the leaf
+retail/clearspace-grove	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	726x96	face=plinth band HALO STACK (thin 726x96 nameplate); mark=mobile cutout (some wall shadow inside the ring)
+retail/eclipse-atelier-grove	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	604x1124	face=cloak cutout (halo rings removed); face-2=ECLIPSE ATELIER plinth band; mark=fan clasp (small, some cloak shadow)
+retail/fern-spiral-grove	ready	face-2.png,face-3.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	660x660	face=round wall puzzle (circle mask); face-2=box front Glowcurl; face-3=box lid; mark=spiral centre
+retail/glass-grove-grove	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	308x355	face=hanging sign (crystal tree); mark=tree keyed off aqua (clear crystals partly lost)
+retail/lunar-vine-grove	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	507x546	face=hanging sign LUNAR VINE; mark=vine ring (faint shadow bits)
+retail/prana-pulse-grove	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	633x715	face=lamp cutout (thin fibres, minor background specks); face-2=base band unwrap PULSE GARDEN; mark=lamp head
+retail/virelight-grove	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	766x455	face=VIRELIGHT sign panel (Earth toys at the sides left out of the crop); face-2=brooch (ellipse, not rectified); mark=circuit roundel
+retail/ceremonia-orbit-loom	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	646x729	face=linen pouch (traced outline); face-2=brass loom disc; mark=roundel + ORBIT LOOM keyed off linen
+retail/daytide-scent-pair	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	563x456	face=woven sleeve top warped from the diagonal view; mark=DAYTIDE / Twin scents hot-stamp
+retail/plume-shard-kiosk	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	816x1170	face=display card warped straight; mark=vane clasp cutout (stray triangle-line bits)
+gear/chrome-fang-atomizer	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1032x1344	face=round atomizer (sphere + cap outline mask, not rectified); mark=CHROME FANG lettering
+retail/bad-apple-fragrance	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	face=whole poster (flat art); face-2=arched portrait window; mark=Research Lab logo (small brush-stroke edge at top-left)
+retail/common-scent-gift-set	ready	face-2.png,face.png,mark.png,proof.jpg	224x417	face=carton front; face-2=bottle label; mark=copper arcs. No type: direction says leave off the wordmark, so there is no name to set
+retail/dead-battery-society-fragrance	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	face=whole poster (flat art); mark=logo cutout
+retail/sewer-mermaid-valve-mist	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	915x318	face=drum base band unwrap Drainlight; face-2=bottle (grabcut); mark=pipe lettering
+retail/sunpogo-portrait	ready	face-2.png,face.png,mark.png,proof.jpg	1536x1024	face=whole unlettered poster; face-2=wavy portrait window; mark=lime starburst. No type: direction says keep the label blank
+retail/velvet-chainsaw-scent-trio	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	873x490	face=flocked lid lettering (warped); face-2=drawer front; mark=Velvet CHAINSAW lettering

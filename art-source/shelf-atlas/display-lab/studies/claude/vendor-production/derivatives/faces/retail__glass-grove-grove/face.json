@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/glass-grove-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    308,
+    355
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      428,
+      148
+    ],
+    [
+      735,
+      115
+    ],
+    [
+      736,
+      484
+    ],
+    [
+      429,
+      489
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Glass Grove · light tree"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "hanging sign: crystal light tree on pale aqua"
+}

@@ -1,0 +1,34 @@
+{
+  "job_id": "retail/daytide-scent-pair",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    318,
+    99
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [120, 110, 490, 300]); alpha keyed (lum, {'t0': 70, 't1': 110, 'dark': True, 'min_area': 12})",
+  "placement": {
+    "board": "vendors",
+    "note": null,
+    "title": "Daytide · travel scents"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "DAYTIDE / Twin scents hot-stamp",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    120,
+    110,
+    490,
+    300
+  ]
+}
