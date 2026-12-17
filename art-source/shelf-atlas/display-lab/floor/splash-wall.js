@@ -117,9 +117,11 @@ function play(kit){
     disc(stage+k*.966,4.203,.795,.241,.02,navy)
   }
   box(stage,4.198,.475,1.917,.161,.162,pool)
-  tube(stage,1.927,.866,1.461,.225,orange)
-  tube(stage,2.051,.866,1.303,.074,foam)
-  figure('drip_harpist',stage,2.089,.91,1.563,-.097)
+  // Support the tips on the foam cap and clear the rear fins in both poses.
+  const depth=.891
+  tube(stage,1.927,depth,1.461,.225,orange)
+  tube(stage,2.051,depth,1.421,.074,foam)
+  figure('drip_harpist',stage,2.088,depth,1.563,-.097)
   for(let i=0;i<5;i++)ball(stage+(i-2)*.247,3.849+.089*Math.sin(i*1.73),.505,.083+i*.025,foam)
 }
 export const splashWall={name:'Splashworks',key:'splash',ref:27,dept:28,level:0,side:1,z:20,width:11.03,build:play}

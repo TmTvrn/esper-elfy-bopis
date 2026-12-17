@@ -2,7 +2,7 @@
 
 [Review index](../README.md) · [Source GLBs and build notes](../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/) · [Source and fit tests](../../../../art-source/shelf-atlas/display-lab/tools/vendor-sculpts.test.mjs)
 
-**Use six casts on the floor with the fixture changes below. Give Mercurial a separate finish before adoption.** These sheets record the incoming GLBs through Chalkfiend at `82bc214`. A later in-game finish can change color, silhouette, surface mapping or cost. Keep the packed versions available for comparison and partial installations.
+**All seven now have [finished floor editions](finished.md).** The initial review below recommended six for installation and flagged Mercurial for a separate finish. These sheets record the incoming GLBs through Chalkfiend at `82bc214`. A later in-game finish can change color, silhouette, surface mapping or cost. Keep the packed versions available for comparison and partial installations.
 
 ## Pickup review
 
@@ -10,7 +10,7 @@ Each row starts with the square Gallery portrait. The other three views come fro
 
 ![Mercurial, Rimefang and Cindermaw in the Gallery, packed and in both Neon inspection poses](ink-frost.webp)
 
-* **Mercurial** has a stronger grin and better eye sockets. The metal reads as charcoal under the shop lights. The portrait and packed edition have five orbiting drops that the new body lacks. Restore the silver, pink and blue reflections and the five drops, then check the silhouette against both the Ink Parade island and the front window.
+* **Mercurial** has a stronger grin and better eye sockets. The metal reads as charcoal under the shop lights. The portrait shows five orbiting drops and the packed edition has four. The raw body lacks both sets. Restore the silver, pink and blue reflections and the five drops, then check the silhouette against both the Ink Parade island and the front window.
 * **Rimefang** merits a specific budget of 3,242 triangles. The new profile restores a row of long icicles, an open jaw, the snowy crest and readable blue eyes. The 1,706-triangle original loses the mouth in the face.
 * **Cindermaw** keeps visible cracks between the individual rocks, a molten brow and a bright center set behind the teeth. Keep the dark rocks. Confirm the brighter flow still stands out against the flames on the display.
 
@@ -63,6 +63,6 @@ Unique meshes total 38,834 → 20,064 triangles and 39,365 → 29,844 stored ver
 
 Cindermaw’s depth, Embersight’s width and Vesselwraith’s depth differ by over .04 units. Use the reviewed dimensions for these three. Luma is mean Rec. 709 luma on sRGB values from the 640 px pickup, excluding pixels with alpha below 230. It measures contrast changes at the same angle.
 
-**Mercurial has one UV fault.** The exported coordinates of triangles 42 and 717 overlap by 1.19 square texels. Moving only V on vertex 558 by +0.25/1024 clears it. The [guarded adjustment](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-finish.js) checks the original coordinate before touching the loaded UV attribute. All source GLBs stay unchanged.
+**Mercurial’s source has one UV fault.** The exported coordinates of triangles 42 and 717 overlap by 1.19 square texels. Moving only V on vertex 558 by +0.25/1024 clears it. The [guarded adjustment](../../../../art-source/shelf-atlas/display-lab/floor/vendor-sculpt-finish.js) checks the original coordinate before touching the loaded UV attribute. All source GLBs stay unchanged.
 
 From `art-source/shelf-atlas/display-lab`, run `node --test tools/vendor-sculpts.test.mjs`. The audit reproduces the Mercurial overlap and checks the corrected UVs before adding any satellites. It checks the other six exports directly.
