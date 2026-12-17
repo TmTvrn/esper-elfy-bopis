@@ -3,6 +3,7 @@
 // on y=0 and faces +Z. The original cast stays in scenery/loop.glb.
 import { BufferGeometry, Color, Float32BufferAttribute, ShapeUtils, Vector2, Vector3 } from 'three'
 import { bellCast } from './bell-cast.js'
+import { peonyCast } from './peony-cast.js'
 
 const {sin,cos,PI}=Math
 const butter=0xffcf87,cream=0xffe8b3,apricot=0xff9a5e,ruby=0xc32635
@@ -208,5 +209,6 @@ export function drippet(){
 export function castGeometry(toy,original=false){
   if(original)return toy.geometry
   if(toy.userData.model==='bell_crawler')return bellCast()
+  if(toy.userData.model==='peony')return peonyCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
 }
