@@ -18,6 +18,7 @@ import { liftRide, inCar } from './lift.js'
 import { shaft } from './lift-shaft.js'
 import { addPrivacy } from './privacy.js'
 import { washChimes } from './wash-chimes.js'
+import { crewBalance } from './crew-balance.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
@@ -165,6 +166,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)
   const dew=washChimes(scene)
+  const gimbrels=crewBalance(scene)
   const lantern=addLanternCar(scene), freight=addFreightCar(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
@@ -267,6 +269,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
     dew(p,time,reduced)
+    gimbrels(p,time,reduced)
     const ride=currentRide()
     const observer=cameras.fixed?p:player
     lantern(...lanternRide.pose(observer,alpha))
@@ -479,6 +482,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
 const top=STEP*2
 const bend=rampPoint(0,16.3)
 const views = {
+  cometClock:{from:[-44.61,1.62,11.025],to:[-44.7,3.536,14.82]},
+  tare:{from:[-34.821,1.62,31.871],to:[-30.55,3.58,31.5]},
   bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},

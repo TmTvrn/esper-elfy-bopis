@@ -14,12 +14,12 @@ const rooms=[
 export const staffStops = [
   { name: 'Crew lockers', x:-38.3, z:4.65, yaw:0, pitch:-.13 },
   ...rooms.map(({name,x})=>({name:name+' washroom',x,z:washDepth-.4,yaw:0,pitch:-.16})),
-  { name: 'Break room', x:-44.55, z:7.65, yaw:pi, pitch:-.08 },
+  { name: 'Break room', x:-44.55, z:7.65, yaw:pi, pitch:.105 },
   { name: 'Dispatch office', x:-41.35, z:19.8, yaw:side, pitch:-.08 },
   { name: 'Picking', x:-34.55, z:8.15, yaw:-side, pitch:-.16 },
   { name: 'Packing', x:-34.55, z:16.1, yaw:side, pitch:-.16 },
   { name: 'Pallet stock', x:-45.85, z:25.2, yaw:pi, pitch:.13 },
-  { name: 'Receiving', x:-34.55, z:31.4, yaw:-side, pitch:-.12 },
+  { name: 'Receiving', x:-34.55, z:31.4, yaw:-side, pitch:.192 },
   { name: 'Shipping dock', x:-38.9, z:40.6, yaw:pi, pitch:.08 },
   { name: 'Parcel Express', x:-47.3, z:47.4, yaw:pi+.84, pitch:.09 },
 ]
@@ -105,12 +105,18 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
 
   // Floor inlays, luminous station beams and a dotted trolley lane.
   for (const z of [2,5,9,14,19,23.5,26,31,36,41,45]) {
-    const end=z===45?-33.7:-30.05
+    // The last metre of the receiving beam is recessed into the roof.
+    // This leaves a full stroke for the high point of the rolling stone.
+    const end=z===45?-33.7:z===31?-31.05:-30.05
     box((end-49.95)/2,4.74,z,end+49.95,.24,.26,teal)
+    if(z===31)box(-30.55,4.86,z,1,.08,.26,teal)
     for (const x of [-47.5,-42.5,-37.5,-32.5]) {
       if(z===45 && x===-32.5) continue
-      box(x,4.54,z,3.5,.2,.51,dark)
-      put('bulb',x,4.45,z,3.36,.21,.43,paper)
+      // Keep the receiving lamp over the workstation, clear of the
+      // balance above the wall sign even from the low cart view.
+      const lightX=z===31&&x===-32.5?x-.74:x
+      box(lightX,4.54,z,3.5,.2,.51,dark)
+      put('bulb',lightX,4.45,z,3.36,.21,.43,paper)
     }
   }
   box(-34.2,.008,22.7,2.58,.012,36,teal)

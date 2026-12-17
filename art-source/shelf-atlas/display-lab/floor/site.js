@@ -18,13 +18,13 @@ export const stage = {x:0,y:0,z:36.2,ry:Math.PI}
 export const shuttleStop={name:'Luna Line', x:0,z:-25,yaw:0,pitch:.245}
 // Share keys between the visitor menu, fixed views and the N tour.
 // 'lift' belongs to the Lift Crew toy display.
+const [crew,sun,moon,lounge,office,picking,packing,stockroom,receiving,dock,truck]=staffStops
 export const visitRooms={
   holding:holdingStop, snacks:snackStop, checkout:checkoutStop, guest:guestStop,
-  shuttle:shuttleStop, terrace:terraceStop, lanternLift:liftStop,
+  shuttle:shuttleStop, terrace:terraceStop, lanternLift:liftStop, lounge, receiving,
   cargo:{name:'Freight Lift',x:-31.90,z:40.42,yaw:Math.PI,pitch:.14}
 }
 const [lot,mountain,arcadePickup]=arrivalStops
-const [crew,sun,moon,lounge,office,picking,packing,stockroom,receiving,dock,truck]=staffStops
 export const sitePlaces={
   show:{name:'Wander Stage', x:0,z:30.75,yaw:Math.PI,pitch:.135},
   lot,mountain,arcadePickup,crew,sun,moon,lounge,office,picking,packing,stockroom,receiving,dock,truck,
