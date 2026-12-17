@@ -26,6 +26,57 @@ function build({box,put,ball,art,figure,logo,label}){
       disc(x,y,z+v,d*r,.059,c)
     for(let i=0;i<6;i++)ball(x+.299*d*cos(i*PI/3),y+.299*d*sin(i*PI/3),z+.099,.077*d,gold)
   }
+  // The press stamps the three curling flames on Rook Emberfang's
+  // raised hand (Gallery 65). The cooled casting on the belt shows
+  // the same relief in reverse. Hot at the roots, pale at the points.
+  function firemark(x,y,z,s,casting){
+    const flip=casting?-1:1
+    for(let k=-1;k<=1;k++){
+      const v=y-s*.028*Math.abs(k),u=x+s*k*.079*flip
+      stone(u,v,z,.077*s,.157*s,.037*s,casting?gold:iron,-flip*.208)
+      stone(u+flip*.028*s,v+.078*s,z,.055*s,.143*s,.035*s,casting?cream:copper,-flip*.648)
+      hot(u-.004*flip*s,v-.016*s,z+.02*s,.034*s,.073*s,.018*s,casting?cream:orange,-flip*.147)
+    }
+  }
+  function press(x){
+    post(x,1.593,1.04,.506,.074,iron)
+    post(x,1.642,1.04,.407,.032,copper)
+    box(x,1.705,1.064,.371,.089,.317,steel)
+    box(x,1.762,1.059,.29,.033,.259,iron)
+    hot(x,1.787,1.073,.223,.051,.176,gold)
+    for(const k of [-1,1]){
+      post(x+k*.171,1.929,.937,.046,.589,steel)
+      for(const y of [1.886,2.136])post(x+k*.171,y,.937,.083,.071,copper)
+    }
+    post(x,1.962,1.062,.077,.256,iron)
+    box(x,1.842,1.064,.234,.061,.193,copper)
+    box(x,2.189,.988,.441,.103,.331,petrol)
+    // The flywheel drives the ram below it through a small eccentric.
+    for(const [d,z,c] of [[.406,1.127,iron],[.353,1.171,copper],[.309,1.207,gold]])
+      disc(x,2.132,z,d,.058,c)
+    firemark(x,2.096,1.248,.844,false)
+    // Offset the crank above the relief, where the handle stays visible
+    // without passing over the central flame from the cart sightline.
+    box(x-.121,2.302,1.279,.199,.035,.03,steel,0,0,-.693)
+    disc(x-.043,2.239,1.262,.063,.079,iron)
+    disc(x-.199,2.365,1.319,.067,.128,red)
+  }
+  function die(x,y,z){
+    // The braces hold the open mould facing the aisle.
+    for(const k of [-1,1]){
+      box(x+k*.144,y+.099,z-.032,.062,.242,.071,petrol,-.616)
+      box(x+k*.144,y+.033,z,.075,.064,.409,copper)
+    }
+    const u=y+.219
+    for(const [d,v,c] of [[.418,.072,iron],[.378,.116,steel],[.327,.145,petrol]])
+      disc(x,u,z+v,d,.054,c)
+    firemark(x,u-.033,z+.189,1,true)
+    for(let i=0;i<6;i++){
+      const a=i*PI/3
+      ball(x+.18*sin(a),u+.18*cos(a),z+.145,.029,cream)
+    }
+    for(let i=0;i<3;i++)put('bead',x-.048+.041*sin(3*i),y+.434+i*.067,z+.02,.089+i*.019,.109,.09,steel)
+  }
   // The left end starts beyond the Glacier Pass shelves that return
   // around the corner. Keep the pour visible past the engine overhead.
   box(.266,1.777,.043,5.589,3.526,.074,iron)
@@ -81,7 +132,7 @@ function build({box,put,ball,art,figure,logo,label}){
     disc(x,track(x),1.388,.119,.044,i%2?steel:copper)
     disc(x,track(x),1.413,.047,.025,iron)
   }
-  const products=['smoulderjaw','kilnmouth','smogtusk','kindlejaw']
+  const products=[null,'kilnmouth','smogtusk','kindlejaw']
   for(const [i,id] of products.entries()){
     const x=.861+i*.565,y=track(x)+.258,v=1.007
     for(const k of [-1,1]){
@@ -91,7 +142,8 @@ function build({box,put,ball,art,figure,logo,label}){
     box(x,y-.035,v,.507,.069,.571,steel)
     box(x,y-.049,1.307,.513,.103,.041,iron)
     hot(x,y-.044,1.337,.313,.026,.018,i%2?orange:cream)
-    figure(id,x,y,v,.449,-.28+i*.059)
+    if(id)figure(id,x,y,v,.449,-.28+i*.059)
+    else die(x,y,v)
   }
   // Fresh ingots tip into an open bin below the last roller.
   box(.727,.253,1.005,.947,.184,.749,petrol)
@@ -125,8 +177,8 @@ function build({box,put,ball,art,figure,logo,label}){
   ball(.316,3.134,.608,.061,iron)
   // The cast already contains the beginning of the pour. Carry it from
   // the last droplet at the lip into the bright oval of the casting pot.
-  put('rod',-1.344,1.586,.806,1.493,.061,1.188,steel)
-  figure('magma_ladler',-1.109,1.616,.785,1.74,.255)
+  put('rod',-1.344,1.586,.806,1.493,.06,1.188,steel)
+  figure('magma_ladler',-1.109,1.616,.772,1.74,.255)
   const pot=-.261
   put('spire',pot,1.648,1.144,.559,.164,.526,iron)
   post(pot,1.713,1.144,.237,.163,steel)
@@ -134,21 +186,21 @@ function build({box,put,ball,art,figure,logo,label}){
   for(const [y,d,c] of [[1.874,.538,copper],[1.932,.59,iron],[1.967,.506,orange]])
     post(pot,y,1.144,d,.064,c)
   hot(pot,1.998,1.144,.443,.083,.438,gold)
-  hot(pot,2.339,1.168,.098,.751,.091,orange)
-  hot(pot+.012,2.335,1.204,.042,.686,.032,cream)
+  hot(pot,2.339,1.155,.098,.751,.091,orange)
+  hot(pot+.012,2.335,1.191,.042,.686,.032,cream)
   for(let i=0;i<12;i++){
     const a=i*PI/6
     hot(pot+.181*cos(a),2.059+.143*sin(i*3.8)**2,1.124+.176*sin(a),
       .044,.077+.046*cos(i*4.27),.046,i%2?gold:cream,-.627*cos(a))
   }
-  figure('cinderling',-2.242,1.557,.999,.489,.089)
+  press(-2.272)
 
   // The furnace throat is a ring of wedge blocks. A bronze chimney
   // creature stands on the sill above the descending belt.
   const peak=1.925
   box(1.85,2.354,.569,2.406,.147,1.083,petrol)
-  deck(peak,2.449,2.219,1.338,.135)
-  label('FURNACE  BEASTS',peak,2.374,1.361,0,1.376,.106,petrol,cream)
+  deck(peak,2.449,2.219,1.399,.135)
+  label('FURNACE  BEASTS',peak,2.374,1.422,0,1.376,.106,petrol,cream)
   for(let i=-3;i<=3;i++){
     const x=peak+.275*i,top=4.239-.246*Math.abs(i)+.086*sin(i*4)
     put('spire',x,(2.211+top)/2,.362,.674,top-2.211,.518,i%2?rust:blue)
@@ -166,7 +218,7 @@ function build({box,put,ball,art,figure,logo,label}){
   }
   for(const s of [-1,1])for(let i=0;i<2;i++)
     box(peak+s*.851,2.55+i*.207,.819,.303,.197,.246,i?petrol:blue)
-  figure('kiln_cantor_3d',peak,2.449,1.16,1.058,-.109)
+  figure('kiln_cantor_3d',peak,2.449,1.137,1.058,-.109)
   // A narrow side platform juts past the rock. The knight's brazier and
   // the sparks leaping from the summit repeat the flame in the wordmark.
   for(const x of [.285,.669]){
@@ -181,7 +233,15 @@ function build({box,put,ball,art,figure,logo,label}){
     const y=4.241+.312*cos(i*.43)**2
     hot(peak+i*.169,y,.52,.063,.116+.061*cos(i*4),.059,i%2?gold:orange,-i*.23)
   }
-  figure('cinder_imp',2.576,3.688,.851,.904,-.188)
+  // The summit is stepped, so the narrow rim of the arched furnace
+  // can pass below Rook's sash. A brass bracket supports the launch rail.
+  for(const u of [2.352,2.814]){
+    box(u,3.546,.646,.104,.684,.098,petrol,.684)
+    ball(u,3.802,.907,.077,gold)
+  }
+  box(2.56,3.839,.859,.889,.083,.59,blue)
+  box(2.56,3.858,1.158,.896,.04,.041,gold)
+  figure('cinder_imp',2.586,3.881,1.015,.753,-.188)
   logo('forge',-.354,4.046,1.204,3.516,1.121)
 }
 

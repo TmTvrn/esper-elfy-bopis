@@ -116,7 +116,18 @@ function build({put,box,ball,logo,figure,label,art}){
     box(x,y+.38,z-.312,.658,.76,.052,c)
     box(x,y+.768,z-.316,.304,.076,.045,gold)
     box(x,y+.774,z-.29,.146,.029,.012,ink)
-    glow(x,y+.384,z-.271,.565,.608,cool?lilac:aqua)
+    // Pale opal picks out Lullabane's dark threads at shelf scale.
+    glow(x,y+.384,z-.271,.565,.608,id==='moon_harlequin'?mist:cool?lilac:aqua)
+    // The clock lights have a second layer of pierced brass around
+    // smoked glass. Nightgrin's pale silhouette glows against the dial.
+    if(id==='nightgrin'||id==='comethorn'){
+      disk(x,y+.391,z-.225,.538,gold,.021)
+      disk(x,y+.391,z-.208,.49,id==='nightgrin'?pine:mint,.011)
+      for(let j=0;j<12;j++){
+        const a=j*PI/6
+        put('gem',x+.211*sin(a),y+.391+.211*cos(a),z-.191,.033,.069,.026,id==='nightgrin'?ice:pine,0,0,-a)
+      }
+    }
     for(const s of [-1,1]){
       const edge=x+s*.306
       oval(edge,y+.367,z-.103,.031,.703,.04,gold)
@@ -227,10 +238,33 @@ function build({put,box,ball,logo,figure,label,art}){
     glow(x,y,.689,d*.846,d*.846,mint)
     ball(x-d*.213,y+d*.22,.724,d*.18,ice)
   }
-  disk(2.211,4.681,.457,1.354,pine)
-  glow(2.211,4.681,.511,1.258,1.258,mint)
+  // Comethorn (Gallery 263) points toward the minute hand of a
+  // great brass clock. The stars around its face match the boxed light.
+  const lens=2.211, height=4.681
+  for(const [z,d,c] of [[.367,1.508,bronze],[.399,1.449,gold],[.435,1.36,night]])
+    disk(lens,height,z,d,c,.033)
+  glow(lens,height,.469,1.267,1.267,mint,.026)
+  for(let j=0;j<12;j++){
+    const a=j*PI/6,x=lens+.574*sin(a),y=height+.574*cos(a)
+    if(j%3===0)star(x,y,.518,.165,gold)
+    else put('gem',x,y,.502,.068,.144,.023,pine,0,0,-a)
+  }
+  for(const [length,a,c] of [[.56,.783,bronze],[.381,-1.001,pine]]){
+    box(lens+length*sin(a)/2,height+length*cos(a)/2,.504,.047,length,.028,c,0,0,-a)
+    put('gem',lens+length*sin(a),height+length*cos(a),.525,.102,.197,.022,gold,0,0,-a)
+  }
+  // The back of the clock is fixed to the night sky. A pull chain
+  // passes through the lower ferrule and ends in an eight-point star.
+  disk(lens,height,.274,.405,iris,.165)
+  const chain=2.826
+  oval(chain,3.841,.436,.025,.901,.027,gold)
+  oval(chain,4.215,.436,.128,.13,.129,bronze)
+  oval(chain,4.162,.436,.151,.046,.154,honey)
+  for(let j=0;j<7;j++)ball(chain,4.069-.095*j,.436,.056,j%2?lilac:milk)
+  disk(chain,3.291,.443,.309,night)
+  for(const a of [-PI/4,PI/4])put('gem',chain,3.291,.478,.119,.406,.048,gold,0,0,a)
+  star(chain,3.291,.503,.48,milk)
   figure('comethorn',2.196,4.137,.992,1.153,facing.comethorn)
-  star(2.867,4.294,1.003,.332,honey)
 }
 
 export const afterlightWall={name:'Afterlight • Night Lights',key:'afterlight',ref:9,dept:47,

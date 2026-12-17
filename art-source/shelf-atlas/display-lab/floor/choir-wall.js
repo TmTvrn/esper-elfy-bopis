@@ -7,7 +7,7 @@ const [pink,orange,gold,,mint]=keys
 const {PI,sin,cos}=Math
 const packs=[
   ['forecaster',.523,-.09],['hornwhisper',.56,-.3],['frostlung',.53,0],
-  ['thunder_yob',.557,.08],['frostine',.563,-.21],['lagoon',.57,-.12],
+  ['thunder_yob',.557,.08],['frostine',.563,-.21],['lagoon',.548,-.12],
   ['fulgur',.554,.13],['mistral',.578,.11],
 ]
 
@@ -80,18 +80,52 @@ function build({box,put,ball,art,logo,figure,label}){
     }
   }
 
+  // As each of the eight scoops passes the spillway it tips a little
+  // rain onto one of the coloured chimes. The order matches the keys
+  // on the instrument above. A crank lets a child start the tune.
+  function rainWheel(x,z){
+    const y=2.332
+    for(const s of [-1,1]){
+      link(x+s*.254,1.943,x,y,z-.166,.087,blue)
+      link(x+s*.254,1.943,x,y,z-.116,.026,gold)
+      puff(x+.233*s,1.974,z,.278,.101,.349,mint)
+    }
+    disk(x,y,z-.068,.672,.102,indigo)
+    disk(x,y,z,.634,.061,milk)
+    disk(x,y,z+.033,.582,.044,ink)
+    for(const [j,c] of keys.entries()){
+      const a=(j+.24)*PI/4,s=sin(a),k=cos(a)
+      const r=.213,h=.152-j*.008
+      const u=x+r*s,v=y+r*k
+      box(u,v,z+.079,.116,h,.072,c,0,0,-a)
+      puff(x+.325*s,y+.325*k,z+.035,.124,.093,.131,c,-a)
+      ball(u,v,z+.118,.028,foam)
+    }
+    disk(x,y,z+.086,.227,.082,gold)
+    disk(x,y,z+.145,.155,.077,blue)
+    link(x,y,x+.159,y-.148,z+.208,.041,foam)
+    disk(x+.161,y-.148,z+.256,.072,.134,pink)
+    ball(x,y,z+.212,.056,ice)
+    // One falling bead and the splash that has already reached the drum.
+    drop(x-.347,2.567,z+.014,.166,aqua)
+    drop(x-.298,2.086,z+.117,.148,aqua)
+    for(const k of [-1,0,1])
+      puff(x-.279+.059*k,2.034-.033*k*k,z+.119,.038,.089,.038,aqua,-.873*k)
+  }
+
   // The four-piece band stands under the bars. Each has its own drum
   // pedestal, padded head, bright rims and crossed tension cords.
   const band=[
     ['tollmother_gong',.776,.083],['puddle',.786,-.17],
-    ['encore',.771,-.242],['storm_imp',.778,-.268],
+    ['encore',.771,-.242],[null],
   ]
   band.forEach(([model,size,a],i)=>{
     const x=-2.364+i*1.085,z=.943,c=keys[i*2]
     stem(x,1.81,z,.895,.16,c)
     for(const h of [1.754,1.897])stem(x,h,z,.944,.039,milk)
     for(let j=-1;j<=1;j++)box(x+j*.171,1.822,1.39-j*j*.034,.021,.15,.023,ink,0,0,j%2?.62:-.62)
-    figure(model,x,1.917,z,size,a)
+    if(model)figure(model,x,1.917,z,size,a)
+    else rainWheel(x,z)
   })
   const cloud=-.733
   box(cloud,2.811,.724,4.419,.118,1.288,ink)
@@ -144,7 +178,7 @@ function build({box,put,ball,art,logo,figure,label}){
     box(x-.041,1.736+h/2,v+.104,.021,h*.901,.022,foam)
   }
   stem(2.23,1.774,.934,1.053,.09,ice)
-  figure('fleece_cumula',2.224,1.822,.935,1.162,.3)
+  figure('fleece_cumula',2.224,1.822,.935,1.053,.3)
   for(let j=-2;j<=2;j++){
     puff(2.238+j*.289,3.076,.812,.514,.357+.069*(j%2),.728,ice)
   }
