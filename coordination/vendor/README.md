@@ -34,6 +34,10 @@ From the repository root run `node art-source/shelf-atlas/display-lab/tools/serv
 | [Soft Apocalypse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=zipper&rally=1) | Press E to squeeze the letters. Listen for four different answers. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zipper.webp) |
 | [Mab Milktooth](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=milktooth&rally=1) | Sidestep past Mab’s window and look for a third red shoe. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/milktooth.webp) |
 | [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill&rally=1) | Aim at a product and press E. Backspace returns it. Q visits the till and E pays with play money. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) |
+| [SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip) | Play the rain song on the blue creature or pick up one of three bottles. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sipzip.webp) |
+| [The Rain Catcher](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rainfilm) | Walk under the silent two-sided film above the water aisle. Reduced motion shows the still poster. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/rainfilm.webp) |
+| [Canal Races](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) | Start with the red lever. Press the matching button to back a skiff before the second gate opens. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/canal.webp) |
+| [Crystal Cradle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle) | Play the loose gem and look through the folded apertures of three boxed prisms. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp) |
 
 ## Production records
 

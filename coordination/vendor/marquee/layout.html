@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SipZip · The rain catcher</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#230728;color:#fff5da;font:16px/1.42 system-ui,sans-serif}
+[hidden]{display:none!important}
+main{overflow:hidden;isolation:isolate;position:relative;min-height:100svh;background:radial-gradient(ellipse at 28% 50%,#531243 5%,#330934 44%,#210428 93%)}
+#field{position:absolute;left:30%;width:86%;height:124%;top:-12%;z-index:-1}
+#frame{position:absolute;inset:0 0 0 31%;width:69%;height:100%;isolation:isolate}
+#water{position:absolute;inset:0;height:100%;width:100%;cursor:grab;touch-action:none}
+#water:active{cursor:grabbing}
+#brand{position:absolute;left:5%;top:5.4%;font-weight:800;letter-spacing:.2em;font-size:clamp(11px,.91vw,19px);color:#ffd7c0}
+#brand b{color:#6af3f6;margin-right:1em}
+#text{position:absolute;left:5%;top:44%;transform:translateY(-50%);width:25%}
+#logo{width:119%;max-width:59vh;aspect-ratio:1100/370;vertical-align:middle;filter:drop-shadow(0 .4em .5em #15001b80)}
+h1{margin:1.23em 0 .27em;font:800 clamp(24px,2.98vw,68px)/1.04 system-ui;letter-spacing:-.057em}
+p{font-size:clamp(14px,1.15vw,24px);color:#eab8e0;max-width:29ch;margin:.65em 0;min-height:2.84em}
+button{border:1px solid #ffc8e46b;color:inherit;font-weight:650;font-size:clamp(13px,1.01vw,19px);
+  padding:.8em 1.1em;background:#34092e;border-radius:99px;cursor:pointer;white-space:nowrap;min-height:40px}
+button:hover,button[aria-pressed=true]{background:#761e50}
+button:focus-visible,canvas:focus-visible{outline:3px solid #66fffb;outline-offset:-3px}
+nav,#actions,#series{display:flex;align-items:center}
+nav{position:absolute;left:5%;bottom:8%;gap:6px}
+#actions{position:relative;margin:1.7em 0 0;gap:1.2em}
+#show{position:relative;display:block;background:transparent;border:none;padding:0;color:#ffd8dd;
+  text-decoration:underline;text-underline-offset:5px}
+#swap,#close{color:#230936;background:#80f5f0;border-color:transparent;font-weight:750}
+#swap:hover{background:#e8fffb}
+#series{position:absolute;bottom:3.8%;left:65.5%;transform:translateX(-50%);gap:2px;
+  padding:4px;background:#3a0d37;color:#fff;border-radius:99px;box-shadow:0 5px 17px #41082e2e}
+#series button{padding:.65em 1em;background:transparent;border:none;color:#fff}
+#series button:hover{background:#6b1c50}
+#series button[aria-pressed=true]{background:#fff3e1;color:#2d0a31}
+#series button[data-dot]:before{content:"";display:inline-block;border-radius:50%;width:.7em;height:.7em;margin-right:.48em;box-shadow:0 0 0 1px #fff5e890;background:var(--dot)}
+dialog{background:#2e0b31;border:0;padding:0;border-radius:16px;width:min(90vw,131vh);overflow:visible}
+dialog img{display:block;width:100%;height:auto;border-radius:16px}
+dialog::backdrop{background:#120117de}
+#close{position:absolute;top:-20px;right:-8px}
+#note{position:absolute;bottom:4%;right:4%;font-size:12px;font-weight:650;color:#732553}
+.movie nav,.movie #actions,.movie #note,.movie p,.movie #series{display:none}
+.movie #text{top:46%}.movie h1{font-size:3.5vw;max-width:9ch;letter-spacing:-.05em}.movie h1:after{content:".";color:#ff659d}
+@media(max-aspect-ratio:13/10){
+  #text{top:43%}nav{bottom:10%}button{padding:.75em .92em}#actions{gap:.8em}
+  #field{left:31%;width:90%}
+}
+@media(max-aspect-ratio:1/1){
+  main{height:100svh;min-height:626px}
+  #field{width:145%;height:64%;left:-22%;top:13%}
+  #frame{width:100%;height:61.5%;top:14%;left:0}
+  #text{position:absolute;left:0;top:0;transform:none;width:100%;height:13%;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+  #logo{width:47%}.copy{width:47%}h1{margin:0;width:auto;font-size:clamp(20px,6.3vw,43px)}
+  #brand,p{display:none}
+  #actions{position:absolute;margin:0;top:664%;left:0;width:100%;justify-content:center;gap:2em}
+  nav{bottom:15%;width:100%;justify-content:center;left:0}
+  button{padding:11px min(4vw,17px)}
+  #note{display:none}
+  #series{left:50%;bottom:25%;gap:0}
+  #series button{min-height:34px;font-size:13px;padding:.4em min(2.35vw,14px)}
+}
+@media(max-height:625px) and (min-aspect-ratio:1001/1000){
+  p,#note{display:none}nav{bottom:5%}#actions{margin-top:.9em}
+  button{padding:9px;min-height:34px;font-size:12px}#text{top:46%}h1{font-size:3vw;margin-top:.7em}
+  #series{bottom:1.5%;padding:2px}
+}
+@media(min-aspect-ratio:1001/1000) and (max-width:800px){
+  #actions{gap:.5em;flex-direction:column;align-items:flex-start} #text{top:45%} h1{font-size:3vw}
+  #actions #show{min-height:25px}
+  #series button{padding:.5em .75em}
+}
+</style>
+</head><body><main>
+<svg id="field" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#fffdf7"/><stop offset=".72" stop-color="#ffe8d8"/><stop offset="1" stop-color="#ffcfad"/></radialGradient></defs><path fill="url(#glow)" d="M185 202C217 -75 622 -136 788 14S872 243 915 341 1041 546 946 746 845 923 632 943 229 1099 132 961 156 818 79 712 -4 540 73 420 147 354 185 202Z"/></svg>
+<div id="frame"><canvas id="water" aria-label="Drag or use the arrow keys to rotate the sculpture" tabindex="0"></canvas></div>
+<div id="brand"><b>✦</b>WONDER WHEEL</div>
+<section id="text"><canvas id="logo" role="img" aria-label="SipZip"></canvas>
+<div aria-live="polite" class="copy"><h1>The rain catcher</h1>
+<p>Follow a droplet from the crest to the little pool.</p></div>
+<div id="actions"><button id="swap">See the bottles</button><button id="show">Original artwork</button></div>
+</section>
+<nav aria-label="View controls"><button id="play">Play</button><button id="spin">Turn</button><button id="zoom">Closer</button><button id="reset">Front</button></nav>
+<span id="note">Drag to rotate</span>
+<div id="series" role="group" aria-label="Choose a bottle" hidden>
+<button>All 3</button><button data-dot style="--dot:#226dff">Cobalt</button><button data-dot style="--dot:#fc1681">Fuchsia</button><button data-dot style="--dot:#c4e903">Lime</button>
+</div>
+<dialog id="print" aria-label="Original artwork">
+<img alt="Original SipZip artwork with the water creature drinking from a pink bottle" src="ORIGINAL">
+<img hidden alt="Original SipZip poster showing three water bottles with the multicolored logo" src="BOTTLES">
+<button id="close">Close</button></dialog>
+</main><script>JAVASCRIPT</script></body></html>

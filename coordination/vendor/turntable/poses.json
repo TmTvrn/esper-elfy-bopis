@@ -21,6 +21,8 @@
   "seedsage":       { "yaw":  19, "pitch": 18, "color": "#e3aeff" },
   "ragebark":       { "yaw": -17, "pitch":  9, "color": "#f8cc81" },
   "twinsprout":     { "yaw":  -4, "pitch": 12, "color": "#c2ee8e" },
+  "mendmoss":       { "yaw":  30, "pitch": 20, "color": "#ffac9a" },
+  "countess_carbuncle": { "yaw":  24, "pitch":  2, "color": "#ff7b97" },
   "kettle_sen":     { "yaw":  -8, "pitch": 16, "color": "#f5c690" },
   "lustre_wane":    { "yaw":  29, "pitch": 12, "color": "#ffe480" },
   "lode_bristle":   { "yaw":  43, "pitch":  5, "color": "#91bfff" },

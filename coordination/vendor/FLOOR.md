@@ -21,7 +21,31 @@ The Family queue runs beside an old column. We borrowed two shelves on it. Twent
 
 The [shelf geometry](../../art-source/shelf-atlas/display-lab/floor/post-packs.js), [catalog](../../art-source/shelf-atlas/display-lab/floor/post-stock.js) and [print builder](../../art-source/shelf-atlas/display-lab/tools/post-print.mjs) use the same product IDs. The [checkout tests](../../art-source/shelf-atlas/display-lab/tools/post-shop.test.mjs) cover both eye heights, register placement, quantity limits, returns, payment, receipts and exact restoration of the mesh.
 
+## Catch the rain
+
+![The SipZip character and three bottle colors on the water wall](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sipzip.webp)
+
+[Face the water wall](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip). Press **E** on the blue character for five droplets and a rain song. Aim at a bottle instead to take one. Three colors, three copies of each and a shared register let you bring a bottle back with your cookies. [This receipt](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cross-store.webp) is for one cookie pouch and two Cobalt Straw bottles.
+
+Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rainfilm) plays the [short film](marquee/) from both sides. Its enamel tubes follow the bend in the straw. The film pauses when the sign leaves view. Reduced motion keeps a printed version and the rain song.
+
+![The character winking on the overhead sign](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/rainfilm.webp)
+
+## Play at the lock
+
+[Start a race](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) with **E** on the lever. Before the second gate opens, back a boat with its matching button or call a tie with the blue button. Try the return trip from the lower pool. The lock runs in both directions.
+
+![A two-boat lock with Dewdrop Minnow next to the finish](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/canal.webp)
+
+## Choose a prism
+
+[Visit the Calyx table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cradle). The loose sample plays a six-petal orbit. The three Dawn, Tide and Dusk rows hold nine $18 prisms in 116 × 116 × 156 mm boxes. The folded window lets you see the faceted stone from the side.
+
+![Calyx Orbit jewelry with a loose specimen and open window cartons](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp)
+
 ## A closer look at the toys
+
+- [Nine more casts on 31 stands](sculpt-review/second-tray.md) include Dewdrop Minnow, Kettle Sen and Countess Carbuncle.
 
 - [Cabinet 13, Vitreel and the other Neon editions](sculpt-review/README.md) include the latest pair fitted to the current floor and measured in the carton.
 - [Four mineral creatures and two Gloop Lab figures](sculpt-review/miniatures.md) have new casts with the original poses, stock locations and fallbacks.
@@ -29,7 +53,7 @@ The [shelf geometry](../../art-source/shelf-atlas/display-lab/floor/post-packs.j
 
 ## What follows
 
-1. Fit the blue SipZip water creature and three reusable bottles inside Splashworks. Test a basket across departments.
+1. Fit a mixed assortment of water toys in the remaining Splashworks bays. Keep reach and cart sightlines clear.
 2. Advance from printed faces to physical toy packages. Trial the Split Grins, Deep Glow and goo assortments in that order. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
 3. Continue through the largest remaining toy casts and the busiest islands. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
 4. Walk the busiest path from arrival through the toy biomes, snack counter and checkout. Recheck cart turns and passing space alongside moving customers. Follow a separate shipment from receiving to the shelf.

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<!--LICENSE-->
+<title>Canal Races · Splashworks</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081a3d;color:#fff7dc;font:16px/1.42 system-ui,sans-serif}
+main{position:relative;min-height:690px;height:100svh;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 49% 54%,#007599,#113561 51%,#092046 76%,#061935)}
+header{position:absolute;top:5.8%;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center}
+#brand{font-size:clamp(11px,.94vw,23px);font-weight:760;letter-spacing:.22em;color:#7df1ef}
+#brand b{color:#ffba33;padding:0 .25em}
+h1{font:900 clamp(34px,4.8vw,96px)/1.05 system-ui;letter-spacing:-.068em;font-style:italic;margin:.1em 0 0;text-shadow:0 .055em #0173b5}
+#scene{position:absolute;width:100%;height:61%;top:17%;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+button{color:#d3f9ff;background:#153767;border:1px solid #8bc7ff6b;border-radius:99px;font:650 clamp(13px,1.05vw,22px)/1.16 system-ui;padding:.82em 1.34em;cursor:pointer;white-space:nowrap;min-height:42px}
+button:hover{background:#1e4c78}
+button[aria-pressed=true]{color:#122248;background:#73eff5}
+button:focus-visible,canvas:focus-visible{outline-offset:3px;outline:3px solid #fff}
+[disabled]{opacity:.62;cursor:default}
+nav{display:flex;gap:.4em}
+section{position:absolute;bottom:6%;width:100%;display:grid;justify-items:center}
+p{font-size:clamp(15px,1.31vw,29px);color:#fff8eb;min-height:1.4em;margin:0 0 1em;text-align:center;font-weight:560}
+#actions{display:flex;gap:.75em;align-items:center}
+#actions button{border:none;background:var(--fill);color:var(--text);box-shadow:0 5px var(--edge), 0 11px 18px #02163077;display:flex;align-items:center;gap:.96em;padding:.81em 1.29em;font-weight:790;font-size:clamp(15px,1.11vw,20px)}
+#actions button:hover{filter:brightness(1.09)}
+#actions button[aria-pressed=true],#actions button:active{box-shadow:0 3px var(--edge), 0 7px 14px #04133080,0 0 0 3px ivory;transform:translateY(2px)}
+kbd{font:700 .88em/1.6 system-ui;color:inherit;background:#03193422;display:inline-block;text-align:center;width:1.65em;border-radius:6px}
+#run{--fill:#fff8de;--edge:#d7994b;--text:#102852}
+#red{--fill:#ef2756;--edge:#a51246;--text:white}
+#yellow{--fill:#ffcd22;--edge:#df7917;--text:#50204f}
+#blue{--fill:#4de6eb;--edge:#008ca9;--text:#10294a}
+@media(max-aspect-ratio:1/1){
+  main{min-height:635px}
+  header{flex-wrap:wrap;justify-content:center;gap:24px;top:5%;text-align:center}
+  h1{font-size:clamp(34px,9vw,72px)}
+  header>div{width:100%}
+  #scene{top:23%;height:46%}
+  p{max-width:30ch;min-height:2.8em;margin:0 0 1em}
+  #actions{display:grid;grid-template-columns:1fr 1fr;gap:.98em}
+  #actions button{justify-content:space-between;gap:1em;font-size:14px;min-width:128px;padding:.75em 1.05em}
+  section{bottom:6%}
+  nav button{font-size:12px}
+}
+@media(max-height:575px) and (min-aspect-ratio:1/1){
+  main{min-height:355px}
+  #brand{display:none}h1{font-size:30px}
+  nav button{min-height:32px;padding:7px 10px;font-size:12px}
+  #actions button{min-height:35px;padding:5px 15px;font-size:13px}
+  #scene{top:14%;height:61%}p{font-size:13px;margin-bottom:.55em}
+}
+</style>
+</head><body><main>
+<canvas id="scene" tabindex="0" aria-label="Drag or use the arrow keys to turn the toy and reach its controls"></canvas>
+<header><div><div id="brand">SPLASHWORKS <b>✦</b> POND PALS</div><h1>Canal Races</h1></div>
+<nav aria-label="View and audio controls"><button id="top" aria-pressed="false">Top view</button>
+<button id="sound" aria-pressed="false">Sound off</button><button id="motion">Motion on</button></nav></header>
+<section>
+<p role="status">Pull the lever, then choose a boat before the second gate opens.</p>
+<div id="actions" role="group" aria-label="Race controls">
+<button id="run">Race <kbd>E</kbd></button>
+<button id="red">Cherry <kbd>1</kbd></button>
+<button id="yellow">Gold <kbd>2</kbd></button>
+<button id="blue">Tie <kbd>3</kbd></button>
+</div>
+</section>
+</main><script>/*TOY*/</script></body></html>
