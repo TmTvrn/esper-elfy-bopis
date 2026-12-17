@@ -14,14 +14,17 @@ export function sculpt(){
     for(const k of ink.toArray())colors.push(Math.max(0,Math.min(1,k+spark)))
     return points.length-1
   }
-  function join(a,b){
+  function join(a,b,open=false){
     const n=Math.max(a.length,b.length)
-    for(let i=0;i<n;i++){
+    for(let i=0;i<n-(open?1:0);i++){
       const j=(i+1)%n
       if(a.length>1)faces.push(a[i],a[j],b[i%b.length])
       if(b.length>1)faces.push(a[j%a.length],b[j],b[i])
     }
   }
+  // Stitch the two open curves of a folded hem, leaving its ends
+  // to the surrounding loft instead of wrapping a face across them.
+  function stitch(a,b){join(a,b,true)}
   function prism(a,b){
     join(a,b)
     for(let i=1;i<a.length-1;i++)faces.push(a[0],a[i+1],a[i],b[0],b[i],b[i+1])
@@ -61,5 +64,5 @@ export function sculpt(){
     g.scale(x/span.x,y/span.y,z/span.z)
     return g
   }
-  return {loft,vertex,sweep,prism,finish}
+  return {loft,vertex,sweep,stitch,prism,finish}
 }

@@ -236,8 +236,9 @@ export function robotShop(kit){
     box(x,1.802,.083,.055,1.057,.023,ink)
     ball(x,2.211+i*.048,.116,.071,i===3?orange:aqua)
   }
-  pad(.673,1.253,.341,.751,.079,.497,teal)
-  pad(.673,1.308,.341,.738,.032,.505,aqua)
+  // The forward boot of the packed Verdigris sits left of centre.
+  pad(.637,1.253,.341,.751,.079,.497,teal)
+  pad(.637,1.308,.341,.738,.032,.505,aqua)
   figure('verdigris',.673,1.325,.378,.804,-.28)
   box(-.327,2.663,.332,2.868,.093,.582,iron)
   // Match the lower border to the ink panel and leave room for Pilot Mite's dome.

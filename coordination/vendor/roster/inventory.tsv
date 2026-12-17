@@ -349,7 +349,7 @@ pith	Pith	760	Gallery	custom	in use	bake	2	0	2	0.855	bake=2	casting/refs/pith.jp
 fume	Fume	761	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/fume.jpg	scenery/attic.glb					scenery/attic.glb	11116	0
 silica	Silica	762	Gallery	packed	Gallery 251+	island-windup	1	0	1	0.756	island-windup=1	casting/refs/silica.jpg	scenery/loop.glb					scenery/loop.glb	7761	1
 lagoon	Lagoon	763	Gallery	packed	Gallery 251+	choir	1	0	1	0.548	choir=1	casting/refs/lagoon.jpg	scenery/attic.glb					scenery/attic.glb	3942	1
-verdigris	Verdigris	764	Gallery	packed	Gallery 251+	robotShop	1	1	2	0.804	robotShop=1,front5=1	casting/refs/verdigris.jpg	scenery/loop.glb					scenery/loop.glb	21574	0
+verdigris	Verdigris	764	Gallery	custom	in use	robotShop	1	1	2	0.804	robotShop=1,front5=1	casting/refs/verdigris.jpg	floor/verdigris-cast.js					scenery/loop.glb	21574	0
 spume	Spume	766	Gallery	packed	Gallery 251+	tide	1	1	2	0.492	tide=1,front1=1	casting/refs/spume.jpg	scenery/station.glb					scenery/station.glb	28252	0
 lac	Lac	767	Gallery	packed	Gallery 251+	island-crayons	1	0	1	0.541	island-crayons=1	casting/refs/lac.jpg	scenery/station.glb					scenery/station.glb	10203	0
 stamen	Stamen	768	Gallery	packed	Gallery 251+	thimble	1	0	1	0.446	thimble=1	casting/refs/stamen.jpg	scenery/attic.glb					scenery/attic.glb	6842	0
@@ -358,7 +358,7 @@ coma	Coma	770	Gallery	packed	Gallery 251+	dreams	1	0	1	0.679	dreams=1	casting/re
 chrysalis	Chrysalis	771	Gallery	packed	Gallery 251+	nursery	1	0	1	0.793	nursery=1	casting/refs/chrysalis.jpg	scenery/attic.glb					scenery/attic.glb	3758	0
 geyser	Geyser	775	Gallery	packed	Gallery 251+	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	scenery/station.glb					scenery/station.glb	9138	1
 fulgur	Fulgur	777	Gallery	packed	Gallery 251+	choir	1	0	1	0.554	choir=1	casting/refs/fulgur.jpg	scenery/attic.glb					scenery/attic.glb	5627	0
-must	Must	778	Gallery	packed	Gallery 251+	bake	2	0	2	0.818	bake=2	casting/refs/must.jpg	scenery/attic.glb					scenery/attic.glb	7480	0
+must	Must	778	Gallery	custom	in use	bake	2	0	2	0.818	bake=2	casting/refs/must.jpg	floor/must-cast.js					scenery/attic.glb	7480	0
 nebula	Nebula	779	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/nebula.jpg	scenery/attic.glb					scenery/attic.glb	7176	0
 abbot_barnacle_3d	Brinekeeper Barnacle	companion	boss/companion	packed	boss/companion	organ	1	0	1	0.979	organ=1		scenery/station.glb					scenery/station.glb	14984	0
 acolyte_nil_3d	Novice Nil	companion	boss/companion	packed	boss/companion	curios	1	0	1	0.246	curios=1		scenery/loop.glb					scenery/loop.glb	2876	0
