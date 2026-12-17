@@ -120,6 +120,23 @@ function roomFor(cart,carts,player){
   return max(0,free)
 }
 
+// The centre walk between the two streams is just wide enough for a
+// pedestrian. At the inner corner of a waiting cart, slide the blocked
+// part of a forward step along the bumper into this clear strip. Never
+// steer a stationary visitor, a sideways step or a head-on encounter.
+// The whole strip, including the side step, is checked against the shell.
+const walkEdge=.75
+function passCorner(p,carts){
+  const stride=abs(p.z-p.prevZ)
+  if(!stride||abs(p.x-p.prevX)>1e-6||abs(p.x)>walkEdge||p.z< -28||p.z>11)return false
+  const x=p.prevX-Math.sign(p.prevX)*min(stride,abs(p.prevX))
+  const clears=carts.every(({pose})=>space(pose,x,p.prevZ)>=min(-.045,space(pose,p.prevX,p.prevZ)))
+  if(!clears||x===p.prevX)return false
+  p.x=x
+  p.z=p.prevZ
+  return true
+}
+
 // Cancel only the blocked component of a stride. A player placed by a
 // tour shortcut inside a cart can always walk away from it.
 export function avoidShoppers(p,carts){
@@ -130,6 +147,7 @@ export function avoidShoppers(p,carts){
     if(gap>=-.045)continue
     const threshold=min(-.045,space(pose,p.prevX,p.prevZ))
     if(gap>=threshold)continue
+    if(passCorner(p,carts))return
     // Stay inside this frame's swept rectangle, even beside the counter.
     const allowX=space(pose,p.x,p.prevZ)>=threshold
     const allowZ=space(pose,p.prevX,p.z)>=threshold
