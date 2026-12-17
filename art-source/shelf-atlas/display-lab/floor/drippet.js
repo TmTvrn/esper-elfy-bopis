@@ -69,6 +69,9 @@ import { puddleCast } from './puddle-cast.js'
 import { veilCast } from './veil-cast.js'
 import { polypCast } from './polyp-cast.js'
 import { comaCast } from './coma-cast.js'
+import { geyserCast } from './geyser-cast.js'
+import { silicaCast } from './silica-cast.js'
+import { lumenCast } from './lumen-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -340,6 +343,9 @@ const molds=Object.freeze({
   veil:veilCast,
   polyp:polypCast,
   coma:comaCast,
+  geyser:geyserCast,
+  silica:silicaCast,
+  lumen:lumenCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

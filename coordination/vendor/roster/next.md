@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 70 | 108 | 167 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 73 | 108 | 164 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 70 | 108 | 254 | 22 | 671 | 66 | 735 |
+| All | 454 | 73 | 108 | 251 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -15,13 +15,21 @@
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-No pending editions in the tracked deliveries.
+- Nebulurk at [starline](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=starline&toy=nebulurk) · [nebulurk.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nebulurk/nebulurk.glb)
+- Ricketback at [ring](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=ring&toy=ricketback) · [ricketback.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ricketback/ricketback.glb)
+- Smoulderjaw at [vinyl](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vinyl&toy=smoulderjaw) · [smoulderjaw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/smoulderjaw/smoulderjaw.glb)
+- Gutterwick at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=gutterwick) · [gutterwick.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gutterwick/gutterwick.glb)
+- Slyburrow at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=slyburrow) · [slyburrow.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/slyburrow/slyburrow.glb)
+- Quillbreach at [odd](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=odd&toy=quillbreach) · [quillbreach.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/quillbreach/quillbreach.glb)
+- Voidwell at [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=voidwell) · [voidwell.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/voidwell/voidwell.glb)
+- Hornwhisper at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=hornwhisper) · [hornwhisper.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hornwhisper/hornwhisper.glb)
+- Palmseer at [puzzle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=puzzle&toy=palmseer) · [palmseer.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/palmseer/palmseer.glb)
 
 ## Next display candidates
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Astra · Gallery 251 and up (144)
+### Astra · Gallery 251 and up (139)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
@@ -39,16 +47,10 @@ Largest placements first, except for Neon’s second group, ordered by packed tr
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
 
-### Neon · Gallery 121–250 after the first group (6)
+### Neon · Gallery 121–250 after the first group (0)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
-| keening_slab | [G216](../../../art-source/shelf-atlas/display-lab/casting/refs/keening_slab.jpg) | [glitch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glitch&toy=keening_slab) | 0.465 | 2 | 1584 |
-| kilnmouth | [G211](../../../art-source/shelf-atlas/display-lab/casting/refs/kilnmouth.jpg) | [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=kilnmouth) | 0.449 | 1 | 1578 |
-| polewrack | [G238](../../../art-source/shelf-atlas/display-lab/casting/refs/polewrack.jpg) | [signal](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=signal&toy=polewrack) | 0.469 | 1 | 1526 |
-| smogtusk | [G227](../../../art-source/shelf-atlas/display-lab/casting/refs/smogtusk.jpg) | [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=smogtusk) | 0.449 | 1 | 1493 |
-| leechbloom | [G236](../../../art-source/shelf-atlas/display-lab/casting/refs/leechbloom.jpg) | [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=leechbloom) | 0.446 | 1 | 1331 |
-| strutcrest | [G172](../../../art-source/shelf-atlas/display-lab/casting/refs/strutcrest.jpg) | [flick](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=flick&toy=strutcrest) | 0.462 | 1 | 1224 |
 
 ### Bosses and companions · no Gallery portrait (77)
 

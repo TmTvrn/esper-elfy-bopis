@@ -110,10 +110,12 @@ export function bathBrigade({box,ball,put,figure,art,logo,rotor}){
   float(scoop,1.591,1.028,.156,orange)
   figure('mother_drain_3d',scoop,1.775,.342,.658,.38)
   float(geyser,.658,.888,.113,brass)
-  figure('geyser',geyser,.799,.354,.627,-.069)
-  jet(geyser-.042,1.265,.442,-.544,.198,.274,.062)
+  figure('geyser',geyser,.7995,.354,.627,-.069)
+  // Let the brass curl carry the side jet. The figure supplies its
+  // own fountain, including the clear arch above the packed head.
+  jet(1.562,1.308,.372,.426,.205,.27,.062)
   for(const [x,y,d] of [[2.281,1.438,.111],[2.413,1.477,.082],[2.524,1.361,.145]])
-    bubble(x,y,.383,d)
+    bubble(x,y,.214,d)
 
   // The hull is a small clawfoot bath turned tug. A bright lip holds
   // the figures clear of the portholes, paddle wheel and striped belts.
@@ -176,7 +178,7 @@ export function bathBrigade({box,ball,put,figure,art,logo,rotor}){
   for(const [x,y,d] of [[-2.092,2.173,.253],[-1.92,2.022,.113],[-1.184,2.361,.221],
     [-1.031,2.541,.101],[-1.241,1.644,.112],[-1.798,1.661,.106],
     [1.386,2.131,.269],[1.626,2.361,.149],[1.451,2.561,.101],
-    [1.972,2.267,.142],[2.677,1.394,.117],[2.063,1.024,.126]])
+    [1.972,2.267,.142],[2.677,1.394,.117],[1.799,.993,.126]])
     bubble(x,y,.419,d)
   logo('bath',.059,2.375,.512,2.247,.66)
 }

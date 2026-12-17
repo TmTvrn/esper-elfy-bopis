@@ -12,22 +12,40 @@ const {Box3,Color,Mesh,MeshBasicMaterial,Raycaster,Vector3}=await import('three'
 const {castGeometry}=await import('../floor/drippet.js')
 hooks.deregister()
 
-export function castStudy(id,pack,{maxTriangles}={}){
+export function castStudy(id,pack,{maxTriangles,includeGlass=false}={}){
   const file=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
   const doc=JSON.parse(file.subarray(20,20+file.readUInt32LE(12)))
-  const node=doc.nodes.find(t=>t.extras?.model===id)
-  const prim=doc.meshes[node.mesh].primitives[0]
-  const source=doc.accessors[prim.attributes.POSITION]
-  const toy={userData:node.extras,geometry:{}}
+  const parts=doc.nodes.filter(t=>t.extras?.model===id)
+  const body=parts.find(t=>!t.extras.glass),glass=parts.find(t=>t.extras.glass)
+  const toy={userData:body.extras,geometry:{}}
   const g=castGeometry(toy),{position,color}=g.attributes
   const points=Array.from({length:position.count},(_,i)=>new Vector3().fromBufferAttribute(position,i))
   const mesh=new Mesh(g,new MeshBasicMaterial()),ray=new Raycaster()
 
   function dimensions(t){
     assert.equal(castGeometry(toy,true),toy.geometry)
-    const triangles=doc.accessors[prim.indices].count/3
+    if(includeGlass){
+      assert.ok(glass,id+' has no packed glass')
+      const clear={userData:glass.extras,geometry:{}}
+      assert.equal(castGeometry(clear),null)
+      assert.equal(castGeometry(clear,true),clear.geometry)
+    }
+    // The clear part can supply the highest or lowest point. Measure
+    // both parts in the original pivot frame before comparing spans.
+    let triangles=0,vertices=0
+    const original=new Box3()
+    for(const part of includeGlass?parts:[body]){
+      const prim=doc.meshes[part.mesh].primitives[0]
+      const source=doc.accessors[prim.attributes.POSITION]
+      const scale=source.normalized?32767:1
+      for(const bound of [source.min,source.max]){
+        original.expandByPoint(new Vector3().fromArray(bound).divideScalar(scale))
+      }
+      triangles+=doc.accessors[prim.indices].count/3
+      vertices+=source.count
+    }
     assert.ok(g.index.count/3<=(maxTriangles??triangles-1))
-    assert.ok(points.length<source.count)
+    assert.ok(points.length<vertices)
     assert.equal(position.count,color.count)
     assert.ok(position.array.every(Number.isFinite))
     assert.ok(color.array.every(c=>c>=0&&c<=1))
@@ -35,9 +53,9 @@ export function castStudy(id,pack,{maxTriangles}={}){
     const {x,z}=bb.getCenter(new Vector3())
     assert.ok(Math.hypot(x,z,bb.min.y)<1e-6)
     const span=bb.getSize(new Vector3()).toArray()
-    const scale=source.normalized?32767:1
-    for(const [i,d] of span.entries())assert.ok(Math.abs(d-(source.max[i]-source.min[i])/scale)<.002)
-    t.diagnostic(triangles+' → '+g.index.count/3+' triangles, '+source.count+' → '+position.count+' vertices')
+    const expected=original.getSize(new Vector3()).toArray()
+    for(const [i,d] of span.entries())assert.ok(Math.abs(d-expected[i])<.002)
+    t.diagnostic(triangles+' → '+g.index.count/3+' triangles, '+vertices+' → '+position.count+' vertices')
   }
   function shells(t){
     assert.equal(new Set(points.map(p=>p.toArray().join())).size,points.length,'duplicate pole across shells')
@@ -109,5 +127,5 @@ export function castStudy(id,pack,{maxTriangles}={}){
       }
     }
   }
-  return {dimensions,shells,surface,supports,points,indices:g.index.array}
+  return {dimensions,shells,surface,supports,points,indices:g.index.array,includeGlass}
 }

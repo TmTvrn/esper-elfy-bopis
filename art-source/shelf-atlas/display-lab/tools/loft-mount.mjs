@@ -48,15 +48,22 @@ function enters(poly,planes){
 }
 
 const scenes=new Map()
-async function original(id,pack){
+async function original(id,pack,includeGlass){
   if(!scenes.has(pack)){
     const file=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
     const loader=new GLTFLoader().register(()=>({name:'geometryOnly',loadTexture:async()=>null}))
     const {scene}=await loader.parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.length),'')
     scenes.set(pack,scene)
   }
-  const g=scenes.get(pack).getObjectByName(id).geometry,pos=g.attributes.position
-  return {indices:g.index.array,points:Array.from({length:pos.count},(_,i)=>new Vector3().fromBufferAttribute(pos,i))}
+  const points=[],indices=[]
+  for(const part of scenes.get(pack).children){
+    if(part.userData.model!==id||part.userData.glass&&!includeGlass)continue
+    const g=part.geometry,pos=g.attributes.position
+    const start=points.length
+    for(let i=0;i<pos.count;i++)points.push(new Vector3().fromBufferAttribute(pos,i))
+    for(const i of g.index.array)indices.push(start+i)
+  }
+  return {indices,points}
 }
 
 let floor
@@ -65,7 +72,7 @@ export async function checkMounts(id,pack,study,{hanging=false}={}){
   const mounts=floor.accents.filter(p=>p.model===id)
   assert.ok(mounts.length,id+' has no floor position')
   const cases=[]
-  for(const [edition,{points,indices}] of [['packed',await original(id,pack)],['new',study]]){
+  for(const [edition,{points,indices}] of [['packed',await original(id,pack,study.includeGlass)],['new',study]]){
     for(const {x,y,z,ry,size} of mounts){
       const matrix=new Matrix4().makeRotationY(ry).scale(new Vector3().setScalar(size)).setPosition(x,y,z)
       const world=points.map(p=>p.clone().applyMatrix4(matrix))

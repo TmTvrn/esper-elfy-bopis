@@ -114,12 +114,12 @@ scoreblaze	Scoreblaze	132	Gallery	GLB	in use	synth	4	1	5	1.302	kiosk=1,synth=1,o
 tidebauble	Tidebauble	137	Gallery	GLB	in use	tide	5	1	6	0.874	tide=5,front31=1	casting/refs/tidebauble.jpg	studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb	2292				scenery/collectibles.glb	4510	0
 patinaut	Patinaut	138	Gallery	custom	in use	abyss	2	0	2	1.594	abyss=2	casting/refs/patinaut.jpg	floor/patina-cast.js					scenery/collectibles.glb	3526	0
 nacrelle	Nacrelle	144	Gallery	GLB	in use	front8	2	1	3	0.682	island-harp=1,charms=1,front8=1	casting/refs/nacrelle.jpg	studies/neon/vendor-art/sculpts/nacrelle/nacrelle.glb	2684				scenery/attic.glb	6708	0
-nebulurk	Nebulurk	148	Gallery	packed	Gallery 121-250	starline	1	1	2	0.709	starline=1,front24=1	casting/refs/nebulurk.jpg	scenery/loop.glb					scenery/loop.glb	2986	0
+nebulurk	Nebulurk	148	Gallery	packed	review study	starline	1	1	2	0.709	starline=1,front24=1	casting/refs/nebulurk.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/nebulurk/nebulurk.glb	2060		scenery/loop.glb	2986	0
 springjeer	Springjeer	152	Gallery	custom	in use	odd	5	0	5	1.207	games=1,odd=4	casting/refs/springjeer.jpg	floor/springjeer-cast.js					scenery/collectibles.glb	2800	0
 twitchbit	Twitchbit	156	Gallery	custom	in use	bit	4	1	5	1.363	bit=4,front33=1	casting/refs/twitchbit.jpg	floor/twitchbit-cast.js					scenery/collectibles.glb	3708	0
-ricketback	Ricketback	160	Gallery	packed	Gallery 121-250	ring	1	0	1	0.749	ring=1	casting/refs/ricketback.jpg	scenery/loop.glb					scenery/loop.glb	2610	0
+ricketback	Ricketback	160	Gallery	packed	review study	ring	1	0	1	0.749	ring=1	casting/refs/ricketback.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/ricketback/ricketback.glb	1924		scenery/loop.glb	2610	0
 boggleflop	Boggleflop	162	Gallery	GLB	in use	odd	4	0	4	1.111	odd=4	casting/refs/boggleflop.jpg	studies/neon/vendor-art/sculpts/boggleflop/boggleflop.glb	2164				scenery/collectibles.glb	2720	0
-smoulderjaw	Smoulderjaw	164	Gallery	packed	Gallery 121-250	vinyl	1	1	2	0.691	vinyl=1,front38=1	casting/refs/smoulderjaw.jpg	scenery/station.glb					scenery/station.glb	1656	0
+smoulderjaw	Smoulderjaw	164	Gallery	packed	review study	vinyl	1	1	2	0.691	vinyl=1,front38=1	casting/refs/smoulderjaw.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/smoulderjaw/smoulderjaw.glb	1556		scenery/station.glb	1656	0
 snickerling	Snickerling	165	Gallery	GLB	in use	circus	7	0	7	1.101	circus=5,tricks=2	casting/refs/snickerling.jpg	studies/neon/vendor-art/sculpts/snickerling/snickerling.glb	2456				scenery/collectibles.glb	4306	0
 huskwing	Huskwing	170	Gallery	custom	in use	dollhouse	2	0	2	1.132	dollhouse=2	casting/refs/huskwing.jpg	floor/huskwing-cast.js					scenery/attic.glb	1642	0
 strutcrest	Strutcrest	172	Gallery	packed	Gallery 121-250	flick	1	0	1	0.462	flick=1	casting/refs/strutcrest.jpg	scenery/loop.glb					scenery/loop.glb	1224	0
@@ -127,15 +127,15 @@ sulkstone	Sulkstone	173	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	ca
 sidelong	Sidelong	177	Gallery	custom	in use	dollhouse	2	0	2	1.132	dollhouse=2	casting/refs/sidelong.jpg	floor/sidelong-cast.js					scenery/attic.glb	1072	0
 lurkgrin	Lurkgrin	178	Gallery	packed	window only	front20	0	1	1	0.526	front20=1	casting/refs/lurkgrin.jpg	scenery/loop.glb					scenery/loop.glb	1986	0
 stumbleshanks	Stumbleshanks	180	Gallery	custom	in use	circus	8	0	8	1.389	circus=6,tricks=2	casting/refs/stumbleshanks.jpg	floor/stumbleshanks-cast.js					scenery/collectibles.glb	2052	0
-gutterwick	Gutterwick	183	Gallery	packed	Gallery 121-250	marionettes	1	0	1	0.653	marionettes=1	casting/refs/gutterwick.jpg	scenery/attic.glb					scenery/attic.glb	2699	0
+gutterwick	Gutterwick	183	Gallery	packed	review study	marionettes	1	0	1	0.653	marionettes=1	casting/refs/gutterwick.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/gutterwick/gutterwick.glb	1746		scenery/attic.glb	2699	0
 wardenmoss	Wardenmoss	195	Gallery	GLB	in use	island-fort	1	0	1	0.507	island-fort=1	casting/refs/wardenmoss.jpg	studies/neon/vendor-art/sculpts/wardenmoss/wardenmoss.glb	3060				scenery/loop.glb	4466	0
-slyburrow	Slyburrow	197	Gallery	packed	Gallery 121-250	marionettes	1	0	1	0.617	marionettes=1	casting/refs/slyburrow.jpg	scenery/attic.glb					scenery/attic.glb	2989	0
+slyburrow	Slyburrow	197	Gallery	packed	review study	marionettes	1	0	1	0.617	marionettes=1	casting/refs/slyburrow.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/slyburrow/slyburrow.glb	2386		scenery/attic.glb	2989	0
 stitchmirth	Stitchmirth	198	Gallery	packed	window only	front20	0	1	1	0.611	front20=1	casting/refs/stitchmirth.jpg	scenery/loop.glb					scenery/loop.glb	2057	0
 kilnmouth	Kilnmouth	211	Gallery	packed	Gallery 121-250	forge	1	0	1	0.449	forge=1	casting/refs/kilnmouth.jpg	scenery/station.glb					scenery/station.glb	1578	0
 rimebellow	Rimebellow	212	Gallery	packed	window only	front39	0	1	1	0.602	front39=1	casting/refs/rimebellow.jpg	scenery/loop.glb					scenery/loop.glb	1528	0
 keening_slab	Keening Slab	216	Gallery	packed	Gallery 121-250	glitch	1	1	2	0.465	glitch=1,front10=1	casting/refs/keening_slab.jpg	scenery/loop.glb					scenery/loop.glb	1584	0
 rustgnaw	Rustgnaw	223	Gallery	reserve	reserve		0	0	0	0		casting/refs/rustgnaw.jpg							0	0
-quillbreach	Quillbreach	224	Gallery	packed	Gallery 121-250	odd	1	1	2	0.483	odd=1,front4=1	casting/refs/quillbreach.jpg	scenery/loop.glb					scenery/loop.glb	1820	0
+quillbreach	Quillbreach	224	Gallery	packed	review study	odd	1	1	2	0.483	odd=1,front4=1	casting/refs/quillbreach.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/quillbreach/quillbreach.glb	1940		scenery/loop.glb	1820	0
 ossiflare	Ossiflare	225	Gallery	reserve	reserve		0	0	0	0		casting/refs/ossiflare.jpg							0	0
 smogtusk	Smogtusk	227	Gallery	packed	Gallery 121-250	forge	1	0	1	0.449	forge=1	casting/refs/smogtusk.jpg	scenery/station.glb					scenery/station.glb	1493	0
 ashpyre	Ashpyre	232	Gallery	reserve	reserve		0	0	0	0		casting/refs/ashpyre.jpg							0	0
@@ -143,10 +143,10 @@ fangvial	Fangvial	234	Gallery	custom	in use	goo	1	0	1	0.469	goo=1	casting/refs/f
 plasmorrow	Plasmorrow	235	Gallery	reserve	reserve		0	0	0	0		casting/refs/plasmorrow.jpg							0	0
 leechbloom	Leechbloom	236	Gallery	packed	Gallery 121-250	thimble	1	0	1	0.446	thimble=1	casting/refs/leechbloom.jpg	scenery/attic.glb					scenery/attic.glb	1331	0
 polewrack	Polewrack	238	Gallery	packed	Gallery 121-250	signal	1	0	1	0.469	signal=1	casting/refs/polewrack.jpg	scenery/loop.glb					scenery/loop.glb	1526	0
-voidwell	Voidwell	240	Gallery	packed	Gallery 121-250	vaultgame	1	0	1	0.398	vaultgame=1	casting/refs/voidwell.jpg	scenery/attic.glb					scenery/attic.glb	2232	0
+voidwell	Voidwell	240	Gallery	packed	review study	vaultgame	1	0	1	0.398	vaultgame=1	casting/refs/voidwell.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/voidwell/voidwell.glb	1656		scenery/attic.glb	2232	0
 thornwail	Thornwail	246	Gallery	GLB	in use	dollhouse	2	0	2	1.018	dollhouse=2	casting/refs/thornwail.jpg	studies/neon/batch-4/thornwail/thornwail_b4.glb	4340				scenery/attic.glb	5174	0
-hornwhisper	Hornwhisper	247	Gallery	packed	Gallery 121-250	choir	1	0	1	0.56	choir=1	casting/refs/hornwhisper.jpg	scenery/attic.glb					scenery/attic.glb	2028	0
-palmseer	Palmseer	248	Gallery	packed	Gallery 121-250	puzzle	1	1	2	0.844	puzzle=1,front45=1	casting/refs/palmseer.jpg	scenery/attic.glb					scenery/attic.glb	2504	0
+hornwhisper	Hornwhisper	247	Gallery	packed	review study	choir	1	0	1	0.56	choir=1	casting/refs/hornwhisper.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/hornwhisper/hornwhisper.glb	1384		scenery/attic.glb	2028	0
+palmseer	Palmseer	248	Gallery	packed	review study	puzzle	1	1	2	0.844	puzzle=1,front45=1	casting/refs/palmseer.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/palmseer/palmseer.glb	1864		scenery/attic.glb	2504	0
 bubblepox	Bubblepox	249	Gallery	custom	in use	goo	1	0	1	0.435	goo=1	casting/refs/bubblepox.jpg	floor/bubblepox-cast.js					scenery/station.glb	4508	0
 frostlung	Frostlung	253	Gallery	packed	Gallery 251+	choir	1	0	1	0.53	choir=1	casting/refs/frostlung.jpg	scenery/attic.glb					scenery/attic.glb	1630	0
 swarmhusk	Swarmhusk	254	Gallery	packed	Gallery 251+	goo	1	1	2	0.466	goo=1,front4=1	casting/refs/swarmhusk.jpg	scenery/loop.glb					scenery/loop.glb	5312	0
@@ -317,7 +317,7 @@ ember_wick	Ember Wick	721	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	aft
 opaline	Opaline	722	Gallery	packed	Gallery 251+	charms	1	0	1	0.623	charms=1	casting/refs/opaline.jpg	scenery/attic.glb					scenery/attic.glb	4752	0
 brine	Brine	723	Gallery	packed	Gallery 251+	abyss	1	0	1	0.57	abyss=1	casting/refs/brine.jpg	scenery/loop.glb					scenery/loop.glb	12402	0
 lather	Lather	727	Gallery	GLB	in use	bubble-tricks	1	0	1	0.574	bubble-tricks=1	casting/refs/lather.jpg	studies/neon/batch-5/lather/lather_b5.glb	3984				scenery/station.glb	20424	1
-lumen	Lumen	728	Gallery	packed	Gallery 251+	marionettes	1	0	1	0.697	marionettes=1	casting/refs/lumen.jpg	scenery/attic.glb					scenery/attic.glb	6554	1
+lumen	Lumen	728	Gallery	custom	in use	marionettes	1	0	1	0.697	marionettes=1	casting/refs/lumen.jpg	floor/lumen-cast.js					scenery/attic.glb	6554	1
 chew	Chew	729	Gallery	packed	Gallery 251+	island-gloop	1	0	1	0.473	island-gloop=1	casting/refs/chew.jpg	scenery/station.glb					scenery/station.glb	6676	0
 mistral	Mistral	730	Gallery	packed	Gallery 251+	choir	1	0	1	0.578	choir=1	casting/refs/mistral.jpg	scenery/attic.glb					scenery/attic.glb	2969	0
 polyp	Polyp	731	Gallery	custom	in use	abyss	2	0	2	0.761	abyss=2	casting/refs/polyp.jpg	floor/polyp-cast.js					scenery/loop.glb	9954	0
@@ -347,7 +347,7 @@ puffclock	Puffclock	758	Gallery	custom	in use	thimble	2	0	2	0.828	thimble=2	cast
 plasmo	Plasmo	759	Gallery	packed	Gallery 251+	island-gloop	1	0	1	0.512	island-gloop=1	casting/refs/plasmo.jpg	scenery/station.glb					scenery/station.glb	11779	1
 pith	Pith	760	Gallery	custom	in use	bake	2	0	2	0.855	bake=2	casting/refs/pith.jpg	floor/pith-cast.js					scenery/attic.glb	13812	0
 fume	Fume	761	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/fume.jpg	scenery/attic.glb					scenery/attic.glb	11116	0
-silica	Silica	762	Gallery	packed	Gallery 251+	island-windup	1	0	1	0.756	island-windup=1	casting/refs/silica.jpg	scenery/loop.glb					scenery/loop.glb	7761	1
+silica	Silica	762	Gallery	custom	in use	island-windup	1	0	1	0.756	island-windup=1	casting/refs/silica.jpg	floor/silica-cast.js					scenery/loop.glb	7761	1
 lagoon	Lagoon	763	Gallery	packed	Gallery 251+	choir	1	0	1	0.548	choir=1	casting/refs/lagoon.jpg	scenery/attic.glb					scenery/attic.glb	3942	1
 verdigris	Verdigris	764	Gallery	custom	in use	robotShop	1	1	2	0.804	robotShop=1,front5=1	casting/refs/verdigris.jpg	floor/verdigris-cast.js					scenery/loop.glb	21574	0
 spume	Spume	766	Gallery	packed	Gallery 251+	tide	1	1	2	0.492	tide=1,front1=1	casting/refs/spume.jpg	scenery/station.glb					scenery/station.glb	28252	0
@@ -356,7 +356,7 @@ stamen	Stamen	768	Gallery	packed	Gallery 251+	thimble	1	0	1	0.446	thimble=1	cast
 roe	Roe	769	Gallery	GLB	in use	guild	1	0	1	0.414	guild=1	casting/refs/roe.jpg	studies/neon/batch-5/roe/roe_b5.glb	4210				scenery/station.glb	42009	0
 coma	Coma	770	Gallery	custom	in use	dreams	1	0	1	0.679	dreams=1	casting/refs/coma.jpg	floor/coma-cast.js					scenery/attic.glb	4668	0
 chrysalis	Chrysalis	771	Gallery	custom	in use	nursery	1	0	1	0.793	nursery=1	casting/refs/chrysalis.jpg	floor/chrysalis-cast.js					scenery/attic.glb	3758	0
-geyser	Geyser	775	Gallery	packed	Gallery 251+	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	scenery/station.glb					scenery/station.glb	9138	1
+geyser	Geyser	775	Gallery	custom	in use	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	floor/geyser-cast.js					scenery/station.glb	9138	1
 fulgur	Fulgur	777	Gallery	packed	Gallery 251+	choir	1	0	1	0.554	choir=1	casting/refs/fulgur.jpg	scenery/attic.glb					scenery/attic.glb	5627	0
 must	Must	778	Gallery	custom	in use	bake	2	0	2	0.818	bake=2	casting/refs/must.jpg	floor/must-cast.js					scenery/attic.glb	7480	0
 nebula	Nebula	779	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/nebula.jpg	scenery/attic.glb					scenery/attic.glb	7176	0
