@@ -1,0 +1,19 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "ember-glass-grove",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/ember-glass-grove.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ember-glass/ember-glass-sign.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 682960,
+  "sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Architectural charcoal-wood corner counter with crisp copper 'EMBER GLASS' fascia lettering, projecting wrought-iron copper flame-in-a-drop sign carrying around the corner toward the soft-focus toy shelves, and matching warm copper window decal. On the oak reading table stands a flameless nested dual-amber-shell glass lantern whose inner and outer layers align the glowing flame symbol. All gibberish source sub-copy removed cleanly; zero stray text, zero identifiable Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Repeat the copper flame-in-a-drop on a projecting sign and a warm window decal. Set a flameless nested lantern on the reading table. Looking through its two amber shells aligns the flame symbol. Carry the sign around the corner to mark the return to toys. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “EMBER GLASS”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

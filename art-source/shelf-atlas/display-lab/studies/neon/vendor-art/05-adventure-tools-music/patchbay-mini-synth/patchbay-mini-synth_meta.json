@@ -1,0 +1,21 @@
+{
+  "lane": "05-adventure-tools-music",
+  "slug": "patchbay-mini-synth",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/patchbay-mini-synth.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-scene.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plainspoken-systems/plainspoken-systems-scene.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 718267,
+  "sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved on first pass. Exact 4x4 grid of 16 metal sockets in alternating violet/silver/acid-green rims, S-curved lit neon-green patch lead connecting upper-left to lower-right sockets with glowing rings, violet crescent body with two unequal open acoustic loops and suspended amber resonators, hovering radially brushed silver pitch disc on curved light ribbon, crisp PATCHBAY logo with underlining cable/coupler and stacked BEND THE BEAT lettering. Zero Earth animals, zero piano keys, zero service copy.",
+  "prompt": "Create a single 3:2 landscape sign for an otherworldly tabletop synthesizer named “PATCHBAY” in the Noise Parade music department. Turn the first reference’s emblem into the playable face of the instrument. A square black panel has exactly sixteen metal sockets in four rows of four, rimmed in alternating violet, silver and acid green. Plug a neon green lead into the upper left socket. Follow the sweeping S curve of the original cable to its other plug in the lower right socket. Show a bright pulse traveling along the lead and light the two connected rings. Selecting two sockets makes a chord.\n\nGive the instrument a violet crescent body with two unequal open acoustic loops rising behind the grid. Suspend one amber resonator in each loop. In front of the grid, a separate curved ribbon of light carries a hovering, radially brushed silver disc inspired by the last reference. Moving the disc bends the chord. Show a narrow air gap and a soft shadow beneath the disc. Keep every socket visible in a slightly elevated three-quarter view of the complete synth on the right.\n\nAt left, match the logo’s squared metallic “PATCH” and bright green “BAY”, linked by an underlining cable and violet coupler. Omit the repair subtitle. Borrow the second reference’s stacked lettering for “BEND” in purple, “THE” in lime and “BEAT” in brushed silver beneath the logo. Output the sign face alone. No piano keys, people, computer imagery, service text, other copy or website controls."
+}

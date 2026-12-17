@@ -1,0 +1,16 @@
+Lane: 05-adventure-tools-music
+Slug: patchbay-mini-synth
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/patchbay-mini-synth.txt
+AspectRatio: 4:3
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/patchbay/patchbay-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plainspoken-systems/plainspoken-systems-scene.png
+
+Prompt
+Create a single 3:2 landscape sign for an otherworldly tabletop synthesizer named “PATCHBAY” in the Noise Parade music department. Turn the first reference’s emblem into the playable face of the instrument. A square black panel has exactly sixteen metal sockets in four rows of four, rimmed in alternating violet, silver and acid green. Plug a neon green lead into the upper left socket. Follow the sweeping S curve of the original cable to its other plug in the lower right socket. Show a bright pulse traveling along the lead and light the two connected rings. Selecting two sockets makes a chord.
+
+Give the instrument a violet crescent body with two unequal open acoustic loops rising behind the grid. Suspend one amber resonator in each loop. In front of the grid, a separate curved ribbon of light carries a hovering, radially brushed silver disc inspired by the last reference. Moving the disc bends the chord. Show a narrow air gap and a soft shadow beneath the disc. Keep every socket visible in a slightly elevated three-quarter view of the complete synth on the right.
+
+At left, match the logo’s squared metallic “PATCH” and bright green “BAY”, linked by an underlining cable and violet coupler. Omit the repair subtitle. Borrow the second reference’s stacked lettering for “BEND” in purple, “THE” in lime and “BEAT” in brushed silver beneath the logo. Output the sign face alone. No piano keys, people, computer imagery, service text, other copy or website controls.

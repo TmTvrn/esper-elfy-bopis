@@ -1,0 +1,19 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "fern-spiral-grove",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/fern-spiral-grove.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fern-spiral/fern-spiral-logo.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "format": "JPEG",
+  "bytes": 863208,
+  "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+  "aspect_ratio": "1:1",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Tactile walnut outer frame over rough bark and moss backing with three clearly separated rotatable wooden rings (including recessed finger notches) aligning green spiral fronds toward a glowing warm amber center. Smaller matching kraft retail box sits cleanly on the oak slatwall shelf below. Crisp dimensional 'Glowcurl' lettering on frame and box; zero stray copy, zero source taglines, zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. A lit center draws the eye along increasingly small green fronds on rough bark. Rotate three tactile wooden rings until the leaf tips line up. A warm amber spiral appears at the center. Place a smaller boxed puzzle below the wall piece. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “Glowcurl”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

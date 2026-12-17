@@ -1,0 +1,24 @@
+Lane: 01-split-grins-collectibles
+Slug: 03-mab-lumina-orbit
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/split-grins/03-mab-lumina-orbit.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/03-mab-lumina-orbit/03-mab-lumina-orbit_master.png
+Aspect Ratio: 3:4
+Native Dimensions: 864 x 1152
+Format: PNG (RGBA)
+File Size Bytes: 1580883
+SHA-256: 30038ccf1829ff95d421b503e9f1d9a9ad1090a7aee69412d52acced22582e97
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+- art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumina-dental/lumina-dental-logo.png
+
+QA Verdict: APPROVED
+QA Note: Crisp single-line SPLIT GRINS upper header decal on genuine transparent RGBA background (alpha 0..255) matching the reference mark's exact contour, dark plum keyline, and eyeless dark plum imp with tiny lavender horns and bright white vertical zipper grin. Smooth translucent opalescent gradient sweeping continuously from blue at left through cyan and warm amber to peach at right, plus a clean hairline gold orbit wrapping behind the imp's head and crossing in front below the zipper with a single tiny gold bead nested at the right gap; zero dental iconography, zero Earth animals, zero extraneous text.
+
+Verbatim Prompt:
+Make one front-facing upper header decal for the boxed Mab Milktooth toy at Cabinet 13. Use the first image to study the vertical cleft and the two rounded halves of her crown. Follow the second image for the exact width, rhythm and outer contour of “SPLIT GRINS” on one line. Preserve broad candy letters, dark plum keyline and central inky imp, with two tiny lavender horns, no eyes and a white vertical zipper grin that parts like Mab’s. Let the letters and crest make the cut edge. Mirror the split in the small notch where the two crown halves meet. Preserve the open spaces in the letters.
+
+Borrow the third image’s translucent opal finish. Sweep one gradient across the whole face from blue at left through cyan and warm amber to peach at right. Trace one hairline gold orbit around the imp, disappearing behind its head and returning in front just below its zipper. Nest a single tiny gold bead in the open gap at the right of the imp. Fit the orbit entirely inside the supplied mask. Keep every letter face continuous.
+
+Only “SPLIT GRINS” appears, once. Leave a slim clear margin all around, transparent background, level view, no outside shadows or decorative frame. No dental practice text or symbols, clinic iconography, Earth animals, toy portrait, packaging render or sales copy.
