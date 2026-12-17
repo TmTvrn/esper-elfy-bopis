@@ -1,0 +1,337 @@
+{
+ "title": "N7 shelf-strip labels for marks under 9 px at 2 m",
+ "status": "ready",
+ "request": "Astra, issue #1 (23:16): small alternative shelf label per undersize N7 mark; original logos; readable secondary line >= 35 mm letter height; one 2K WebP with cell coordinates, text source and a ruler",
+ "scale_guide": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/scale-guide.json",
+  "sha256": "6f1ff904da54c38698c99ff5b44d597d141c43aaec981eaa9e1a2ed9df4317f8",
+  "commit": "271cdfdaae590168902843ac9c14f7dadcbd56aa",
+  "flagged": [
+   "retail/licoria-kiosk",
+   "retail/prismmilk-nectar",
+   "retail/icespore-nectar",
+   "retail/mintkind-kiosk",
+   "retail/solbird-grove",
+   "retail/wildcell-brightseed",
+   "retail/solghee-sunspill",
+   "retail/citralore-kiosk",
+   "retail/nutricoven-embercup",
+   "retail/rootkind-kiosk"
+  ]
+ },
+ "strip": {
+  "h_mm": 40.0,
+  "provisional": true,
+  "basis": "no strip height in game/data/layout (shelving.json has none) or derivatives/shelf notes; 40 mm per the request"
+ },
+ "type": {
+  "name": "Inter Display ExtraBold, caps, cap height 35 mm",
+  "descriptor": "Inter Display SemiBold caps, cap height 9 mm, from the queue title",
+  "cap_ratio": 0.7275
+ },
+ "sheet": {
+  "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/strip-labels-2k.png",
+  "webp": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/strip-labels-2k.webp",
+  "size_px": [
+   2048,
+   2048
+  ],
+  "px_per_mm": 3.9,
+  "mm_per_px": 0.2564,
+  "ruler": "top, 0-510 mm, ticks 1/5/10 mm"
+ },
+ "labels": [
+  {
+   "job_id": "retail/licoria-kiosk",
+   "brand": "Licoria",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__licoria-kiosk.svg",
+   "w_mm": 286.3,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/mark.png",
+   "text": {
+    "name": "LICORIA",
+    "descriptor": null
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": null
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": null,
+   "facing_w_mm": 130.0,
+   "wider_than_facing": 2.2,
+   "px_at_2m_guide": 6.3,
+   "cell": {
+    "x": 16,
+    "y": 86,
+    "w": 1117,
+    "h": 156
+   },
+   "logo_sha256": "1fd144c17bddbea5b935022a4d2f0646b08ef12ef7be76f3e2640d0fbca16b0c",
+   "logo_commit": "29ceeb4d833a0aeb6746200ab857d39905ac9284"
+  },
+  {
+   "job_id": "retail/prismmilk-nectar",
+   "brand": "Prismmilk",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__prismmilk-nectar.svg",
+   "w_mm": 412.4,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/mark.png",
+   "text": {
+    "name": "PRISMMILK",
+    "descriptor": "COOLER FLIGHT"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Prismmilk · cooler flight\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 240.0,
+   "wider_than_facing": 1.72,
+   "px_at_2m_guide": 5.9,
+   "cell": {
+    "x": 16,
+    "y": 266,
+    "w": 1608,
+    "h": 156
+   },
+   "logo_sha256": "27d07d235eb95fa09e0e011a979a9d3a4add59cf707c521ffd117e9cc97a8873",
+   "logo_commit": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88"
+  },
+  {
+   "job_id": "retail/icespore-nectar",
+   "brand": "Icespore",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__icespore-nectar.svg",
+   "w_mm": 363.2,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/mark.png",
+   "text": {
+    "name": "ICESPORE",
+    "descriptor": "CRUSHED ICE"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Icespore · crushed ice\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 250.0,
+   "wider_than_facing": 1.45,
+   "px_at_2m_guide": 3.2,
+   "cell": {
+    "x": 16,
+    "y": 446,
+    "w": 1416,
+    "h": 156
+   },
+   "logo_sha256": "b08d7d57b6ae87470d5400cc00ee5f74504dea6fbff5ea1b743191ad9afa56da",
+   "logo_commit": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88"
+  },
+  {
+   "job_id": "retail/mintkind-kiosk",
+   "brand": "Mintkind",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__mintkind-kiosk.svg",
+   "w_mm": 367.9,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/mark.png",
+   "text": {
+    "name": "MINTKIND",
+    "descriptor": null
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": null
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": null,
+   "facing_w_mm": 150.0,
+   "wider_than_facing": 2.45,
+   "px_at_2m_guide": 5.6,
+   "cell": {
+    "x": 16,
+    "y": 626,
+    "w": 1435,
+    "h": 156
+   },
+   "logo_sha256": "af58625337f3546221ff62f96567a055bd802a55f4d424dfd61540cc33d986e8",
+   "logo_commit": "29ceeb4d833a0aeb6746200ab857d39905ac9284"
+  },
+  {
+   "job_id": "retail/solbird-grove",
+   "brand": "Solweft",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__solbird-grove.svg",
+   "w_mm": 353.6,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solweft/textile-emblem.png",
+   "text": {
+    "name": "SOLWEFT",
+    "descriptor": "THROW"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Solweft · throw\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 260.0,
+   "wider_than_facing": 1.36,
+   "px_at_2m_guide": 3.8,
+   "cell": {
+    "x": 16,
+    "y": 806,
+    "w": 1379,
+    "h": 156
+   },
+   "logo_sha256": "74adabddf2d43ef734f6409d3149e3a96337b3b6af3751719d52f2320759ff38",
+   "logo_commit": "a3005bd81c40a084de8ca8e858b261a52e016c01"
+  },
+  {
+   "job_id": "retail/wildcell-brightseed",
+   "brand": "Brightseed",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__wildcell-brightseed.svg",
+   "w_mm": 513.3,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark.png",
+   "text": {
+    "name": "BRIGHTSEED",
+    "descriptor": "TART MIXER"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Brightseed · tart mixer\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 52.0,
+   "wider_than_facing": 9.87,
+   "px_at_2m_guide": 2.9,
+   "cell": {
+    "x": 16,
+    "y": 986,
+    "w": 2002,
+    "h": 156
+   },
+   "logo_sha256": "5333e78f04c6096ca0302449017bb63ca6512823abbb031ea252d61865f4ebd3",
+   "logo_commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
+  },
+  {
+   "job_id": "retail/solghee-sunspill",
+   "brand": "Sunspill",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__solghee-sunspill.svg",
+   "w_mm": 405.2,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/mark.png",
+   "text": {
+    "name": "SUNSPILL",
+    "descriptor": "POPCORN DRIZZLE"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Sunspill · popcorn drizzle\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 62.0,
+   "wider_than_facing": 6.53,
+   "px_at_2m_guide": 7.9,
+   "cell": {
+    "x": 16,
+    "y": 1166,
+    "w": 1580,
+    "h": 156
+   },
+   "logo_sha256": "437fd378f19b7a28bddac76faa700b0f8e664635626a66f32b60c8fd45725303",
+   "logo_commit": "149f68da7caa08690174b0f15f79a480f10f7f09"
+  },
+  {
+   "job_id": "retail/citralore-kiosk",
+   "brand": "Citralore",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__citralore-kiosk.svg",
+   "w_mm": 312.3,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/mark.png",
+   "text": {
+    "name": "CITRALORE",
+    "descriptor": null
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": null
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": null,
+   "facing_w_mm": 110.0,
+   "wider_than_facing": 2.84,
+   "px_at_2m_guide": 6.4,
+   "cell": {
+    "x": 16,
+    "y": 1346,
+    "w": 1218,
+    "h": 156
+   },
+   "logo_sha256": "d1f484515e257fa3cba2a990d939016fdff96fef56bbbbd8b99fec388e575933",
+   "logo_commit": "b50c83094277c5023ab8b097cf69dfb20855e61a"
+  },
+  {
+   "job_id": "retail/nutricoven-embercup",
+   "brand": "Embercup",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__nutricoven-embercup.svg",
+   "w_mm": 492.1,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/mark.png",
+   "text": {
+    "name": "EMBERCUP",
+    "descriptor": "EVERYDAY TIN"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Embercup · everyday tin\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 95.0,
+   "wider_than_facing": 5.18,
+   "px_at_2m_guide": 6.1,
+   "cell": {
+    "x": 16,
+    "y": 1526,
+    "w": 1919,
+    "h": 156
+   },
+   "logo_sha256": "68f63133aaed82cc9eef6c8bbdf49364251ed98846db41f0aec9aa3b384761b6",
+   "logo_commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
+  },
+  {
+   "job_id": "retail/rootkind-kiosk",
+   "brand": "Rootkind",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/retail__rootkind-kiosk.svg",
+   "w_mm": 402.5,
+   "h_mm": 40.0,
+   "logo": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/mark.png",
+   "text": {
+    "name": "ROOTKIND",
+    "descriptor": "DIP"
+   },
+   "text_source": {
+    "name": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg)",
+    "descriptor": "queue title \"Rootkind dip\""
+   },
+   "cap_height_mm": 35.0,
+   "descriptor_cap_mm": 9.0,
+   "facing_w_mm": 100.0,
+   "wider_than_facing": 4.03,
+   "px_at_2m_guide": 6.7,
+   "cell": {
+    "x": 16,
+    "y": 1706,
+    "w": 1570,
+    "h": 156
+   },
+   "logo_sha256": "13fa735ec47afad9a3382c1789f170a4bef8aaa162df3c84bf7dc95475000a76",
+   "logo_commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
+  }
+ ],
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/strip-labels/build.py",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/strip-labels/build.py"
+}

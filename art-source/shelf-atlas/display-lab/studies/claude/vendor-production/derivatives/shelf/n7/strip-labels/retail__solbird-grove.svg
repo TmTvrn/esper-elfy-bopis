@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="353.60mm" height="40mm" viewBox="0 0 353.60 40">
+<title>Solweft shelf-strip label (provisional 40 mm strip)</title>
+<rect id="strip" x="0" y="0" width="353.60" height="40" fill="#fbf6ec"/>
+<image id="logo" href="../../../faces/retail__solweft/textile-emblem.png" xlink:href="../../../faces/retail__solweft/textile-emblem.png" x="2.50" y="2.50" width="61.16" height="35.00" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="67.66" y="37.50" font-family="Inter Display" font-weight="800" font-size="48.107" fill="#1d1b1f">SOLWEFT</text>
+<text id="descriptor" x="302.60" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#4a4650">THROW</text>
+</svg>

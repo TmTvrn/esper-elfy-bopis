@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402.51mm" height="40mm" viewBox="0 0 402.51 40">
+<title>Rootkind shelf-strip label (provisional 40 mm strip)</title>
+<rect id="strip" x="0" y="0" width="402.51" height="40" fill="#fbf6ec"/>
+<image id="logo" href="../../../faces/retail__rootkind-kiosk/mark.png" xlink:href="../../../faces/retail__rootkind-kiosk/mark.png" x="2.50" y="8.09" width="120.00" height="23.81" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="126.50" y="37.50" font-family="Inter Display" font-weight="800" font-size="48.107" fill="#1d1b1f">ROOTKIND</text>
+<text id="descriptor" x="379.10" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#4a4650">DIP</text>
+</svg>
