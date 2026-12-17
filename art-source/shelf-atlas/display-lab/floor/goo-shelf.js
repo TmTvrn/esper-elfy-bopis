@@ -69,16 +69,18 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
   logo('goo',.492,2.103,.433,2.981,1.124)
   strip(.509,1.559,.223,3.198,.113,.273,ink)
   strip(.509,1.551,.37,3.236,.067,.02,mint)
-  for(const x of [-.724,.033,.96,1.704]){
+  // Five tanks share the mini lab. Swarmhusk joins from the capsule window.
+  const labTanks=[-.85,-.175,.5,1.175,1.85]
+  for(const x of labTanks){
     tank(x,1.488,.342,.128,.173,teal)
     tank(x,1.416,.342,.206,.045,gold)
     droop(x,1.398,.362,.028,.058,lime)
   }
-  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial'].entries()){
-    const x=[-.724,.033,.96,1.704][i]
+  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial','swarmhusk'].entries()){
+    const x=labTanks[i]
     tank(x,.846,.35,.521,.163,i%2?berry:teal)
     tank(x,.924,.35,.539,.037,i%2?rose:mint)
-    figure(id,x,.943,.349,[.434,.435,.53,.469][i],i===2?-.31:.028)
+    figure(id,x,.943,.349,[.434,.435,.53,.469,.38][i],i===2?-.31:.028)
   }
   strip(0,.687,.328,5.925,.112,.628,ink)
   for(let i=0;i<36;i++)disc(-2.863+.164*i,.687,.651,.073,i%2?grass:lime)

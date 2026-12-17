@@ -41,7 +41,8 @@ function play({put,box,ball,art,label,logo,figure,rotor}){
     box(x,1.323,.785,.567,.603,.134,paper)
     box(x,1.278,.867,.539,.461,.053,i%2?ink:navy)
     box(x,1.06,1.188,.571,.076,.598,pool)
-    figure(i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
+    // The last tray seats the Drowned Bather from the Sky & Water basin.
+    figure(i===5?'drowned_bather_3d':i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
     logo('splash',x,1.555,.911,.417,.115)
     box(x,1.084,1.486,.561,.083,.037,i%2?gold:orange)
   }

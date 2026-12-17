@@ -60,7 +60,7 @@ function odd(api){
       box(v,1.406,.49,.566,.753,.073,c)
       box(v,1.061,.939,.578,.098,.889,c)
       for(const s of [-1,1])box(v+s*.266,1.219,.946,.042,.347,.787,berry)
-      figure(['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
+      figure(i===2&&j===-1?'quillbreach':['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
       logo('odd',v,1.689,.536,.537,.176)
     }
   }

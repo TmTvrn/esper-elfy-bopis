@@ -70,7 +70,7 @@ function softIsland({box,put,solid,logo,figure}) {
         if(side<0 && Math.abs(j)<2){
           if(i===2)continue // The sign occupies this part of the curved shelf.
           if(i===3){
-            figure('orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a)
+            figure(j===0?'four_phases_3d':'orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a,'plush')
             continue
           }
         }

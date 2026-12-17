@@ -64,7 +64,7 @@ test('the three lenses and light trail stay above the Loop number and below the 
 // Windows for the young colony, both paper folds and the spinning
 // pincushion. Sample above the stocks and below the existing wordmarks.
 for(const [display,draw,count,cast,region,limits] of [
-  ['Expedition',expeditionEnd,4,['ranger_gecko'],
+  ['Expedition',expeditionEnd,4,['ranger_gecko','longsight'],
     p=>p.x>.11&&p.x<.481&&p.y>1.34&&p.y<1.672&&p.z>.26,[.088,.493,1.317,1.689,.55]],
   ['Paper Works',paperWorks,7,['cone_tusker','scrivener_3d','spore_abbot_3d','wickerwight','weeping_palm_3d'],
     p=>p.x>1.07&&p.x<2.85&&p.y>2.125&&p.z>.1,[1.053,2.86,2.103,2.71,.65]],

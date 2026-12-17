@@ -85,7 +85,7 @@ function palace({box,put,ball,art,label,logo,figure}){
     box(x,1.681,.832,.512,.578,.051,ink)
     if(i%2){
       box(x,1.963,1.015,.044,.051,.337,gold)
-      figure('keybrat',x,1.384,1.139,.546,i*.091)
+      figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
     }else figure('maw_chest',x,1.349,1.18,.544,-.12*i)
     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
   }

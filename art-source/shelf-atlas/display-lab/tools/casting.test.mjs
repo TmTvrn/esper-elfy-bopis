@@ -42,7 +42,7 @@ test('the name shared by an island and wall leads to the right fixture',()=>{
   }
 })
 
-test('the Split Grins stage matches the cartons below and Yolk stays at First hatch',()=>{
+test('the Split Grins stage matches the cartons below and Yolk hatches at the nursery and First hatch',()=>{
   const figures=[],logos=[]
   const ignore=()=>{}
   cabinetWall.build({
@@ -61,7 +61,7 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
     assert.equal(copies.length,2,id)
     assert.ok(copies.some(f=>f.x===upperBox[i].x && f.y<upperBox[i].y),id)
   }
-  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key),['front23'])
+  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key).sort(),['front23','nursery'])
 })
 
 for(const [id,homes,front,neighbor] of [

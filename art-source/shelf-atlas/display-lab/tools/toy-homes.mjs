@@ -98,7 +98,29 @@ const choices={
   tolling_hollow_small_3d:['organ','The small bell is a component shared by two instrument assemblies.'],
   copycat_marcel_3d:['tricks','The mirror act is built around the mimic.'],
   lady_gloss_3d:['vanity','The Heart mirror keeps Lady Gloss beside her matching reflection.'],
-  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.']
+  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.'],
+  // Shelf homes for nine former window-only figures. Each window previews its toy.
+  drowned_bather_3d:['splash','The last Pond Pals tray seats the bather. The Sky & Water basin previews it.'],
+  el_dorado_hat_3d:['orchestraKits','The El Dorado kit includes the Ring-Moon Hat. The pearl locket case previews it.'],
+  four_phases_3d:['plush','The Moon Buddies plush ring shelves The Four Phases. The starfield game previews it.'],
+  longsight:['expedition','Longsight scouts from the Adventure Club pack, above eye level. The radar game previews it.'],
+  palmseer:['puzzle','A Keepers of the Vault case holds Palmseer. The jewel-pairs window previews the game.'],
+  quillbreach:['odd','Odd Squad shelves the spined sample. The capsule machine shows it in a sample pod.'],
+  sommelier_3d:['bake','Tiny Batch boxes The Decanter beside Dinner Server. Tea for two previews it.'],
+  swarmhusk:['goo','The fifth Gloop Lab tank holds Swarmhusk. The capsule machine shows it in a sample pod.'],
+  yolk:['nursery','Hatchwood sells the Enchanted Egg and shows Yolk above it. First hatch previews the reveal.'],
+  // Declared window guests (see windowGuests): intentional, not sold separately.
+  drain_wyrm_3d:['front30','The giant pipe shows the Drain Wyrm hiding in its drain. The head is one part of the Splashworks drain playset.'],
+  grinning_pyrocumulus_3d:['front16','The ash cloud is the weather inside the Sky & Water storm column. The Sky Science kits are the product.'],
+  rimebellow:['front39','The frosted trumpet mouth is the bell of the Bubble trouble trumpet.'],
+  lurkgrin:['front20','The sun fool of the Cabinet 13 stage pair.'],
+  stitchmirth:['front20','The moon fool of the Cabinet 13 stage pair, opposite Lurkgrin.']
+}
+
+// Window-only on purpose. recheck can report these as guests, not gaps.
+export const windowGuests={
+  drain_wyrm_3d:'set part',grinning_pyrocumulus_3d:'demonstration',rimebellow:'demonstration',
+  lurkgrin:'stage act',stitchmirth:'stage act'
 }
 
 // These associations are deliberate. Department IDs alone conflate
@@ -113,7 +135,8 @@ const related={
   motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
   'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31','front1'],
   front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
-  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
+  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34'],
+  nursery:['front23'],puzzle:['front45'],bake:['front47']
 }
 const special={
   'pipkin_wisp/kiosk':'winner','scoreblaze/kiosk':'winner','voltkin/kiosk':'winner',
@@ -122,7 +145,11 @@ const special={
   'tolling_hollow_small_3d/orchestraKits':'instrument part',
   'busling/island-claw':'track demonstration','garden_sentry/island-hatch':'hatchling',
   'mendmoss/island-drums':'lookout','lustre_wane/island-drums':'gatekeeper',
-  'cerebrax_3d/front35':'undecided window'
+  'cerebrax_3d/front35':'undecided window',
+  // Windows in another department that preview a toy sold on its own shelf.
+  'drowned_bather_3d/front16':'window preview','el_dorado_hat_3d/front8':'accessory preview',
+  'four_phases_3d/front12':'window preview','longsight/front12':'window preview',
+  'quillbreach/front4':'capsule sample','swarmhusk/front4':'capsule sample'
 }
 
 // This pilot log is separate from the proposed assignments. Check the
@@ -210,7 +237,7 @@ export function toyHomes(rows=casting()){
     crossLine:count(review),
     retailOverlap:count(r=>r.secondary.some(s=>s.role==='retail overlap')),
     borrowedWindow:count(r=>r.secondary.some(s=>s.role==='borrowed window'))},
-    differences,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
+    differences,windowGuests,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
 }
 
 function print(report,arg){

@@ -36,7 +36,7 @@ const chefs=[
   ['curdle',teal,mint,.491,-.1],
   ['brittle',plum,peach,.536,-.18],
   ['dinner_server',teal,butter,.534,-.117],
-  ['010-07',red],
+  ['sommelier_3d',red,butter,.5,-.12],
   ['pith',jam,butter,.527,-.18],
   ['must',teal,mint,.527,-.48]
 ]

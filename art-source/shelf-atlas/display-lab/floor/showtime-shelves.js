@@ -39,6 +39,8 @@ export function orchestra(kit){
       box(x+j*.394,.133,.612,.082,.048,.018,c)
     }
     figure(id,x-.159*s,.169,.392,.352,.188*s)
+    // The El Dorado pack includes the Ring-Moon Hat from the locket window.
+    if(id==='el_dorado_3d')figure('el_dorado_hat_3d',x+.33,.169,.45,.15,-.2)
     // A miniature snare and two crossed sticks under a bright cymbal.
     const u=x+.217*s
     post(u,.239,.406,.217,.141,c)

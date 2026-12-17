@@ -76,6 +76,8 @@ export function expeditionEnd(kit){
   box(0,.629,.491,.768,.146,.042,pine)
   label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
   figure('ranger_gecko',-.155,.8,.303,.699,-.045)
+  // Longsight scouts beside Moplurk at the end of the rope bridge.
+  figure('longsight',.3,.8,.33,.3,-.3)
 
   // The enamel compass on the pack's left shoulder. A pair of small
   // binoculars pokes out of the pocket beneath it.
@@ -130,7 +132,8 @@ export function expeditionEnd(kit){
   cord(u-.112,1.467,u-.144,1.507,.355,.017,lagoon)
   cord(u-.144,1.507,u-.151,1.558,.355,.014,lagoon)
   ball(u-.151,1.56,.358,.027,gold)
-  for(const [x,y,k] of [[-.56,.885,-1],[.376,.855,1],[.487,.979,1],[-.504,1.579,-1]]){
+  // The low right cluster moved up to the lamp to leave the bridge end to Longsight.
+  for(const [x,y,k] of [[-.56,.885,-1],[.56,1.06,1],[.487,.979,1],[-.504,1.579,-1]]){
     for(let i=0;i<3;i++){
       const a=k*(.235+i*.523)
       oval(x+.073*sin(a),y+.073*cos(a),.177,.077,.189,.042,[leaf,green,lime][i],-a)
