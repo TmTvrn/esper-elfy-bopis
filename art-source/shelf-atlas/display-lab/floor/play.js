@@ -1,3 +1,4 @@
+import { picnicSong } from './picnic-song.js'
 import { addJawbox } from './jawbox.js'
 import { visitorHelp } from './visitor-help.js'
 import { starPostTraffic } from './shopper-parade.js'
@@ -172,7 +173,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   theater.catch(e=>console.error('Jawbox Theater',e))
   const glide=skyRay(scene)
   const breathe=lunaLine(scene)
-  if(!reduced)moving.push(glide,breathe)
+  const chime=picnicSong({scene,track,bus,player,controls,cameras})
+  if(!reduced)moving.push(glide,breathe,chime)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'))

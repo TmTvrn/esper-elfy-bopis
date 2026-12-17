@@ -7,16 +7,20 @@ const sides=[-1,1],{sin,cos,atan2,hypot}=Math
 
 // Local origin on the bench centreline. The face and all three strings
 // turn together so the pair look at each other across a single sweet.
-function tirri(put,young){
+function tirri(joint,young){
   const size=young?.73:1,dir=young?-1:1
   const paint=young?coral:sun,border=young?shell:honey
   const x=young?.407:-.421,y=young?1.248:1.314,z=.755
   const yaw=dir*.394,roll=young?.255:-.176
-  const obj=(type,u,v,t,w,h,d,c,a=0)=>{
+  const name=young?'child':'parent'
+  const head=joint(name,[x,young?1.109:1.031,.718])
+  const point=(u,v,t)=>{
     const i=(u*cos(roll)-v*sin(roll))*size,j=(u*sin(roll)+v*cos(roll))*size
-    put(type,x+i*cos(yaw)+t*size*sin(yaw),y+j,z-i*sin(yaw)+t*size*cos(yaw),
-      w*size,h*size,d*size,c,0,yaw,roll+a)
+    return [x+i*cos(yaw)+t*size*sin(yaw),y+j,z-i*sin(yaw)+t*size*cos(yaw)]
   }
+  let put=head
+  const obj=(type,u,v,t,w,h,d,c,a=0)=>put(type,...point(u,v,t),
+    w*size,h*size,d*size,c,0,yaw,roll+a)
   const oval=(...p)=>obj('bulb',...p)
   const gem=(...p)=>obj('gem',...p)
   const strip=(u,v,U,V,t,r,d,c)=>obj('box',(u+U)/2,(v+V)/2,t,
@@ -42,13 +46,15 @@ function tirri(put,young){
   gem(-.315*flip,.792,.067,.14,.163,.082,sea)
   gem(-.315*flip,.803,.106,.064,.095,.041,mint)
   const strings=young?[[.053,.639,.435]]:[[-.206,.764,.515],[-.024,.697,.446],[.16,.596,.381]]
-  for(const [u,v,n] of strings){
+  for(const [i,[u,v,n]] of strings.entries()){
     strip(u,.161,u,v,-.03,.042,.027,ink)
     strip(u,.168,u,v,-.012,.023,.021,milk)
+    put=joint(young?'answer':'string'+i,point(u,n,-.007),name)
     gem(u,n,-.007,.144,.223,.102,sea)
     gem(u,n+.016,.021,.091,.137,.086,mint)
     gem(u,n+.016,-.042,.091,.137,.086,mint)
     oval(u-.007,n+.03,.055,.033,.032,.035,white)
+    put=head
     oval(u,v,.067,.071,.072,.047,milk)
   }
 
@@ -78,7 +84,10 @@ function tirri(put,young){
   }
   gem(0,.17,.207,.122,.16,.113,border)
   gem(0,.176,.256,.076,.103,.052,milk)
+}
 
+function seated(put,young){
+  const size=young?.73:1,x=young?.407:-.421
   // A tucked base instead of feet. The small one sits on a booster
   // with the same copper band as the lamp over the booth.
   const seat=young?.719:.513
@@ -105,28 +114,46 @@ function note(put,x,y,z,c,h=.136){
   put('bulb',x+.061,y+h-.01,z,.075,.034,.034,c,0,0,-.473)
 }
 
+function link(put,[x,y,z],[X,Y,Z],d,c){
+  const u=X-x,v=Y-y,t=Z-z
+  put('rod',(x+X)/2,(y+Y)/2,(z+Z)/2,d,hypot(u,v,t),d,c,
+    atan2(t,v),0,atan2(-u,hypot(v,t)))
+}
+
+// The second table carries the same instrument, waiting to be played.
+export function pipes(joint,center,color){
+  for(const [i,h] of [.177,.248,.107].entries()){
+    const x=center+(i-1)*.057
+    const put=joint('pipe'+i,[x,.95,1.61])
+    put('rod',x,.95+h/2,1.61,.039,h,.039,'#ffbb41')
+    put('rod',x,.95+h,1.61,.057,.033,.057,color)
+  }
+}
+
+export function duet(joint){
+  tirri(joint,false)
+  tirri(joint,true)
+  const hand=joint('mallet',[-.725,1.058,1.154])
+  link(hand,[-.79,1.02,1.078],[-.462,1.202,1.554],.036,grape)
+  hand('bulb',-.462,1.202,1.554,.11,.11,.11,sea)
+  hand('bulb',-.452,1.218,1.573,.091,.091,.091,mint)
+  pipes(joint,-.38,'#ff7190')
+}
+
 export function firstChord(put,center){
   const p=(type,x,...args)=>put(type,center+x,...args)
   const bulb=(x,y,z,r,c)=>p('bulb',x,y,z,r,r,r,c)
-  function link([x,y,z],[X,Y,Z],d,c){
-    const u=X-x,v=Y-y,t=Z-z
-    p('rod',(x+X)/2,(y+Y)/2,(z+Z)/2,d,hypot(u,v,t),d,c,
-      atan2(t,v),0,atan2(-u,hypot(v,t)))
-  }
   function arm(start,mid,end,r,c){
     bulb(...start,r*1.23,sea)
-    link(start,mid,r,sea)
+    link(p,start,mid,r,sea)
     bulb(...mid,r,sea)
-    link(mid,end,r*.799,teal)
+    link(p,mid,end,r*.799,teal)
     bulb(...end,r*1.219,c)
   }
-  tirri(p,false)
-  tirri(p,true)
+  seated(p,false)
+  seated(p,true)
   arm([-.608,.915,.714],[-.777,.923,.942],[-.725,1.058,1.154],.129,sun)
-  link([-.79,1.02,1.078],[-.462,1.202,1.554],.036,grape)
   bulb(-.735,1.096,1.202,.083,honey)
-  bulb(-.462,1.202,1.554,.11,sea)
-  bulb(-.452,1.218,1.573,.091,mint)
   arm([-.228,.904,.736],[-.176,.964,1.041],[-.064,1.09,1.084],.115,sun)
   arm([.239,.988,.746],[.144,.989,.972],[.047,1.084,1.084],.091,coral)
   arm([.554,.969,.736],[.583,.954,1.137],[.418,.969,1.512],.091,coral)

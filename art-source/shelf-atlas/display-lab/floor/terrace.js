@@ -1,6 +1,6 @@
 import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
-import { firstChord,tastingPlate } from './picnic-family.js'
+import { firstChord,tastingPlate,pipes } from './picnic-family.js'
 import { STEP } from './levels.js'
 
 export const terraceStop={name:'Chimepuff Picnic',x:-.2,y:STEP,z:5.43,yaw:0,pitch:.044}
@@ -78,11 +78,9 @@ export function terrace(api){
     // A miniature steam organ and a tray on the bench half.
     const organ=x+s*.38
     rod(organ,.877,1.61,.177,.146,.177,leaf)
-    for(const k of [-1,0,1]){
-      const h=k<0?.177:k>0?.107:.248
-      rod(organ+k*.057,.95+h/2,1.61,.039,h,.039,sun)
-      rod(organ+k*.057,.95+h,1.61,.057,.033,.057,c)
-    }
+    // The left booth's pipes, mallet and listening crests move together
+    // in picnic-song.js, including their resting pose for reduced motion.
+    if(s>0)pipes(()=>put,organ,c)
     // Chime bun, napkin and an iced drink on matching oval trays.
     const tray=x-s*.202
     servingTray(tray,.804,1.565)
