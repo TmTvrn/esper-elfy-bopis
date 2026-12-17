@@ -127,7 +127,9 @@ def _script_for_job(script, job):
             if short in open(c).read() or job in open(c).read():
                 return f'(cd {d} && python {os.path.basename(c)})'
         return f'(cd {d} && python finish.py {job})'
-    if base in ('kit.py', 'small.py', 'hang.py', 'fix_marks.py', 'flatbuild.py'):
+    if base == 'kit.py' and '/n7-c/' in s:                 # kit.py is the N7-C library; jobs_n7c.py is the entry point
+        return f'python {d}/jobs_n7c.py {job}'
+    if base in ('small.py', 'hang.py', 'fix_marks.py', 'flatbuild.py'):
         return f'python {s} {job}'
     return ''
 

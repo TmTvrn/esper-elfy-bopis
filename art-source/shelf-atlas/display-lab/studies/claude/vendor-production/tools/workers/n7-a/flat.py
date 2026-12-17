@@ -1,19 +1,20 @@
 """N7-A wrap flats (cans, jar labels): label dieline + unwrapped face + back copy -> derivatives/flats/n7/<job>/.
-usage: flat.py JOB STEM FACE DIA H_PACK FMT "BLURB" [LABEL_H]"""
+usage: [N7_FLOOD=#rrggbb] flat.py JOB STEM FACE DIA H_PACK FMT "BLURB" [LABEL_H]   (atlas.json records the exact command)"""
 import csv, io, json, os, re, subprocess, sys, hashlib
 import numpy as np
 from PIL import Image
 import cairosvg
 
-SCR = os.environ['VP_SCRATCH']   # session scratch: venv, queue copy, temp files
-PY = SCR + '/vp/bin/python'
+SCR = os.environ.get('VP_SCRATCH') or os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')), '_scratch')   # temp files (untracked)
+PY = sys.executable
+os.makedirs(os.path.join(SCR, 'n7a-tmp'), exist_ok=True)
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 9))
 VPR = 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 VP = f'{REPO}/{VPR}'
 FACES = f'{VP}/derivatives/faces'
 OUT = f'{VP}/derivatives/flats/n7'
 COMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
-Q = {t['id']: t for t in json.load(open(os.environ.get('VP_QUEUE', SCR + '/queue.json')))['tasks']}
+Q = {t['id']: t for t in json.load(open(os.environ.get('VP_QUEUE', REPO + '/coordination/vendor/queue/queue.json')))['tasks']}
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 
@@ -99,7 +100,8 @@ def build(job, stem, face, dia, hpack, fmt, blurb, theta=None, label_h=None):
                      {'path': m, 'branch': 'codex/vendor-production', 'commit': COMMIT, 'sha256': fj['master_sha256']}]
     aj['tool']['argv'] = [f'{jrel}/{stem}-dieline.json', '--art', f'{jrel}/{stem}.svg (art layer, 6 px/mm)', '-o', f'{jrel}/{aname}.png', '--max', '1024', '--status', 'ready']
     aj['output']['path'] = f'{jrel}/{aname}.png'
-    aj['regenerate'] = f'python {VPR}/tools/workers/n7-a/flat.py (see dimensions.md)'
+    import shlex
+    aj['regenerate'] = (f"N7_FLOOD='{os.environ['N7_FLOOD']}' " if os.environ.get('N7_FLOOD') else '') + (f'python {VPR}/tools/workers/n7-a/flat.py {job} {stem} {face} {dia:g} {hpack:g} {fmt} ' + shlex.quote(blurb) + f' {hl:g}')
     json.dump(aj, open(f'{out}/{aname}.json', 'w'), indent=1)
     for jf in (f'{out}/{stem}-dieline.json', f'{out}/{stem}.json'):
         s = open(jf).read()

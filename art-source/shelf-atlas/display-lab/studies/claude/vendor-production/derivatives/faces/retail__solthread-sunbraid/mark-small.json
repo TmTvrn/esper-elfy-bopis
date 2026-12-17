@@ -27,5 +27,6 @@
   },
   "status": "ready",
   "worker": "N7-B",
-  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/small.py",
+  "regenerate": "(cd art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B && python small.py retail/solthread-sunbraid 0.75)"
 }

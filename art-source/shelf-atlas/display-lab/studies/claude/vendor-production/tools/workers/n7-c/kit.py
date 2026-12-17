@@ -5,7 +5,7 @@ Paths resolve from the environment (no scratch paths are written into outputs):
   VP_MASTERS  checkout of codex/vendor-production @ 3fc7db0 holding the masters (default: repo root)
   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
   VP_SCRATCH  intermediates (default: <vendor-production>/_scratch, untracked)
-Usage: python kit.py <job> [<job> ...]   (job configs live in jobs_n7c.py beside this file)
+Usage: python jobs_n7c.py <job> [<job> ...]   (kit.py is the library; job configs and the entry point are in jobs_n7c.py)
 """
 import os, re, io, json, glob, math, hashlib, subprocess, shutil, sys
 import numpy as np, cv2

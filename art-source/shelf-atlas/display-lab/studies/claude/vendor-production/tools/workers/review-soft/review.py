@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageEnhance
 
-REPO = Path('/home/user/esper-elfy-bopis')
+REPO = Path(__file__).resolve().parents[9]
 VP = REPO / 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP / 'derivatives/faces'; HANG = VP / 'derivatives/flats/hang'
 OUT = VP / 'derivatives/review/soft-charms-apparel'; OUT.mkdir(parents=True, exist_ok=True)

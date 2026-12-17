@@ -20,5 +20,6 @@ if bgcol:
 S.alpha_composite(mk, ((W - mw)//2, 12)); S.alpha_composite(ti, ((W - ti.width)//2, 12 + mh + gap))
 S.save(j.dir/'mark-small.png', optimize=True)
 j.rec(j.dir/'mark-small.png', method='compact one-facing lockup: mark.png above the outlined lettering (type-outlined.svg rendered at 900 px wide), stacked and trimmed, for legibility at a single 96 px shelf facing' + (f'; on a {bgcol} rounded backing (the pack colour) for contrast' if bgcol else ''),
-      sources=[str((j.dir/'mark.png').relative_to(REPO)), str((j.dir/'type-outlined.svg').relative_to(REPO))])
+      sources=[str((j.dir/'mark.png').relative_to(REPO)), str((j.dir/'type-outlined.svg').relative_to(REPO))],
+      tool=TOOLREL + 'small.py', regenerate=f"(cd {TOOLREL.rstrip('/')} && python small.py {jid} {markfrac:g}" + (f" '{bgcol}'" if bgcol else '') + ')')
 print(S.size)

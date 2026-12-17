@@ -141,5 +141,6 @@
   ],
   "made": "2026-12-17T22:57:59Z"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py (see dimensions.md)"
+ "regenerate": "N7_FLOOD='#1d1c1f' N7_D=30 python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/pouch.py retail/licoria-kiosk flat face 130 200 pouch 'Pull the ribbon from the teardrop window and follow the coil. One long chew, curled up inside.'",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
 }
