@@ -335,15 +335,15 @@ function pillow({rack,hero,box,bead,disk,ball,logo,figure}){
   }
   crest(logo,'cozy',.78,3.692,-.335,.046,2.421,.817)
   // A pair from the Oddle nursery play lookout and gatekeeper. The
-  // piped cushions sit on the battlement and just inside the arch.
-  for(const [x,b,z,c] of [[.526,2.454,.147,pink],[.427,h,.387,mint]]){
+  // piped cushions sit on the battlement and outside the zippered gate.
+  for(const [x,b,z,c] of [[.526,2.454,.147,pink],[.401,h,.737,mint]]){
     box(x,b+.022,z,.496,.054,.421,berry,0,-.27)
     bead(x,b+.064,z,.658,.131,.544,c,0,-.27)
     bead(x,b+.063,z,.669,.026,.555,paper,0,-.27)
     for(const k of [-1,1])ball(x+k*.266-.047,b+.064,z+k*.074+.172,.072,gold)
   }
   figure('mendmoss',.526,2.574,.147,.558,-.077)
-  figure('lustre_wane',.419,h+.119,.403,.578,.416)
+  figure('lustre_wane',.392,h+.119,.793,.445,.238)
   // From a flat pad to a folded corner to a freestanding cushion arch.
   // Leave a gap in front of the gatekeeper, including its tiny moon.
   function cushion(x,y,w,angle,color){

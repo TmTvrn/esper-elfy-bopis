@@ -14,8 +14,8 @@ function build({box,put,ball,logo,figure,label,art}){
   const oval=(x,y,z,w,h,d,c,a=0)=>put('bead',x,y,z,w,h,d,c,0,0,a)
   const disc=(x,y,z,d,c)=>put('rod',x,y,z,d,.035,d,c,PI/2)
   const log=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
-  function limb(x,y,u,v,z,w,c){
-    put('rod',(x+u)/2,(y+v)/2,z,w,Math.hypot(u-x,v-y)+.026,w,c,0,0,Math.atan2(x-u,v-y))
+  function limb(x,y,u,v,z,w,c,depth=w){
+    put('rod',(x+u)/2,(y+v)/2,z,w,Math.hypot(u-x,v-y)+.026,depth,c,0,0,Math.atan2(x-u,v-y))
   }
   function foliage(x,y,z,w,a,c){
     oval(x,y,z,w*.484,w,w*.235,c,a)
@@ -89,17 +89,19 @@ function build({box,put,ball,logo,figure,label,art}){
     const x=(i-5.5)*.496,h=1.076+.256*sin(i*1.713)
     oval(x,2.39,.257,.994,h*1.896,.179,i%2?fir:mint,-x*.2)
   }
-  function root(points,z,w){
+  // Compress the two trunks against the painted sky in low relief.
+  // The prominent knees stay broad without swallowing the two large toys.
+  function root(points,z,w,depth=1){
     points.forEach(([x,y],i)=>{
       if(!i)return
       const [u,v]=points[i-1],d=w*(1-.126*i)
-      limb(u,v,x,y,z,d,i%2?oak:bark)
-      oval(x,y,z,d,d,d,oak)
-      limb(u+.034,v,x+.034,y,z+d*.452,.066,cork)
+      limb(u,v,x,y,z,d,i%2?oak:bark,d*depth)
+      oval(x,y,z,d,d,d*depth,oak)
+      limb(u+.034,v,x+.034,y,z+d*.452*depth,.066,cork)
     })
   }
-  root([[-1.46,1.968],[-2.674,2.523],[-2.835,3.727],[-2.448,4.534],[-2.623,5.656],[-1.57,6.467]],.537,.724)
-  root([[.453,1.951],[1.819,2.318],[2.735,3.451],[2.692,4.72],[2.201,5.446],[2.592,6.333]],.546,.727)
+  root([[-1.46,1.968],[-2.674,2.523],[-2.835,3.727],[-2.448,4.534],[-2.623,5.656],[-1.57,6.467]],.334,.724,.56)
+  root([[.453,1.951],[1.819,2.318],[2.735,3.451],[2.692,4.72],[2.201,5.446],[2.592,6.333]],.287,.727,.42)
   root([[-2.745,3.374],[-1.457,2.845],[-.866,2.408],[.304,2.249]],.547,.412)
   root([[2.724,4.424],[1.793,3.612],[.451,3.557]],.494,.326)
   root([[-2.48,4.57],[-1.642,5.108],[.274,5.413],[1.105,5.824],[2.211,5.457]],.554,.426)
@@ -183,16 +185,17 @@ function build({box,put,ball,logo,figure,label,art}){
   figure('petal_piper',x,y+.039,1.189,.907,-.326)
   terrace(1.401,3.824,1.181,.959)
   figure('peony',1.401,3.841,.982,1.373,-.293)
-  figure('amber_spile',-2.387,1.906,.857,1.209,.209)
-  figure('mountain_pell',1.799,1.905,.903,1.39,facing.mountain_pell)
+  figure('amber_spile',-2.534,1.906,1.074,1.107,.209)
+  figure('mountain_pell',1.769,1.905,.925,1.219,-.146)
   figure('resin',-.847,1.905,1.029,.613,.336)
   figure('puffclock',2.648,2.267,.994,.828,facing.puffclock)
   log(2.648,2.075,.882,.448,.351,.432,oak)
   log(2.648,2.254,.882,.491,.033,.46,leaf)
-  for(const [i,u] of [-2.955,-1.752,-1.43,-.369,.038,.438,.79,1.064,2.613].entries()){
-    oval(u,2.031,1.061,.41,.256,.29,i%2?leaf:fir)
-    foliage(u,2.203,1.114,.431,i%2?.48:-.47,pine)
-    if(i%3!==1)blossom(u+.033,2.177,1.195,.218)
+  for(const [i,u] of [-2.955,-1.752,-1.43,-.369,.006,.312,.608,.884,2.613].entries()){
+    const v=i===0?.594:1.061
+    oval(u,2.031,v,.41,.256,.29,i%2?leaf:fir)
+    foliage(u,2.203,v+.053,.431,i%2?.48:-.47,pine)
+    if(i%3!==1)blossom(u+.033,2.177,v+.134,.218)
   }
 }
 

@@ -122,7 +122,13 @@ export function rampart(kit){
   for(const k of sides)for(let i=0;i<5;i++){
     box(k*(.493+.146*i),.981,.593,.091,.09,.086,stone)
   }
-  figure('bastion_wall_3d',.03,.972,.247,.813,1.013)
+  // A raised keep in the sunset. Fit the back of the stone jaw in front
+  // of the sky and the whole base between the parapet and the painted wall.
+  box(0,1.002,.342,.553,.059,.561,iron)
+  box(0,1.055,.342,.514,.047,.534,slate)
+  box(0,1.091,.342,.539,.024,.554,brass)
+  for(const k of [-1,0,1])jewel(k*.161,1.028,.626,.047,.071,gold)
+  figure('bastion_wall_3d',.012,1.104,.338,.574,1.187)
   for(const [id,x,y,z,size,yaw] of [
     ['ser_aurelian_3d',-.676,.973,.394,.596,-.18],
     ['pledge_link',.792,.973,.391,.377,-.23],

@@ -47,7 +47,8 @@ function geode(api) {
   box(0,2.327,.041,11.243,4.624,.074,'#26143e')
   const cx=-3.536
   box(cx,1.397,.22,3.91,2.79,.439,midnight)
-  oval(cx,2.502,.423,3.84,3.732,.806,midnight)
+  // Leave clear air behind the low sweep of the crawler’s rear facets.
+  oval(cx,2.502,.322,3.84,3.732,.342,midnight)
   for(let j=0;j<3;j++) row(cx,.136+.575*j,.894,2.73,.472,j===0?[2,4,3,2,3]:[1,1,1,1,1])
   box(cx,1.851,.713,2.786,.242,1.396,ink)
   box(cx,1.979,.713,2.808,.052,1.408,amethyst)

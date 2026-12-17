@@ -24,7 +24,10 @@ function palace({box,put,ball,art,label,logo,figure}){
   }
   const magic=-3.056,door=.015,safe=3.071
   for(const [x,w,h,tint,trim] of [[magic,3.36,3.47,garnet,red],[door,2.752,4.22,blue,lagoon],[safe,3.336,4.62,wine,garnet]]){
-    box(x,h/2,.16,w,h,.26,tint)
+    // The lid pivots almost the full depth of the vault counter. Recess
+    // its lining and the fan of rays while keeping the other cases deep.
+    if(x===safe)box(x,h/2,.061,w,h,.086,tint)
+    else box(x,h/2,.16,w,h,.26,tint)
     for(const side of [-1,1]){
       const u=x+side*(w/2-.056)
       box(u,h/2,.374,.116,h,.29,trim)
@@ -95,11 +98,11 @@ function palace({box,put,ball,art,label,logo,figure}){
   // across the counter and along the edge of the open presentation case.
   for(let j=-6;j<=6;j++){
     const a=j*.215
-    box(safe+1.05*sin(a),2.864+1.05*cos(a),.336,.135,1.119,.049,j%2?rim:red,0,0,-a)
+    box(safe+1.05*sin(a),2.864+1.05*cos(a),.139,.135,1.119,.049,j%2?rim:red,0,0,-a)
   }
-  figure('maw_chest',safe,2.166,.862,1.795,-.123)
+  figure('maw_chest',safe,2.166,.862,1.795,-.023)
   for(let i=0;i<10;i++){
-    const k=i<5?-1:1,x=safe+k*(.863+.154*(i%5))
+    const k=i<5?-1:1,x=safe+k*(1.039+.12*(i%5))
     for(let j=0;j<1+(i*3)%5;j++)put('rod',x,2.19+j*.065,1.253-.143*(i%3),.229,.064,.229,j%2?rim:gold)
     if(i%2)gem(x,2.332,1.47,.205,.288,k>0?aqua:red)
   }
