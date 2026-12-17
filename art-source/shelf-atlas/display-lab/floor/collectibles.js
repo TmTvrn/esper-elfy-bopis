@@ -3,11 +3,12 @@ import { liftDeck } from './rotors.js'
 import { loopPose } from './clockwork.js'
 import { Mesh, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
 import { sheets } from './brand-sheets.js'
 
-export async function addCollectibles(scene,accents,track,paint,moving,inspection){
+export async function addCollectibles(scene,accents,track,paint,moving,inspection,originalCast=false){
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -49,10 +50,13 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
+      // Keep the baked source intact for direct comparison. Shelf and
+      // hand inspection must register the same geometry under Gallery 14.
+      const geometry=castGeometry(toy,originalCast)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
       for(const p of placements)if(p.motion){
-        const mesh=new Mesh(toy.geometry,glass?clear:painted)
+        const mesh=new Mesh(geometry,glass?clear:painted)
         mesh.scale.setScalar(p.size)
         mesh.name=model
         if(p.motion.lift&&!glass)liftDeck(mesh)
@@ -63,7 +67,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
       }
       if(!baked){
-        const g=toy.geometry.toNonIndexed()
+        const g=geometry.toNonIndexed()
         g.computeVertexNormals()
         batch(model,g,vinyl,items)
         continue
@@ -72,7 +76,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       // can disappear at distance without losing the silhouette of the display.
       for(const small of [false,true]){
         const group=items.filter(p=>(p.size<.8)===small)
-        if(group.length)byDisplay(toy.name,toy.geometry,glass?clear:painted,group,null,small?16:Infinity)
+        if(group.length)byDisplay(toy.name,geometry,glass?clear:painted,group,null,small?16:Infinity)
       }
     }
     paint?.()

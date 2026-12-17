@@ -17,6 +17,7 @@ const {createAim}=await import('../floor/figure-aim.js')
 const {buildFloor}=await import(new URL('plan.js',floor))
 const {tour}=await import(new URL('tour.js',floor))
 const {packs}=await import(new URL('cast-packs.js',floor))
+const {castGeometry}=await import(new URL('drippet.js',floor))
 const {shardling}=await import(new URL('shardling.js',floor))
 hook.deregister()
 
@@ -144,7 +145,7 @@ test('packed geometry, registered against the live store layout',async t=>{
   for(const pack of packs){
     const b=await readFile(new URL('scenery/'+pack+'.glb',root))
     const {scene}=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
-    for(const mesh of scene.children)if(mesh.userData.baked)add(mesh.userData.model,mesh.geometry,mesh.name)
+    for(const mesh of scene.children)if(mesh.userData.baked)add(mesh.userData.model,castGeometry(mesh),mesh.name)
   }
   assert.ok(models.size>390)
   // For every deployed design, at least one walk-in link must give
