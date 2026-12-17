@@ -26,6 +26,15 @@ const aliases = table(refs + 'aliases.tsv')
 const notes = read('docs/bopis-brand-notes.md').split('\n').filter(s => s.startsWith('| ['))
 const reject = new Set([refs + 'sunpogo/sunpogo-logo.png'])
 const stages = ['queued', 'claimed', 'master', 'processed', 'placed', 'hold']
+// The print desk verifies reported layers against their original masters.
+// A partial cutout can help a designer without advancing the whole job.
+const faces = new Map(table(resolve(here,'../faces/index.tsv')).map(({job,status,size,files,note})=>{
+  const outputs=files.split(',')
+  assert(outputs.every(name=>/^[a-z0-9-]+\.(png|jpg|svg)$/.test(name)),job)
+  const path='art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/'+job.replace('/','__')+'/'
+  assert(outputs.every(file=>existsSync(resolve(root,path+file))),'Refresh print desk for '+job)
+  return [job,{path,status,size,outputs,note}]
+}))
 const updates = new Map()
 for (const {job,stage,evidence,note} of table(resolve(here, 'progress.tsv'))) {
   assert(stages.includes(stage) && evidence && !updates.has(job), 'Check progress row ' + job)
@@ -137,16 +146,17 @@ const tasks = promptFiles.map(file => {
   const hero=owner==='Astra' && astraPair(id)
   const masters=[hero,...neonFiles,companion(id)].filter(Boolean)
   const approved=masters.some(m=>m.studio==='Astra'||/^approved(?:_with_\w+)?$/i.test(m.qa))
-  const stage=masters.length ? (approved?'master':'hold') : 'queued'
+  const face=masters.length?faces.get(id):undefined
+  const stage=masters.length ? (approved?(face?.status==='ready'?'processed':'master'):'hold') : 'queued'
   return {id,owner,processor:'Claude',board,title:linked[0]?.name || extra[id][1],
     cards:linked.map(c=>c.id), prompt, inputs, ...(conditions[id] ? {condition:conditions[id]} : {}),
-    ...(masters.length ? {masters} : {}), ...(updates.get(id) || {stage})}
+    ...(masters.length ? {masters} : {}), ...(face ? {face} : {}), ...(updates.get(id) || {stage})}
 })
 for(const draft of delivered.keys()) {
   if (!tasks.some(t=>t.prompt===draft)) console.warn('No queue job for Neon draft',draft)
 }
 const jobIds=new Set(tasks.map(t=>t.id))
-for(const id of [...priorities.keys(),...owners.keys(),...updates.keys(),...cards.map(c=>c.job)]) assert(jobIds.has(id),'Unknown job '+id)
+for(const id of [...priorities.keys(),...owners.keys(),...updates.keys(),...faces.keys(),...cards.map(c=>c.job)]) assert(jobIds.has(id),'Unknown job '+id)
 const ordered=studios.flatMap(studio=>{
   const rank=task=>studio.first.includes(task.id)?studio.first.indexOf(task.id):studio.first.length+boards.findIndex(b=>b.id===task.board)
   return tasks.filter(t=>t.owner===studio.id).sort((a,b)=>rank(a)-rank(b)).map((t,i)=>({...t,position:i+1}))

@@ -40,3 +40,7 @@ On rebuild, the queue reads local `studies/neon/vendor-art/**/*_meta.json` recor
 1. Add the new inputs and hashes to [sources.tsv](../../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sources.tsv), update the original viewer and brand notes, then associate each new card with a draft in the board data. Preserve existing group names and draft paths for stable IDs. Keep source files under their owning studio.
 2. In [build.mjs](build.mjs), route any new board to a studio. Assign a board and title in `extra` for standalone drafts. Mark any rejected sources in `reject`. Keep one reference file per line in each draft’s References section, in input order.
 3. Run `node coordination/vendor/queue/build.mjs` from the repository root after any update. It refreshes the JSON and the offline snapshot inside the HTML. Include those files with the changed inputs or progress row. The generator reads metadata and leaves the artwork alone.
+
+## Individual product faces
+
+Filter **All artwork** by layer availability. Click a proof to compare it to the master, then open Face, Mark, Editable type or Outlines. **Production notes** flags lettering fixes or crop limitations. A partial cutout stays visible even when the master is awaiting work. [Refresh and verify the layers](../faces/README.md) after receiving a print delivery.
