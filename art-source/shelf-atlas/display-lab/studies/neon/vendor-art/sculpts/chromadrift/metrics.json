@@ -1,0 +1,742 @@
+{
+  "asset": "chromadrift",
+  "display_name": "Chromadrift",
+  "gallery_source": 46,
+  "collection": "Skycity",
+  "source_scenery": "scenery/collectibles.glb",
+  "model": "chromadrift",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "chromadrift",
+  "expected_assemblies": 1,
+  "triangles": 1940,
+  "raw_gltf_vertices": 4878,
+  "welded_1e5_vertices": 1066,
+  "welded_1e5_connected_shells": 48,
+  "materials": 1,
+  "material_names": [
+    "M_Chromadrift"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "chromadrift",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.378564,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.378564,
+    0.5,
+    0.778761
+  ],
+  "dimensions_blender_xyz": [
+    0.757129,
+    1.0,
+    0.778761
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1066,
+    "welded_shells": 48,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 514116,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chromadrift/chromadrift.glb",
+      "  1940 triangles, 4878 positions, 4878 normals, 4878 UV0",
+      "  Mesh-local XYZ [-0.378564, 0, -0.5] to [0.378564, 0.778761, 0.5], size [0.757129, 0.778761, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_collectibles_glb": {
+    "original_packed_triangles": 1110,
+    "new_triangles": 1940,
+    "original_dims_blender_xyz_sideways": [
+      1.0,
+      0.734692,
+      0.774973
+    ],
+    "new_dims_blender_xyz_facing_neg_y": [
+      0.757129,
+      1.0,
+      0.778761
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "upper_cranium",
+      "role": "prismatic",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.036161,
+      "rect": [
+        0.01,
+        0.72,
+        0.48,
+        0.99
+      ]
+    },
+    {
+      "name": "brow_ridge",
+      "role": "prismatic",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.006398,
+      "rect": [
+        0.69,
+        0.345,
+        0.825,
+        0.45
+      ]
+    },
+    {
+      "name": "lower_jaw",
+      "role": "prismatic",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.019821,
+      "rect": [
+        0.5,
+        0.72,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "keel_pad",
+      "role": "obsidian",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.002164,
+      "rect": [
+        0.285,
+        0.015,
+        0.405,
+        0.105
+      ]
+    },
+    {
+      "name": "chin_barb",
+      "role": "prismatic",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0017635,
+      "rect": [
+        0.69,
+        0.23,
+        0.825,
+        0.335
+      ]
+    },
+    {
+      "name": "mouth_core",
+      "role": "obsidian",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0088694,
+      "rect": [
+        0.01,
+        0.015,
+        0.145,
+        0.21
+      ]
+    },
+    {
+      "name": "tooth_up_L_0",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 7.21e-05,
+      "rect": [
+        0.417,
+        0.1633,
+        0.4951,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_1",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.8e-05,
+      "rect": [
+        0.4991,
+        0.1633,
+        0.5773,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_2",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.39e-05,
+      "rect": [
+        0.5813,
+        0.1633,
+        0.6594,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_3",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.97e-05,
+      "rect": [
+        0.6634,
+        0.1633,
+        0.7416,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_4",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.55e-05,
+      "rect": [
+        0.7456,
+        0.1633,
+        0.8237,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_5",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.13e-05,
+      "rect": [
+        0.8277,
+        0.1633,
+        0.9059,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_up_L_6",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 4.71e-05,
+      "rect": [
+        0.9099,
+        0.1633,
+        0.988,
+        0.208
+      ]
+    },
+    {
+      "name": "tooth_lo_L_0",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.51e-05,
+      "rect": [
+        0.417,
+        0.1145,
+        0.4951,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_1",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.14e-05,
+      "rect": [
+        0.4991,
+        0.1145,
+        0.5773,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_2",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.77e-05,
+      "rect": [
+        0.5813,
+        0.1145,
+        0.6594,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_3",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.39e-05,
+      "rect": [
+        0.6634,
+        0.1145,
+        0.7416,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_4",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.02e-05,
+      "rect": [
+        0.7456,
+        0.1145,
+        0.8237,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_5",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 4.64e-05,
+      "rect": [
+        0.8277,
+        0.1145,
+        0.9059,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_lo_L_6",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 3.92e-05,
+      "rect": [
+        0.9099,
+        0.1145,
+        0.988,
+        0.1593
+      ]
+    },
+    {
+      "name": "tooth_up_R_0",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 7.21e-05,
+      "rect": [
+        0.417,
+        0.0658,
+        0.4951,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_1",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.8e-05,
+      "rect": [
+        0.4991,
+        0.0658,
+        0.5773,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_2",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.39e-05,
+      "rect": [
+        0.5813,
+        0.0658,
+        0.6594,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_3",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.97e-05,
+      "rect": [
+        0.6634,
+        0.0658,
+        0.7416,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_4",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.55e-05,
+      "rect": [
+        0.7456,
+        0.0658,
+        0.8237,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_5",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.13e-05,
+      "rect": [
+        0.8277,
+        0.0658,
+        0.9059,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_up_R_6",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 4.71e-05,
+      "rect": [
+        0.9099,
+        0.0658,
+        0.988,
+        0.1105
+      ]
+    },
+    {
+      "name": "tooth_lo_R_0",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.51e-05,
+      "rect": [
+        0.417,
+        0.017,
+        0.4951,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_1",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.14e-05,
+      "rect": [
+        0.4991,
+        0.017,
+        0.5773,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_2",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.77e-05,
+      "rect": [
+        0.5813,
+        0.017,
+        0.6594,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_3",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.39e-05,
+      "rect": [
+        0.6634,
+        0.017,
+        0.7416,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_4",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 5.02e-05,
+      "rect": [
+        0.7456,
+        0.017,
+        0.8237,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_5",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 4.64e-05,
+      "rect": [
+        0.8277,
+        0.017,
+        0.9059,
+        0.0617
+      ]
+    },
+    {
+      "name": "tooth_lo_R_6",
+      "role": "tooth",
+      "verts": 5,
+      "tris": 6,
+      "vol": 3.92e-05,
+      "rect": [
+        0.9099,
+        0.017,
+        0.988,
+        0.0617
+      ]
+    },
+    {
+      "name": "vbezel_L",
+      "role": "obsidian",
+      "verts": 60,
+      "tris": 116,
+      "vol": 0.0035763,
+      "rect": [
+        0.555,
+        0.345,
+        0.68,
+        0.45
+      ]
+    },
+    {
+      "name": "visor_L",
+      "role": "visor",
+      "verts": 84,
+      "tris": 164,
+      "vol": 0.0014623,
+      "rect": [
+        0.01,
+        0.23,
+        0.2,
+        0.45
+      ]
+    },
+    {
+      "name": "armor_rib_L",
+      "role": "prismatic",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0013402,
+      "rect": [
+        0.155,
+        0.115,
+        0.275,
+        0.21
+      ]
+    },
+    {
+      "name": "vbezel_R",
+      "role": "obsidian",
+      "verts": 60,
+      "tris": 116,
+      "vol": 0.0035763,
+      "rect": [
+        0.555,
+        0.23,
+        0.68,
+        0.335
+      ]
+    },
+    {
+      "name": "visor_R",
+      "role": "visor",
+      "verts": 84,
+      "tris": 164,
+      "vol": 0.0014623,
+      "rect": [
+        0.21,
+        0.23,
+        0.4,
+        0.45
+      ]
+    },
+    {
+      "name": "armor_rib_R",
+      "role": "prismatic",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0013402,
+      "rect": [
+        0.155,
+        0.015,
+        0.275,
+        0.105
+      ]
+    },
+    {
+      "name": "vbezel_center",
+      "role": "obsidian",
+      "verts": 60,
+      "tris": 116,
+      "vol": 0.0018115,
+      "rect": [
+        0.41,
+        0.23,
+        0.545,
+        0.335
+      ]
+    },
+    {
+      "name": "visor_center",
+      "role": "visor",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0007496,
+      "rect": [
+        0.41,
+        0.345,
+        0.545,
+        0.45
+      ]
+    },
+    {
+      "name": "dorsal_fin",
+      "role": "prismatic",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0075384,
+      "rect": [
+        0.01,
+        0.47,
+        0.32,
+        0.7
+      ]
+    },
+    {
+      "name": "dorsal_spine",
+      "role": "prismatic",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0029062,
+      "rect": [
+        0.285,
+        0.115,
+        0.405,
+        0.21
+      ]
+    },
+    {
+      "name": "cheek_fin_L",
+      "role": "prismatic",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.006813,
+      "rect": [
+        0.34,
+        0.47,
+        0.655,
+        0.7
+      ]
+    },
+    {
+      "name": "cheek_fin_R",
+      "role": "prismatic",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0066557,
+      "rect": [
+        0.675,
+        0.47,
+        0.99,
+        0.7
+      ]
+    },
+    {
+      "name": "thruster_rim",
+      "role": "obsidian",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0032223,
+      "rect": [
+        0.835,
+        0.345,
+        0.99,
+        0.45
+      ]
+    },
+    {
+      "name": "thruster_core",
+      "role": "cyan_glow",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0008012,
+      "rect": [
+        0.835,
+        0.23,
+        0.99,
+        0.335
+      ]
+    }
+  ]
+}
