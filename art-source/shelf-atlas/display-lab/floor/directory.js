@@ -3,6 +3,7 @@
 import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
 import { staffStops as crewStops } from './staff.js'
 import { holdingStop } from './holding.js'
+import { shaft } from './lift-shaft.js'
 import { guestStop } from './guest.js'
 import { till } from './checkout.js'
 import { snackStop } from './snacks.js'
@@ -26,7 +27,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Explore visitors can take the Lantern Lift at the front of the atrium. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
   canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -224,6 +225,10 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     }
     wheel(i)
     for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
+    if(!order&&!pickup){
+      box(X(shaft.x)-8,Y(shaft.z)-8,36,16,5,'#542783')
+      text('LIFT',X(shaft.x)+10,Y(shaft.z),11,paper)
+    }
     for (const p of stations) if (p.level === i) demo(X(p.x),Y(p.z),p.r*unit)
   }
 

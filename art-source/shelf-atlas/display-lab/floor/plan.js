@@ -1,3 +1,4 @@
+import { liftWalls, mouth } from './lift-shaft.js'
 import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
 export { exhibits }
@@ -134,9 +135,12 @@ export function buildFloor() {
     solid('Ramp side', x-0.06,x+0.06,6,26,y,y+STEP+1.12)
   }
   rail(0,7.5,26,10.8,26)
-  rail(1,-10.8,6,10.8,6)
+  liftWalls(solid,STEP)
+  for(const level of [1,2]){
+    rail(level,level===1?-10.8:-7.5,6,mouth.left-.1,6)
+    rail(level,mouth.right+.1,6,10.8,6)
+  }
   rail(1,-7.5,26,7.5,26)
-  rail(2,-7.5,6,10.8,6)
   rail(2,-10.8,26,10.8,26)
   for (const x of [10.8,-10.8]) for (const level of [1,2]) rail(level,x,6,x,26)
   for (const [level, floor] of anchors.entries()) {

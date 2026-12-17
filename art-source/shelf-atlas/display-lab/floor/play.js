@@ -1,12 +1,15 @@
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
+import { addLanternCar } from './lantern-car.js'
+import { liftRide, inCar } from './lift.js'
+import { shaft } from './lift-shaft.js'
 import { addPrivacy } from './privacy.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, walks, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
-import { stage, stops } from './site.js'
+import { stage, stops, sitePlaces, visitRooms } from './site.js'
 import { musicBox } from './music.js'
 import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
@@ -36,8 +39,7 @@ const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
 const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
 const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
-const rooms={holding:'Pickup room',snacks:'Snack Express',checkout:'Owl Post Checkout',guest:'Family Restroom',shuttle:'Luna Line',terrace:'Lily Pad Picnic'}
-const visitRoom=Object.hasOwn(rooms,query.get('visit')) ? query.get('visit') : null
+const visitRoom=Object.hasOwn(visitRooms,query.get('visit')) ? query.get('visit') : null
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
@@ -81,8 +83,10 @@ if(destination){
 if(visitRoom) {
   byId('start').classList.add('visitor')
   document.querySelector('.hero b').textContent='✦   STORE TOUR'
-  byId('headline').textContent=rooms[visitRoom]
-  byId('brief').textContent='Choose Explore store to start here. Press Q for checkout, X for snacks or U for the pickup room.'
+  byId('headline').textContent=visitRooms[visitRoom].name
+  byId('brief').textContent=visitRoom==='lanternLift'
+    ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
+    : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
 }
 const trial=document.createElement('button')
 trial.id='pickup-start'
@@ -105,7 +109,7 @@ function menuView(scene, renderer) {
   cover.position.set(0,1.98,5.6)
   cover.lookAt(0,5.88,20)
   if(visitRoom){
-    const {from,to}=views[visitRoom]
+    const {from,to}=views[visitRoom==='lanternLift'?'balconyLift':visitRoom]
     cover.position.set(...from)
     cover.lookAt(...to)
   }
@@ -133,6 +137,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)
+  const lantern=addLanternCar(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
@@ -170,11 +175,12 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  O Lift  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
   let exploring=false, current=0, spot='', time=0, lastX=Infinity, lastY=Infinity, lastZ=Infinity
+  const ride=liftRide(player,reduced)
   const coach=makeEyeCamera()
   let ticket
   function leaveTrain() {
@@ -194,7 +200,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     browse.lastChild.textContent='One lap around the atrium　·　F Return to the floor'
     bus.emit('sound','arrival')
   }
-  loop.add({ frame(_,dt) {
+  loop.add({ fixedUpdate(dt){
+    if(ride.target===undefined)return
+    ride.fixedUpdate(dt)
+    if(ride.target===undefined)bus.emit('sound','arrival')
+  }, frame(alpha,dt) {
     if (cameras.active===cameras.overview) { music.frame(time,0); return }
     if (qa && cameras.fixed) dt=0
     if (!reduced || ticket) time+=dt
@@ -212,18 +222,28 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     wheel(time); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
+    lantern(...ride.pose(cameras.fixed?p:player,alpha))
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
     }
     if (exploring && !ticket) {
       const l=levelOf(player), r=rampAt(player)
+      const riding=ride.target!==undefined
+      const aboard=inCar(player)
+      const byLift=Math.abs(player.x-shaft.x)<1.2 && Math.abs(player.z-shaft.z)<2.6
+      const help=riding ? 'Look around as you ride. The doors open on arrival.'
+        : aboard ? '1 The Station   ·   2 The Loop   ·   3 The Attic   ·   Exit toward '+(l?'the front windows':'the wheel')
+        : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.' : shortcuts
+      if(browse.lastChild.textContent!==help)browse.lastChild.textContent=help
       const address=player.z<0 ? 'Forecourt' : player.x<-30 ? 'Crew & shipping' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
       // A tour stop can be just inside another department's pickup zone.
       const view=showcases[display]
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
       const badge=walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
-      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(caption?'   /   '+caption:'')
+      const text=riding?'Lantern Lift   →   '+levels[ride.target].name
+        : aboard?address+'   /   Lantern Lift'
+        :r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(caption?'   /   '+caption:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
@@ -263,6 +283,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   bus.on('start', ({mode})=>{
     byId('start').classList.remove('fulfilled')
     leaveTrain()
+    ride.cancel()
     exploring=mode==='browse'
     cameras.eyes.position.y=eyeHeight
     canvas.classList.remove('tone-study')
@@ -327,6 +348,16 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   window.addEventListener('keydown',e=>{
     if(!controls.active||e.repeat||e.altKey||e.ctrlKey||e.metaKey) return
     if(exploring) {
+      if(ride.target!==undefined)return
+      if(!ticket&&inCar(player)&&/^Digit[1-3]$/.test(e.code)){
+        if(cameras.active!==cameras.eyes)return
+        ref.hidden=true
+        walking=false
+        display=-1
+        spot=''
+        if(!ride.begin(+e.code.at(-1)-1))toast('Already on '+levels[levelOf(player)].name)
+        return
+      }
       if(e.code==='KeyH'){
         if(cameras.active!==cameras.eyes)return
         if(display<0){
@@ -353,13 +384,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
         return
       }
-      if(/^(Key[NFUXQ]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
+      if(/^(Key[NFUXQO]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
         ref.hidden=true
         walking=false
         display=-1
       }
       if(e.code==='Tab')ref.hidden=true
       if(e.code==='KeyU') return jump(places.holding)
+      if(e.code==='KeyO') return jump(places.lanternLift)
       if(e.code==='KeyQ') return jump(places.checkout)
       if(e.code==='KeyX') return jump(places.snacks)
       if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
@@ -390,6 +422,11 @@ const views = {
   signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
+  lantern:{from:[2.24,1.62,9.85],to:[6.35,2.75,7.4]},
+  balconyLift:{from:[6.35,STEP+1.62,2.31],to:[6.35,STEP+1.86,6.4]},
+  moth:{from:[6.35,STEP+1.62,5.165],to:[6.35,STEP+2.56,0]},
+  atticExit:{from:[6.35,top+1.62,5.174],to:[6.35,top+2.47,0]},
+  lanternView:{from:[6.35,STEP+1.62,7.42],to:[0,STEP+1.89,20]},
   solar:{from:[-47.75,1.62,5.75],to:[-47.75,1.69,4]},
   lunar:{from:[-43.25,1.62,5.75],to:[-43.25,1.69,4]},
   pond:{from:[15.25,1.53,3.99],to:[15.25,1.24,.62]},
@@ -412,11 +449,14 @@ const views = {
   attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
   toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
 }
-const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks','checkout','guest','shuttle','terrace'].map((key,i)=>[key,stops[i]]))
+const places={...sitePlaces}
 for(const stop of showcases)places[stop.key]=stop
 for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
   views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}
 }
+// Back the still camera up to the edge of the Alpine Express plinth so
+// the lintel fits. The walk-in stop stays in the middle of the cart aisle.
+views.lanternLift={from:[shaft.x,1.62,9.84],to:[shaft.x,2.183,8.54]}
 const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {
   const sign=plan.extras.find(e=>e.level===b.level&&e.x===b.x&&e.z===b.z&&e.title===b.title)

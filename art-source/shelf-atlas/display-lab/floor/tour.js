@@ -22,7 +22,7 @@ const wallTour=walls.map(w=>{
   return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,target,h]
 })
 const islandTour=exhibits.map(e=>{
-  const [x,z,h=2.07]=({claw:[13.90,5.12,2.17],rail:[6.25,6.23],crayons:[-5.97,7.81],hatch:[12.65,14.17,2.68],
+  const [x,z,h=2.07]=({claw:[13.90,5.12,2.17],rail:[2.46,7.58,2.16],crayons:[-5.97,7.81],hatch:[12.65,14.17,2.68],
     drums:[-16.38,5.16,2.23],bookhouse:[13.08,4.88,2.83],compact:[-13.3,4.18,2.46],
     skycity:[13.62,14.42,2.39]})[e.name]||[e.x*.94,e.z-5.3]
   return ['island-'+e.name,e.title,e.ref,e.level,x,z,e.x,e.z,h]

@@ -1,3 +1,4 @@
+import { liftTower, liftLandings } from './lift.js'
 import { helix } from './marbles.js'
 // A toy railway station under a painted night sky. Each family of repeated
 // parts shares geometry. Local batches can leave the camera independently.
@@ -204,6 +205,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   const {put,box,ball,build}=kit(scene)
   windows(scene,{box,ball,put})
   buildSite({put,box,ball,label,face:()=>{}})
+  liftTower({put,box,label})
+  liftLandings({put,box,label})
   decorate({put,box,ball,label})
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
   for(const [z,text] of [[4.7,'CREW ONLY'],[40.7,'SHIPPING   •   DOCK']]) {
@@ -313,7 +316,7 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   }
   // Suspended sweets and amber lanterns outline the void without obscuring the wheel.
   for(const side of [-1,1]) for(let i=0;i<6;i++) {
-    const x=side*(6+rand()*.53), z=7+i*3.25, y=7.4+rand()*5.3
+    const x=side*(6+rand()*.53)-(i===0&&side>0?2.12:0), z=7+i*3.25, y=7.4+rand()*5.3
     put('rod',x,(18.47+y)/2,z,.025,18.47-y,.025,honey)
     put('gem',x,y,z,.52,1.19,.52,i%2?red:teal)
     ball(x,y-.67,z,.24,'#ffec91')

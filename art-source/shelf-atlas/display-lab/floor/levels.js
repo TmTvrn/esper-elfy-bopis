@@ -1,4 +1,5 @@
 import { createRoutePlanner } from '../../../../game/src/game/route.js'
+import { shaft } from './lift-shaft.js'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 
 export const STEP = 5.4
@@ -32,7 +33,17 @@ export function floorPlanner({ solids }) {
     const base = STEP * i
     const flat = solids.filter(s => s.maxY > base + 0.05 && s.minY < base + 1.8)
       .map(s => ({ ...s, minY: 0, maxY: 2 }))
-    flat.push({ minX: i ? -10.8 : 7.5, maxX: 10.8, minY: 0, maxY: 2, minZ: 6 + PLAYER.halfWidth, maxZ: 26 - PLAYER.halfWidth })
+    // The cabin and its two short bridges are walkable. A visitor who
+    // detours inside on an order must still get a route out to the ramp.
+    const voidBox=(minX,maxX,minZ=6+PLAYER.halfWidth)=>flat.push({
+      minX,maxX,minZ,maxZ:26-PLAYER.halfWidth,minY:0,maxY:2
+    })
+    if(i===0)voidBox(7.5,10.8)
+    else {
+      voidBox(-10.8,shaft.left)
+      voidBox(shaft.right,10.8)
+      voidBox(shaft.left,shaft.right,shaft.back)
+    }
     return createRoutePlanner({ solids: flat })
   })
   return (from, to) => {
