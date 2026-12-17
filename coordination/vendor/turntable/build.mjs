@@ -15,7 +15,7 @@ const three=new URL('node_modules/three/',game)
 const library=new URL('build/three.module.js',three)
 const hooks=registerHooks({resolve:(name,ctx,next)=>name==='three'?
   {url:library.href,shortCircuit:true}:next(name,ctx)})
-const {castGeometry}=await import(new URL('floor/drippet.js',lab))
+const {castGeometry,hasSculpt}=await import(new URL('floor/drippet.js',lab))
 const {finishCast}=await import(new URL('floor/cast-finish.js',lab))
 const {BufferGeometry,Float32BufferAttribute,MeshStandardMaterial}=await import(library)
 const {GLTFLoader}=await import(new URL('examples/jsm/loaders/GLTFLoader.js',three))
@@ -98,7 +98,7 @@ async function assemble(rows,all,neon){
   rows.forEach(add)
   // Additional registered models come after the curated first tray.
   if(all)for(const {id} of roster){
-    if(!selection.has(id)&&(neon?Object.hasOwn(approved,id):castGeometry({userData:{model:id}})))add(id)
+    if(!selection.has(id)&&(neon?Object.hasOwn(approved,id):hasSculpt(id)))add(id)
   }
   if(!selection.size)throw Error('Select at least one figure')
   const loader=new GLTFLoader(),logos={},glbs={},shells=new Map()
@@ -110,7 +110,7 @@ async function assemble(rows,all,neon){
       const {model:id,glass,baked}=toy.userData
       const row=selection.get(id)
       if(!row)continue
-      if(glass&&neon&&baked&&!shells.has(id)){
+      if(glass&&baked&&!shells.has(id)){
         shells.set(id,packMesh(toy.geometry))
         continue
       }

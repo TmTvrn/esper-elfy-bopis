@@ -55,7 +55,11 @@ for(const pack of packs){
       parts.set(model,mesh.geometry)
       // Puzzle Palace's red cage now travels with the fallback figure.
       if(model==='cube_savant')fallbacks.set(model,castGeometry(mesh))
-    }else if(baked)register(model,castGeometry(mesh))
+    }else if(baked){
+      const g=castGeometry(mesh)
+      if(g===null)assert.ok(mesh.userData.glass,mesh.name)
+      else register(model,g)
+    }
   }
 }
 // The bubble legs in Lather's separate glass node reach the floor. Measure

@@ -88,6 +88,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
         if(study&&glass)continue
       }
       const geometry=study?.geometry??castGeometry(toy,originalCast)
+      if(geometry===null)continue
       const material=study?.material??(glass?clear:painted)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)

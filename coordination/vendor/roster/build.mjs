@@ -56,11 +56,17 @@ const imports = new Map([...selector.matchAll(/import\s*\{\s*(\w+)\s*\}\s*from\s
   .map(([,fn,file]) => [fn, 'floor/' + file]))
 imports.set('drippet', 'floor/drippet.js')
 const custom = new Map()
-for (const [,id,fn] of selector.matchAll(/toy\.userData\.model\s*===\s*['"](\w+)['"]\s*(?:\)\s*return\s+|\?\s*)(\w+)\s*\(/g)) {
-  assert(ids.has(id) && imports.has(fn) && existsSync(path(imports.get(fn))), 'Check sculpt ' + id)
+const table = selector.match(/const molds=Object\.freeze\(\{\n([\s\S]+?)\n\}\)/)
+assert(table, 'Update the Gallery mold registry')
+for (const row of table[1].split('\n')) {
+  const pair = row.trim().match(/^(\w+):(\w+),?$/)
+  assert(pair, 'Unknown Gallery mold row ' + row)
+  const [,id,fn] = pair
+  assert(ids.has(id) && !custom.has(id) && imports.has(fn) && existsSync(path(imports.get(fn))), 'Check sculpt ' + id)
   custom.set(id, imports.get(fn))
 }
-assert(custom.size && custom.size === selector.match(/toy\.userData\.model/g)?.length, 'Update custom cast selector')
+// Vessa keeps a hand-held wire cage even on fallback to the archive pack.
+custom.set('cube_savant', imports.get('packedCube'))
 custom.set('amethyst_crawler', 'floor/shardling.js') // direct custom model, no packed copy
 
 const neon = 'studies/neon/'

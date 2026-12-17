@@ -269,76 +269,85 @@ export function drippet(){
   return g
 }
 
-// The selector belongs to this study so render and aiming tests use the
-// identical cast while the source loader keeps its full original pack.
+// One complete sculpt per Gallery model. Keep the factories lazy. In
+// particular, looking up a glass node must never build a second copy.
+const molds=Object.freeze({
+  bell_crawler:bellCast,
+  peony:peonyCast,
+  brack:brackCast,
+  magma_ladler:scoriaCast,
+  gauge_boiler:gaugeCast,
+  settee_snarl:setteeCast,
+  wave_sprite:waveCast,
+  thumbsquish:thumbCast,
+  voltkin:voltCast,
+  galaxy_stirrer:eddyCast,
+  patinaut:patinaCast,
+  sulkstone:sulkstoneCast,
+  quakebelly:quakebellyCast,
+  corona:coronaCast,
+  gazestone:gazestoneCast,
+  bubblepox:bubblepoxCast,
+  mitt_bolide:mittBolideCast,
+  nacre:nacreCast,
+  twinsprout:twinsproutCast,
+  ragebark:ragebarkCast,
+  dewdrop_minnow:dewdropMinnowCast,
+  kettle_sen:kettleSenCast,
+  lode_bristle:lodeBristleCast,
+  lustre_wane:lustreWaneCast,
+  garden_sentry:gardenSentryCast,
+  potbloom:potbloomCast,
+  seedsage:seedsageCast,
+  mendmoss:mendmossCast,
+  countess_carbuncle:countessCarbuncleCast,
+  thunderbud:thunderbudCast,
+  overcharge:overchargeCast,
+  busling:buslingCast,
+  lady_aloft:ladyAloftCast,
+  stringfellow:stringfellowCast,
+  keybrat:keybratCast,
+  stumbleshanks:stumbleshanksCast,
+  twitchbit:twitchbitCast,
+  gloaming_daub:gloamingDaubCast,
+  mountain_pell:mountainPellCast,
+  springjeer:springjeerCast,
+  valet_sine:valetSineCast,
+  mirrorwight:mirrorwightCast,
+  huskwing:huskwingCast,
+  sidelong:sidelongCast,
+  vug:vugCast,
+  comethorn:comethornCast,
+  windup_envoy:windupEnvoyCast,
+  lucky_sevenfold:luckySevenfoldCast,
+  amber_spile:amberSpileCast,
+  meridian_ask:meridianAskCast,
+  gatemaw:gatemawCast,
+  papier:papierCast,
+  fleece_cumula:fleeceCumulaCast,
+  aegis_maru:aegisMaruCast,
+  blush:blushCast,
+  rime:rimeCast,
+  wrack:wrackCast,
+  pith:pithCast,
+  puffclock:puffclockCast,
+  must:mustCast,
+  verdigris:verdigrisCast,
+  chrysalis:chrysalisCast,
+  puddle:puddleCast,
+  veil:veilCast,
+  fangvial:fangvialCast,
+  globbo_prime:globboCast,
+  wax_wailer:drippet,
+})
+export const hasSculpt=model=>Object.hasOwn(molds,model)
+
+// Each packed body may have a separate clear shell. Original mode restores
+// every part. A custom sculpt includes the shell's silhouette in its body.
 export function castGeometry(toy,original=false){
   if(original)return toy.geometry
-  if(toy.geometry&&toy.userData.model==='cube_savant')return packedCube(toy.geometry)
-  if(toy.userData.model==='bell_crawler')return bellCast()
-  if(toy.userData.model==='peony')return peonyCast()
-  if(toy.userData.model==='brack')return brackCast()
-  if(toy.userData.model==='magma_ladler')return scoriaCast()
-  if(toy.userData.model==='gauge_boiler')return gaugeCast()
-  if(toy.userData.model==='settee_snarl')return setteeCast()
-  if(toy.userData.model==='wave_sprite')return waveCast()
-  if(toy.userData.model==='thumbsquish')return thumbCast()
-  if(toy.userData.model==='voltkin')return voltCast()
-  if(toy.userData.model==='galaxy_stirrer')return eddyCast()
-  if(toy.userData.model==='patinaut')return patinaCast()
-  if(toy.userData.model==='sulkstone')return sulkstoneCast()
-  if(toy.userData.model==='quakebelly')return quakebellyCast()
-  if(toy.userData.model==='corona')return coronaCast()
-  if(toy.userData.model==='gazestone')return gazestoneCast()
-  if(toy.userData.model==='bubblepox')return bubblepoxCast()
-  if(toy.userData.model==='mitt_bolide')return mittBolideCast()
-  if(toy.userData.model==='nacre')return nacreCast()
-  if(toy.userData.model==='twinsprout')return twinsproutCast()
-  if(toy.userData.model==='ragebark')return ragebarkCast()
-  if(toy.userData.model==='dewdrop_minnow')return dewdropMinnowCast()
-  if(toy.userData.model==='kettle_sen')return kettleSenCast()
-  if(toy.userData.model==='lode_bristle')return lodeBristleCast()
-  if(toy.userData.model==='lustre_wane')return lustreWaneCast()
-  if(toy.userData.model==='garden_sentry')return gardenSentryCast()
-  if(toy.userData.model==='potbloom')return potbloomCast()
-  if(toy.userData.model==='seedsage')return seedsageCast()
-  if(toy.userData.model==='mendmoss')return mendmossCast()
-  if(toy.userData.model==='countess_carbuncle')return countessCarbuncleCast()
-  if(toy.userData.model==='thunderbud')return thunderbudCast()
-  if(toy.userData.model==='overcharge')return overchargeCast()
-  if(toy.userData.model==='busling')return buslingCast()
-  if(toy.userData.model==='lady_aloft')return ladyAloftCast()
-  if(toy.userData.model==='stringfellow')return stringfellowCast()
-  if(toy.userData.model==='keybrat')return keybratCast()
-  if(toy.userData.model==='stumbleshanks')return stumbleshanksCast()
-  if(toy.userData.model==='twitchbit')return twitchbitCast()
-  if(toy.userData.model==='gloaming_daub')return gloamingDaubCast()
-  if(toy.userData.model==='mountain_pell')return mountainPellCast()
-  if(toy.userData.model==='springjeer')return springjeerCast()
-  if(toy.userData.model==='valet_sine')return valetSineCast()
-  if(toy.userData.model==='mirrorwight')return mirrorwightCast()
-  if(toy.userData.model==='huskwing')return huskwingCast()
-  if(toy.userData.model==='sidelong')return sidelongCast()
-  if(toy.userData.model==='vug')return vugCast()
-  if(toy.userData.model==='comethorn')return comethornCast()
-  if(toy.userData.model==='windup_envoy')return windupEnvoyCast()
-  if(toy.userData.model==='lucky_sevenfold')return luckySevenfoldCast()
-  if(toy.userData.model==='amber_spile')return amberSpileCast()
-  if(toy.userData.model==='meridian_ask')return meridianAskCast()
-  if(toy.userData.model==='gatemaw')return gatemawCast()
-  if(toy.userData.model==='papier')return papierCast()
-  if(toy.userData.model==='fleece_cumula')return fleeceCumulaCast()
-  if(toy.userData.model==='aegis_maru')return aegisMaruCast()
-  if(toy.userData.model==='blush')return blushCast()
-  if(toy.userData.model==='rime')return rimeCast()
-  if(toy.userData.model==='wrack')return wrackCast()
-  if(toy.userData.model==='pith')return pithCast()
-  if(toy.userData.model==='puffclock')return puffclockCast()
-  if(toy.userData.model==='must')return mustCast()
-  if(toy.userData.model==='verdigris')return verdigrisCast()
-  if(toy.userData.model==='chrysalis')return chrysalisCast()
-  if(toy.userData.model==='puddle')return puddleCast()
-  if(toy.userData.model==='veil')return veilCast()
-  if(toy.userData.model==='fangvial')return fangvialCast()
-  if(toy.userData.model==='globbo_prime')return globboCast()
-  return toy.userData.model==='wax_wailer'?drippet():toy.geometry
+  const {model,glass}=toy.userData
+  if(toy.geometry&&model==='cube_savant')return packedCube(toy.geometry)
+  if(!hasSculpt(model))return toy.geometry
+  return glass?null:molds[model]()
 }
