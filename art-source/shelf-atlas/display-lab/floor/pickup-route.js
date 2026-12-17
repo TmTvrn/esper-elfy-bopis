@@ -2,11 +2,12 @@ import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { scanTarget } from '../../../../game/src/game/stations.js'
 import { inspectionTarget } from './inspect.js'
 import { cabinet, stacks } from './stacks.js'
+import { stadiumSet } from './visitor-prints.js'
 import { anchors } from './anchors.js'
 import { job } from './plan.js'
 
 // Use the same texture and UVs as the package under the reticle. The three
-// prints come from a tiled atlas, a whole package and a window-box crop.
+// prints come from the tiled atlas and a whole, illustrated package.
 function crop(w,h,x,y,width,height){
   return [x/w,1-(y+height)/h,(x+width)/w,1-y/h]
 }
@@ -28,12 +29,24 @@ function bubbleBoat(){
   return item(stack.id,stack.title,'Bubble Boat',p.img,p.uv,z-p.x,x+.51,x+2.3,x+p.z+p.d/2,p.y+p.h/2)
 }
 
+// The photo archive keeps its own ticket, crop and scanner card. On
+// the live floor a Try Me carton uses the same print as Tumble Yard.
+// Check the station as well as the UVs so the original bay cannot score.
+function tryMe(){
+  const site=[13.77,-19.07,-17.26,-20.805,1.2]
+  if(archiveMode)return item('17','Try Me','Dinosaur Museum Set','08-touch/003.webp',
+    crop(570,744,352,312,168,158),...site)
+  const stack=stacks.find(s=>s.items.some(p=>p.id===stadiumSet))
+  const p=cabinet(stack).prims.find(p=>p.source===stadiumSet)
+  return item('17','Try Me','Stadium Set',p.img,p.uv,...site)
+}
+
+export const archiveMode=new URLSearchParams(globalThis.location?.search).get('archive')==='1'
 export const items=[
   bubbleBoat(),
   item('21','Discovery Lab','Canal Lock Set','pack-study/study-02/08/027-03.png',
     [0,0,1,1],12.5,-25.81,-24.95,-27.278,1.759),
-  item('17','Try Me','Dinosaur Museum Set','08-touch/003.webp',
-    crop(570,744,352,312,168,158),13.77,-19.07,-17.26,-20.805,1.2)
+  tryMe()
 ]
 
 export const stops={

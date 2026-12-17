@@ -92,7 +92,10 @@ const frames={
   'pack-study/cutouts/121-01.png':'090-01',
   'pack-study/study-02/07/026-03.png':'014-04',
 }
+// The scanner and the cartons must use the very same Orbit League print.
+export const stadiumSet='031-06'
 const captions={
+  'Dinosaur Museum Set':'Stadium Set',
   'TURTLES':'ORBIT LEAGUE','figures + canisters':'players + stadium sets',
   'TMNT MOVIE III 8 PC':'ORBIT LEAGUE 8 PC','MEGA CONSTRUX 6 PC':'STAR PLAYERS 6 PC',
   'TMNT  $5.99   MEGA CONSTRUX  $6.99':'GREEN GUARD  $5.99   PLAYER 08  $6.99',
@@ -112,9 +115,7 @@ function facing(p){
   switch(p.img){
     case '03-sofubi/014.webp':return {113:'062-05',288:'056-01'}[p.crop[0]]
     case '08-touch/003.webp':
-      // Keep the museum kits and their order photo in lockstep. Only
-      // the tall, separate carton at the far end of the plinth changes.
-      return p.crop[0]===90?'031-12':undefined
+      return {90:'031-12',352:stadiumSet}[p.crop[0]]
     case '09-plush/23-1.webp':return p.face==='top'?'031-08':'031-10'
     case '09-plush/45-1.webp':return {20:'031-11',165:'031-16',338:'031-14'}[p.crop[0]]
     default:return frames[p.img]

@@ -6,7 +6,7 @@ Open the [private Wonder Wheel floor](http://127.0.0.1:5199/art-source/shelf-atl
 | --- | --- | --- |
 | 30 · Tumble Yard | Bubble Boat near the middle | Link tote 03 first. Match the package, then scan the tote. |
 | 21 · Discovery Lab | Canal Lock Set under the waterwheel | Any matching facing here works. |
-| 17 · Try Me | Dinosaur Museum Set on the upper right | Confirm placement, type the bag count and attach the label. |
+| 17 · Try Me | Orbit League Stadium Set on the upper right | Confirm placement, type the bag count and attach the label. |
 | Stage 03 | Rack near the front windows | Scan the location. When Rill arrives, scan the labeled bag on the right. |
 | Bay 03 | Gold car outside, through the center doors | Read the four digits, type them, verify and hand over the bag. |
 
@@ -24,6 +24,8 @@ The local index covers 103 photographs and excludes 14 duplicate contact sheets.
 | 48–53, 63–67 | A location can be required before a unit scan, even with an ambiguous hint | Explicit rack scan, persistent labeled bag until retrieval. |
 | 68–80 | Nearby and arrived states, time waiting, retrieval, wrong unit, removal checklist | Instant simulated check-in after staging. Wait ends at handoff. |
 | 81–87 | Stall and car information, verified status and completion are separate | Outside post, fictional driver code and explicit release. |
+
+The nine Stadium Set cartons share their illustration with Tumble Yard. The handheld checks the shelf address as well as the print. The [archive floor](floor/?archive=1) keeps the original Dinosaur Museum Set order and label at 17.
 
 The tote swings into view. The scanner must hit the raised tag before the item counts. There is no competing tote in this trial. The code is a fictional game cue. This pilot has no customer records, network integration or real barcode reader. Keep field photos, raw text, labels and the local review gallery off the remote and out of builds.
 

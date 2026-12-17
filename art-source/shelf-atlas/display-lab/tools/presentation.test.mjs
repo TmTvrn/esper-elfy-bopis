@@ -198,6 +198,10 @@ test('the mask, garden and puppet sets use the same replacements on all visible 
 
 test('the live pickup cards, sights and labels agree on all three counters',()=>{
   const displays=[...store.bays,...store.extras]
+  const tryMe=store.bays.find(b=>b.id==='17')
+  assert.equal(tryMe.prims.filter(p=>p.source==='031-06').length,9)
+  assert.equal(items[2].label,'Stadium Set')
+  assert.ok(tryMe.prims.every(p=>!p.text?.includes('Dinosaur')))
   const counts={'17':9,'21':10,'30':1}
   assert.deepEqual(items.map(i=>i.key),['30','21','17'])
   for(const {key,label,source,uv,print} of items){
@@ -258,7 +262,7 @@ test('old stock stays off the live walls, return shelves and collector plates',(
   for(const b of displays)for(const p of b.prims)if(p.img){
     assert.ok(!retired.test(p.source)&&!photos.test(p.img),p.source??p.img)
     if(p.img==='03-sofubi/014.webp')assert.notEqual(p.crop[0],288)
-    if(p.img==='08-touch/003.webp')assert.notEqual(p.crop[0],90)
+    assert.notEqual(p.img,'08-touch/003.webp')
     if(b.title==='Fluff Parade')assert.notEqual(p.source,'025-13')
   }
   for(const d of displays)for(const p of d.prims)if(p.text)

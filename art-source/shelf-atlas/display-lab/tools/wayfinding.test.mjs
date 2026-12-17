@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildFloor, viewPoint } from '../floor/plan.js'
+import { presentStock } from '../floor/presentation.js'
 import { items } from '../floor/pickup-route.js'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
 
-const { bays, extras, world }=buildFloor()
+const { bays, extras, world }=presentStock(buildFloor())
 const ends=bays.map(b=>extras.find(e=>e.x===b.x && e.z===b.z && e.id===b.id))
 
 test('each department has a directory number and name on all four approaches',()=>{

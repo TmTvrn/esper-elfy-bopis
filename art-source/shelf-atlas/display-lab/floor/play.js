@@ -1,3 +1,4 @@
+import { archiveMode } from './pickup-route.js'
 import { presentStock } from './presentation.js'
 import { picnicSong } from './picnic-song.js'
 import { addJawbox } from './jawbox.js'
@@ -44,7 +45,7 @@ import { addPickup } from './pickup.js'
 
 const query = new URLSearchParams(location.search)
 const archive=buildFloor()
-const plan=query.get('archive')==='1'?archive:presentStock(archive)
+const plan=archiveMode?archive:presentStock(archive)
 const { world, bays, job }=plan
 const byId = id => document.getElementById(id)
 const walkId=query.get('walk')

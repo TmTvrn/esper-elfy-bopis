@@ -9,11 +9,12 @@ import { MovementSystem } from '../../../../game/src/game/systems/movement-syste
 import { assetUrl } from '../lab/api.js'
 import { inspectionTarget } from '../floor/inspect.js'
 import { floorPlanner } from '../floor/levels.js'
+import { presentStock } from '../floor/presentation.js'
 import { buildFloor } from '../floor/plan.js'
 import { goal, items, scan, stops } from '../floor/pickup-route.js'
 import { guide } from '../floor/pickup-walk.js'
 
-const {world,bays,extras,job}=buildFloor()
+const {world,bays,extras,job}=presentStock(buildFloor())
 const displays=[...bays,...extras]
 const aim=(p,turning=true)=>scan(p,world.solids,displays,turning)
 

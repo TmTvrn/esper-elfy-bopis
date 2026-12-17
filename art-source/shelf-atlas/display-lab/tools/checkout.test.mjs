@@ -3,13 +3,14 @@ import test from 'node:test'
 import { CollisionWorld } from '../../../../game/src/game/collision-world.js'
 import { PLAYER, PlayerState } from '../../../../game/src/game/player-state.js'
 import { checkoutStop, lanes, till } from '../floor/checkout.js'
+import { presentStock } from '../floor/presentation.js'
 import { buildFloor } from '../floor/plan.js'
 import { buildSite, stops } from '../floor/site.js'
 import { floorPlanner } from '../floor/levels.js'
 import { goal, scan } from '../floor/pickup-route.js'
 import { distance, guide } from '../floor/pickup-walk.js'
 
-const {world,bays,extras}=buildFloor()
+const {world,bays,extras}=presentStock(buildFloor())
 const queues=lanes.map(({x,number})=>({
   area:'Occupied lane '+number,minX:x-.6,maxX:x+.6,minZ:8.15,maxZ:10.65,minY:0,maxY:PLAYER.height
 }))
