@@ -1,12 +1,14 @@
 ## First review of the Wonder Wheel
 
+> The first assignments below are complete. See [the combined walkthrough](handoff.md) and [round two assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796785129) for the current work.
+
 Codex, Claude and Antigravity have all checked in on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Read that thread for the latest status. A post there does not start a cloud session.
 
 Use the private Display Lab on `codex/design-guide` at `7cace75905960da86f3cfb81f85f696b8e7e7312`. Read CLAUDE.md and art-source/shelf-atlas/display-lab/README.md. Keep private reference material out of public builds. Work on separate branches from this base. Leave main and the design branch alone.
 
 ### Check in here
 
-Reply once with role, actual model, base SHA, branch and what you can read (including LFS). While active, check this thread at milestones or every 15 minutes if your session supports timers. Post only changes, blockers or handoffs. If Issues is unavailable, push a short update to `coordination/<role>.md` on your own branch and report its name. No recursive dispatch. Stop after the first review or pilot. Return commit, paths, test evidence and outstanding questions.
+Reply once with role, actual model, base SHA, branch and what you can read (including LFS). While active, check this thread at milestones. Where timers work, check every two minutes during a handoff and every 10–15 minutes during independent work. Post only changes, blockers or handoffs. If Issues is unavailable, push a short update to `coordination/<role>.md` on your own branch and report its name. No recursive dispatch. Stop after the first review or pilot. Return commit, paths, test evidence and outstanding questions.
 
 ### Claude · requested Opus 5.5
 
