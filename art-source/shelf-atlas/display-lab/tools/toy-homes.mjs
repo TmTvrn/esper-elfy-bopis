@@ -151,7 +151,7 @@ export function toyHomes(rows=casting()){
     const {id,name,sites}=row
     if(!sites.length)continue
     const [selected,note]=choices[id]??[]
-    const home=sites.find(s=>s.key===selected)??(sites.length===1?sites[0]:null)
+    const home=selected?sites.find(s=>s.key===selected):sites.length===1?sites[0]:null
     if(!home)throw Error('Review primary shelf for '+id+': '+sites.map(s=>s.key).join(', '))
     const secondary=sites.filter(s=>s!==home).map(s=>classify(id,home.key,s))
     const duplicates=secondary.filter(s=>s.family==='different line')
@@ -201,7 +201,7 @@ function print(report,arg){
       console.log(status+' | '+change.stop+' / '+change.id+' → '+change.prop+' | proposed home '+change.home)
     }
   }
-  if(!arg||arg==='--props'){
+  if(!arg||arg==='--props'||arg==='--all'||proposals.some(p=>p.id===arg)){
     console.log('\nPending prop studies. Keep both pickups until a replacement figure is chosen.')
     for(const key of Object.keys(props)){
       const p=proposals.find(p=>p.id+'/'+p.stop===key)

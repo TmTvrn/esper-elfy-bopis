@@ -1,9 +1,12 @@
 // The gallery ends at the outer sill (z 42.60). Reserve the next 20 cm
 // for two independent sets of telescoping shutters, then 2.8 m of car.
+import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { STEP } from './curve.js'
 
 export const freightShaft={x:-31.9,z:44.2,name:'Freight Lift'}
-export const inFreightCar=p=>Math.abs(p.x-freightShaft.x)<=1.26 && Math.abs(p.z-freightShaft.z)<=1.1
+// Use the full clear footprint. At a wall the player is still inside the car.
+export const inFreightCar=p=>Math.abs(p.x-freightShaft.x)<=1.55-PLAYER.halfWidth &&
+  p.z>=42.8+PLAYER.halfWidth && p.z<=45.6-PLAYER.halfWidth
 const {x,name}=freightShaft
 const height=15.6
 const ink='#211a40', iron='#413365', brass='#f3ac39', cream='#fff3c5'

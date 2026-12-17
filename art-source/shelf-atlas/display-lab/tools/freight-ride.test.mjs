@@ -112,3 +112,21 @@ test('reduced motion changes deck once with the shutter closed',()=>{
   assert.equal(jumps,1)
   assert.equal(player.y,2*STEP)
 })
+
+test('floor keys still select freight with the rider against the rear wall or either corner',()=>{
+  for(const side of [0,-1,1]){
+    const player=new PlayerState({spawn:[x,0,40.7],facing_degrees:180})
+    const intent={x:0,z:-1,turn:0,tilt:0}
+    const movement=new MovementSystem({player,bus:new EventBus(),onMove:world.onMove,
+      controls:{active:true,intent:()=>intent},collision:new CollisionWorld(world.solids.map(s=>({...s})))})
+    for(let i=0;i<120;i++)movement.fixedUpdate(tick)
+    intent.x=side
+    for(let i=0;i<60;i++)movement.fixedUpdate(tick)
+    assert.ok(Math.abs(player.z+PLAYER.halfWidth-45.6)<.002)
+    if(side)assert.ok(Math.abs(Math.abs(player.x-x)+PLAYER.halfWidth-1.55)<.002)
+    const ride=liftRide(player,false,freightShaft,inFreightCar)
+    assert.ok(ride.begin(1),'board at '+[player.x,player.z])
+    assert.equal(ride.target,1)
+  }
+  assert.equal(inFreightCar({x,z:42.8+PLAYER.halfWidth-.01}),false,'still crossing the gate')
+})

@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {casting} from './casting.mjs'
 import {toyHomes} from './toy-homes.mjs'
 
@@ -69,5 +71,21 @@ test('the private pilot log stays separate from pending proposals and retains ea
   for(const {id,removed,prop} of substitutions){
     assert.ok(removed&&prop,id)
     assert.ok(!proposals.some(p=>p.id===id),id)
+  }
+})
+
+test('losing the reviewed shelf cannot turn a crane load into the primary toy',()=>{
+  const ogre=rows.find(r=>r.id==='hazard_ogre')
+  const sites=ogre.sites.filter(s=>s.key==='lift')
+  assert.throws(()=>toyHomes([{...ogre,sites}]),/Review primary shelf for hazard_ogre: lift/)
+})
+
+test('either controller lookup warns that removing both toys would empty the window',()=>{
+  const script=fileURLToPath(new URL('./toy-homes.mjs',import.meta.url))
+  for(const id of ['voltkin','scoreblaze']){
+    const text=execFileSync(process.execPath,[script,id],{encoding:'utf8'})
+    assert.match(text,/front9 \/ voltkin/)
+    assert.match(text,/front9 \/ scoreblaze/)
+    assert.match(text,/Hold for recasting.*front9/)
   }
 })
