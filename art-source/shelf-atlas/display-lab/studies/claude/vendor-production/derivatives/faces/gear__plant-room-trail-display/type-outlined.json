@@ -1,0 +1,69 @@
+{
+  "job_id": "gear/plant-room-trail-display",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/type-outlined.svg",
+  "output_size": [
+    601.61,
+    233.72
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (outlined)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": true,
+      "file": "Caladea-Italic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "The",
+    "Plant Room."
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 400,
+    "fill": "#efe3c8",
+    "background": "#1f3127",
+    "padding": 30,
+    "lines": [
+      {
+        "text": "The",
+        "case": "as-is",
+        "size": 56,
+        "italic": true
+      },
+      {
+        "text": "Plant Room.",
+        "case": "as-is",
+        "size": 110,
+        "tracking": -0.01
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "Stacked as two lines (The / Plant Room.) on the evergreen ground; the master stacks Plant and Room separately.",
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Specimen window"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

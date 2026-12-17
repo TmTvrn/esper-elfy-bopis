@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 565.54 308.06" width="565.54" height="308.06">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="122.53" text-anchor="middle" xml:space="preserve">FUZZY</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" letter-spacing="2.2" x="282.77" y="252.36" text-anchor="middle" xml:space="preserve">THEORY</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#ee7c2e" stroke="#ee7c2e" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#2aa6b5" stroke="#2aa6b5" stroke-width="8" stroke-linejoin="round"/></g>
+</svg>

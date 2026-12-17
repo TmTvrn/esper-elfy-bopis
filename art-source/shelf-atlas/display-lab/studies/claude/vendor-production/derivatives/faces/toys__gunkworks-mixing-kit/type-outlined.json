@@ -1,0 +1,78 @@
+{
+ "job_id": "toys/gunkworks-mixing-kit",
+ "title": "Make your own goo",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/type-outlined.svg",
+ "output_sha256": "65a8ab09037f16778020348b158f79cd891ad7e47868213643d47798845e2138",
+ "output_size": null,
+ "alpha": null,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+ "master_size": [
+  864,
+  1152
+ ],
+ "method": "glyphs outlined by fontTools after HarfBuzz shaping, tools/lettering.py build",
+ "placement": {
+  "board": "hideout",
+  "note": "Four mixing kits below the Squish Press."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "lettering_spec": {
+  "name": "gunkworks",
+  "source": {
+   "job": "toys/gunkworks-mixing-kit",
+   "notes": "Re-sets the master's GUNKWORKS (the master's middle W is doubled, 'GUNKWWORKS'-like; corrected) and the EXPERIMENTAL KIT 01 plate. Queue title 'Make your own goo' is the shelf product line."
+  },
+  "background": null,
+  "lines": [
+   {
+    "text": "GUNKWORKS",
+    "font": "Inter Display",
+    "weight": 900,
+    "size": 120,
+    "tracking": 0.02,
+    "case": "upper",
+    "fill": "#9be23a",
+    "round": 10,
+    "outline": {
+     "color": "#1d1030",
+     "width": 18
+    },
+    "shadow": {
+     "type": "drop",
+     "dx": 0,
+     "dy": 6,
+     "color": "#5a2a8c"
+    }
+   },
+   {
+    "text": "EXPERIMENTAL KIT 01",
+    "font": "Inter",
+    "weight": 800,
+    "size": 38,
+    "tracking": 0.06,
+    "case": "upper",
+    "fill": "#ece6d6",
+    "badge": {
+     "shape": "rect",
+     "fill": "#ece6d6",
+     "stroke": "#8c8c8c",
+     "stroke_width": 4,
+     "rx": 6
+    }
+   },
+   {
+    "text": "Make your own goo",
+    "font": "Inter",
+    "weight": 700,
+    "size": 30,
+    "tracking": 0.02,
+    "case": "as-is",
+    "fill": "#f08a1c"
+   }
+  ]
+ },
+ "note": "GUNKWORKS corrected from the master's doubled W; plate text EXPERIMENTAL KIT 01 kept; product line from queue title."
+}

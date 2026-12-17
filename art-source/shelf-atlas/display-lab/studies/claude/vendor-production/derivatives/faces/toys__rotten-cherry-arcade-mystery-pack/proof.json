@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    1730,
+    798
+  ],
+  "tool": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W1"
+}

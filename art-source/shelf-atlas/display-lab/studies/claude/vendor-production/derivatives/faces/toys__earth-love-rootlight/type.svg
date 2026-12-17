@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 648.42 208.31" width="648.42" height="208.31">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": true, "file": "Caladea-BoldItalic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" font-style="italic" x="324.21" y="137.21" text-anchor="middle" xml:space="preserve">Rootlight</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#1f3a1e" stroke="#1f3a1e" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#f0e2c2"/></g>
+</svg>

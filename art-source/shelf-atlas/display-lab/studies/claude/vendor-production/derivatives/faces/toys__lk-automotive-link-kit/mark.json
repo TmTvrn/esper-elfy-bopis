@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/lk-automotive-link-kit",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+  "master_size": [
+    1024,
+    1024
+  ],
+  "output_size": [
+    496,
+    310
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Link Kit"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    252,
+    278,
+    496,
+    310
+  ],
+  "method": "rectangular crop",
+  "face": "interlocking L and K monogram on the ribbed navy field (opaque crop)"
+}

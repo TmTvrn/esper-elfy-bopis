@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 508.87 291.13" width="508.87" height="291.13">
+<!-- crush-protocol-heart-lock · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "crush-protocol-heart-lock", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": true, "file": "InterDisplay-ExtraBoldItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="crush-protocol-heart-lock-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" font-style="italic" letter-spacing="-2.6" x="254.44" y="150.58" text-anchor="middle" xml:space="preserve">Crush</text>
+<text id="crush-protocol-heart-lock-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" font-style="italic" letter-spacing="5.52" x="254.44" y="219.53" text-anchor="middle" xml:space="preserve">PROTOCOL</text>
+</defs>
+<rect id="badge" x="10.5" y="10.5" width="487.87" height="270.13" rx="135.06" fill="#1a1840" stroke="#ff3d9a" stroke-width="5" stroke-linejoin="round"/>
+<g id="crush-protocol-heart-lock-line-1-layers"><use xlink:href="#crush-protocol-heart-lock-line-1" fill="#5c0a2a" stroke="#5c0a2a" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#crush-protocol-heart-lock-line-1" fill="#ff2f6d" stroke="#ff2f6d" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="crush-protocol-heart-lock-line-2-layers"><use xlink:href="#crush-protocol-heart-lock-line-2" fill="#dfe2ea"/></g>
+</svg>

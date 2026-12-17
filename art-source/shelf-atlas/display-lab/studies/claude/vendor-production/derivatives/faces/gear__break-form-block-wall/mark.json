@@ -1,0 +1,30 @@
+{
+  "job_id": "gear/break-form-block-wall",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
+  "master_size": [
+    1248,
+    832
+  ],
+  "output_size": [
+    180,
+    156
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Breakaway wall"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    30,
+    40,
+    180,
+    156
+  ],
+  "method": "rectangular crop",
+  "face": "BF block monogram (opaque crop; sits on the printed slash panel)"
+}

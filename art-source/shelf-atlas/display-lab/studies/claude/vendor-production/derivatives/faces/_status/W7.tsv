@@ -1,0 +1,18 @@
+job_id	status	outputs	face_px	note
+retail/stem-soil-canopy	partial	face-2.png,face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	222x385	scene; face=plinth sign, face-2=soil window, mark=split lantern. EARTH: poppy bloom + 2 Earth leaves on plinth (brand note says replace); Earth plants throughout background
+gear/yard-solutions-turning-tree	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	860x864	flat box front, white margins trimmed; mark=tree/bowl/tray (grabcut). EARTH: faint ivy/shrubs on backdrop walls
+toys/earth-love-rootlight	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	713x975	die-cut case isolated; mark=three-loop bloom. EARTH: leaf frame (kept by brand note) + 2 Earth stem leaves
+toys/juanitos-furrow	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	441x220	face=pillow carton front, planar warp, small cup/push-bar occlusion at lower corners; mark=tiller. EARTH: blurred houseplant in room bg (outside crop)
+toys/noahs-ark-terrace	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	295x198	face=hull side plaque panel rectified; mark=looped tree in tabbed bowl. EARTH: succulent rosettes, shrubs and grass tufts in the planting bed
+toys/relax-ripple	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	964x780	whole toy isolated (base is the print surface); mark=cyan drop. EARTH: two broad pointed Earth-type leaves on the centre sprout
+toys/spartan-pod-guard	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	684x773	die-cut badge isolated; circle opening transparent; mark=defender. EARTH: two-leaf seedling emblem at bottom and seedling on the runaway seed
+gear/garden-eden	ready	face-2.png,face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1050x215	face=stone bed with GARDEN EDEN badge, face-2/mark=GE crest. EARTH: large Earth leaf behind EDEN
+gear/plant-room-trail-display	ready	face-2.png,face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	864x1152	flat poster; face-2=sewn trail patch (112x140, small); mark=molded three-loop toy. EARTH: emblem sprig with lanceolate leaves and buds beside the title
+gear/tom-neff-tile-mist-alcove	ready	face-2.png,face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	647x575	face=alcove cut from store (polygon); face-2=STILLGROVE tray plate; mark=mini arch kit. Earth toy houses/building-set boxes in bg cropped out
+gear/vibrance-balance-tree	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1254x1254	flat front; mark=toy with ivory keyed out. EARTH: leaf-shaped jade inlays in the cups (prompt said omit leaves)
+retail/tulip-turbo-seed-race	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	flat front; mark=Bloom TURBO lockup (gc-poly; cutout.py grabcut whitened the pink)
+gear/abes-habitat-tiles	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1536x1024	flat front; mark=stone A arch. Banks read as Earth lawn turf
+gear/elk-and-bear-garden-kit	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	flat front; mark=arched nameplate. No Earth motifs found
+gear/hanson-field-cart	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	flat front; mark=silver lockup. No Earth motifs found
+gear/mudberry-garden-club-clay-letters	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	flat front; mark=GARDEN CLUB slab; master M reads as W (Wudberry), corrected in type
+gear/neat-and-green-flock-roller	ready	face.png,mark.png,notes.md,proof.jpg,type-outlined.svg,type.svg	1254x1254	flat front; mark=lockup. Flock reads as lawn turf (acceptable as velour)

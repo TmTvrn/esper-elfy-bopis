@@ -1,0 +1,44 @@
+{
+  "job_id": "toys/parasite-picnic-pack-comparison",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    643,
+    911
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      797,
+      58
+    ],
+    [
+      1440,
+      58
+    ],
+    [
+      1440,
+      969
+    ],
+    [
+      797,
+      969
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the blister card corners (card is dead straight-on) + 34 px rounded-corner mask + hanger slot punched where pixels match the plum sweep",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Blind bag or blister"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "blister card (right package), with toy in the blister"
+}

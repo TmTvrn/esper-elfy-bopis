@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 803.04 266.2" width="803.04" height="266.2">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" font-style="italic" x="401.52" y="128.58" text-anchor="middle" xml:space="preserve">Sunclub</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="66" font-weight="900" letter-spacing="0.66" x="401.52" y="208.6" text-anchor="middle" xml:space="preserve">30 SPLASH STENCILS</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#16306b" stroke="#16306b" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#fbf4e2" stroke="#fbf4e2" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#16306b" stroke="#16306b" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#f2559a"/></g>
+</svg>

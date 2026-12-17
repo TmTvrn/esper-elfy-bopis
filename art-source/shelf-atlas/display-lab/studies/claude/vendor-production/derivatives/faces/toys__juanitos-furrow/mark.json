@@ -1,0 +1,118 @@
+{
+  "job_id": "toys/juanitos-furrow",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/mark.png",
+  "output_size": [
+    470,
+    478
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "face": "red Furrow tiller with crescent paddles",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      122,
+      205
+    ],
+    [
+      160,
+      185
+    ],
+    [
+      300,
+      240
+    ],
+    [
+      420,
+      300
+    ],
+    [
+      530,
+      350
+    ],
+    [
+      585,
+      420
+    ],
+    [
+      590,
+      510
+    ],
+    [
+      520,
+      560
+    ],
+    [
+      420,
+      590
+    ],
+    [
+      330,
+      610
+    ],
+    [
+      300,
+      665
+    ],
+    [
+      250,
+      665
+    ],
+    [
+      160,
+      590
+    ],
+    [
+      130,
+      480
+    ],
+    [
+      125,
+      420
+    ],
+    [
+      175,
+      380
+    ],
+    [
+      230,
+      360
+    ],
+    [
+      150,
+      260
+    ]
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Furrow"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

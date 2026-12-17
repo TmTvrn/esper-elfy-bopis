@@ -1,0 +1,54 @@
+{
+ "canvas": [
+  760,
+  300
+ ],
+ "lines": [
+  {
+   "text": "Charge",
+   "x": 21.3,
+   "y": 120,
+   "size": 120,
+   "fill": "#c9ced2",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "Point",
+   "x": 443.2,
+   "y": 120,
+   "size": 120,
+   "fill": "#3df01a",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "POWER DUO",
+   "x": 380,
+   "y": 255,
+   "size": 92,
+   "fill": "#ffffff",
+   "font": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is",
+   "tracking": 0.06
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Satin silver Charge, green Point, white condensed POWER DUO as printed. Inter Display stands in for the extended custom lettering. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Pocket power pair",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.txt"
+ },
+ "background": "#0b3a37",
+ "name": "type"
+}

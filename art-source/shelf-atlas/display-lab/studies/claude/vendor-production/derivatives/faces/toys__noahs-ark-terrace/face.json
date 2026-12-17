@@ -1,0 +1,45 @@
+{
+  "job_id": "toys/noahs-ark-terrace",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
+  "output_size": [
+    295,
+    198
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      705,
+      385
+    ],
+    [
+      1000,
+      315
+    ],
+    [
+      985,
+      505
+    ],
+    [
+      712,
+      590
+    ]
+  ],
+  "face": "Stillgrove hull side panel with the STILLGROVE / Drifting Terrace plaque, rectified to the slant of the lettering",
+  "method": "cv2.getPerspectiveTransform on four face corners",
+  "earth_motif_note": "Planting bed is filled with Earth-looking succulent rosettes (x 745-800, y 270-300), clumps of moss, grass tufts and shrubs (x 790-870, y 240-300; x 300-760 y 300-760). The prompt excluded familiar trees only; flag if Neon wants alien flock cushions here.",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Drifting Terrace"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

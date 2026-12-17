@@ -1,0 +1,61 @@
+{
+ "job_id": "toys/baby-muscles-grip-rattle",
+ "title": "Big flex rattle",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+ "master_size": [
+  864,
+  1152
+ ],
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+ "output_size": [
+  666,
+  890
+ ],
+ "kind": "face",
+ "face": "die-cut backer card with rattle",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   100,
+   136
+  ],
+  [
+   766,
+   136
+  ],
+  [
+   766,
+   1026
+  ],
+  [
+   100,
+   1026
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 96.1,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": {
+   "mode": "flat",
+   "holes": "keep",
+   "pad": 0
+  }
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from cutout in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Card is shot straight on; quad is its bounding box. Alpha follows the die-cut tab and rounded corners."
+}

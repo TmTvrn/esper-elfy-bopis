@@ -1,0 +1,34 @@
+{
+  "job_id": "toys/renewal-portal",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/art.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.txt",
+  "output_px": [
+    464,
+    464
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Turn Gate",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "circle": {
+    "center": [
+      612,
+      552
+    ],
+    "r": 232
+  },
+  "method": "circular crop of the scenery drum through the cyan bore (no lettering)"
+}

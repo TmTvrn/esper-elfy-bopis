@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/juanitos-furrow",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/proof.jpg",
+  "output_size": [
+    1730,
+    798
+  ],
+  "alpha": false,
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/face.png"
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove \u00b7 Furrow"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

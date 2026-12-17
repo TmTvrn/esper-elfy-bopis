@@ -1,0 +1,48 @@
+{
+  "job_id": "toys/mobile-mechanic-bench",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    1407,
+    814
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Fold-out service bay"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      63,
+      148
+    ],
+    [
+      1470,
+      148
+    ],
+    [
+      1468,
+      962
+    ],
+    [
+      61,
+      962
+    ]
+  ],
+  "extension_fraction_LTRB": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (Lanczos), quad from visible face corners; full rectangle opaque",
+  "face": "carton front incl. radiused cobalt edges, card handle excluded"
+}

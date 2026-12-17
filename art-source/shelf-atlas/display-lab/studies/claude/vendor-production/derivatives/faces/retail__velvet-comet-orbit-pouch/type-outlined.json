@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/type-outlined.svg",
+ "output_size": [
+  469.7,
+  349.42
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "file": "Caladea-BoldItalic.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "Velvet",
+  "Comet"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/type.spec.json",
+ "spec_sha256": "0d50259b024cbae6760c70d8b80a112a6f4b8559167f1b44a0339e74144ace77",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5",
+   "pixels": [
+    1122,
+    1402
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "66225b679e5f6dd4012ecefec3a06f682bc32b3d3b55e0d90e6f52bc868bfa3f"
+  }
+ ],
+ "proposed_use": "Pack lettering for Hidden orbit pocket (retail/velvet-comet-orbit-pouch)",
+ "board": "charms",
+ "prompt": null,
+ "notes": null,
+ "job_id": "retail/velvet-comet-orbit-pouch",
+ "kind": "type",
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Swash script approximated with Caladea Bold Italic, burgundy over cobalt with gold bevel."
+}

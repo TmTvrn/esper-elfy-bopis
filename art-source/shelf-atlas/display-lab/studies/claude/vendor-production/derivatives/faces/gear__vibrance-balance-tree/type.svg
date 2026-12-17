@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 855.05 178.31" width="855.05" height="178.31">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" letter-spacing="5.2" x="427.52" y="123.21" text-anchor="middle" xml:space="preserve">VIBRANCE</text>
+</defs>
+<path id="badge" d="M6.5,6.5H848.55L795.65,89.16L848.55,171.81H6.5L59.4,89.16Z" fill="#11454a" stroke="#c9a24a" stroke-width="5" stroke-linejoin="round"/>
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#c9a24a" stroke="#c9a24a" stroke-width="6" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#f4ead2"/></g>
+</svg>

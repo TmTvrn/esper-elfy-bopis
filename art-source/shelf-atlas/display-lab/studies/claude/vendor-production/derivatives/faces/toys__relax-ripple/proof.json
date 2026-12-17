@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/relax-ripple",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/proof.jpg",
+  "output_size": [
+    1730,
+    798
+  ],
+  "alpha": false,
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/face.png"
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove \u00b7 Ripple"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

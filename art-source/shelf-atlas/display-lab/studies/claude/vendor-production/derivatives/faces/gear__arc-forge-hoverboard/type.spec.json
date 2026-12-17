@@ -1,0 +1,54 @@
+{
+ "canvas": [
+  900,
+  250
+ ],
+ "lines": [
+  {
+   "text": "ARC",
+   "x": 40,
+   "y": 140,
+   "size": 136,
+   "fill": "#c4f01c",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "FORGE",
+   "x": 358.5,
+   "y": 140,
+   "size": 136,
+   "fill": "#ece5d6",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is"
+  },
+  {
+   "text": "CARVING HOVERBOARD",
+   "x": 44,
+   "y": 215,
+   "size": 34,
+   "fill": "#9aa3ab",
+   "font": "Inter Display",
+   "weight": 600,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "tracking": 0.32
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Split wordmark: italic lime ARC, ivory FORGE. Product line from the queue title (master has none). Slash and glint left to mark.png. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png @ 3fc7db0.",
+  "board": "ride",
+  "proposed_use": "Carving hoverboard",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.txt"
+ },
+ "background": "#15181c",
+ "name": "type"
+}

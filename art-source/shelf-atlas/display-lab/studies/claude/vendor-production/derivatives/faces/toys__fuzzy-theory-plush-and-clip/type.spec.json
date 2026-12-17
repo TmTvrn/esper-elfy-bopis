@@ -1,0 +1,30 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "upper",
+ "round": 8,
+ "tracking": 0.02,
+ "lines": [
+  {
+   "text": "Fuzzy",
+   "size": 110,
+   "fill": "#ee7c2e"
+  },
+  {
+   "text": "Theory",
+   "size": 110,
+   "fill": "#2aa6b5"
+  }
+ ],
+ "corrections": "Per-letter terry colours simplified to one colour per line (orange, teal); recolour glyphs in type.svg if needed.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Plush and pocket twin (toys/fuzzy-theory-plush-and-clip)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.txt"
+  ],
+  "notes": null
+ }
+}

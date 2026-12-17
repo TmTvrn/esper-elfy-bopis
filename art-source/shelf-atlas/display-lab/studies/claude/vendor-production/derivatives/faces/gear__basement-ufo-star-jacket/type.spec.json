@@ -1,0 +1,40 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "italic": true,
+ "case": "as-is",
+ "round": 8,
+ "lines": [
+  {
+   "text": "Basement",
+   "size": 130,
+   "fill": "#b6ee2a",
+   "outline": {
+    "color": "#123030",
+    "width": 6
+   }
+  },
+  {
+   "text": "UFO",
+   "size": 130,
+   "italic": false,
+   "case": "upper",
+   "fill": "#7b45d4",
+   "outline": {
+    "color": "#c9d0d8",
+    "width": 6
+   }
+  }
+ ],
+ "corrections": "Glossy lime script approximated with Inter Display Black Italic; chrome UFO set solid violet with a silver outline.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Saucer jacket (gear/basement-ufo-star-jacket)",
+  "board": "apparel",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.txt"
+  ],
+  "notes": null
+ }
+}

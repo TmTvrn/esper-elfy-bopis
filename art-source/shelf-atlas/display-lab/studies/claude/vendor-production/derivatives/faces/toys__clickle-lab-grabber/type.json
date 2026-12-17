@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/type.svg",
+  "output_size": [
+    544.84,
+    370.46
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 700,
+      "italic": false,
+      "file": "Inter-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Clickle",
+    "LAB",
+    "GRABBER"
+  ],
+  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__clickle-lab-grabber.json",
+  "spec_sha256": "0af9fee211b787a47641785a563f0d823b628e6a90095bf37c60ca1799915af9",
+  "sources": [],
+  "proposed_use": "Build a grabber",
+  "board": "construction",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/clickle-lab-grabber"
+}

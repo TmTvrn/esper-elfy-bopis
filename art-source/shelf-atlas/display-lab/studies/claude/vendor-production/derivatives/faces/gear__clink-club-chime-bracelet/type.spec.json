@@ -1,0 +1,36 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 10,
+ "lines": [
+  {
+   "text": "Clink Club",
+   "size": 130,
+   "fill": "#f03c8c",
+   "outline": {
+    "color": "#f3c64a",
+    "width": 4
+   }
+  },
+  {
+   "text": "Mix a Chime",
+   "size": 70,
+   "italic": true,
+   "case": "upper",
+   "fill": "#d6f22a",
+   "round": 4
+  }
+ ],
+ "corrections": "Bead letters simplified to fuchsia with a gold rim; MIX A CHIME brush caps set in Inter Display Black Italic.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Mix a Chime (gear/clink-club-chime-bracelet)",
+  "board": "charms",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.txt"
+  ],
+  "notes": null
+ }
+}

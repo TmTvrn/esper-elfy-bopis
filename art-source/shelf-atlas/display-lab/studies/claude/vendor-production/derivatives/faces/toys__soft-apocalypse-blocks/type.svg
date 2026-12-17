@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 787.14 374.02" width="787.14" height="374.02">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" letter-spacing="3" x="393.57" y="167.63" text-anchor="middle" xml:space="preserve">SOFT</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="393.57" y="291.52" text-anchor="middle" xml:space="preserve">APOCALYPSE</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#e8641e" stroke="#e8641e" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#1c1c1c" stroke="#1c1c1c" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#c9ccd2" stroke="#c9ccd2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg>

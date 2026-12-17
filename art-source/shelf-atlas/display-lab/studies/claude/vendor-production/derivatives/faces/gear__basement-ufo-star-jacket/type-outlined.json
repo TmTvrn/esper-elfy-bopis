@@ -1,0 +1,64 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/type-outlined.svg",
+ "output_size": [
+  775.86,
+  383.16
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "file": "InterDisplay-BlackItalic.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Basement",
+  "UFO"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/type.spec.json",
+ "spec_sha256": "695fcf3f38e4e826a1d200d6229fcee44ac10b571dd481c8c343112bb5e1382b",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6e0ba2e3cbd2eff4c26f65b8fbf1320857c592ce533cdda300f11f358008e447",
+   "pixels": [
+    1122,
+    1402
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6b5c7c64d58e798420595277170ce28be2218b28d6036ec77dd41d090c441e4f"
+  }
+ ],
+ "proposed_use": "Pack lettering for Saucer jacket (gear/basement-ufo-star-jacket)",
+ "board": "apparel",
+ "prompt": null,
+ "notes": null,
+ "job_id": "gear/basement-ufo-star-jacket",
+ "kind": "type",
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Glossy lime script approximated with Inter Display Black Italic; chrome UFO set solid violet with a silver outline."
+}

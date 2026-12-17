@@ -1,0 +1,53 @@
+{
+ "job_id": "gear/cloudberry-rain-loop-cape",
+ "title": "Listening loop cape",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4e6f85ed29903ecc4cb4ed8fadcd420afcb15b4e3905ddc8b77341a6c860956b",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/face.png",
+ "output_size": [
+  1122,
+  1402
+ ],
+ "kind": "face",
+ "face": "high-key fashion poster",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   0,
+   0
+  ],
+  [
+   1122,
+   0
+  ],
+  [
+   1122,
+   1402
+  ],
+  [
+   0,
+   1402
+  ]
+ ],
+ "alpha": {
+  "present": false,
+  "coverage_pct": 100.0,
+  "source": null
+ },
+ "alpha_params": null,
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Flat 4:5 poster; kept whole and opaque."
+}

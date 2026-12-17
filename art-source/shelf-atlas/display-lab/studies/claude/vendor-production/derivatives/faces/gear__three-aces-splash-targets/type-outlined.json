@@ -1,0 +1,88 @@
+{
+  "job_id": "gear/three-aces-splash-targets",
+  "title": "Tip-back splash targets",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35",
+  "master_px": [
+    1248,
+    832
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/type-outlined.svg",
+  "method": "tools/lettering.py build",
+  "svg_size": [
+    527.96,
+    257.54
+  ],
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "3 ACES",
+    "SPLASH"
+  ],
+  "lettering_spec": {
+    "badge": {
+      "shape": "rect",
+      "fill": "#14285e",
+      "stroke": "#c9d2e0",
+      "stroke_width": 4,
+      "rx": 28
+    },
+    "padding": 26,
+    "lines": [
+      {
+        "text": "3 Aces",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 120,
+        "case": "upper",
+        "fill": "#ffffff",
+        "tracking": -0.01,
+        "outline": {
+          "color": "#0b1838",
+          "width": 12
+        }
+      },
+      {
+        "text": "Splash",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 74,
+        "case": "upper",
+        "fill": "#8fd933",
+        "tracking": 0.02,
+        "outline": {
+          "color": "#0b1838",
+          "width": 10
+        },
+        "gap": 0
+      }
+    ],
+    "mark_lines": 1,
+    "source": {
+      "board": "water",
+      "prompt": "gear/three-aces-splash-targets.txt",
+      "proposed_use": "3 Aces Tip-back splash targets",
+      "files": [
+        "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg"
+      ],
+      "notes": "Master badge: beveled white 3 ACES over lime SPLASH; re-set in Inter Display Black. No other copy."
+    },
+    "name": "type"
+  }
+}

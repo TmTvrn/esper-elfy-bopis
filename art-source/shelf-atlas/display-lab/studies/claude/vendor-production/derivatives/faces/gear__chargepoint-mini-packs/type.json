@@ -1,0 +1,58 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.svg",
+ "output_size": [
+  760,
+  300
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": true,
+   "file": "InterDisplay-ExtraBoldItalic.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Charge",
+  "Point",
+  "POWER DUO"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/type.spec.json",
+ "spec_sha256": "5448761cd6a7a59b23787f96c026ce1bbc433a126aa71e4461df240c22da5aeb",
+ "sources": [],
+ "proposed_use": "Pocket power pair",
+ "board": "ride",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.txt",
+ "notes": "Satin silver Charge, green Point, white condensed POWER DUO as printed. Inter Display stands in for the extended custom lettering. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png @ 3fc7db0.",
+ "job_id": "gear/chargepoint-mini-packs",
+ "title": "Pocket power pair",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "worker": "W6",
+ "kind": "type"
+}

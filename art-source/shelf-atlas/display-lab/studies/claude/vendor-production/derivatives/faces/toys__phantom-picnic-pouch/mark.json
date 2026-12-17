@@ -1,0 +1,73 @@
+{
+ "job_id": "toys/phantom-picnic-pouch",
+ "title": "Guests for Two",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/mark.png",
+ "output_size": [
+  621,
+  260
+ ],
+ "kind": "mark",
+ "mark": "Phantom Picnic logo cloud",
+ "mark_params": {
+  "rect": [
+   248,
+   118,
+   612,
+   250
+  ],
+  "mode": "grabcut",
+  "kw": {
+   "rect": [
+    8,
+    6,
+    596,
+    238
+   ]
+  }
+ },
+ "source_image": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+ "source_rect_xywh": [
+  248,
+  118,
+  612,
+  250
+ ],
+ "method": "tools/cutout.py grabcut",
+ "cutout_report": {
+  "mode": "grabcut",
+  "alpha_coverage_pct": 51.6,
+  "halo_ratio": 0.097,
+  "confidence": 0.643
+ },
+ "cutout_params": {
+  "feather": 0.7,
+  "pad": 16,
+  "rect": [
+   8,
+   6,
+   596,
+   238
+  ],
+  "holes": "auto",
+  "tol": 0.0,
+  "min_speck": 48,
+  "shadow": "drop",
+  "choke": 0
+ },
+ "tool": "scratchpad w9/facekit.py",
+ "notes": null
+}

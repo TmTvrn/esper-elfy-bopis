@@ -1,0 +1,53 @@
+{
+ "job_id": "toys/plushtosh-pillow-wrap",
+ "title": "Pillow wrap",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+ "output_size": [
+  1066,
+  150
+ ],
+ "kind": "face",
+ "face": "tray front panel with padded letters",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   38,
+   688
+  ],
+  [
+   1114,
+   686
+  ],
+  [
+   1104,
+   836
+  ],
+  [
+   48,
+   838
+  ]
+ ],
+ "alpha": {
+  "present": false,
+  "coverage_pct": 100.0,
+  "source": null
+ },
+ "alpha_params": null,
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Front of the wooden display tray; letters are raised felt, so a mild perspective remains in their sides."
+}

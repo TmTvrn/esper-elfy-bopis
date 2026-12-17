@@ -1,0 +1,92 @@
+{
+ "job_id": "toys/fuzzy-theory-plush-and-clip",
+ "title": "Plush and pocket twin",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+ "output_size": [
+  588,
+  718
+ ],
+ "kind": "face",
+ "face": "open-front cradle with plush",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   124,
+   84
+  ],
+  [
+   712,
+   84
+  ],
+  [
+   712,
+   802
+  ],
+  [
+   124,
+   802
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 80.7,
+  "source": [
+   "poly"
+  ]
+ },
+ "alpha_params": {
+  "poly": [
+   [
+    [
+     130,
+     88
+    ],
+    [
+     588,
+     86
+    ],
+    [
+     596,
+     362
+    ],
+    [
+     708,
+     678
+    ],
+    [
+     710,
+     770
+    ],
+    [
+     238,
+     800
+    ],
+    [
+     206,
+     786
+    ],
+    [
+     128,
+     392
+    ]
+   ]
+  ]
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Cradle is near frontal; polygon traced by eye around back panel, side wall and tray."
+}

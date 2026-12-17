@@ -1,0 +1,45 @@
+{
+  "job_id": "toys/crush-protocol-heart-lock",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+  "master_px": [
+    1122,
+    1402
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.txt",
+  "output_px": [
+    873,
+    1351
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Heart lock",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "crop_quad": [
+    [
+      121,
+      15
+    ],
+    [
+      994,
+      15
+    ],
+    [
+      994,
+      1366
+    ],
+    [
+      121,
+      1366
+    ]
+  ],
+  "method": "tools/cutout.py auto (grabcut, pad 0): die-cut blister card with hang slot on the lilac sweep; straight-on master, identity warp"
+}

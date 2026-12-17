@@ -1,0 +1,28 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "case": "upper",
+ "fill": "#dcc43c",
+ "tracking": 0.02,
+ "lines": [
+  {
+   "text": "Bohemian",
+   "size": 110
+  },
+  {
+   "text": "Blends",
+   "size": 110
+  }
+ ],
+ "corrections": "Groovy swash caps approximated with Caladea Bold in the tag gold.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Spiral knit tag (retail/bohemian-blends-hangtag)",
+  "board": "apparel",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.txt"
+  ],
+  "notes": null
+ }
+}

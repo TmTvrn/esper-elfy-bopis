@@ -1,0 +1,35 @@
+{
+ "job_id": "toys/peppermoon-crescent-light",
+ "title": "Pull the little star",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+ "master_size": [
+  864,
+  1152
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "kind": "proof",
+ "tool": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png"
+ ],
+ "inputs": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/mark.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/type-outlined.svg"
+ ]
+}

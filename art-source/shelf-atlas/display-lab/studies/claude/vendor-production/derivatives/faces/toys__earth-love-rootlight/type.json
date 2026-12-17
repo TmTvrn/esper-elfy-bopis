@@ -1,0 +1,58 @@
+{
+  "job_id": "toys/earth-love-rootlight",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/type.svg",
+  "output_size": [
+    648.42,
+    208.31
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (live)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Rootlight"
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 700,
+    "italic": true,
+    "fill": "#f0e2c2",
+    "outline": {
+      "color": "#1f3a1e",
+      "width": 5
+    },
+    "lines": [
+      {
+        "text": "Rootlight",
+        "case": "as-is",
+        "size": 130,
+        "tracking": 0.0
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Rootlight"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

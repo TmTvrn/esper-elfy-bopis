@@ -1,0 +1,27 @@
+{
+  "job_id": "gear/three-aces-water-blaster",
+  "title": "Three-jet blaster",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
+  "master_px": [
+    1344,
+    756
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/proof.jpg",
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png"
+  ]
+}

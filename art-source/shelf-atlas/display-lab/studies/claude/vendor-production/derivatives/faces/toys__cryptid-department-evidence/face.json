@@ -1,0 +1,44 @@
+{
+  "job_id": "toys/cryptid-department-evidence",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    1750,
+    795
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      3,
+      49
+    ],
+    [
+      1753,
+      49
+    ],
+    [
+      1753,
+      844
+    ],
+    [
+      3,
+      844
+    ]
+  ],
+  "method": "master already has true alpha and is straight-on: alpha < 16 zeroed, specks < 300 px and their haze removed, trimmed to the alpha bbox + 4 px",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "A case of missing footprints"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "emblem: Cryptid title on the DEPARTMENT case folder (shelf header / lid art)"
+}

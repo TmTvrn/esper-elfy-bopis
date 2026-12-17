@@ -1,0 +1,46 @@
+{
+ "job_id": "retail/bohemian-blends-hangtag",
+ "title": "Spiral knit tag",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4d9226f5d5c29457adbad5a83d65cdf34cabf10fe36fc45febc5123d95015c59",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
+ "output_size": [
+  330,
+  350
+ ],
+ "kind": "mark",
+ "mark": "spiral mark on tag ground",
+ "mark_params": {
+  "rect": [
+   395,
+   418,
+   330,
+   350
+  ],
+  "mode": "none"
+ },
+ "source_image": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+ "source_rect_xywh": [
+  395,
+  418,
+  330,
+  350
+ ],
+ "method": "polygon mask",
+ "cutout_report": null,
+ "cutout_params": null,
+ "tool": "scratchpad w9/facekit.py",
+ "notes": "Gradient ink on gradient card defeats keying; kept on its own ground."
+}

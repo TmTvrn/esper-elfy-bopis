@@ -1,0 +1,45 @@
+{
+ "job_id": "retail/turbo-slug-pocket-racer",
+ "title": "Turbo Puff racer",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "track",
+  "note": "Step left to accelerate Turbo Puff."
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/mark.png",
+ "output_size": [
+  800,
+  480
+ ],
+ "kind": "mark",
+ "face": "TURBO PUFF puffed two-tier logo",
+ "crop_rect_xywh": [
+  215,
+  222,
+  800,
+  492
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 73.8,
+  "source": [
+   "gc"
+  ]
+ },
+ "alpha_params": {
+  "cv2.grabCut_rect_inset": 3,
+  "iters": 8,
+  "edge_replicate_pad": 24
+ },
+ "method": "axis-aligned crop of master, alpha by gc",
+ "tool": "scratch w6/run.py"
+}

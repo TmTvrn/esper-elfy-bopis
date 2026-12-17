@@ -1,0 +1,36 @@
+{
+ "font": "Inter Display",
+ "weight": 800,
+ "case": "as-is",
+ "round": 8,
+ "lines": [
+  {
+   "text": "Snugbug",
+   "size": 120,
+   "fill": "#283c74"
+  },
+  {
+   "text": "Home",
+   "size": 120,
+   "fill": "#6c8a52"
+  },
+  {
+   "text": "Pillow Forts",
+   "size": 52,
+   "weight": 700,
+   "fill": "#c9a23a",
+   "round": 2
+  }
+ ],
+ "corrections": "Snugbug Home set as two stacked colours (navy, sage); Pillow Forts department line added below.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Nest of nap cushions (studies/snugbug-nook)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.txt"
+  ],
+  "notes": null
+ }
+}

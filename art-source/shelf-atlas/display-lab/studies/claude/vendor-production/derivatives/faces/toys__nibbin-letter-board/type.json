@@ -1,0 +1,64 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/type.svg",
+ "output_size": [
+  530.46,
+  258.48
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter",
+   "weight": 600,
+   "italic": false,
+   "file": "Inter-SemiBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Nibbin",
+  "ROCK & ROLL"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/type.spec.json",
+ "spec_sha256": "262306841b08eb30639f2fe7b9204f075d238f2ba5ff2f10385c86f1a67d0cad",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+   "pixels": [
+    1152,
+    864
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c3a7269048563c8fd6dd010fb84c9908db96dfee189cc60afe0e111c7c7b4216"
+  }
+ ],
+ "proposed_use": "Pack lettering for Rock & Roll (toys/nibbin-letter-board)",
+ "board": "early",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/nibbin-letter-board",
+ "kind": "type",
+ "placement": {
+  "board": "early",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Multicolour wells simplified to deep teal; ROCK & ROLL set as on the bottom rail."
+}

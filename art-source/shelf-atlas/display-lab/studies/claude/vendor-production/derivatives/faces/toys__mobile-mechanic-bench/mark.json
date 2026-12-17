@@ -1,0 +1,30 @@
+{
+  "job_id": "toys/mobile-mechanic-bench",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    511,
+    199
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Fold-out service bay"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    92,
+    150,
+    480,
+    160
+  ],
+  "method": "filled outer contour of the cobalt logo outline (HSV key, scratch helper cobalt.py) on source crop [68, 126, 596, 334]",
+  "face": "Bolt Crew wordmark"
+}

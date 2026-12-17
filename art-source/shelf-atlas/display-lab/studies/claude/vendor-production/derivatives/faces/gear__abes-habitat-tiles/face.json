@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/abes-habitat-tiles",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+  "output_size": [
+    1536,
+    1024
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1536,
+      0
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      0,
+      1024
+    ]
+  ],
+  "face": "3:2 front print, flat full-bleed artwork",
+  "method": "full-bleed flat artwork, whole frame",
+  "earth_motif_note": "Green banks read close to Earth lawn turf rather than plush flock (prompt excluded lawn); no foliage or Earth plants otherwise.",
+  "placement": {
+    "board": "garden",
+    "note": "Tiles and an arch above the two paths of the orange scout.",
+    "title": "Archways tiles"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

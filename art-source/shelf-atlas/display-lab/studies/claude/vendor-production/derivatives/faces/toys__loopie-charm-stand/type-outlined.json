@@ -1,0 +1,64 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/type-outlined.svg",
+ "output_size": [
+  560.15,
+  305.35
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "file": "Caladea-BoldItalic.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  },
+  {
+   "family": "Inter",
+   "weight": 600,
+   "italic": false,
+   "file": "Inter-SemiBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Loopie",
+  "chain & spiral stand"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/type.spec.json",
+ "spec_sha256": "7d24772b9e572777559313b193e19711dca96df10a72752c05c254775d2a67a2",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef",
+   "pixels": [
+    1122,
+    1402
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f10a03c2be99239a4928c4f6925582edabeeca540a787c7cab3d833e54a0ed38"
+  }
+ ],
+ "proposed_use": "Pack lettering for Chain and spiral stand (toys/loopie-charm-stand)",
+ "board": "charms",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/loopie-charm-stand",
+ "kind": "type",
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Multicolour tube script set in one pink; product line from the queue title."
+}

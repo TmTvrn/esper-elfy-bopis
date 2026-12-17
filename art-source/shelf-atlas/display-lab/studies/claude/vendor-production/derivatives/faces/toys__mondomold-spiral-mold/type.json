@@ -1,0 +1,58 @@
+{
+ "job_id": "toys/mondomold-spiral-mold",
+ "title": "Spiral press",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/type.svg",
+ "output_sha256": "582e218779c2f6fe8d688d16458be5a523f23b491e73bf18c4ade7c65db745cd",
+ "output_size": null,
+ "alpha": null,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "live <text> (Inter family), tools/lettering.py build",
+ "placement": {
+  "board": "garden",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W3",
+ "lettering_spec": {
+  "name": "mondomold",
+  "source": {
+   "job": "toys/mondomold-spiral-mold",
+   "notes": "Corrects the master's inherited 'Moindomold' to Mondomold (prompt and queue spelling). Soft rounded letters stand in for the dough ropes; recolour per letter in the live SVG if wanted. Product line from the queue title."
+  },
+  "badge": {
+   "shape": "pill",
+   "fill": "#f3ede0",
+   "stroke": "#d9cfbb",
+   "stroke_width": 3
+  },
+  "padding": 28,
+  "lines": [
+   {
+    "text": "Mondomold",
+    "font": "Inter Display",
+    "weight": 800,
+    "size": 96,
+    "tracking": 0.05,
+    "case": "as-is",
+    "fill": "#7b3fb3",
+    "round": 4
+   },
+   {
+    "text": "Spiral press",
+    "font": "Inter",
+    "weight": 700,
+    "size": 34,
+    "tracking": 0.04,
+    "case": "as-is",
+    "fill": "#1f9c94"
+   }
+  ]
+ },
+ "note": "Name corrected from the master's \"Moindomold\" (inherited from the sole reference) to \"Mondomold\"; product line from queue title."
+}

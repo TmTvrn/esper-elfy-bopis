@@ -1,0 +1,8 @@
+job_id	status	outputs	face_px	note
+toys/black-lagoon-ooze-tin	ready	face mark type type-outlined proof	512x512	Lid disc from fitted rim ellipse; ~3% of lower lid (plain enamel/rim behind the ooze fold) filled by mirror + inpaint. Tin wall unprinted, so no unwrap.
+toys/gunkworks-mixing-kit	ready	face face-2 mark type type-outlined proof	709x540	Carton front at plan 420x320; face-2 is the foreshortened GLOOP LAB side flap (107x540, soft). Type corrects the master's doubled W to GUNKWORKS.
+toys/slime-division-tubs	ready	face face-2 face-3 face-4 mark type type-outlined proof	525x223	Cylinder unwraps +/-70 deg: face JELLYKEEP, face-2 QUIVER GLOP (528x223); face-3/4 cap discs 256 px (key, curl), vertically soft (b/a 0.22). Type tab line = JELLYKEEP; swap to QUIVER GLOP.
+toys/sludge-bunny-local-creature	ready	face mark proof notes	962x691	Raster die-cut of master + W creature mark only. Seals, card, lettering left to Astra's finishing/wink set (see notes.md). No type.svg by design.
+toys/swamp-club-local-life	ready	face mark type type-outlined proof	1081x716	Master is a clean RGBA die-cut; trimmed 1:1. Mark = green mist-catcher cup inhabitant (118x124, small).
+toys/mondomold-spiral-mold	ready	face mark type type-outlined proof	621x252	Tub wall cylinder unwrap +/-70 deg. Raster face/mark keep master's "Moindomold" misspelling; type.svg corrects to Mondomold. Lid is dough, not print, so not extracted.
+toys/mutation-station-letter-kit	ready	face mark type type-outlined proof	975x1258	Carton front at plan 417x538, window included. Mark = MUTATION STATION parts-built title keyed off the black board.

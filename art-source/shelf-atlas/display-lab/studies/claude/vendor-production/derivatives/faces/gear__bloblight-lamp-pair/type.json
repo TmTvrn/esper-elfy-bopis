@@ -1,0 +1,56 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/type.svg",
+ "output_size": [
+  778.15,
+  234.66
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "BlobLight"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/type.spec.json",
+ "spec_sha256": "c4393478459d239ec4c1f28e7860c6c6bd2da6ae3eb16d702e6e55bdca994266",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+   "pixels": [
+    1152,
+    864
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "aa6fd13c67a228541d16e7286a3cbfa410d0c651f82ba639d6d43d86a0957581"
+  }
+ ],
+ "proposed_use": "Pack lettering for Two pools of light (gear/bloblight-lamp-pair)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "gear/bloblight-lamp-pair",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Capital B and L, L given a clear foot per prompt; multicolour gel simplified to amber with plum outline."
+}

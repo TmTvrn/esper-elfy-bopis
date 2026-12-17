@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/tumbletub-floating-rings",
+  "title": "Floating wave rings",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/face.png",
+  "quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "method": "full-frame square front-panel artwork (prompt: full-bleed, no carton mockup); identity copy as RGBA",
+  "face": "front panel",
+  "output_px": [
+    1254,
+    1254
+  ],
+  "alpha": true
+}

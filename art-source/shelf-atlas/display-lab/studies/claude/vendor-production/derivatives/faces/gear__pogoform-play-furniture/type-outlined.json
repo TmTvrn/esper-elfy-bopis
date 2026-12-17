@@ -1,0 +1,64 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/type-outlined.svg",
+ "output_size": [
+  872.4,
+  343.43
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 600,
+   "italic": false,
+   "file": "InterDisplay-SemiBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "Pogoform",
+  "modular play furniture"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/type.spec.json",
+ "spec_sha256": "09d2a5f44365a34882a1bf7fbedca5ea1596f752fcebb5748421befea37488f8",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+   "pixels": [
+    1344,
+    756
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "66c8df6002bc9a1c7aff5ef864ca2a23c4684074ecc4c236cd49e1fe43dbe2d0"
+  }
+ ],
+ "proposed_use": "Pack lettering for Sofa to hideout (gear/pogoform-play-furniture)",
+ "board": "soft",
+ "prompt": null,
+ "notes": null,
+ "job_id": "gear/pogoform-play-furniture",
+ "kind": "type",
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Lowercase plush letters re-set in one red; product line from the prompt."
+}

@@ -1,0 +1,91 @@
+{
+  "job_id": "gear/tom-neff-tile-mist-alcove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "8804d1d987ee100dd668318b1cfb916587a02ff6d6611c055ee60ed869432e2b",
+  "master_size": [
+    1248,
+    832
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/face.png",
+  "output_size": [
+    647,
+    575
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1248,
+      0
+    ],
+    [
+      1248,
+      832
+    ],
+    [
+      0,
+      832
+    ]
+  ],
+  "face": "misting alcove front (copper arch, teal and ivory diamond tiles, terrarium), cut from the store background",
+  "method": "perspective warp + hand polygon alpha (source px)",
+  "alpha_poly": [
+    [
+      303,
+      602
+    ],
+    [
+      303,
+      262
+    ],
+    [
+      352,
+      262
+    ],
+    [
+      386,
+      172
+    ],
+    [
+      468,
+      80
+    ],
+    [
+      620,
+      30
+    ],
+    [
+      772,
+      80
+    ],
+    [
+      858,
+      172
+    ],
+    [
+      897,
+      262
+    ],
+    [
+      947,
+      262
+    ],
+    [
+      947,
+      602
+    ]
+  ],
+  "earth_motif_note": "Background shelves hold Earth toy houses, dollhouses and building-set boxes (x 0-300 and 950-1248, full height) plus a tiny model tree (x 1185-1205, y 410-440). All cropped out by the arch polygon. No Earth plants inside the alcove.",
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Misting alcove"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

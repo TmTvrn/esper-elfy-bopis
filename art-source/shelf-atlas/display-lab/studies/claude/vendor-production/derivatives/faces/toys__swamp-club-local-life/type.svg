@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 679.08 399.23" width="679.08" height="399.23">
+<!-- swamp-club · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "swamp-club", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="swamp-club-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="3.72" x="339.54" y="155.61" text-anchor="middle" xml:space="preserve">SWAMP</text>
+<text id="swamp-club-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="84" font-weight="900" letter-spacing="5.04" x="339.54" y="250.73" text-anchor="middle" xml:space="preserve">CLUB</text>
+<text id="swamp-club-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="0.9" x="339.54" y="318.95" text-anchor="middle" xml:space="preserve">Four small discoveries</text>
+</defs>
+
+<g id="swamp-club-line-1-layers"><use xlink:href="#swamp-club-line-1" fill="#2a3512" transform="translate(0 6)" stroke="#2a3512" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#swamp-club-line-1" fill="#3f6b1e" stroke="#3f6b1e" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#swamp-club-line-1" fill="#e9e1c8" stroke="#e9e1c8" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="swamp-club-line-2-layers"><use xlink:href="#swamp-club-line-2" fill="#5a3618" stroke="#5a3618" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#swamp-club-line-2" fill="#efe6cf" stroke="#efe6cf" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="swamp-club-line-3-layers"><use xlink:href="#swamp-club-line-3" fill="#e2742a"/></g>
+</svg>

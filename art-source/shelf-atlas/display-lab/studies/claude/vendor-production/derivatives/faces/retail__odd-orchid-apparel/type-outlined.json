@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/type-outlined.svg",
+ "output_size": [
+  453.68,
+  312.08
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "Odd",
+  "Orchid"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/type.spec.json",
+ "spec_sha256": "b4bf6d672149260525d516b19b011ef87cd96c7a4dd3af8d6427155841ecd123",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+   "pixels": [
+    1344,
+    756
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "42a1c9977b4cd66ccc2dd713752c38881d2ea54f751e75caee72bfccdcfb015a"
+  }
+ ],
+ "proposed_use": "Pack lettering for Two friends in knits (retail/odd-orchid-apparel)",
+ "board": "apparel",
+ "prompt": null,
+ "notes": null,
+ "job_id": "retail/odd-orchid-apparel",
+ "kind": "type",
+ "placement": {
+  "board": "apparel",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Mixed-colour flocked letters simplified to yellow and pink."
+}

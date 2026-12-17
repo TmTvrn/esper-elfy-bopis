@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/garden-eden",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/mark.png",
+  "output_size": [
+    290,
+    290
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      171,
+      102
+    ],
+    [
+      461,
+      102
+    ],
+    [
+      461,
+      392
+    ],
+    [
+      171,
+      392
+    ]
+  ],
+  "face": "GE crest roundel, interlocked ivory GE with stepping-stone path",
+  "method": "perspective warp + hand polygon alpha (source px)",
+  "alpha_poly": "CIRCLE:316,247,143",
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Garden Eden terrace"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

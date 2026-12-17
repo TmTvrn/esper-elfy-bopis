@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/blue-basin-tide-puzzle",
+  "title": "Pocket tide puzzle",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
+  "quad": [
+    [
+      101.0,
+      198.0
+    ],
+    [
+      972.0,
+      85.0
+    ],
+    [
+      1044.0,
+      667.0
+    ],
+    [
+      174.0,
+      783.0
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the navy carton front (corners from navy mask hull, inset 2 px); window kept opaque (toy behind it is part of the face)",
+  "face": "front panel",
+  "output_px": [
+    878,
+    590
+  ],
+  "alpha": true
+}

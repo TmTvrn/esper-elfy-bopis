@@ -1,0 +1,80 @@
+{
+  "job_id": "gear/neat-and-green-flock-roller",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__neat-and-green-flock-roller/type-outlined.svg",
+  "output_size": [
+    996.22,
+    281.32
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (outlined)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "STILLGROVE",
+    "FLOCK ROLLER"
+  ],
+  "lettering_spec": {
+    "font": "Inter Display",
+    "weight": 900,
+    "italic": true,
+    "fill": "#f2e6c0",
+    "outline": {
+      "color": "#1c2a1a",
+      "width": 6
+    },
+    "lines": [
+      {
+        "text": "Stillgrove",
+        "font": "Caladea",
+        "weight": 700,
+        "italic": false,
+        "case": "upper",
+        "size": 48,
+        "tracking": 0.12,
+        "fill": "#d9a93f",
+        "outline": {
+          "color": "#1c2a1a",
+          "width": 0
+        }
+      },
+      {
+        "text": "Flock Roller",
+        "case": "upper",
+        "size": 120,
+        "tracking": 0.0
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "Two-colour FLOCK/ROLLER split not reproduced in one line; ROLLER is #8fd62a on the master.",
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Reversible flock roller"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

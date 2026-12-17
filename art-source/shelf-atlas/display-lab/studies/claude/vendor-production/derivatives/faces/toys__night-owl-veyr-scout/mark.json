@@ -1,0 +1,212 @@
+{
+  "job_id": "toys/night-owl-veyr-scout",
+  "title": "Veyr Scout",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.txt",
+  "placement": {
+    "board": "veyr",
+    "note": "The Veyr’s two lights inspired a pair of full-height tracks.",
+    "stage": "placed"
+  },
+  "status": "partial",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/mark.png",
+  "method": "hand-traced vehicle-and-plinth silhouette refined with cv2.grabCut (GC_INIT_WITH_MASK); open gap between the eyes and the roll-hoop opening punched from a traced polygon; floor light pools and store background removed",
+  "outline_px": [
+    [
+      95,
+      785
+    ],
+    [
+      95,
+      700
+    ],
+    [
+      120,
+      640
+    ],
+    [
+      140,
+      530
+    ],
+    [
+      170,
+      500
+    ],
+    [
+      205,
+      452
+    ],
+    [
+      165,
+      290
+    ],
+    [
+      242,
+      246
+    ],
+    [
+      315,
+      224
+    ],
+    [
+      433,
+      202
+    ],
+    [
+      521,
+      180
+    ],
+    [
+      550,
+      143
+    ],
+    [
+      565,
+      55
+    ],
+    [
+      610,
+      40
+    ],
+    [
+      930,
+      40
+    ],
+    [
+      948,
+      84
+    ],
+    [
+      970,
+      180
+    ],
+    [
+      1036,
+      202
+    ],
+    [
+      1175,
+      216
+    ],
+    [
+      1271,
+      260
+    ],
+    [
+      1359,
+      312
+    ],
+    [
+      1315,
+      466
+    ],
+    [
+      1396,
+      525
+    ],
+    [
+      1404,
+      584
+    ],
+    [
+      1411,
+      614
+    ],
+    [
+      1440,
+      694
+    ],
+    [
+      1445,
+      785
+    ]
+  ],
+  "hole_px": [
+    [
+      [
+        690,
+        385
+      ],
+      [
+        735,
+        350
+      ],
+      [
+        800,
+        350
+      ],
+      [
+        850,
+        385
+      ],
+      [
+        845,
+        470
+      ],
+      [
+        835,
+        545
+      ],
+      [
+        722,
+        545
+      ],
+      [
+        705,
+        470
+      ]
+    ],
+    [
+      [
+        600,
+        72
+      ],
+      [
+        900,
+        72
+      ],
+      [
+        918,
+        175
+      ],
+      [
+        862,
+        172
+      ],
+      [
+        852,
+        118
+      ],
+      [
+        676,
+        118
+      ],
+      [
+        660,
+        180
+      ],
+      [
+        588,
+        182
+      ]
+    ]
+  ],
+  "crop_origin_px": [
+    84,
+    22
+  ],
+  "mark": "Veyr Scout hover rover on its plinth (hero cutout)",
+  "output_px": [
+    1367,
+    763
+  ],
+  "alpha": true,
+  "status_note": "Unboxed product: no pack face in the master; see notes.md"
+}

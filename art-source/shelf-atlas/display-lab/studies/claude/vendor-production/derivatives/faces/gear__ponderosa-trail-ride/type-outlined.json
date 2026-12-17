@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/type-outlined.svg",
+ "output_size": [
+  620,
+  230
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 700,
+   "italic": false,
+   "file": "InterDisplay-Bold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "LOOPWOOD",
+  "BIKE WORKS"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/type.spec.json",
+ "spec_sha256": "5699b31ea0b7869f03aff574c3982265f8e6da86b556759eac5f8f7923a82a9a",
+ "sources": [],
+ "proposed_use": "Loopwood trail cycle",
+ "board": "ride",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.txt",
+ "notes": "Ivory slab LOOPWOOD and tracked burnt-orange BIKE WORKS; Inter Display Black stands in for the arched wood type. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png @ 3fc7db0.",
+ "job_id": "gear/ponderosa-trail-ride",
+ "title": "Loopwood trail cycle",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "worker": "W6",
+ "kind": "type"
+}

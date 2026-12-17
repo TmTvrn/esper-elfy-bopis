@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/stem-soil-canopy",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+  "master_size": [
+    1344,
+    756
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face.png",
+  "output_size": [
+    222,
+    385
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      142,
+      175
+    ],
+    [
+      348,
+      145
+    ],
+    [
+      355,
+      540
+    ],
+    [
+      120,
+      550
+    ]
+  ],
+  "face": "ivory plinth sign face (Stem & Soil lettering under the bloom), perspective-corrected",
+  "method": "cv2.getPerspectiveTransform on four face corners",
+  "earth_motif_note": "The plinth bloom is an Earth poppy (yellow petals, dark stamen boss) on a stem with two Earth lanceolate leaves (x 140-370, y 115-330). The brand note says to replace the flower with an original local form. Use this face for lettering placement only until Neon swaps the bloom.",
+  "placement": {
+    "board": "plants",
+    "note": "Branching structure with opening seed chambers and a hand-scale matching sample at Little Wild.",
+    "title": "Root to canopy"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

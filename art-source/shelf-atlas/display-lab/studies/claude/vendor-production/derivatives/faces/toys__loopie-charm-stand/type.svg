@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560.15 305.35" width="560.15" height="305.35">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": true, "file": "Caladea-BoldItalic.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="150" font-weight="700" font-style="italic" x="280.07" y="156.55" text-anchor="middle" xml:space="preserve">Loopie</text>
+<text id="type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="40" font-weight="600" x="280.07" y="230.85" text-anchor="middle" xml:space="preserve">chain &amp; spiral stand</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#ec3d8f"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#b07a1e"/></g>
+</svg>

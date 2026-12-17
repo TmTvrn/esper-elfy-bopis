@@ -1,0 +1,36 @@
+{
+  "name": "renewal-portal",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/renewal-portal.txt",
+    "proposed_use": "Turn Gate",
+    "notes": "Broad ivory Renewal in the clipped navy badge, TURN GATE in spaced navy capitals on the brushed rail."
+  },
+  "badge": {
+    "shape": "rect",
+    "fill": "#1c2a4a",
+    "stroke": "#b9bec6",
+    "stroke_width": 6,
+    "rx": 16
+  },
+  "lines": [
+    {
+      "text": "Renewal",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 120,
+      "tracking": 0.0,
+      "case": "as-is",
+      "fill": "#ece3cc"
+    },
+    {
+      "text": "TURN GATE",
+      "font": "Inter",
+      "weight": 700,
+      "size": 38,
+      "tracking": 0.32,
+      "case": "upper",
+      "fill": "#cfd4db"
+    }
+  ]
+}

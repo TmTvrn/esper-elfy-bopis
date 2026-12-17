@@ -1,0 +1,86 @@
+{
+  "job_id": "toys/spartan-pod-guard",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/mark.png",
+  "output_size": [
+    295,
+    252
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "face": "Pod Guard defender (single eye, shield, spring limb); a little slate remains under the tray edge",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      392,
+      300
+    ],
+    [
+      480,
+      258
+    ],
+    [
+      565,
+      268
+    ],
+    [
+      640,
+      328
+    ],
+    [
+      690,
+      388
+    ],
+    [
+      690,
+      445
+    ],
+    [
+      605,
+      452
+    ],
+    [
+      600,
+      522
+    ],
+    [
+      418,
+      528
+    ],
+    [
+      392,
+      450
+    ]
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Pod Guard · Seed Duty"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

@@ -1,0 +1,36 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 14,
+ "tracking": -0.01,
+ "fill": "#d8322a",
+ "outline": {
+  "color": "#f4ecdc",
+  "width": 6
+ },
+ "lines": [
+  {
+   "text": "Pogoform",
+   "size": 150
+  },
+  {
+   "text": "modular play furniture",
+   "size": 40,
+   "weight": 600,
+   "fill": "#4a2c63",
+   "round": 0
+  }
+ ],
+ "corrections": "Lowercase plush letters re-set in one red; product line from the prompt.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Sofa to hideout (gear/pogoform-play-furniture)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.txt"
+  ],
+  "notes": null
+ }
+}

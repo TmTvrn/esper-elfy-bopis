@@ -1,0 +1,32 @@
+{
+ "job_id": "toys/slime-division-tubs",
+ "title": "Ready-made slime",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face-4.png",
+ "output_sha256": "95fefdd674de131788690312f2ea0e22043ce464e8cd83c9e10a6f4d2bc08abb",
+ "output_size": [
+  256,
+  256
+ ],
+ "alpha": true,
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/slime-division-tubs/slime-division-tubs_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+ "master_size": [
+  1152,
+  864
+ ],
+ "method": "Cap top (pink curl + GOO CREW), affine ellipse-to-disc warp with circular alpha. Very oblique in the master (b/a = 0.22): only ~94 source rows, so vertical detail is soft; kept at 256 px rather than the 430 px width.",
+ "placement": {
+  "board": "hideout",
+  "note": "Three twin-tub packs below the specimen line."
+ },
+ "status": "ready",
+ "worker": "W3",
+ "ellipse": {
+  "cx": 818,
+  "cy": 256,
+  "a": 215,
+  "b": 47
+ },
+ "disc_px": 256
+}

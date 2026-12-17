@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" width="651" height="188.23">
+<!-- type · Outlined: glyphs are paths. To change the words, edit the spec and run tools/lettering.py. -->
+<metadata>{"spec": "type", "flavour": "outlined", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<path id="type-line-1" d="M56.46 124.53H109.37V110.35H73V44.5H56.46ZM149.64 44.5H133.09V124.53H149.64ZM176.96 124.53H193.5V87.42C193.5 83.98 193.45 77.16 193.13 68.78C197.64 76.89 201.72 83.82 204.03 87.47L227.34 124.53H244.8V44.5H228.31V84.08C228.31 87.47 228.36 94.08 228.58 100.25C225.41 94.5 221.97 88.44 220.09 85.43L194.36 44.5H176.96ZM272.12 124.53H288.66V102.51L299.24 90.21L321.86 124.53H340.92L310.15 79.09L340.12 44.5H320.3L300.53 67.6C296.56 72.38 292.58 77.1 288.66 81.83V44.5H272.12ZM401.91 124.53H418.45V102.51L429.03 90.21L451.65 124.53H470.71L439.94 79.09L469.91 44.5H450.09L430.32 67.6C426.35 72.38 422.37 77.1 418.45 81.83V44.5H401.91ZM509.26 44.5H492.72V124.53H509.26ZM533.04 58.68H557.32V124.53H573.86V58.68H598.09V44.5H533.04Z"><title>LINK KIT</title></path>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#c9a47a"/></g>
+</svg>

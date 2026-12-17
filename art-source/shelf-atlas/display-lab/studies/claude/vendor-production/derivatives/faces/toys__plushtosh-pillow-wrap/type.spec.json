@@ -1,0 +1,28 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "as-is",
+ "round": 12,
+ "fill": "#6f9bd8",
+ "outline": {
+  "color": "#f6efe2",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "Plushtosh",
+   "size": 140
+  }
+ ],
+ "corrections": "Alternating felt colours simplified to blue with a cream stitch-line outline.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Pillow wrap (toys/plushtosh-pillow-wrap)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.txt"
+  ],
+  "notes": null
+ }
+}

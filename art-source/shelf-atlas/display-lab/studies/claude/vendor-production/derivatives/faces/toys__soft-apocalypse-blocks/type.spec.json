@@ -1,0 +1,38 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "case": "upper",
+ "round": 10,
+ "tracking": 0.02,
+ "lines": [
+  {
+   "text": "Soft",
+   "size": 150,
+   "fill": "#e8641e",
+   "outline": {
+    "color": "#1c1c1c",
+    "width": 6
+   }
+  },
+  {
+   "text": "Apocalypse",
+   "size": 92,
+   "fill": "#c9ccd2",
+   "outline": {
+    "color": "#1c1c1c",
+    "width": 6
+   }
+  }
+ ],
+ "corrections": "Per-block felt colours simplified to orange; quilted silver APOCALYPSE set solid silver.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Four noisy blocks (toys/soft-apocalypse-blocks)",
+  "board": "early",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.txt"
+  ],
+  "notes": null
+ }
+}

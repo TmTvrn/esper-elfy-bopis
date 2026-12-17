@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 614.19 329.48" width="614.19" height="329.48">
+<!-- rotten-glitch-arcade · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "rotten-glitch-arcade", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "DejaVu Sans Mono", "weight": 700, "italic": false, "file": "DejaVuSansMono-Bold.ttf", "licence": "Bitstream Vera Fonts licence (DejaVu, public domain changes)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="rotten-glitch-arcade-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="1.84" x="307.1" y="106.43" text-anchor="middle" xml:space="preserve">ROTTEN</text>
+<text id="rotten-glitch-arcade-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="138" font-weight="900" x="307.1" y="216.83" text-anchor="middle" xml:space="preserve">GLITCH</text>
+<text id="rotten-glitch-arcade-line-3" font-family="&#x27;DejaVu Sans Mono&#x27;, system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="6.96" x="307.1" y="273.42" text-anchor="middle" xml:space="preserve">ARCADE</text>
+</defs>
+<rect id="badge" x="9.5" y="9.5" width="595.19" height="310.48" rx="18" fill="#0b0910" stroke="#2a1630" stroke-width="3" stroke-linejoin="round"/>
+<g id="rotten-glitch-arcade-line-1-layers"><use xlink:href="#rotten-glitch-arcade-line-1" fill="#2d4a06" stroke="#2d4a06" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#rotten-glitch-arcade-line-1" fill="#a6e021" stroke="#a6e021" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="rotten-glitch-arcade-line-2-layers"><use xlink:href="#rotten-glitch-arcade-line-2" fill="#5a0611" stroke="#5a0611" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#rotten-glitch-arcade-line-2" fill="#e3162e" stroke="#e3162e" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="rotten-glitch-arcade-line-3-layers"><use xlink:href="#rotten-glitch-arcade-line-3" fill="#ff2f9a"/></g>
+</svg>

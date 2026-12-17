@@ -1,0 +1,105 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type-outlined.svg",
+  "output_size": [
+    614.19,
+    329.48
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "DejaVu Sans Mono",
+      "weight": 700,
+      "italic": false,
+      "file": "DejaVuSansMono-Bold.ttf",
+      "licence": "Bitstream Vera Fonts licence (DejaVu, public domain changes)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "ROTTEN",
+    "GLITCH",
+    "ARCADE"
+  ],
+  "spec": {
+    "name": "rotten-glitch-arcade",
+    "source": {
+      "board": "cabinet",
+      "job": "toys/rotten-cherry-arcade-mystery-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "proposed_use": "Rotten Glitch Arcade",
+      "notes": "Pouch title re-set: acid-lime ROTTEN over big candy-red GLITCH, small hot-pink ARCADE (stands in for the pixel face). Master text is correct; no claims."
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#0b0910",
+      "stroke": "#2a1630",
+      "stroke_width": 3,
+      "rx": 18
+    },
+    "padding": 30,
+    "lines": [
+      {
+        "text": "ROTTEN",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 92,
+        "tracking": 0.02,
+        "case": "upper",
+        "fill": "#a6e021",
+        "round": 4,
+        "outline": {
+          "color": "#2d4a06",
+          "width": 6
+        }
+      },
+      {
+        "text": "GLITCH",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 138,
+        "tracking": 0.0,
+        "case": "upper",
+        "fill": "#e3162e",
+        "round": 6,
+        "outline": {
+          "color": "#5a0611",
+          "width": 8
+        },
+        "gap": 4
+      },
+      {
+        "text": "ARCADE",
+        "font": "DejaVu Sans Mono",
+        "weight": 700,
+        "size": 58,
+        "tracking": 0.12,
+        "case": "upper",
+        "fill": "#ff2f9a",
+        "gap": 8
+      }
+    ]
+  },
+  "spec_sha256": "fcb56da796ebc5255593837e2b515f4dd011218de5c2675352d4c743a11c44c1",
+  "sources": [],
+  "proposed_use": "Rotten Glitch Arcade",
+  "board": "cabinet",
+  "prompt": null,
+  "notes": "Pouch title re-set: acid-lime ROTTEN over big candy-red GLITCH, small hot-pink ARCADE (stands in for the pixel face). Master text is correct; no claims.",
+  "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171"
+}

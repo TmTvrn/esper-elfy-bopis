@@ -1,0 +1,37 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "case": "as-is",
+ "fill": "#f3e6cf",
+ "outline": {
+  "color": "#6b1d44",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "Peppermoon",
+   "size": 130
+  },
+  {
+   "text": "CRESCENT BEDSIDE LIGHT",
+   "size": 34,
+   "tracking": 0.14,
+   "outline": {
+    "color": "#6b1d44",
+    "width": 0
+   },
+   "fill": "#d6c4a4"
+  }
+ ],
+ "corrections": "Swash serifs approximated with Caladea Bold; product line from the prompt, no claims.",
+ "name": "type",
+ "source": {
+  "proposed_use": "Pack lettering for Pull the little star (toys/peppermoon-crescent-light)",
+  "board": "soft",
+  "files": [
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+   "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.txt"
+  ],
+  "notes": null
+ }
+}

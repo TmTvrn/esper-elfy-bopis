@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" width="605.5" height="301.08">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#5b3fc4"/></g>
+</svg>

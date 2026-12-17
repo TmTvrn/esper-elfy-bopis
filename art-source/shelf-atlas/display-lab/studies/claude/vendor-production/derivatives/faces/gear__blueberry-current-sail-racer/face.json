@@ -1,0 +1,45 @@
+{
+  "job_id": "gear/blueberry-current-sail-racer",
+  "title": "Split-hull sail racer",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+  "master_px": [
+    1248,
+    832
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blueberry-current-sail-racer/face.png",
+  "quad": [
+    [
+      208.0,
+      70.0
+    ],
+    [
+      1040.0,
+      72.0
+    ],
+    [
+      1040.0,
+      764.0
+    ],
+    [
+      208.0,
+      765.0
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the box front (edges measured from luminance steps against the ivory sweep)",
+  "face": "front panel",
+  "output_px": [
+    832,
+    695
+  ],
+  "alpha": true
+}

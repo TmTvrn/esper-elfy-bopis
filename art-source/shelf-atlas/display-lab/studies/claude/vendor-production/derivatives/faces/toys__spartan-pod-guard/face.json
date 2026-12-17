@@ -1,0 +1,123 @@
+{
+  "job_id": "toys/spartan-pod-guard",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+  "output_size": [
+    684,
+    773
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "face": "die-cut shelf badge, isolated from slate",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      228,
+      400
+    ],
+    [
+      258,
+      250
+    ],
+    [
+      330,
+      168
+    ],
+    [
+      440,
+      88
+    ],
+    [
+      560,
+      38
+    ],
+    [
+      700,
+      58
+    ],
+    [
+      830,
+      108
+    ],
+    [
+      912,
+      165
+    ],
+    [
+      872,
+      240
+    ],
+    [
+      882,
+      480
+    ],
+    [
+      862,
+      560
+    ],
+    [
+      856,
+      725
+    ],
+    [
+      742,
+      772
+    ],
+    [
+      590,
+      828
+    ],
+    [
+      440,
+      772
+    ],
+    [
+      328,
+      722
+    ],
+    [
+      300,
+      580
+    ],
+    [
+      298,
+      522
+    ],
+    [
+      248,
+      512
+    ]
+  ],
+  "earth_motif_note": "Bottom emblem is an Earth two-leaf seedling in a roundel (x 540-610, y 725-790), and the runaway seed sprouts a two-leaf Earth seedling (x 750-825, y 295-335). Prompt asked for no other text or symbols; flag both for a loop-band sprout.",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Pod Guard · Seed Duty"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "toys/juanitos-furrow",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/face.png",
+  "output_size": [
+    441,
+    220
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      365,
+      80
+    ],
+    [
+      815,
+      48
+    ],
+    [
+      828,
+      262
+    ],
+    [
+      400,
+      302
+    ]
+  ],
+  "face": "front of the curved pillow carton behind the toy (pillow curvature flattened by a planar warp); lower right partly hidden by a cup, lower left by the push bar",
+  "method": "cv2.getPerspectiveTransform on four face corners",
+  "earth_motif_note": "Blurred houseplant at top center of the room background (x 330-470, y 0-60), outside the carton crop.",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Furrow"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

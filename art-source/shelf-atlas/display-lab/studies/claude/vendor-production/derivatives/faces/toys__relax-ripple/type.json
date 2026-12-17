@@ -1,0 +1,58 @@
+{
+  "job_id": "toys/relax-ripple",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/type.svg",
+  "output_size": [
+    516.02,
+    223.18
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (live)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Ripple"
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 700,
+    "italic": true,
+    "fill": "#e3e6e8",
+    "outline": {
+      "color": "#1d4d40",
+      "width": 5
+    },
+    "lines": [
+      {
+        "text": "Ripple",
+        "case": "as-is",
+        "size": 140,
+        "tracking": 0.0
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Ripple"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

@@ -1,0 +1,42 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/type.svg",
+  "output_size": [
+    844.23,
+    320.59
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BOLT CREW",
+    "STACK SHIFT"
+  ],
+  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__lift-load-stack-shift.json",
+  "spec_sha256": "efab49b11d3804ea943bfd7a37e88169b0a8a821ee4bbb184b2925aa69aed43b",
+  "sources": [],
+  "proposed_use": "Stack Shift",
+  "board": "salvage",
+  "prompt": null,
+  "notes": null,
+  "job_id": "toys/lift-load-stack-shift"
+}

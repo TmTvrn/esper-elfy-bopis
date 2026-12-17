@@ -1,0 +1,93 @@
+{
+  "job_id": "retail/sunclub-splash-stencils",
+  "title": "Splash stencils",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/type.svg",
+  "method": "tools/lettering.py build",
+  "svg_size": [
+    803.04,
+    266.2
+  ],
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Sunclub",
+    "30 SPLASH STENCILS"
+  ],
+  "lettering_spec": {
+    "badge": {
+      "shape": "none"
+    },
+    "padding": 20,
+    "lines": [
+      {
+        "text": "Sunclub",
+        "font": "Inter Display",
+        "weight": 900,
+        "italic": true,
+        "size": 130,
+        "tracking": 0.0,
+        "case": "as-is",
+        "fill": "#fbf4e2",
+        "outline": {
+          "color": "#16306b",
+          "width": 14
+        },
+        "round": 2
+      },
+      {
+        "text": "30 Splash Stencils",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 66,
+        "tracking": 0.01,
+        "case": "upper",
+        "fill": "#f2559a",
+        "outline": {
+          "color": "#16306b",
+          "width": 8
+        },
+        "gap": 18
+      }
+    ],
+    "mark_lines": 1,
+    "source": {
+      "board": "water",
+      "prompt": "retail/sunclub-splash-stencils.txt",
+      "proposed_use": "Sunclub 30 Splash Stencils",
+      "files": [
+        "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg"
+      ],
+      "notes": "Name and count line only, per the prompt. The master's extra descriptor OUTDOOR WATER STENCIL KIT is dropped (prompt asked for no extra copy). Palm motifs in the master are not re-set."
+    },
+    "name": "type"
+  }
+}

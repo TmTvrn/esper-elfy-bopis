@@ -1,0 +1,57 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/type-outlined.svg",
+  "output_size": [
+    534.51,
+    286.58
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Sector",
+    "VAULT 13"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/type-spec.json",
+  "spec_sha256": "6b46d43023bfdb96379e6be3433c175e5b0c942036e24153e71a7d6b1bec7e0b",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+      "pixels": [
+        1152,
+        864
+      ]
+    }
+  ],
+  "proposed_use": "Vault 13",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sector-13-puzzle-vault.txt",
+  "notes": "Re-sets the bolted ivory badge wordmark; the 1 and 3 drum digits are set as the product line with the queue title Vault 13.",
+  "job_id": "retail/sector-13-puzzle-vault",
+  "placement": {
+    "board": "portal",
+    "title": "Vault 13",
+    "note": null
+  }
+}

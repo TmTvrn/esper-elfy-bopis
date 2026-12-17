@@ -1,0 +1,82 @@
+{
+  "job_id": "gear/neat-and-green-flock-roller",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__neat-and-green-flock-roller/mark.png",
+  "output_size": [
+    1192,
+    374
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "face": "STILLGROVE / FLOCK ROLLER lockup",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      35,
+      1000
+    ],
+    [
+      290,
+      895
+    ],
+    [
+      310,
+      845
+    ],
+    [
+      930,
+      825
+    ],
+    [
+      1215,
+      860
+    ],
+    [
+      1222,
+      1085
+    ],
+    [
+      700,
+      1125
+    ],
+    [
+      150,
+      1198
+    ],
+    [
+      35,
+      1195
+    ]
+  ],
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Reversible flock roller"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

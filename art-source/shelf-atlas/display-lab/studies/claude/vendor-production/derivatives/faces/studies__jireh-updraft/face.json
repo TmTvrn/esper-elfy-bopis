@@ -1,0 +1,155 @@
+{
+  "job_id": "studies/jireh-updraft",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.txt",
+  "output_px": [
+    762,
+    996
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Updraft · Sky Seeds",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "crop_quad": [
+    [
+      52,
+      80
+    ],
+    [
+      814,
+      80
+    ],
+    [
+      814,
+      1076
+    ],
+    [
+      52,
+      1076
+    ]
+  ],
+  "lid_polygon": [
+    [
+      290,
+      157
+    ],
+    [
+      573,
+      157
+    ],
+    [
+      640,
+      195
+    ],
+    [
+      698,
+      224
+    ],
+    [
+      732,
+      245
+    ],
+    [
+      732,
+      287
+    ],
+    [
+      744,
+      312
+    ],
+    [
+      794,
+      332
+    ],
+    [
+      811,
+      362
+    ],
+    [
+      798,
+      395
+    ],
+    [
+      752,
+      412
+    ],
+    [
+      723,
+      424
+    ],
+    [
+      690,
+      445
+    ],
+    [
+      590,
+      470
+    ],
+    [
+      432,
+      478
+    ],
+    [
+      273,
+      470
+    ],
+    [
+      182,
+      445
+    ],
+    [
+      148,
+      428
+    ],
+    [
+      123,
+      412
+    ],
+    [
+      73,
+      399
+    ],
+    [
+      57,
+      362
+    ],
+    [
+      73,
+      332
+    ],
+    [
+      136,
+      291
+    ],
+    [
+      119,
+      278
+    ],
+    [
+      123,
+      249
+    ],
+    [
+      148,
+      228
+    ],
+    [
+      219,
+      187
+    ]
+  ],
+  "method": "tools/cutout.py --rect 50,80,765,1000 (grabcut) of the whole toy, unioned with a hand polygon of the navy lid (lid_polygon) where it matched the navy backdrop; straight-on master, identity warp. The clear bell keeps the dark studio colour seen through it."
+}

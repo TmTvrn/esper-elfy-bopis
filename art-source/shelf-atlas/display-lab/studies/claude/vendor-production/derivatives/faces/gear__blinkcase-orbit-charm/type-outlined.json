@@ -1,0 +1,56 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/type-outlined.svg",
+ "output_size": [
+  720.63,
+  216.18
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "blinkcase"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/type.spec.json",
+ "spec_sha256": "3ee96e71f3344907138b803d74809375b242369b6fd96542967507bb03db0986",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1",
+   "pixels": [
+    1254,
+    1254
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "8ee012213b7c38bba9c3cbbb3de70857143d392d617fc168e2f631d1bdf7232d"
+  }
+ ],
+ "proposed_use": "Pack lettering for Orbit zip charm (gear/blinkcase-orbit-charm)",
+ "board": "charms",
+ "prompt": null,
+ "notes": null,
+ "job_id": "gear/blinkcase-orbit-charm",
+ "kind": "type",
+ "placement": {
+  "board": "charms",
+  "note": null
+ },
+ "worker": "W9",
+ "corrections": "Rainbow chrome simplified to orchid pink with a silver rim; the stray accent over the final e is dropped."
+}

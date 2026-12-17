@@ -1,0 +1,135 @@
+{
+  "job_id": "toys/relax-ripple",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/face.png",
+  "output_size": [
+    964,
+    780
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1152,
+      864
+    ],
+    [
+      0,
+      864
+    ]
+  ],
+  "face": "whole countertop toy, isolated from the studio sweep (the base is the printed surface)",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      100,
+      560
+    ],
+    [
+      150,
+      480
+    ],
+    [
+      270,
+      395
+    ],
+    [
+      280,
+      300
+    ],
+    [
+      330,
+      300
+    ],
+    [
+      345,
+      370
+    ],
+    [
+      520,
+      360
+    ],
+    [
+      525,
+      320
+    ],
+    [
+      570,
+      190
+    ],
+    [
+      580,
+      40
+    ],
+    [
+      665,
+      40
+    ],
+    [
+      660,
+      190
+    ],
+    [
+      745,
+      230
+    ],
+    [
+      760,
+      340
+    ],
+    [
+      980,
+      400
+    ],
+    [
+      1025,
+      430
+    ],
+    [
+      1060,
+      520
+    ],
+    [
+      1060,
+      700
+    ],
+    [
+      880,
+      815
+    ],
+    [
+      600,
+      790
+    ],
+    [
+      300,
+      720
+    ],
+    [
+      100,
+      650
+    ]
+  ],
+  "earth_motif_note": "The center sprout lifts strap leaves plus two broad pointed Earth-type leaves at the cup (x 490-620, y 440-500). Prompt asked for three hollow ribbon leaves curling; flag for a loop-band replacement if this toy is reused as a hero.",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Ripple"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

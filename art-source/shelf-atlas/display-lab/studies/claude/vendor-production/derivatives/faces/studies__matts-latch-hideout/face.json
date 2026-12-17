@@ -1,0 +1,51 @@
+{
+  "job_id": "studies/matts-latch-hideout",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    519,
+    669
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      20,
+      90
+    ],
+    [
+      585,
+      90
+    ],
+    [
+      585,
+      775
+    ],
+    [
+      20,
+      775
+    ]
+  ],
+  "method": "axis-aligned crop (front plane already square to camera) + tools/cutout.py grabcut --rect, shadow drop, pad 4",
+  "placement": {
+    "board": "hideout",
+    "note": null,
+    "title": "Latch pocket hideout"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "closed case, front",
+  "cutout_confidence": 0.671,
+  "cutout_bbox_in_crop": [
+    28,
+    12,
+    511,
+    661
+  ]
+}

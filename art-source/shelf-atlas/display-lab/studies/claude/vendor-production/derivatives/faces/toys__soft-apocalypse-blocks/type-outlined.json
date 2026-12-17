@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/type-outlined.svg",
+ "output_size": [
+  787.14,
+  374.02
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "file": "InterDisplay-Black.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "SOFT",
+  "APOCALYPSE"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/type.spec.json",
+ "spec_sha256": "df0fb52301f4222c32c48d1ea18da9e15aee3a1b9819bb703e919275cde4bd8f",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a",
+   "pixels": [
+    1536,
+    1024
+   ]
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.txt",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "323936ff1d690ba7cf552f5db68bbfa1a3ddc417ccdbeae79c982e38b0579116"
+  }
+ ],
+ "proposed_use": "Pack lettering for Four noisy blocks (toys/soft-apocalypse-blocks)",
+ "board": "early",
+ "prompt": null,
+ "notes": null,
+ "job_id": "toys/soft-apocalypse-blocks",
+ "kind": "type",
+ "placement": {
+  "board": "early",
+  "note": "Press E to squeeze the plush letters and play their sounds."
+ },
+ "worker": "W9",
+ "corrections": "Per-block felt colours simplified to orange; quilted silver APOCALYPSE set solid silver."
+}

@@ -1,0 +1,66 @@
+{
+ "job_id": "gear/bloblight-lamp-pair",
+ "title": "Two pools of light",
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+ "master_size": [
+  1152,
+  864
+ ],
+ "placement": {
+  "board": "soft",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W9",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face.png",
+ "output_size": [
+  955,
+  370
+ ],
+ "kind": "face",
+ "face": "BlobLight wordmark sign",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   90,
+   40
+  ],
+  [
+   1045,
+   40
+  ],
+  [
+   1045,
+   410
+  ],
+  [
+   90,
+   410
+  ]
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 67.6,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": {
+   "mode": "grabcut",
+   "rect": [
+    98,
+    48,
+    939,
+    354
+   ],
+   "pad": 0
+  }
+ },
+ "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from cutout in master space",
+ "aspect_basis": "measured edge lengths",
+ "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "notes": "Flat department print shot frontal; wordmark blob keyed off the dark plum wall."
+}

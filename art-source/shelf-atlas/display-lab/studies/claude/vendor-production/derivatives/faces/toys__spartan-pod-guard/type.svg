@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 878.74 277.34" width="878.74" height="277.34">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" letter-spacing="1.3" x="439.37" y="145.08" text-anchor="middle" xml:space="preserve">POD GUARD</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="48" font-weight="900" letter-spacing="5.76" x="439.37" y="208.24" text-anchor="middle" xml:space="preserve">SEED DUTY</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#2a1d0e" stroke="#2a1d0e" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#cfa552"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#f0d79a" stroke="#f0d79a" stroke-width="6" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#c3262d"/></g>
+</svg>
