@@ -130,7 +130,8 @@ test('packed geometry, registered against the live store layout',async t=>{
     models.add(id)
     for(const p of items){
       const fixture=extras.findLast(b=>b.level+'/'+b.x+'/'+b.z===p.display)
-      const stop=tour.find(v=>p.reverse?v.key===p.reverse:v.name===fixture?.title&&v.level===fixture.level)
+      const assigned=p.reverse||p.stop
+      const stop=tour.find(v=>assigned?v.key===assigned:v.name===fixture?.title&&v.level===fixture.level)
       if(!stop)continue
       const center=geometry.boundingBox.getCenter(new T.Vector3())
       center.multiplyScalar(p.size).applyAxisAngle(new T.Vector3(0,1,0),p.ry)
@@ -151,10 +152,12 @@ test('packed geometry, registered against the live store layout',async t=>{
   const displays=[...bays,...extras],eye=1.65
   const stops=new Map(tour.map(t=>[t.key,t]))
   const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
-  const unreachable=casting().filter(r=>r.sites.length&&!r.sites.some(s=>
-    aim.focus(stops.get(s.key),r.id,eye,visible)
-  ))
-  assert.deepEqual(unreachable.map(r=>r.name),[])
+  const unreachable=[]
+  for(const r of casting())for(const s of r.sites){
+    if(!aim.focus(stops.get(s.key),r.id,eye,visible))unreachable.push([r.id,s.key])
+  }
+  // This one copy moves with the lift. Its standing twin is at Rampart.
+  assert.deepEqual(unreachable,[['hazard_ogre','lift']])
   const misses=[]
   const matches=samples.filter(({p,pose})=>{
     const result=aim.hit(pose,1.62)

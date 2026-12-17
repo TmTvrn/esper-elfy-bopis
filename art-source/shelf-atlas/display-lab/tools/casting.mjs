@@ -27,8 +27,10 @@ export function casting(){
     const fixture=fixtures.get(item.display)
     // A wall and a freestanding island can share one line of toys.
     const distance=t=>Math.hypot(fixture.x-t.x,fixture.z-t.z)
-    const stop=item.reverse?tour.find(t=>t.key===item.reverse):fixture?tour.filter(t=>t.name===fixture.title && t.level===fixture.level)
-      .sort((a,b)=>distance(a)-distance(b))[0]:tour.find(t=>t.key===attractions[item.model])
+    const assigned=item.reverse||item.stop||(!fixture&&attractions[item.model])
+    const stop=assigned?tour.find(t=>t.key===assigned):fixture&&tour
+      .filter(t=>t.name===fixture.title && t.level===fixture.level)
+      .sort((a,b)=>distance(a)-distance(b))[0]
     const key=stop?.key
     if(!key)throw Error('No visit for '+item.model+' on '+fixture?.title)
     const {name,level}=stop

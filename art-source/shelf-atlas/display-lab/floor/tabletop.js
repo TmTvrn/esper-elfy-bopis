@@ -3,7 +3,7 @@
 import { STEP } from './levels.js'
 const navy='#171e48', red='#d5334d', mint='#55e8ca', milk='#ffedc9', honey='#ffbf38'
 const colors=[red,'#267cc8',honey,'#38ae92',milk,'#ff9cb8','#60409a']
-export function addTabletop({solid,box,put,art,label,logo}) {
+export function addTabletop({solid,box,put,art,label,logo,figure}) {
   const y=2*STEP, x=9.26, z=32.66, pi=Math.PI
   solid('Game Night',x-1.58,x+1.58,z-.91,z+.91,y,y+3.82)
   box(x,y+.129,z,3.16,.25,1.82,navy)
@@ -48,4 +48,36 @@ export function addTabletop({solid,box,put,art,label,logo}) {
   }
   put('spire',x-1.27,y+3.047,z,.408,.282,.426,red)
   box(x-1,y+3.193,z,1.139,.072,1.63,mint)
+
+  // Red and blue race counters. Seat each on a stack of two chips just
+  // above the finish line, turned a little towards the other player.
+  const center=x-1, row=z-.629, blue='#1576df'
+  for(const s of [-1,1]){
+    // The near edge of the logo overhangs the leftmost chip in the
+    // camera view. Shift both counters towards the open end of the rail.
+    const u=center-.06+.246*s, warm=s>0, tint=warm?red:blue
+    put('rod',u,y+3.245,row,.479,.032,.479,navy)
+    put('rod',u,y+3.276,row,.457,.035,.457,tint)
+    put('rod',u,y+3.297,row,.459,.013,.459,milk)
+    put('rod',u,y+3.316,row,.423,.026,.423,tint)
+    put('rod',u,y+3.333,row,.398,.01,.398,honey)
+    figure(warm?'springjeer':'globbo_prime',u,y+3.338,row,warm?.451:.476,pi-(warm?.042:.596),'games')
+    // Player colors continue down the light bars on the two sides of
+    // the run. Leave the posters and the TRY THE RUN! strip exposed.
+    for(const end of [-1,1]){
+      const post=center+s*.531
+      box(post,y+2.465,z+end*.736,.061,1.358,.042,tint)
+      for(let i=0;i<6;i++){
+        put('bulb',post,y+1.86+.228*i,z+end*.764,.043,.043,.035,i%2?milk:honey)
+      }
+    }
+  }
+  for(const end of [-1,1]){
+    const v=z+end*.815
+    box(center,y+3.156,v,1.13,.125,.034,navy)
+    for(let i=0;i<18;i++){
+      const u=center+(i-8.5)*.061
+      box(u,y+3.156+(i%2?.029:-.029),v+end*.021,.061,.058,.016,milk)
+    }
+  }
 }

@@ -109,7 +109,7 @@ export function buildFloor() {
   const cases=[],art=[],accents=[]
   buildSite({
     logo:(logo,x,y,z,ry,w,h)=>accents.push({logo,x,y,z,ry,w,h}),
-    figure:(model,x,y,z,size,ry)=>accents.push({model,x,y,z,size,ry}),
+    figure:(model,x,y,z,size,ry,stop)=>accents.push({model,x,y,z,size,ry,stop}),
     art:(...item)=>art.push(item),face:(...item)=>cases.push(item),
     solid:(area,x,X,z,Z,y=0,Y=4.9)=>solid(area,x,X,z,Z,y,Y)
   })

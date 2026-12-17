@@ -14,12 +14,12 @@ const wallTour=walls.map(w=>{
     const x=({forge:24.9,vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
     return [w.key,w.name,w.ref,w.level,x,z,w.x,45.19,w.level===2?3.02:2.23]
   }
-  const [x,z,target=w.z]=({village:[22.19,31.79,32.17],thimble:[23.7,41.42],charms:[-23.5,41.47],relay:[24.16,25.75],geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.45,24.35,20.86],
+  const [x,z,target=w.z,h=w.level===2?3.25:2.36]=({village:[22.19,31.79,32.17],thimble:[23.7,41.42],charms:[-23.5,41.47],relay:[24.16,25.75],geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.28,23.33,21.78,2.10],
     abyss:[-23.11,39.28],oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
     kitchen:[-22.93,4.35],garden:[22.87,4.02],splash:[23.28,20.23],prism:[24.16,4.25],
     bit:[-24.21,4.05],motor:[24.21,4.06],titans:[23.47,40.19]})[w.key]
     ||[w.side*(w.level===2?21.96:22.7),w.z]
-  return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,target,w.level===2?3.25:2.36]
+  return [w.key,w.name,w.ref,w.level,x,z,w.side*29.34,target,h]
 })
 const islandTour=exhibits.map(e=>{
   const [x,z,h=2.07]=({claw:[13.90,5.12,2.17],rail:[6.25,6.23],crayons:[-5.97,7.81],hatch:[12.65,14.17,2.68],

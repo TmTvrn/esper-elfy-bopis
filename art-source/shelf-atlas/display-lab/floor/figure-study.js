@@ -1,6 +1,7 @@
 import { createAim } from './figure-aim.js'
 import { createPreview } from './figure-preview.js'
 import { inspectionTarget, nearestExhibit } from './inspect.js'
+import { tour } from './tour.js'
 import { nameplate } from './nameplate.js'
 
 // Static casts can be picked up in Explore. Animated display props keep
@@ -9,6 +10,7 @@ export function figureStudy(renderer,extras){
   const aim=createAim(extras),preview=createPreview(renderer)
   const names=new Map()
   const places=new Map(extras.map(b=>[b.level+'/'+b.x+'/'+b.z,b.title]))
+  for(const s of tour)places.set(s.key,s.name)
   let version=0
   async function loadNames(){
     const response=await fetch(new URL('../casting/roster.tsv',import.meta.url))
@@ -39,7 +41,7 @@ export function figureStudy(renderer,extras){
     describe({model,placement}){
       const id=model==='shardling'?'amethyst_crawler':model
       const {name=nameplate(id),suffix='Figure'}=names.get(id)??{}
-      const location=places.get(placement.display)
+      const location=places.get(placement.reverse||placement.stop||placement.display)
       return {name,shelf:location||'Save Sparky',source:(location?'Save Sparky   ·   ':'')+suffix}
     }
   }

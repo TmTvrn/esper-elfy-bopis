@@ -6,7 +6,7 @@ const ink='#194075', ocean='#1779ab', tide='#32c3e2', ice='#8efff4', shell='#fff
 const rose='#ff64b5', peach='#ffad80', gold='#ffdc5f', violet='#ae91f7', lavender='#ecbcff'
 const rainbow=[rose,lavender,violet,tide,ice,gold,peach]
 
-export function addBubbles({box,ball,label,put,solid,art,logo}) {
+export function addBubbles({box,ball,label,put,solid,art,logo,figure}) {
   const disk=(x,y,z,r,h,c)=>put('rod',x,y,z,r,h,r,c)
   const frame=(x,y,z,w,h,d,c)=>box(cx+x,y,cz+z,w,h,d,c)
   solid('Bubbleform',cx-1.77,cx+1.77,cz-1.71,cz+1.71,0,1.71)
@@ -72,6 +72,32 @@ export function addBubbles({box,ball,label,put,solid,art,logo}) {
     const a=2.4*j,r=.278+.41*(j%3)/2
     bubble(r*cos(a),2.232+j*.079,r*sin(a),.243+(j%5)*.063,j)
   }
+
+  // The two sample wands hold little pools of soap film. Dark centres
+  // keep Brill's own tiny gold loop clear of the pearls behind the toys.
+  function wand(model,offset,y,d,feet,size,yaw,trim,film){
+    const z=cz+offset,x=cx+1.453,stem=cx+1.178
+    const collar=y-d*.45
+    disk(stem,1.663,z,.323,.098,ink)
+    disk(stem,1.723,z,.29,.028,trim)
+    disk(stem,(1.734+collar)/2,z,.12,collar-1.734,trim)
+    for(const h of [1.782,collar-.093])disk(stem,h,z,.149,.043,gold)
+    put('bead',stem,y,z,.094,d,d,trim)
+    put('bead',stem+.016,y+.014*d,z,.097,.922*d,.922*d,ice)
+    put('bead',stem+.034,y+.016*d,z,.099,.851*d,.851*d,film)
+    // Twin glints on the wet rim and a clip for the feet at the bottom.
+    put('bead',stem+.063,y+.34*d,z+.276*d,.047,.087*d,.216*d,shell,.676)
+    ball(stem+.061,y+.223*d,z+.374*d,.065*d,shell)
+    put('rod',x-.045,feet-.051,z,.491,.081,.558*d,trim)
+    put('rod',x-.045,feet-.011,z,.493,.022,.521*d,shell)
+    figure(model,x,feet,z,size,half+yaw,'bubbles')
+  }
+  wand('bubble_wisp',.617,2.509,1.071,2.123,.727,.079,rose,ink)
+  wand('dewdrop_minnow',-.687,2.388,.896,2.076,.598,-.19,gold,'#523777')
+
+  // Three beads just off the tip of Brill's ring.
+  for(const [y,z,d,i] of [[2.887,.978,.099,3],[2.977,1.058,.14,6],[3.094,1.176,.174,0]])
+    bubble(1.371,y,z,d,i)
   for(const s of [-1,1]){
     bubble(0,3.548,s*1.316,.722,s+2)
     bubble(.063*s,4.125,s*1.041,.609,s+3)

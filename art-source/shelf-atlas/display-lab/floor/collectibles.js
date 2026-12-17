@@ -33,7 +33,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
   // fixtures separately while sharing their geometry and material.
   function byDisplay(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused display asset '+name)
-    for(const group of Map.groupBy(items,p=>p.display).values()){
+    for(const group of Map.groupBy(items,p=>p.display??p.stop).values()){
       batch(name,geometry,material,group,aspect,maxDistance)
     }
   }

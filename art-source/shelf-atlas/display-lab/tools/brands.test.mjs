@@ -106,6 +106,8 @@ function packModels(pack){
 
 test('each placed toy has exactly one model across all floor packs',()=>{
   const toys=buildFloor().accents.filter(p=>p.model)
+  const resident=new Set(toys.filter(p=>!p.stop).map(p=>p.model))
+  for(const p of toys)if(p.stop)assert.ok(resident.has(p.model),'Missing home shelf for '+p.model)
   const casts=packs.flatMap(packModels)
   assert.equal(casts.length,new Set(casts.map(n=>n.name)).size)
   assert.deepEqual(new Set(toys.map(p=>p.model)),new Set(['shardling',...casts.map(n=>n.name)]))

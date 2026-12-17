@@ -7,7 +7,7 @@ const gold='#ffb92e', white='#fff5da', aqua='#60efdb', blue='#347ae9', mint='#36
 const accents=[blue,violet,mint], buttons=[gold,rose,blue,mint]
 const pi=Math.PI
 
-export function addArcade({box,ball,put,label,solid,face}) {
+export function addArcade({box,ball,put,label,solid,face,figure}) {
   const block=(x,y,z,...args)=>box(x,STEP+y,z,...args)
   const oval=(x,y,z,...args)=>put('bead',x,STEP+y,z,...args)
   const lamp=(x,y,z,r,c)=>ball(x,STEP+y,z,r,c)
@@ -117,6 +117,30 @@ export function addArcade({box,ball,put,label,solid,face}) {
       block(x,y,z-.208,1.207,.043,.467,c)
       cases(x,y+.181,z-.37,5,.229,.307,10*k+row*5,-1)
     }
+  }
+  // Three cartridge podiums above the demos. Each cartridge shares the
+  // colour and pixel motif of its terminal. Scoreblaze takes first place.
+  for(const [k,model,size,rank] of [[0,'pipkin_wisp',.72,2],[1,'scoreblaze',1.06,1],[2,'voltkin',.73,3]]){
+    const x=4.75+(1-k)*1.337,z=k===1?30.48:30.67
+    const h=2.72+[0,.35,.21,.095][rank],metal=[ink,gold,'#b5e9ff','#fa9a66'][rank]
+    block(x,2.665,z,1.225,.063,.755,black)
+    block(x,(h+2.696)/2,z,1.024,h-2.696,.67,accents[k])
+    block(x,h-.012,z,1.147,.051,.718,metal)
+    for(const s of [-1,1])for(let n=0;n<3;n++)
+      block(x+s*(.209+n*.107),h-.096,z-.34,.059,.064,.014,ink)
+    disc(x,h-.079,z-.367,.247,.051,metal)
+    sign(String(rank),x,h-.079,z-.395,.145,.152,metal,ink)
+    // Medal backs silhouette the winners against the dark ceiling.
+    const d=rank===1?1.252:.905
+    const center=h+d*.42
+    disc(x,center,z+.337,d,.067,ink)
+    disc(x,center,z+.299,d-.064,.022,metal)
+    disc(x,center,z+.281,d-.177,.022,[rose,'#5977e6',aqua][k])
+    for(let i=-2;i<=2;i++){
+      const a=i*.401
+      block(x+d*.449*Math.sin(a),center+d*.449*Math.cos(a),z+.28,.039,.039,.02,white,0,0,.785)
+    }
+    figure(model,x,STEP+h+.014,z,size,pi+(k-1)*.34,'kiosk')
   }
   // Four shallow, face-out rows like the opposite wall of the concept.
   sign('VIDEO GAMES',4.75,2.398,31.58,3.91,.373,black,aqua,0)

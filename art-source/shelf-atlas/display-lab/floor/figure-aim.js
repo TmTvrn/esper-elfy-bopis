@@ -74,7 +74,8 @@ export function createAim(extras=[]){
     const copies=[]
     for(const {placement,center,scale} of models.get(model)??[]){
       const mount=fixtures.get(placement.display)
-      if(placement.reverse ? placement.reverse!==stop.key :
+      const assigned=placement.reverse||placement.stop
+      if(assigned ? assigned!==stop.key :
         mount&&(mount.title!==stop.name||mount.level!==stop.level))continue
       const x=stop.x-center.x,z=stop.z-center.z,y=center.y-stop.y-eye
       const d=Math.hypot(x,z)

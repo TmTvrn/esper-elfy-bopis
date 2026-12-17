@@ -487,6 +487,18 @@ function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
   box(u,2.096,-.851,1.127,.119,.681,gold)
   banner('STRIKE!',u,1.978,-.51,1.054,.217,ink,sky)
   figure('crinkleton',u,2.156,-.835,1.244,-.124)
+  // The prize is a wind-up toy. Its brass key faces the pinsetter,
+  // with a cherry button and two dark recesses in the tilted bow.
+  const key=u-.041
+  disk(key+.055,2.535,-1.003,.198,.112,.198,cherry,half)
+  disk(key+.027,2.535,-1.08,.089,.14,.089,gold,half,.428)
+  box(key,2.535,-1.137,.264,.081,.054,gold,0,0,-.461)
+  for(const s of [-1,1]){
+    const x=key+s*.118,y=2.535-s*.059
+    disk(x,y,-1.136,.201,.059,.201,gold,half)
+    disk(x,y,-1.166,.101,.008,.101,ink,half)
+  }
+  ball(key,2.535,-1.165,.081,cherry)
   disk(u,3.995,-.874,.208,1.198,.208,berry)
   box(.541,3.564,-.813,1.365,.113,.151,pink)
   for(const k of [-1,1])for(let i=0;i<16;i++){
@@ -756,6 +768,18 @@ function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
     for(let k=0;k<2;k++)put('spire',x,h+t*(.49+.246*k),-1.153,.525-k*.1,t*.618,.079,ink)
   }
   figure('sporelight_drifter',-.831,2.408,-1.36,.726,pi-.197)
+  // A second layer of cut paper echoes the castle on the book jacket.
+  // Pinprick windows carry the light of the moon into the dark pines.
+  const dusk='#352051'
+  box(-.087,h-.017,-1.138,.928,.034,.259,gold)
+  for(const [x,eave,w,z] of [[-.359,1.981,.218,-1.207],[.173,1.938,.28,-1.207],[-.106,2.257,.323,-1.219]]){
+    box(x,(h+eave)/2,z,w,eave-h,.046,dusk)
+    put('spire',x,eave+w*.534,z-.002,w*1.39,w*1.157,.067,plum)
+    for(const s of [-1,1])box(x+s*w*.211,eave-.148,z-.026,.041,.112,.016,paper)
+    ball(x,eave+w*1.113,z-.009,.042,gold)
+  }
+  box(-.106,h+.156,-1.246,.097,.312,.017,gold)
+  disk(-.106,h+.311,-1.246,.097,.019,.097,gold,half)
   for(const x of [-1.746,.782])bead(x,2.483,-1.098,.204,2.393,.194,berry)
   const r=rack(1.326,-.166,.93,1.429,4,.557,ids,ink,gold,2)
   // The woodland silhouette lamp from the reference becomes a carousel

@@ -24,6 +24,13 @@ export function boltCrew({fixture,solid,details,source,accents}) {
       const v=k*.562
       accents.push({logo:'bolt',x:X(0,v),y:3.499,z:Z(0,v),ry:ry+(k<0?pi:0),w:1.995,h:.737})
     }
+    const basket=1.324,deck=2.753,step=3.128
+    if(side>0)for(const [model,u,y,v,size,turn] of [
+      ['static_prefect',basket-.128,deck,.211,.641,-.19],
+      ['collarvent',-1.471,step,-.147,.571,.111]
+    ]){
+      accents.push({model,display:'0/'+x+'/'+z,stop:'crane',x:X(u,v),y,z:Z(u,v),size,ry:ry+turn})
+    }
     details.push(({put,label})=>{
       const piece=(type,u,y,v,w,h,d,col,rx=0,rz=0)=>put(type,X(u,v),y,Z(u,v),w,h,d,col,rx,ry,rz)
       const box=(...args)=>piece('box',...args)
@@ -127,6 +134,27 @@ export function boltCrew({fixture,solid,details,source,accents}) {
         beam(1.55,3.94,1.55+k*.222,3.68,-.09,.102,.16,ink)
         beam(1.55+k*.222,3.68,1.55+k*.105,3.51,-.09,.08,.16,gold)
       }
+      // The signaler points to the grabber from the service platform.
+      // The other crew member rides the step on the counterweight.
+      box(1.156,deck-.073,-.025,1.234,.099,1.095,dark)
+      box(basket,deck-.014,-.025,.871,.028,1.13,silver)
+      box(basket,deck+.338,-.045,.782,.678,.068,ink)
+      for(const k of [-1,1]){
+        const v=-.025+k*.556
+        box(basket,deck+.339,-.045+k*.039,.731,.636,.019,k>0?blue:light)
+        box(basket,deck-.069,v,.87,.102,.052,gold)
+        for(let j=-2;j<=2;j++)box(basket+.106*j,deck-.069,v+k*.029,.054,.094,.014,ink,0,-.452)
+        for(const s of [-1,1])disk(basket+s*.359,deck-.067,v+k*.03,.026,.021,ivory)
+      }
+      // The other aisle sees a pair of lift arrows on the cab door.
+      for(const y of [deck+.305,deck+.496])for(const s of [-1,1])
+        beam(basket,y,basket+s*.205,y-.119,-.103,.079,.026,ink)
+      box(1.598,deck+.059,.373,.17,.118,.235,ink)
+      box(1.598,deck+.153,.39,.032,.15,.032,silver,0,.216)
+      piece('bulb',1.584,deck+.223,.39,.083,.083,.083,orange)
+      box(-1.471,step-.041,-.128,.744,.082,.626,gold)
+      box(-1.471,step-.039,.191,.725,.043,.023,blue)
+      box(-1.471,step+.335,-.401,.69,.67,.041,light)
       box(-1.471,3.368,-.5,.762,2.59,.173,ink)
       for(const k of [-1,1]){
         const y=k>0?4.41:3.86

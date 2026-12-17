@@ -22,7 +22,8 @@ const creatures=['jellykeep','windup_envoy','gloaming_daub','orbitot','patchgrow
 const base=new Set(['shardling',...bullies,...creatures])
 const byFloor=new Map()
 for(const p of buildFloor().accents){
-  if(!p.model || base.has(p.model))continue
+  // Cameos above a demo reuse the cast from the character’s home shelf.
+  if(!p.model || p.stop || base.has(p.model))continue
   const level=Number(p.display.split('/')[0])
   if(![0,1,2].includes(level))throw Error('Missing floor for '+p.model)
   byFloor.set(p.model,Math.min(level,byFloor.get(p.model)??Infinity))

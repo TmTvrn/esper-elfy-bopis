@@ -49,7 +49,7 @@ export const rearDisplays=[
   [10,'trial','Time Trial',28,1,-25.46,15.5,-21.18,15.5,timeTrial],
   [19,'tricks','Pocket Circus • Mirror act',4,2,7,43.19,7,39.37,pocketCircus],
   [22,'lift','Lift Crew',34,0,26.46,14.23,22.57,15.54,liftCrew],
-  [14,'fold','Fold City',21,0,5.099,43.91,6.932,39.8,foldCity],
+  [14,'fold','Fold City',21,0,4.78,42.35,6.44,39.8,foldCity],
   [45,'starclock','Starclock',11,2,-7,43.48,-7,39.54,starclock],
 ]
 export function rearShelf(ctx,bay){
