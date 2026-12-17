@@ -1,0 +1,73 @@
+{
+ "slug": "petalwhip",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "3",
+  "slug": "petalwhip",
+  "parent": "retail/petalfast-kiosk",
+  "aspect": "1:1",
+  "application": "Mousse lid",
+  "illustration": "Swirl raspberry mousse into a speckled blossom. At the last turn one creamy leaf folds into the shape of a tiny spoon. A slim ivory ring frames the flower. Keep the blossom and spoon inside the circle."
+ },
+ "parent_job": "retail/petalfast-kiosk",
+ "template": "round",
+ "size_mm": [
+  241.92,
+  241.92
+ ],
+ "size_provisional": true,
+ "size_source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk (dieline.json:circ, dieline.json:h, dia = circ / pi)",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "f69494f162fd800000a18fcc5c5bb969ae351360",
+  "sha256": "c126cf3680d415dbdba7c2da40c7f72e80773109690462bdaf762b70ddf84308",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg",
+ "crop": "circular crop of the full master (square master inscribed; corners fall outside the lid); pairing lockup set on a #6d3a47 band (darkest master palette colour) for contrast",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/metadata.json",
+  "metadata_sha256": "4ae533d1728199914046203b34c05f88dc7d9873e77a98afeb0f45315aa912d0",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+  "input_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "c126cf3680d415dbdba7c2da40c7f72e80773109690462bdaf762b70ddf84308",
+  "our_sha256": "c126cf3680d415dbdba7c2da40c7f72e80773109690462bdaf762b70ddf84308",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/prompt.txt",
+  "prompt_sha256": "38ba6cf23d2804f071b726c7cfe46835f2e87ba8fec28e2de569b245c21c8b0e",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nSwirl raspberry mousse into a speckled blossom. At the last turn one creamy leaf folds into the shape of a tiny spoon. A slim ivory ring frames the flower. Keep the blossom and spoon inside the circle.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py petalwhip --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg --branch neon/vendor-art --commit f69494f162fd800000a18fcc5c5bb969ae351360 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/petalwhip/petalwhip.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark-small.png",
+  "sha256": "e3372d41b7e45ff13075f612bc2852ccea6788ad601d5a539871a560282d7903",
+  "commit": "f64d2c746feb11a7cbd007d248dd8b5508e245ad"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "plate.png": "3 px/mm",
+  "atlas.png": "1024x1024, 4.167 px/mm, faces ['top']",
+  "plate.webp": "transparent perimeter (game_derivative sign)",
+  "proof.jpg": "96 px shelf row in colour and gray"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-17T23:58:23Z"
+}

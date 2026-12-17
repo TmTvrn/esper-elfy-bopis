@@ -1,0 +1,18 @@
+{
+ "job_id": "studies/red-mill-counter-tin",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/studies__red-mill-counter-tin.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.png",
+   "sha256": "abe2225cb535b8a28cffce6fd039c607ac6e4b49d27759af2aa93b890b9a3ad1"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.json",
+   "sha256": "bca7ee1f48a6bb73c824f14c741f8ef4f0a95665e83821e8cec53a7045164d65"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

@@ -38,7 +38,8 @@
     "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
   },
   "notes": [
-    "hang tag: front = face art (fitted), back = lettering + copy; hole at the left end"
+    "hang tag: front = face art (fitted), back = lettering + copy; hole at the left end",
+    "trim: production trim: six cream cords grouped 1+2+3 (Astra, issue #1 23:49); drawn by tools/workers/solweft/trim.py"
   ],
   "tool": {
     "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
@@ -46,5 +47,18 @@
       "tools/dieline.py",
       "tools/flat_to_texture.py"
     ]
-  }
+  },
+  "trim": {
+    "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/trim-strip.svg",
+    "sha256": "22e3f93ddd2d9224645068b3ffd7c71d15adc72efc23d1a73fa9ee4419d25555",
+    "panel": "front",
+    "rect_mm": [
+      3,
+      26,
+      54,
+      3.2
+    ],
+    "grouping": "1+2+3"
+  },
+  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/solweft/trim.py"
 }

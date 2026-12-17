@@ -25,5 +25,7 @@
  },
  "status": "ready",
  "worker": "N7-A",
- "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py",
+ "runtime": "hold",
+ "runtime_note": "Whole dispenser with human-looking front teeth; Astra 23:02 asks for translucent wedges and no human smile. Use face.png and mark v2 until the master is redrawn."
 }

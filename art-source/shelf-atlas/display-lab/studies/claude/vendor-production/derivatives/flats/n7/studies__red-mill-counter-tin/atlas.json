@@ -4,12 +4,12 @@
   "sources": [
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/dieline.json",
-      "commit": "1b84255ed33ad364968347d2e0691ebc78340bf2",
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
       "sha256": "5e16aee500afd7615cefa09c54d8d641693b50da8ade27951eb666428c8e58f4"
     },
     {
       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/flat.svg",
-      "commit": null,
+      "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
       "sha256": "1731e2bcc34787b8d24538be286d54e5dbb16db29306916c43480c61077c1ecc",
       "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
     }

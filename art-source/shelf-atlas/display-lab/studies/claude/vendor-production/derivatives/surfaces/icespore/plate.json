@@ -1,0 +1,73 @@
+{
+ "slug": "icespore",
+ "status": "ready",
+ "brief": {
+  "wave": "01-night-market",
+  "lane": "2",
+  "slug": "icespore",
+  "parent": "retail/icespore-nectar",
+  "aspect": "1:1",
+  "application": "Slush handle",
+  "illustration": "Float a clear sapphire mushroom cap above a tiny cluster of suspended prism gills. Make a luminous turquoise silhouette with two large beads of condensation. Leave a deep ultramarine field behind it for the light box."
+ },
+ "parent_job": "retail/icespore-nectar",
+ "template": "drop",
+ "size_mm": [
+  100,
+  120
+ ],
+ "size_provisional": true,
+ "size_source": "template default",
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg",
+  "branch": "neon/vendor-art",
+  "commit": "f69494f162fd800000a18fcc5c5bb969ae351360",
+  "sha256": "9b8e751059fa97be44d3537134661ecb8fe1b633dd1964527de04231db06ad60",
+  "pixels": [
+   1024,
+   1024
+  ]
+ },
+ "master_link_in_svg": "../../../../../neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg",
+ "crop": "teardrop die-cut over the master (art kept whole underneath the clip)",
+ "crop_rect": null,
+ "neon": {
+  "metadata_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/metadata.json",
+  "metadata_sha256": "55a0c6b25998a7b30d45510f0e63ed2c537cacf76f3ba49040d48e8648959f79",
+  "model": "Nano Banana 3",
+  "tool": "generate_image",
+  "pixel_size": [
+   1024,
+   1024
+  ],
+  "submitted_aspect_ratio": "1:1",
+  "requested_aspect": "1:1",
+  "host_aspect_note": null,
+  "input_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/icespore-nectar.png",
+  "input_sha256": "fff15910ba0ad682a912157745bf6090a4ca41c762f8c79ac5b25437cc852b5b",
+  "source_branch": "codex/vendor-production",
+  "source_revision": "8263da7c9a264882a9ed1c169d3ea9f98f640dd0",
+  "neon_output_sha256": "9b8e751059fa97be44d3537134661ecb8fe1b633dd1964527de04231db06ad60",
+  "our_sha256": "9b8e751059fa97be44d3537134661ecb8fe1b633dd1964527de04231db06ad60",
+  "sha256_match": true,
+  "prompt_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/prompt.txt",
+  "prompt_sha256": "6de96efe63f8fa463be0322f967261c4c04c6300dd411ca3ade81f8f1c1d8e8c",
+  "prompt": "Make a single edge-to-edge print illustration for a physical product in the Wonder Wheel store. Use the attached image as the style and color reference. Preserve the identity of this brand. Draw the artwork itself, with no perspective or staged product photo. Leave out typography, logos, borders, crop marks and watermarks. Do not add Earth animals. Favor striking silhouettes, a distinct foreground and a legible motif at small size.\n\nFloat a clear sapphire mushroom cap above a tiny cluster of suspended prism gills. Make a luminous turquoise silhouette with two large beads of condensation. Leave a deep ultramarine field behind it for the light box.\n\nAspect 1:1."
+ },
+ "regenerate": "VP_SCRATCH=<scratch> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py icespore --master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg --branch neon/vendor-art --commit f69494f162fd800000a18fcc5c5bb969ae351360 --master-file <checkout of neon/vendor-art>/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/icespore/icespore.jpg",
+ "render_note": "master bytes contain an embedded metadata block with \"<svg\"; previews and atlas rendered from a lossless PNG decode of the pixels (not kept); plate.svg links the untouched master",
+ "pairing": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/mark-small.png",
+  "sha256": "995bd457f8ffce8d7060c8ebbfe268c631977db6e0ea1f56bd7f438e54a8362c",
+  "commit": "f64d2c746feb11a7cbd007d248dd8b5508e245ad"
+ },
+ "outputs": {
+  "plate.svg": "layers art (linked master), pairing, guide, cut, info",
+  "plate.png": "3 px/mm",
+  "atlas.png": "1024x1024, 8.400 px/mm, faces ['front']",
+  "plate.webp": "transparent perimeter (game_derivative sign)",
+  "proof.jpg": "96 px shelf row in colour and gray"
+ },
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/surface_plate.py",
+ "made": "2026-12-17T23:56:49Z"
+}
