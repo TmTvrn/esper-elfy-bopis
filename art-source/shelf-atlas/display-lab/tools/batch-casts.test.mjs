@@ -9,7 +9,7 @@ import {casting} from './casting.mjs'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {batch2,polished,batch3} from '../floor/cabinet-casts.js'
+import {batch2,polished,batch3,gallery} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -21,8 +21,8 @@ const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
 hook.deregister()
 
-const editions=[['pilot',batch2],['revised',polished],['third group',batch3]]
-const ids=Object.keys({...batch2,...batch3})
+const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery]]
+const ids=Object.keys({...batch2,...batch3,...gallery})
 const {accents,bays,extras,decorate}=buildFloor()
 const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
 const displays=[...bays,...extras]
@@ -109,6 +109,13 @@ function clearances(geometry,p){
   return nearby.sort((a,b)=>a.distance-b.distance)
 }
 
+// The portrait revisions deliberately correct several flattened or
+// truncated silhouettes. Lock the new proportions and still run the
+// physical clearances against every original and replacement below.
+const portraitBounds={
+  cone_tusker:[.591,.779,1],ranger_gecko:[1,.949,.726],
+  thornwail:[1,.927,.546],vitreel:[.578,1,.256]
+}
 const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
@@ -123,7 +130,7 @@ for(const [i,[name,edition]] of editions.entries()){
     }
     const path='../studies/neon/'+edition[id]
     const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
-      {emissive:!['ranger_gecko','stripe_grinner'].includes(id)})
+      {emissive:!['ranger_gecko','stripe_grinner','thornwail'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     register(id,geometry,model.doubleSided,[aim])
@@ -134,10 +141,15 @@ for(const [i,[name,edition]] of editions.entries()){
     const stats=checkMesh(model)
     const source=originals.get(id)
     const oldTris=(source.index?.count??source.attributes.position.count)/3
-    assert.ok(stats.triangles<oldTris)
+    // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
+    // shards and an iris. Cap this specific study at its reviewed cost.
+    if(edition===gallery&&id==='vitreel')assert.ok(stats.triangles<=3016)
+    else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
-    assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
+    const target=edition===gallery&&portraitBounds[id]
+    if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
+    else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
     const center=geometry.boundingBox.getCenter(new T.Vector3())
     assert.ok(Math.hypot(center.x,center.z)<.001)
     t.diagnostic(oldTris+' → '+stats.triangles+' triangles, '+stats.welded+' welded vertices, '+stats.shells+' shells, minimum corner dot '+stats.minDot.toFixed(3))

@@ -72,10 +72,10 @@ export function paperWorks(kit){
     leaf(nut+s*.31,.642,.147,.214,-s*.526,s<0?jade:red)
   }
   box(nut,.218,.353,.878,.185,.503,teal)
-  box(nut,.816,.353,.878,.139,.503,coral)
-  logo('paper',nut,.818,.62,.398,.13)
+  box(nut,.865,.353,.878,.081,.503,coral)
+  logo('paper',nut,.865,.62,.38,.076)
   label('LODECONE  KIT',nut,.219,.617,0,.727,.119,teal,cream)
-  figure('cone_tusker',nut+.026,.311,.365,.756,-.98)
+  figure('cone_tusker',nut+.026,.311,.398,.646,-.98)
 
   // Scrivener stands on a stack of sketchbooks in front of a sheet
   // torn from the top pad. The punch holes follow the margin rule.

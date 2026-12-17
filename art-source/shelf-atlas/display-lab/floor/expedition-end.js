@@ -75,7 +75,7 @@ export function expeditionEnd(kit){
   cord(-.02,.576,.498,.747,.465,.024,amber)
   box(0,.629,.491,.768,.146,.042,pine)
   label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
-  figure('ranger_gecko',-.155,.8,.303,.699,-.045)
+  figure('ranger_gecko',-.155,.8,.317,.699,-.045)
   // Longsight scouts beside Moplurk at the end of the rope bridge.
   figure('longsight',.3,.8,.33,.3,-.3)
 

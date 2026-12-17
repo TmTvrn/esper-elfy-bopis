@@ -524,7 +524,7 @@ function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
     bead(u,h,v,.424,.435,.442,pop[(i+j)%6],0,0,.166*i)
     for(const k of [-1,1])ball(u+k*.073,h+.035,v+(j===2?-.21:.21),.067,ink)
   }
-  for(const k of [-1,1])figure('crinkleton',.139,1.617,.054+k*.279,.722,k<0?pi+.146:-.187)
+  for(const k of [-1,1])figure('crinkleton',.139,1.648,.054+k*.279,.722,k<0?pi+.146:-.187)
   // A little bowling lane extends out of the side of the prize case.
   const h=rack(1.165,.093,1.031,2.494,1,.616,inventory(30,6,6,14,1,2,3),blue,gold,2)
   box(1.165,1.193,.071,1.05,.12,2.52,paper)
@@ -543,7 +543,7 @@ function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
   for(const k of [-1,1])box(u+.476*k,1.685,-.942,.072,.853,.083,blue)
   box(u,2.096,-.851,1.127,.119,.681,gold)
   banner('STRIKE!',u,1.978,-.51,1.054,.217,ink,sky)
-  figure('crinkleton',u,2.156,-.835,1.244,-.124)
+  figure('crinkleton',u,2.156,-.751,1.222,-.124)
   // The prize is a wind-up toy. Its brass key faces the pinsetter,
   // with a cherry button and two dark recesses in the tilted bow.
   const key=u-.041

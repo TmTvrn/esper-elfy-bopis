@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
-import {cabinetCasts,cabinetPair,batch2,batch3,approved,polished} from '../floor/cabinet-casts.js'
+import {cabinetCasts,cabinetPair,batch2,batch3,gallery,approved,polished} from '../floor/cabinet-casts.js'
 
 test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
   assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
@@ -189,4 +189,15 @@ test('third group studies stay opt-in and leave other installed editions alone',
     assert.equal(path,'batch-3/'+model.replaceAll('_','-')+'/'+model+'_b3.glb')
     assert.ok(!Object.hasOwn(current,model))
   }
+})
+
+test('the Gallery review swaps only the eight named toys and preserves the original comparison',()=>{
+  const installed=Object.keys(approved)
+  const current=cabinetPair(null,true,installed)
+  assert.deepEqual(Object.keys(gallery).sort(),[
+    'cone_tusker','crinkleton','hush_behind','ranger_gecko','spout_tortoise','stripe_grinner','thornwail','vitreel'
+  ])
+  assert.deepEqual(cabinetPair('gallery',true,installed),{...current,...gallery})
+  assert.deepEqual(cabinetPair('gallery',false),gallery)
+  assert.equal(cabinetPair('original',true,installed),null)
 })

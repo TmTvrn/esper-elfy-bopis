@@ -39,6 +39,19 @@ export const polished={
   hush_behind:'batch-2/polish/hush-behind/hush_behind_b2_refmatch.glb'
 }
 
+// Latest portrait studies across batches 2–4. Leave older editions
+// addressable for side-by-side comparisons at the same stop.
+export const gallery={
+  hush_behind:'batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb',
+  cone_tusker:'batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb',
+  ranger_gecko:'batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb',
+  spout_tortoise:'batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb',
+  stripe_grinner:'batch-3/stripe-grinner/stripe_grinner_b3.glb',
+  crinkleton:'batch-4/crinkleton/crinkleton_b4.glb',
+  thornwail:'batch-4/thornwail/thornwail_b4.glb',
+  vitreel:'batch-4/vitreel/vitreel_b4.glb'
+}
+
 // Existing checkouts may have fetched the GLB packs but no optional
 // studies. Keep both figures from the same edition in that case.
 export const approved={
@@ -53,6 +66,7 @@ export function cabinetPair(cast,available,installed=[]){
     if(selected.length)return {...(available?cabinetCasts.neon3:{}),...Object.fromEntries(selected)}
   }
   if(cast==='polish')return available?{...cabinetCasts.neon3,...polished}:polished
+  if(cast==='gallery')return {...cabinetPair(null,available,installed),...gallery}
   if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
