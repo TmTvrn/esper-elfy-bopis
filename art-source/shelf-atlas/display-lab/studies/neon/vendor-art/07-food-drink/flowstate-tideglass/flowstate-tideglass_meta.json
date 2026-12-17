@@ -1,0 +1,19 @@
+{
+  "lane": "07-food-drink",
+  "slug": "flowstate-tideglass",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/flowstate-tideglass.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/flowstate/flowstate-logo.png"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 721870,
+  "sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Straight-on chilled cooler shelf displaying three clear glass sparkling water bottles with realistic condensation, soft white cooler lighting, and three brushed metal caps. Frosted translucent labels align at identical heights with turquoise bands forming one continuous curling wave and circular white negative-space emblem across all three bottles. Widely spaced midnight ink reads cleanly and solely 'TIDEGLASS' and 'SPARKLING WATER' on each bottle. Zero extra copy, scenery, badges, health claims, or Earth animals.",
+  "prompt": "Photograph a straight-on cooler shelf with three chilled clear bottles of sparkling water. Their frosted turquoise bands meet at identical heights, forming one continuous wave across all three. At the center of each label the curling band forms a circular mark with white negative space. Use only “Tideglass” and “Sparkling water” in widely spaced midnight ink. Condensation, soft white cooler light, three brushed metal caps. No source copy, scenery or badges."
+}

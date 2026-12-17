@@ -1,0 +1,19 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "spartan-pod-guard",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/spartan-pod-guard.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/spartan/spartan-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 957762,
+  "sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Complete tabletop garden-game shelf badge isolated on dark charcoal. Asymmetrical bronze carapace crest with pleated scarlet membranes replaces the classical helmet silhouette cleanly. Inside the circular frame, the solemn single-radial-eyed bronze alien braces three suction feet on a brass-edged nursery tray with a round push-button shield on its flank while its fourth coiled-spring paddle limb punts a startled runaway alien seed pod across clear air toward three planting cups. Crisp chipped gold 'POD GUARD' lettering over a red 'SEED DUTY' ribbon on dark green backing; zero human anatomy, zero classical helmet, zero sword/violence, zero Earth animals or stray text.",
+  "prompt": "Make one finished shelf badge for a tabletop garden game. Read the source first as an outline, then as a visual joke. Replace the helmet with the silhouette of the hero’s own asymmetrical bronze carapace and a fan of pleated scarlet membranes, broken by one large circular eye opening. Inside that frame the same alien braces three short suction feet on a brass-edged nursery tray. Its fourth limb uncurls sideways like a spring paddle, punting a startled seed toward the middle of three planting cups. A little round shield on its flank serves as a push button. The single radial eye remains intensely solemn. The runaway pod has just realized where it is going. Clear air between paddle, pod and cup. Letter “POD GUARD” in chipped gold relief over a small red “SEED DUTY” ribbon. Dark green backing. No human anatomy, classical helmet, sword, junk, violence or other text. Isolate the complete badge on charcoal."
+}

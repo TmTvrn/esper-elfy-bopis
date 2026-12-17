@@ -1,0 +1,20 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "slug": "melt-house-counter",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/melt-house-counter.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-scene.png"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 726806,
+  "sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Straight-on flat counter header artwork with exact scalloped ivory Melt House emblem centered over a dark cocoa field, faithful powder-blue/gold keylines, glossy chocolate script with single drip, red cherry accent, and crisp 'ICE CREAM' red plaque. Left waffle cone with chocolate chunks and fudge ribbon in short teal metal stand on faded turquoise; right cropped brushed-steel mechanical scoop in chocolate curl on warm red; continuous wide golden curve across the bottom with subtle screen-printed paper tooth. Zero hands, people, animals, extra fruit, menu buttons, prices, slogans, or rejected logos.",
+  "prompt": "Create one broad 2:1 overhead ice cream counter sign, seen straight on as flat print artwork. Center the supplied Melt House emblem in the calm middle of the composition. Keep its scalloped ivory silhouette, thin powder-blue and golden keylines, chocolate script with a single hanging drip, small red accent above and red plaque reading “ICE CREAM”. Preserve the source lettering and spacing. Make “Melt House” easy to read from across the aisle. Repeat no part of the name elsewhere.\n\nOn the left, show a single waffle cone in a short teal metal stand. Side light catches its diamond texture, pale folded ice cream, chunky dark chocolate pieces and one slow ribbon of fudge. Keep its contour crisp against a field of faded turquoise. At the right edge crop into the brushed-steel bowl of an old-fashioned mechanical scoop resting in a curl of chocolate on warm red paper. Give both photographed details the same studio light. Thread one wide golden curve across the bottom to tie the two sides together beneath the badge. Keep a faint screen-printed tooth in the colored paper and a dark cocoa field directly behind the ivory badge.\n\nCreate a distinct ice cream landmark with just the emblem and two appetizing details. Exclude hands, people, animals, extra fruit, menu buttons, rating stickers, dates, prices, slogans, fixtures or neighboring brands."
+}
