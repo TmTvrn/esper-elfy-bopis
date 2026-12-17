@@ -21,6 +21,17 @@ test('receiving to shaft leaves the shipping gate and pallet pocket clear',()=>{
 })
 for(const level of [1,2]){
   const y=level*STEP
+  test('gallery '+level+' pendants sit within the rear wall and outside the shaft',()=>{
+    const back=world.solids.find(s=>s.area==='Gallery wall'&&s.minZ===45.8)
+    const stones=[]
+    buildSite({put(type,x,h,z,w,H,d){
+      if(!['gem','bead'].includes(type)||x<-42.6||x>-30||h<y+1||h>y+3.5||z<45.5||z>46)return
+      assert.ok(z-d/2>=back.minZ&&z+d/2<=back.maxZ)
+      assert.ok(x-w/2>=back.minX&&x+w/2<=-33.65)
+      if(type==='gem'&&H>.5)stones.push(x)
+    }})
+    assert.equal(new Set(stones).size,9)
+  })
   test('gallery '+level+' opens onto the full rear aisle',()=>{
     clear(y,-33.05,-30.75,40.7,45.55)
     clear(y,-33.4,-24,39.2,42.2)

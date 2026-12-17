@@ -412,7 +412,7 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   prop('keyboard',-31.99,1.255,31.5,.827,.065,.293,-side)
   prop('mouse',-32.017,1.255,32.163,.109,.068,.186,-side-.1)
   prop('paper',-31.427,1.255,32.538,.5,.093,.376,-side+.12)
-  plate('RECEIVING',-30.15,3.135,31.5,-side,5.72,.86,blue)
+  plate('RECEIVING',-30.15,3.215,31.5,-side,5.72,.86,blue)
 
   // Park both tools to the west of the through lane. Forks point away
   // from the shipping cross aisle. Leave space behind each tiller.

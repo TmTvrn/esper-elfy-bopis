@@ -65,9 +65,13 @@ function gallery({box,solid,put,label}) {
   ]){
     const ceiling=level===1?10.48:18.5
     for(const [x,X,z,Z] of walls){
+      if(z===45.8){
+        pictureRail(x,-33.7,y,ceiling,color,accent)
+        box((-33.7+X)/2,(y+ceiling)/2,(z+Z)/2,X+33.7,ceiling-y,Z-z,color)
+        continue
+      }
       box((x+X)/2,(y+ceiling)/2,(z+Z)/2,X-x,ceiling-y,Z-z,color)
-      const edge=z===45.8?-33.7:X
-      for(const h of [.16,1.02,3.48])box((x+edge)/2,y+h,(z+Z)/2,edge-x+.024,.072,Z-z+.024,gold)
+      for(const h of [.16,1.02,3.48])box((x+X)/2,y+h,(z+Z)/2,X-x+.024,.072,Z-z+.024,gold)
     }
     // Extend the tile to the main slab through the doorway.
     for(const [x,X,z,Z] of [[-42.6,-30,37,42.6],[-42.6,-33.65,42.6,45.8]]){
@@ -82,15 +86,30 @@ function gallery({box,solid,put,label}) {
     label(name,-29.82,y+3.86,40.7,Math.PI/2,3.3,.63,color,milk)
     label('FREIGHT  LIFT',-29.82,y+3.39,40.7,Math.PI/2,3.15,.36,ink,gold)
     label('SALES  FLOOR',-30.18,y+3.66,40.7,-Math.PI/2,3.3,.57,color,milk)
-    // A brass picture rail and deep scallops frame the viewing alcove.
-    for(let i=0;i<9;i++){
-      const x=-41.82+i*.94
-      put('bead',x,y+3.22,45.73,.91,.69,.19,i%2?accent:gold)
-      put('gem',x,y+2,45.71,.35,.77,.14,i%2?gold:accent)
-    }
     for(const x of [-40.8,-36.35,-31.9]){
       put('rod',x,ceiling-.12,41.1,1.72,.23,1.72,gold)
       put('bulb',x,ceiling-.24,41.1,1.54,.23,1.54,milk)
+    }
+  }
+
+  // Recess the pendants inside the rear wall. The brass edges and the
+  // nearest face of each stone finish at the collision plane, z = 45.8.
+  function pictureRail(left,right,y,ceiling,color,accent){
+    const span=right-left,mid=(left+right)/2,pitch=span/9
+    box(mid,y+.52,45.91,span,1.04,.18,color)
+    box(mid,y+2.25,45.975,span,2.42,.05,ink)
+    box(mid,(y+3.46+ceiling)/2,45.91,span,ceiling-y-3.46,.18,color)
+    for(const h of [.16,1.02,3.48])box(mid,y+h,45.837,span,.072,.074,gold)
+    for(let i=0;i<=9;i++){
+      const x=left+i*pitch
+      const edge=i===0||i===9
+      box(x+(i===0?.037:i===9?-.037:0),y+2.25,45.88,edge?.074:.042,2.41,.16,color)
+      if(i===9)break
+      const u=x+pitch/2
+      put('bead',u,y+3.19,45.883,.856,.594,.148,i%2?accent:gold)
+      box(u,y+2.66,45.876,.041,.81,.039,gold)
+      put('gem',u,y+2.04,45.87,.415,.794,.14,i%2?gold:accent)
+      put('gem',u,y+1.377,45.87,.14,.208,.11,gold)
     }
   }
 }
