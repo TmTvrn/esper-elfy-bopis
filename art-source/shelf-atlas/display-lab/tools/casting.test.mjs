@@ -63,3 +63,14 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
   }
   assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key),['front23'])
 })
+
+for(const [id,homes,front,neighbor] of [
+  ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','papier'],
+  ['tidebauble',{tide:6,front31:1,front21:1},'front11','pipkin_wisp']
+]){
+  test(`${id} keeps its home displays and ${neighbor} stays at ${front}`,()=>{
+    const sites=model=>rows.find(r=>r.id===model).sites
+    assert.deepEqual(Object.fromEntries(sites(id).map(s=>[s.key,s.count])),homes)
+    assert.equal(sites(neighbor).find(s=>s.key===front)?.count,1)
+  })
+}

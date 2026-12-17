@@ -138,7 +138,19 @@ export function buildingSets(kit){
       pad(0,2.293,.036,.024,.096,.024,brass)
       figure('papier',0,1.883,.026,.403,-.325)
     }else{
-      figure('crinkleton',0,1.87,.033,.421,.135)
+      // A folded paper bob on a ribbon, just past the bottom of its swing.
+      const x=.048,y=2.035
+      line(0,2.318,x,y,.062,.034,.022,gold)
+      disc(.008,2.273,.084,.063,.027,scarlet)
+      for(const [width,z,tint] of [[.202,.082,vermilion],[.175,.101,ivory],[.136,.12,gold]]){
+        box(x,y,z,width,width,.019,tint,0,0,PI/4)
+      }
+      for(const s of [-1,1]){
+        line(x,y-.094,x+s*.092,y,.135,.012,.012,brass)
+        line(x,y+.094,x+s*.092,y,.135,.012,.012,lemon)
+      }
+      line(x,y-.119,x,y+.119,.144,.013,.016,ivory)
+      disc(x,y,.161,.052,.022,scarlet)
     }
   }
 }

@@ -143,9 +143,31 @@ export function handhelds(kit){
     box(0,2.09,.132,.593,.471,.052,face)
     box(0,2.09,.162,.539,.43,.031,light)
     box(0,2.09,.183,.502,.401,.021,ink)
-    put('rod',0,1.892,.299,.43,.038,.263,face)
-    put('rod',0,1.915,.299,.386,.014,.257,light)
-    figure(sea?'tidebauble':'pipkin_wisp',0,1.922,sea?.363:.297,sea?.331:.338)
+    if(sea){
+      // Raised pixels on the aquarium screen. Each run uses one block.
+      const palette={r:rose,g:gold,w:cream,b:ice}
+      const fish=[
+        '..b....rr......',
+        '......rrrr...gg',
+        '....gggggg..ggg',
+        'b..ggwgggggrrrr',
+        '..ggg.ggrrrgrr.',
+        '..ggggggrrgggrr',
+        '...wwwwwwgg.ggg',
+        '....wwwwrr...gg',
+        '.......rr......'
+      ]
+      for(const [row,pixels] of fish.entries()){
+        for(const {index,[0]:run} of pixels.matchAll(/([a-z])\1*/g)){
+          const n=run.length
+          box((index+n/2-7.5)*.031,2.09+(4-row)*.031,.211,n*.031,.031,.035,palette[run[0]])
+        }
+      }
+    }else{
+      put('rod',0,1.892,.299,.43,.038,.263,face)
+      put('rod',0,1.915,.299,.386,.014,.257,light)
+      figure('pipkin_wisp',0,1.922,.297,.338)
+    }
     for(const j of [-1,0,1]){
       const u=j*.175,y=1.742+j*j*.031,d=j?.109:.144
       disc(u,y,.125,d+.026,.043,rim)
