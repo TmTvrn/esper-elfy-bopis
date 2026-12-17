@@ -1,7 +1,8 @@
+import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
 import { STEP } from './levels.js'
 
-export const terraceStop={name:'Lily Pad Picnic',x:-.2,y:STEP,z:5.43,yaw:0,pitch:.044}
+export const terraceStop={name:'Chimepuff Picnic',x:-.2,y:STEP,z:5.43,yaw:0,pitch:.044}
 
 export function terrace(api){
   const night='#271a4c', plum='#60349a', mauve='#b585ef', pink='#ff7190', red='#ce3258'
@@ -14,22 +15,6 @@ export function terrace(api){
   const solid=(x,z,w,d,h)=>api.solid(terraceStop.name,x-.2-w/2,x-.2+w/2,z-d/2,z+d/2,STEP,STEP+h)
   const sides=[-1,1]
 
-  // The chef, the bun in the steamer and the two plated buns share
-  // raised eyes and a smiling mouth, right down to the table scale.
-  function frogBun(x,y,z,w){
-    const dough='#aad956', crust='#678526'
-    const part=(u,v,t,a,b,d,c,angle=0)=>oval(x+u*w,y+v*w,z+t*w,a*w,b*w,d*w,c,0,0,angle)
-    rod(x,y+.036*w,z,.766*w,.072*w,.636*w,crust)
-    part(0,.314,0,1,.576,.808,dough)
-    part(0,.229,.188,.842,.339,.479,milk)
-    for(const k of sides){
-      part(.254*k,.554,.118,.328,.292,.322,dough)
-      part(.254*k,.564,.197,.242,.214,.214,milk)
-      part(.258*k,.565,.267,.126,.136,.105,night)
-      part(.321*k,.354,.319,.119,.067,.043,pink)
-      part(.076*k,.286,.421,.186,.041,.021,night,k*.264)
-    }
-  }
   // Every tray travels from the counter to either table and fits the
   // return opening. The mint liner sits just above the dark rim.
   function servingTray(x,y,z){
@@ -37,24 +22,29 @@ export function terrace(api){
     rod(x,y+.031,z,.463,.012,.31,mint)
   }
 
-  // Floating lotus lamps. The stems miss the existing ceiling coves.
-  function lotus(x,y,z,r,c){
+  // Light spills from bellows above each booth. The three descending
+  // brass chimes hang inside rings of steam, well above the diners.
+  function chimeLamp(x,y,z,r,c){
     rod(x,(4.9+y)/2,z,.024,4.9-y,.024,sun)
-    for(let i=0;i<9;i++){
-      const a=2*i*Math.PI/9
-      oval(x+r*.51*Math.sin(a),y,z+r*.51*Math.cos(a),r*.49,r*.24,r*.95,i%2?c:milk,-.36,a)
-      const v=x+r*.76*Math.sin(a),u=z+r*.76*Math.cos(a)
-      rod(v,y-.12,u,.018,.22,.018,sun)
-      put('gem',v,y-.29,u,.106,.21,.106,i%2?mint:sun)
+    for(let i=0;i<3;i++){
+      const w=(.883+i*.253)*r
+      oval(x,y+(.346-i*.146)*r,z,w,.283*r,w,i%2?leaf:c)
+      rod(x,y+(.284-i*.146)*r,z,w*.971,.062*r,w*.971,i%2?mint:milk)
     }
-    oval(x,y-.1,z,r*1.08,r*.57,r*1.08,sun)
-    oval(x,y-.196,z,r*.68,r*.59,r*.68,milk)
+    oval(x,y-.062*r,z,.936*r,.336*r,.936*r,milk)
+    steamRing(put,x,y-.089*r,z,.822*r,sun,.089)
+    for(const k of [-1,0,1]){
+      const h=(k<0?.319:k>0?.236:.449)*r, u=x+k*r*.285
+      rod(u,y-.186*r-h/2,z,.156*r,h,.156*r,sun)
+      rod(u,y-.186*r-h,z,.217*r,.09*r,.217*r,c)
+      put('gem',u,y-.288*r-h,z,.126*r,.176*r,.126*r,milk)
+    }
   }
 
   for(const s of sides){
     const x=2.61*s,c=s<0?pink:mauve
-    lotus(x,3.29,1.48,.94,c)
-    lotus(x-s*.84,2.96,1.08,.46,jade)
+    chimeLamp(x,3.29,1.48,.94,c)
+    chimeLamp(x-s*.84,2.96,1.08,.46,jade)
     // Two scalloped cushions beneath each window face the big wheel.
     rod(x,.009,1.75,2.32,.018,3,plum)
     rod(x,.019,1.75,2.24,.01,2.91,leaf)
@@ -84,26 +74,29 @@ export function terrace(api){
     rod(x,.39,1.66,.164,.65,.164,sun)
     for(const [y,w,h,d,t] of [[.729,1.45,.066,.79,plum],[.78,1.43,.048,.78,milk]])
       rod(x,y,1.66,w,h,d,t)
-    // A bud vase and a small tray, both on the bench half.
-    const bud=x+s*.38
-    oval(bud,.923,1.61,.164,.254,.164,leaf)
-    rod(bud,1.085,1.61,.022,.24,.022,jade)
-    for(const k of sides)oval(bud+.052*k,1.19,1.61,.1,.204,.09,c,0,0,-k*.52)
-    oval(bud,1.206,1.61,.093,.187,.1,sun)
-    // Frog bun, napkin and an iced drink on matching oval trays.
+    // A miniature steam organ and a tray on the bench half.
+    const organ=x+s*.38
+    rod(organ,.877,1.61,.177,.146,.177,leaf)
+    for(const k of [-1,0,1]){
+      const h=k<0?.177:k>0?.107:.248
+      rod(organ+k*.057,.95+h/2,1.61,.039,h,.039,sun)
+      rod(organ+k*.057,.95+h,1.61,.057,.033,.057,c)
+    }
+    // Chime bun, napkin and an iced drink on matching oval trays.
     const tray=x-s*.202
     servingTray(tray,.804,1.565)
     box(tray+s*.064,.846,1.568,.179,.01,.184,milk,0,-s*.17)
-    frogBun(tray+s*.064,.851,1.568,.204)
-    // A banded paper cup with an orbiting citrus slice.
+    chimepuff(put,tray+s*.064,.851,1.568,.192,'bun')
+    // Three rising notes on a banded cup with a tuning fork stirrer.
     const drink=tray-s*.132
     rod(drink,.934,1.565,.119,.186,.119,plum)
     for(const h of [.862,.998])rod(drink,h,1.565,.121,.021,.121,c)
-    put('gem',drink,.932,1.623,.069,.102,.021,sun)
+    for(const k of [-1,0,1])box(drink+k*.024,.93,1.625,.018,k<0?.053:k>0?.042:.082,.013,sun)
     rod(drink,1.036,1.565,.131,.025,.131,milk)
     rod(drink-s*.015,1.101,1.565,.018,.136,.018,c,0,0,s*.225)
-    rod(drink+s*.047,1.063,1.576,.081,.015,.081,sun,Math.PI/2)
-    rod(drink+s*.047,1.063,1.585,.06,.006,.06,milk,Math.PI/2)
+    rod(drink+s*.032,1.066,1.565,.014,.051,.014,sun)
+    box(drink+s*.032,1.089,1.565,.052,.014,.017,sun)
+    for(const k of sides)box(drink+s*.032+k*.019,1.12,1.565,.014,.065,.017,sun)
   }
 
   // Two 86 cm lanes end at the counter. Keep them between the cart
@@ -126,7 +119,7 @@ export function terrace(api){
   box(.652,.676,1.141,.554,.143,.029,night)
   sign('WASTE',.652,.492,1.145,.544,.127,leaf)
   box(-.416,.649,1.119,1.281,.329,.034,night)
-  sign('FROG BUN   $4',-.416,.65,1.14,1.235,.273,night)
+  sign('CHIME BUN   $4',-.416,.65,1.14,1.235,.273,night)
   // Full-height wall between dirty trays and the hot food shelf.
   for(const s of sides)box(.652+s*.309,1.503,.666,.047,1.018,.738,leaf)
   for(const y of [1.018,1.283,1.546])box(.652,y,.666,.652,.048,.747,leaf)
@@ -146,12 +139,11 @@ export function terrace(api){
     rod(x,(y+.994)/2,z,.437,y-.994,.437,red)
     for(const [dy,w,h,c] of [[-.108,.466,.048,night],[-.053,.45,.081,sun],[-.011,.462,.026,milk],[.007,.413,.02,leaf]])
       rod(x,y+dy,z,w,h,w,c)
-    frogBun(x,y+.017,z,.38)
+    chimepuff(put,x,y+.017,z,.363,'bun')
     for(const k of sides){
       oval(x+k*.193,y+.024,z+.069,.035,.124,.067,jade,0,0,-k*.815)
-      oval(x+k*.063,y+.334,z-.141,.035,.127,.031,milk,0,0,k*.336)
-      oval(x+k*.063,y+.422,z-.141,.029,.093,.026,milk,0,0,-k*.39)
     }
+    steamRing(put,x,y+.388,z,.073,milk)
   }
   // A small tap reader and a pair of clean trays in easy reach.
   box(.143,1.042,.897,.251,.097,.331,night)
@@ -162,24 +154,20 @@ export function terrace(api){
   box(0,2.108,.7,2.32,.177,.955,night)
   for(let i=-5;i<=5;i++)oval(i*.205,2.031,1.07,.244,.212,.216,i%2?milk:red)
   box(0,2.35,.8,2.32,.39,.179,plum)
-  sign('LILY PAD PICNIC',0,2.353,.894,2.19,.338,plum)
-  // A tilted chef's toque rises over the frog on the winged lily pad.
-  rod(-.054,3.355,.635,.415,.282,.399,milk,0,0,.125)
-  rod(-.061,3.412,.635,.428,.055,.424,red,0,0,.125)
-  for(const s of [-1,0,1])oval(-.088+.189*s,3.55-.064*Math.abs(s)+.023*s,.631,.351,.33,.462,milk)
-  put('gem',-.062,3.418,.849,.111,.133,.042,sun)
-  oval(0,2.635,.71,1.445,.225,.841,leaf)
-  oval(0,2.931,.7,.952,.657,.64,jade)
-  oval(0,2.835,.874,.662,.389,.346,mint)
-  for(const s of sides){
-    for(let i=0;i<3;i++)oval(s*(.77+i*.061),2.88+i*.128,.672,.808,.19,.164,i%2?mauve:milk,0,0,s*(.32+i*.128))
-    const x=.286*s
-    oval(x,3.142,.785,.394,.4,.366,jade)
-    oval(x,3.157,.874,.296,.299,.285,milk)
-    oval(x,3.16,.978,.175,.185,.134,night)
-    oval(x-.028,3.194,1.037,.051,.051,.047,milk)
-    oval(x,2.945,.974,.127,.067,.051,pink)
-    oval(s*.075,2.857,1.044,.166,.036,.032,night,0,0,s*.244)
-    oval(x,2.739,.942,.264,.165,.231,jade)
+  sign('CHIMEPUFF PICNIC',0,2.353,.894,2.19,.338,plum)
+  // A geyser well over the serving car supplies the whistle. Follow
+  // the steam from the pipes up past the rim and across the window.
+  rod(0,2.587,.71,1.329,.09,.797,leaf)
+  rod(0,2.641,.71,1.253,.028,.792,sun)
+  chimepuff(put,0,2.656,.71,1.071)
+  for(const [x,y,r] of [[-.47,3.856,.141],[.022,4.034,.119],[.092,4.227,.183],[.443,3.757,.124]]){
+    steamRing(put,x,y,.71,r,milk)
+  }
+  // The notes travel across the sill in the same rising and falling line.
+  for(const s of sides)for(let i=0;i<3;i++){
+    const x=s*(.731+i*.181),y=3.322-i*.126,c=i%2?milk:sun
+    oval(x,y,.689,.149,.096,.104,c,0,0,.358)
+    box(x+.051,y+.094,.689,.026,.195,.043,c)
+    oval(x+.091,y+.173,.689,.098,.054,.059,c,0,0,-.465)
   }
 }

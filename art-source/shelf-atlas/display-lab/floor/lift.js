@@ -106,39 +106,98 @@ export function liftRide(player,reduced=false,car=shaft,aboard=inCar){
   return {begin,fixedUpdate,pose,cancel(){ride=null},get target(){return ride?.target}}
 }
 
-// A moth atlas fills the blank wall opposite the Loop stop. Its lower
-// wings point to the picnic terrace and Hero Hall. Hang just the smaller
-// arrows at the Attic to keep its view of the town.
+// Local life opposite the Loop stop. The long curled crest borrows
+// Sporelight Drifter’s luminous rim (Gallery 79), the three independently
+// aimed lenses come from Sowerby Drift (49) and the resonating chambers
+// below them are inspired by Gourdmaestro (308).
+function lanternColony({put,box}){
+  const ink='#191534',teal='#087884',aqua='#36dbdb',mint='#99ffdf',violet='#7447bc'
+  const brass='#bd5925',gold='#ffb330',ivory='#fff6ce',coral='#fa4366'
+  const oval=(u,y,z,w,h,c,a=0)=>put('bead',shaft.x+u,STEP+y,z,w,h,.048,c,0,0,a)
+  const gem=(u,y,z,w,h,c,a=0)=>put('gem',shaft.x+u,STEP+y,z,w,h,.056,c,0,0,a)
+  const light=(u,y,z,d,c)=>put('bulb',shaft.x+u,STEP+y,z,d,d,.028,c)
+  function line(u,h,v,k,z,d,c){
+    box(shaft.x+(u+v)/2,STEP+(h+k)/2,z,Math.hypot(v-u,k-h)+d*.23,d,.031,c,0,0,Math.atan2(k-h,v-u))
+  }
+  // The floating hood grows one rolled edge and two trailing feelers.
+  // The dots brighten as the rim uncoils into the hollow at the tip.
+  function curl(path){
+    for(let i=1;i<path.length;i++){
+      const [x,y,w]=path[i-1],[u,v]=path[i]
+      line(x,y,u,v,.035,w+.067,ink)
+      line(x,y,u,v,.068,w,gold)
+      line(x,y,u,v,.1,w*.69,teal)
+      if(i%2)light(x,y,.129,w*.327,mint)
+    }
+  }
+  curl([[-.71,3.517,.356],[-1.17,3.716,.312],[-1.428,4.017,.269],[-1.846,4.216,.235],
+    [-2.253,4.234,.206],[-2.592,4.073,.187],[-2.745,3.781,.167],[-2.733,3.48,.144],
+    [-2.556,3.248,.122],[-2.266,3.167,.107],[-2.035,3.266,.093],[-1.979,3.475,.073],[-2.112,3.623]])
+  curl([[.414,3.476,.339],[1.016,3.199,.291],[1.44,3.138,.248],[1.802,3.244,.22],
+    [2.147,3.576,.176],[2.412,3.667,.123],[2.658,3.614,.093],[2.741,3.392]])
+  curl([[.714,3.497,.208],[1.102,3.548,.158],[1.517,3.886,.126],
+    [1.79,4.226,.105],[2.137,4.322]])
+  for(const [x,y,d,c] of [[-2.16,3.651,.342,coral],[2.725,3.364,.293,aqua],[2.179,4.34,.362,gold]]){
+    gem(x,y,.114,d+.11,d*1.4+.108,ink,.249)
+    gem(x,y,.153,d,d*1.4,c,.249)
+    gem(x,y,.181,d*.48,d*.847,ivory,.249)
+  }
+  // A sloping row of loose light beads is gathering in the throat.
+  for(let i=0;i<7;i++){
+    const x=-2.826+.286*i,h=2.977-.182*Math.sin(i*.517),d=.186-.017*i
+    oval(x,h,.043,d+.067,d+.067,ink)
+    light(x,h,.084,d,i%2?gold:ivory)
+  }
+  const hub=-.136
+  for(const [u,y,d,lean] of [[-.913,4.085,.432,-.029],[-.176,4.335,.583,.021],[.606,4.159,.476,.05]]){
+    const stem=hub+.364*(u-hub)
+    line(stem,3.622,u,y,.064,d*.451,ink)
+    line(stem,3.622,u,y,.103,d*.259,coral)
+    line(stem+.011,3.632,u+.011,y,.127,d*.074,gold)
+    for(const [i,c] of [ink,gold,coral,ivory].entries()){
+      const w=d*(1-i*.136)
+      oval(u,y,.144+i*.029,w,w,c)
+    }
+    gem(u+lean,y-.014,.257,d*.343,d*.576,ink,-lean*3)
+    light(u+lean-.027,y+.044,.291,d*.129,mint)
+  }
+
+  // Enamel hood, beaded fringe and an open row of warm sound chambers.
+  oval(hub,3.265,.126,1.473,1.235,ink)
+  oval(hub,3.13,.15,1.287,.918,violet)
+  oval(hub,3.117,.166,1.199,.857,ink)
+  for(let i=-2;i<=2;i++){
+    const d=Math.abs(i),u=hub+i*.195,v=2.976+.037*d
+    gem(u,v,.19,.231,.538-.088*d,brass)
+    gem(u,v,.22,.174,.448-.076*d,gold)
+    gem(u,v,.248,.079,.316-.047*d,ivory)
+  }
+  oval(hub,3.66,.155,1.427,.563,ink)
+  oval(hub,3.637,.184,1.289,.496,aqua)
+  oval(hub,3.423,.18,2.064,.49,ink)
+  oval(hub,3.462,.205,1.972,.424,gold)
+  oval(hub,3.443,.235,1.876,.35,teal)
+  for(let i=-4;i<=4;i++){
+    const a=i*.299
+    light(hub+.881*Math.sin(a),3.482-.077*Math.cos(a),.268,i%2?.067:.092,mint)
+  }
+  gem(hub,3.628,.259,.286,.378,ink)
+  gem(hub,3.627,.289,.205,.286,gold)
+  light(hub,3.635,.32,.096,ivory)
+  for(const [x,y,k] of [[-2.798,4.425,.126],[-1.458,3.153,.135],[.96,2.835,.116],
+    [1.263,4.362,.116],[1.662,2.782,.159],[2.642,4.142,.141],[2.253,3.014,.096]]){
+    gem(x,y,.044,k*.589,k*2.245,gold)
+    gem(x,y,.046,k*1.7,k*.601,ivory)
+  }
+}
+
 export function liftLandings({put,box,label}){
-  const {x}=shaft, y=STEP, ink='#231638', iris='#713d9e', purple='#432453'
-  const cream='#ffefc4',gold='#ffb747',teal='#107375',mint='#80efd5',rose='#ff738b'
-  const oval=(u,h,z,w,d,c,a=0)=>put('bead',x+u,y+h,z,w,d,.052,c,0,0,a)
-  const bar=(u,h,z,w,d,c,a=0)=>box(x+u,y+h,z,w,d,.036,c,0,0,a)
-  // Echo the rosette in the elevator floor in the eyes of the wings.
+  const {x}=shaft,ink='#231638',cream='#ffefc4',gold='#ffb747',mint='#80efd5'
+  lanternColony({put,box})
+  // Keep just the arrows upstairs, preserving the view of the town.
   for(const s of [-1,1]){
-    for(const [dx,dy,angle,r] of [[1.04,3.6,.467,1],[.809,2.88,-.369,.8]]){
-      for(const [depth,scale,color] of [[.032,1.05,ink],[.064,.98,gold],[.094,.91,iris],[.122,.81,teal]]){
-        oval(s*dx,dy,depth,2.23*r*scale,.899*r*scale,color,s*angle)
-      }
-      for(const [i,c] of [ink,cream,rose,ink].entries()){
-        const d=(.596-i*.133)*r
-        oval(s*dx*1.345,dy+angle*.36,.161+i*.024,d,d,c)
-      }
-      oval(s*(dx*1.345+.038),dy+angle*.36+.047,.26,.074,.074,cream)
-      for(let j=0;j<3;j++){
-        const a=angle+.282*(j-1)
-        oval(s*dx*.704,dy+a*.19-angle*.93,.169,.413*r,.065,mint,s*a)
-      }
-    }
-    bar(.223*s,4.019,.114,.659,.046,gold,s*.854)
-    oval(.451*s,4.266,.134,.162,.162,cream)
-    for(let i=0;i<4;i++){
-      const u=s*(2.23+.439*(i%2)),h=2.44+i*.67
-      bar(u,h,.055,.21,.044,gold)
-      bar(u,h,.055,.044,.292,cream)
-    }
     for(const [i,h,displacement,text] of [
-      [1,1.51,.102,s<0?'LILY PAD PICNIC':'35   HERO HALL'],
+      [1,1.51,.102,s<0?'CHIMEPUFF PICNIC':'35   HERO HALL'],
       [2,3.44,.265,s<0?'46   DRESS CIRCLE':'40   CUDDLE CORNER']]){
       const z=displacement, v=STEP*i+h, u=x+s*1.56
       if(i===2)for(const k of [-1,1])box(u+k*1.06,v+.917,z,.047,1.57,.039,gold)
@@ -150,13 +209,6 @@ export function liftLandings({put,box,label}){
       label(text,u-.186*s,v,z+.058,0,2.324,.324,ink,cream)
     }
   }
-  oval(0,3.339,.202,.422,1.454,ink)
-  for(let i=0;i<4;i++)oval(0,2.903+i*.182,.235,.196+i*.039,.149,i%2?mint:gold)
-  oval(0,3.769,.256,.573,.514,purple)
-  for(const s of [-1,1]){
-    oval(s*.116,3.801,.288,.192,.238,cream)
-    oval(s*.116,3.776,.313,.09,.157,ink)
-  }
-  bar(0,2.244,.05,3.534,.607,ink)
-  label('02    /    THE LOOP',x,y+2.244,.074,0,3.385,.524,ink,cream)
+  box(x,STEP+2.244,.05,3.534,.607,.036,ink)
+  label('02    /    THE LOOP',x,STEP+2.244,.074,0,3.385,.524,ink,cream)
 }

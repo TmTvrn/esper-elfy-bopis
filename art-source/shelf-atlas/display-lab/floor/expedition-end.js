@@ -114,16 +114,22 @@ export function expeditionEnd(kit){
   put('bulb',lamp,1.293,.311,.222,.225,.222,paper)
   for(const s of sides)round(lamp+s*.078,1.288,.403,.013,.217,spruce)
 
-  // The lifted brush tail lines up with the little blue butterfly.
-  for(const s of sides){
-    const x=.309+s*.063
-    oval(x,1.498,.359,.096,.156,.047,blue,-s*.701)
-    oval(x,1.498,.38,.069,.105,.024,sky,-s*.701)
-    oval(.309+s*.05,1.41,.357,.074,.088,.041,lagoon,s*.47)
-    ball(x+s*.018,1.524,.394,.024,paper)
-    cord(.309,1.495,.309+s*.03,1.55,.398,.008,night)
+  // A young colony from the Loop landing hovers over the valley.
+  // Its three lenses are open but the hood has only started to curl.
+  const u=.318
+  oval(u,1.442,.329,.174,.146,.083,night)
+  for(const [x,y,d] of [[u-.083,1.537,.055],[u-.011,1.577,.074],[u+.085,1.557,.059]]){
+    cord(u,1.453,x,y,.339,.022,night)
+    lens(x,y,.37,d+.019,.031,night)
+    lens(x,y,.393,d,.022,gold)
+    put('gem',x,y,.41,d*.453,d*.648,.021,night)
   }
-  oval(.309,1.455,.395,.026,.103,.024,night)
+  for(let i=-1;i<=1;i++)put('gem',u+i*.038,1.409,.386,.029,.059-.014*Math.abs(i),.017,gold)
+  oval(u,1.466,.376,.245,.066,.058,lagoon)
+  for(let i=-2;i<=2;i++)ball(u+i*.041,1.466,.403,.017,paper)
+  cord(u-.112,1.467,u-.144,1.507,.355,.017,lagoon)
+  cord(u-.144,1.507,u-.151,1.558,.355,.014,lagoon)
+  ball(u-.151,1.56,.358,.027,gold)
   for(const [x,y,k] of [[-.56,.885,-1],[.376,.855,1],[.487,.979,1],[-.504,1.579,-1]]){
     for(let i=0;i<3;i++){
       const a=k*(.235+i*.523)

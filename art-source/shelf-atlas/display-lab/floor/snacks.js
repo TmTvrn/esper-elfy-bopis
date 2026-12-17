@@ -1,3 +1,4 @@
+import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
 
 // A short dining car against the teal wall, facing the bottom of the first ramp.
@@ -96,26 +97,7 @@ export function snacks({box,ball,put,label,solid,prop}) {
   block(cold,1.9,.594,.912,.165,.655,teal)
   sign('DRINKS  $2',cold,1.902,.928,.902,.152,ink,frost)
 
-  // One tray of popcorn, a train of cookie conductors and cuffed bars.
-  // The little biscuits wear the same cap as the engineer on the roof.
-  function cookie(x,y,z,scale,cap){
-    const dot=(u,v,t,w,d,c)=>disc(x+u*scale,y+v*scale,z+t*scale,w*scale,d*scale,c)
-    const brim=(u,v,t,w,h,d,c)=>block(x+u*scale,y+v*scale,z+t*scale,w*scale,h*scale,d*scale,c,0,0,.145)
-    dot(0,0,0,.327,.092,honey)
-    dot(0,0,.051,.286,.026,gold)
-    for(const k of [-1,1]) {
-      dot(k*.061,.005,.072,.048,.024,ink)
-      dot(k*.091,-.046,.075,.035,.013,rose)
-      dot(k*.061-.008,.011,.086,.018,.009,cream)
-    }
-    dot(0,-.053,.072,.067,.015,ink)
-    dot(0,-.029,.079,.071,.008,gold)
-    for(const [u,v] of [[-.105,.049],[.065,.083],[-.052,-.104]])dot(u,v,.072,.036,.018,plum)
-    part('bead',x-.04*scale,y+.143*scale,z+.068*scale,.219*scale,.119*scale,.087*scale,cap,0,0,.145)
-    brim(-.03,.102,.096,.196,.038,.043,ink)
-    brim(-.013,.085,.11,.225,.015,.034,mint)
-    dot(-.028,.105,.127,.04,.016,gold)
-  }
+  // A tray of popcorn, a train of Chimepuff biscuits and cuffed bars.
   const rack=-.183
   block(rack,1.226,.32,1.661,1.489,.068,teal)
   for(const y of [.941,1.398]) {
@@ -141,7 +123,7 @@ export function snacks({box,ball,put,label,solid,prop}) {
     block(x,1.008,.711,.303,.089,.274,c)
     block(x,1.04,.849,.303,.016,.012,gold)
     for(const k of [-1,1])disc(x+k*.092,.985,.855,.088,.022,mint)
-    cookie(x,1.146,.739,.718,c)
+    chimepuff(part,x,1.053,.736,.249,'cookie')
   }
   block(rack,1.491,.533,1.59,.186,.247,plum)
   for(let j=-4;j<=4;j++) for(const back of [0,1]) {
@@ -232,20 +214,23 @@ export function snacks({box,ball,put,label,solid,prop}) {
   sign('SNACK EXPRESS',0,2.492,.822,2.455,.439,berry)
   for(const k of [-1,1]) lamp(k*1.319,2.492,.833,.101,cream)
 
-  // Cookie engineer riding a little brass engine. A trail of popcorn steam
-  // drifts back over the cab. The locomotive wheels sit on top of the board.
+  // The driver feeds on the exhaust. Three graduated flues on the
+  // boiler repeat the whistle pipes on the Chimepuff's crown.
   block(-.027,2.96,.529,1.808,.131,.384,red)
   block(-.498,3.197,.514,.584,.545,.328,teal)
   block(-.498,3.253,.681,.457,.347,.059,ink)
   block(-.498,3.474,.531,.736,.075,.47,gold)
-  cookie(-.495,3.247,.735,1,teal)
+  chimepuff(part,-.495,3.031,.746,.339)
   part('rod',.264,3.134,.535,.366,.898,.366,red,0,0,half)
   for(const x of [-.122,.415,.703]) part('rod',x,3.134,.535,.39,.056,.39,gold,0,0,half)
-  part('rod',.557,3.367,.528,.143,.225,.143,ink)
-  part('rod',.557,3.469,.528,.197,.069,.197,gold)
+  for(const [i,h] of [.124,.213,.078].entries()){
+    const x=.126+i*.218
+    part('rod',x,3.302+h/2,.528,.114,h,.114,ink)
+    part('rod',x,3.302+h,.528,.164,.055,.164,gold)
+  }
   lamp(.779,3.137,.546,.172,cream)
-  for(const [x,y,d] of [[.535,3.55,.08],[.407,3.598,.103],[.27,3.568,.145],[.129,3.592,.182],[-.004,3.555,.141]]) {
-    part('bead',x,y,.537,d*1.31,d,.144,cream)
+  for(const [x,y,r] of [[.329,3.616,.071],[.115,3.558,.098],[-.114,3.611,.124]]){
+    steamRing(part,x,y,.537,r,cream,.397)
   }
   for(const x of [-.637,-.225,.213,.639]) {
     disc(x,2.934,.731,.271,.09,ink)
@@ -258,6 +243,6 @@ export function snacks({box,ball,put,label,solid,prop}) {
   for(const k of [-1,1])block(destination+k*.31,2.777,.51,.042,.343,.062,honey)
   block(destination,3.135,.515,1.096,.656,.088,gold)
   block(destination,3.135,.562,1.038,.597,.038,ink)
-  sign('FROG BUNS',destination,3.257,.583,1.026,.224,ink)
+  sign('CHIME BUNS',destination,3.257,.583,1.026,.224,ink)
   sign('PICNIC  ↑ 02',destination,3.006,.583,1.026,.208,ink,mint)
 }

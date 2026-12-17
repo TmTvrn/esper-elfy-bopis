@@ -1,3 +1,4 @@
+import {chimepuff,steamRing} from './chimepuff.js'
 // Lily pond under the flying cars. The automatic pocket doors are in privacy.js.
 export const guestStop={name:'Family Restroom',x:15.25,z:7.5,yaw:0,pitch:.035}
 
@@ -45,28 +46,27 @@ export function guest(api){
   box(0,2.55,4.43,3.8,.48,.06,violet)
   sign('FAMILY RESTROOM',0,2.57,4.466,3.5,.4,violet,pearl)
   box(0,2.313,4.45,3.8,.036,.045,gold)
-  // A nursery of little tree frogs peeking out above the lintel.
+  // The three nursery spouts share the Chimepuff's fluted crown. The
+  // young ones float on a ring of rising steam, each trying one note.
   for(let i=-4;i<=4;i++)oval(i*.403,2.877,4.28,.59,.21,.44,i%2?jade:pool)
   for(const i of [-1,0,1]){
-    const x=i*1.12, r=i?.7:1, y=2.92+.14*r
-    oval(x,y,4.25,.85*r,.53*r,.42*r,jade)
-    oval(x,y-.09*r,4.36,.63*r,.27*r,.26*r,foam)
-    for(const s of sides){
-      const u=x+s*.236*r
-      oval(u,y+.18*r,4.27,.304*r,.304*r,.31*r,jade)
-      oval(u,y+.18*r,4.36,.217*r,.217*r,.21*r,pearl)
-      oval(u,y+.18*r,4.44,.11*r,.13*r,.09*r,ink)
-      oval(u,y-.012*r,4.439,.113*r,.058*r,.05*r,pink)
-      oval(x+s*.052*r,y-.066*r,4.49,.13*r,.026*r,.018*r,ink,0,0,s*.22)
+    const x=mid+i*1.13, w=i?.348:.45, y=i?2.969:2.942
+    chimepuff(api.put,x,y,4.288,w)
+    if(i)steamRing(api.put,x,y+.045,4.293,.197,i<0?pink:gold,.195)
+    for(let j=0;j<3;j++){
+      const r=.058-j*.011
+      api.put('bead',x+(j%2?.498:.671)*w,y+w*(.835+.164*j),4.417,r,r,r,foam)
     }
   }
 
-  // A school of tadpoles climbs the dark wall toward a lily-pad clock.
+  // Tiny steam chords climb the wall toward a clock behind the washstand.
   for(let j=0;j<5;j++){
     const x=-1.36+j*.255,y=1.28+.55*Math.sin(.59*j)
-    oval(x,y,.399,.185,.142,.047,j%2?gold:foam)
-    oval(x+.039,y+.027,.426,.045,.047,.011,ink)
-    oval(x-.094,y-.074,.398,.045,.137,.029,jade,0,0,-.71)
+    for(let k=0;k<3;k++){
+      const h=[.095,.183,.127][(j+k)%3]
+      rod(x+(k-1)*.052,y,.411,.031,h,.032,j%2?gold:foam,0,0,-.172*(k-1))
+      oval(x+(k-1)*.064,y+.5*h+.048,.415,.04,.04,.03,pearl)
+    }
   }
   for(const [r,c,z] of [[.32,gold,.411],[.29,jade,.426],[.23,pool,.448]]){
     oval(-.79,2.363,z,r*2,r*2,.061,c)

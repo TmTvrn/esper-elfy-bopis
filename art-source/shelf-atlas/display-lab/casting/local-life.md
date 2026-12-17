@@ -13,6 +13,12 @@ Start with a place and a need. Sketch a silhouette someone could recognize from 
 | Lumae | Their faces hang inside a hollow crystal chime. The little passenger is growing a first prism. | [Sporelight Drifter](refs/sporelight_drifter.jpg) and [Shardling](refs/amethyst_crawler.jpg) |
 | Folds | Each grows from a well of ink. A strip of paper unfolds to read a parcel and compresses to leave a seal. Look for the unprinted tail behind each face. | [Windup Envoy](refs/windup_envoy.jpg) and [Springjeer](refs/springjeer.jpg) |
 
+## Steam and paper
+
+A Chimepuff pulls rising steam through pleats in its belly and sounds a chord through three pipes. Follow the shapes from the young over the [restroom door](../floor/?visit=guest) to the locomotive whistle at Snack Express and the buns at [Chimepuff Picnic](../floor/?visit=terrace). The three lenses outside the Lantern Lift belong to a different creature. Look for its smaller relative beside Moplurk. Look for the folded undersides of the ink gliders above Paper Works.
+
+## Where to watch
+
 Follow a gift through [Star Post](../floor/?visit=checkout), then look at the [Folds at rest](../floor/?shot=folds). Pause the shoppers with **0**. Reduced motion holds their resting shapes.
 
 These are local residents of the store study. Their names are separate from the original numbered collectibles. Keep the Gallery, original mesh packs, source names and historical research intact. When adapting the references, draw on their ideas about bodies and movement instead of placing the same collectible in another department.

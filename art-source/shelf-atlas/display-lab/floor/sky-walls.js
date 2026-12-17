@@ -181,24 +181,12 @@ function patchwork(api){
     disc(x,y,1.155,.383,thread[(i+j)%4],.721)
     disc(x,y,1.523,.175,cream,.021)
   }
-  // A fitted sewing basket with a scalloped rim and a family of buttonbugs.
+  // A fitted sewing basket with a scalloped rim and a stack of fleece.
   for(let i=0;i<2;i++)row(-3.255,.237+.799*i,1.349,5.234,.664,[17,18,19,20,21,22,23,17,19,20,22])
   box(-3.245,2.058,.74,5.336,.506,1.426,plum)
   sign('PATCHWORK  PALS',-3.246,2.043,1.467,3.233,.253)
   for(let i=0;i<17;i++)oval(-.744-i*.313,2.343,1.423,.341,.284,.223,cream)
-  function bug(x,y,z,s,c,t){
-    oval(x,y+.48*s,z,.942*s,.871*s,.645*s,c)
-    for(const k of [-1,1]){
-      oval(x+k*.424*s,y+.628*s,z,.361*s,.62*s,.287*s,t,0,0,-k*.585)
-      oval(x+k*.185*s,y+.569*s,z+.285*s,.106*s,.151*s,.067*s,plum)
-      ball(x+(k*.185-.01)*s,y+.612*s,z+.318*s,.037*s,cream)
-      oval(x+.284*s*k,y+.078*s,z+.11*s,.376*s,.222*s,.42*s,t)
-    }
-    button(x,y+.284*s,z+.343*s,.272*s,t)
-    button(x,y+.931*s,z,.432*s,t)
-  }
-  // The showcase patchwork sample stands inside the basket with the
-  // little buttonbugs perched together on the neighboring pile of fleece.
+  // A full-size sample sits beside the rolled fleece.
   api.figure('patchgrowl',-2.026,2.311,1.111,1.931,.3)
   for(let j=0;j<5;j++){
     const y=2.418+j*.259
@@ -208,8 +196,51 @@ function patchwork(api){
     box(x-.44,y,.863,.236,.25,.831,cream)
     for(let l=0;l<5;l++)box(x-.116+.16*l,y,1.278,.095,.023,.021,cream)
   }
-  bug(-5.181,3.582,.861,.66,rose,berry)
-  bug(-4.393,3.582,.829,.694,lilac,plum)
+  // A pincushion spinning its own fleece. Patchgrowl's stitched button
+  // (Gallery 48) becomes one big sight organ. The spun cloud picked up
+  // at the end of its thread follows Fleece Cumula's loose curl (552).
+  const pin=-5.009,base=3.58
+  const stitch=(x,y,u,v,z,d,c)=>box(pin+(x+u)/2,base+(y+v)/2,z,
+    Math.hypot(u-x,v-y)+.009,d,d,c,0,0,Math.atan2(v-y,u-x))
+  const yarn=[[.366,.35],[.524,.41],[.598,.592],[.732,.676],[.905,.615],
+    [.945,.479],[.898,.348],[.8,.272]]
+  for(let i=1;i<yarn.length;i++){
+    const [x,y]=yarn[i-1],[u,v]=yarn[i]
+    stitch(x,y,u,v,.791,.071,plum)
+    stitch(x,y,u,v,.831,.034,gold)
+  }
+  for(const [x,h,d] of [[.679,.131,.222],[.798,.166,.271],[.922,.107,.184]]){
+    oval(pin+x,base+h,.927,d,d,.284,cream)
+    oval(pin+x-.007,base+h-.041,1.009,d*.857,d*.652,.171,cake)
+  }
+  button(pin+.777,base+.163,1.082,.211,rose)
+  // Three pins fan out of the top, their stems buried in the fabric.
+  for(const [x,y,c] of [[-.669,.484,aqua],[-.536,.625,rose],[-.342,.726,gold]]){
+    stitch(-.073,.198,x,y,.933,.046,ink)
+    ball(pin+x,base+y,.949,.164,ink)
+    ball(pin+x,base+y,.992,.133,c)
+    ball(pin+x-.019,base+y+.021,1.046,.037,cream)
+  }
+  oval(pin,base+.304,.874,.989,.592,.593,plum,0,0,.108)
+  oval(pin,base+.337,.944,.942,.518,.519,teal,0,0,.108)
+  // The revolving button is held between the two lips of the spool.
+  for(const s of [-1,1]){
+    put('rod',pin+s*.011,base+.331+s*.248,.918,.881,.072,.517,s>0?aqua:gold,0,0,.102)
+    for(let j=-2;j<=2;j++)box(pin+j*.15,base+.326+s*.225+j*.014,1.125-.012*j*j,
+      .031,.094,.064,cream,0,0,-.405)
+  }
+  const eye=pin+.032
+  disc(eye,base+.326,1.175,.53,ink,.096)
+  disc(eye,base+.326,1.228,.457,gold,.076)
+  disc(eye,base+.326,1.267,.37,plum,.057)
+  // A thread of gold passes through both holes of the slanted pupil.
+  put('gem',eye+.017,base+.334,1.309,.237,.334,.046,mint,0,0,-.27)
+  for(const s of [-1,1]){
+    ball(eye+.017+s*.014,base+.334+s*.054,1.342,.086,ink)
+    for(const a of [-.786,.786])box(eye+s*.331,base+.304+s*.04,1.15,.117,.024,.029,cream,0,0,a)
+  }
+  box(eye+.017,base+.334,1.381,.021,.118,.018,gold,0,0,-.26)
+  ball(eye-.029,base+.403,1.367,.056,cream)
   box(-3.48,3.378,1.279,.187,2.134,.046,cream)
   box(-3.48,4.414,1.018,.188,.063,.57,berry)
   for(let i=0;i<4;i++)button(-3.48,2.686+i*.417,1.347,.354,thread[i])

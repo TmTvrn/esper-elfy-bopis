@@ -3,6 +3,7 @@ import test from 'node:test'
 import * as T from '../../../../game/node_modules/three/build/three.module.js'
 import { snacks,snackStop } from '../floor/snacks.js'
 import { terrace,terraceStop } from '../floor/terrace.js'
+import { chimepuff } from '../floor/chimepuff.js'
 import { buildFloor } from '../floor/plan.js'
 import { STEP } from '../floor/levels.js'
 import { cartEye } from '../floor/shot-framing.js'
@@ -36,8 +37,8 @@ function fixtures(build){
 const express=fixtures(snacks), picnic=fixtures(terrace)
 
 for(const [shop,stop,cards] of [
-  [express,snackStop,['DRINKS  $2','CHOCOLATE  $3','COOKIES  $3','POPCORN  $2','ICE POPS  $2','FROG BUNS','PICNIC  ↑ 02']],
-  [picnic,terraceStop,['FROG BUN   $4','ORDER HERE','TRAY','RETURN','WASTE','TAP']]
+  [express,snackStop,['DRINKS  $2','CHOCOLATE  $3','COOKIES  $3','POPCORN  $2','ICE POPS  $2','CHIME BUNS','PICNIC  ↑ 02']],
+  [picnic,terraceStop,['CHIMEPUFF PICNIC','CHIME BUN   $4','ORDER HERE','TRAY','RETURN','WASTE','TAP']]
 ]){
   test(stop.name+' menu and service labels clear the rails from both eye heights',()=>{
     const ray=new T.Raycaster()
@@ -62,6 +63,21 @@ for(const [shop,stop,cards] of [
     }
   })
 }
+
+test('the three pipes clear the cab roof, cookie shelf and steamer opening',()=>{
+  for(const [kind,w,floor,ceiling,gap] of [
+    ['live',.339,3.031,3.474-.075/2,.457],
+    ['cookie',.249,1.053,1.398-.09,.303],
+    ['bun',.363,1.246+.017,1.695-.028/2,.413]
+  ]){
+    const {parts}=fixtures(({put})=>chimepuff(put,0,floor,0,w,kind))
+    const bounds=new T.Box3()
+    for(const part of parts)bounds.expandByObject(part,true)
+    assert.ok(Math.abs(bounds.min.y-floor)<.0001,kind)
+    assert.ok(bounds.max.y<ceiling,kind)
+    assert.ok(bounds.min.x>-gap/2&&bounds.max.x<gap/2,kind)
+  }
+})
 
 test('the same trays fit the cool landing, both tables and the return slot',()=>{
   const trays=picnic.parts.filter(m=>m.scale.x===.49&&m.scale.z===.336)

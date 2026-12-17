@@ -1,5 +1,5 @@
 // Atlas 022, the little print shop. The press punches coloured shapes
-// into a roll of cream paper. Fold City (021) supplies the paper birds.
+// into a roll of cream paper. Fold City (021) supplies the coloured card.
 const {PI,sin,cos}=Math
 const ink='#192243',teal='#075762',jade='#00a08d',mint='#84e1cb'
 const blue='#2558c0',sky='#58c5e7',violet='#8246bf',pink='#ee3472'
@@ -170,18 +170,36 @@ export function paperWorks(kit){
     figure(id,x,h+.002,z,size,a)
   }
 
-  // A folded crane has two tall, sharply creased wings, a swept tail
-  // and a bent neck. The smaller bird is still crossing the paper sun.
-  function crane(x,y,k,c,tint){
-    const fold=(u,v,w,h,d,a,t)=>put('gem',x+k*u,y+k*v,.195+k*d,k*w,k*h,.052,t,0,0,a)
-    fold(.25,.1,.083,.58,0,-1.127,tint)
-    fold(-.194,.073,.069,.367,.01,.71,c)
-    fold(-.36,.162,.053,.17,.024,-1.147,ink)
-    fold(.059,.15,.193,.404,.02,-.554,tint)
-    fold(0,0,.442,.171,.05,.017,c)
-    fold(-.032,.151,.167,.4,.082,.419,c)
-    rule(x-.01*k,y,x-.115*k,y+.31*k,.222+.082*k,.014,.013,cream)
+  // Two folds of living stationery from the press. The nested pages
+  // and ink-tipped filament borrow Scrivenfang's anatomy (Gallery 257).
+  // As the pages open, a drop falls from the nib alongside the grove.
+  function inkFold(x,y,k,s,c,tint){
+    const fold=(u,v,z,w,h,a,color)=>put('gem',x+s*k*u,y+k*v,z,k*w,k*h,.061,color,0,0,s*a)
+    const stroke=[[.091,.132],[.203,.241],[.334,.224],[.419,.128],[.413,.055]]
+    for(let i=1;i<stroke.length;i++){
+      const [u,v]=stroke[i-1],[a,b]=stroke[i]
+      rule(x+s*k*u,y+k*v,x+s*k*a,y+k*b,.126,k*.053,.031,ink)
+      rule(x+s*k*u,y+k*v,x+s*k*a,y+k*b,.147,k*.017,.018,cream)
+    }
+    fold(.412,.037,.153,.106,.166,-.122,gold)
+    fold(.412,.004,.181,.032,.081,-.122,ink)
+    ball(x+s*k*.405,y-k*.104,.178,.059*k,ink)
+    for(let j=0;j<3;j++){
+      const v=.116*j-.157,z=.146+j*.051
+      for(const dir of [-1,1]){
+        const u=dir*(.126+.017*j)
+        fold(u,v,z,.336,.139,dir*.36,ink)
+        fold(u,v+.029,z+.018,.325,.133,dir*.36,dir<0?tint:c)
+        fold(u,v+.049,z+.042,.247,.027,dir*.36,cream)
+      }
+    }
+    fold(0,.046,.295,.378,.383,0,ink)
+    for(const dir of [-1,1]){
+      fold(.058*dir,.056,.344,.064,.122,-dir*.19,lemon)
+      ball(x+s*k*.058*dir,y+k*.058,.374,.049*k,cream)
+    }
+    fold(0,.194,.345,.238,.115,0,tint)
   }
-  crane(1.577,2.261,1.113,red,coral)
-  crane(2.486,2.399,.673,blue,sky)
+  inkFold(1.473,2.404,1.015,1,red,coral)
+  inkFold(2.492,2.408,.823,-1,blue,sky)
 }
