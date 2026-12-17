@@ -1,3 +1,5 @@
+import gunkworks from './gunkworks-live.js'
+import deepglow from './deep-glow-live.js'
 import pondpals from './pondpals-live.js'
 import boatyard from './tide-live.js'
 import goowells from './goowells-live.js'
@@ -14,4 +16,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,sipzip,rainfilm,canal,boatyard,pondpals,cradle,milktooth,grins,goowells,zipper,pitlane,pour,orbitloom,terrain]
+export const performances=[chill,sipzip,rainfilm,canal,boatyard,pondpals,cradle,deepglow,milktooth,grins,goowells,gunkworks,zipper,pitlane,pour,orbitloom,terrain]

@@ -1,20 +1,21 @@
 // 020 puts the experiment in an enormous bottle, with sets piled below.
 // Here the whole play kit is laid out as a little slime bottling line.
+import {columns,gunkShelf,gunkSite} from './gunkworks-feature.js'
+
 const ink='#190d33',plum='#420e59',berry='#93095b',rose='#fa2266',bubble='#ff89cb'
 const teal='#165567',mint='#66ffe5',ice='#efffff',lime='#bafa15',grass='#37933b',gold='#ffbf24'
 const {PI,cos,sin}=Math
 
 // Rear of Bubbleworks, bay 31. The station faces +Z. Each vendor print
 // matches the whole, uncropped artwork on its own physical package.
-export const mixSite={x:-20.5,z:26.197}
+export const mixSite={x:gunkSite.x,z:gunkSite.z}
 export const mixView={from:[-20.83,1.43,30.43],to:[mixSite.x,2.052,26.65]}
 export const labTanks=[-.85,-.175,.5,1.175,1.85]
-const sets=[-1.838,-1.467,-1.096,-.725]
 const pairs=[-.245,.344,.933]
 const tins=[1.552,2.125]
 const face=(vendor,u,y,v,w,h)=>({vendor,x:mixSite.x+u,y,z:mixSite.z+v,w,h})
 export const gooPrints=[
-  ...sets.map(u=>face('gunkworks-mixing-kit',u,.38,.63,.339,.452)),
+  face('gunkworks-mixing-kit',columns[1],.38,.105,.339,.452),
   ...pairs.map(u=>face('slime-division-tubs',u,.313,.637,.464,.348)),
   ...tins.map(u=>face('black-lagoon-ooze-tin',u,.332,.633,.492,.369)),
 ]
@@ -110,12 +111,7 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
     strip(x,y,.356,.282,.23,.499,berry)
     art('020-'+String(n).padStart(2,'0'),x,y,.609,0,.269,.22)
   }
-  // Repeat the press colors around the take-home mixing kits.
-  for(const x of sets){
-    strip(x,.377,.374,.359,.487,.504,plum)
-    strip(x,.615,.407,.352,.021,.438,rose)
-    strip(x,.147,.624,.339,.025,.016,lime)
-  }
+  gunkShelf({box,put,label})
   // Twin tubs in open-top sleeves with ribbed caps projecting above.
   for(const x of pairs){
     strip(x,.314,.61,.552,.364,.048,ink)
