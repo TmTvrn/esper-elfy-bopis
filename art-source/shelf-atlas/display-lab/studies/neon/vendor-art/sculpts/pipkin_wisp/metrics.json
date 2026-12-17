@@ -1,0 +1,209 @@
+{
+  "asset": "pipkin_wisp",
+  "display_name": "Pipkin Wisp",
+  "gallery_source": "#42",
+  "department": "Theater",
+  "model": "pipkin_wisp",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "pipkin_wisp",
+  "expected_assemblies": 1,
+  "triangles": 1852,
+  "raw_gltf_vertices": 3458,
+  "welded_1e5_vertices": 940,
+  "welded_1e5_connected_shells": 7,
+  "materials": 1,
+  "material_names": [
+    "M_PipkinWisp"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "pipkin_wisp",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.399024,
+    -0.276086,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.399024,
+    0.276086,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.798049,
+    0.552171,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 940,
+    "welded_shells": 7,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.934838,
+    "min_dot_corner": 0.792671,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1104192,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/pipkin_wisp/pipkin_wisp.glb",
+      "  1852 triangles, 3458 positions, 3458 normals, 3458 UV0",
+      "  Mesh-local XYZ [-0.399024, 0, -0.276086] to [0.399024, 1, 0.276086], size [0.798049, 1, 0.552171]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_collectibles_glb": {
+    "original_triangles": 2086,
+    "new_triangles": 1852,
+    "triangle_reduction_pct": 11.22,
+    "original_dims_blender_xyz": [
+      0.7397,
+      0.5721,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.798049,
+      0.552171,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "wisp_body",
+      "role": "wisp_body",
+      "verts": 386,
+      "tris": 768,
+      "vol": 0.0923712,
+      "rect": [
+        0.01,
+        0.36,
+        0.63,
+        0.99
+      ]
+    },
+    {
+      "name": "wisp_curl",
+      "role": "wisp_curl",
+      "verts": 182,
+      "tris": 360,
+      "vol": 0.0060864,
+      "rect": [
+        0.648,
+        0.52,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "arm_left",
+      "role": "wisp_arm",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0016916,
+      "rect": [
+        0.648,
+        0.27,
+        0.99,
+        0.505
+      ]
+    },
+    {
+      "name": "arm_right",
+      "role": "wisp_arm",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0016916,
+      "rect": [
+        0.648,
+        0.015,
+        0.99,
+        0.255
+      ]
+    },
+    {
+      "name": "eye_left",
+      "role": "wisp_eye",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.0004762,
+      "rect": [
+        0.01,
+        0.015,
+        0.26,
+        0.34
+      ]
+    },
+    {
+      "name": "eye_right",
+      "role": "wisp_eye",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.0004762,
+      "rect": [
+        0.275,
+        0.015,
+        0.525,
+        0.34
+      ]
+    },
+    {
+      "name": "wisp_fang",
+      "role": "wisp_fang",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.72e-05,
+      "rect": [
+        0.54,
+        0.015,
+        0.635,
+        0.34
+      ]
+    }
+  ]
+}

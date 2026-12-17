@@ -1,0 +1,878 @@
+{
+  "asset": "rollergeist",
+  "display_name": "Rollergeist",
+  "gallery_source": 41,
+  "collection": "Motor",
+  "source_scenery": "scenery/collectibles.glb",
+  "model": "rollergeist",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "rollergeist",
+  "expected_assemblies": 1,
+  "triangles": 2080,
+  "raw_gltf_vertices": 4013,
+  "welded_1e5_vertices": 1150,
+  "welded_1e5_connected_shells": 58,
+  "materials": 1,
+  "material_names": [
+    "M_Rollergeist"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "rollergeist",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.467459,
+    -0.3607,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.467459,
+    0.3607,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.934918,
+    0.721399,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1150,
+    "welded_shells": 58,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1065856,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rollergeist/rollergeist.glb",
+      "  2080 triangles, 4013 positions, 4013 normals, 4013 UV0",
+      "  Mesh-local XYZ [-0.467459, 0, -0.3607] to [0.467459, 1, 0.3607], size [0.934918, 1, 0.721399]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_collectibles_glb": {
+    "original_packed_triangles": 2564,
+    "new_triangles": 2080,
+    "triangle_reduction_pct": 18.88,
+    "original_dims_blender_xyz": [
+      0.95375,
+      0.751099,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.934918,
+      0.721399,
+      1.0
+    ],
+    "footprint_abs_delta_xyz": [
+      0.0188,
+      0.0297,
+      0.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "chassis_body",
+      "role": "chassis",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0906415,
+      "rect": [
+        0.01,
+        0.49,
+        0.58,
+        0.99
+      ]
+    },
+    {
+      "name": "chassis_roof",
+      "role": "roof_cap",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0190605,
+      "rect": [
+        0.595,
+        0.75,
+        0.785,
+        0.99
+      ]
+    },
+    {
+      "name": "rear_fin_right",
+      "role": "yellow_paint",
+      "verts": 5,
+      "tris": 6,
+      "vol": 0.0009191,
+      "rect": [
+        0.673,
+        0.113,
+        0.742,
+        0.207
+      ]
+    },
+    {
+      "name": "rear_fin_left",
+      "role": "yellow_paint",
+      "verts": 5,
+      "tris": 6,
+      "vol": 0.0009191,
+      "rect": [
+        0.748,
+        0.113,
+        0.817,
+        0.207
+      ]
+    },
+    {
+      "name": "bezel_left",
+      "role": "pink_bezel",
+      "verts": 24,
+      "tris": 48,
+      "vol": 0.0014347,
+      "rect": [
+        0.41,
+        0.355,
+        0.59,
+        0.47
+      ]
+    },
+    {
+      "name": "cone_left",
+      "role": "speaker_cone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.002256,
+      "rect": [
+        0.01,
+        0.23,
+        0.2,
+        0.47
+      ]
+    },
+    {
+      "name": "pupil_left",
+      "role": "yellow_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.000128,
+      "rect": [
+        0.01,
+        0.11,
+        0.105,
+        0.21
+      ]
+    },
+    {
+      "name": "bolt_left_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.377,
+        0.057,
+        0.4243,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_left_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.4283,
+        0.057,
+        0.4755,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_left_2",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.4795,
+        0.057,
+        0.5268,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_left_3",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.5308,
+        0.057,
+        0.578,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_left_4",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.582,
+        0.057,
+        0.6292,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_left_5",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.6332,
+        0.057,
+        0.6805,
+        0.098
+      ]
+    },
+    {
+      "name": "bezel_right",
+      "role": "pink_bezel",
+      "verts": 24,
+      "tris": 48,
+      "vol": 0.0012429,
+      "rect": [
+        0.41,
+        0.23,
+        0.59,
+        0.345
+      ]
+    },
+    {
+      "name": "cone_right",
+      "role": "speaker_cone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0018353,
+      "rect": [
+        0.21,
+        0.23,
+        0.4,
+        0.47
+      ]
+    },
+    {
+      "name": "pupil_right",
+      "role": "yellow_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 9.4e-05,
+      "rect": [
+        0.01,
+        0.01,
+        0.105,
+        0.1
+      ]
+    },
+    {
+      "name": "bolt_right_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.6845,
+        0.057,
+        0.7317,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_right_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.7357,
+        0.057,
+        0.783,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_right_2",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.787,
+        0.057,
+        0.8342,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_right_3",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.8382,
+        0.057,
+        0.8855,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_right_4",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.8895,
+        0.057,
+        0.9367,
+        0.098
+      ]
+    },
+    {
+      "name": "bolt_right_5",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.8e-06,
+      "rect": [
+        0.9407,
+        0.057,
+        0.988,
+        0.098
+      ]
+    },
+    {
+      "name": "mouth_frame",
+      "role": "yellow_paint",
+      "verts": 16,
+      "tris": 32,
+      "vol": 0.0022,
+      "rect": [
+        0.595,
+        0.49,
+        0.785,
+        0.735
+      ]
+    },
+    {
+      "name": "mouth_back",
+      "role": "dark_cav",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0019525,
+      "rect": [
+        0.115,
+        0.11,
+        0.22,
+        0.21
+      ]
+    },
+    {
+      "name": "tooth_0",
+      "role": "tooth",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001292,
+      "rect": [
+        0.118,
+        0.013,
+        0.162,
+        0.097
+      ]
+    },
+    {
+      "name": "tooth_1",
+      "role": "tooth",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001293,
+      "rect": [
+        0.168,
+        0.013,
+        0.212,
+        0.097
+      ]
+    },
+    {
+      "name": "tooth_2",
+      "role": "tooth",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001293,
+      "rect": [
+        0.218,
+        0.013,
+        0.262,
+        0.097
+      ]
+    },
+    {
+      "name": "tooth_3",
+      "role": "tooth",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001292,
+      "rect": [
+        0.268,
+        0.013,
+        0.312,
+        0.097
+      ]
+    },
+    {
+      "name": "tooth_4",
+      "role": "tooth",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001292,
+      "rect": [
+        0.318,
+        0.013,
+        0.362,
+        0.097
+      ]
+    },
+    {
+      "name": "chassis_bolt_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.4e-05,
+      "rect": [
+        0.377,
+        0.012,
+        0.4243,
+        0.053
+      ]
+    },
+    {
+      "name": "chassis_bolt_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.59e-05,
+      "rect": [
+        0.4283,
+        0.012,
+        0.4755,
+        0.053
+      ]
+    },
+    {
+      "name": "chassis_bolt_2",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.19e-05,
+      "rect": [
+        0.4795,
+        0.012,
+        0.5268,
+        0.053
+      ]
+    },
+    {
+      "name": "chassis_bolt_3",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.19e-05,
+      "rect": [
+        0.5308,
+        0.012,
+        0.578,
+        0.053
+      ]
+    },
+    {
+      "name": "tire_front",
+      "role": "tire",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0087057,
+      "rect": [
+        0.799,
+        0.8273,
+        0.986,
+        0.986
+      ]
+    },
+    {
+      "name": "rim_front_0",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0005279,
+      "rect": [
+        0.603,
+        0.353,
+        0.6753,
+        0.467
+      ]
+    },
+    {
+      "name": "hub_front_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.54e-05,
+      "rect": [
+        0.582,
+        0.012,
+        0.6292,
+        0.053
+      ]
+    },
+    {
+      "name": "rim_front_1",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0005279,
+      "rect": [
+        0.6813,
+        0.353,
+        0.7537,
+        0.467
+      ]
+    },
+    {
+      "name": "hub_front_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.54e-05,
+      "rect": [
+        0.6332,
+        0.012,
+        0.6805,
+        0.053
+      ]
+    },
+    {
+      "name": "front_fork_top",
+      "role": "yellow_paint",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007287,
+      "rect": [
+        0.233,
+        0.113,
+        0.293,
+        0.207
+      ]
+    },
+    {
+      "name": "front_fork_leg_0",
+      "role": "yellow_paint",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001656,
+      "rect": [
+        0.299,
+        0.113,
+        0.359,
+        0.207
+      ]
+    },
+    {
+      "name": "front_fork_leg_1",
+      "role": "yellow_paint",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001656,
+      "rect": [
+        0.365,
+        0.113,
+        0.425,
+        0.207
+      ]
+    },
+    {
+      "name": "front_fork_bolt",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.04e-05,
+      "rect": [
+        0.6845,
+        0.012,
+        0.7317,
+        0.053
+      ]
+    },
+    {
+      "name": "rear_axle_core",
+      "role": "dark_metal",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0025373,
+      "rect": [
+        0.83,
+        0.11,
+        0.99,
+        0.21
+      ]
+    },
+    {
+      "name": "tire_rear_0",
+      "role": "tire",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0141503,
+      "rect": [
+        0.799,
+        0.6607,
+        0.986,
+        0.8193
+      ]
+    },
+    {
+      "name": "rim_rear_out_0",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0009406,
+      "rect": [
+        0.7597,
+        0.353,
+        0.832,
+        0.467
+      ]
+    },
+    {
+      "name": "rim_rear_in_0",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007541,
+      "rect": [
+        0.603,
+        0.233,
+        0.6753,
+        0.347
+      ]
+    },
+    {
+      "name": "hub_rear_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.74e-05,
+      "rect": [
+        0.7357,
+        0.012,
+        0.783,
+        0.053
+      ]
+    },
+    {
+      "name": "rear_strut_0",
+      "role": "yellow_paint",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005612,
+      "rect": [
+        0.431,
+        0.113,
+        0.491,
+        0.207
+      ]
+    },
+    {
+      "name": "strut_bolt_0",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.7e-05,
+      "rect": [
+        0.787,
+        0.012,
+        0.8342,
+        0.053
+      ]
+    },
+    {
+      "name": "tire_rear_1",
+      "role": "tire",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0141503,
+      "rect": [
+        0.799,
+        0.494,
+        0.986,
+        0.6527
+      ]
+    },
+    {
+      "name": "rim_rear_out_1",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0009406,
+      "rect": [
+        0.6813,
+        0.233,
+        0.7537,
+        0.347
+      ]
+    },
+    {
+      "name": "rim_rear_in_1",
+      "role": "pink_rim",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007541,
+      "rect": [
+        0.7597,
+        0.233,
+        0.832,
+        0.347
+      ]
+    },
+    {
+      "name": "hub_rear_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.74e-05,
+      "rect": [
+        0.8382,
+        0.012,
+        0.8855,
+        0.053
+      ]
+    },
+    {
+      "name": "rear_strut_1",
+      "role": "yellow_paint",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005612,
+      "rect": [
+        0.497,
+        0.113,
+        0.557,
+        0.207
+      ]
+    },
+    {
+      "name": "strut_bolt_1",
+      "role": "chrome_bolt",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.7e-05,
+      "rect": [
+        0.8895,
+        0.012,
+        0.9367,
+        0.053
+      ]
+    },
+    {
+      "name": "ant_collar",
+      "role": "yellow_paint",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0008273,
+      "rect": [
+        0.57,
+        0.11,
+        0.66,
+        0.21
+      ]
+    },
+    {
+      "name": "ant_stalk",
+      "role": "ant_stalk",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0012347,
+      "rect": [
+        0.845,
+        0.355,
+        0.99,
+        0.47
+      ]
+    },
+    {
+      "name": "ant_tip",
+      "role": "ant_tip",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0009919,
+      "rect": [
+        0.845,
+        0.23,
+        0.99,
+        0.345
+      ]
+    }
+  ]
+}

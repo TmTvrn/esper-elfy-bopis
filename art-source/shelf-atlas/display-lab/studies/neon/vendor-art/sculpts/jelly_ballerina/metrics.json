@@ -1,0 +1,786 @@
+{
+  "asset": "jelly_ballerina",
+  "display_name": "Countess Driftbell",
+  "gallery_source_id": 79,
+  "department": "Abyss",
+  "model": "jelly_ballerina",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "jelly_ballerina",
+  "expected_assemblies": 1,
+  "replaces_transparent_shell": true,
+  "replaces_shell_id": "jelly_ballerina_shell",
+  "triangles": 3378,
+  "raw_gltf_vertices": 2828,
+  "welded_1e5_vertices": 1769,
+  "welded_1e5_connected_shells": 51,
+  "materials": 1,
+  "material_names": [
+    "M_JellyBallerina"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "jelly_ballerina",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.340099,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.340099,
+    0.971066
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.680197,
+    0.971066
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1769,
+    "welded_shells": 51,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.641195,
+    "min_dot_corner": 0.244246,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3340932,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jelly_ballerina/jelly_ballerina.glb",
+      "  3378 triangles, 2828 positions, 2828 normals, 2828 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.340099] to [0.5, 0.971066, 0.340099], size [1, 0.971066, 0.680197]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_loop_glb_combined_triangles": 5675,
+    "original_loop_glb_base_triangles": 5107,
+    "original_loop_glb_shell_triangles": 568,
+    "original_loop_glb_note": "Original loop.glb jelly_ballerina (+ jelly_ballerina_shell) was vertex-color-only with 0 UVs, 47 disconnected components, 5 floating fragments, 143+86 welded non-manifold edges, and 47.4% inward normals.",
+    "new_triangles": 3378,
+    "raw_reduction_pct": 40.48,
+    "original_dims_blender_xyz": [
+      0.91438,
+      0.68812,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.680197,
+      0.971066
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "bell_tutu",
+      "role": "jelly_bell",
+      "verts": 200,
+      "tris": 396,
+      "vol": 0.0369877,
+      "rect": [
+        0.01,
+        0.565,
+        0.585,
+        0.99
+      ]
+    },
+    {
+      "name": "inner_bell",
+      "role": "jelly_inner",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0121604,
+      "rect": [
+        0.595,
+        0.775,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "torso",
+      "role": "jelly_skin",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0023442,
+      "rect": [
+        0.01,
+        0.305,
+        0.235,
+        0.55
+      ]
+    },
+    {
+      "name": "head",
+      "role": "jelly_face",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0012244,
+      "rect": [
+        0.245,
+        0.305,
+        0.445,
+        0.55
+      ]
+    },
+    {
+      "name": "eye_0",
+      "role": "neon_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.4e-06,
+      "rect": [
+        0.458,
+        0.493,
+        0.517,
+        0.547
+      ]
+    },
+    {
+      "name": "eye_1",
+      "role": "neon_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.4e-06,
+      "rect": [
+        0.523,
+        0.493,
+        0.582,
+        0.547
+      ]
+    },
+    {
+      "name": "eye_2",
+      "role": "neon_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.4e-06,
+      "rect": [
+        0.458,
+        0.433,
+        0.517,
+        0.487
+      ]
+    },
+    {
+      "name": "eye_3",
+      "role": "neon_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.4e-06,
+      "rect": [
+        0.523,
+        0.433,
+        0.582,
+        0.487
+      ]
+    },
+    {
+      "name": "jelly_bonnet",
+      "role": "jelly_bonnet",
+      "verts": 128,
+      "tris": 252,
+      "vol": 0.0032906,
+      "rect": [
+        0.595,
+        0.565,
+        0.99,
+        0.765
+      ]
+    },
+    {
+      "name": "bolero_bodice",
+      "role": "velvet",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0013664,
+      "rect": [
+        0.598,
+        0.4918,
+        0.6907,
+        0.547
+      ]
+    },
+    {
+      "name": "bolero_collar",
+      "role": "velvet",
+      "verts": 26,
+      "tris": 48,
+      "vol": 9.18e-05,
+      "rect": [
+        0.6967,
+        0.4918,
+        0.7895,
+        0.547
+      ]
+    },
+    {
+      "name": "bolero_lapel_l",
+      "role": "velvet",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0001726,
+      "rect": [
+        0.455,
+        0.305,
+        0.515,
+        0.418
+      ]
+    },
+    {
+      "name": "bolero_lapel_r",
+      "role": "velvet",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0001669,
+      "rect": [
+        0.525,
+        0.305,
+        0.585,
+        0.418
+      ]
+    },
+    {
+      "name": "shoulder_l",
+      "role": "velvet",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001525,
+      "rect": [
+        0.7955,
+        0.4918,
+        0.8882,
+        0.547
+      ]
+    },
+    {
+      "name": "shoulder_r",
+      "role": "velvet",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001525,
+      "rect": [
+        0.8942,
+        0.4918,
+        0.987,
+        0.547
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "velvet",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0003924,
+      "rect": [
+        0.598,
+        0.4305,
+        0.6907,
+        0.4858
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "velvet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.76e-05,
+      "rect": [
+        0.6967,
+        0.4305,
+        0.7895,
+        0.4858
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.8e-06,
+      "rect": [
+        0.7955,
+        0.4305,
+        0.8882,
+        0.4858
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.3e-06,
+      "rect": [
+        0.8942,
+        0.4305,
+        0.987,
+        0.4858
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4e-06,
+      "rect": [
+        0.598,
+        0.3693,
+        0.6907,
+        0.4245
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.5e-06,
+      "rect": [
+        0.6967,
+        0.3693,
+        0.7895,
+        0.4245
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "velvet",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0003722,
+      "rect": [
+        0.7955,
+        0.3693,
+        0.8882,
+        0.4245
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "velvet",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.76e-05,
+      "rect": [
+        0.8942,
+        0.3693,
+        0.987,
+        0.4245
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.9e-06,
+      "rect": [
+        0.598,
+        0.308,
+        0.6907,
+        0.3633
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 4.2e-06,
+      "rect": [
+        0.6967,
+        0.308,
+        0.7895,
+        0.3633
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.7e-06,
+      "rect": [
+        0.7955,
+        0.308,
+        0.8882,
+        0.3633
+      ]
+    },
+    {
+      "name": "finger_r_3",
+      "role": "velvet",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.1e-06,
+      "rect": [
+        0.8942,
+        0.308,
+        0.987,
+        0.3633
+      ]
+    },
+    {
+      "name": "chain_link_0",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.473,
+        0.154,
+        0.5537,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_1",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.5597,
+        0.154,
+        0.6403,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_2",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.6463,
+        0.154,
+        0.727,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_3",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.733,
+        0.154,
+        0.8137,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_4",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.8197,
+        0.154,
+        0.9003,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_5",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.9063,
+        0.154,
+        0.987,
+        0.289
+      ]
+    },
+    {
+      "name": "chain_link_6",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.473,
+        0.013,
+        0.5537,
+        0.148
+      ]
+    },
+    {
+      "name": "chain_link_7",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.5597,
+        0.013,
+        0.6403,
+        0.148
+      ]
+    },
+    {
+      "name": "chain_link_8",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.6463,
+        0.013,
+        0.727,
+        0.148
+      ]
+    },
+    {
+      "name": "chain_link_9",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.733,
+        0.013,
+        0.8137,
+        0.148
+      ]
+    },
+    {
+      "name": "chain_link_10",
+      "role": "silver",
+      "verts": 24,
+      "tris": 48,
+      "vol": 9.4e-06,
+      "rect": [
+        0.8197,
+        0.013,
+        0.9003,
+        0.148
+      ]
+    },
+    {
+      "name": "tentacle_0",
+      "role": "tentacle",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0001144,
+      "rect": [
+        0.013,
+        0.148,
+        0.0891,
+        0.289
+      ]
+    },
+    {
+      "name": "tentacle_1",
+      "role": "tentacle",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0001439,
+      "rect": [
+        0.0951,
+        0.148,
+        0.1713,
+        0.289
+      ]
+    },
+    {
+      "name": "tentacle_2",
+      "role": "tentacle",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0001591,
+      "rect": [
+        0.1773,
+        0.148,
+        0.2534,
+        0.289
+      ]
+    },
+    {
+      "name": "tentacle_3",
+      "role": "tentacle",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0001439,
+      "rect": [
+        0.2594,
+        0.148,
+        0.3356,
+        0.289
+      ]
+    },
+    {
+      "name": "tentacle_4",
+      "role": "tentacle",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0001157,
+      "rect": [
+        0.3416,
+        0.148,
+        0.4177,
+        0.289
+      ]
+    },
+    {
+      "name": "whip_upper",
+      "role": "tentacle",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0001651,
+      "rect": [
+        0.4237,
+        0.148,
+        0.4999,
+        0.289
+      ]
+    },
+    {
+      "name": "whip_lower",
+      "role": "tentacle",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.000135,
+      "rect": [
+        0.5059,
+        0.148,
+        0.582,
+        0.289
+      ]
+    },
+    {
+      "name": "whip1_fin_main",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.51e-05,
+      "rect": [
+        0.013,
+        0.013,
+        0.082,
+        0.132
+      ]
+    },
+    {
+      "name": "whip1_barb_a",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.9e-06,
+      "rect": [
+        0.088,
+        0.013,
+        0.157,
+        0.132
+      ]
+    },
+    {
+      "name": "whip1_barb_b",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.3e-06,
+      "rect": [
+        0.163,
+        0.013,
+        0.232,
+        0.132
+      ]
+    },
+    {
+      "name": "whip2_fin_main",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.87e-05,
+      "rect": [
+        0.238,
+        0.013,
+        0.307,
+        0.132
+      ]
+    },
+    {
+      "name": "whip2_barb_a",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.6e-06,
+      "rect": [
+        0.313,
+        0.013,
+        0.382,
+        0.132
+      ]
+    },
+    {
+      "name": "whip2_barb_b",
+      "role": "neon_pink",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.2e-06,
+      "rect": [
+        0.388,
+        0.013,
+        0.457,
+        0.132
+      ]
+    }
+  ]
+}
