@@ -1,10 +1,10 @@
 # BOPIS vendor production
 
-[Illustration delivery](DELIVERY.md) · [Printable tour](rally/new-arrivals.pdf) · [Editable print sets](../../art-source/shelf-atlas/display-lab/studies/astra/finishing/README.md) · [Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
+[Current floor work](FLOOR.md) · [Illustration delivery](DELIVERY.md) · [Printable tour](rally/new-arrivals.pdf) · [Editable print sets](../../art-source/shelf-atlas/display-lab/studies/astra/finishing/README.md) · [Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
 
 The [Neon](NEON-RESUME.md) and [Claude](CLAUDE-RESUME.md) resume notes supersede the original launch messages. All 214 illustration briefs have deliveries. Check [the issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) before further production.
 
-Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement has its own [follow-up](../../docs/bopis-idea-checklist.md#store-ideas-to-carry-into-review).
+Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement is active. Check the [sculpt inventory and open claims](roster/next.md) before choosing a figure.
 
 Browse the [visual catalog](gallery/README.md) to compare original images, prompts and shelf photographs. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
 
@@ -16,7 +16,7 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 ## Explore the floor
 
-From the repository root run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` with the game dependencies and the art-source Git LFS files installed. These are the private display lab's test aisles. The boxes show the new art. They have no checkout or inventory behavior yet.
+From the repository root run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` with the game dependencies and the art-source Git LFS files installed. Select **Explore store**. The mixed Star Post rack has finite stock and a play-money basket. Other displays support the actions listed below.
 
 | Visit | What to try | Still |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ From the repository root run `node art-source/shelf-atlas/display-lab/tools/serv
 | [Orbit Loom](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orbitloom&rally=1) | Press E to change the weave. Find the clasp on the other side. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/orbitloom.webp) |
 | [Soft Apocalypse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=zipper&rally=1) | Press E to squeeze the letters. Listen for four different answers. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/zipper.webp) |
 | [Mab Milktooth](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=milktooth&rally=1) | Sidestep past Mab’s window and look for a third red shoe. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/milktooth.webp) |
-| [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill&rally=1) | Find the little cooler on the way to checkout. Match each can to its ingredient. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) |
+| [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill&rally=1) | Aim at a product and press E. Backspace returns it. Q visits the till and E pays with play money. | [View](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) |
 
 ## Production records
 

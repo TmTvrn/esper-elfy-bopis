@@ -4,7 +4,9 @@
 
 This private collection lives on `codex/vendor-production`. [The illustration checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/d224cfc) covers all 214 briefs. [The floor checkpoint](https://github.com/TmTvrn/esper-elfy-bopis/commit/5c88e59) connects the fourteen stops. The store changes are in the private display lab. The integrated main branch, public game, personal checkout and private store photography are outside this delivery.
 
-## What is ready
+See [ongoing floor production](FLOOR.md) for playable shopping, sculpt replacements and new integrations since this checkpoint.
+
+## First delivery
 
 - **218 native images.** Astra delivered 131 and Neon delivered 87. The extra four are an alternate Chromabyte pouch, a Quantum Cookies portal, a Thrum gift flight and a new Scrap Snap carton. Use the illustrated Scrap Snap on the shelf. Its earlier study contains shoppers from Earth.
 - **214 distinct jobs.** The 224 source cards share 210 drafts. Four additional drafts cover packaging and campaign variations. The 305 unique source images span 184 groups and 32 boards. The approved input lists omit the rejected Sunpogo logo. Three alternate paths identify existing bytes. Keep the Gallery portraits and original references intact.
@@ -23,5 +25,5 @@ Claude’s intake rules through `e1d2787` are included. No separate Claude deriv
 1. Size the crystal cradle and the wet and dry wells for the goo kit. Keep the side openings for Mab. Hushlurk and Gorehusk need their own depths. Test each at the original shelf pose.
 2. Isolate foreground artwork for merchandise, check lettering at final size and retain the original prompt and master beside every revision. Use the Packier redraw for its small orange card. Crop the tiny Earth toys from the Virelight and SweepVolt backgrounds before reuse. The Dead Battery Society sleeve joint and Prismmilk’s count of drop outlines need an illustration pass.
 3. Review the Phase Core indices, Gloss Garage guards, Reset latch, FOAMLINE rim and the pink Daytide cap when those products are selected. Retain the freeform Archways terrain, landscape Field Cart and the chime studio’s bead lettering as first-pass design choices.
-4. The in-store trials are for browsing. The small packs do not have full inventory and checkout behavior. The live route and selected interactions were exercised in the browser. Clearance under every traffic condition, audio on target devices and physical packaging remain unverified.
-5. Leave the [polished low-poly Save Sparky replacement effort](../../docs/bopis-idea-checklist.md#store-ideas-to-carry-into-review) on its own follow-up list. Keep the 361 pictured entries separate from the 93 without Gallery images.
+4. The original in-store trials supported browsing. The [new Star Post shelf](FLOOR.md) adds stock and checkout behavior. The live route and selected interactions were exercised in the browser. Clearance under every traffic condition, audio on target devices and physical packaging remain unverified.
+5. Continue the [polished low-poly Save Sparky replacement effort](roster/next.md). Keep the 361 pictured entries separate from the 93 without Gallery images.

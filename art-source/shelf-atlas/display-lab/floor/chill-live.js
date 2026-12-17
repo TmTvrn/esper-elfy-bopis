@@ -1,81 +1,80 @@
 import {
-  BufferGeometry,CatmullRomCurve3,CylinderGeometry,Float32BufferAttribute,Group,Mesh,
-  MeshBasicMaterial,MeshPhongMaterial,OctahedronGeometry,SphereGeometry,SRGBColorSpace,
+  CanvasTexture,CatmullRomCurve3,CylinderGeometry,Group,Mesh,MeshBasicMaterial,
+  MeshPhongMaterial,OctahedronGeometry,PlaneGeometry,SphereGeometry,SRGBColorSpace,
   TextureLoader,TorusGeometry,TubeGeometry,Vector3
 } from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bake,part} from './wonder.js'
-import chill,{cooler} from './chill-feature.js'
+import {cooler} from './chill-feature.js'
+import {assortment,starPost} from './post-stock.js'
+import {shelfGoods} from './post-packs.js'
 
 const {PI,sin,cos}=Math
-const disk=new CylinderGeometry(1,1,1,20)
-const bead=new SphereGeometry(1,10,6)
-const silver=0xcad9e7
+const disk=new CylinderGeometry(1,1,1,20),bead=new SphereGeometry(1,10,6)
 
-// Each package uses a subregion of its own illustrated shelf strip.
-// One indexed surface per family keeps the whole cooler at two stock draws.
-function wrappers(){
-  const vertices=[],texels=[],colors=[],indices=[]
-  function point(x,y,z,u,v,shade){
-    vertices.push(x,y,z)
-    texels.push(u/640,1-v/320)
-    colors.push(shade,shade,shade)
+// Use the existing shelf edge as a common price strip. Each facing gets
+// one label and one value in the same texture as the small category sign.
+function tickets(){
+  const canvas=document.createElement('canvas')
+  canvas.width=1024
+  canvas.height=1024
+  const c=canvas.getContext('2d'),panels=[]
+  const ink='#20133d',cream='#fff4ce',gold='#ffc451',mint='#6fffe9'
+  function panel(x,y,z,w,h,s,t,W,H){
+    const g=new PlaneGeometry(w,h)
+    const a=g.attributes.uv
+    for(let i=0;i<4;i++)a.setXY(i,(s+W*a.getX(i))/1024,1-(t+H*(1-a.getY(i)))/1024)
+    panels.push(g.translate(x,y,z))
   }
-  function patch(w,h,draw){
-    const start=vertices.length/3
-    for(let j=0;j<=h;j++)for(let i=0;i<=w;i++){
-      draw(i/w,j)
-      if(i===w||j===h)continue
-      const p=start+j*(w+1)+i,q=p+w+1
-      indices.push(p,p+1,q,q,p+1,q+1)
-    }
+  c.fillStyle=ink
+  c.fillRect(0,0,1024,1024)
+  c.textAlign='center'
+  c.textBaseline='middle'
+  // Three perforated ticket stripes and a winged envelope from the tills.
+  for(const y of [46,464]){
+    c.fillStyle=gold
+    c.fillRect(22,y-5,980,10)
+    c.fillStyle=ink
+    for(let i=0;i<20;i++)c.fillRect(36+49*i,y-6,11,12)
   }
-  function finish(vendor){
-    const geometry=new BufferGeometry()
-    geometry.setAttribute('position',new Float32BufferAttribute(vertices,3))
-    geometry.setAttribute('color',new Float32BufferAttribute(colors,3))
-    geometry.setAttribute('uv',new Float32BufferAttribute(texels,2))
-    geometry.setIndex(indices)
-    const map=new TextureLoader().load(new URL('../prints/vendors/'+vendor+'.webp',import.meta.url).href)
-    map.colorSpace=SRGBColorSpace
-    map.anisotropy=4
-    return new Mesh(geometry,new MeshBasicMaterial({vertexColors:true,map}))
+  for(const x of [106,918]){
+    c.save()
+    c.translate(x,250)
+    c.rotate(PI/4)
+    c.fillStyle='#ef578a'
+    c.fillRect(-46,-46,92,92)
+    c.fillStyle=gold
+    c.fillRect(-29,-29,58,58)
+    c.restore()
   }
-  return {point,patch,finish}
-}
-
-function tins(sheet,metal){
-  const crops=[[171,64,46,264],[319,73,30,275],[470,64,46,264]]
-  const profile=[[.005,.041],[.012,.048],[.167,.048],[.181,.041]]
-  for(const y of [.8,1.053])for(let n=0;n<6;n++){
-    const x=-.342+(n-2.5)*.104,z=.206
-    const [u,w,top,bottom]=crops[Math.floor(n/2)]
-    sheet.patch(28,3,(t,j)=>{
-      const a=(t-.5)*2*PI,[h,r]=profile[j]
-      sheet.point(x+r*sin(a),y+h,z+r*cos(a),u+w*sin(a)*r/.048,
-        bottom-(bottom-top)*(h-.005)/.176,.69+.31*cos(a))
-    })
-    // Rolled lips, recessed top, drinking aperture and silver pull tab.
-    for(const h of [.003,.182])part(metal,disk,silver,x,y+h,z,.043,.006,.043)
-    part(metal,disk,0x7d8c9d,x,y+.185,z,.037,.002,.037)
-    part(metal,disk,0x354867,x,y+.187,z+.019,.011,.002,.009)
-    part(metal,disk,silver,x,y+.188,z-.002,.008,.003,.017)
+  c.fillStyle=mint
+  c.font='bold 52px DejaVu Sans, sans-serif'
+  c.fillText('S T A R   P O S T',512,124)
+  c.font='900 178px DejaVu Sans, sans-serif'
+  c.fillStyle=cream
+  c.fillText('Snacks',512,253,682)
+  c.font='bold 55px DejaVu Sans, sans-serif'
+  c.fillStyle=gold
+  c.fillText('SWEET   +   SALTY',512,388)
+  panel(.342,1.686,.190,.63,.315,2,2,1020,508)
+  for(const {id,price,label,tile} of assortment){
+    const x=tile%2*512,y=512+Math.floor(tile/2)*84
+    c.fillStyle=cream
+    c.fillRect(x+4,y+4,500,76)
+    c.fillStyle=ink
+    c.fillRect(x+362,y+6,140,72)
+    c.font='bold 49px DejaVu Sans, sans-serif'
+    c.fillText(label.toUpperCase(),x+183,y+45,326)
+    c.fillStyle=cream
+    c.font='bold 58px DejaVu Sans, sans-serif'
+    c.fillText('$'+price,x+430,y+45)
+    for(const s of starPost.slots.filter(s=>s.id===id))
+      panel(s.u,s.base-.016,.289,.14,.024,x+2,y+2,504,80)
   }
-}
-
-function packets(sheet){
-  // A single loop around the bag pinches flat at both seals.
-  const profile=[[0,.079,.002,256],[.014,.076,.018,237],[.074,.07,.044,167],
-    [.144,.071,.039,80],[.19,.072,.022,37],[.203,.077,.003,23],[.215,.077,.002,10]]
-  for(const y of [.8,1.053])for(let n=0;n<3;n++){
-    const x=.342+(n-1)*.208,u=131+n*189
-    sheet.patch(28,6,(t,j)=>{
-      const a=(t-.5)*2*PI,[h,w,d,v]=profile[j]
-      const bend=sin(a),fold=.0018*sin(28*bend+n+2*j)
-      const out=Math.sign(cos(a))*Math.pow(Math.abs(cos(a)),.56)
-      sheet.point(x+w*bend,y+h,.195+(d+fold)*out,u+1040*w*bend,v,
-        .68+.3*cos(a)+21*fold)
-    })
-  }
+  const map=new CanvasTexture(canvas)
+  map.colorSpace=SRGBColorSpace
+  map.anisotropy=4
+  return new Mesh(mergeGeometries(panels),new MeshBasicMaterial({map}))
 }
 
 function charms(){
@@ -102,21 +101,23 @@ function charms(){
   return gems
 }
 
-export default function coldShelf({scene,track,reduced}){
+export default function coldShelf({scene,track,reduced,shop}){
   const root=new Group()
   root.name='Star Post • Cold Snap'
   root.position.set(cooler.x,0,cooler.z)
   root.rotation.y=cooler.yaw
-  const steel=new Group(),enamel=new MeshPhongMaterial({vertexColors:true,shininess:46})
+  const enamel=new MeshPhongMaterial({vertexColors:true,shininess:46})
   const installed=document.querySelector('meta[name="lab-vendors"]')?.content.split(',')??[]
-  for(const [i,draw] of [tins,packets].entries()){
-    const {vendor}=chill.prints[i]
-    if(!installed.includes(vendor))continue
-    const sheet=wrappers()
-    draw(sheet,steel)
-    root.add(sheet.finish(vendor))
+  if(installed.includes('post-stock')){
+    const map=new TextureLoader().load(new URL('../prints/vendors/post-stock.webp',import.meta.url).href)
+    map.colorSpace=SRGBColorSpace
+    map.anisotropy=4
+    const {geometry,show}=shelfGoods()
+    const products=new Mesh(geometry,new MeshBasicMaterial({vertexColors:true,map}))
+    products.name='Star Post • Mixed shelf and cooler'
+    root.add(products,tickets())
+    shop?.register(starPost,assortment,show)
   }
-  if(steel.children.length)root.add(bake(steel,enamel))
   const samples=bake(charms(),enamel)
   samples.position.set(0,1.411,.203)
   root.add(samples)

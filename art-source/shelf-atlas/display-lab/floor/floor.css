@@ -124,3 +124,47 @@
 #start.visitor #browse{background:var(--mint);color:var(--ink);box-shadow:0 4px #31977f}
 #start.visitor #begin{background:#453464;color:#fff2dc;box-shadow:0 4px #24153f}
 #start.visitor .hero img{border-radius:10px}
+
+/* A small paper strip clipped to the shopping basket. The paid ticket
+   keeps the same line items, with space for the Star Post hand stamp. */
+#post-basket {
+  --paper:#fff5d6; --ink:#261839;
+  position:fixed; z-index:5; top:clamp(8px,1.6vw,20px); right:clamp(8px,1.6vw,20px);
+  padding:0 0 .85em; width:min(18.6em,43vw); pointer-events:none;
+  background:var(--paper); color:var(--ink); font:700 clamp(11px,1.07vw,16px)/1.28 system-ui;
+  font-variant-numeric:tabular-nums; filter:drop-shadow(0 5px 9px #150f3266);
+  border-radius:1em 1em .18em .18em; text-shadow:none
+}
+#post-basket::after { content:''; position:absolute; inset:100% 0 auto; height:.45em;
+  background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/.9em .9em,
+             linear-gradient(225deg,var(--paper) 50%,transparent 51%) 0 0/.9em .9em }
+#post-basket header {
+  color:var(--paper); background:#341d57; padding:.6em 1em; font-weight:880;
+  border-radius:.88em .88em 0 0; border-bottom:.28em solid #ffb73c; font-size:1.08em
+}
+#post-basket dl { margin:.75em 1em; display:grid; grid-template-columns:1fr auto; gap:.31em .7em }
+#post-basket dd { text-align:right; margin:0 }
+#post-basket strong { border-top:1px dashed #665274; margin:0 .88em; padding:.6em 0 .12em; display:flex; justify-content:space-between; font-size:1.12em }
+#post-basket small { display:block; margin:.42em 1.1em 0; white-space:pre-wrap; color:#47345d; font-size:.88em }
+#post-basket.stamped header { background:#006663 }
+#post-basket.stamped b {
+  display:table; margin:.55em auto; border:3px double currentColor; color:#9c1246;
+  border-radius:.33em; font-size:1.5em; transform:rotate(-7deg); letter-spacing:.1em; padding:.13em .6em
+}
+#post-basket.stamped small { text-align:center }
+@media(prefers-reduced-motion:no-preference) {
+  #post-basket.stamped b { animation:postmark .26s ease-out both }
+  @keyframes postmark {from{opacity:0;transform:scale(1.55) rotate(-11deg)}}
+}
+@media(max-height:630px),(max-width:600px){
+  #post-basket { font-size:11px }
+  #post-basket dl { margin:.4em .75em; gap:.14em .4em }
+}
+
+#post-basket small.page { white-space:normal; color:#fff5d6; margin:0 0 .4em;
+  padding:.22em; text-align:center; background:#51416a }
+@media(max-height:420px) {
+  #post-basket.stamped b { font-size:1em; margin:.35em auto }
+  #post-basket.stamped b+small { display:none }
+  #post-basket { width:min(19em,42vw); font-size:10px }
+}

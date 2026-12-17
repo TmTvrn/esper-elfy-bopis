@@ -12,7 +12,7 @@ const sections=[
   ]],
   ['Visit a place',[
     ['4','Wander Stage'],['5','Parking lot'],['6','Crew lockers'],['7','Shipping dock'],
-    ['Q','Checkout'],['U','Pickup room'],['X','Snack Express'],['0','Show or hide shoppers']
+    ['Q','Checkout / snack shelf'],['Backspace','Put last item back'],['U','Pickup room'],['X','Snack Express'],['0','Show or hide shoppers']
   ]],
   ['View and sound',[
     ['V','Color / grayscale'],['B','Fronts / cartons'],['R','Level the view'],

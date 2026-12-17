@@ -99,6 +99,8 @@ export async function addVendors(scene,track,moving,reduced){
   const installed=document.querySelector('meta[name="lab-vendors"]')?.content.split(',')??[]
   const plane=new PlaneGeometry(),stamp=new Object3D(),loader=new TextureLoader()
   await Promise.all(printIds.map(async vendor=>{
+    const copies=prints.filter(print=>print.vendor===vendor)
+    if(!copies.length)return
     let map
     if(installed.includes(vendor)){
       const url=new URL('../prints/vendors/'+vendor+'.webp',import.meta.url)
@@ -108,7 +110,6 @@ export async function addVendors(scene,track,moving,reduced){
     map??=seal(vendor)
     map.colorSpace=SRGBColorSpace
     map.anisotropy=4
-    const copies=prints.filter(print=>print.vendor===vendor)
     // Cutout logos reveal the frame behind them without sorting the shelf as glass.
     const faces=new InstancedMesh(plane,new MeshBasicMaterial({map,alphaTest:.45}),copies.length)
     faces.name=vendor+' • signs and pack faces'

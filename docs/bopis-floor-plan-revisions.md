@@ -43,11 +43,11 @@ Keep a bright alternate approach, a view back out and an unobstructed cart turn 
 
 [Steven’s direction for the floor and packaging teams](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818070059) applies throughout the store. Stock a one-off product alongside related items on an existing shelf. Reserve a kiosk for a range, demonstration or service that gives shoppers a reason to stop. A brand name, a piece of key art or a prompt called “kiosk” doesn’t allocate floor space.
 
-**At Star Post**, picture waiting in line and picking between Quantum Cookies, Licoria ribbon chews and Void Snacks puffs without moving the cart. Try them together on the dry snack shelf beside the Sunpogo cooler. One shelf edge carries the prices. Each wrapper carries its own name and character. Keep the register signs visible and the cart turn clear.
+**At Star Post**, try Quantum Cookies, Licoria ribbon chews and Void Snacks puffs without moving the cart. The two existing 65 cm shelves hold six snack brands next to the Sunpogo cooler. One shelf edge carries the prices. Each wrapper carries its own name and character.
 
-![Star Post checkout study with Quantum Cookies, Licoria, Void Snacks and Solarchew above crisps, puffs and mints](../coordination/vendor/star-post-shared-shelf.webp)
+![Playable checkout shelf with six snack brands and three cold drinks](../art-source/shelf-atlas/display-lab/studies/astra/production/store/assortment.webp)
 
-*Placement study.* Six snack brands fit across two 65 cm shelves in this mockup of the [existing rack](../art-source/shelf-atlas/display-lab/floor/chill-feature.js). The mix and prices are examples. The [current floor](../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) still shows the earlier assortment.
+[From the original placement study](../coordination/vendor/star-post-shared-shelf.webp) to [the working rack](../art-source/shelf-atlas/display-lab/floor/chill-feature.js). The [shopping trial](../coordination/vendor/FLOOR.md) uses 36 pieces of stock, play money, a return key and itemized receipts. Keep the register signs visible and the cart turn clear.
 
 **Elsewhere**, a single charm can hang beside the accessory range. A working instrument that shoppers can play together can earn a table. Choose the space by what people do there.
 

@@ -2,14 +2,12 @@
 // queues, above its flared foot. All products face the Family lane.
 export const cooler={x:-10.46,z:12.6,yaw:Math.PI/2}
 const {x,z,yaw}=cooler
-const stop={name:'Star Post • Cold Snap',x:-9.19,z,y:0,yaw,pitch:-.259}
+const stop={name:'Star Post • Cold Snap',x:-9.19,z:z-.103,y:0,yaw,pitch:-.445}
 const view={from:[-9.075,1.415,12.34],to:[-10.307,1.317,z]}
 const ink='#14112c',plum='#472161',gold='#ffb739',mint='#6fffe9',ice='#d4ffff'
 const ruby='#ba295e',pink='#ff80e6',teal='#127686',cream='#fff1cd'
 const centers=[-.342,.342]
-const prints=centers.map((u,i)=>({
-  vendor:i?'chill-void':'chill-sunpogo',x:x+.19,y:1.686,z:z-u,yaw,w:.63,h:.315
-}))
+const prints=[{vendor:'chill-sunpogo',x:x+.19,y:1.686,z:z-centers[0],yaw,w:.63,h:.315}]
 
 function build({put,solid}){
   const slab=(u,y,v,w,h,d,c,r=0)=>put('box',x+v,y,z-u,w,h,d,c,0,yaw,r)
@@ -33,6 +31,11 @@ function build({put,solid}){
     for(const h of [.785,1.038,1.291,1.503]){
       slab(u,h,.151,.65,.029,.263,ink)
       slab(u,h+.007,.284,.648,.009,.006,accent)
+      if(h<1.2){
+        slab(u,h,.281,.649,.032,.012,ink)
+        slab(u,h+.016,.286,.648,.002,.006,gold)
+        if(i)for(const a of [-.159,0,.159])slab(u+a,h+.026,.16,.002,.022,.205,plum)
+      }
       slab(u,h-.014,.222,.607,.005,.021,i?pink:ice)
     }
     for(let k=-1;k<=1;k++){
@@ -57,5 +60,5 @@ function build({put,solid}){
 
 export default {
   build,stop,view,prints,
-  brief:'Choose Explore store. Find the floating coil on the cold shelf and match each little sculpture to its pack.'
+  brief:'Choose Explore store. Aim at a pack and press E to take it. Use Backspace to put it back or Q to visit the register. Press E there to pay with play money.'
 }

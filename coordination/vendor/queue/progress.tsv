@@ -1,7 +1,7 @@
 job	stage	evidence	note
-retail/chromabyte-kiosk	placed	?shot=tasting	Seven printed pouches and an overhead sign. The stepped window carries the bite. Cut the B for larger type.
+retail/chromabyte-kiosk	placed	?shot=tasting	Seven printed pouches and an overhead sign. The stepped window carries the bite. Three bags at checkout. Cut the B for larger type.
 retail/thrum-nectar	placed	?shot=tasting	Three-loop nectar organ, illustrated jars and a framed label. Lid seal to follow.
-retail/quantum-cookies-pack	placed	?shot=tasting	Startled traveler on the sign and pouches. The companion photograph shows the rotating cookie flap.
+retail/quantum-cookies-pack	placed	?shot=tasting	Startled traveler on the sign and pouches. The checkout shelf carries three pockets of cookies beside the chews.
 retail/core-pulse-duet	placed	?shot=listening	Reversible wand demonstration with three notes and boxed starter set.
 retail/calyx-orbit-flower	placed	?shot=listening	Box art under the moving six-petal display. The tabletop version shares the Aster loop.
 retail/solbird-sun	placed	?shot=solweftReturn	Paired cushions in the front nook. Return aisle shows the furnishing photograph.
@@ -46,7 +46,10 @@ gear/abes-habitat-tiles	placed	?shot=terrain	Tiles and an arch above the two pat
 gear/elk-and-bear-garden-kit	placed	?shot=terrain	Lantern Terrace pack underneath the grove.
 gear/hanson-field-cart	placed	?shot=terrain	Field Cart on the right side of the adventure case.
 retail/zipzap-camp-goods-foldout	placed	?shot=terrain	Two boxed shelters under the left path.
-retail/sunpogo-cooler-cans	placed	?shot=chill	Three printed can designs wrapped onto twelve cans. The old rejected mark remains excluded.
-retail/void-snacks-puff-pouches	placed	?shot=chill	Rings, wedges and crescents on six sculpted bags and a guide strip.
+retail/sunpogo-cooler-cans	placed	?shot=chill	Three printed can designs wrapped onto twelve cans. All twelve come off the checkout shelf. The rejected mark remains excluded.
+retail/void-snacks-puff-pouches	placed	?shot=chill	Rings, wedges and crescents on nine bags with separate prices and three raised samples.
+retail/licoria-kiosk	placed	?shot=assortment	Three dark wrappers between the cookie pouch and the rings at checkout.
+retail/solarchew-kiosk	placed	?shot=assortment	Three bright packs above the crescent puffs on the shared checkout shelf.
+retail/mintkind-kiosk	placed	?shot=assortment	Three low tins of mints stacked vertically between the puff bags at checkout.
 toys/packier-expedition-pack	processed	art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/packier-card.webp	Corrected all seven letters on an editable replacement for the small pack card.
 toys/sludge-bunny-local-creature	processed	art-source/shelf-atlas/display-lab/studies/astra/finishing/wink/wink-front.webp	Editable wink, hanger and three tear seals. Stock trial pending.

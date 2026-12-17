@@ -1,3 +1,6 @@
+import {shopView} from './shop-view.js'
+import {cashier} from './shop.js'
+import {shelfStudy} from './post-stock.js'
 import {rally} from './rally-route.js'
 import {features} from './features.js'
 import {performances} from './features-live.js'
@@ -130,7 +133,7 @@ if(visitRoom) {
   byId('brief').textContent=visitRoom==='lanternLift'
     ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
     : visitRoom==='checkout'
-    ? 'Choose Explore store. Watch the shoppers at Star Post, then follow them to Luna Line. Press 0 to show or hide shoppers.'
+    ? 'Choose Explore store. Press Q to face the snack shelf. Aim at a pack and press E to take it, then Q to visit the register. Press E to pay with play money.'
     : visitRoom==='tasting'
     ? 'Choose Explore store. Find the three wings above Thrum, then look for three colors of crisps and a cookie in a portal.'
     : visitRoom==='solweft'
@@ -233,8 +236,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   moving.push(gooMix({scene,track,player,reduced}))
   moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(salvageLine({scene,track,reduced}))
+  const shop=cameras.fixed?null:shopView({player,cameras,bus,controls})
   for(const perform of performances){
-    const animate=perform({scene,track,bus,player,controls,cameras,reduced})
+    const animate=perform({scene,track,bus,player,controls,cameras,reduced,shop})
     if(animate)moving.push(animate)
   }
   const vendors=addVendors(scene,track,moving,reduced).then(paint)
@@ -307,6 +311,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     ride.fixedUpdate(dt)
     if(ride.target===undefined)bus.emit('sound','arrival')
   }, frame(alpha,dt) {
+    shop?.frame()
     if (cameras.active===cameras.overview) { music.frame(time,0); return }
     if (qa && cameras.fixed) dt=0
     if (!reduced || ticket) time+=dt
@@ -368,7 +373,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
     assets:[distant,figures,cast,operations,theater,vendors],pilot}))
   if (cameras.fixed) return
-  addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study})
+  addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study,shop})
   const status=document.createElement('div')
   status.className='floor-mode'
   status.setAttribute('role','status')
@@ -463,6 +468,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     leaveTrain()
     tour=stops.indexOf(stop)
     moveTo(stop.x,stop.y??0,stop.z,stop.yaw,stop.pitch)
+    shop.eyeChange(eyeHeight,cameras.eyes.position.y)
     spot=stop.name
   }
   window.addEventListener('keydown',e=>{
@@ -529,7 +535,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(e.code==='Tab')ref.hidden=true
       if(e.code==='KeyU') return jump(places.holding)
       if(e.code==='KeyO') return jump(places.lanternLift)
-      if(e.code==='KeyQ') return jump(places.checkout)
+      if(e.code==='KeyQ'){
+        const atCounter=player.y<.25&&Math.hypot(player.x-places.checkout.x,player.z-places.checkout.z)<4
+        shop.dismiss()
+        return jump(shop.count?cashier:atCounter?places.chill:places.checkout)
+      }
       if(e.code==='KeyX') return jump(places.snacks)
       if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
       if(/^Digit[4-7]$/.test(e.code)) return jump([places.show,places.lot,places.crew,places.dock][Number(e.code.at(-1))-4])
@@ -538,7 +548,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(e.code==='BracketLeft') visit((current||1)-1)
       if(e.code==='BracketRight') visit(current+1)
       if(/^Digit[1-3]$/.test(e.code)) landing(+e.code.at(-1)-1)
-      if(e.code==='KeyC') cameras.eyes.position.y=cameras.eyes.position.y===eyeHeight?cartEye:eyeHeight
+      if(e.code==='KeyC'){
+        const y=cameras.eyes.position.y,next=y===eyeHeight?cartEye:eyeHeight
+        shop.eyeChange(y,next)
+        cameras.eyes.position.y=next
+      }
     }
     if(e.code==='KeyB') {
       lab.setBillboards(!lab.sprites.visible)
@@ -553,6 +567,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
 const top=STEP*2
 const bend=rampPoint(0,16.3)
 const views = {
+  assortment:shelfStudy,
   cometClock:{from:[-44.61,1.62,11.025],to:[-44.7,3.536,14.82]},
   tare:{from:[-34.821,1.62,31.871],to:[-30.55,3.58,31.5]},
   bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
