@@ -1,6 +1,7 @@
 // From the forecourt the shop faces -Z. Positive X is screen left.
 import { motorKit, platformLinks } from './arrival-links.js'
 import {welcomeParade} from './welcome-parade.js'
+import {shiftTicket} from './shift-ticket.js'
 const pi = Math.PI, half = pi / 2, { sin, cos } = Math
 const ink = '#221940', plum = '#4d325e', violet = '#674593', vermilion = '#e24a52'
 const petrol = '#105563', jade = '#18b7b0', mint = '#85ffe5'
@@ -151,6 +152,7 @@ function storefront(api) {
 
 export function arrival(api) {
   storefront(api)
+  shiftTicket(api)
   court(api)
   starfall(api)
 }
