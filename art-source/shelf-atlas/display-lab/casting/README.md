@@ -14,7 +14,9 @@ Two quarry figures now stay beside their crystals. Lift Crew demonstrates a stra
 
 Seven more windows now show what the set does. Follow the rocket launch at Skyline Circuit, the rocking pony in the miniature nursery, the flower gramophone at Sound Check, the crescent target at the orbital game, a golden lyre strung with bubbles, an arcade springboard and a wand dipped in a soap film. Each window keeps at least one inspectable figure. Orbitot stays at Moon Buddies and still has a separate review at `front40`.
 
-Run `node tools/toy-homes.mjs --all` for one proposed home per placed ID, `--props` for the twelve substitutions and two controller ideas, or `--json` for the full report. Search a single ID with `node tools/toy-homes.mjs mab_milktooth`. The current proposal flags 47 IDs across different toy lines. It treats a window for the same product, a fitted part, a game pawn and a repeated box separately. The original roster and Gallery numbering stay intact.
+The two buttons on [the split controller](../floor/?visit=front9) now show Tracewalker and the Ion Gremlin from the Signal Club shelf. Pick them up there or see the original winners at Pixel Play.
+
+Run `node tools/toy-homes.mjs --all` for one proposed home per placed ID, `--props` for the twelve prop substitutions, or `--json` for the full report. Search a single ID with `node tools/toy-homes.mjs mab_milktooth`. The current proposal flags 45 IDs across different toy lines. It treats a window for the same product, a fitted part, a game pawn and a repeated box separately. The original roster and Gallery numbering stay intact.
 
 For a cloud checkout that shows text pointers, run `git lfs pull --include="art-source/shelf-atlas/display-lab/casting/refs/*.jpg"` from the repository root on `codex/design-guide`.
 

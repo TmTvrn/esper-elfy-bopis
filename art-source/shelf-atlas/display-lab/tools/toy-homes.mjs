@@ -8,6 +8,8 @@ import {casting,totals} from './casting.mjs'
 // Start with the one-home review, then account for changed displays,
 // compound toys and secondary appearances that do not offer separate stock.
 const choices={
+  tracewalker:['signal','The copper circuit board previews its Signal Club set on the wired controller.'],
+  ion_gremlin_3d:['signal','The controller previews the goggle-eyed gremlin from Signal Club.'],
   chrome_splat:['front34','The chrome splash reads as a coin in Coin chase.'],
   gauge_boiler:['invent','The boiler and pressure gauge belong beside the Steam lab kits.'],
   hazard_ogre:['rampart','Keep the inspectable boxed Snorkmaw and standing sample. The moving crane load cannot be picked up.'],
@@ -92,6 +94,7 @@ const choices={
 // These associations are deliberate. Department IDs alone conflate
 // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
 const related={
+  signal:['front9'],
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35'],
   motor:['front25','front3'],patchwork:['studio'],'island-bookhouse':['story-end'],
   'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],
@@ -125,11 +128,9 @@ const pilot=[
   ['bubblepox','front39','Soap-film wand']
 ]
 
-// Pending only. Together these changes would empty the controller window.
-const props={
-  'voltkin/front9':'Use a lightning button on the split controller.',
-  'scoreblaze/front9':'Pair the button with an LED score strip. Verify both controls together.'
-}
+// Register only proposed removals here. Keep a window pickable while a
+// replacement is still under study.
+const props={}
 
 const localNotes={
   mab_milktooth:'Split Grins stage and matching box.',
@@ -209,7 +210,7 @@ function print(report,arg){
     }
   }
   if(!arg||arg==='--props'||arg==='--all'||proposals.some(p=>p.id===arg)){
-    console.log('\nPending prop studies. Keep both pickups until a replacement figure is chosen.')
+    if(proposals.length)console.log('\nPending prop studies.')
     for(const key of Object.keys(props)){
       const p=proposals.find(p=>p.id+'/'+p.stop===key)
       if(p)console.log(p.stop+' / '+p.id+' → keep '+p.home+' | '+p.prop)

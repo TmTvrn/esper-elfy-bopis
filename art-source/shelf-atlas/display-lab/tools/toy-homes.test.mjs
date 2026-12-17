@@ -48,13 +48,12 @@ test('the podium, pawn, fitted parts and crane load stay separate from retail st
   assert.equal(use('busling','island-claw').role,'track demonstration')
 })
 
-test('proposals touch only secondary overlaps and flag the loss of both controller figures',()=>{
+test('proposed changes leave every window stocked',()=>{
   for(const {id,stop,home} of proposals){
     assert.notEqual(stop,home)
     assert.equal(use(id,stop).family,'different line')
   }
-  assert.deepEqual(stopsLosingAllModels,['front9'])
-  assert.deepEqual(proposals.map(p=>p.id).sort(),['scoreblaze','voltkin'])
+  assert.deepEqual(stopsLosingAllModels,[])
   assert.equal(use('tidebauble','front11'),undefined)
   assert.equal(use('crinkleton','front14'),undefined)
   assert.equal(use('rollergeist','island-claw'),undefined)
@@ -84,12 +83,17 @@ test('losing the reviewed shelf cannot turn a crane load into the primary toy',(
   assert.throws(()=>toyHomes([{...ogre,sites}]),/Review primary shelf for hazard_ogre: lift/)
 })
 
-test('either controller lookup warns that removing both toys would empty the window',()=>{
+test('both controller samples now preview Signal Club, leaving the high scores at the arcade',()=>{
   const script=fileURLToPath(new URL('./toy-homes.mjs',import.meta.url))
-  for(const id of ['voltkin','scoreblaze']){
-    const text=execFileSync(process.execPath,[script,id],{encoding:'utf8'})
-    assert.match(text,/front9 \/ voltkin/)
-    assert.match(text,/front9 \/ scoreblaze/)
-    assert.match(text,/Hold for recasting.*front9/)
+  for(const id of ['tracewalker','ion_gremlin_3d']){
+    assert.equal(byId.get(id).home.key,'signal')
+    assert.equal(use(id,'front9').role,'preview')
   }
+  for(const id of ['voltkin','scoreblaze']){
+    assert.equal(use(id,'front9'),undefined)
+    assert.equal(use(id,'kiosk').role,'winner')
+  }
+  const log=execFileSync(process.execPath,[script,'--props'],{encoding:'utf8'})
+  assert.doesNotMatch(log,/front9|Hold for recasting.*front9/)
+  if(!proposals.length)assert.doesNotMatch(log,/Pending prop studies/)
 })

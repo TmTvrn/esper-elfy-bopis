@@ -11,8 +11,8 @@ const purple='#673eb6',lilac='#ba96ff',ice='#88f7fd',cyan='#1ccedc',rose='#ff567
 export function consoles(kit){
   for(const s of sides){
     const left=s<0,trim=left?cyan:rose,light=left?ice:gold
-    const {box,disc,oval,figure,logo}=turn(kit,s*2.679,.106,-s*.581)
-    for(const y of [1.27,2.048])kit.box(s*2.866,y,.054,.288,.105,.132,ink)
+    const {box,disc,oval,figure,logo,line}=turn(kit,s*2.679,.106,-s*.581)
+    kit.box(s*2.866,1.27,.054,.288,.105,.132,ink)
     // Offset palm grip, rubber lip and thumb stick.
     oval(.064*s,.963,-.009,.389,.978,.223,purple,s*.166)
     oval(.093*s,.829,.031,.325,.644,.165,lilac,s*.166)
@@ -39,17 +39,39 @@ export function consoles(kit){
         oval(u-.019,y+.028,.225,.05,.021,.015,cream,.35)
       }
     }
-    // Twin profiles of the dark socket, with a band of bright pixels.
-    disc(0,2.027,-.169,.523,.029,trim)
-    disc(0,2.027,-.145,.487,.022,ink)
-    box(0,1.698,.011,.513,.121,.309,ink)
-    box(0,1.769,.013,.525,.047,.322,light)
-    figure(left?'scoreblaze':'voltkin',0,1.793,left?.09:.056,left?.546:.49)
+    // Recess the socket and its mount behind Tracewalker's rear coil.
+    // His front toes need nearly the full depth of the shoulder button.
+    box(s*.154,2.048,-.324,.159,.104,.098,ink)
+    disc(0,2.065,-.278,.551,.029,trim)
+    disc(0,2.065,-.252,.507,.022,left?'#363187':'#78ebe9')
+    box(0,1.69,-.021,.513,.124,.494,ink)
+    box(0,1.77,-.015,.525,.046,.51,light)
+    if(left)figure('tracewalker',0,1.793,.002,.465)
+    else figure('ion_gremlin_3d',0,1.793,.002,.49,-.52)
+    // The two players' 1UP and 2UP lamps use the same seven segments.
+    const segments=[[0,2],[1,1],[1,-1],[0,-2],[-1,-1],[-1,1],[0,0]]
+    for(const [i,digit] of [left?'12':'01643','12345','01546'].entries()){
+      for(const k of digit){
+        const [x,y]=segments[k]
+        box((i-1)*.102+x*.03,1.688+y*.022,.232,x?.018:.058,x?.041:.017,.018,light)
+      }
+    }
+    for(const j of sides){
+      for(let i=0;i<3;i++)box(j*(.166+i*.031),1.688,.232,.019,.039+i*.029,.018,i===2?light:trim)
+      // Mirrored lightning bolts kick out to either side of the socket.
+      box(j*.263,2.058,-.172,.022,.022,.21,ink)
+      for(const [z,w,d,c] of [[-.067,.072,.113,ink],[-.002,.04,.027,gold]]){
+        line(j*.35,2.201,j*.254,2.047,z,w,d,c)
+        line(j*.254,2.047,j*.35,2.078,z,w,d,c)
+        line(j*.35,2.078,j*.251,1.895,z,w,d,c)
+      }
+    }
     for(const j of [-2,-1,0,1,2]){
       const h=.067+.052*(2-Math.abs(j))
       box(j*.094,2.421+h/2,-.062,.066,h,.076,j?trim:light)
     }
-    box(0,2.351,-.095,.119,.179,.161,purple)
+    box(0,2.351,-.309,.119,.093,.049,purple)
+    box(0,2.37,-.156,.119,.055,.304,purple)
     box(0,2.418,.003,.551,.155,.09,ink)
     logo('signal',0,2.421,.057,.554,.171)
   }
