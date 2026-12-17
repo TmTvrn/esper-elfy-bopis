@@ -501,8 +501,8 @@ function circulation({solid,box,put,label,ball}) {
   }
 }
 
-// Luna Line's lantern beetle. The moored gondola is a scenic destination,
-// with clear standing space on the platform and no boarding interaction.
+// The moored Luna Line gondola and boarding platform. The living
+// pressure chamber above the four stays is animated in luna-line.js.
 function airship({box,put,ball,label,solid}) {
   const z=-37.6
   box(0,-.1,-36,12,.19,10,plum)
@@ -523,30 +523,19 @@ function airship({box,put,ball,label,solid}) {
       const a=k*(.46+i*.36)
       put('bead',4.08*sin(a),2.28,z+1.96*cos(a),1.08,1.04,.31,cream,0,a)
       put('bead',4.13*sin(a),2.28,z+2.02*cos(a),.87,.85,.33,jade,0,a)
+      put('bead',4.22*sin(a)-.09,2.438,z+2.16*cos(a),.36,.108,.146,mint,0,a,.38)
+      put('gem',4.24*sin(a),1.071,z+2.045*cos(a),.417,.623,.204,bronze,0,a)
+      put('gem',4.26*sin(a),1.114,z+2.085*cos(a),.269,.437,.235,gold,0,a)
     }
-    for(const side of [-1,1])
-      put('rod',k*2.41,4.48,z+side*.96,.14,4,.14,gold,0,0,-k*.26)
-    // Swept fins and two curling feelers with lantern tips.
-    for(let i=0;i<3;i++)
-      put('gem',k*(3.38+i*.36),7.85-i*.67,z,3.4,1.06,2.3,[gold,vermilion,plum][i],0,0,k*.54)
-    for(let i=0;i<=10;i++)
-      ball(k*(1.08+.134*i),8.89+.28*i-.011*i*i,z+.13*i,.24,plum)
-    ball(k*2.42,10.59,z+1.3,.66,cream)
+    for(const side of [-1,1]){
+      put('rod',k*2.41,4.48,z+side*.643,.154,4,.154,gold,0,0,-k*.26)
+      put('rod',k*2.168,3.574,z+side*.643,.268,.526,.268,bronze,0,0,-k*.26)
+      ball(k*2.238,3.851,z+side*.643,.247,cream)
+    }
+    box(k*1.224,1.481,z+2.078,.092,2.823,.133,gold)
+    ball(k*.151,1.091,z+2.201,.152,gold)
   }
+  box(0,3,z+2.082,3.36,.766,.223,gold)
   box(0,3,z+2.11,3.21,.65,.24,ink)
   label('LUNA  LINE',0,3,z+2.25,0,3,.56,ink,cream)
-  // Individually inflated lobes taper into gold collars at each pole.
-  for(let i=0;i<12;i++){
-    const a=i*pi/6
-    put('bead',2.42*sin(a),7.19,z+1.45*cos(a),2.53,5.28,2.38,i%2?vermilion:'#ff8866',0,a)
-  }
-  for(const k of [-1,1]){
-    put('rod',0,7.19+2.29*k,z,3.58,.42,3.33,gold)
-    put('bead',0,7.19+2.5*k,z,3.24,.75,3.2,petrol)
-    const x=k*1.16
-    put('bead',x,7.22,z+2.27,1.69,1.95,.94,cream)
-    put('bead',x,7.22,z+2.57,1.21,1.53,.83,ink)
-    ball(x-.17,7.52,z+2.94,.36,white)
-  }
-  put('gem',0,6.37,z+2.47,.94,1.15,.97,gold)
 }

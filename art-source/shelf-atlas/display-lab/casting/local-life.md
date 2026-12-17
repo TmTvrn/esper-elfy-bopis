@@ -17,6 +17,12 @@ Start with a place and a need. Sketch a silhouette someone could recognize from 
 
 A Chimepuff pulls rising steam through pleats in its belly and sounds a chord through three pipes. Follow the shapes from the young over the [restroom door](../floor/?visit=guest) to the locomotive whistle at Snack Express and the buns at [Chimepuff Picnic](../floor/?visit=terrace). The three lenses outside the Lantern Lift belong to a different creature. Look for its smaller relative beside Moplurk. Look for the folded undersides of the ink gliders above Paper Works.
 
+## Getting around
+
+At [Luna Line](../floor/?visit=shuttle), follow the tip of the spiral above the passenger cabin. Veyro breathes air through the curl. As the chamber swells, its pressure needle tilts and the three outlets vent in sequence. The four taut moorings keep the cabin at the platform.
+
+[Lockstep](../floor/?shot=cargoRide) clings to iron with alternating magnetic pads. The freight crew put its portrait on the lift wall, carrying a parcel up through a seam of metal.
+
 ## Where to watch
 
 Follow a gift through [Star Post](../floor/?visit=checkout), then look at the [Folds at rest](../floor/?shot=folds). Pause the shoppers with **0**. Reduced motion holds their resting shapes.

@@ -1,4 +1,5 @@
 import { starPostTraffic } from './shopper-parade.js'
+import { lunaLine } from './luna-line.js'
 import { skyRay } from './sky-ray.js'
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
@@ -18,7 +19,8 @@ import { musicBox } from './music.js'
 import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
-import { bayShot, cartEye, frontShot } from './shot-framing.js'
+import { bayShot, cartEye, frontShot, rearShot } from './shot-framing.js'
+import { rearDisplays } from './rear-shelves.js'
 import { makeEyeCamera, FIELD_OF_VIEW } from '../../../../game/src/render/cameras.js'
 import { runGame, startError } from '../../../../game/src/run.js'
 import { ShiftView } from '../../../../game/src/render/shift-view.js'
@@ -162,7 +164,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
   const glide=skyRay(scene)
-  if(!reduced)moving.push(glide)
+  const breathe=lunaLine(scene)
+  if(!reduced)moving.push(glide,breathe)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'))
@@ -495,7 +498,7 @@ const views = {
   dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
   coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
   carryout: {from:[-34.9,1.62,17.12],to:[-30.2,1.54,17.04]},
-  palletJack: {from:[-34.6,1.62,38.9],to:[-31.4,.95,37.5]},
+  palletJack: {from:[-34.6,1.62,39.35],to:[-37.04,.74,37.78]},
   staffEntry: {from:[-26.1,1.62,4.7],to:[-30,2.12,4.7]},
   pickup: {from:[-8,1.64,5.6],to:[-7.1,1.68,1]},
   hatchwood: {from:[-1.15,top+1.52,28.75],to:[0,top+1.34,31.55]},
@@ -520,6 +523,8 @@ for(const b of bays) {
   views['bay'+b.id]=bayShot(b,viewPoint(b),sign,FIELD_OF_VIEW,atCart)
   const key='front'+Number(b.id)
   if(views[key])views[key]=frontShot(b,views[key],sign,FIELD_OF_VIEW,atCart)
+  const rear=rearDisplays.find(([id])=>id===Number(b.id))?.[1]
+  if(rear&&views[rear])views[rear]=rearShot(b,views[rear],sign,FIELD_OF_VIEW,atCart)
 }
 // Translate both points together to preserve each shot’s chosen pitch. The
 // cart comparison applies to named shots only. Explore keeps its C toggle.

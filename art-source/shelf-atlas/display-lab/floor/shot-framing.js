@@ -1,3 +1,5 @@
+import {bayHalf} from './anchors.js'
+
 // Reserve a little sky above the closest edge of every front emblem, even
 // at cart height. The three closest bays cannot fit the counter base and
 // crest within the same vertical field at both heights. Adjust pitch only
@@ -18,6 +20,17 @@ export function bayShot(bay,eye,sign,verticalFov,atCart){
 // play.js lowers both ends of the ray to cart height after this pass.
 export function frontShot(bay,view,sign,verticalFov,atCart){
   if(!atCart || !view || !sign)return view
+  return frameSign(bay,view,sign,verticalFov,false)
+}
+
+// The back of the rack has its own number and title. Preserve the view
+// through the aisle, even on a diagonal approach to a short shelf.
+export function rearShot(bay,view,sign,verticalFov,atCart){
+  if(!atCart || !view || !sign)return view
+  return frameSign(bay,view,sign,verticalFov,true)
+}
+
+function frameSign(bay,view,sign,verticalFov,rear,canMove=rear){
   const {from,to}=view,dx=to[0]-from[0],dz=to[2]-from[2]
   const run=Math.hypot(dx,dz)
   if(!run)return view
@@ -27,7 +40,10 @@ export function frontShot(bay,view,sign,verticalFov,atCart){
   const rad=Math.PI/180, half=verticalFov*rad/2
   let top=0
   for(const p of sign.prims){
-    if(p.z<=0 || p.ry || p.y+p.h<=cartEye)continue
+    if(p.y+p.h<=cartEye)continue
+    // The back plate sits within the last 20 cm of the rack. Exclude
+    // projecting side caps, which have independent inspection views.
+    if(rear ? p.z+bay.back>.2 || Math.abs(p.x)>bayHalf : p.z<=0 || p.ry)continue
     // The front relief is rolled in the plane of the sign. Include its
     // projecting face and the high corners of the tilted enamel pieces.
     const cs=Math.cos(p.rz),sn=Math.sin(p.rz)
@@ -39,8 +55,8 @@ export function frontShot(bay,view,sign,verticalFov,atCart){
   }
   // Preserve the floor under the closest low shelf. On a tight approach
   // use some of the sky margin before letting the base leave the frame.
-  let near=distance-.46
-  for(const p of bay.prims){
+  let near=rear ? distance-v*bay.back-Math.abs(u)*bayHalf : distance-.46
+  if(!rear)for(const p of bay.prims){
     if(p.y>=cartEye || p.y+p.h<=.05 || !['box','card','pack'].includes(p.kind))continue
     const width=Math.abs(Math.cos(p.rz))*p.w+Math.abs(Math.sin(p.rz))*p.h
     const depth=Math.abs(Math.cos(p.rx))*(p.d||.004)+Math.abs(Math.sin(p.rx))*p.h
@@ -48,7 +64,16 @@ export function frontShot(bay,view,sign,verticalFov,atCart){
     near=Math.min(near,distance+u*p.x+v*p.z-
       (Math.abs(u*a-v*b)*width+Math.abs(u*b+v*a)*depth)/2)
   }
-  const pitch=Math.min(top-half+3.5*rad,half-Math.atan2(cartEye,near)-.5*rad)
+  const limit=half-Math.atan2(cartEye,near)-.5*rad
+  if(canMove && +bay.id===14 && top-half>limit){
+    // Fold City's near corner spans 85 degrees from floor to number.
+    // Only here, take half a step along the sightline to the corner of
+    // the Orbit League table. That keeps its silhouette off the tram.
+    const shift=([x,y,z])=>[x-.47,y,z+.282]
+    const next={...view,from:shift(from),to:shift(to)}
+    return frameSign(bay,next,sign,verticalFov,true,false)
+  }
+  const pitch=Math.min(top-half+3.5*rad,limit)
   if(pitch<=Math.atan2(to[1]-from[1],run))return view
   return {...view,to:[to[0],from[1]+run*Math.tan(pitch),to[2]]}
 }

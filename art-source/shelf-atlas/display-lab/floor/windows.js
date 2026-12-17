@@ -40,7 +40,9 @@ export function windows(scene,{box,ball,put}) {
 
   const roofs=['#b33357','#d77740','#4eb9b5','#7253c8']
   for(let i=0;i<37;i++) {
-    const x=(i-18)*2.38,z=-36-rand()*14,h=4.85+rand()*7.6,w=1.25+rand()*2.2
+    // The middle blocks stand beyond the Luna Line platform and mooring.
+    const x=(i-18)*2.38,setback=Math.abs(x)<8?18:0
+    const z=-36-setback-rand()*14,h=4.85+rand()*7.6,w=1.25+rand()*2.2
     const tint=roofs[i%4]
     put('rod',x,h*.5,z,w,h,w,i%2?'#58407d':'#42356a')
     for (let j=0;j<3;j++){
@@ -56,9 +58,11 @@ export function windows(scene,{box,ball,put}) {
     put('rod',x,h+spire*.85,z,.055,spire*.86,.055,gold)
     ball(x,h+spire*1.28,z,.28,cream)
   }
-  // Lanterns carry tiny cabins between the roofs.
+  // Over the platform the lanterns climb and drift west on the updraft.
   for(let i=0;i<8;i++){
-    const x=(i-3.5)*5.37, y=11.2+rand()*5.6, z=-35-rand()*12
+    const lane=(i-3.5)*5.37,cruise=11.2+rand()*5.6,z=-35-rand()*12
+    const lift=Math.abs(lane)<5?Math.max(0,14.8-(z+37.6)-cruise):0
+    const x=lane-.24*lift,y=cruise+lift
     for(let j=0;j<8;j++){
       const a=j*Math.PI/4
       put('bead',x+.46*Math.sin(a),y,z+.46*Math.cos(a),.86,2.06,.86,j%2?gold:roofs[i%4])
