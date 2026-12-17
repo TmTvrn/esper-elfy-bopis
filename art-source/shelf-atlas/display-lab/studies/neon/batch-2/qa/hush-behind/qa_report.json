@@ -1,0 +1,253 @@
+{
+  "qa_worker": "Neon Batch-2 Independent QA Worker #1",
+  "model_id": "hush_behind",
+  "display_name": "Hush-Behind",
+  "glb_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/hush-behind/hush_behind_b2.glb",
+  "technical_verdict": "PASS",
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "single_material": true,
+    "four_1024_images": true,
+    "extras_model_exact": true,
+    "max_extent_1_0": true,
+    "z_min_0_0": true,
+    "origin_0_0_0": true,
+    "nm_0": true,
+    "b_0": true,
+    "w_0": true,
+    "degenerate_faces_0": true,
+    "loose_verts_0": true,
+    "inverted_shells_0": true,
+    "exact_uv_intersections_0": true,
+    "zero_area_uv_tris_0": true,
+    "oob_uvs_0": true,
+    "opposing_mean_vn_0": true,
+    "opposing_any_corner_0": true,
+    "live_pack_glass_false": true,
+    "prior_studies_live_packs_untouched": true,
+    "metrics_json_reconciled": true
+  },
+  "metrics_reconciliation_discrepancies": [],
+  "check_sculpt": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/hush-behind/hush_behind_b2.glb",
+      "  4740 triangles, 3623 positions, 3623 normals, 3623 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.152293] to [0.5, 0.851781, 0.152293], size [1, 0.851781, 0.304587]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "raw_glb": {
+    "glb_bytes": 1885456,
+    "triangles": 4740,
+    "raw_gltf_vertices": 3623,
+    "materials_count": 1,
+    "materials": [
+      {
+        "name": "M_HushBehind_B2",
+        "baseColorImage": 3,
+        "metallicRoughnessImage": 2,
+        "normalImage": 1,
+        "occlusionImage": 2,
+        "emissiveImage": 0,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "doubleSided": true,
+        "alphaMode": "OPAQUE"
+      }
+    ],
+    "embedded_images_count": 4,
+    "embedded_images": [
+      {
+        "index": 0,
+        "name": "hush_behind_b2_emissive",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 80997
+      },
+      {
+        "index": 1,
+        "name": "hush_behind_b2_normal",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 616258
+      },
+      {
+        "index": 2,
+        "name": "hush_behind_b2_orm",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 438788
+      },
+      {
+        "index": 3,
+        "name": "hush_behind_b2_albedo",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 603005
+      }
+    ],
+    "all_images_1024x1024_png": true,
+    "node_extras": [
+      {
+        "name": "hush_behind",
+        "mesh": 0,
+        "extras": {
+          "model": "hush_behind",
+          "study": "neon-batch-2"
+        }
+      }
+    ],
+    "extras_model": "hush_behind",
+    "extras_model_matches": true
+  },
+  "reimported_blender_topology": {
+    "object_name": "hush_behind",
+    "materials": 1,
+    "material_names": [
+      "M_HushBehind_B2"
+    ],
+    "uv_layers": 1,
+    "raw_gltf_vertices_reimport": 3623,
+    "triangles_reimport": 4740,
+    "raw_components": 111,
+    "position_welded_vertices": 2422,
+    "position_welded_triangles": 4740,
+    "position_welded_shells": 33,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "inverted_shells": 0,
+    "min_shell_signed_vol": 5.1004e-06,
+    "bbox_min_blender_xyz": [
+      -0.5,
+      -0.15229,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.5,
+      0.15229,
+      0.85178
+    ],
+    "dimensions_blender_xyz": [
+      1.0,
+      0.30459,
+      0.85178
+    ],
+    "max_extent": 1.0,
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "exact_uv_audit": {
+    "uv_tris_checked": 4740,
+    "aabb_candidate_pairs_tested": 2433,
+    "exact_uv_intersections": 0,
+    "max_overlap_area": 0.0,
+    "sample_overlaps": [],
+    "zero_area_uv_tris": 0,
+    "min_tri_uv_area": 5.709181095880922e-06,
+    "oob_uvs": 0,
+    "uv_bounds_min": [
+      0.02,
+      0.02
+    ],
+    "uv_bounds_max": [
+      0.98,
+      0.98
+    ]
+  },
+  "raw_gltf_normal_audit": {
+    "triangles_checked": 4740,
+    "zero_geo_area_tris": 0,
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_unit_mean_vn_gn": 0.8602,
+    "min_dot_unnorm_mean_vn_gn": 0.80435,
+    "min_dot_corner_vn_gn": 0.66931
+  },
+  "original_pack_mesh": {
+    "mesh_objects": 1,
+    "raw_triangles": 15542,
+    "unique_triangles": 13876,
+    "welded_shells": 56,
+    "bbox_min_blender_xyz": [
+      -0.49998,
+      -0.15168,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.50002,
+      0.15168,
+      0.86612
+    ],
+    "dimensions_blender_xyz": [
+      1.0,
+      0.30335,
+      0.86612
+    ]
+  },
+  "dimension_delta_vs_original_xyz": [
+    0.0,
+    0.00124,
+    -0.01434
+  ],
+  "triangle_reduction_pct_vs_live_pack_raw": 69.77,
+  "triangle_reduction_pct_vs_orig_unique": 65.84,
+  "live_pack_check": {
+    "pack": "art-source/shelf-atlas/display-lab/scenery/attic.glb",
+    "node_found": true,
+    "live_pack_raw_triangles": 15679,
+    "node_extras": {
+      "model": "hush_behind",
+      "baked": true,
+      "glass": false
+    },
+    "glass": false,
+    "paired_shell_node_exists": false
+  },
+  "git_untouched_check": {
+    "git_status_lines": [
+      "?? art-source/shelf-atlas/display-lab/studies/neon/batch-2/"
+    ],
+    "changes_outside_batch2": [],
+    "prior_studies_and_live_packs_untouched": true
+  },
+  "visual_qa": {
+    "sheets": [
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/hush-behind/hush_behind_4views_compare.png",
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/hush-behind/hush_behind_ref_closeup_cart.png"
+    ],
+    "visual_verdict": "PASS",
+    "overall_verdict": "PASS",
+    "highlights": [
+      "All 11 golden slit-pupil lining eyes (5 left, 6 right) read cleanly on crimson velvet interior with zero bleed-through on the solid dark-violet back (180 deg).",
+      "Sculpted ribcage, coiled waist rope, banded curved neck, grinning circular head, and sturdy legs replace the original sawtooth paper cape and stick limbs.",
+      "At exact BOPIS cart height (Z=0.95 m, 75 deg vFOV, 2.0 m stop, 1.67 m Midnight Market hero), all 11 eyes and gothic silhouette separate cleanly in both Color and Rec.709 Grayscale."
+    ],
+    "notes": [
+      "Minor stylistic note (non-blocking): slightly cleaner vinyl/collectible cape hem and softer grin curvature compared to the hyper-tattered painterly gallery ref."
+    ]
+  },
+  "overall_verdict": "PASS"
+}
