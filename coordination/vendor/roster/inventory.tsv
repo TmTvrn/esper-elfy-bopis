@@ -70,7 +70,7 @@ oil_saint	Lachrymose	68	Gallery	reserve	reserve		0	0	0	0		casting/refs/oil_saint
 cube_savant	Vessa Quell	69	Gallery	packed	Gallery 1-120	decoder	1	0	1	0.431	decoder=1	casting/refs/cube_savant.jpg	scenery/attic.glb					scenery/attic.glb	5268	0
 pulse_orderly	Asystole	70	Gallery	reserve	reserve		0	0	0	0		casting/refs/pulse_orderly.jpg							0	0
 shadow_twin	Antecedent	71	Gallery	packed	Gallery 1-120	marionettes	1	0	1	0.575	marionettes=1	casting/refs/shadow_twin.jpg	scenery/attic.glb					scenery/attic.glb	5557	0
-orbit_raver	Lux Tripwire	72	Gallery	packed	review study	sports	3	0	3	1.541	sports=2,orbitAisle=1	casting/refs/orbit_raver.jpg	scenery/collectibles.glb		studies/neon/batch-5/orbit-raver/orbit_raver_b5.glb	4212		scenery/collectibles.glb	4527	1
+orbit_raver	Lux Tripwire	72	Gallery	GLB	in use	sports	3	0	3	1.541	sports=2,orbitAisle=1	casting/refs/orbit_raver.jpg	studies/neon/batch-5/orbit-raver/orbit_raver_b5.glb	4212				scenery/collectibles.glb	4527	1
 jelly_diva	Madame Aspic	73	Gallery	packed	Gallery 1-120	runway	2	0	2	0.841	runway=2	casting/refs/jelly_diva.jpg	scenery/attic.glb					scenery/attic.glb	6807	1
 ring_matron	Contessa Ballast	74	Gallery	packed	Gallery 1-120	runway	2	0	2	0.823	runway=2	casting/refs/ring_matron.jpg	scenery/attic.glb					scenery/attic.glb	11834	0
 gear_widow	Matron Caliper	75	Gallery	packed	Gallery 1-120	curios	1	0	1	0.588	curios=1	casting/refs/gear_widow.jpg	scenery/loop.glb					scenery/loop.glb	9387	0
@@ -110,7 +110,7 @@ nightgrin	Nightgrin	118	Gallery	packed	Gallery 1-120	afterlight	1	0	1	0.466	afte
 settee_snarl	Settee Snarl	119	Gallery	custom	in use	dollhouse	2	0	2	1.033	dollhouse=2	casting/refs/settee_snarl.jpg	floor/settee-cast.js					scenery/attic.glb	11486	0
 shalegrin	Shalegrin	120	Gallery	packed	Gallery 1-120	quarry	1	0	1	0.442	quarry=1	casting/refs/shalegrin.jpg	scenery/station.glb					scenery/station.glb	7780	0
 dreamdoor	Dreamdoor	123	Gallery	packed	Gallery 121+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/dreamdoor.jpg	scenery/attic.glb					scenery/attic.glb	4266	0
-scoreblaze	Scoreblaze	132	Gallery	packed	review study	synth	4	1	5	1.302	kiosk=1,synth=1,orchestra=2,front17=1	casting/refs/scoreblaze.jpg	scenery/collectibles.glb		studies/neon/batch-5/scoreblaze/scoreblaze_b5.glb	2536		scenery/collectibles.glb	2880	0
+scoreblaze	Scoreblaze	132	Gallery	GLB	in use	synth	4	1	5	1.302	kiosk=1,synth=1,orchestra=2,front17=1	casting/refs/scoreblaze.jpg	studies/neon/batch-5/scoreblaze/scoreblaze_b5.glb	2536				scenery/collectibles.glb	2880	0
 tidebauble	Tidebauble	137	Gallery	packed	Gallery 121+	tide	5	1	6	0.939	tide=5,front31=1	casting/refs/tidebauble.jpg	scenery/collectibles.glb					scenery/collectibles.glb	4510	0
 patinaut	Patinaut	138	Gallery	custom	in use	abyss	2	0	2	1.594	abyss=2	casting/refs/patinaut.jpg	floor/patina-cast.js					scenery/collectibles.glb	3526	0
 nacrelle	Nacrelle	144	Gallery	packed	Gallery 121+	front8	2	1	3	0.682	island-harp=1,charms=1,front8=1	casting/refs/nacrelle.jpg	scenery/attic.glb					scenery/attic.glb	6708	0
@@ -207,12 +207,12 @@ lullacoon	Lullacoon	373	Gallery	packed	Gallery 121+	metal	1	0	1	0.413	metal=1	ca
 mirageleaf	Mirageleaf	374	Gallery	packed	Gallery 121+	optics	1	0	1	0.891	optics=1	casting/refs/mirageleaf.jpg	scenery/station.glb					scenery/station.glb	1050	1
 hourgourd	Hourgourd	375	Gallery	packed	Gallery 121+	vaultgame	1	0	1	0.357	vaultgame=1	casting/refs/hourgourd.jpg	scenery/attic.glb					scenery/attic.glb	1167	0
 hexbloom	Hexbloom	377	Gallery	packed	Gallery 121+	metal	1	0	1	0.575	metal=1	casting/refs/hexbloom.jpg	scenery/loop.glb					scenery/loop.glb	2938	0
-ragebark	Ragebark	379	Gallery	packed	Gallery 121+	metal	2	0	2	1.871	metal=2	casting/refs/ragebark.jpg	scenery/loop.glb					scenery/loop.glb	2476	0
+ragebark	Ragebark	379	Gallery	custom	in use	metal	2	0	2	1.871	metal=2	casting/refs/ragebark.jpg	floor/ragebark-cast.js					scenery/loop.glb	2476	0
 fadefrond	Fadefrond	380	Gallery	packed	Gallery 121+	thimble	1	0	1	0.399	thimble=1	casting/refs/fadefrond.jpg	scenery/attic.glb					scenery/attic.glb	1156	0
 mendmoss	Mendmoss	381	Gallery	packed	Gallery 121+	oddle	6	0	6	1.476	island-drums=1,oddle=5	casting/refs/mendmoss.jpg	scenery/collectibles.glb					scenery/collectibles.glb	4653	0
 gazestone	Gazestone	383	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	casting/refs/gazestone.jpg	floor/gazestone-cast.js					scenery/station.glb	974	0
 stalkeye	Stalkeye	386	Gallery	packed	Gallery 121+	thimble	1	0	1	0.446	thimble=1	casting/refs/stalkeye.jpg	scenery/attic.glb					scenery/attic.glb	518	0
-twinsprout	Twinsprout	387	Gallery	packed	Gallery 121+	vinyl	4	0	4	1.969	vinyl=4	casting/refs/twinsprout.jpg	scenery/collectibles.glb					scenery/collectibles.glb	2410	0
+twinsprout	Twinsprout	387	Gallery	custom	in use	vinyl	4	0	4	1.969	vinyl=4	casting/refs/twinsprout.jpg	floor/twinsprout-cast.js					scenery/collectibles.glb	2410	0
 hornbloom	Hornbloom	389	Gallery	packed	Gallery 121+	metal	1	0	1	0.512	metal=1	casting/refs/hornbloom.jpg	scenery/loop.glb					scenery/loop.glb	704	0
 tetherburr	Tetherburr	390	Gallery	packed	Gallery 121+	thimble	1	0	1	0.399	thimble=1	casting/refs/tetherburr.jpg	scenery/attic.glb					scenery/attic.glb	888	0
 edgewright	Edgewright	451	Gallery	packed	Gallery 121+	heroes	1	0	1	0.551	heroes=1	casting/refs/edgewright.jpg	scenery/loop.glb					scenery/loop.glb	1894	0
@@ -268,7 +268,7 @@ lode_bristle	Lode Bristle	537	Gallery	packed	Gallery 121+	relay	2	0	2	1.81	relay
 dame_clast	Dame Clast	538	Gallery	packed	Gallery 121+	geode	1	1	2	0.509	geode=1,front2=1	casting/refs/dame_clast.jpg	scenery/loop.glb					scenery/loop.glb	3126	0
 whorl_soot	Whorl Soot	547	Gallery	packed	Gallery 121+	prize-acts	1	0	1	0.698	prize-acts=1	casting/refs/whorl_soot.jpg	scenery/loop.glb					scenery/loop.glb	6174	0
 tendril_plait	Tendril Plait	548	Gallery	packed	Gallery 121+	thimble	1	0	1	0.399	thimble=1	casting/refs/tendril_plait.jpg	scenery/attic.glb					scenery/attic.glb	7001	0
-mitt_bolide	Mitt Bolide	550	Gallery	packed	Gallery 121+	sports	3	0	3	2.442	sports=2,orbitAisle=1	casting/refs/mitt_bolide.jpg	scenery/collectibles.glb					scenery/collectibles.glb	3757	0
+mitt_bolide	Mitt Bolide	550	Gallery	custom	in use	sports	3	0	3	2.442	sports=2,orbitAisle=1	casting/refs/mitt_bolide.jpg	floor/mitt-bolide-cast.js					scenery/collectibles.glb	3757	0
 silt_mender	Silt Mender	551	Gallery	packed	window only	front27	0	2	2	0.824	front27=2	casting/refs/silt_mender.jpg	scenery/station.glb					scenery/station.glb	4238	0
 fleece_cumula	Fleece Cumula	552	Gallery	packed	Gallery 121+	choir	1	0	1	1.053	choir=1	casting/refs/fleece_cumula.jpg	scenery/attic.glb					scenery/attic.glb	7054	0
 cram_yearn	Cram Yearn	553	Gallery	packed	Gallery 121+	island-gamepad	1	0	1	0.537	island-gamepad=1	casting/refs/cram_yearn.jpg	scenery/loop.glb					scenery/loop.glb	6804	0
@@ -298,7 +298,7 @@ kiki_voltage	Kiki Voltage	673	Gallery	packed	Gallery 121+	charms	1	0	1	0.711	cha
 lumi_velvet	Lumi Velvet	677	Gallery	packed	Gallery 121+	patchwork	1	1	2	0.816	patchwork=1,front41=1	casting/refs/lumi_velvet.jpg	scenery/attic.glb					scenery/attic.glb	6248	0
 nova_twinkle	Nova Twinkle	685	Gallery	packed	Gallery 121+	charms	2	0	2	1.006	charms=2	casting/refs/nova_twinkle.jpg	scenery/attic.glb					scenery/attic.glb	7222	0
 truffle_dot	Truffle Dot	687	Gallery	packed	Gallery 121+	charms	1	0	1	0.692	charms=1	casting/refs/truffle_dot.jpg	scenery/attic.glb					scenery/attic.glb	4835	0
-tundra_belle	Tundra Belle	689	Gallery	packed	review study	runway	2	1	3	0.869	front46=1,runway=2	casting/refs/tundra_belle.jpg	scenery/attic.glb		studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb	4390		scenery/attic.glb	5442	0
+tundra_belle	Tundra Belle	689	Gallery	GLB	in use	runway	2	1	3	0.869	front46=1,runway=2	casting/refs/tundra_belle.jpg	studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb	4390				scenery/attic.glb	5442	0
 yolk	Yolk	693	Gallery	packed	Gallery 121+	nursery	1	1	2	0.591	nursery=1,front23=1	casting/refs/yolk.jpg	scenery/loop.glb					scenery/loop.glb	8436	1
 countess_carbuncle	Countess Carbuncle	694	Gallery	packed	Gallery 121+	cabinet	2	0	2	1.583	cabinet=2	casting/refs/countess_carbuncle.jpg	scenery/loop.glb					scenery/loop.glb	6070	0
 dribble	Dribble	695	Gallery	packed	Gallery 121+	cabinet	1	0	1	0.442	cabinet=1	casting/refs/dribble.jpg	scenery/loop.glb					scenery/loop.glb	6734	0
@@ -316,14 +316,14 @@ dewdrop_minnow	Dewdrop Minnow	720	Gallery	packed	Gallery 121+	splash	5	0	5	1.221
 ember_wick	Ember Wick	721	Gallery	packed	Gallery 121+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/ember_wick.jpg	scenery/attic.glb					scenery/attic.glb	8331	0
 opaline	Opaline	722	Gallery	packed	Gallery 121+	charms	1	0	1	0.623	charms=1	casting/refs/opaline.jpg	scenery/attic.glb					scenery/attic.glb	4752	0
 brine	Brine	723	Gallery	packed	Gallery 121+	abyss	1	0	1	0.57	abyss=1	casting/refs/brine.jpg	scenery/loop.glb					scenery/loop.glb	12402	0
-lather	Lather	727	Gallery	packed	review study	bubble-tricks	1	0	1	0.574	bubble-tricks=1	casting/refs/lather.jpg	scenery/station.glb		studies/neon/batch-5/lather/lather_b5.glb	3984		scenery/station.glb	20424	1
+lather	Lather	727	Gallery	GLB	in use	bubble-tricks	1	0	1	0.574	bubble-tricks=1	casting/refs/lather.jpg	studies/neon/batch-5/lather/lather_b5.glb	3984				scenery/station.glb	20424	1
 lumen	Lumen	728	Gallery	packed	Gallery 121+	marionettes	1	0	1	0.697	marionettes=1	casting/refs/lumen.jpg	scenery/attic.glb					scenery/attic.glb	6554	1
 chew	Chew	729	Gallery	packed	Gallery 121+	island-gloop	1	0	1	0.473	island-gloop=1	casting/refs/chew.jpg	scenery/station.glb					scenery/station.glb	6676	0
 mistral	Mistral	730	Gallery	packed	Gallery 121+	choir	1	0	1	0.578	choir=1	casting/refs/mistral.jpg	scenery/attic.glb					scenery/attic.glb	2969	0
 polyp	Polyp	731	Gallery	packed	Gallery 121+	abyss	2	0	2	0.761	abyss=2	casting/refs/polyp.jpg	scenery/loop.glb					scenery/loop.glb	9954	0
 blot	Blot	732	Gallery	packed	Gallery 121+	island-crayons	1	1	2	0.402	island-crayons=1,front15=1	casting/refs/blot.jpg	scenery/station.glb					scenery/station.glb	2686	0
 globule	Globule	733	Gallery	packed	Gallery 121+	island-gloop	1	0	1	0.503	island-gloop=1	casting/refs/globule.jpg	scenery/station.glb					scenery/station.glb	5127	0
-nacre	Nacre	734	Gallery	packed	Gallery 121+	charms	2	0	2	2.049	charms=2	casting/refs/nacre.jpg	scenery/attic.glb					scenery/attic.glb	11914	0
+nacre	Nacre	734	Gallery	custom	in use	charms	2	0	2	2.049	charms=2	casting/refs/nacre.jpg	floor/nacre-cast.js					scenery/attic.glb	11914	0
 resin	Resin	735	Gallery	packed	Gallery 121+	thimble	2	0	2	0.613	thimble=2	casting/refs/resin.jpg	scenery/attic.glb					scenery/attic.glb	4588	0
 peony	Peony	736	Gallery	custom	in use	thimble	2	0	2	1.373	thimble=2	casting/refs/peony.jpg	floor/peony-cast.js					scenery/attic.glb	10836	0
 cinderling	Cinderling	737	Gallery	packed	Gallery 121+	island-hatch	1	1	2	0.465	island-hatch=1,front1=1	casting/refs/cinderling.jpg	scenery/station.glb					scenery/station.glb	5724	0
@@ -353,7 +353,7 @@ verdigris	Verdigris	764	Gallery	packed	Gallery 121+	robotShop	1	1	2	0.804	robotS
 spume	Spume	766	Gallery	packed	Gallery 121+	tide	1	1	2	0.492	tide=1,front1=1	casting/refs/spume.jpg	scenery/station.glb					scenery/station.glb	28252	0
 lac	Lac	767	Gallery	packed	Gallery 121+	island-crayons	1	0	1	0.541	island-crayons=1	casting/refs/lac.jpg	scenery/station.glb					scenery/station.glb	10203	0
 stamen	Stamen	768	Gallery	packed	Gallery 121+	thimble	1	0	1	0.446	thimble=1	casting/refs/stamen.jpg	scenery/attic.glb					scenery/attic.glb	6842	0
-roe	Roe	769	Gallery	packed	review study	guild	1	0	1	0.414	guild=1	casting/refs/roe.jpg	scenery/station.glb		studies/neon/batch-5/roe/roe_b5.glb	4210		scenery/station.glb	42009	0
+roe	Roe	769	Gallery	GLB	in use	guild	1	0	1	0.414	guild=1	casting/refs/roe.jpg	studies/neon/batch-5/roe/roe_b5.glb	4210				scenery/station.glb	42009	0
 coma	Coma	770	Gallery	packed	Gallery 121+	dreams	1	0	1	0.679	dreams=1	casting/refs/coma.jpg	scenery/attic.glb					scenery/attic.glb	4668	0
 chrysalis	Chrysalis	771	Gallery	packed	Gallery 121+	nursery	1	0	1	0.793	nursery=1	casting/refs/chrysalis.jpg	scenery/attic.glb					scenery/attic.glb	3758	0
 geyser	Geyser	775	Gallery	packed	Gallery 121+	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	scenery/station.glb					scenery/station.glb	9138	1

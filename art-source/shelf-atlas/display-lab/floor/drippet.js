@@ -18,6 +18,10 @@ import { quakebellyCast } from './quakebelly-cast.js'
 import { coronaCast } from './corona-cast.js'
 import { gazestoneCast } from './gazestone-cast.js'
 import { bubblepoxCast } from './bubblepox-cast.js'
+import { mittBolideCast } from './mitt-bolide-cast.js'
+import { nacreCast } from './nacre-cast.js'
+import { twinsproutCast } from './twinsprout-cast.js'
+import { ragebarkCast } from './ragebark-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -240,6 +244,10 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='corona')return coronaCast()
   if(toy.userData.model==='gazestone')return gazestoneCast()
   if(toy.userData.model==='bubblepox')return bubblepoxCast()
+  if(toy.userData.model==='mitt_bolide')return mittBolideCast()
+  if(toy.userData.model==='nacre')return nacreCast()
+  if(toy.userData.model==='twinsprout')return twinsproutCast()
+  if(toy.userData.model==='ragebark')return ragebarkCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

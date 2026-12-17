@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="icon" href="data:,">
+<title>Save Sparky · Sculpt Studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 3v7h7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M5 10V5h5m9 9v5h-5M5 14v5h5m9-9V5h-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M18 8c3 1 4 2 4 4s-4 4-10 4-10-2-10-4 2-3 4-4m3 5 4 3-4 3"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="wordmark"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" stroke="none" d="M26 0 3 25h13l-4 19 28-28H24z"/><path stroke="none" fill="white" d="m8 3 2 4 4 2-4 2-2 4-2-4-4-2 4-2zm25 24 3 6 6 3-6 2-3 6-2-6-6-2 6-3z"/></svg>
+      <div>Save Sparky <span>Sculpt Studio</span></div>
+    </div>
+    <nav aria-label="Figure navigation">
+      <span id="counter"></span>
+      <button id="prev" aria-label="Previous figure" title="Previous figure (Page Up)"><svg><use href="#arrow"/></svg></button>
+      <button id="next" aria-label="Next figure" title="Next figure (Page Down)"><svg><use href="#arrow"/></svg></button>
+    </nav>
+  </header>
+  <article>
+    <section class="stage" aria-label="Turntable">
+      <div class="modes" role="group" aria-label="Choose version">
+        <button id="recast">Recast</button>
+        <button id="both">Compare</button>
+        <button id="original">Original</button>
+      </div>
+      <div class="viewer">
+        <div id="columns"><span>Original</span><span>Recast</span></div>
+        <canvas tabindex="0" aria-describedby="keys" aria-label="Rotate figure" role="img"></canvas>
+        <p class="hidden" id="keys">Left and right arrows to turn, up and down arrows to tilt. Space to spin. Home resets. C compares. Page Up or Page Down changes figure.</p>
+        <p id="error" hidden>3D view needs WebGL 2. The Gallery artwork is still available.</p>
+      </div>
+      <div class="tools">
+        <button id="spin" aria-pressed="false" title="Play or pause (Space)"><svg><use href="#play"/></svg><span>Spin</span></button>
+        <span class="hint"><svg><use href="#orbit"/></svg> Drag or use arrow keys</span>
+        <button id="resetView" title="Reset view (Home)"><svg><use href="#reset"/></svg> Reset</button>
+      </div>
+    </section>
+    <aside aria-label="Gallery portrait and geometry">
+      <div class="title">
+        <img alt="" id="logo">
+        <h1 id="name" aria-live="polite"></h1>
+      </div>
+      <figure>
+        <button id="portrait" title="Enlarge portrait"><img alt="" id="reference"><svg><use href="#expand"/></svg></button>
+        <figcaption>Gallery <span id="source"></span></figcaption>
+      </figure>
+      <table>
+        <thead><tr><th></th><th scope="col">Original</th><th scope="col">Recast</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Triangles</th><td id="oldT"></td><td id="newT"></td></tr>
+          <tr><th scope="row">Vertices</th><td id="oldV"></td><td id="newV"></td></tr>
+        </tbody>
+      </table>
+    </aside>
+  </article>
+  <nav id="shelf" aria-label="Choose a figure"></nav>
+</main>
+<dialog aria-label="Gallery portrait">
+  <button id="dismiss" aria-label="Close Gallery portrait"><svg><use href="#close"/></svg></button>
+  <img alt="" id="large">
+</dialog>
+<noscript>This private turntable needs JavaScript and WebGL 2.</noscript>
+<script id="data" type="application/json">/*DATA*/</script>
+<!--LICENSE-->
+<script>/*VIEWER*/</script>
+</body>
+</html>
