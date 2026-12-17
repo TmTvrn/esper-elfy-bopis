@@ -23,7 +23,7 @@ index 454698b..ff49ded 100644
      if(i%2===0)slab(x+.214*dx,v+.214*dy,.392,.069,.223+i*.002,gold,a)
      diamond(u,h,.064,.289,light)
 diff --git a/art-source/shelf-atlas/display-lab/floor/department-signs.js b/art-source/shelf-atlas/display-lab/floor/department-signs.js
-index 110775c..bd92804 100644
+index 110775c..66035a3 100644
 --- a/art-source/shelf-atlas/display-lab/floor/department-signs.js
 +++ b/art-source/shelf-atlas/display-lab/floor/department-signs.js
 @@ -14,12 +14,12 @@ const tones={
@@ -43,15 +43,18 @@ index 110775c..bd92804 100644
    ['cobalt','finish'],['pool','wing'],['rocket','bricks'],['lagoon','steps'],
    ['fern','lab'],['lime','bounce'],['pool','bounce'],['brass','wing'],
    ['lime','dpad'],['night','pixel'],['rocket','shield'],['cobalt','glove'],
-@@ -215,6 +215,26 @@ function emblem({box,base,pop,trim},form,x,y,z){
+@@ -215,6 +215,29 @@ function emblem({box,base,pop,trim},form,x,y,z){
    }
  }
  
 +// Foamback rides a curling crest. The figure is built twice, as a front
 +// plate and as a plate across the aisle, so it reads from the cart stop
 +// and edge-on from down the aisle. Axis-aligned boxes only; y is the base.
-+function foamback({box,pop,trim},x,y,z){
++function foamback({box,pop,trim},x,y,z,lift=0){
 +  const foam=paper,flame='#ffbb39'
++  // A short trim post lifts the figure clear of signs nearer the aisle.
++  if(lift>0)box(x,y,z,.08,lift,.08,trim)
++  y+=lift
 +  for(const front of [true,false]){
 +    const at=(u,v,w,h,t,c)=>front?box(x+u,y+v,z,w,h,t+.12,c):box(x,y+v,z+u,t,h,w,c)
 +    at(0,0,1.02,.16,.1,foam)
@@ -70,12 +73,14 @@ index 110775c..bd92804 100644
  export function mast(b,kit,accents){
    const {box,label,base,pop,trim}=kit
    const [,form]=designs[+b.id-1],side=+b.id%2?1:-1
-@@ -260,6 +280,8 @@ export function mast(b,kit,accents){
+@@ -260,6 +283,10 @@ export function mast(b,kit,accents){
    box(num,y-.398,back,.899,.796,.169,trim)
    label(b.title.toUpperCase(),title,y-.242,back-.079,w,.484,base,paper,Math.PI)
    if(!custom)emblem(kit,form,side*2.165,y+.171,z)
 +  // Centre the landmark over the title so both aisle approaches see it.
-+  if(+b.id===1)foamback(kit,0,y+.02,z)
++  // The 0.3 m post clears the sign's own top from 16.5 m and stays under
++  // the Attic soffit (figure top 4.83 m against 4.89 m).
++  if(+b.id===1)foamback(kit,0,y+.02,z,.3)
    if(+b.id===21){
      canal(kit)
      const u=-.222,v=.342,c=Math.cos(b.ry),s=Math.sin(b.ry)
