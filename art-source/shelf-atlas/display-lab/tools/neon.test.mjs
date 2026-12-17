@@ -1,15 +1,37 @@
-// Contract for the original GLBs in 1359258 and revisions 298bfed and fe43c69. Read only
+// Contract for the original Cabinet GLBs and their revisions. Read only
 // the known glTF layout of this handoff. Never load scripts or external URIs.
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
+import {cabinetWall} from '../floor/cabinet-wall.js'
 
 import {cabinetCasts,cabinetPair,batch2,batch3,gallery,approved,polished} from '../floor/cabinet-casts.js'
+
+test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
+  // Editing a Gallery path must not silently swap in an unreviewed default.
+  const {characters}=JSON.parse(readFileSync(new URL('../studies/neon/FINAL_MANIFEST.json',import.meta.url)))
+  assert.equal(characters.length,13)
+  for(const {model,glb_relpath,git_lfs} of characters){
+    const file=approved[model]??gallery[model]
+    assert.equal(glb_relpath,'art-source/shelf-atlas/display-lab/studies/neon/'+file)
+    const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),git_lfs.lfs_oid_sha256,model)
+  }
+})
 
 test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
   assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
   assert.equal(cabinetPair(null,false),null)
+  const heroes=Object.keys(cabinetCasts.zero)
+  for(const id of heroes){
+    assert.equal(cabinetPair(null,true,[id]),cabinetCasts.neon3)
+    assert.equal(cabinetPair(null,false,[id]),null)
+    assert.deepEqual(cabinetPair(null,false,[id,'vitreel']),{vitreel:gallery.vitreel})
+    assert.deepEqual(cabinetPair(null,true,[id,'vitreel']),{...cabinetCasts.neon3,vitreel:gallery.vitreel})
+  }
+  for(const available of [false,true])assert.equal(cabinetPair(null,available,heroes),cabinetCasts.zero)
   for(const key of ['original','constructor','__proto__','other'])assert.equal(cabinetPair(key,true),null)
   for(const [key,pair] of Object.entries(cabinetCasts)){
     assert.equal(cabinetPair(key,true),pair)
@@ -25,13 +47,18 @@ test('the four trial casts require opt-in and preserve the installed cabinet',()
     assert.equal(cabinetPair(null,true)[model],undefined)
   }
 })
-test('each approved toy follows its own LFS availability and the unfinished cape stays opt-in',()=>{
-  const all=Object.keys(polished)
-  assert.deepEqual(cabinetPair(null,true,all),{...cabinetCasts.neon3,...approved})
+test('each approved single follows its own LFS availability and only the repaired hem ships',()=>{
+  const all=Object.keys(approved)
+  assert.deepEqual(cabinetPair(null,true,all),approved)
   assert.deepEqual(cabinetPair(null,false,all),approved)
-  const only=cabinetPair(null,false,['bin_brawler','hush_behind','__proto__'])
-  assert.deepEqual(only,{bin_brawler:polished.bin_brawler})
-  assert.equal(cabinetPair(null,false,['hush_behind']),null)
+  for(const id of ['moon_harlequin','bin_brawler','sporelight_drifter']){
+    assert.deepEqual(cabinetPair(null,false,[id]),{[id]:polished[id]})
+  }
+  for(const id of ['hush_behind','stripe_grinner','vitreel','spout_tortoise','cone_tusker','thornwail']){
+    assert.deepEqual(cabinetPair(null,false,[id]),{[id]:gallery[id]})
+  }
+  assert.notEqual(approved.hush_behind,polished.hush_behind)
+  assert.equal(cabinetPair(null,false,['crinkleton','ranger_gecko','__proto__']),null)
   assert.equal(cabinetPair('original',true,all),null)
   assert.deepEqual(cabinetPair('polish',true,all),{...cabinetCasts.neon3,...polished})
   assert.equal(cabinetPair('polish',false),polished)
@@ -42,7 +69,9 @@ const studies=[
   ['round-2/mab-milktooth/mab_milktooth_r2','mab_milktooth',4204,2298],
   ['round-2/hushlurk/hushlurk_r2','seam_stalker',1362,751],
   ['round-3/normal-recess-check/mab_milktooth_r2_normals_fixed','mab_milktooth',4204,2298],
-  ['round-3/normal-recess-check/hushlurk_r2_normals_fixed','seam_stalker',1362,751]
+  ['round-3/normal-recess-check/hushlurk_r2_normals_fixed','seam_stalker',1362,751],
+  ['round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross','mab_milktooth',4204,2298],
+  ['round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross','seam_stalker',1382,761]
 ]
 function read(name){
   const b=readFileSync(new URL('../studies/neon/'+name+'.glb',import.meta.url))
@@ -108,7 +137,8 @@ const {accents}=buildFloor()
 for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two placements and self-contained PBR maps',t=>{
   const {doc,bytes,pos,uv,normals,indices}=read(name)
   const revised=name.startsWith('round-')
-  assert.deepEqual(doc.nodes,[{mesh:0,name:id,...revised?{extras:{model:id,study:'neon-round-2'}}:{}}])
+  const study=name.startsWith('round-3/hero-zero-crossing-fix/')?'neon-round-3':'neon-round-2'
+  assert.deepEqual(doc.nodes,[{mesh:0,name:id,...revised?{extras:{model:id,study}}:{}}])
   assert.ok(doc.buffers.every(buffer=>!buffer.uri))
   assert.equal(doc.materials.length,1)
   assert.equal(doc.images.length,3)
@@ -119,7 +149,7 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
     assert.equal(png.readUInt32BE(16),1024)
     assert.equal(png.readUInt32BE(20),1024)
   }
-  if(name.startsWith('round-3/')){
+  if(name.startsWith('round-3/normal-recess-check/')){
     // A normal split can renumber vertices but every painted triangle
     // should still have exactly the same footprint on the surface.
     const source=read(studies.find(([path,model])=>path.startsWith('round-2/')&&model===id)[0])
@@ -129,6 +159,8 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
     }
     doc.images.forEach((map,i)=>assert.ok(bytes(map.bufferView)
       .equals(source.bytes(source.doc.images[i].bufferView)),map.name))
+  }
+  if(name.startsWith('round-3/')){
     for(let j=0;j<indices.length;j+=3){
       const face=indices.slice(j,j+3)
       const [a,b,c]=face.map(i=>pos[i])
@@ -180,14 +212,44 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
   assert.ok(!revised&&id==='mab_milktooth'?pairs.length<=28&&summed<165:pairs.length===0)
 })
 
-test('third group studies stay opt-in and leave other installed editions alone',()=>{
+test('the zero-crossing pair stays inside the existing Split Grins carton fit',t=>{
+  // Match studies/astra-kit/measure.mjs. The logo is 26 mm ahead of the
+  // opening. Only Mab takes the proposed 68 mm recessed window.
+  const slots=new Map(),skip=()=>{}
+  let front
+  cabinetWall.build({
+    put:skip,ball:skip,label:skip,art:skip,box:skip,
+    logo(key,x,y,z){if(key==='grins')front=z-.026},
+    figure(id,x,y,z,size,yaw){
+      if(size<.8&&Object.hasOwn(cabinetCasts.zero,id))slots.set(id,{size,yaw,depth:z-front})
+      front=undefined
+    }
+  })
+  assert.equal(slots.size,2)
+  for(const [id,{size,yaw,depth}] of slots){
+    const c=Math.cos(yaw),s=Math.sin(yaw)
+    function bounds(pair){
+      const {pos}=read(pair[id].slice(0,-4))
+      const x=pos.map(([x,y,z])=>1000*size*(x*c+z*s))
+      const z=pos.map(([x,y,z])=>1000*(depth+size*(z*c-x*s)))
+      return [Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)]
+    }
+    const before=bounds(cabinetCasts.neon3),after=bounds(cabinetCasts.zero)
+    assert.ok(after.every((v,i)=>Math.abs(v-before[i])<.1),id+' changed the fitted profile by 0.1 mm or more')
+    const gap=(id==='mab_milktooth'?-68:0)-after[3]
+    assert.ok(gap>46,id+' front gap in mm '+gap)
+    t.diagnostic(id+' clears its front plane by '+gap.toFixed(2)+' mm')
+  }
+})
+
+test('the original third group remains available without replacing later studies by default',()=>{
   const installed=Object.keys(approved)
   const current=cabinetPair(null,true,installed)
   assert.deepEqual(cabinetPair('batch3',true,installed),{...current,...batch3})
   assert.deepEqual(cabinetPair('batch3',false),batch3)
   for(const [model,path] of Object.entries(batch3)){
     assert.equal(path,'batch-3/'+model.replaceAll('_','-')+'/'+model+'_b3.glb')
-    assert.ok(!Object.hasOwn(current,model))
+    assert.notEqual(current[model],path)
   }
 })
 

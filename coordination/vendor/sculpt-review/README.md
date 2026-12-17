@@ -1,0 +1,46 @@
+# Save Sparky sculpt review
+
+The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) now uses eleven reviewed Neon figures when their GLBs are present. Six replace packed figures, two replace earlier Cabinet studies and three keep their previous Neon editions. Moplurk and Crinkleton stay in their packed form.
+
+## Visual decisions
+
+The first column is the square Save Sparky Gallery JPEG. The other columns use the lab’s [hand inspection renderer](../../../art-source/shelf-atlas/display-lab/floor/figure-preview.js). The counts compare triangles for one model before and after. The Cabinet panel uses the previous matched pair for its baseline.
+
+![Hush-Behind, Skewshade, Vitreel and Galltank compared with the Gallery and the original models](gallery-a.webp)
+
+* **Hush-Behind** keeps the eyes in the cloth and repairs the folded hem. **Skewshade** restores the bent silhouette and wide staring eyes.
+* **Vitreel** gains a stained-glass iris and seven floating shards. The extra 2,476 triangles over its simple placeholder earn their cost here.
+* [**Galltank**](goo-crew.webp) has visible seams across its glowing reservoir. The profile makes the open spout easy to recognize.
+
+![Vitreel above the prism boxes with the white beam level with the iris](vitreel-shelf.webp)
+
+![Lodecone, Moplurk, Crinkleton and Thornwail compared with the Gallery and the original models](gallery-b.webp)
+
+* **Lodecone** gains a tall bark wedge and blue-tipped tusks. **Thornwail** gains a readable stitched mask, tear streaks and a cage. A later refinement could thin the thorn fan and shift it toward one shoulder.
+* **Moplurk** remains a comparison. Close the wide gape to a sly smirk with two corner fangs, taper the muzzle and lower the brow. Keep the curled tail, lime tuft and travel pack.
+* **Crinkleton** remains a comparison. The metal goes almost black in hand. Bring back the single bright foil shape, short crumpled legs, delighted eyes and silver-lined grin. Check the result in the lab lighting and in both prize displays. See [Claude’s reference review](../../claude/round-3/neon-closeout.md).
+
+![Lullabane, Crushbin and Sporelight Drifter compared with the Gallery and the original models](afterlight-and-pit.webp)
+
+**Lullabane**, **Crushbin** and **Sporelight Drifter** keep their previous approved editions. The lit skirt, roller mouth and suspended light remain legible in profile.
+
+## Cabinet 13 and fitted packages
+
+![Mab Milktooth and Hushlurk compared with the prior Neon pair](split-grins.webp)
+
+The repaired pair removes self-intersections. At the existing carton rotations, each side and depth extreme stayed within 0.1 mm of the [earlier fit study](../../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/). Measurements use game millimetres relative to the carton front.
+
+| Character | Previous foremost point | New foremost point | Intended front | Clearance |
+| --- | ---: | ---: | ---: | ---: |
+| Mab Milktooth | −118.23 | −118.23 | Recessed window at −68 | 50.23 |
+| Hushlurk | −46.48 | −46.46 | Open front at 0 | 46.46 |
+
+Keep Hushlurk’s front open. A copy of Mab’s window would intersect Hushlurk by 21.54 mm. The claws still seat 1.5 mm into the dark shelf plinth cap and 2 mm into the stage cap, just as on the packed and previous Neon editions. The new tests limit that allowance to the matching cap on each mount.
+
+![Mab selected on stage above the two fitted cartons](cabinet-shelf.webp)
+
+## Verification
+
+* All thirteen source GLBs matched the SHA-256 digests in [Neon’s manifest](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md). The eleven defaults total 36,692 triangles per set of unique meshes, down from 96,145 for the previous mixed set. Optional file size rises from 8.55 to 23.03 MiB. The packed sources stay intact.
+* Chromium loaded the real [shelf registration code](../../../art-source/shelf-atlas/display-lab/floor/collectibles.js) and verified that the scene and hand inspection share geometry and materials at all 28 placements. With the full installation it fetched eleven study GLBs. Simulated partial installation metadata for one Cabinet file plus Vitreel fetched three when the previous pair was present and one when absent. Empty installation metadata and `cast=original` each fetched zero. Explicit `gallery`, `zero` and `neon3` comparisons fetched thirteen, two and two respectively. All eight runs completed without failed requests.
+* From `art-source/shelf-atlas/display-lab`, run `node --test tools/{neon,cast-contacts,batch-casts}.test.mjs` in Bash. The 68 checks cover the reviewed file hashes, mesh and UV integrity, independent shells, matched pairs, shelf clearance and pickup at both 1.65 m and 0.95 m eye heights.

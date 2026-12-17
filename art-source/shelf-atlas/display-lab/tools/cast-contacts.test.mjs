@@ -5,27 +5,25 @@ import {approved,batch3,gallery} from '../floor/cabinet-casts.js'
 import {batchMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
-// Use the exact files offered on the shelf. A trial ready for approval
-// can be passed to checkStudy separately while earlier drafts stay opt-in.
-// Set assemblies for planned effects such as airborne droplets. This does
-// not check shelf support, so a hovering character can still be one assembly.
-const expected={moon_harlequin:1,bin_brawler:1,sporelight_drifter:1,hush_behind:1}
-function checkStudy(id,file,{assemblies=expected[id],...format}={}){
+// Vitreel has seven floating shards. The two halves of Mab's tooth ring
+// hover above her finger. All other reviewed toys have a single assembly.
+const expected={vitreel:8,mab_milktooth:3}
+function checkStudy(id,file){
+  const assemblies=expected[id]??1
+  const emissive=!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)
   test(file+' has the intended assemblies and no self-piercings',t=>{
     const data=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
-    const {groups,links,crossings}=castContacts(batchMesh(data,id,format))
+    const {groups,links,crossings}=castContacts(batchMesh(data,id,{emissive}))
     t.diagnostic(links.length+' shells, '+groups.length+' contact groups, '+crossings.length+' strict crossings')
     assert.equal(crossings.length,0,'first crossing in GLB coordinates '+JSON.stringify(crossings[0]))
-    if(assemblies!==undefined)assert.equal(groups.length,assemblies,'shell groups '+JSON.stringify(groups))
+    assert.equal(groups.length,assemblies,'shell groups '+JSON.stringify(groups))
   })
 }
-for(const [id,file] of Object.entries(approved))checkStudy(id,file)
-for(const [id,file] of Object.entries(gallery)){
-  // Vitreel's seven orbiting shards stay independent of the lens.
-  checkStudy(id,file,{assemblies:id==='vitreel'?8:1,emissive:!['ranger_gecko','stripe_grinner','thornwail'].includes(id)})
-}
-for(const [id,file] of Object.entries(batch3)){
-  checkStudy(id,file,{assemblies:1,emissive:!['ranger_gecko','stripe_grinner'].includes(id)})
+// Exercise historical and current editions once per distinct file.
+const checked=new Set()
+for(const edition of [approved,gallery,batch3])for(const [id,file] of Object.entries(edition)){
+  if(!checked.has(file))checkStudy(id,file)
+  checked.add(file)
 }
 
 test('separate shells can join in a chain while a single drop stays airborne',()=>{

@@ -9,7 +9,7 @@ import {casting} from './casting.mjs'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {batch2,polished,batch3,gallery} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,gallery} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -21,8 +21,8 @@ const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
 hook.deregister()
 
-const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery]]
-const ids=Object.keys({...batch2,...batch3,...gallery})
+const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['installed',approved]]
+const ids=Object.keys({...batch2,...batch3,...gallery,...approved})
 const {accents,bays,extras,decorate}=buildFloor()
 const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
 const displays=[...bays,...extras]
@@ -104,7 +104,7 @@ function clearances(geometry,p){
       }
       distance=Math.min(distance,depth<=0?depth:Math.sqrt(nearest))
     }
-    if(distance<range)nearby.push({distance,type,center:center.toArray()})
+    if(distance<range)nearby.push({distance,type,center:center.toArray(),height:scale.y})
   }
   return nearby.sort((a,b)=>a.distance-b.distance)
 }
@@ -130,7 +130,7 @@ for(const [i,[name,edition]] of editions.entries()){
     }
     const path='../studies/neon/'+edition[id]
     const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
-      {emissive:!['ranger_gecko','stripe_grinner','thornwail'].includes(id)})
+      {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     register(id,geometry,model.doubleSided,[aim])
@@ -143,11 +143,12 @@ for(const [i,[name,edition]] of editions.entries()){
     const oldTris=(source.index?.count??source.attributes.position.count)/3
     // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
     // shards and an iris. Cap this specific study at its reviewed cost.
-    if(edition===gallery&&id==='vitreel')assert.ok(stats.triangles<=3016)
+    const portrait=edition[id]===gallery[id]
+    if(portrait&&id==='vitreel')assert.ok(stats.triangles<=3016)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
-    const target=edition===gallery&&portraitBounds[id]
+    const target=portrait&&portraitBounds[id]
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
     else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
     const center=geometry.boundingBox.getCenter(new T.Vector3())
@@ -158,10 +159,17 @@ for(const [i,[name,edition]] of editions.entries()){
       // Check both sides of the comparison. Some characters hover so an
       // empty neighbourhood is legal. Small positive values are plinth gaps.
       for(const [name,g] of [['study',geometry],['packed',source]]){
-        const [near]=clearances(g,p)
-        if(!near)continue
-        assert.ok(near.distance>=-1e-6,id+' '+name+' at '+p.display+' touches '+JSON.stringify(near))
-        if(name==='study')gaps.push((near.distance*1000).toFixed(1))
+        const nearby=clearances(g,p)
+        for(const near of nearby){
+          if(near.distance>=-1e-6)continue
+          // Hushlurk seats its claws in the dark plinth cap, 1.5 mm on
+          // the shelf and 2 mm on stage. Only that cap can touch a claw.
+          const [depth,height]=p.size<.8?[.0015,.011]:[.002,.01]
+          const plinth=id==='seam_stalker'&&near.type==='rod'&&near.height===height
+            &&Math.abs(near.center[1]+near.height/2-p.y-depth)<1e-6
+          assert.ok(plinth&&near.distance>=-depth-1e-6,id+' '+name+' at '+p.display+' touches '+JSON.stringify(near))
+        }
+        if(name==='study'&&nearby.length)gaps.push((nearby[0].distance*1000).toFixed(1))
       }
     }
     t.diagnostic('nearest fixture gaps in mm, within 100 mm — '+gaps.join(', '))
@@ -169,7 +177,8 @@ for(const [i,[name,edition]] of editions.entries()){
 
   test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
     const roster=casting()
-    for(const id of Object.keys(edition)){
+    // On the default floor, include the two holdouts in their packed form.
+    for(const id of edition===approved?ids:Object.keys(edition)){
       const {sites}=roster.find(r=>r.id===id)
       assert.ok(sites.length,id)
       for(const {key} of sites){

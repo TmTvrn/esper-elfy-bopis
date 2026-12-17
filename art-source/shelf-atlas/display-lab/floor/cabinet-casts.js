@@ -12,6 +12,10 @@ export const cabinetCasts={
   neon3:{
     mab_milktooth:'round-3/normal-recess-check/mab_milktooth_r2_normals_fixed.glb',
     seam_stalker:'round-3/normal-recess-check/hushlurk_r2_normals_fixed.glb'
+  },
+  zero:{
+    mab_milktooth:'round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb',
+    seam_stalker:'round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb'
   }
 }
 
@@ -24,8 +28,7 @@ export const batch2={
   hush_behind:'batch-2/hush-behind/hush_behind_b2.glb'
 }
 
-// The next four trials each occupy one shelf. The samples stay opt-in
-// until art, pickup and surface checks pass for that exact file.
+// Keep the early editions available separately from their later studies.
 export const batch3={
   cone_tusker:'batch-3/cone-tusker/cone_tusker_b3.glb',
   ranger_gecko:'batch-3/ranger-gecko/ranger_gecko_b3.glb',
@@ -52,23 +55,34 @@ export const gallery={
   vitreel:'batch-4/vitreel/vitreel_b4.glb'
 }
 
-// Existing checkouts may have fetched the GLB packs but no optional
-// studies. Keep both figures from the same edition in that case.
-export const approved={
+// Only these exact files have passed shelf, pickup and likeness review.
+// Moplurk's grin and Crinkleton's foil still need work in the Gallery.
+const singles={
   moon_harlequin:polished.moon_harlequin,
   bin_brawler:polished.bin_brawler,
-  sporelight_drifter:polished.sporelight_drifter
+  sporelight_drifter:polished.sporelight_drifter,
+  hush_behind:gallery.hush_behind,
+  stripe_grinner:gallery.stripe_grinner,
+  vitreel:gallery.vitreel,
+  spout_tortoise:gallery.spout_tortoise,
+  cone_tusker:gallery.cone_tusker,
+  thornwail:gallery.thornwail
 }
+export const approved={...singles,...cabinetCasts.zero}
 
 export function cabinetPair(cast,available,installed=[]){
-  if(!cast&&installed.length){
-    const selected=Object.entries(approved).filter(([id])=>installed.includes(id))
-    if(selected.length)return {...(available?cabinetCasts.neon3:{}),...Object.fromEntries(selected)}
+  if(!cast){
+    // Both Cabinet figures appear in matched cartons and again on stage.
+    // A partial LFS pull must never mix the two editions of that pair.
+    const complete=Object.keys(cabinetCasts.zero).every(id=>installed.includes(id))
+    const pair=complete?cabinetCasts.zero:available?cabinetCasts.neon3:null
+    const selected=Object.entries(singles).filter(([id])=>installed.includes(id))
+    return selected.length?{...pair,...Object.fromEntries(selected)}:pair
   }
   if(cast==='polish')return available?{...cabinetCasts.neon3,...polished}:polished
   if(cast==='gallery')return {...cabinetPair(null,available,installed),...gallery}
   if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
-  return !cast&&available?cabinetCasts.neon3:null
+  return null
 }
