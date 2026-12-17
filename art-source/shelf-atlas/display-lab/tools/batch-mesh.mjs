@@ -25,7 +25,7 @@ function png(data,size){
   assert.fail('missing PNG end')
 }
 
-export function batchMesh(b,id,{emissive=true,resolution=1024}={}){
+export function batchMesh(b,id,{emissive=true,unlitEmission=false,resolution=1024}={}){
   assert.equal(b.toString('ascii',0,4),'glTF','fetch Git LFS assets for '+id)
   assert.equal(b.readUInt32LE(4),2)
   assert.equal(b.readUInt32LE(8),b.length)
@@ -78,7 +78,10 @@ export function batchMesh(b,id,{emissive=true,resolution=1024}={}){
     maps.emissive=material.emissiveTexture
     const color=material.emissiveFactor
     assert.ok(Number.isFinite(strength)&&strength>0)
-    assert.ok(color.length===3&&color.every(n=>n>=0&&n<=1)&&color.some(n=>n>0))
+    // Patchgrowl supplies the fourth texture but leaves glTF's black
+    // emissiveFactor at its default. Validate all four maps in that case.
+    if(unlitEmission)assert.equal(color,undefined)
+    else assert.ok(color?.length===3&&color.every(n=>n>=0&&n<=1)&&color.some(n=>n>0))
   }
   assert.equal(doc.images.length,Object.keys(maps).length)
   const seen=new Set()

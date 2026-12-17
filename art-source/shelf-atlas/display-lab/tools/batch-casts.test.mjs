@@ -10,7 +10,7 @@ import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {approved,batch2,polished,batch3,batch5,gallery,vendorSculpts} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,batch5,gallery,vendorSculpts,vendorSculpts2} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -23,6 +23,7 @@ const {castGeometry}=await import('../floor/drippet.js')
 const {finishSculpt}=await import('../floor/batch-five.js')
 const {finishGallery}=await import('../floor/gallery-finish.js')
 const {finishVendorSculpt}=await import('../floor/vendor-sculpt-finish.js')
+const {finishVendorSculpt2}=await import('../floor/vendor-sculpt-2-finish.js')
 hook.deregister()
 
 const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['fifth group',batch5],['installed',approved]]
@@ -60,7 +61,7 @@ for(const pack of packs){
 }
 // The bubble legs in Lather's separate glass node reach the floor. Measure
 // the original body and shell together, including both in the triangle count.
-assert.deepEqual([...glassParts.keys()].sort(),['lather','orbit_raver'])
+assert.deepEqual([...glassParts.keys()].sort(),['lather','orbit_raver','orbitot'])
 for(const [id,shell] of glassParts){
   const points=[],v=new T.Vector3()
   for(const g of [originals.get(id),shell]){
@@ -140,7 +141,9 @@ const fifthBounds={
   roe:[.888,1,.392],tundra_belle:[.997,1,.238]
 }
 const vendorBounds={
-  magma_boulder:[.951,1,.913],thermal_brute:[.788,.852,1],flask_imp:[.705,1,.607]
+  magma_boulder:[.951,1,.913],thermal_brute:[.788,.852,1],flask_imp:[.705,1,.607],
+  maw_chest:[1,.969,.745],drip_harpist:[.867,1,.596],prism_titan:[.992,1,.439],
+  orbitot:[.848,1,.700]
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -156,12 +159,14 @@ for(const [i,[name,edition]] of editions.entries()){
     }
     const path='../studies/neon/'+edition[id]
     const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
-      {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)})
+      {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id),
+        unlitEmission:id==='patchgrowl'})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     const finish=edition[id]===batch5[id]?finishSculpt:
       edition[id]===gallery[id]?finishGallery:
-      edition[id]===vendorSculpts[id]?finishVendorSculpt:null
+      edition[id]===vendorSculpts[id]?finishVendorSculpt:
+      edition[id]===vendorSculpts2[id]?finishVendorSculpt2:null
     if(edition===approved&&finish){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
       geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
@@ -184,10 +189,12 @@ for(const [i,[name,edition]] of editions.entries()){
     // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
     // shards and an iris. Cap this specific study at its reviewed cost.
     const portrait=edition[id]===gallery[id]
-    const vendor=edition[id]===vendorSculpts[id]
+    const vendor=edition[id]===vendorSculpts[id]||edition[id]===vendorSculpts2[id]
     if(portrait&&id==='vitreel')assert.ok(stats.triangles<=3016)
     // Rimefang restores the crown of snow and individual ice teeth.
     else if(vendor&&id==='ice_maw')assert.ok(stats.triangles<=3242)
+    // Periscout's telescoping brass neck, lenses and restored flag.
+    else if(vendor&&id==='goggle_strider')assert.ok(stats.triangles<=2608)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)

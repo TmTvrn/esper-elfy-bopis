@@ -89,7 +89,7 @@ function palace({box,put,ball,art,label,logo,figure}){
     if(i%2){
       box(x,1.963,1.015,.044,.051,.337,gold)
       figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
-    }else figure('maw_chest',x,1.349,1.18,.544,-.12*i)
+    }else figure('maw_chest',x,1.334,1.164,.544,-.12*i)
     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
   }
   ledge(safe,2.157,3.336)
@@ -100,7 +100,7 @@ function palace({box,put,ball,art,label,logo,figure}){
     const a=j*.215
     box(safe+1.05*sin(a),2.864+1.05*cos(a),.139,.135,1.119,.049,j%2?rim:red,0,0,-a)
   }
-  figure('maw_chest',safe,2.166,.862,1.795,-.023)
+  figure('maw_chest',safe,2.157,.862,1.795,-.023)
   for(let i=0;i<10;i++){
     const k=i<5?-1:1,x=safe+k*(1.039+.12*(i%5))
     for(let j=0;j<1+(i*3)%5;j++)put('rod',x,2.19+j*.065,1.253-.143*(i%3),.229,.064,.229,j%2?rim:gold)

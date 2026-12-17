@@ -72,6 +72,11 @@ export const vendorSculpts=Object.fromEntries([
   'flask_imp','hazard_ogre','chalkfiend'
 ].map(id=>[id,'vendor-art/sculpts/'+id+'/'+id+'.glb']))
 
+export const vendorSculpts2=Object.fromEntries([
+  'goggle_strider','maw_chest','patchgrowl','drip_harpist',
+  'prism_titan','lanterngrin','orbitot'
+].map(id=>[id,'vendor-art/sculpts/'+id+'/'+id+'.glb']))
+
 // Preserve the unmodified inputs for opt-in comparisons.
 const singles={
   moon_harlequin:polished.moon_harlequin,
@@ -79,7 +84,8 @@ const singles={
   sporelight_drifter:polished.sporelight_drifter,
   ...gallery,
   ...batch5,
-  ...vendorSculpts
+  ...vendorSculpts,
+  ...vendorSculpts2
 }
 export const approved={...singles,...cabinetCasts.zero}
 
@@ -97,6 +103,7 @@ export function cabinetPair(cast,available,installed=[]){
   if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
   if(cast==='batch5')return {...cabinetPair(null,available,installed),...batch5}
   if(cast==='vendor')return {...cabinetPair(null,available,installed),...vendorSculpts}
+  if(cast==='vendor2')return {...cabinetPair(null,available,installed),...vendorSculpts2}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return null

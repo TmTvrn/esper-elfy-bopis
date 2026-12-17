@@ -14,7 +14,7 @@ function checkStudy(id,file){
   const emissive=!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)
   test(file+' has the intended assemblies and no self-piercings',t=>{
     const data=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
-    const {groups,links,crossings}=castContacts(batchMesh(data,id,{emissive}))
+    const {groups,links,crossings}=castContacts(batchMesh(data,id,{emissive,unlitEmission:id==='patchgrowl'}))
     t.diagnostic(links.length+' shells, '+groups.length+' contact groups, '+crossings.length+' strict crossings')
     assert.equal(crossings.length,0,'first crossing in GLB coordinates '+JSON.stringify(crossings[0]))
     assert.equal(groups.length,assemblies,'shell groups '+JSON.stringify(groups))

@@ -158,9 +158,11 @@ function bench({put,box,ball,art,label,logo,figure}){
     dial(x,y,.401,d,a)
   }
   logo('invent',.083,4.175,.871,2.79,1.052)
-  for(const [id,x,d,h,yaw] of [[strider,-2.114,1.309,1.734,.292],[boiler,2.151,1.511,1.566,.129]]){
-    put('rod',x,1.517,.897,d,.116,1.303,teal)
-    put('rod',x,1.59,.897,d*.944,.034,1.21,gold)
+  // Periscout's four pegs sit near the corners of a square. Give them
+  // the same support at the back as at the sides of the display.
+  for(const [id,x,d,h,yaw] of [[strider,-2.114,1.394,1.734,.292],[boiler,2.151,1.511,1.566,.129]]){
+    put('rod',x,1.517,.897,d,.116,id===strider?d:1.303,teal)
+    put('rod',x,1.59,.897,d*.944,.034,id===strider?d*.944:1.21,gold)
     figure(id,x,1.607,.897,h,yaw)
   }
 }
