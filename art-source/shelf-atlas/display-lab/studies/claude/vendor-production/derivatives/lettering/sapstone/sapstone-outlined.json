@@ -1,0 +1,51 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/sapstone/sapstone-outlined.svg",
+  "output_size": [
+    570.33,
+    570.33
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": true,
+      "file": "Caladea-Italic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "SAPSTONE",
+    "broth"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/sapstone.json",
+  "spec_sha256": "0104c8252d9c28b25f341af6d01055875123af19961a9a3121fd1066248ef64d",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sap-soil/sap-soil-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "e2f3485c3cefec47e9ef4fd7653c486b3aeddbb96b9bc6a9d529374f5d02ed42",
+      "pixels": [
+        1280,
+        896
+      ]
+    }
+  ],
+  "proposed_use": "Sapstone broth",
+  "board": "The tasting counter",
+  "prompt": "retail/sap-soil-kiosk.txt",
+  "notes": null
+}

@@ -1,0 +1,44 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specimen.png",
+  "output_size": [
+    1956,
+    3580
+  ],
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "specimen",
+    "sign_height": 200,
+    "ticket_height": 48,
+    "renderer": "cairosvg"
+  },
+  "sources": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/sunspill/sunspill-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/sunbraid/sunbraid-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/curlcrop/curlcrop-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/tideglass/tideglass-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/prismelt/prismelt-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/moonmilk/moonmilk-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/chromabyte/chromabyte-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/rootkind/rootkind-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/fireroot/fireroot-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/sapstone/sapstone-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/bluebellion/bluebellion-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/citralore/citralore-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/bloom-tonic/bloom-tonic-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/quantum-cookies/quantum-cookies-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/ghost-cream/ghost-cream-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/cap-fizz/cap-fizz-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/petalwhip/petalwhip-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/veinlight/veinlight-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/licoria/licoria-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/solarchew/solarchew-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/mintkind/mintkind-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/net-content-example-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/price-tag-example-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/shelf-ticket-example-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/shelf-ticket-feature-example-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/shelf-ticket-strip-example-outlined.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-outlined.svg"
+  ]
+}

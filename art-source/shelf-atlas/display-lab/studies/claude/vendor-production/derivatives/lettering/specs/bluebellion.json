@@ -1,0 +1,46 @@
+{
+  "name": "bluebellion",
+  "source": {
+    "board": "The tasting counter",
+    "order": 5,
+    "reference": "bluebellion/bluebellion-flakes.png",
+    "prompt": "retail/bluebellion-kiosk.txt",
+    "proposed_use": "Bluebellion flakes · Bluebellion spread",
+    "reference_2": "bluebellion/bluebellion-spread.png",
+    "notes": "One lockup carries both Proposed-use products. Split the second line per jar."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#cfe1f6",
+    "stroke": "#2b2f86",
+    "stroke_width": 4
+  },
+  "lines": [
+    {
+      "text": "Bluebellion",
+      "shadow": {
+        "type": "drop",
+        "dx": 4,
+        "dy": 5,
+        "color": "#f5c938"
+      },
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 100,
+      "tracking": 0.01,
+      "case": "as-is",
+      "fill": "#2b2f86",
+      "round": 2
+    },
+    {
+      "text": "flakes  ·  spread",
+      "font": "Inter",
+      "weight": 700,
+      "size": 40,
+      "tracking": 0.1,
+      "case": "as-is",
+      "fill": "#2b2f86",
+      "round": 0
+    }
+  ]
+}

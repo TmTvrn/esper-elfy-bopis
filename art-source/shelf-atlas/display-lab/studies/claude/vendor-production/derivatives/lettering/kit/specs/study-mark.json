@@ -1,0 +1,12 @@
+{
+  "name": "study-mark",
+  "source": {"proposed_use": "Study mark for every practice derivative", "files": ["art-source/shelf-atlas/display-lab/floor/shift-ticket.js"],
+    "notes": "Ruby #c02c46 from the floor palette (shift-ticket.js) on paper #fff2b9."},
+  "canvas": [380, 64],
+  "badge": {"shape": "pill", "fill": "#fff2b9", "stroke": "#c02c46", "stroke_width": 3},
+  "lines": [
+    {"text": "Prototype · not for sale", "font": "Inter", "weight": 700, "size": 22, "tracking": 0.1, "case": "upper", "fill": "#c02c46", "x": 190, "y": 31, "anchor": "middle", "fit": 330},
+    {"text": "BOPIS study {{STUDY}}", "font": "Inter", "weight": 500, "size": 13, "tracking": 0.16, "case": "upper", "fill": "#c02c46", "x": 190, "y": 50, "anchor": "middle", "fit": 300}
+  ],
+  "example": {"STUDY": "vendor-production"}
+}

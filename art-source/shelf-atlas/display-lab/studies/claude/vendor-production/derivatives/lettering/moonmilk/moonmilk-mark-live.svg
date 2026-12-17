@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.14 146.85" width="669.14" height="146.85">
+<!-- moonmilk · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "moonmilk", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="moonmilk-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="104" font-weight="700" letter-spacing="8.32" x="334.57" y="101.87" text-anchor="middle" xml:space="preserve">MOONMILK</text>
+</defs>
+<rect id="badge" x="6.5" y="6.5" width="656.14" height="133.85" rx="66.92" fill="#1d2452" stroke="#eba3ae" stroke-width="5" stroke-linejoin="round"/>
+<g id="moonmilk-line-1-layers"><use xlink:href="#moonmilk-line-1" fill="#f6e6d6"/></g>
+</svg>

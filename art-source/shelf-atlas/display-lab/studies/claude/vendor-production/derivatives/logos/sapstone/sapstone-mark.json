@@ -1,0 +1,71 @@
+{
+  "brand": "Sapstone",
+  "slug": "sapstone",
+  "board": "The tasting counter",
+  "proposed_use": "Sapstone broth",
+  "status": "practice",
+  "case": "renamed (Sap & Soil -> Sapstone); emblem rebuilt from the cue",
+  "cue_preserved": "Concentric pale-wood lid rings, repeated as a coaster, with an amber centre.",
+  "references": [
+    {
+      "id": "sap-soil/sap-soil-pack.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sap-soil/sap-soil-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "e2f3485c3cefec47e9ef4fd7653c486b3aeddbb96b9bc6a9d529374f5d02ed42",
+      "pixels": "1280×896",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sap-soil-kiosk.txt",
+  "fonts": [
+    {
+      "name": "Caladea-Bold",
+      "file": "/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf",
+      "license": "SIL OFL 1.1 (Debian fonts-crosextra-caladea)",
+      "use": "wordmark \"SAPSTONE\", outlined to paths, tracking 0.08 em"
+    }
+  ],
+  "palette": {
+    "wood": "#d9b98a",
+    "grain": "#8a5a2b",
+    "amber": "#d9861e",
+    "ink": "#4a3020"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#efdcbc"
+  },
+  "mono_colour": "#4a3020",
+  "files": {
+    "sapstone-mark.svg": {
+      "bytes": 9900,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sapstone-mark-reverse.svg": {
+      "bytes": 9908,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sapstone-mark-mono.svg": {
+      "bytes": 7386,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sapstone-emblem.svg": {
+      "bytes": 5274,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "sapstone-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

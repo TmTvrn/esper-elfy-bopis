@@ -1,0 +1,42 @@
+{
+  "name": "rootkind",
+  "source": {
+    "board": "The tasting counter",
+    "order": 2,
+    "reference": "rootkind/rootkind-pack.png",
+    "prompt": "retail/rootkind-kiosk.txt",
+    "proposed_use": "Rootkind dip"
+  },
+  "badge": {
+    "shape": "banner",
+    "fill": "#f4ead6",
+    "stroke": "#c99a3a",
+    "stroke_width": 4
+  },
+  "lines": [
+    {
+      "text": "Rootkind",
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 700,
+      "italic": false,
+      "size": 112,
+      "tracking": 0.02,
+      "case": "as-is",
+      "fill": "#5a2346"
+    },
+    {
+      "text": "dip",
+      "font": "Caladea",
+      "weight": 400,
+      "size": 42,
+      "tracking": 0.12,
+      "case": "as-is",
+      "fill": "#5a2346",
+      "round": 0,
+      "italic": true
+    }
+  ]
+}

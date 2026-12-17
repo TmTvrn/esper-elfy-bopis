@@ -1,0 +1,52 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/quantum-cookies/quantum-cookies-live.svg",
+  "output_size": [
+    625.56,
+    625.56
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 600,
+      "italic": false,
+      "file": "Inter-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "QUANTUM",
+    "COOKIES",
+    "complete the portal"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/quantum-cookies.json",
+  "spec_sha256": "238e308ec7358d57867242b0d00915548afe9c150830014c6e9b37e4e82a9ac8",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/quantum-cookies/quantum-cookies-pack.jpg",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "4ca65db4bec3b06ba05cf6989eee05377b28060dff88a240fd192d007175f627",
+      "pixels": [
+        4800,
+        4000
+      ]
+    }
+  ],
+  "proposed_use": "Quantum Cookies · complete the portal",
+  "board": "Sweets and small finds",
+  "prompt": "retail/quantum-cookies-pack.txt",
+  "notes": null
+}

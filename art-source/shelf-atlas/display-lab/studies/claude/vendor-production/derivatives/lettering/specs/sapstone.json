@@ -1,0 +1,43 @@
+{
+  "name": "sapstone",
+  "source": {
+    "board": "The tasting counter",
+    "order": 4,
+    "reference": "sap-soil/sap-soil-pack.png",
+    "prompt": "retail/sap-soil-kiosk.txt",
+    "proposed_use": "Sapstone broth"
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#ead8b6",
+    "stroke": "#b5732a",
+    "stroke_width": 6
+  },
+  "lines": [
+    {
+      "text": "Sapstone",
+      "arc": 480,
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 700,
+      "italic": false,
+      "size": 100,
+      "tracking": 0.06,
+      "case": "upper",
+      "fill": "#7a3f12"
+    },
+    {
+      "text": "broth",
+      "font": "Caladea",
+      "weight": 400,
+      "size": 54,
+      "tracking": 0.1,
+      "case": "as-is",
+      "fill": "#9a5a22",
+      "round": 0,
+      "italic": true
+    }
+  ]
+}

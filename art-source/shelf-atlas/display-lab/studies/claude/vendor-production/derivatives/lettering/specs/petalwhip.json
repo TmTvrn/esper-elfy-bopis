@@ -1,0 +1,40 @@
+{
+  "name": "petalwhip",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 4,
+    "reference": "petalfast/petalfast-pack.png",
+    "prompt": "retail/petalfast-kiosk.txt",
+    "proposed_use": "Petalwhip",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "roundel",
+    "fill": "#f6a9c1"
+  },
+  "lines": [
+    {
+      "text": "Petalwhip",
+      "font": "Caladea",
+      "fallback": [
+        "Liberation Serif"
+      ],
+      "weight": 700,
+      "italic": true,
+      "size": 104,
+      "tracking": 0.02,
+      "case": "as-is",
+      "fill": "#ffffff",
+      "outline": {
+        "color": "#c94f7c",
+        "width": 4
+      },
+      "shadow": {
+        "type": "drop",
+        "dx": 3,
+        "dy": 4,
+        "color": "#c94f7c"
+      }
+    }
+  ]
+}

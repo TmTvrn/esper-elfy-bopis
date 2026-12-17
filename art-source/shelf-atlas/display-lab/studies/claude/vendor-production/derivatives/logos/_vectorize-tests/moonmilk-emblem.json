@@ -1,0 +1,66 @@
+{
+  "kind": "vectorize.py test trace",
+  "status": "practice",
+  "case": "name kept on its BOPIS board (no rename); early generated mockup from Brand Exploration, traced only to test the tool, not a mark proposal",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/moonmilk/moonmilk-pour.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "fe8f57e8f555c44ea3110b13cf7f99a4792bedd771ef7580f20fcc3e243871f9",
+    "pixels": "1024\u00d71024"
+  },
+  "crop_xywh": [
+    270,
+    180,
+    480,
+    500
+  ],
+  "output_viewbox": [
+    492,
+    512
+  ],
+  "tool": {
+    "script": "tools/vectorize.py",
+    "params": {
+      "colors": 5,
+      "simplify": 3.0,
+      "mode": "spline",
+      "max_size": 1024,
+      "min_size": 512,
+      "transparent": false
+    }
+  },
+  "result": {
+    "paths": 218,
+    "colors": 5,
+    "bytes": 41451,
+    "palette": [
+      {
+        "layer": 1,
+        "hex": "#252a4c",
+        "pixels": 99939
+      },
+      {
+        "layer": 2,
+        "hex": "#ebe3d3",
+        "pixels": 72064
+      },
+      {
+        "layer": 3,
+        "hex": "#bb7b74",
+        "pixels": 64016
+      },
+      {
+        "layer": 4,
+        "hex": "#4b4e6e",
+        "pixels": 14530
+      },
+      {
+        "layer": 5,
+        "hex": "#c1aaa2",
+        "pixels": 1355
+      }
+    ]
+  },
+  "output": "moonmilk-emblem.svg",
+  "preview": "moonmilk-emblem-preview.png"
+}

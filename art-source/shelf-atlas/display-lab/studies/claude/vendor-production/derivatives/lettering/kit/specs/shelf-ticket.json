@@ -1,0 +1,10 @@
+{
+  "name": "shelf-ticket",
+  "source": {"proposed_use": "Shelf ticket matching the floor label atlas", "files": ["art-source/shelf-atlas/display-lab/floor/game-shelf.js", "art-source/shelf-atlas/display-lab/lab/labels.js"],
+    "notes": "Floor tickets (lab/labels.js): solid rectangle, centred text, weight 600 system-ui, size = 0.72 x height, shrunk to 92 % of the width. game-shelf.js default ticket: ink #211934 on ivory #fff1cb, name and price separated by two spaces, prices as $0.00. Inter SemiBold stands in for system-ui."},
+  "canvas": [480, 48],
+  "badge": {"shape": "rect", "fill": "#fff1cb", "bleed": true},
+  "lines": [{"text": "{{NAME}}  ${{PRICE}}", "font": "Inter", "fallback": ["system-ui"], "weight": 600, "size": 34.56,
+             "fit": 441.6, "case": "upper", "fill": "#211934", "x": 240, "y": 36.6, "anchor": "middle"}],
+  "example": {"NAME": "Sunspill drizzle", "PRICE": "3.99"}
+}

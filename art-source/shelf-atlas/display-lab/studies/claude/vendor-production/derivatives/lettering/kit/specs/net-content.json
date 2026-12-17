@@ -1,0 +1,8 @@
+{
+  "name": "net-content",
+  "source": {"proposed_use": "Net-content line for the lower front panel", "files": ["art-source/shelf-atlas/display-lab/floor/game-shelf.js", "art-source/shelf-atlas/display-lab/lab/labels.js"],
+    "notes": "Plain quantity only. No health, origin or benefit wording."},
+  "canvas": [360, 36],
+  "lines": [{"text": "Net {{QTY}} {{UNIT}}", "font": "Inter", "weight": 500, "size": 22, "tracking": 0.04, "fill": "#211934", "x": 6, "y": 26, "anchor": "start", "fit": 340}],
+  "example": {"QTY": "120", "UNIT": "g"}
+}

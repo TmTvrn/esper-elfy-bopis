@@ -1,0 +1,71 @@
+{
+  "brand": "Curlcrop",
+  "slug": "curlcrop",
+  "board": "The snack market",
+  "proposed_use": "Curlcrop · spiral crisps",
+  "status": "practice",
+  "case": "renamed (Forest Gu't -> Curlcrop); emblem rebuilt from the named cue only",
+  "cue_preserved": "Gold spiral seal on deep moss, split by the lid seam so it breaks on opening.",
+  "references": [
+    {
+      "id": "forest-gut/forest-gut-logo.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/forest-gut/forest-gut-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "768a8aad00debf2123ea06bb6515feee0c810b039a3a6a12ecbd54d89aeb5db7",
+      "pixels": "1408×768",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/forest-curlcrop.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Bold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"CURLCROP\", outlined to paths, tracking 0.06 em"
+    }
+  ],
+  "palette": {
+    "moss": "#2f4b2c",
+    "gold": "#c9a24a",
+    "ink": "#2f4b2c"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#d9b866",
+    "moss": "#3d6338"
+  },
+  "mono_colour": "#2f4b2c",
+  "files": {
+    "curlcrop-mark.svg": {
+      "bytes": 29017,
+      "viewBox": "0 0 1024 1024"
+    },
+    "curlcrop-mark-reverse.svg": {
+      "bytes": 29025,
+      "viewBox": "0 0 1024 1024"
+    },
+    "curlcrop-mark-mono.svg": {
+      "bytes": 15639,
+      "viewBox": "0 0 1024 1024"
+    },
+    "curlcrop-emblem.svg": {
+      "bytes": 27031,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "curlcrop-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

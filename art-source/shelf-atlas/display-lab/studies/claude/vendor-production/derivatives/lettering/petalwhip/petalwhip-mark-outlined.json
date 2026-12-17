@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/petalwhip/petalwhip-mark-outlined.svg",
+  "output_size": [
+    559.98,
+    159.85
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "variant": "mark: first 1 line(s), no arc, pill badge"
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Petalwhip"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/petalwhip.json",
+  "spec_sha256": "153fbbca41d05a74c6146f01cf32bd4f7c737c90f5294c913d2471cf5a10adc9",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/petalfast/petalfast-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "4ae6715300e7773f4db2db535e1fd3c251e290aab262cf4f8f354885647882ba",
+      "pixels": [
+        1280,
+        896
+      ]
+    }
+  ],
+  "proposed_use": "Petalwhip",
+  "board": "Sweets and small finds",
+  "prompt": "retail/petalfast-kiosk.txt",
+  "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+}

@@ -1,0 +1,72 @@
+{
+  "brand": "Citralore",
+  "slug": "citralore",
+  "board": "The tasting counter",
+  "proposed_use": "Citralore peel preserve",
+  "status": "practice",
+  "case": "name kept; reference is an early generated mockup, emblem rebuilt from the cue",
+  "cue_preserved": "Long amber curl of peel that meets a turquoise citrus wheel inside a coral boundary.",
+  "references": [
+    {
+      "id": "citralore/citralore-pack.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/citralore/citralore-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "58391464ada7b2b8df81044bd50856ab5b90d18214b7362fffed44ea85692710",
+      "pixels": "1280×896",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/citralore-kiosk.txt",
+  "fonts": [
+    {
+      "name": "Caladea-Bold",
+      "file": "/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf",
+      "license": "SIL OFL 1.1 (Debian fonts-crosextra-caladea)",
+      "use": "wordmark \"CITRALORE\", outlined to paths, tracking 0.07 em"
+    }
+  ],
+  "palette": {
+    "coral": "#f07a62",
+    "turquoise": "#1fa3a0",
+    "cream": "#fbf1dc",
+    "amber": "#e8901c",
+    "ink": "#7a2e1d"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#fbf1dc"
+  },
+  "mono_colour": "#7a2e1d",
+  "files": {
+    "citralore-mark.svg": {
+      "bytes": 8946,
+      "viewBox": "0 0 1024 1024"
+    },
+    "citralore-mark-reverse.svg": {
+      "bytes": 8954,
+      "viewBox": "0 0 1024 1024"
+    },
+    "citralore-mark-mono.svg": {
+      "bytes": 7074,
+      "viewBox": "0 0 1024 1024"
+    },
+    "citralore-emblem.svg": {
+      "bytes": 4704,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "citralore-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

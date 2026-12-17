@@ -1,0 +1,49 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/shelf-ticket-strip-example-live.svg",
+  "output_size": [
+    480,
+    48
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {
+      "NAME": "Curlcrop spiral crisps",
+      "PRICE": "3.99"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 600,
+      "italic": false,
+      "file": "Inter-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "CURLCROP SPIRAL CRISPS  $3.99"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/specs/shelf-ticket-strip.json",
+  "spec_sha256": "f916f32ad1827929f5d6e3dbc2655610b3f4b939f733922c96255de8d5767983",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/floor/game-shelf.js",
+      "commit": "3a24560c935f37217e0152ac8f64e5a17188ac79",
+      "sha256": "557f0c8d35d5da8a6410ab895952e5a1ccd8d57eb56bd81046c4596157b74cc4",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/lab/labels.js",
+      "commit": "437a671ca8efbf299503863ebbef7e5da8155dca",
+      "sha256": "a21b6462d112860523039b63e527ab1f3df5f15544efd2852c8b68a156ee26aa",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Shelf ticket matching the floor label atlas",
+  "board": null,
+  "prompt": null,
+  "notes": "Floor tickets (lab/labels.js): solid rectangle, centred text, weight 600 system-ui, size = 0.72 x height, shrunk to 92 % of the width. game-shelf.js rail strip: ivory #fff1cb on ink #211934, name and price separated by two spaces, prices as $0.00. Inter SemiBold stands in for system-ui."
+}

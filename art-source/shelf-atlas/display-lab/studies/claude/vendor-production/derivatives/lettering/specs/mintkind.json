@@ -1,0 +1,29 @@
+{
+  "name": "mintkind",
+  "source": {
+    "board": "Sweets and small finds",
+    "order": 8,
+    "reference": "mintkind/mintkind-pack.png",
+    "prompt": "retail/mintkind-kiosk.txt",
+    "proposed_use": "Mintkind",
+    "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#ffffff",
+    "stroke": "#1f9a6a",
+    "stroke_width": 6
+  },
+  "lines": [
+    {
+      "text": "Mintkind",
+      "font": "Inter Display",
+      "weight": 700,
+      "size": 104,
+      "tracking": 0.02,
+      "case": "as-is",
+      "fill": "#1f9a6a",
+      "round": 6
+    }
+  ]
+}

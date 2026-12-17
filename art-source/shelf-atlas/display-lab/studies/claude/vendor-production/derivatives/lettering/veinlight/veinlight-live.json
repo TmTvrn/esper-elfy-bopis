@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/veinlight/veinlight-live.svg",
+  "output_size": [
+    714.72,
+    214.71
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "VEINLIGHT"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/veinlight.json",
+  "spec_sha256": "73424a00a30bbb31a9b4ca0b991a873fc39011fb78f97d641110b47db8a9a327",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sweet-mycelia/sweet-mycelia-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "880fce64892b979ad10256e9cb1bb75107cd302b20b8a78dcdeef1daa8e30612",
+      "pixels": [
+        1280,
+        896
+      ]
+    }
+  ],
+  "proposed_use": "Veinlight",
+  "board": "Sweets and small finds",
+  "prompt": "retail/sweet-mycelia-kiosk.txt",
+  "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+}

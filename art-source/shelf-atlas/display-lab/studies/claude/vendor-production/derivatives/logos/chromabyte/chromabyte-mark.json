@@ -1,0 +1,73 @@
+{
+  "brand": "Chromabyte",
+  "slug": "chromabyte",
+  "board": "The tasting counter",
+  "proposed_use": "Chromabyte · tricolor crisps",
+  "status": "practice",
+  "case": "name kept with Steven's spelling (Chromabite -> Chromabyte); emblem rebuilt per the prompt",
+  "cue_preserved": "Ruby, green and gold irregular bubbled discs in a midnight round window with stepped bites on its right edge; square pixel knocked out of the B.",
+  "references": [
+    {
+      "id": "chromabyte/chromabyte-pack.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chromabyte/chromabyte-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "c58dda56635f59f64af75629d078bec946182bf878bf3caa6f36d67815dac622",
+      "pixels": "1024×1024",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/chromabyte-kiosk.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-Black",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"CHROMABYTE\", outlined to paths, tracking 0.03 em"
+    }
+  ],
+  "palette": {
+    "midnight": "#2a1846",
+    "ruby": "#c2185b",
+    "green": "#3e9a46",
+    "gold": "#e3a627",
+    "ink": "#2a1846"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#f6edd9",
+    "midnight": "#3a2460"
+  },
+  "mono_colour": "#2a1846",
+  "files": {
+    "chromabyte-mark.svg": {
+      "bytes": 8299,
+      "viewBox": "0 0 1024 1024"
+    },
+    "chromabyte-mark-reverse.svg": {
+      "bytes": 8307,
+      "viewBox": "0 0 1024 1024"
+    },
+    "chromabyte-mark-mono.svg": {
+      "bytes": 5588,
+      "viewBox": "0 0 1024 1024"
+    },
+    "chromabyte-emblem.svg": {
+      "bytes": 5770,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "chromabyte-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

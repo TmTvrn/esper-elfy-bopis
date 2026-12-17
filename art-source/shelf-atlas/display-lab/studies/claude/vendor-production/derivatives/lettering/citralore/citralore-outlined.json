@@ -1,0 +1,43 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/citralore/citralore-outlined.svg",
+  "output_size": [
+    695.14,
+    177.54
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": true,
+      "file": "Caladea-BoldItalic.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Citralore"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/specs/citralore.json",
+  "spec_sha256": "5d827fbcb6f57c84743ce10f9c75184c0d11ee050121e3f5006730fdcfe657d1",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/citralore/citralore-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "58391464ada7b2b8df81044bd50856ab5b90d18214b7362fffed44ea85692710",
+      "pixels": [
+        1280,
+        896
+      ]
+    }
+  ],
+  "proposed_use": "Citralore",
+  "board": "The tasting counter",
+  "prompt": "retail/citralore-kiosk.txt",
+  "notes": "Proposed use gives the name only and the prompt says to letter only the name, so there is no product line. Add one in lines[] once Steven approves a descriptor."
+}

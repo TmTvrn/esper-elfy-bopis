@@ -1,0 +1,44 @@
+{
+  "name": "curlcrop",
+  "source": {
+    "board": "The snack market",
+    "order": 3,
+    "reference": "forest-gut/forest-gut-logo.png",
+    "prompt": "retail/forest-curlcrop.txt",
+    "proposed_use": "Curlcrop · spiral crisps"
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#2e4a2b",
+    "stroke": "#e7b84f",
+    "stroke_width": 5
+  },
+  "lines": [
+    {
+      "text": "Curlcrop",
+      "shadow": {
+        "type": "inner",
+        "dx": -3,
+        "dy": -4,
+        "color": "#9c7425"
+      },
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 116,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#e7b84f",
+      "round": 0
+    },
+    {
+      "text": "Spiral crisps",
+      "font": "Inter",
+      "weight": 600,
+      "size": 42,
+      "tracking": 0.12,
+      "case": "as-is",
+      "fill": "#f2e3b8",
+      "round": 0
+    }
+  ]
+}

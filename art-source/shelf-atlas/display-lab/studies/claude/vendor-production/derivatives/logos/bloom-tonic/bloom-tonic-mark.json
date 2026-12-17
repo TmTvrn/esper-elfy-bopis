@@ -1,0 +1,73 @@
+{
+  "brand": "Bloom Tonic",
+  "slug": "bloom-tonic",
+  "board": "The tasting counter",
+  "proposed_use": "Bloom Tonic blossom soda",
+  "status": "practice",
+  "case": "name kept; reference is an early generated mockup, emblem rebuilt from the cue",
+  "cue_preserved": "Three-loop pink flower on dark teal with floating petal curls; silver cap note.",
+  "references": [
+    {
+      "id": "bloom-tonic/bloom-tonic-pack.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloom-tonic/bloom-tonic-pack.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "201261f65add40663cee82f813e192d9c16eab2314250c7ccc5077c31b8715f7",
+      "pixels": "1024×1024",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bloom-tonic-kiosk.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-SemiBold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"BLOOM TONIC\", outlined to paths, tracking 0.06 em"
+    }
+  ],
+  "palette": {
+    "teal": "#0f4c4e",
+    "pink": "#e66a9a",
+    "blush": "#f6b8cf",
+    "silver": "#d8dde0",
+    "ink": "#0f4c4e"
+  },
+  "palette_reverse_overrides": {
+    "ink": "#f6d6e2",
+    "teal": "#16676a"
+  },
+  "mono_colour": "#0f4c4e",
+  "files": {
+    "bloom-tonic-mark.svg": {
+      "bytes": 9812,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bloom-tonic-mark-reverse.svg": {
+      "bytes": 9820,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bloom-tonic-mark-mono.svg": {
+      "bytes": 6243,
+      "viewBox": "0 0 1024 1024"
+    },
+    "bloom-tonic-emblem.svg": {
+      "bytes": 7078,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "bloom-tonic-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}

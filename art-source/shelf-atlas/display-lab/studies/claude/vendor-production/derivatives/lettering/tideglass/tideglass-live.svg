@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 686.59 229.62" width="686.59" height="229.62">
+<!-- tideglass · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "tideglass", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 400, "italic": false, "file": "Inter-Regular.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 300, "italic": false, "file": "InterDisplay-Light.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="tideglass-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="300" letter-spacing="22.88" x="343.3" y="116.06" text-anchor="middle" xml:space="preserve">Tideglass</text>
+<text id="tideglass-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="36" font-weight="400" letter-spacing="11.52" x="343.3" y="176.74" text-anchor="middle" xml:space="preserve">Sparkling water</text>
+</defs>
+<rect id="badge" x="4" y="4" width="678.59" height="221.62" rx="110.81" fill="#a8e6e2"/>
+<g id="tideglass-line-1-layers"><use xlink:href="#tideglass-line-1" fill="#14203f"/></g>
+<g id="tideglass-line-2-layers"><use xlink:href="#tideglass-line-2" fill="#14203f"/></g>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "tideglass",
+  "source": {
+    "board": "The snack market",
+    "order": 4,
+    "reference": "flowstate/flowstate-logo.png",
+    "prompt": "retail/flowstate-tideglass.txt",
+    "proposed_use": "Tideglass · sparkling water"
+  },
+  "badge": {
+    "shape": "pill",
+    "fill": "#a8e6e2"
+  },
+  "lines": [
+    {
+      "text": "Tideglass",
+      "font": "Inter Display",
+      "weight": 300,
+      "size": 104,
+      "tracking": 0.22,
+      "case": "as-is",
+      "fill": "#14203f"
+    },
+    {
+      "text": "Sparkling water",
+      "font": "Inter",
+      "weight": 400,
+      "size": 36,
+      "tracking": 0.32,
+      "case": "as-is",
+      "fill": "#14203f",
+      "round": 0
+    }
+  ]
+}

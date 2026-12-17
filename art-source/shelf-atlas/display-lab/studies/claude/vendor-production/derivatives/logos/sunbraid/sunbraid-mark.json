@@ -1,0 +1,73 @@
+{
+  "brand": "Sunbraid",
+  "slug": "sunbraid",
+  "board": "The snack market",
+  "proposed_use": "Sunbraid · toasted twists",
+  "status": "practice",
+  "case": "renamed (Solthread -> Sunbraid); emblem rebuilt from the named cue only",
+  "cue_preserved": "Half sun with radiating threads; the horizon is a thick braid with shadows between the strands.",
+  "references": [
+    {
+      "id": "solthread/solthread-logo.png",
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solthread/solthread-logo.png",
+      "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+      "sha256": "6120621a23e3b03b1b54f272482b475d712e37c9e41784ee7936ff2d4fc4d613",
+      "pixels": "1024×1024",
+      "used_for": "visual cue only"
+    }
+  ],
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solthread-sunbraid.txt",
+  "fonts": [
+    {
+      "name": "InterDisplay-ExtraBold",
+      "file": "/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf",
+      "license": "SIL OFL 1.1 (Debian fonts-inter)",
+      "use": "wordmark \"SUNBRAID\", outlined to paths, tracking 0.1 em"
+    }
+  ],
+  "palette": {
+    "orange": "#e07a3f",
+    "rust": "#a9482b",
+    "braid": "#7a3219",
+    "ink": "#5e2716"
+  },
+  "palette_reverse_overrides": {
+    "braid": "#eaa070",
+    "rust": "#d86a43",
+    "ink": "#f6e7d2"
+  },
+  "mono_colour": "#5e2716",
+  "files": {
+    "sunbraid-mark.svg": {
+      "bytes": 10577,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunbraid-mark-reverse.svg": {
+      "bytes": 10585,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunbraid-mark-mono.svg": {
+      "bytes": 10401,
+      "viewBox": "0 0 1024 1024"
+    },
+    "sunbraid-emblem.svg": {
+      "bytes": 8323,
+      "viewBox": "0 0 1024 1024"
+    }
+  },
+  "preview": {
+    "file": "sunbraid-mark.png",
+    "pixels": [
+      1024,
+      1024
+    ]
+  },
+  "tool": {
+    "script": "derivatives/logos/build_marks.py",
+    "geometry": "skia-pathops booleans",
+    "type": "fontTools outlines",
+    "render": "resvg-py"
+  },
+  "base_commit": "a796f4538e499781db079672d51598add6e3e4fa",
+  "notes": "Original geometry drawn from the named cue; no source pixels traced. Proposal until Steven selects."
+}
