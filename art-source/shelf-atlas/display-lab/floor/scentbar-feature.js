@@ -20,6 +20,6 @@ export const scentBank={x,y,z,yaw,front:.945,reach:2.24,
 const {u,h}=demos[1],distance=2.536
 const [a,b,d]=counter(u,0,distance)
 const stop={name:'Dress Circle • Fragrance bar',x:a,y:b,z:d,yaw,pitch:Math.atan2(h-1.65,distance-scentBank.front)}
-const view={from:counter(.02,1.446,2.104),to:counter(0,1.619,.873)}
+const view={from:counter(0,1.65,2.187),to:counter(0,1.891,.898)}
 export default {stop,view,
   brief:'Press E at a gold ticket to join the wave, turn the mist valve or pull the heart. Take a gift from the dark ticket beside each sample.'}

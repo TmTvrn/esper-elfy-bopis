@@ -1,7 +1,7 @@
 // Run after merging a product-face delivery. Compare actual LFS bytes to
 // the approved illustration, then give the gallery a verified lookup by ID.
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {existsSync,readFileSync,writeFileSync,readdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve,dirname,relative} from 'node:path'
 import assert from 'node:assert/strict'
@@ -19,7 +19,21 @@ function check(relativeFile,id,primary){
   const record=JSON.parse(readFileSync(file.replace(/\.[^.]+$/,'.json'),'utf8'))
   const bytes=readFileSync(file)
   assert(!bytes.subarray(0,40).toString().includes('git-lfs.github.com'), 'Pull LFS for '+relativeFile)
-  assert.equal(record.job_id,id,relativeFile)
+  if(/\/mark-small(?:-live\.svg|-outlined\.svg|\.png)$/.test(relativeFile)){
+    // The live and outlined variants inherit the job from the signed
+    // raster record. Verify both references instead of trusting a folder.
+    const folder=id.replace('/','__')+'/'
+    const stamp=JSON.parse(readFileSync(path(folder+'mark-small.json'),'utf8'))
+    assert.equal(stamp.job_id,id,relativeFile)
+    if(!relativeFile.endsWith('.png'))assert(stamp.svg.includes(base+relativeFile))
+    assert.equal(record.spec,base+folder+'mark-small-spec.json',relativeFile)
+    assert.equal(record.spec_sha256,digest(readFileSync(resolve(root,record.spec))),relativeFile)
+    if(record.sources){
+      assert.deepEqual(record.sources.map(s=>s.path).sort(),['face.png','mark.png'].map(f=>base+folder+f))
+      for(const s of record.sources)assert.equal(s.sha256,digest(readFileSync(resolve(root,s.path))),s.path)
+    }
+    if(relativeFile.endsWith('.png')||record.job_id!=null)assert.equal(record.job_id,id,relativeFile)
+  }else assert.equal(record.job_id,id,relativeFile)
   // Header, pollinator and textile emblem share the same basename
   // for vector and raster. One metadata file identifies the pair.
   const same=record.output===base+relativeFile
@@ -63,31 +77,52 @@ for(const row of readFileSync(maskFile,'utf8').split(/\r?\n/)){
   const [id,file,result,note]=row.split('\t')
   if(result==='fixed'&&file==='mark.png')masks.set(id,note)
 }
-for(const file of readdirSync(path('_status')).filter(f=>f.endsWith('.tsv')).sort()){
-  if(!/^W(?:[1-9]|1[0-2])\.tsv$/.test(file))continue
-  const lines=readFileSync(path('_status/'+file),'utf8').trimEnd().split(/\r?\n/).slice(1)
-  for(const line of lines){
-    const [id,status,,,...note]=line.split('\t')
-    if(status==='skipped'){skipped.push(id);continue}
-    assert(jobs.has(queueId(id)),'Unrecognized job '+id)
-    assert(status==='ready'||status==='partial','Check delivery '+id)
-    assert(!byId.has(queueId(id)),'Duplicate job '+id)
-    const dir=id.replace('/','__')+'/'
-    const face=JSON.parse(readFileSync(path(dir+'proof.json'),'utf8'))
-    const master=face.master_path??face.master
-    assert(jobs.get(queueId(id)).masters.some(m=>m.image===master),'Wrong master '+id)
-    if(!verified.has(master))verified.set(master,digest(readFileSync(resolve(root,master))))
-    const files=readdirSync(path(dir)).filter(f=>/\.(png|jpg|svg)$/.test(f)).sort()
-    assert(files.includes('proof.jpg')&&files.some(f=>f.endsWith('.png')),dir)
-    if(!files.includes('face.png'))assert(files.some(f=>/^(pin|hoop|textile-emblem)\.png$/.test(f)),dir)
-    for(const file of files)check(dir+file,id,/^(face|proof|mark)\./.test(file))
-    const fixed=masks.has(id)
-    const primary=files.includes('face.png')?'face.png':files.find(f=>f.endsWith('.png'))
-    const image=readFileSync(path(dir+primary))
-    const pixels=image.readUInt32BE(16)+'×'+image.readUInt32BE(20)
-    byId.set(queueId(id),{id:queueId(id),folder:dir.slice(0,-1),status:fixed?'ready':status,master,size:pixels,files,
-      note:fixed?masks.get(id):note.join(' ').trim()})
+function* deliveries(){
+  const reported=new Set()
+  for(const file of readdirSync(path('_status')).sort()){
+    if(!/^(?:W(?:[1-9]|1[0-2])|N7-[A-Z])\.tsv$/.test(file))continue
+    const lines=readFileSync(path('_status/'+file),'utf8').trimEnd().split(/\r?\n/).slice(1)
+    for(const line of lines){
+      reported.add(line.split('\t')[0])
+      yield line
+    }
   }
+  // Individual market print workers may ship a finished proof before
+  // the department table. Restrict this path to the N7 job and worker.
+  for(const task of jobs.values()){
+    if(task.owner!=='N7'||reported.has(task.id))continue
+    const file=path(task.id.replace('/','__')+'/proof.json')
+    if(!existsSync(file))continue
+    const proof=JSON.parse(readFileSync(file,'utf8'))
+    assert.equal(proof.job_id,task.id)
+    assert.match(proof.worker,/^N7-[A-Z]$/)
+    yield [task.id,proof.status,'','',proof.worker+' · '+task.title].join('\t')
+  }
+}
+for(const line of deliveries()){
+  const [id,status,,,...note]=line.split('\t')
+  if(status==='skipped'){skipped.push(id);continue}
+  assert(jobs.has(queueId(id)),'Unrecognized job '+id)
+  assert(status==='ready'||status==='partial','Check delivery '+id)
+  assert(!byId.has(queueId(id)),'Duplicate job '+id)
+  const dir=id.replace('/','__')+'/'
+  const face=JSON.parse(readFileSync(path(dir+'proof.json'),'utf8'))
+  const master=face.master_path??face.master
+  assert(jobs.get(queueId(id)).masters.some(m=>m.image===master),'Wrong master '+id)
+  if(!verified.has(master))verified.set(master,digest(readFileSync(resolve(root,master))))
+  const files=readdirSync(path(dir)).filter(f=>/\.(png|jpg|svg)$/.test(f)).sort()
+  assert(files.includes('proof.jpg')&&files.some(f=>f.endsWith('.png')),dir)
+  if(!files.includes('face.png'))assert(files.some(f=>/^(pin|hoop|textile-emblem)\.png$/.test(f)),dir)
+  for(const file of files)check(dir+file,id,/^(face|proof|mark)\./.test(file))
+  const fixed=masks.has(id)
+  const primary=files.includes('face.png')?'face.png':files.find(f=>f.endsWith('.png'))
+  const image=readFileSync(path(dir+primary))
+  const pixels=image.readUInt32BE(16)+'×'+image.readUInt32BE(20)
+  const layer=JSON.parse(readFileSync(path(dir+primary.replace('.png','.json')),'utf8'))
+  const hold=layer.runtime==='hold'
+  const detail=hold?'Runtime hold on '+primary+'. '+layer.runtime_note:fixed?masks.get(id):note.join(' ').trim()
+  byId.set(queueId(id),{id:queueId(id),folder:dir.slice(0,-1),status:hold?'partial':fixed?'ready':status,
+    master,size:pixels,files,note:detail})
 }
 const rows=[...byId.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'))
 const tsv='job\tfolder\tstatus\tsize\tfiles\tnote\n'+rows.map(r=>[r.id,r.folder,r.status,r.size,r.files.join(','),r.note].join('\t')).join('\n')+'\n'

@@ -12,7 +12,7 @@ import {cartEye} from '../floor/shot-framing.js'
 
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
-const {Box3,Group,Matrix4,Triangle,Vector3}=await import('three')
+const {Box3,Group,Matrix4,Raycaster,Triangle,Vector3}=await import('three')
 const {default:live}=await import('../floor/scentbar-live.js')
 const {editions}=await import('../floor/scentbar-art.js')
 hooks.deregister()
@@ -57,7 +57,7 @@ test('the bar uses four release prints, one material for bottles and cases, and 
     assert.equal(a.uv.count,a.position.count)
     assert.equal(a.glaze.count,a.position.count)
   })
-  assert(calls<=17&&triangles<25000)
+  assert(calls<=18&&triangles<27000)
 })
 
 test('every price and control is reachable from the guide at both eye heights',()=>{
@@ -79,7 +79,7 @@ test('every price and control is reachable from the guide at both eye heights',(
 })
 
 test('the real compact clears the deck, raised wave guides and overhead signs',async()=>{
-  const {local,stage,tick,controls}=setup()
+  const {get,local,stage,tick,controls}=setup()
   const p=buildFloor().poses.find(v=>v.name==='compact')
   const data=readFileSync(new URL('../scenery/compact.glb',import.meta.url))
   const loader=new GLTFLoader().register(()=>({name:'geometryOnly',loadTexture:async()=>null}))
@@ -108,13 +108,35 @@ test('the real compact clears the deck, raised wave guides and overhead signs',a
       for(const zone of zones)assert(!zone.intersectsTriangle(triangle))
     }
   })
+  // The celestial inlay sits against the pink back, above the brass
+  // frames. No facet pierces the shell to reach the original mirror.
+  const cameo=get('Moon and pendant')
+  stage.updateMatrixWorld(true)
+  const b=new Box3().setFromObject(cameo,true)
+  assert(b.min.y>800&&b.max.y<1560&&b.max.z<1060)
+  const ray=new Raycaster(new Vector3(),new Vector3(0,0,-1))
+  let raised=0
+  for(let y=890;y<1540;y+=83)for(let x=-530;x<540;x+=81){
+    ray.ray.origin.set(x,y,1200)
+    const face=ray.intersectObject(cameo)[0]
+    if(!face)continue
+    const base=ray.intersectObject(scene)[0]
+    assert(base&&base.distance-face.distance<68&&face.distance<base.distance)
+    ray.ray.origin.set(x,y,500)
+    ray.ray.direction.z=1
+    const mirror=ray.intersectObject(scene)[0]
+    assert(mirror&&mirror.point.z+20<face.point.z)
+    ray.ray.direction.z=-1
+    raised++
+  }
+  assert(raised>40)
   for(const c of controls)c.demo()
   const v=new Vector3(),at=new Matrix4()
   for(let j=0;j<=15;j++){
     tick(j/10)
     stage.updateMatrixWorld(true)
     stage.traverseVisible(m=>{
-      if(!m.isMesh)return
+      if(!m.isMesh||m===cameo)return
       for(let n=0;n<(m.count??1);n++){
         if(m.isInstancedMesh){
           m.getMatrixAt(n,at)

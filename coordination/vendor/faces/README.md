@@ -6,12 +6,16 @@ The [queue](../queue/index.html) can show the print proof, markup notes, individ
 
 ## Intake
 
-The first twelve print batches cover **166 products** with **872 files** matched to **168 source images**. There are **156 ready** and **10 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
+The first twelve batches and the first nine food deliveries cover **175 products** with **956 files** matched to **177 source images**. There are **163 ready** and **12 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
 
 - Keep the Loop Hauler emblem and Veyr Scout cutout as details. Neither gives us a whole box. Use Stem & Soil’s lantern and plinth as separate pieces. The other partials are surface samples, signs and architectural details.
 - Preserve the approved blue SipZip character’s colors and alien anatomy. For Odd Orchid, isolate the clothing and leave the human model off the floor. Use the lid and wall art separately on round Hazard Berry and Mondomold tubs.
 - Check the corrected Gunkworks and Mondomold lettering before reducing the package. The Wingman and Blueberry script redraws are approximations. Retain the original script where legible. Replace the old mechanic plate with “Bolt Crew / Fold-out Service Bay.” Skip invented product subtitles for Arc Forge, Zoomkin and Radbug logo jobs.
 - **First physical checks.** Inspect the Gloss Garage guards, Reset latch, Foamline rim and Dirt Angel fins in profile. Test a small print, a full facing and the view from a loaded cart. Crop out Earth flora and background shoppers before using any scenery on an Esper Elfy product.
+
+The runtime holds on the Odd Orchid portrait and Static Bloom cuff design appear as partial sets. Their source art stays available for review. Ten simplified shelf marks include editable type, outlines and a small raster. When the type record names the shared lettering specification instead of a job, the verifier checks its link to the job’s raster, the specification hash and the hashes of the two local images.
+
+Individual prints and folded packaging have separate checks. At f64d2c74 all nine new food proofs passed the print checks. Eight N7 packaging atlases still needed path or hash corrections. [Print desk follow-up](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823833453).
 
 ## Refresh
 

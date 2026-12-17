@@ -5,6 +5,7 @@ import feature,{top,scents,demos,scentBank} from './scentbar-feature.js'
 import {scentPrints} from './scentbar-art.js'
 import {ink,wine,pink,brass,gold,linen,steel,teal,aqua,tassel,gift} from './scentbar-glass.js'
 import {sample} from './scentbar-samples.js'
+import {cameo} from './scentbar-cameo.js'
 
 function counter(press){
   const g=group()
@@ -65,7 +66,7 @@ export default function scentbar({scene,track,bus,shop,cameras,reduced,press=sce
   root.position.set(scentBank.x,scentBank.y+top,scentBank.z)
   root.rotation.y=scentBank.yaw
   root.scale.setScalar(.001)
-  root.add(counter(press))
+  root.add(counter(press),cameo(press))
   const lanes=new Map()
   const controls=scents.map(({id,name,center,capacity},i)=>{
     const shelf=new InstancedMesh(press.mold(gift(i)),press.surface,capacity)
