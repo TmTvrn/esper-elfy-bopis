@@ -1,8 +1,1 @@
-[
-  { "id": "gazestone",  "color": "#73f8be", "yaw":  19, "pitch": 17 },
-  { "id": "quakebelly", "color": "#ff9873", "yaw": -14, "pitch": 13 },
-  { "id": "corona",     "color": "#ffd377", "yaw":  -6, "pitch": 10 },
-  { "id": "sulkstone",  "color": "#c6e674", "yaw":  41, "pitch": 15 },
-  { "id": "bubblepox",  "color": "#74ffe1", "yaw":  26, "pitch": 15 },
-  { "id": "fangvial",   "color": "#ee98ff", "yaw":   3, "pitch": 26 }
-]
+["gazestone", "quakebelly", "corona", "sulkstone", "bubblepox", "fangvial"]

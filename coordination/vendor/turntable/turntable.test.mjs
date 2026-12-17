@@ -47,3 +47,15 @@ test('invalid or unregistered selections fail instead of showing a duplicate ori
   await assert.rejects(collection([{id:'bubblepox',pitch:90}]),/Invalid color or viewing angle/)
   await assert.rejects(collection(['flesh_cabinet']),/No custom cast registered/)
 })
+
+test('the full tray starts with the same picks and shows the main display for repeat guests',async()=>{
+  const {figures,logos}=await collection(undefined,true)
+  assert.deepEqual(figures.slice(0,list.length).map(f=>f.id),selected.figures.map(f=>f.id))
+  const rows=new Map(figures.map(f=>[f.id,f]))
+  for(const [id,mark] of [['garden_sentry','little-wild'],['voltkin','tiny-titans'],
+    ['settee_snarl','otherself'],['ragebark','metal-and-moss']]){
+    assert.equal(rows.get(id).logo,mark)
+    assert.ok(logos[mark].startsWith('data:image/webp;base64,'))
+  }
+  assert.equal(rows.get('lode_bristle').yaw,43)
+})

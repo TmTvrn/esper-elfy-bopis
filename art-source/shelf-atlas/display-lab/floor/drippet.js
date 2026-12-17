@@ -22,6 +22,15 @@ import { mittBolideCast } from './mitt-bolide-cast.js'
 import { nacreCast } from './nacre-cast.js'
 import { twinsproutCast } from './twinsprout-cast.js'
 import { ragebarkCast } from './ragebark-cast.js'
+import { dewdropMinnowCast } from './dewdrop-minnow-cast.js'
+import { kettleSenCast } from './kettle-sen-cast.js'
+import { lodeBristleCast } from './lode-bristle-cast.js'
+import { lustreWaneCast } from './lustre-wane-cast.js'
+import { gardenSentryCast } from './garden-sentry-cast.js'
+import { potbloomCast } from './potbloom-cast.js'
+import { seedsageCast } from './seedsage-cast.js'
+import { mendmossCast } from './mendmoss-cast.js'
+import { countessCarbuncleCast } from './countess-carbuncle-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -248,6 +257,15 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='nacre')return nacreCast()
   if(toy.userData.model==='twinsprout')return twinsproutCast()
   if(toy.userData.model==='ragebark')return ragebarkCast()
+  if(toy.userData.model==='dewdrop_minnow')return dewdropMinnowCast()
+  if(toy.userData.model==='kettle_sen')return kettleSenCast()
+  if(toy.userData.model==='lode_bristle')return lodeBristleCast()
+  if(toy.userData.model==='lustre_wane')return lustreWaneCast()
+  if(toy.userData.model==='garden_sentry')return gardenSentryCast()
+  if(toy.userData.model==='potbloom')return potbloomCast()
+  if(toy.userData.model==='seedsage')return seedsageCast()
+  if(toy.userData.model==='mendmoss')return mendmossCast()
+  if(toy.userData.model==='countess_carbuncle')return countessCarbuncleCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

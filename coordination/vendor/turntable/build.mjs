@@ -19,6 +19,7 @@ hooks.deregister()
 
 const read=file=>readFileSync(file,'utf8')
 const defaults=()=>JSON.parse(read(new URL('selection.json',here)))
+const poses=JSON.parse(read(new URL('poses.json',here)))
 const asset=(path,mime)=>{
   const bytes=readFileSync(new URL(path,lab))
   const valid=mime==='jpeg'?bytes.readUInt16BE()===0xffd8:bytes.toString('ascii',8,12)==='WEBP'
@@ -52,17 +53,19 @@ function packMesh(geometry){
 export async function collection(rows=defaults(),all=false){
   const roster=casting()
   const selection=new Map()
-  for(const row of rows){
-    const {id,yaw=16,pitch=13,color='#b0adff'}=typeof row==='string'?{id:row}:row
+  function add(row){
+    const item=typeof row==='string'?{id:row}:row
+    const {id,yaw=16,pitch=13,color='#b0adff'}={...poses[item.id],...item}
     if(!/^[a-z0-9_-]+$/.test(id)||!roster.some(r=>r.id===id))throw Error('Unknown Gallery ID '+id)
     if(selection.has(id))throw Error('Repeated Gallery ID '+id)
     if(!/^#[0-9a-f]{6}$/i.test(color)||!Number.isFinite(yaw)||!Number.isFinite(pitch)||pitch<0||pitch>80)
       throw Error('Invalid color or viewing angle for '+id)
     selection.set(id,{id,yaw,pitch,color})
   }
+  rows.forEach(add)
   // Additional registered models come after the curated first tray.
   if(all)for(const {id} of roster){
-    if(!selection.has(id)&&castGeometry({userData:{model:id}}))selection.set(id,{id,yaw:16,pitch:13,color:'#b0adff'})
+    if(!selection.has(id)&&castGeometry({userData:{model:id}}))add(id)
   }
   if(!selection.size)throw Error('Select at least one figure')
   const loader=new GLTFLoader(),logos={}
@@ -78,8 +81,11 @@ export async function collection(rows=defaults(),all=false){
       const original=castGeometry(toy,true),recast=castGeometry(toy)
       if(original===recast)throw Error('No custom cast registered for '+id)
       const {name,source,sites,reason}=roster.find(r=>r.id===id)
-      const brand=sites[0]?.name.split(' • ')[0]??'Save Sparky'
-      const logo=brand.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+      // Prefer the most stocked display over a single guest appearance.
+      const home=sites.toSorted((a,b)=>b.count-a.count)[0]
+      const brand=home?.name.split(/ [•·] /)[0]??'Save Sparky'
+      const logo=brand==='Otherself Manor'?'otherself':
+        brand.toLowerCase().replaceAll('&','and').replace(/[^a-z0-9]+/g,'-')
       const file='prints/logos/'+logo+'.webp'
       if(existsSync(new URL(file,lab)))logos[logo]??=asset(file,'webp')
       Object.assign(row,{name,source,brand,logo,reason,

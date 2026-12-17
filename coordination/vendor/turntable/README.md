@@ -16,7 +16,7 @@ Open the resulting HTML file in a browser with WebGL 2. Keep it private. The out
 
 ## Select a tray
 
-[selection.json](selection.json) lists the six initial figures in display order. Supply a different JSON file in place of `--all` for a custom set. Each entry can be a model ID or an object with `id`, a light `color` in hex, and initial `yaw` and `pitch` in degrees. A positive yaw turns the figure towards the viewer’s right. Pitch runs from 0 to 80 degrees. The starting poses approximate the Gallery poses.
+[selection.json](selection.json) lists the six initial figures in display order. Supply a different JSON file in place of `--all` for a custom set. Each entry can be a model ID or an object with `id`, a light `color` in hex, and initial `yaw` and `pitch` in degrees. A positive yaw turns the figure towards the viewer’s right. Pitch runs from 0 to 80 degrees. The [starting views](poses.json) approximate the Gallery poses. A custom entry can override them. Models without an entry start at 16 degrees of yaw and 13 degrees of pitch. For repeat appearances, the logo comes from the display with the largest number of copies.
 
 ```json
 ["bubblepox", {"id":"corona","color":"#ffd377","yaw":-6,"pitch":10}]
