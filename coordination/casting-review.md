@@ -1,0 +1,13 @@
+## Five repeats worth reviewing beyond Cabinet 13
+
+At `7cace75`, 80 model IDs appear at more than one stop. These counts come from `node tools/casting.mjs --json` in the archived display lab. Gallery numbers refer to `casting/roster.tsv`. Source paths below start in `floor/`. The changes are proposals based on the display code.
+
+1. **Rollergeist and Busling — break up the repeated race.** Keep Pit Lane (`motor`, three of each) as home and Photo finish (`front25`, one each) as the two-car race. At Ladder Track (`island-claw`, one each), keep Busling on its custom carriage and replace Rollergeist on the deck with a spare axle assembly. At Skyline circuit (`front3`, one Rollergeist), put a small unbranded race car under the traffic lights so the race set still shows a vehicle. The pink speaker hubs (#41) and bus window eyes (#328) make the pair easy to recognize. See `motor-wall.js:74–76`, `station-windows.js:37–38`, `islands.js:213–244`, `play-fronts.js:45`.
+
+2. **Patchgrowl — separate the sewing demonstration from finished stock.** Keep the big basket sample and two smaller figures at `patchwork` (three total). At `studio` (four), keep the two small kit samples and replace the two elevated figures with oversized button-and-zipper swatches. The swatches echo the button eye and zippered grin (#48) and give each side of the rack a visible sewing cue. See `sky-walls.js:142–202`, `plush.js:282–355`.
+
+3. **Crinkleton — keep the prize inside Catch Me.** Keep `island-clawbox` (four) and `prize-acts` (three) together as the two views of the prize case. The silver foil and bright antenna tips (#107) belong among the prizes. At Fold City (`front14`, one), retain Papier in the left clock tower and put a folded paper pendulum in the right. See `islands.js:452–490`, `maker-fronts.js:137–141`.
+
+4. **Tidebauble — trim the least legible cameo.** Keep the Bubbleform assortment (`tide`, six), bubble harp (`front31`, one) and tide experiment (`front21`, one). The sea-glass shell and bottle snout (#137) link water to bubbles. Replace the smallest appearance at Charm pets (`front11`, one, size 0.331) with a pixel fish on the device screen. See `bubbles-retail.js:56–71`, `station-windows.js:171`, `original-fronts.js:32`, `electro-fronts.js:143–148`.
+
+5. **Globbo Prime — keep all three uses.** Tiny Titans (`titans`, ten) establishes the purple, yellow-spiked champion (#56). Game Night (`games`, one) turns the champion into a pawn opposite Springjeer. Snap Caps (`caps`, one) shows a miniature capsule prize. Keeping the same colors and silhouette lets shoppers recognize the champion in two different kinds of play. See `titans-wall.js:7,53–54`, `tabletop.js:64`, `capsule-end.js:68`.
