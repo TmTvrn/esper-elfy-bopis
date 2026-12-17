@@ -14,8 +14,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
-    "made": "2026-12-17T22:55:58Z",
+    "repo_head": "0497b00bb7ad03894bea7ab3b684240a4c3311c7",
+    "made": "2026-12-17T23:53:27Z",
     "params": {
       "kind": "logo",
       "sizes": [

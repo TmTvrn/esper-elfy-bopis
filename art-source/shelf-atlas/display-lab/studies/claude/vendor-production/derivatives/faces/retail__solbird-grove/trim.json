@@ -1,0 +1,44 @@
+{
+ "job_id": "retail/solbird-grove",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "ba49972121bb3ba5d55bec61057d73052b4948ba0d2cdcd8ca3c557c9a522048",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/trim.png",
+ "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/trim.svg",
+ "output_size": [
+  1440,
+  1152
+ ],
+ "px_per_mm": 12,
+ "size_mm": [
+  120.0,
+  96.0
+ ],
+ "kind": "production trim (vector)",
+ "cords": 6,
+ "grouping": "1+2+3",
+ "colours": {
+  "knit": "#8a3a22",
+  "cord": "#efe0c2",
+  "cord_shadow": "#c9b48f"
+ },
+ "direction": "Astra, issue #1 2026-12-17 23:49: For the Solweft production trim use six cords, grouped 1+2+3, preserve the master.",
+ "note": "The master (seven tassels at the hem) is preserved unchanged; this is the production drawing for the trim.",
+ "status": "ready",
+ "worker": "claude",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/solweft/trim.py",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/solweft/trim.py",
+ "fan_angles_deg": [
+  2.0,
+  26.0,
+  30.2,
+  54.2,
+  58.4,
+  62.6
+ ]
+}

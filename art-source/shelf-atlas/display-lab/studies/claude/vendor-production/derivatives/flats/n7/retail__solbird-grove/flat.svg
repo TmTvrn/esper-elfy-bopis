@@ -6,6 +6,7 @@
   <rect x="-3.00" y="-3.00" width="66.00" height="36.00" fill="#8a3a22"/>
   <rect x="65.00" y="-3.00" width="66.00" height="36.00" fill="#8a3a22"/>
   <image id="face" x="0.00" y="4.61" width="60.00" height="20.78" preserveAspectRatio="none" href="../../../faces/retail__solbird-grove/face-2.png"/>
+  <image id="trim" x="3.00" y="26.00" width="54.00" height="3.20" preserveAspectRatio="none" href="../../../faces/retail__solbird-grove/trim-strip.svg"/>
   <image id="type" x="80.84" y="3.00" width="38.31" height="10.80" href="../../../faces/retail__solbird-grove/type-outlined.svg"/>
   <text id="copy" x="100.00" y="15.56" font-family="Inter, sans-serif" font-size="2.96" fill="#f0e2c8" text-anchor="middle"><tspan x="100.00" dy="0.00">Fired clay knit with six</tspan><tspan x="100.00" dy="3.71">cream cords. Fold over a</tspan><tspan x="100.00" dy="3.71">rail, or spread wide.</tspan></text>
   <text id="size" x="100.00" y="27.20" font-family="Inter, sans-serif" font-size="1.78" fill="#f0e2c8" text-anchor="middle">Provisional size: tag 60 x 30 mm (game mm)</text>
