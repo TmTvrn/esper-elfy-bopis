@@ -1,0 +1,793 @@
+{
+  "asset": "neon_box",
+  "model": "neon_box",
+  "gallery_id": 6,
+  "collection": "Bit Parade",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "neon_box",
+  "expected_assemblies": 1,
+  "triangles": 3198,
+  "raw_gltf_vertices": 4365,
+  "welded_1e5_vertices": 1703,
+  "welded_1e5_connected_shells": 52,
+  "materials": 1,
+  "material_names": [
+    "M_NeonBox"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "neon_box",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.484149,
+    -0.170767,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.484149,
+    0.170767,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.968298,
+    0.341534,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1703,
+    "welded_shells": 52,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.763745,
+    "min_dot_corner": 0.455733,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2043824,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/neon_box/neon_box.glb",
+      "  3198 triangles, 4365 positions, 4365 normals, 4365 UV0",
+      "  Mesh-local XYZ [-0.484149, 0, -0.170767] to [0.484149, 1, 0.170767], size [0.968298, 1, 0.341534]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 3914,
+    "new_triangles": 3198,
+    "triangle_reduction_pct": 18.29,
+    "original_dims_blender_xyz": [
+      0.9605,
+      0.3541,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.968298,
+      0.341534,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "rail_f_top",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010619,
+      "rect": [
+        0.015,
+        0.327,
+        0.1066,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_f_bot",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010619,
+      "rect": [
+        0.1126,
+        0.327,
+        0.2042,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_f_l",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005858,
+      "rect": [
+        0.2102,
+        0.327,
+        0.3018,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_f_r",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005858,
+      "rect": [
+        0.3078,
+        0.327,
+        0.3994,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_b_top",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010619,
+      "rect": [
+        0.4054,
+        0.327,
+        0.497,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_b_bot",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0010619,
+      "rect": [
+        0.503,
+        0.327,
+        0.5946,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_b_l",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005858,
+      "rect": [
+        0.6006,
+        0.327,
+        0.6922,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_b_r",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005858,
+      "rect": [
+        0.6982,
+        0.327,
+        0.7898,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_d_tl",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000252,
+      "rect": [
+        0.7958,
+        0.327,
+        0.8874,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_d_tr",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000252,
+      "rect": [
+        0.8934,
+        0.327,
+        0.985,
+        0.425
+      ]
+    },
+    {
+      "name": "rail_d_bl",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000252,
+      "rect": [
+        0.015,
+        0.223,
+        0.1066,
+        0.321
+      ]
+    },
+    {
+      "name": "rail_d_br",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000252,
+      "rect": [
+        0.1126,
+        0.223,
+        0.2042,
+        0.321
+      ]
+    },
+    {
+      "name": "chassis_floor",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0037761,
+      "rect": [
+        0.2102,
+        0.223,
+        0.3018,
+        0.321
+      ]
+    },
+    {
+      "name": "faceplate",
+      "role": "faceplate",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0055357,
+      "rect": [
+        0.012,
+        0.56,
+        0.485,
+        0.988
+      ]
+    },
+    {
+      "name": "backplate",
+      "role": "backplate",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0051702,
+      "rect": [
+        0.5,
+        0.65,
+        0.82,
+        0.988
+      ]
+    },
+    {
+      "name": "bolt_tl",
+      "role": "steel_clamp",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.16e-05,
+      "rect": [
+        0.3078,
+        0.223,
+        0.3994,
+        0.321
+      ]
+    },
+    {
+      "name": "bolt_tr",
+      "role": "steel_clamp",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.16e-05,
+      "rect": [
+        0.4054,
+        0.223,
+        0.497,
+        0.321
+      ]
+    },
+    {
+      "name": "bolt_bl",
+      "role": "steel_clamp",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.16e-05,
+      "rect": [
+        0.503,
+        0.223,
+        0.5946,
+        0.321
+      ]
+    },
+    {
+      "name": "bolt_br",
+      "role": "steel_clamp",
+      "verts": 26,
+      "tris": 48,
+      "vol": 1.16e-05,
+      "rect": [
+        0.6006,
+        0.223,
+        0.6922,
+        0.321
+      ]
+    },
+    {
+      "name": "junction_box",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000663,
+      "rect": [
+        0.6982,
+        0.223,
+        0.7898,
+        0.321
+      ]
+    },
+    {
+      "name": "eye_cyan",
+      "role": "neon_cyan",
+      "verts": 200,
+      "tris": 396,
+      "vol": 0.0005091,
+      "rect": [
+        0.835,
+        0.86,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "eye_teal",
+      "role": "neon_teal",
+      "verts": 176,
+      "tris": 348,
+      "vol": 0.0002568,
+      "rect": [
+        0.835,
+        0.72,
+        0.988,
+        0.848
+      ]
+    },
+    {
+      "name": "mouth_pink",
+      "role": "neon_pink",
+      "verts": 152,
+      "tris": 300,
+      "vol": 0.0002112,
+      "rect": [
+        0.835,
+        0.58,
+        0.988,
+        0.708
+      ]
+    },
+    {
+      "name": "brk_el_l",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.6e-05,
+      "rect": [
+        0.7958,
+        0.223,
+        0.8874,
+        0.321
+      ]
+    },
+    {
+      "name": "brk_el_r",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.6e-05,
+      "rect": [
+        0.8934,
+        0.223,
+        0.985,
+        0.321
+      ]
+    },
+    {
+      "name": "brk_er_b",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.87e-05,
+      "rect": [
+        0.015,
+        0.119,
+        0.1066,
+        0.217
+      ]
+    },
+    {
+      "name": "brk_m_l",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000134,
+      "rect": [
+        0.1126,
+        0.119,
+        0.2042,
+        0.217
+      ]
+    },
+    {
+      "name": "brk_m_r",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000134,
+      "rect": [
+        0.2102,
+        0.119,
+        0.3018,
+        0.217
+      ]
+    },
+    {
+      "name": "ant_sock_l",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 9.68e-05,
+      "rect": [
+        0.3078,
+        0.119,
+        0.3994,
+        0.217
+      ]
+    },
+    {
+      "name": "ant_sock_r",
+      "role": "gunmetal",
+      "verts": 8,
+      "tris": 12,
+      "vol": 9.68e-05,
+      "rect": [
+        0.4054,
+        0.119,
+        0.497,
+        0.217
+      ]
+    },
+    {
+      "name": "ant_l",
+      "role": "neon_yellow",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0003929,
+      "rect": [
+        0.5,
+        0.555,
+        0.66,
+        0.638
+      ]
+    },
+    {
+      "name": "ant_clamp_l",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 5.34e-05,
+      "rect": [
+        0.503,
+        0.119,
+        0.5946,
+        0.217
+      ]
+    },
+    {
+      "name": "ant_r",
+      "role": "neon_yellow",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0004064,
+      "rect": [
+        0.67,
+        0.555,
+        0.825,
+        0.638
+      ]
+    },
+    {
+      "name": "ant_clamp_r",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4e-05,
+      "rect": [
+        0.6006,
+        0.119,
+        0.6922,
+        0.217
+      ]
+    },
+    {
+      "name": "wire_top_blk",
+      "role": "wire_black",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0001362,
+      "rect": [
+        0.6982,
+        0.119,
+        0.7898,
+        0.217
+      ]
+    },
+    {
+      "name": "wire_top_red",
+      "role": "wire_red",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0001116,
+      "rect": [
+        0.7958,
+        0.119,
+        0.8874,
+        0.217
+      ]
+    },
+    {
+      "name": "wire_side_red",
+      "role": "wire_red",
+      "verts": 27,
+      "tris": 50,
+      "vol": 3.7e-05,
+      "rect": [
+        0.8934,
+        0.119,
+        0.985,
+        0.217
+      ]
+    },
+    {
+      "name": "wire_side_blk",
+      "role": "wire_black",
+      "verts": 27,
+      "tris": 50,
+      "vol": 3.68e-05,
+      "rect": [
+        0.015,
+        0.015,
+        0.1066,
+        0.113
+      ]
+    },
+    {
+      "name": "power_cord",
+      "role": "rubber_cord",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.000661,
+      "rect": [
+        0.012,
+        0.44,
+        0.24,
+        0.545
+      ]
+    },
+    {
+      "name": "cord_clamp_1",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 6.53e-05,
+      "rect": [
+        0.1126,
+        0.015,
+        0.2042,
+        0.113
+      ]
+    },
+    {
+      "name": "cord_clamp_2",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.94e-05,
+      "rect": [
+        0.2102,
+        0.015,
+        0.3018,
+        0.113
+      ]
+    },
+    {
+      "name": "plug_body",
+      "role": "gunmetal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0012105,
+      "rect": [
+        0.252,
+        0.44,
+        0.42,
+        0.545
+      ]
+    },
+    {
+      "name": "prong_1",
+      "role": "gold_prong",
+      "verts": 34,
+      "tris": 64,
+      "vol": 3.65e-05,
+      "rect": [
+        0.432,
+        0.498,
+        0.545,
+        0.545
+      ]
+    },
+    {
+      "name": "prong_2",
+      "role": "gold_prong",
+      "verts": 34,
+      "tris": 64,
+      "vol": 3.65e-05,
+      "rect": [
+        0.432,
+        0.44,
+        0.545,
+        0.488
+      ]
+    },
+    {
+      "name": "leg_l_thigh",
+      "role": "gunmetal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003923,
+      "rect": [
+        0.3078,
+        0.015,
+        0.3994,
+        0.113
+      ]
+    },
+    {
+      "name": "leg_l_shin",
+      "role": "gunmetal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003845,
+      "rect": [
+        0.4054,
+        0.015,
+        0.497,
+        0.113
+      ]
+    },
+    {
+      "name": "hinge_l",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001356,
+      "rect": [
+        0.503,
+        0.015,
+        0.5946,
+        0.113
+      ]
+    },
+    {
+      "name": "boot_l",
+      "role": "robot_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0006849,
+      "rect": [
+        0.558,
+        0.44,
+        0.768,
+        0.545
+      ]
+    },
+    {
+      "name": "leg_r_thigh",
+      "role": "gunmetal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004566,
+      "rect": [
+        0.6006,
+        0.015,
+        0.6922,
+        0.113
+      ]
+    },
+    {
+      "name": "leg_r_shin",
+      "role": "gunmetal",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003828,
+      "rect": [
+        0.6982,
+        0.015,
+        0.7898,
+        0.113
+      ]
+    },
+    {
+      "name": "hinge_r",
+      "role": "steel_clamp",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0001356,
+      "rect": [
+        0.7958,
+        0.015,
+        0.8874,
+        0.113
+      ]
+    },
+    {
+      "name": "boot_r",
+      "role": "robot_boot",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0006712,
+      "rect": [
+        0.78,
+        0.44,
+        0.988,
+        0.545
+      ]
+    }
+  ]
+}
