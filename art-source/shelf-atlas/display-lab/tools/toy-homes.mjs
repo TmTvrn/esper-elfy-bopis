@@ -62,6 +62,7 @@ const choices={
   static_prefect:['metal','The pointed arm mirrors Puffprefect in the paired city sets.'],
   loungelev:['front7','The armchair belongs in the miniature parlor.'],
   keybrat:['puzzle','A living key belongs with the vault puzzles.'],
+  nod_corker:['oddle','The two boxed night lights at the Oddle nursery match the flask in the department 40 window.'],
   mendmoss:['oddle','Oddle sells the pair. The fort uses Mendmoss as the lookout on a fitted cushion.'],
   encore:['choir','The ribbon dancer belongs in Cloud Choir.'],
   dozer:['front42','The blanket fort names the sleepy bear. Preserve its window role.'],
@@ -97,7 +98,7 @@ const choices={
 // These associations are deliberate. Department IDs alone conflate
 // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
 const related={
-  signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
+  oddle:['front40'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35'],
   motor:['front25','front3'],patchwork:['studio'],'island-bookhouse':['story-end'],
   'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],

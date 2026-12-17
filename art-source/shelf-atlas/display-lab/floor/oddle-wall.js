@@ -20,6 +20,25 @@ function nursery({put,box,ball,logo,art,label,figure}){
     const pitch=w/ids.length
     for(const [i,id] of ids.entries()){
       const u=x+(i+.5-ids.length/2)*pitch
+      if(id==='nod'){
+        // A working night light like the one in the bedtime window. The
+        // neck and loose cork are printed behind the open-front sample.
+        box(u,y+h/2,.746,pitch-.019,h,.071,denim)
+        box(u,y+h*.5,.794,pitch-.084,h-.069,.037,ink)
+        plush(u,y+.26,.829,.433,.369,.023,lilac)
+        box(u,y+.413,.827,.097,.146,.03,sky)
+        box(u+.032,y+.472,.859,.071,.069,.032,honey,0,0,-.43)
+        for(const k of [-1,1]){
+          box(u+k*(pitch/2-.028),y+h/2,1.021,.04,h,.557,pink)
+          star(u+k*.213,y+.41,.897,.066)
+        }
+        box(u,y+.053,1.021,pitch-.025,.106,.558,denim)
+        box(u,y+h-.035,1.021,pitch-.026,.07,.558,ivory)
+        tag('NOD CORKER',u,y+.054,1.308,pitch-.051,.098,ink,ivory)
+        logo('oddle',u,y+h-.035,1.31,.221,.066)
+        figure('nod_corker',u,y+.108,1.08,.377,-.111)
+        continue
+      }
       box(u,y+h/2,.997,pitch-.016,h,.578,ivory)
       art('008-0'+id,u,y+h/2,1.296,0,pitch-.052,h-.031)
       if(!(i%2))box(u,y-.052,1.391,.148,.071,.022,honey)
@@ -74,7 +93,7 @@ function nursery({put,box,ball,logo,art,label,figure}){
   box(mid,1.559,.776,5.081,.177,1.13,ivory)
   tag('CREATURE  NURSERY',mid,1.555,1.37,3.747,.251,ivory,ink)
   cartons(mid,5.095,.242,.538,[7,7,4,4,4,7,7],denim)
-  cartons(mid,5.095,.922,.565,[2,2,3,3,3,2,2,2],blue)
+  cartons(mid,5.095,.922,.565,[2,2,3,'nod','nod',3,2,2],blue)
 
   // Left tower. The pale shell splits around Lustre and the little moon
   // it brought along. Points at the outside leave the face unobstructed.
