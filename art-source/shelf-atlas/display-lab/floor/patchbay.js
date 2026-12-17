@@ -1,5 +1,6 @@
 // Beside the Mini Synths at Noise Parade. Local +Z faces the cross aisle.
-export const patchbaySite={x:10.9,z:31.76}
+import {desk,mixerRail} from './patchjam-feature.js'
+export const patchbaySite=desk
 const {x,z}=patchbaySite
 export const patchbayStop={name:'Patchbay • Bend the beat',x:x-.36,z:z-2.47,yaw:Math.PI,pitch:-.162}
 export const patchbayView={from:[x-.24,1.58,z-2.27],to:[x,1.142,z]}
@@ -11,7 +12,7 @@ const packs=Array.from({length:6},(_,k)=>(k-2.5)*.454)
 const print=(s,u,h,v,w)=>({vendor:'patchbay-mini-synth',x:x-u,y:h,z:z-v,w,h:w*.75,yaw:s>0?Math.PI:0})
 export const patchbayPrints=[1,-1].flatMap(s=>[
   print(s,posterX,posterY,posterZ+s*.071,1.248),
-  ...packs.map(u=>print(s,u,.392,s*.587,.397))
+  ...(s<0?packs.map(u=>print(s,u,.392,s*.587,.397)):[])
 ])
 
 export function patchbay({box,put,solid,label}){
@@ -25,7 +26,8 @@ export function patchbay({box,put,solid,label}){
   slab(0,.396,0,2.816,.444,.313,deep)
   for(const s of [-1,1]){
     slab(s*1.395,.396,0,.072,.444,1.23,violet)
-    for(const [i,u] of packs.entries()){
+    if(s>0)mixerRail(slab,disc,label)
+    else for(const [i,u] of packs.entries()){
       slab(u,.393,s*.364,.434,.43,.438,i%2?deep:violet)
       slab(u,.392,s*.578,.412,.316,.012,ink)
       slab(u,.569,s*.583,.321,.018,.007,i%2?lime:silver)

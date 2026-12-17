@@ -106,6 +106,12 @@ stillgrove	Stillgrove • Specimen house	The Attic	yard-solutions-turning-tree	T
 stillgrove	Stillgrove • Specimen house	The Attic	plant-room-trail-display	Specimen Window	21	2	1	42	gear/plant-room-trail-display	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
 stillgrove	Stillgrove • Specimen house	The Attic	tom-neff-tile-mist-alcove	Misting Alcove	26	2	1	52	gear/tom-neff-tile-mist-alcove	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
 lunarvine	Stillgrove • Lunar Vine	The Attic	lunar-vine-grove	Lunar Vine • Trellis kit	28	3	1	84	retail/lunar-vine-grove	job		floor/lunarvine-feature.js	floor/lunarvine-live.js
+readingroom	Stillgrove • Reading room	The Attic	fern-spiral-grove	Glowcurl • Wall puzzle	18	2	1	36	retail/fern-spiral-grove	job		floor/readingroom-feature.js	floor/readingroom-live.js
+readingroom	Stillgrove • Reading room	The Attic	ember-glass-grove	Ember Glass • Lantern	26	2	1	52	retail/ember-glass-grove	job		floor/readingroom-feature.js	floor/readingroom-live.js
+readingroom	Stillgrove • Reading room	The Attic	root-rising-grove	Root & Rising • Play rug	48	3	1	144	retail/root-rising-grove	job		floor/readingroom-feature.js	floor/readingroom-live.js
+lampstudio	Stillgrove • Lamp studio	The Attic	clearspace-grove	Halo Stack • Color mobile	19	2	1	38	retail/clearspace-grove	job		floor/lampstudio-feature.js	floor/lampstudio-live.js
+lampstudio	Stillgrove • Lamp studio	The Attic	glass-grove-grove	Glass Grove • Light tree	34	2	1	68	retail/glass-grove-grove	job		floor/lampstudio-feature.js	floor/lampstudio-live.js
+lampstudio	Stillgrove • Lamp studio	The Attic	prana-pulse-grove	Pulse Garden • Rhythm lamp	29	2	1	58	retail/prana-pulse-grove	job		floor/lampstudio-feature.js	floor/lampstudio-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	daytide-scent-pair	Daytide • Twin scents	18	2	1	36	retail/daytide-scent-pair	job		floor/scentbar-feature.js	floor/scentbar-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	sewer-mermaid-valve-mist	Drainlight	15	2	1	30	retail/sewer-mermaid-valve-mist	job		floor/scentbar-feature.js	floor/scentbar-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	velvet-chainsaw-scent-trio	Velvet Chainsaw • Miniatures	24	2	1	48	retail/velvet-chainsaw-scent-trio	job		floor/scentbar-feature.js	floor/scentbar-live.js
@@ -113,6 +119,13 @@ atomizers	Fashion Dolls • Pocket scents	The Attic	bad-apple-fragrance	Bad Appl
 atomizers	Fashion Dolls • Pocket scents	The Attic	dead-battery-society-fragrance	Dead Battery Society	19	2	1	38	retail/dead-battery-society-fragrance	job		floor/atomizers-feature.js	floor/atomizers-live.js
 atomizers	Fashion Dolls • Pocket scents	The Attic	chrome-fang-atomizer	Chrome Fang	14	2	1	28	gear/chrome-fang-atomizer	job		floor/atomizers-feature.js	floor/atomizers-live.js
 atomizers	Fashion Dolls • Pocket scents	The Attic	common-scent-gift-set	Amber and stone	21	2	1	42	retail/common-scent-gift-set	job		floor/atomizers-feature.js	floor/atomizers-live.js
+knitrail	Dress Circle • Knit rail	The Attic	basement-ufo-star-jacket	Basement UFO Star Jacket	36	2	1	72	gear/basement-ufo-star-jacket	id		floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	cloudberry-rain-loop-cape	Cloudberry Rain Loop Cape	32	2	1	64	gear/cloudberry-rain-loop-cape	id		floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	odd-orchid-apparel-sorbet	Odd Orchid Sorbet Sweater	28	2	1	56				floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	odd-orchid-apparel-heart	Odd Orchid Heart Sweater	28	2	1	56				floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	bohemian-blends-hangtag	Bohemian Blends Wrap	30	2	1	60	retail/bohemian-blends-hangtag	id		floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	velvet-zip-letter-pockets	Velvet Zip Letter Pockets	16	2	1	32	retail/velvet-zip-letter-pockets	id		floor/knitrail-feature.js	floor/knitrail-live.js
+knitrail	Dress Circle • Knit rail	The Attic	packier-expedition-pack	Packier Expedition Pack	38	2	1	76	toys/packier-expedition-pack	id		floor/knitrail-feature.js	floor/knitrail-live.js
 goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
 gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
@@ -122,6 +135,9 @@ pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	crush-protocol-hea
 pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	ghoul-patrol-searchlight	Ghoul Patrol	26	3	1	78	toys/ghoul-patrol-searchlight	id		floor/pocket-feature.js	floor/pocket-live.js
 powerbay	Video Games • Power bay	The Loop	fuzion-core	Phase Core	13	4	1	52				floor/powerbay-feature.js	floor/powerbay-live.js
 powerbay	Video Games • Power bay	The Loop	chargepoint-duo	Power Duo	12	6	1	72				floor/powerbay-feature.js	floor/powerbay-live.js
+patchjam	Noise Parade • Wave studio	The Station	echo-pulse	Echo Pulse	18	2	1	36				floor/patchjam-feature.js	floor/patchjam-live.js
+patchjam	Noise Parade • Wave studio	The Station	fix-flow	Echo Mix	12	3	1	36				floor/patchjam-feature.js	floor/patchjam-live.js
+patchjam	Noise Parade • Wave studio	The Station	patchbay	Patchbay	24	3	1	72				floor/patchjam-feature.js	floor/patchjam-live.js
 softcourse	Marble Guild • Soft courses	The Station	asphalt-jelly	Asphalt Jelly	12	5	1	60				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	bramblepop	Bramblepop	21	2	1	42				floor/softcourse-feature.js	floor/softcourse-live.js
 softcourse	Marble Guild • Soft courses	The Station	foamline	Foamline	18	1	1	18				floor/softcourse-feature.js	floor/softcourse-live.js
@@ -134,6 +150,11 @@ pour	The Daily Pour • Blue coffee	The Loop	melt-berry	Melt Cup Berry	4	2	1	8	r
 pour	The Daily Pour • Blue coffee	The Loop	ring-mint	Ring Cup Mint	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	ring-cobalt	Ring Cup Cobalt	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	ring-pearl	Ring Cup Pearl	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
+moonmilk	Moonmilk • Night shakes	The Loop	night-nutricoven-embercup	Embercup Cocoa	7	4	1	28	retail/nutricoven-embercup	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
+moonmilk	Moonmilk • Night shakes	The Loop	night-wildcell-brightseed	Brightseed Drops	5	4	1	20	retail/wildcell-brightseed	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
+moonmilk	Moonmilk • Night shakes	The Loop	night-moonmilk-night-shakes	Moonmilk Night Shake	6	8	1	48	retail/moonmilk-night-shakes	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
+moonmilk	Moonmilk • Night shakes	The Loop	night-icespore-nectar	Icespore Slush	4	4	1	16	retail/icespore-nectar	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
+moonmilk	Moonmilk • Night shakes	The Loop	night-petalfast-kiosk	Petalwhip Mousse	5	4	1	20	retail/petalfast-kiosk	job		floor/moonmilk-feature.js	floor/moonmilk-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-house	House Stack	6	3	1	18	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-double	Crunch Double	7	3	1	21	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
 foodline	Sprout Riot • Plant burgers	The Loop	riot-fries	Twist Fries	3	3	1	9	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
@@ -146,9 +167,19 @@ fieldclub	Adventure Club • Field Club	The Loop	arrowhead-ranch-trail-shelter	F
 fieldclub	Adventure Club • Field Club	The Loop	campoodle-nesting-flask	Map Flask & Mug	15	6	1	90	gear/campoodle-nesting-flask	job		floor/fieldclub-feature.js	floor/fieldclub-live.js
 fieldclub	Adventure Club • Field Club	The Loop	buck-wild-camp-kitchen	Flipstone Kitchen	23	4	1	92	retail/buck-wild-camp-kitchen	job		floor/fieldclub-feature.js	floor/fieldclub-live.js
 fieldclub	Adventure Club • Field Club	The Loop	bunker-boy-trail-beacon	Clip-on Beacon	14	6	1	84	gear/bunker-boy-trail-beacon	job		floor/fieldclub-feature.js	floor/fieldclub-live.js
+coatroom	Vinyl Vault • Painted Rooms	The Loop	coat-field-folding-room	Folding Paint Room	29	4	1	116	gear/coat-field-folding-room	job		floor/coatroom-feature.js	floor/coatroom-live.js
+coatroom	Vinyl Vault • Painted Rooms	The Loop	precision-finish-craft-paints	Model Paints	21	4	1	84	gear/precision-finish-craft-paints	job		floor/coatroom-feature.js	floor/coatroom-live.js
+coatroom	Vinyl Vault • Painted Rooms	The Loop	kiln-and-line-light-tiles	Turning Light Tiles	18	6	1	108	toys/kiln-and-line-light-tiles	job		floor/coatroom-feature.js	floor/coatroom-live.js
+waxworks	Vinyl Vault • Waxworks	The Loop	doodlevolt-stroke-kit	Three Stroke Kit	11	6	1	66	toys/doodlevolt-stroke-kit	job		floor/waxworks-feature.js	floor/waxworks-live.js
+waxworks	Vinyl Vault • Waxworks	The Loop	paintpuddle-studio-roller-pods	Roller Paint Pods	13	8	1	104	toys/paintpuddle-studio-roller-pods	job		floor/waxworks-feature.js	floor/waxworks-live.js
+waxworks	Vinyl Vault • Waxworks	The Loop	scribblepop-star-stamps	Wax Star Stamps	9	8	1	72	toys/scribblepop-star-stamps	job		floor/waxworks-feature.js	floor/waxworks-live.js
+inkmaze	Puzzle Palace • Maker table	The Attic	think-drip-makers	Think Drip	11	8	1	88	retail/think-drip-makers	job		floor/inkmaze-feature.js	floor/inkmaze-live.js
+inkmaze	Puzzle Palace • Maker table	The Attic	tideform-makers	Tideform	16	8	1	128	retail/tideform-makers	job		floor/inkmaze-feature.js	floor/inkmaze-live.js
 trailmap	Adventure Club • Trail Map	The Loop	ravine-club-trail-pack	Canyon Daypack	29	4	1	116	gear/ravine-club-trail-pack	job		floor/trailmap-feature.js	floor/trailmap-live.js
 trailmap	Adventure Club • Trail Map	The Loop	field-office-press-pocket-guide	Vitreel Guide	8	8	1	64	studies/field-office-press-pocket-guide	job		floor/trailmap-feature.js	floor/trailmap-live.js
 trailmap	Adventure Club • Trail Map	The Loop	nightcrawler-field-lamp	After-dark Lamp	17	6	1	102	studies/nightcrawler-field-lamp	job		floor/trailmap-feature.js	floor/trailmap-live.js
+windveil	Orbit Loom • Fans and pins	The Attic	windveil-makers	Windveil • Folding fan	22	6	1	132	retail/windveil-makers	job		floor/windveil-feature.js	floor/windveil-live.js
+windveil	Orbit Loom • Fans and pins	The Attic	virelight-grove	Virelight • Brooch	27	4	1	108	retail/virelight-grove	job		floor/windveil-feature.js	floor/windveil-live.js
 terrain	Archways • Camp or grove?	The Attic	zipzap-camp-goods-foldout	ZipZap Camp	25	4	1	100	retail/zipzap-camp-goods-foldout	id		floor/terrain-feature.js	floor/terrain-live.js
 terrain	Archways • Camp or grove?	The Attic	abes-habitat-tiles	Archways Tiles	12	8	1	96	gear/abes-habitat-tiles	id		floor/terrain-feature.js	floor/terrain-live.js
 terrain	Archways • Camp or grove?	The Attic	hanson-field-cart	Field Cart	19	6	1	114	gear/hanson-field-cart	id		floor/terrain-feature.js	floor/terrain-live.js

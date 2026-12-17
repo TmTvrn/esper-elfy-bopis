@@ -5,10 +5,12 @@ import {gold,ink,silver} from './scentbar-glass.js'
 import feature,{bottles,bottleBank,samplers,top} from './atomizers-feature.js'
 import {black,fuchsia,acid,cobalt,copper,aubergine,pack} from './atomizers-bottles.js'
 import {pocketPrints} from './atomizers-art.js'
+import {portrait} from './atomizers-portrait.js'
 import {tester} from './atomizers-samples.js'
 
 function cards(press){
   const g=group()
+  portrait(g)
   box(g,ink,0,37,151,2015,74,228)
   box(g,gold,0,76,151,2016,6,229)
   for(const [i,{center:x}] of bottles.entries()){
@@ -49,8 +51,8 @@ function cards(press){
     }
     for(const side of [-1,1])box(g,color,x+side*246,395,125,8,629,176)
     for(const side of [-1,1])box(g,trim,x+155+side*77,94,151,7,30,225)
-    label(g,8+2*i,x-85,38,266,306,66)
-    label(g,9+2*i,x+155,38,266,152,66)
+    label(g,9+2*i,x-85,38,266,306,66)
+    label(g,10+2*i,x+155,38,266,152,66)
   }
   return finish(press,g,'Pocket campaigns')
 }

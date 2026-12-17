@@ -67,14 +67,15 @@ test('four gold controls and four prices can be aimed from either height',()=>{
   }
 })
 
-test('campaigns and matching bottle labels share the eight approved crops and a single sheet',()=>{
+test('campaigns and matching bottle labels share a single sheet with the unlettered portrait',()=>{
   const {stage,controls}=setup(true)
-  assert.equal(editions.length,8)
+  assert.equal(editions.length,9)
+  assert.deepEqual(editions[8],['retail__sunpogo-portrait','face-2',[0,6,512,499]])
   for(const [i,[job,kind,crop]] of editions.entries()){
     const path='../studies/claude/vendor-production/derivatives/game/faces/'+job+'/'+kind+'.json'
     const {status,job_id,outputs}=JSON.parse(readFileSync(new URL(path,import.meta.url)))
     assert.equal(status,'ready')
-    assert.equal(job_id,bottles[Math.floor(i/2)].job)
+    assert.equal(job_id,i===8?'retail/sunpogo-portrait':bottles[Math.floor(i/2)].job)
     assert.deepEqual(outputs.find(p=>p.file===kind+'-512.webp').content_px,crop)
   }
   for(const c of controls)c.demo()
@@ -90,6 +91,21 @@ test('campaigns and matching bottle labels share the eight approved crops and a 
     assert.equal(glaze.count,position.count)
   })
   assert(calls<=17&&triangles<17000)
+})
+
+test('the portrait stays on the blank 06 return and leaves the department number clear',()=>{
+  const {get}=setup()
+  const {position}=get('Pocket campaigns').geometry.attributes
+  let points=0
+  for(let i=0;i<position.count;i++){
+    const x=position.getX(i)
+    if(x<1010)continue
+    points++
+    assert(x>1010&&x<=2020)
+    assert(position.getZ(i)<=0&&position.getZ(i)>=-100)
+    assert(position.getY(i)>-200&&position.getY(i)<1280)
+  }
+  assert(points>100)
 })
 
 test('press, tip, twist and reveal reverse inside the existing 27 cm shelf',()=>{

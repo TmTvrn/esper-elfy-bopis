@@ -40,6 +40,6 @@ export const bottleBank={x,y,z,yaw,front:.25,reach:2.24,
 const {u,h}=samplers[1],distance=1.914
 const stop={name:'Fashion Dolls • Pocket scents',x:x-u,y,z:z-distance,yaw,
   pitch:Math.atan2(h-1.65,distance-bottleBank.front)}
-const view={from:bench(.01,1.425,1.389),to:bench(0,1.355,.132)}
+const view={from:bench(.765,1.358,2.113),to:bench(.499,1.506,.13)}
 export default {stop,view,
   brief:'Press E on a gold ticket to try a tester. Turn the chrome collar to line up its blue triangles. The dark tickets are for the bottles to take home.'}

@@ -71,15 +71,45 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Light the stones, turn three brass collars, unfold a sprout and mist the tiled arch.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/stillgrove.webp)
 
+## Play the studio below the synth
+
+[Visit Noise Parade wave studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchjam). Find Tick, Boom and Chime under the green patch cord. Press E on the dial, then the play button to hear the new mix. Step to the side to bend a high note on the instrument above. Compare that three-note sound with the [rhythm lamp](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lampstudio) upstairs.
+
+![Tap three drum notes, mix the echo and try a pocket synth below the full-size Patchbay.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/patchjam.webp)
+
+## Repaint a room in miniature
+
+[Visit Painted Rooms](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=coatroom). Start at the folding wall. Switch finishes, then use the airbrush on the resonator next to it. On the third sample, turn the two bands of light until their colors meet. Each box sits below its working model.
+
+![Swap the wall finish, airbrush a resonator and turn two stained tiles until the bands cross.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/coatroom.webp)
+
+## Draw, roll and stamp a wax seal
+
+[Visit Waxworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=waxworks). Trace a stroke with the Doodlevolt tools. Roll out a ribbed line of teal and try the wax stamp to see the star inside a star. Grab a matching kit from the bins below the samples.
+
+![Three ways to make a mark share the second half of the craft bench.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/waxworks.webp)
+
+## Tilt a maze or align three rings
+
+[Visit Puzzle Palace maker table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=inkmaze). Use the four arrows to guide the drop toward the eye. On the other half of the table, turn I, II and III until the runes align. Stuck halfway through a puzzle? Press **E** on the puzzle itself for a move from your current position.
+
+![Choose a direction for Think Drip or turn each Tideform ring separately.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/inkmaze.webp)
+
 ## Power bay
 
 [Visit Power bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=powerbay). Look behind Video Games for a little return dock. The practice cell belongs to the station. Use **E** to send it back. Two peg runs hold four Phase Cores and six Power Duos to take home. The surrounding games use the store’s eleven Z-Pix titles on 82 covers and 11 spines.
 
 ![Turn the Phase Core, flip the pair of pocket batteries and return a sample to RESET.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/powerbay.webp)
 
+## Try the samples on seven hangers
+
+[Visit Dress Circle knit rail](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=knitrail). Slide the star across a jacket. Turn the cuff on the [Bohemian Blends wrap](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/knitrail-lining.webp) and clip a [Velvet Zip letter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/knitrail-clip.webp) into place. Each sample has two folded copies below it. The two Odd Orchid sweaters have separate tickets.
+
+![Trigger a shower over a rain cape, pull the sweater cords and fasten a trail pack on the Attic rail.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/knitrail.webp)
+
 ## Four atomizers
 
-[Visit Four atomizers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=atomizers). Look at the short end of Fashion Dolls, across the aisle from the big compact. The four samples sit above two rows of take-home gifts. Use the gold tickets to try them and the dark prices to buy two of each.
+[Visit Four atomizers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=atomizers). Look at the short end of Fashion Dolls, across the aisle from the big compact. The four samples sit above two rows of take-home gifts. Use the gold tickets to try them and the dark prices to buy two of each. Look for Sunpogo’s wavy curls at the right edge of aisle 06.
 
 ![Press a leaf, tip a pink bottle, turn a collar and open an amber arch.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/atomizers.webp)
 
@@ -94,6 +124,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 [Visit Lunar Vine](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lunarvine). Turn the gold wheel on the short pillar. Watch the trailing vine climb above the aisle. Take a trellis kit from the base, then walk under the arch toward Seed Games.
 
 ![Turn the wheel to unfurl a canopy of hanging lights above the path to Seed Games.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lunarvine.webp)
+
+## Look through the folds of a silk fan
+
+[Visit Windveil and Virelight](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=windveil). At Orbit Loom, open [Windveil](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/windveil-detail.webp) to see the full spiral between the ribs. Turn the Virelight brooch through three positions. Follow the light on the brooch and the sign behind it. Six fans and four pins fit on the lower shelf.
+
+![Unfold a turquoise spiral on the silk and turn a pin to light the paired rings.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/windveil.webp)
 
 ## Try the lamps and peek under a cushion
 
@@ -130,6 +166,24 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 [Visit Glide Bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glidebay). Use the gold tickets to lean the Arc Forge, snap on the two Gloss Garage shells or lift the Zoomkin. Find the matching carton beside each sample. The tallest boxes at the ends are from the original Orbit League collection.
 
 ![Tilt the board, clip the guards around both ends and lift the scooter off the ground.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/glidebay.webp)
+
+## Follow a pocket constellation
+
+[Visit Moonmilk](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk). Press E on Little Dipper to pour. Look for the [star chart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonmilk-chart.webp) on the cup. In the [portable version](moonmilk/README.md), each constellation plays its own tune. The four other samples have their own secrets, including a spoon folded into a flower.
+
+![Pour a night shake and look for a strip of stars unfolding from the sleeve.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonmilk.webp)
+
+## Trace a root across the reading room
+
+[Visit Stillgrove reading room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=readingroom). Turn Glowcurl three times to light the amber spiral. Trace a root on the small swatch and watch the [trail cross the rug](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/readingroom-detail.webp) under the chair.
+
+![Take the amber lantern, spiral puzzle or play rug home from a furnished corner of Stillgrove.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/readingroom.webp)
+
+## Play a lamp like a drum
+
+[Visit Stillgrove lamp studio](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lampstudio). The wheel moves the paired mobiles and their colored projections. Fill the light tree with fifteen leaves. Listen for the three Echo Pulse notes from Noise Parade when you tap the [Pulse Garden lamp](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lampstudio-detail.webp).
+
+![Turn the wheel on the color mobile, snap glass leaves onto the branches and tap a rhythm into the lamp.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lampstudio.webp)
 
 ## Find a drink on Snack Express
 
