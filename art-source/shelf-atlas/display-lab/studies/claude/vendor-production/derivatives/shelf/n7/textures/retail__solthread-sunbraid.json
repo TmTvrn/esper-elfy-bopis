@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/solthread-sunbraid",
+ "kind": "box",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__solthread-sunbraid.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/atlas.png",
+   "sha256": "fd43f2a4fdfa943bf9f35559fd0e155776ca5fee49584813e5ec664ae34fe06d"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/atlas.json",
+   "sha256": "801e3a5a8c3a87704417900a18b1564fd98ca6aec5df47d64bc41bb264729713"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

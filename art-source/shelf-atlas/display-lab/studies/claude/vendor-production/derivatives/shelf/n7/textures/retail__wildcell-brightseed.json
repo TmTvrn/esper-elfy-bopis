@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/wildcell-brightseed",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__wildcell-brightseed.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__wildcell-brightseed/atlas.png",
+   "sha256": "5ebefa84931830475a8e96c7ad8244bbd158ce6c220fc7b18f5b27c050832228"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__wildcell-brightseed/atlas.json",
+   "sha256": "4fd97159e81bb06e7d523694f64c5bf90bd64f5d8519472fcc3139e2f904da99"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

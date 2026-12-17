@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/forest-curlcrop",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__forest-curlcrop.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__forest-curlcrop/atlas.png",
+   "sha256": "2cc958a8eb5184ea7c0f7eee39007624027e28469f994ae93f85e6288dbee6cd"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__forest-curlcrop/atlas.json",
+   "sha256": "725fce6ad32e338769b3de3f336d112fbeb451df1f480737f8b927652816fd36"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/void-snacks-puff-pouches",
+ "kind": "box",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__void-snacks-puff-pouches.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__void-snacks-puff-pouches/atlas.png",
+   "sha256": "67128255cecbf5b33a6b5dee3bfa57b1fa40c2841241592000dbdc9f184092b2"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__void-snacks-puff-pouches/atlas.json",
+   "sha256": "1cd17b4cb7f12435e7b2f4853839146cdb6123f1ac72b2fc4a057163993c8861"
+  }
+ ],
+ "note": null,
+ "reason": null
+}
