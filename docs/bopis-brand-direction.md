@@ -6,6 +6,18 @@ Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../
 
 For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor plan revisions](bopis-floor-plan-revisions.md). The checklist keeps the Steven Casteel material studies separate so each can find a use.
 
+## Browse by department
+
+[Open the local boards](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html) or [read the linked department guide](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/README.md) on GitHub. Use the arrows to move between boards, select a source to inspect it and open the prompt for the proposed transformation. Original client logos and early generated mockups are visual references. Replace broken labels and invented claims. The source index preserves the original paths.
+
+**Keep the store mostly toys.** Steven likes the range of a destination roadside market, warehouse stacks and furnished room displays. Give the big sightlines to the toy demos. Put adult discoveries on short side trips, each with a view back to play. A caregiver looking at a woven throw can see the wall puzzle. A collector browsing the workshop can see the maze table. Borrow the scale and ease of shopping, with original brands and creatures throughout.
+
+### Three first passes
+
+1. **[Snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market).** Set a row of Sunspill drops next to a bag of Chromabyte crisps. Test whether the silhouette and the real color of the food can sell each one from across the aisle. Use independent vendor names, materials and signs on a common counter footprint. Reserve one adjustable shelf for a possible supplement vendor. No formulations or benefits are established by the reference art.
+2. **[The bohemian room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#grove).** Combine an assembled room with stock directly below it. A playable light or puzzle gives a child something to explore. A full-size lamp or textile gives an adult a reason to linger. Let a brass-and-amber Thrum pollinator carry the eye from the Stillgrove plant demo to the nectar stall.
+3. **[Salvage yard](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#salvage).** Prototype a single folding scrap bundle before styling the machines. Test the hook, the clear press, the pallet slots and the reset as one repeatable game. Check the Veyr Scout on the ride side after dimming the display. Only the two eyes should cast headlight beams.
+
 ## What the store should feel like
 
 **Toys that children would desperately want and adults would proudly display on their shelves.** A child should recognize what they can do with a toy before they read the label. Up close, give an adult a reason to linger, such as a real seam, a working latch or a tiny character doing something inside a letter.
