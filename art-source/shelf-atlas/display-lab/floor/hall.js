@@ -1,4 +1,5 @@
 import { moonPalace } from './moon-palace.js'
+import { moonTheatre } from './moon-theatre.js'
 import { abyssWindow } from './abyss-window.js'
 import { freightTower } from './freight.js'
 import { liftTower, liftLandings } from './lift.js'
@@ -263,8 +264,23 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     const y=l*STEP
     floor(scene,l,bays)
     box(30.2,y+2.7,23,.4,5.4,46,t.dark)
-    if(l) for(const [a,b] of [[0,39],[42.4,46]])box(-30,y+2.7,(a+b)/2,.3,5.4,b-a,t.dark)
-    box(0,y+2.7,46.2,60,5.4,.4,t.dark)
+    if(l)box(-30,y+2.7,19.5,.3,5.4,39,t.dark)
+    if(l===1){
+      // Set the two wall skins back 14 cm behind the folded paper. The
+      // gallery arch, the freight tower and both collision faces stay put.
+      box(-30.07,y+2.7,44.2,.16,5.4,3.6,ink)
+      box(-29.92,y+2.7,42.43,.14,5.4,.06,ink)
+      box(-29.23,y+2.7,46.27,1.54,5.4,.26,ink)
+      // The balcony tile and soffit stop at z = 46. Close the fold
+      // above and below so a steep look never sees through the slab.
+      box(-29.23,y+.014,46.07,1.54,.028,.14,ink)
+      box(-29.23,y+5.15,46.07,1.54,.5,.14,ink)
+      box(.77,y+2.7,46.2,58.46,5.4,.4,t.dark)
+      scene.add(moonTheatre())
+    }else{
+      if(l)box(-30,y+2.7,44.2,.3,5.4,3.6,t.dark)
+      box(0,y+2.7,46.2,60,5.4,.4,t.dark)
+    }
     if (l) {
       // Balcony soffits, brass lips, toothed fascia and milk-glass bulbs.
       for(const [x,z,w,d] of [[0,3,60,6],[0,36,60,20],[-20.4,16,19.2,20],[20.4,16,19.2,20]]) {
