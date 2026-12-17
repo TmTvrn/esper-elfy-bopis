@@ -167,7 +167,9 @@ const vendorBounds={
   shield_hulk:[1,.756,.938],flesh_cabinet:[.424,1,.400],rope_pudding:[1,.934,.809],
   plank_surveyor:[1,.943,.357],slate_porter:[1,.972,.694],hexblight_totem:[.654,1,.429],
   cap_ronin:[1,.950,.715],kintsuga:[1,.980,.891],rivet_warden:[.757,1,.640],
-  ribcage_brute:[1,.620,.914],hivelancer:[1,.658,.894],vertex_bruiser:[1,.694,.428]
+  ribcage_brute:[1,.620,.914],hivelancer:[1,.658,.894],vertex_bruiser:[1,.694,.428],
+  tidebauble:[.782,1,.953],nacrelle:[.764,1,.511],dreamdoor:[.702,1,.605],
+  wardenmoss:[.931,1,.638],snickerling:[.891,1,.584],boggleflop:[.925,1,.935]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -185,7 +187,9 @@ const supports={
   kintsuga:{size:.494,gap:.05,type:'box'},
   rivet_warden:{size:.535,gap:.003},
   hivelancer:{size:.31,gap:.009},
-  vertex_bruiser:{size:.552,gap:.019}
+  vertex_bruiser:{size:.552,gap:.019},
+  tidebauble:{size:.939,gap:.02},
+  nacrelle:{size:.584,gap:.021}
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -206,8 +210,9 @@ for(const [i,[name,edition]] of editions.entries()){
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     // Include the unfitted comparison on the same mounts as the new
-    // edition, particularly the sloped game board and the pixel insert.
-    const raw=edition===approved&&Object.hasOwn(vendors.vendor10,id)?geometry.clone():null
+    // edition, including the tilted board, bubble window and pearl stand.
+    const compare=Object.hasOwn(vendors.vendor10,id)||Object.hasOwn(vendors.vendor11,id)
+    const raw=edition===approved&&compare?geometry.clone():null
     if(edition===approved){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
       geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
@@ -279,7 +284,15 @@ for(const [i,[name,edition]] of editions.entries()){
           assert.ok(gem?.distance>.01,'Shalegrin crowds the dig tray')
         }
         if(raw){
-          assert.ok(Math.abs(nearby[0]?.distance)<1e-6,id+' '+name+' floats over its stand')
+          // Existing shelves in the second Gallery range have up to
+          // 1.5 mm of relief. The new mounts below sit exactly on top.
+          const relief=Object.hasOwn(vendors.vendor11,id) ? .0015 : 0
+          assert.ok(Math.abs(nearby[0]?.distance)<relief+1e-6,id+' '+name+' floats over its stand')
+          if(id==='tidebauble'&&p.size===.497){
+            assert.equal(nearby[0].type,'rod')
+            assert.ok(Math.abs(nearby[0].distance)<1e-6)
+            assert.ok(nearby.slice(1).every(n=>n.distance>.017),'Tidebauble touches a bubble')
+          }
           if(id==='hivelancer'){
             const cap=nearby[0]
             assert.equal(cap.type,'rod')

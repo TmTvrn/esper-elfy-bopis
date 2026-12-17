@@ -119,6 +119,11 @@ export const vendorSculpts10=sculpts([
   'rivet_warden','ribcage_brute','hivelancer','vertex_bruiser'
 ])
 
+export const vendorSculpts11=sculpts([
+  'tidebauble','nacrelle','dreamdoor',
+  'wardenmoss','snickerling','boggleflop'
+])
+
 export const vendors={
   vendor:vendorSculpts,
   vendor2:vendorSculpts2,
@@ -129,7 +134,8 @@ export const vendors={
   vendor7:vendorSculpts7,
   vendor8:vendorSculpts8,
   vendor9:vendorSculpts9,
-  vendor10:vendorSculpts10
+  vendor10:vendorSculpts10,
+  vendor11:vendorSculpts11
 }
 
 // Preserve the unmodified inputs for opt-in comparisons.

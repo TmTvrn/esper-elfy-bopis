@@ -199,7 +199,7 @@ export function bubbleWindow(kit){
     ball(x,y,.36,.084,i%2?mint:sky)
     ball(x-.011,y+.017,.397,.021,paper)
   }
-  figure('tidebauble',.446,.187,.353,.497,-.34)
+  figure('tidebauble',.446,.1835,.385,.497,-.34)
   logo('bubbles',.417,.988,.509,1.206,.458)
 }
 

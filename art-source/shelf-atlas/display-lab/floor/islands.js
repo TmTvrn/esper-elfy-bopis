@@ -712,9 +712,9 @@ function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
     }
     put('gem',u,h+.123,.83,.343,.294,.36,pop[j])
     if(j===1){
-      // A tiny pearl stand seats Nacrelle over the centre bracelet.
-      disk(u,h+.223,.83,.354,.059,.349,gold)
-      disk(u,h+.26,.83,.306,.028,.311,paper)
+      // The pearl stand catches Nacrelle’s curled ribbon over the bracelet.
+      disk(u,h+.223,.83,.408,.059,.406,gold)
+      disk(u,h+.26,.83,.37,.028,.366,paper)
       figure('nacrelle',u,h+.274,.83,.584,-.49)
     }
   }
