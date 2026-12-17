@@ -42,7 +42,10 @@ SHEET1 = {
  'retail/mintkind-kiosk': (150, 40, 0, 16, '150 x 40 badge in a 157 mm Star Post column; 14-16 mm caps for the 0.6 m checkout view'),
  'retail/licoria-kiosk': (150, 40, 0, 16, '150 x 40 badge in a 157 mm Star Post column; 14-16 mm caps for the 0.6 m checkout view'),
  'retail/solbird-grove': (1345, 243, 0, 90, 'wall sign 1345 x 243 (no price); 90 mm caps for the wall, larger than the shelf target'),
+ 'studies/red-mill-counter-tin': (630, 100, 110, 35, 'provisional 630 x 100 rail (no real rail given), separate price space'),
 }
+# optional descriptor line: job -> (text, source)
+DESCRIPTORS = {'studies/red-mill-counter-tin': ('HOUSE SPICE', 'assortments.tsv size_basis "(Cinderpip / House Spice)"; the brand type.svg second line')}
 SHEET2 = ['retail/zoomchews-nectar', 'retail/sunpogo-cooler-cans', 'retail/rare-candy-nectar', 'retail/solthread-sunbraid',
           'retail/forest-curlcrop', 'retail/flowstate-tideglass', 'retail/sweet-mycelia-kiosk', 'retail/petalfast-kiosk']
 RAIL2 = (630, 100, 110, 'provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)')
@@ -91,10 +94,18 @@ def layout_sheet1(job, spec, assort, titles):
     # 1. side by side
     c = min(cap, H - 2 * PAD)
     mh = H - 2 * PAD; mw = min(mh * lw / lh, avail_w * 0.45); mh = mw * lh / lw
-    if mw + PAD + text_w(c) <= avail_w:
-        x0 = PAD + (avail_w - (mw + PAD + text_w(c))) / 2
+    desc = DESCRIPTORS.get(job)
+    dcap = 9.0; capd = B.cap_ratio(B.FONT_D)
+    desc_w = B.text_width_mm(desc[0], B.FONT_D, dcap / capd, 0.06) if desc else 0
+    if mw + PAD + text_w(c) + ((PAD + desc_w) if desc else 0) <= avail_w:
+        tot = mw + PAD + text_w(c) + ((PAD + desc_w) if desc else 0)
+        x0 = PAD + (avail_w - tot) / 2
         items = [('image', logo, x0, (H - mh) / 2, mw, mh), ('text', name, x0 + mw + PAD, H / 2 + c / 2, c / capk, 800, ink, {})]
-        return items, bg, {'layout': 'mark left of the name', 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
+        info = {'layout': 'mark left of the name', 'cap_mm': round(c, 1), 'name': name, 'logo': logo}
+        if desc:
+            items.append(('text', desc[0], x0 + mw + PAD + text_w(c) + PAD, H / 2 + c / 2, dcap / capd, 600, ink, {'id': 'descriptor'}))
+            info.update(descriptor=desc[0], descriptor_source=desc[1], descriptor_cap_mm=dcap)
+        return items, bg, info
     # 1b. small badges (14-16 mm caps): shrink the mark into the width the name leaves
     if cap < 20:
         for c in (16, 15, 14):

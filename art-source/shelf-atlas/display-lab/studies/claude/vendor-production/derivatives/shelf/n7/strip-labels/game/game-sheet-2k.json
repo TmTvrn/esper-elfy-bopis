@@ -411,6 +411,52 @@
     "w": 1991,
     "h": 360
    }
+  },
+  {
+   "job_id": "studies/red-mill-counter-tin",
+   "brand": "Cinderpip",
+   "W": 630,
+   "H": 100,
+   "size_mm": [
+    630,
+    100
+   ],
+   "rail": "provisional 630 x 100 rail (no real rail given), separate price space",
+   "svg": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/studies__red-mill-counter-tin.svg",
+   "png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/strip-labels/game/studies__red-mill-counter-tin.png",
+   "png_px_per_mm": 4.0,
+   "text": "CINDERPIP",
+   "text_source": "derivatives/shelf/n7/assortments.tsv brand (matches the brand type.svg); mark = derivatives/faces original, unaltered",
+   "price_zone_mm": [
+    524,
+    4.0,
+    102,
+    92
+   ],
+   "layout": "mark left of the name",
+   "cap_mm": 35,
+   "name": "CINDERPIP",
+   "descriptor": "HOUSE SPICE",
+   "descriptor_source": "assortments.tsv size_basis \"(Cinderpip / House Spice)\"; the brand type.svg second line",
+   "descriptor_cap_mm": 9.0,
+   "mark": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
+    "sha256": "22b5df69cf0aaf0516556a67d2fde6cce16c9636650aa63202f54659040fb5d9",
+    "commit": "8a58caa490e9487bd1cacf819c93f693c387ff70",
+    "unaltered": true
+   },
+   "cell": {
+    "x": 16,
+    "y": 1157,
+    "w": 932,
+    "h": 148
+   },
+   "price_zone_px": [
+    792,
+    1163,
+    151,
+    136
+   ]
   }
  ],
  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/strip-labels/game.py",
