@@ -96,3 +96,36 @@ All walks and lift rides complete except B1, which is the real lane 01 column co
 ```
 node coordination/claude/round-3/tools/route-sweep.mjs [--root <worktree>]
 ```
+
+## Regression runner: `tools/recheck.mjs`
+
+```
+node coordination/claude/round-3/tools/recheck.mjs --root <worktree> [--baseline <json>] [--json out.json] [--only group,group]
+```
+
+It runs entirely in Node, with no browser, and takes about 43 s on 45480f9. It imports the worktree's own `buildFloor`, `MovementSystem`, `CollisionWorld`, `shopperFlow` and `toy-homes.mjs`. Each check is a named row with a metric and a pass/fail.
+
+| Group | Rows | Metric |
+|---|---|---|
+| `route` | route-sweep (A1–C, S0–S3, and Luna L1 and L3), per vehicle, plus the walk | Tightest clearance in metres (pass if ≥ 0); walk stalls (pass if 0) |
+| `entrance` | Out and in at 14 x offsets, after 60 s and 180 s of traffic | Seconds to the door (−1 = stuck) |
+| `yield` | A visitor standing at the doorway, pickup counter, crossing or platform | Cart services in 180 s (pass if ≥ 80% of an empty-store baseline of 22) |
+| `standoff` | Walking −z at x 0.14–0.6 holding W, plus a `steered` variant with sideways corrections | Seconds (−1 = stuck) |
+| `roundtrip` | Door → airship platform → door, out and back at the listed x | Seconds |
+| `freight` | Exact contact at 6 points, and real wall and corner presses on 01–03 | 1 = aboard |
+| `family` | Luna Line centre gap, both pier lanes and the shuttle stop, there and back | Seconds, plus the closest cart box to the visitor (m) |
+| `timed` | Order planner path, three-stop pickup guided time, shopperFlow services | m, s, count |
+| `stock` | `stopsWithoutPickable`, and one row per figure shown only in a front window with no retail display (the Nod Corker class) | count; 1 = window-only |
+
+With `--baseline`, the runner prints only rows whose metric or pass state changed, labelled FIXED, changed, new or gone. Any row that fails now but passed in the baseline (or didn't exist there) is labelled REGRESSION, and the process exits 1. Some failures are known: route B1 (lane 01 against the column) and the window-only list, which needs human review.
+
+Baselines are in this folder:
+- `baseline-eba82d8.json`: 206 rows, 43 failing.
+- `baseline-45480f9.json`: 211 rows, 33 failing.
+
+Running 45480f9 against the eba82d8 baseline reproduces what we reported:
+- 15 entrance and standoff rows are FIXED (x 0.5–0.6 out, x −0.5/−0.6 in).
+- Route-sweep, freight and family rows are unchanged.
+- 5 REGRESSION rows: new window-only figures `cinderling`, `smoulderjaw`, `storm_imp` (8b5af29) and `meridian_ask`, `plumb_deepwell` (a5c9094).
+
+Rerunning 45480f9 against its own baseline reports "no changes", so the runner is deterministic.

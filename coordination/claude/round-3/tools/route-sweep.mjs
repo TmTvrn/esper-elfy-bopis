@@ -4,13 +4,10 @@
 // sweeps rigid cart / pallet-jack footprints along the same polylines
 // against world.solids from buildFloor(). Clearance = gap between the
 // footprint and the nearest solid in the 0.05-1.8 m band above the floor.
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 
-const args=process.argv.slice(2)
-const opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]}
-const here=path.dirname(fileURLToPath(import.meta.url))
-const ROOT=path.resolve(opt('--root')||path.join(here,'../../../..'))
+export async function routeSweep(ROOT,{only}={}){
 const L=ROOT+'/art-source/shelf-atlas/display-lab/floor/', G=ROOT+'/game/src/'
 const { buildFloor } = await import(L+'plan.js')
 const { STEP } = await import(L+'curve.js')
@@ -27,7 +24,7 @@ const { world } = buildFloor()
 
 // ---- Footprints (metres). P is the pivot that stays on the polyline. ----
 // a runs along travel (+ ahead of P), b across. Discs are [a,b,r].
-export const VEHICLES={
+const VEHICLES={
   shopper:{note:'PLAYER square, half-width '+PLAYER.halfWidth,square:PLAYER.halfWidth},
   // Full-size supermarket cart 0.60 W x 0.95 L (assumed), fixed rear axle
   // 0.15 m in from the back, so it pivots there. Pusher is a 0.25 m disc.
@@ -43,7 +40,7 @@ export const VEHICLES={
 
 // ---- Routes. Legs share one level; 'ride' switches level at the last point. ----
 const lantern=[shaft.x,shaft.z], freight=[freightShaft.x,44.95], fr=[freightShaft.x,45.2]
-export const ROUTES=[
+const ROUTES=[
   {id:'A1',name:'Accessible stall curb -> entrance -> Snack Express',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[9.6,-8],[9.6,-1.6],[0,-1.6],[0,2.2],[10.86,2.2],[10.86,3.0]]}]},
   {id:'A2',name:'Snack Express -> Lantern Lift 01 -> 02 terrace',vehicles:['shopper','cart'],legs:[
@@ -73,6 +70,10 @@ export const ROUTES=[
     {level:0,mode:'push',pts:[[-34.2,33.0],[-34.2,41.5],[-31.9,41.5],fr],ride:'freight'},
     {level:2,mode:'pull',pts:[fr,[-31.9,41.5],[-39.5,40.0]]},
     {level:2,mode:'pull',pts:[fr,[-31.9,41.5],[-26.0,41.5]]}]},
+  {id:'L1',name:'Luna cart station -> east pier lane -> door',vehicles:['shopper','cart'],legs:[
+    {level:0,pts:[[2.6,-32.48],[1.85,-32.48],[1.85,-1.8],[1.6,-1.2],[1.6,2.0]]}]},
+  {id:'L3',name:'Luna wayfinder -> west pier lane -> door',vehicles:['shopper','cart'],legs:[
+    {level:0,pts:[[-2.8,-30.5],[-1.85,-29.5],[-1.85,-1.8],[-1.6,-1.2],[-1.6,2.0]]}]},
 ]
 
 // ---- Geometry ----
@@ -178,8 +179,8 @@ function drive(route){
   return log
 }
 
+  const r2=v=>Math.round(v*100)/100
 // ---- Run ----
-const only=opt('--only'), r2=v=>Math.round(v*100)/100
 const results=[]
 for(let route of ROUTES){
   if(only&&route.id!==only)continue
@@ -198,6 +199,16 @@ for(let route of ROUTES){
   res.drive=drive(route)
   results.push(res)
 }
+  return {root:ROOT,nudges,results,VEHICLES}
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+const args=process.argv.slice(2)
+const opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]}
+const here=path.dirname(fileURLToPath(import.meta.url))
+const ROOT=path.resolve(opt('--root')||path.join(here,'../../../..'))
+const only=opt('--only'), r2=v=>Math.round(v*100)/100
+const {nudges,results,VEHICLES}=await routeSweep(ROOT,{only})
 if(args.includes('--json')){console.log(JSON.stringify({root:ROOT,nudges,results},null,1));process.exit(0)}
 console.log('root',ROOT)
 for(const n of nudges)console.log('  SNAP',n.route,'L'+(n.level+1),n.from.join(','),'->',n.ok?n.to.map(v=>v.toFixed(2)).join(','):'no free point within 0.5 m')
@@ -213,4 +224,6 @@ for(const r of results){
   }
   const fails=r.drive.filter(d=>!d.ok)
   console.log('  walk     '+(fails.length?'STALLED '+JSON.stringify(fails):'reached all '+r.drive.length+' waypoints and rides'))
+}
+
 }
