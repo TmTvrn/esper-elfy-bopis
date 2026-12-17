@@ -6,7 +6,7 @@ Open `index.html` directly in a private checkout with Git LFS files present. Sel
 
 ## First assignments
 
-Each row is a production assignment. Active workers and completed files are reported separately on issue #1. Claude handles preparation of every delivered master. Astra owns the floor and promotes selected derivatives.
+Each row records the original department assignment. During Neon’s image cooldown Astra took the remaining unfilled briefs. Look at the studio on each master to see who made it. Active workers and completed files are reported separately on issue #1. Claude handles preparation of every delivered master. Astra owns the floor and promotes selected derivatives.
 
 | Studio | First brief | Continue with |
 | --- | --- | --- |
@@ -31,9 +31,9 @@ The 184 groups include 305 unique images. The 304 usable source images appear in
 
 Use the job ID from [queue.json](queue.json) in the master log, derivative log and issue comment. It is the draft path under `prompts/` without `.txt`, for example `retail/chromabyte-kiosk`. Studio position is a suggested sequence and can change. Keep input references and original masters intact. Send Claude the source SHA, paths, exact prompt, actual image dimensions, any upscale and the one issue worth revisiting.
 
-Astra maintains [progress.tsv](progress.tsv). Keep one row per updated job. Separate the job ID, stage, evidence and short note with tabs. Evidence should identify a claim on #1, a commit and artifact path, or the blocker. Manual rows take precedence over imported status. Use `claimed` for confirmed work, `master` for a saved original, `processed` for a prepared derivative, `placed` after checking the live application, or `hold` for a dependency. Astra’s hero images and matching prompt files link automatically when present. Their stage follows the manual row.
+Astra maintains [progress.tsv](progress.tsv). Keep one row per updated job. Separate the job ID, stage, evidence and short note with tabs. Evidence should identify a claim on #1, a commit and artifact path, or the blocker. Manual rows take precedence over imported status. Use `claimed` for confirmed work, `master` for a saved original, `processed` for a prepared derivative, `placed` after checking the live application, or `hold` for a dependency. Astra’s hero images and matching prompt files link automatically when present. The named variants share the original job ID. New ChatGPT Images pairs under `studies/astra/production/series/<job-id>.png` and `.txt` join the same queue at `master` automatically.
 
-On rebuild, the queue reads local `studies/neon/vendor-art/**/*_meta.json` records and matches each exact source draft path. The image and generation prompt must both exist next to the metadata. An approved delivery starts at `master`. Other delivered work starts on `hold`. Each job shows the producing lane, actual dimensions and links to the master and generation prompt when available. A master alone does not establish placement. Jobs without a matching delivery or manual row start `queued`. Use `--no-neon` for a manual-only status snapshot. The build reads local files and never fetches a branch.
+On rebuild, the queue reads local `studies/neon/vendor-art/**/*_meta.json` records and matches each exact source draft path. The image and generation prompt must both exist next to the metadata. An approved delivery, including an approval with a minor note, starts at `master`. Other delivered work starts on `hold`. Each job shows the producing lane, actual dimensions and links to the master and generation prompt when available. A master alone does not establish placement. Jobs without a matching delivery or manual row start `queued`. Use `--no-neon` to skip Neon metadata. The build reads local files and never fetches a branch.
 
 ## Add references or refresh progress
 

@@ -53,13 +53,27 @@ if (!process.argv.includes('--no-neon') && existsSync(resolve(root,neon))) {
   }
 }
 
-// Astra's hero files have a matching prompt sibling. Their stage stays manual.
+// Each extra master retains its original job. A second treatment does not
+// count as another finished job or displace the first studio's source art.
+const production='art-source/shelf-atlas/display-lab/studies/astra/production/'
+const variants={
+  'retail/chromabyte-kiosk':['chromabyte/chromabyte-pouch','Pouch and sliced tuber'],
+  'retail/quantum-cookies-pack':['quantum-cookies/quantum-cookies-portal','Cookie portal puzzle'],
+  'retail/thrum-nectar':['thrum/thrum-pantry','Stillgrove gift flight'],
+  'toys/recycling-ron-scrap-snap':['bolt-crew/bolt-crew-scrap','Scrap Snap carton']
+}
+function companion(id) {
+  const [file,edition]=variants[id]||['series/'+id]
+  const path=production+file
+  if(['.png','.txt'].every(ext=>existsSync(resolve(root,path+ext))))
+    return {studio:'Astra',image:path+'.png',prompt:path+'.txt',edition}
+}
 function astraPair(id) {
   const names = {'chromabyte-kiosk':'chromabyte-face', 'quantum-cookies-pack':'quantum-cookies-face',
     'thrum-nectar':'thrum-face', 'solbird-grove':'solweft-grove', 'solbird-sun':'solweft-sun'}
   const stem = names[basename(id)] || basename(id)
   const dir = stem.slice(0,stem.lastIndexOf('-'))
-  const path = 'art-source/shelf-atlas/display-lab/studies/astra/production/'+dir+'/'+stem
+  const path = production+dir+'/'+stem
   if (['.png','.txt'].every(ext=>existsSync(resolve(root,path+ext)))) {
     return {studio:'Astra',image:path+'.png',prompt:path+'.txt'}
   }
@@ -121,9 +135,9 @@ const tasks = promptFiles.map(file => {
   assert(inputs.length && inputs.every(p=>p.startsWith('art-source/') && existsSync(resolve(root,p))), 'Check inputs for '+id)
   const neonFiles=delivered.get(prompt) || []
   const hero=owner==='Astra' && astraPair(id)
-  const masters=hero?[hero,...neonFiles]:neonFiles
-  const approved=neonFiles.some(m=>m.qa?.toLowerCase()==='approved')
-  const stage=neonFiles.length ? (approved?'master':'hold') : 'queued'
+  const masters=[hero,...neonFiles,companion(id)].filter(Boolean)
+  const approved=masters.some(m=>m.studio==='Astra'||/^approved(?:_with_\w+)?$/i.test(m.qa))
+  const stage=masters.length ? (approved?'master':'hold') : 'queued'
   return {id,owner,processor:'Claude',board,title:linked[0]?.name || extra[id][1],
     cards:linked.map(c=>c.id), prompt, inputs, ...(conditions[id] ? {condition:conditions[id]} : {}),
     ...(masters.length ? {masters} : {}), ...(updates.get(id) || {stage})}

@@ -18,6 +18,10 @@ const desks = new Map(queue.studios.map(s=>[s.id,s.name]))
 
 // A floor visit is a view into the lab. It has no image-generation job.
 const rooms = [
+  ['salvage','Bolt Crew salvage yard','Follow the violet loop as a toy crane, press and forklift send folded panels around the recovery line.'],
+  ['mix','Goo Crew','Follow the overhead drops from Gunkworks through Slime Division to the dark tins of Black Lagoon.'],
+  ['patchbay','Bend the beat','Face the synth and press E for a chord. Move sideways to change the high note.'],
+  ['canopy','Stem & Soil','Look under the three hanging lanterns to find the greenhouse miniature opening its matching seed pod.'],
   ['tasting','The tasting counter','Look for the nectar collector with three wings. Its clear reservoir inspired the little amber jars below.'],
   ['listening','The listening table','The violet tip writes a note. The pearl tip lifts it away. Listen for the tone as the satellite reaches each lit petal.'],
   ['solweft','The reading nook','Find the sunrise across the cushion seam. Step sideways until the three rings of the Glowcurl puzzle line up.'],
@@ -47,10 +51,11 @@ for(const task of queue.tasks){
     const record = read(productionFile(prompt))
     const details = meta && JSON.parse(read(productionFile(meta)))
     const text = details?.prompt ?? record.split('\nPrompt\n').at(-1).split('\nOriginal master ·')[0].trim()
+    const prefix=record.includes('Reference material from repository root')?'':record.includes('Reference material in '+base)?base:queue.references
     const refs = details?.reference_relpaths ??
-      record.split('\nPrompt\n')[0].split('\n').filter(s=>/\.(?:jpg|jpeg|png|webp)$/i.test(s)).map(r=>queue.references+r)
+      record.split('\nPrompt\n')[0].split('\n').filter(s=>/\.(?:jpg|jpeg|png|webp)$/i.test(s)).map(r=>prefix+r)
     const caption = queue.cards.find(c=>c.job===task.id)?.hook || task.condition || ''
-    plates.push({id:task.id,title:task.title,section:shelf(task),board:boards.get(task.board),
+    plates.push({id:task.id,title:master.edition || task.title,section:shelf(task),board:boards.get(task.board),
       studio,lane:master.lane,caption,image,prompt,meta,text,refs})
   }
 }
