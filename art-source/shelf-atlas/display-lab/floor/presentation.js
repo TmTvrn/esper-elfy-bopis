@@ -1,3 +1,4 @@
+import { addPreview } from './miniatures.js'
 import { cabinet, stacks } from './stacks.js'
 import { ORIGINAL_ITEMS } from './originals.js'
 import { plushStage, prizeCounter } from './plush-playbills.js'
@@ -102,6 +103,29 @@ function seedTray(p,fit){
   ]
 }
 
+// The two clipped end sheets have the same archived crop. Leave their
+// mount and sighting ID intact, with an even ivory mat above and below.
+const stampPrints=[
+  {title:'Thumbsquish',gallery:44,img:'display-lab/casting/refs/thumbsquish.jpg'},
+  {title:'Vitreel',gallery:47,img:'display-lab/casting/refs/vitreel.jpg'}
+]
+
+export function addStampPreviews(tiles){
+  stampPrints.forEach(({img},i)=>addPreview(tiles,img,1680+160*i,1888,160))
+}
+
+function stampBar(e){
+  const sheets=e.prims.filter(p=>p.source==='022-08'&&p.mounted).sort((a,b)=>a.x-b.x)
+  const editions=new Map(sheets.map((p,i)=>[p,stampPrints[i]]))
+  const prims=e.prims.map(p=>{
+    const print=editions.get(p)
+    if(!print)return p
+    const size=Math.min(p.w,p.h)
+    return {...p,...print,crop:undefined,uv:[0,0,1,1],w:size,h:size,y:p.y+(p.h-size)/2}
+  })
+  return {...e,prims}
+}
+
 // Rendering and inspection share the returned records. The archive keeps
 // its own tickets and its original, complete index for the miniature sheet.
 export function presentStock(archive){
@@ -158,6 +182,7 @@ export function presentStock(archive){
     return rebuilt
   })
   const extras=archive.extras.map(e=>{
+    if(e.title==='Ink Parade')return stampBar(e)
     // Plain return racks use their department lot. Authored displays
     // keep their placements and exchange only the specified products.
     const lot=e.title===bays.find(b=>b.id===e.id)?.title&&lots[e.id]

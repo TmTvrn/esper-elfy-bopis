@@ -14,3 +14,11 @@ export function miniatures(bays) {
   }
   return result
 }
+
+// Live-only art fills gaps after the archive has assigned its fixed cells.
+export function addPreview(tiles,key,x,y,w,preview=key) {
+  if(x<0||y<0||x+w>2048||y+w>2048)throw Error('Miniature out of bounds '+key)
+  for(const [img,[u,v,d]] of tiles)
+    if(img!==key&&u<x+w&&u+d>x&&v<y+w&&v+d>y)throw Error('Miniature collides with '+img)
+  tiles.set(key,[x,y,w,preview])
+}

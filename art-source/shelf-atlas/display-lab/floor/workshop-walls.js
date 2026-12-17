@@ -73,7 +73,8 @@ function inkParade(api){
   for(const [i,tint] of [raspberry,cyan,navy].entries()) {
     const x=centre-.077+i*.073,z=.684+i*.202
     box(x,3.682,z,4.932,1.496-i*.021,1.014,tint)
-    for(const s of [-1,1])disc(x+s*2.45,3.682,z,1.497-i*.021,1.014,tint)
+    // The rounded caps stop short of the clips and the leftmost mat.
+    for(const s of [-1,1])put('rod',x+s*2.45,3.682,z,.798,1.014,1.497-i*.021,tint,half)
   }
   for(const s of [-1,1]){
     const x=centre+s*2.621
@@ -124,15 +125,16 @@ function inkParade(api){
 
   // A clothesline, a bright specimen pinned across the paper and flat
   // files below it, stocked with boxed stamps and separately sold ink pads.
-  const right=4.339
-  box(right,3.924,.718,3.342,.056,.073,navy)
+  const right=4.339, rail=1.393
+  for(const s of [-1,1])box(right+s*1.508,3.924,rail/2,.052,.052,rail,navy)
+  box(right,3.924,rail,3.094,.056,.073,navy)
   for(let i=0;i<3;i++){
     const x=right+(i-1)*1.044,y=3.228-.146*(i%2)
-    box(x,y,.696,.948,1.357,.043,inks[i])
-    box(x,y,.733,.851,1.237,.042,ivory)
-    if(i===1)splat(x,y,.775,.797,raspberry,2)
-    else art('022-08',x,y,.769,0,.796,1.145)
-    for(const s of [-1,1])box(x+s*.294,3.876,.785,.096,.349,.093,navy,0,0,-s*.149)
+    box(x,y,rail-.022,.948,1.357,.043,inks[i])
+    box(x,y,rail+.015,.851,1.237,.042,ivory)
+    if(i===1)splat(x,y,rail+.057,.797,raspberry,2)
+    else art('022-08',x,y,rail+.051,0,.796,1.145)
+    for(const s of [-1,1])box(x+s*.294,3.876,rail+.067,.096,.349,.093,navy,0,0,-s*.149)
   }
   deck(right,2.326,1.229,3.349,.122,raspberry)
   deck(right,2.237,1.229,3.349,.242,raspberry)

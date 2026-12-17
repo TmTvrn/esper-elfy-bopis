@@ -129,6 +129,7 @@ export function describePrint(p) {
   // A spine is the same product. Show the front in the inspector.
   if (p.game) return {title:p.game.title,kind:'Z-PIX 64',detail:p.game.publisher,uv:p.game.cover.uv}
   if (p.edition) return {title:p.title,kind:p.edition.kind,detail:p.edition.detail,uv:p.uv}
+  if (p.gallery) return {title:p.title,kind:'Save Sparky',detail:'Gallery '+p.gallery,uv:p.uv}
   const stock = catalog.get(p.source), original = ORIGINAL_ITEMS[p.img]
   const meta = stock || original || ITEMS[p.img]
   if (!meta) return

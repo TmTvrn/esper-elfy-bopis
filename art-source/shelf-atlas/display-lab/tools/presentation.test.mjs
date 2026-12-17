@@ -6,8 +6,10 @@ import {miniatures} from '../floor/miniatures.js'
 import {addGamePreview,gameSheet} from '../floor/game-shelf.js'
 import {counterCards} from '../floor/counter-cards.js'
 import {buildFloor} from '../floor/plan.js'
-import {presentStock} from '../floor/presentation.js'
-import {inspectionTarget} from '../floor/inspect.js'
+import {readFileSync} from 'node:fs'
+import {assetUrl} from '../lab/api.js'
+import {presentStock,addStampPreviews} from '../floor/presentation.js'
+import {inspectionTarget,describePrint} from '../floor/inspect.js'
 import {goal,items,scan} from '../floor/pickup-route.js'
 import {address} from '../floor/department-signs.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
@@ -18,6 +20,7 @@ const store=presentStock(archive)
 const indexed=new Map(STOCK.map(p=>[p.id,p]))
 const plates=miniatures(archive.bays)
 addGamePreview(plates)
+addStampPreviews(plates)
 const prints=new Map(archive.bays.flatMap(b=>b.prims.filter(p=>p.source).map(p=>[p.source,p])))
 const changed=store.bays.filter((b,i)=>b!==archive.bays[i])
 const street=changed.find(b=>b.id==='07')
@@ -76,6 +79,14 @@ test('each live facing points to the right crop or a separately painted package'
   const original=new Set(archive.bays.flatMap(b=>b.prims))
   for(const p of [...changed.flatMap(b=>b.prims),...refills]){
     if(!p.img)continue
+    if(p.gallery){
+      assert.ok([44,47].includes(p.gallery))
+      assert.equal(p.source,'022-08')
+      assert.equal(p.w,p.h)
+      assert.deepEqual(p.uv,[0,0,1,1])
+      assert.equal(p.crop,undefined)
+      continue
+    }
     if(p.edition){
       assert.equal(p.edition,counterCards.get(p.edition.key))
       assert.equal(p.title,p.edition.title)
@@ -363,4 +374,36 @@ test('old stock stays off the live walls, return shelves and collector plates',(
   assert.ok(runs('Abyss Club').includes('001-04'))
   assert.ok(runs('Wreck Divers').includes('001-08'))
   assert.ok(!runs('Sky Forge').includes('002-09'))
+})
+
+test('Stamp Bar shows the two complete square Gallery portraits while preserving other source uses',()=>{
+  const displays=[...store.bays,...store.extras]
+  const sheets=display=>display.prims.filter(p=>p.source==='022-08')
+  const wall=store.extras.find(b=>b.title==='Ink Parade'&&sheets(b).length)
+  const previous=sheets(archive.extras[store.extras.indexOf(wall)])
+  assert.equal(previous.length,2)
+  assert.ok(previous.every(p=>p.img==='display-lab/prints/28.webp'&&!p.gallery))
+  assert.equal(displays.filter(b=>b!==wall).flatMap(sheets).length,3)
+  assert.ok(displays.filter(b=>b!==wall).flatMap(sheets).every(p=>p.img===previous[0].img))
+  const expected=[['Thumbsquish',44],['Vitreel',47]]
+  const prints=sheets(wall).sort((a,b)=>a.x-b.x)
+  assert.equal(prints.length,2)
+  for(const [i,p] of prints.entries()){
+    const [title,number]=expected[i]
+    const img='display-lab/casting/refs/'+title.toLowerCase()+'.jpg'
+    assert.equal(p.img,img)
+    assert.equal(readFileSync(assetUrl(img)).readUInt16BE(0),0xffd8)
+    assert.equal(plates.get(img)[3],img)
+    assert.deepEqual(describePrint(p),{title,kind:'Save Sparky',detail:'Gallery '+number,uv:[0,0,1,1]})
+    assert.equal(p.w,.796)
+    assert.equal(p.h,p.w)
+    assert.ok(p.mounted&&Math.abs(p.y+p.h/2-3.228)<1e-6)
+    for(const eye of [.95,PLAYER.eyeHeight])for(const turning of [false,true]){
+      const aim={x:wall.x-p.x,y:wall.y,z:wall.z-3.8,yaw:wall.ry,
+        pitch:Math.atan2(p.y+p.h/2-eye,3.8-p.z-p.d/2)}
+      const hit=inspectionTarget(displays,aim,eye,turning)
+      assert.equal(hit?.p,p)
+      assert.equal(hit.miss,0)
+    }
+  }
 })

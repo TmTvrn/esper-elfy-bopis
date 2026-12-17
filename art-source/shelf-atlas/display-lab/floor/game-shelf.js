@@ -1,3 +1,5 @@
+import { addPreview } from './miniatures.js'
+
 // The archive provides the physical runs, including the narrow books kept
 // spine-out, the tilted folios and the two piles on the release plinth.
 // Each publisher prints its own front and spine on one shared game sheet.
@@ -45,9 +47,7 @@ export function addGamePreview(tiles){
     [gameSheet,1792,512,256,gamePreview],
     [counterSheet,1520,1888,160,counterPreview],
   ]){
-    for(const [img,[u,v,d]] of tiles)
-      if(img!==key&&u<x+w&&u+d>x&&v<y+w&&v+d>y)throw Error('Game miniature collides with '+img)
-    tiles.set(key,[x,y,w,preview])
+    addPreview(tiles,key,x,y,w,preview)
   }
 }
 
