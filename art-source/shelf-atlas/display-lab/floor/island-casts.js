@@ -69,28 +69,71 @@ function mixers({box,disk,bead,ball,figure}){
   }
 }
 
-function swatches({box,disk,bead,figure}){
-  // Scene 022's colour tests become a strip of stamp pads. The blue ink
-  // creature is perched on the last few sheets left in the paper tray.
+// Gallery 732. The open stamp shows Blot's diamond face and two
+// spreading ink stains. Seven drops run down the folded sample below.
+function blotStamp({box,disk,bead},x,y){
+  const angle=-.179,ct=Math.cos(angle),st=Math.sin(angle)
+  const pivot=.646
+  function plate(part,u,h,z,w,H,d,c,turn=0){
+    part(x+u,y+h*ct-z*st,pivot+h*st+z*ct,w,H,d,c,angle,0,turn)
+  }
+  for(const k of [-1,1]){
+    box(x+k*.174,y+.029,pivot,.042,.059,.161,wood)
+    disk(x+k*.176,y+.051,pivot,.073,.073,.073,gold,0,0,half)
+  }
+  disk(x,y+.05,pivot,.037,.407,.037,ink,0,0,half)
+  plate(box,0,.236,0,.38,.395,.037,cherry)
+  plate(box,0,.233,.022,.351,.362,.025,gold)
+  plate(box,0,.233,.044,.329,.343,.024,plum)
+  plate(box,0,.233,.067,.206,.206,.044,mint,pi/4)
+  plate(box,0,.233,.088,.184,.184,.028,paper,pi/4)
+  for(const k of [-1,1]){
+    const u=.049*k,v=.237+k*.013
+    for(let i=0;i<3;i++)plate(bead,u,v,.108,.033,.081,.028,ink,i*pi/3)
+    plate(bead,u+.008*k,v+.009,.125,.014,.014,.011,sky)
+  }
+  plate(box,0,.293,.108,.015,.069,.017,ink)
+  for(let i=-1;i<=1;i++)plate(box,.024*i,.188+.005*i*i,.107,.028,.012,.019,ink,.401*i)
+  for(let j=-3;j<=3;j++){
+    const drop=.045+.061*(1-Math.abs(j)/3)
+    const u=x+.036*j,v=2.358-drop
+    box(u,v+drop/2,.856,.012,drop,.016,blue)
+    bead(u,v,.86,.027,.044,.028,ink)
+  }
+}
+
+function swatches(kit){
+  const {box,disk,bead,figure}=kit
+  // Scene 022's colour tests become a strip of stamp pads. The press
+  // sits on the last few sheets left in the paper tray.
   const h=2.302
   const pads=[
     ['plank_surveyor',-1.495,.471,.684,.418,.104,gold],
     ['lac',-1.096,.288,.667,.541,.138,cherry],
     ['blot',-.74,.394,.645,.391,-.061,mint],
-    ['scrivenfang',-.28,.473,.59,.491,-.197,blue]
+    [null,-.28,.473,.59,0,0,blue]
   ]
   for(const [id,x,w,z,s,a,c] of pads){
-    const depth=2*(.817-z),stack=id==='scrivenfang'?5:1
+    const depth=2*(.817-z),stack=id?1:5
     box(x,h+.026,z,w,.052,depth,wood)
     for(let i=0;i<stack;i++)
       box(x,h+.069+i*.033,z,w-.014,.031,depth-.019,i%2?gold:paper,0,i%2 ? .082 : 0)
     const top=h+.052+stack*.033
     box(x,top+.011,z,w-.043,.022,depth-.041,c)
-    figure(id,x,top+.022,z,s,a)
+    if(id){
+      // Swatch cards separate each silhouette from the giant pencil
+      // pot. Five register marks pick up the lights in Level Dawn's ruler.
+      const y=top+.022,back=z-depth/2+.012,height=s+.096
+      box(x,y+height/2,back,w-.006,height,.019,c)
+      box(x,y+height/2,back+.011,w-.035,height-.032,.013,id==='lac'?paper:plum)
+      for(let k=-2;k<=2;k++)
+        box(x+k*w*.15,y+height-.037,back+.019,.019,.021,.011,id==='lac'?cherry:gold)
+      figure(id,x,y,z,s,a)
+    }else blotStamp(kit,x,top+.022)
     // A little stamped proof folds down over the edge of each pad.
     box(x,h+.018,.828,w*.572,.14,.022,paper)
     box(x,h+.026,.842,w*.438,.088,.011,c)
-    disk(x,h+.029,.851,.056,.013,.056,paper,half)
+    if(id)disk(x,h+.029,.851,.056,.013,.056,paper,half)
   }
   // A trickle of lacquer from the wet test sheet and two spare daubers.
   for(let i=0;i<3;i++)
@@ -118,14 +161,35 @@ function watchtowers({box,disk,figure,ball}){
       ball(u,2.638,1.109,.054,paper)
     }
     for(let i=0;i<3;i++)box(x+(i-1)*.121,2.524,1.101,.058,.127,.017,ink)
-    figure(side<0?'wardenmoss':'shield_hulk',x,2.768,.911,side<0 ? .507 : .449,-side*.184)
+    if(side<0)figure('wardenmoss',x,2.768,.911,.507,.184)
+    else figure('shield_hulk',x+.008,2.768,.896,.421,-.184)
   }
   // A replacement stone for the broken column rides up on the red block.
   // Its clip grips the two studs in front of the hoist cables.
-  box(-.72,3.996,.827,.433,.041,.176,gold)
-  figure('silt_mender',-.72,4.017,.838,.354,.12)
+  // The lifting clamp echoes Kintsuga's stone scrolls, flutes and gold
+  // repairs (Gallery 81). The cables behind pass between the two jaws.
+  const center=-.72
+  box(center,4.002,.843,.433,.041,.163,ink)
+  box(center,4.114,.839,.412,.197,.142,paper)
+  box(center,4.212,.841,.49,.043,.156,gold)
+  for(const k of [-1,1]){
+    const u=center+k*.219
+    box(u,3.965,.833,.067,.271,.116,blue,0,0,-k*.327)
+    box(center+k*.257,3.834,.877,.101,.096,.052,gold)
+    box(center+k*.067,4.095,.912,.032,.133,.033,wood)
+    const cap=center+k*.186
+    for(const [d,z,c] of [[.198,.871,gold],[.164,.913,paper],[.123,.935,wood],[.087,.957,paper]])
+      disk(cap,4.118,z,d,.047,d,c,half)
+    disk(cap+k*.008,4.124,.984,.046,.031,.046,gold,half)
+    box(cap+k*.049,4.092,.976,.038,.079,.022,paper,0,0,-k*.456)
+    for(let i=-1;i<=1;i++)box(center+k*.251+i*.026,3.836,.908,.011,.051,.018,ink,0,0,.333)
+  }
+  for(const [u,y,a] of [[.008,4.058,-.397],[.009,4.109,.657],[.018,4.163,-.729]])
+    box(center+u,y,.92,.023,.081,.028,gold,0,0,a)
+  disk(center,4.215,.939,.102,.052,.102,ink,half)
+  box(center,4.215,.972,.057,.057,.023,mint,0,0,pi/4)
   box(1.652,3.536,.065,.493,.067,.733,blue)
-  figure('kintsuga',1.652,3.569,.014,.494,-.349)
+  figure('kintsuga',1.652,3.5695,.014,.494,-.349)
   for(let i=0;i<4;i++){
     const x=1.732+i*.019
     disk(x,3.587+i*.036,.344,.133,.036,.137,gold)
@@ -165,6 +229,10 @@ function troupe({box,disk,bead,ball,figure}){
 }
 
 function versus({box,figure,disk}){
+  function badge(u,y,z){
+    box(u,y,z-.024,.186,.095,.045,ink)
+    for(let i=0;i<3;i++)box(u,y+.026*i-.026,z,.049+.058*i,.027,.022,i===2?gold:cherry)
+  }
   // The fighters step out of the two screens onto their score bars.
   // Keep the controller's silhouette clear behind the little consoles.
   for(const side of [-1,1]){
@@ -172,7 +240,15 @@ function versus({box,figure,disk}){
     box(x,1.773,.611,.782,.076,.746,ink)
     for(let i=0;i<7;i++)box(x+(i-3)*.105,1.773,.997,.094,.04,.029,i===3+3*side?plum:c)
     for(const d of [-1,1])box(x+d*.323,1.687,.479,.047,.317,.049,blue,.862)
-    figure(side<0?'cram_yearn':'knuckle_vesper',x,1.812,.814,.537,-side*.336)
+    // One player fights with an orb, the other with polygon fists.
+    // Match Vertex Bruiser's triangular chest to its collector carton.
+    if(side<0)figure('cram_yearn',x,1.812,.814,.537,.336)
+    else {
+      for(const [h,d,t] of [[1.828,.514,plum],[1.851,.46,mint]])
+        disk(x,h,.799,d,.032,.41,t)
+      figure('vertex_bruiser',x,1.867,.821,.552,-.343)
+      badge(x,1.778,1.03)
+    }
   }
   // A collector's double pack with a recessed window and pixel coins
   // frames the unlockable pair above the block fighter.
@@ -187,6 +263,7 @@ function versus({box,figure,disk}){
     for(let i=-2;i<=2;i++)box(x+i*.149,y,1.279,.119,.036,.021,i%2?pink:sky)
   }
   figure('vertex_bruiser',x,h+.084,.97,.619,-.185)
+  badge(x,h+.044,1.308)
   disk(x,h+.891,.938,.592,.049,.592,plum)
   figure('tail_twins',x,h+.916,.938,.818,-.119)
   for(let i=0;i<3;i++){

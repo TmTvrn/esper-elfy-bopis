@@ -29,8 +29,18 @@ test('each placed model has one live home and every copy is accounted for once',
 })
 
 test('a shared department cannot hide a second game, and a missing code does not imply a second product',()=>{
-  assert.equal(use('vertex_bruiser','replay').role,'retail overlap')
-  assert.ok(differences.reviewBeyondRecordedDepartments.includes('vertex_bruiser'))
+  const fighter=byId.get('vertex_bruiser')
+  assert.deepEqual(fighter.local,['island-gamepad ×2'])
+  assert.deepEqual(fighter.secondary,[])
+  assert.ok(!differences.reviewBeyondRecordedDepartments.includes('vertex_bruiser'))
+  // Restore the former loan in memory to check the classifier without
+  // requiring a duplicate on the real shelf.
+  const replay=byId.get('grin_sack').home
+  assert.equal(replay.key,'replay')
+  assert.equal(replay.department,fighter.home.department)
+  const again=toyHomes([{...rows.find(r=>r.id===fighter.id),sites:[fighter.home,replay]}])
+  assert.equal(again.ledger[0].secondary[0].role,'retail overlap')
+  assert.ok(again.differences.reviewBeyondRecordedDepartments.includes(fighter.id))
   assert.equal(use('patchgrowl','studio').family,'same line')
   assert.equal(use('crinkleton','prize-acts').family,'same line')
   assert.equal(use('gauge_boiler','front29').role,'preview')

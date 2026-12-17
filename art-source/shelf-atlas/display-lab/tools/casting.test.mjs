@@ -36,7 +36,7 @@ test('the original Shardling and the toothy Cabinet 13 family retain their ident
 })
 
 test('the name shared by an island and wall leads to the right fixture',()=>{
-  for(const [id,shot] of [['jellykeep','island-gloop'],['scrivenfang','island-crayons'],['orbitot','plush'],
+  for(const [id,shot] of [['jellykeep','island-gloop'],['blot','island-crayons'],['orbitot','plush'],
     ['festival_herald','prize-acts'],['sporelight_drifter','story-end']]){
     assert.ok(rows.find(r=>r.id===id).sites.some(s=>s.key===shot),id)
   }
@@ -65,6 +65,10 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
 })
 
 for(const [id,homes,front,neighbor] of [
+  ['scrivenfang',{fold:1,front14:1},'island-crayons','blot'],
+  ['silt_mender',{front27:1},'island-fort','kintsuga'],
+  ['knuckle_vesper',{front36:1},'island-gamepad','cram_yearn'],
+  ['vertex_bruiser',{'island-gamepad':2},'replay','grin_sack'],
   ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','scrivenfang'],
   ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
   ['slate_porter',{quarry:1},'lift','arc_welder'],

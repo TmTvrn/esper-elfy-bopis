@@ -222,7 +222,7 @@ export function retroShow(kit){
     put('bulb',key,1.166,.523,.166,.118,.166,glow)
     if(i){
       put('rod',x-.079,1.161,.319,.438,.091,.425,sky)
-      figure('little_tubbs_3d',x-.079,1.206,.337,.539,-.089)
+      figure('little_tubbs_3d',x-.079,1.2065,.397,.505,-.089)
     }else figure('lucky_bull_3d',x+.047,1.116,.332,.698,.04)
   }
 
@@ -254,6 +254,38 @@ export function retroShow(kit){
   lamps(reel,2.629,.389,1.062,8,.061,ivory)
   lamps(reel,1.682,.429,1.137,9,.058,lemon)
 
+  // A portable version of the machine. The same cherries, star and
+  // seven sit on the little ivory drums. A gold token waits in the tray.
+  function pocketPrize(x){
+    const y=1.0855,z=.369
+    box(x,y+.034,z,.354,.068,.249,orange)
+    box(x,y+.022,z+.127,.323,.018,.014,gold)
+    box(x,y+.214,z,.333,.298,.195,coral)
+    box(x,y+.252,z+.094,.312,.181,.041,night)
+    for(let i=-1;i<=1;i++){
+      const u=x+i*.093
+      put('rod',u,y+.252,z+.111,.136,.083,.136,ivory,0,0,pi/2)
+      if(i===0)star(u,y+.252,z+.182,.036,orange)
+      if(i===1){
+        box(u,y+.278,z+.178,.057,.017,.018,ruby)
+        box(u+.006,y+.246,z+.179,.018,.069,.017,ruby,0,0,-.379)
+      }
+      if(i===-1)for(const s of [-1,1]){
+        box(u+s*.008,y+.262,z+.182,.007,.038,.013,'#166857',0,0,s*.339)
+        ball(u+s*.016,y+.237,z+.182,.033,ruby)
+      }
+    }
+    for(const s of [-1,1])box(x+s*.143,y+.25,z+.143,.016,.168,.071,gold)
+    box(x,y+.115,z+.099,.204,.062,.029,night)
+    box(x,y+.073,z+.136,.236,.028,.093,blue)
+    put('rod',x+.022,y+.103,z+.139,.08,.026,.081,gold)
+    box(x,y+.393,z,.288,.077,.174,cobalt)
+    lamps(x,y+.398,z+.086,.218,5,.031,lemon)
+    disc(x+.18,y+.22,z,.086,.114,gold)
+    box(x+.201,y+.283,z,.027,.166,.036,silver,0,0,-.227)
+    ball(x+.222,y+.368,z,.067,pink)
+  }
+
   // Two miniature prizes in an open-front box below the reels.
   box(reel,.867,.349,1.378,.293,.531,pink)
   box(reel,1.004,.358,1.395,.055,.553,ice)
@@ -263,7 +295,8 @@ export function retroShow(kit){
     disc(x,1.304,.116,.591,.044,sky)
     disc(x,1.304,.148,.535,.031,ice)
     put('rod',x,1.058,.373,.414,.055,.411,night)
-    figure(side>0?'vertex_bruiser':'grin_sack',x,1.085,.368,.474,-side*.076)
+    if(side<0)figure('grin_sack',x,1.0855,.368,.474,.076)
+    else pocketPrize(x)
     box(reel+side*.65,1.323,.309,.044,.626,.399,pink)
     star(reel+side*.565,.875,.617,.066,lemon)
   }
@@ -281,7 +314,7 @@ export function retroShow(kit){
   for(const [y,w,h,c] of [[.798,1.095,.157,blue],[.899,1.022,.046,ice],[.958,.899,.072,cobalt]])
     put('rod',host,y,.327,w,h,.56,c)
   lamps(host,.8,.591,.659,6,.058,lemon)
-  figure('anubis_3d',host,.994,.373,1.436,.017)
+  figure('anubis_3d',host,.994,.401,1.436,.017)
 
   // Vesper turns the striped bonus wheel. Its pointer, upright stand
   // and ball-ended handle read in profile from the aisle end.
