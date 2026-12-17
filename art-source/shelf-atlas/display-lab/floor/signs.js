@@ -23,7 +23,7 @@ function routeSigns() {
     marquee(r.i?-2.48:2.48,STEP+3.05,24.5,r.i?90:-90,2.54,.64,
       end.text,end.color,paper,loop)
   }
-  marquee(0,3.47,.41,0,6,.92,'B O P I S    ✦    THE STATION',ink,gold)
+  marquee(0,3.47,.41,0,6,.92,'EXIT    ✦    LUNA LINE','#087b81',paper)
   marquee(-15.5,2.97,2.82,0,3.6,.79,'STAGING   03',ink)
   marquee(-8.86,3.58,1.09,0,6.3,.66,'✦    DRIVE UP    ✦',ink,gold)
   marquee(13,STEP*2+2.68,30.54,180,3,.71,'RESERVE   R1',ink,gold)

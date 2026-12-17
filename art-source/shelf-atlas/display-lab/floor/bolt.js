@@ -11,25 +11,31 @@ function junction({put,label}){
   const grape='#643699',navy='#21173f',paper='#fff4cc',brass='#ffbe49'
   const y=4.15,z=5.13
   for(const side of [-1,1]){
-    const x=1.612*side
-    put('box',x,y,z,1.526,.488,.114,navy)
+    const x=1.506*side
+    put('box',x,y,z,1.742,.488,.114,navy)
     for(const k of [-1,1]){
       const hook=x+k*.512
       put('rod',hook,4.637,z,.043,.545,.043,brass)
       put('rod',hook,4.85,z,.088,.118,.088,navy)
-      put('box',x,y+k*.207,z,1.526,.031,.132,brass)
-      for(let i=-1;i<=1;i++)put('bulb',x+k*.692,y+i*.108,z-.059,.048,.048,.048,brass)
+      put('box',x,y+k*.207,z,1.742,.031,.132,brass)
+      for(const face of [-1,1])for(let i=-1;i<=1;i++)
+        put('bulb',x+k*.803,y+i*.108,z+face*.059,.048,.048,.048,brass)
     }
-    label(side<0?'CHECKOUT':'LANTERN LIFT',x,y,z-.066,pi,1.315,.335,navy,paper)
+    for(const face of [-1,1])
+      label(side<0?'CHECKOUT':'LANTERN LIFT',x,y,z+face*.067,face<0?pi:0,1.537,.366,navy,paper)
     // Pin the arrow on the outer end. A traveller looking into the shop
     // sees checkout on their right (−X) and the lift on their left (+X).
-    const pin=x+side*1.015
+    const pin=x+side*1.121
     for(const [d,col,depth] of [[.425,brass,.14],[.371,grape,.153]]){
       put('box',pin,y,z,d,d,depth,col,0,0,pi/4)
     }
-    put('box',pin,y,z-.081,.261,.054,.014,paper,0,0,side*pi/4)
-    put('box',pin,y+.09,z-.083,.21,.055,.014,paper)
-    put('box',pin+side*.085,y,z-.085,.055,.22,.014,paper)
+    // Returning from the wheel, the same turn is toward the viewer.
+    // Keep the arrows on the outer ends and aim the returns down.
+    for(const face of [-1,1]){
+      put('box',pin,y,z+face*.081,.261,.054,.014,paper,0,0,-face*side*pi/4)
+      put('box',pin,y-face*.09,z+face*.083,.21,.055,.014,paper)
+      put('box',pin+side*.085,y,z+face*.085,.055,.22,.014,paper)
+    }
 
     // Enamel echoes on the compass carpet. The lift door is around the
     // back of the crane, a little deeper into the hall than the till turn.
@@ -44,12 +50,12 @@ function junction({put,label}){
     ]
     for(const [u,v,a] of marks){
       put('rod',u*side,.003,v,.674,.006,.674,brass)
-      put('rod',u*side,.008,v,.613,.005,.613,grape)
+      put('rod',u*side,.008,v,.613,.005,.613,paper)
       const angle=side*a
       for(const k of [-1,1]){
         const dx=.116*k,dz=.049
         put('box',u*side+dx*Math.cos(angle)+dz*Math.sin(angle),.014,v-dx*Math.sin(angle)+dz*Math.cos(angle),
-          .346,.006,.095,paper,0,angle+k*.779)
+          .346,.006,.095,grape,0,angle+k*.779)
       }
     }
   }

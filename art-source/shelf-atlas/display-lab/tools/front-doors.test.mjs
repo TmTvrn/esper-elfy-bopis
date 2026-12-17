@@ -15,12 +15,14 @@ const queues=lanes.map(({x,number})=>({
 }))
 const ground=[...world.solids,...queues].filter(s=>s.maxY>.05&&s.minY<PLAYER.height)
 const collision=new CollisionWorld(ground.map(s=>({...s})))
-const signs=[],marks=[]
+const signs=[],returns=[],marks=[],chevrons=[],discs=[]
 decorate({box(){},ball(){},
   label(text,x,y,z,ry,w,h){
-    if(text==='CHECKOUT'||text==='LANTERN LIFT')signs.push({text,x,y,z,ry,w,h})
+    if(text==='CHECKOUT'||text==='LANTERN LIFT')(ry===0?returns:signs).push({text,x,y,z,ry,w,h})
   },
-  put(type,x,y,z,w,h){
+  put(type,x,y,z,w,h,d,color){
+    if(type==='box'&&y===.014&&w===.346)chevrons.push(color)
+    if(type==='rod'&&y===.008&&w===.613)discs.push(color)
     // Collect the brass floor discs by their flush bottom faces.
     if(type==='rod'&&y===h/2&&w>.5&&Math.abs(x)<7&&z>3&&z<10)marks.push([x,z])
   }
@@ -89,4 +91,27 @@ test('checkout and lift tickets face arriving visitors at both eye heights',()=>
       }
     }
   }
+})
+
+test('guests returning from the wheel see the two tickets and six high-contrast arrows',()=>{
+  assert.equal(returns.length,2)
+  for(const face of returns){
+    const front=signs.find(s=>s.text===face.text)
+    assert.equal(face.x,front.x)
+    assert.ok(face.z>front.z&&face.w>1.5)
+    assert.equal(Math.sign(face.x),face.text==='CHECKOUT'?-1:1)
+    for(const y of [cartEye,PLAYER.eyeHeight]){
+      const eye=new Vector3(0,y,14.69)
+      for(const dx of [-1,1])for(const dy of [-1,1]){
+        const end=new Vector3(face.x+dx*face.w/2,face.y+dy*face.h/2,face.z)
+        const ray=new Ray(eye,end.clone().sub(eye).normalize())
+        for(const s of world.solids){
+          const hit=ray.intersectBox(new Box3(new Vector3(s.minX,s.minY,s.minZ),new Vector3(s.maxX,s.maxY,s.maxZ)),new Vector3())
+          if(hit&&hit.distanceTo(eye)<eye.distanceTo(end))assert.fail(s.area+' hides '+face.text)
+        }
+      }
+    }
+  }
+  assert.deepEqual(discs,Array(6).fill('#fff4cc'))
+  assert.deepEqual(chevrons,Array(12).fill('#643699'))
 })
