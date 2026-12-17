@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__precision-finish-craft-paints/dieline.json",
+   "commit": null,
+   "sha256": "7f8b361f8366ff34a893f0d680a2c5c12fb12ebb050cbf12c7815fe9e970e392"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__precision-finish-craft-paints-flat-hi.png",
+   "commit": null,
+   "sha256": "af5ac3b70a6ca62396ffd8d00ce8d112c2db278d02ecc55f0f8a3b0183d09f61"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__precision-finish-craft-paints/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "39ce6ef8f288cfeea57b31428c2a83c6be16bf33aa298a816358c202e0e868a2",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.8014,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.801 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    552,
+    560
+   ],
+   "size_mm": [
+    197,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.273438,
+    0.277344
+   ],
+   "uv_gl": [
+    0.003906,
+    0.722656,
+    0.273438,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    576,
+    8,
+    1008,
+    560
+   ],
+   "size_mm": [
+    360,
+    200
+   ],
+   "uv": [
+    0.28125,
+    0.003906,
+    0.773438,
+    0.277344
+   ],
+   "uv_gl": [
+    0.28125,
+    0.722656,
+    0.773438,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    8,
+    584,
+    552,
+    560
+   ],
+   "size_mm": [
+    197,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.285156,
+    0.273438,
+    0.558594
+   ],
+   "uv_gl": [
+    0.003906,
+    0.441406,
+    0.273438,
+    0.714844
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    576,
+    584,
+    1008,
+    560
+   ],
+   "size_mm": [
+    360,
+    200
+   ],
+   "uv": [
+    0.28125,
+    0.285156,
+    0.773438,
+    0.558594
+   ],
+   "uv_gl": [
+    0.28125,
+    0.441406,
+    0.773438,
+    0.714844
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1160,
+    1008,
+    552
+   ],
+   "size_mm": [
+    360,
+    197
+   ],
+   "uv": [
+    0.003906,
+    0.566406,
+    0.496094,
+    0.835938
+   ],
+   "uv_gl": [
+    0.003906,
+    0.164062,
+    0.496094,
+    0.433594
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1032,
+    1160,
+    1008,
+    552
+   ],
+   "size_mm": [
+    360,
+    197
+   ],
+   "uv": [
+    0.503906,
+    0.566406,
+    0.996094,
+    0.835938
+   ],
+   "uv_gl": [
+    0.503906,
+    0.164062,
+    0.996094,
+    0.433594
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 360,
+   "H": 200,
+   "D": 197,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 137.9,
+   "window": "51.0,136.0,258.0,48.0",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__precision-finish-craft-paints/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__precision-finish-craft-paints-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__precision-finish-craft-paints/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:16:50Z"
+ }
+}

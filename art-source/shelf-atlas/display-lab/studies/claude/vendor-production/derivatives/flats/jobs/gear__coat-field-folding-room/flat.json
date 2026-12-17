@@ -1,0 +1,61 @@
+{
+ "job_id": "gear/coat-field-folding-room",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  500,
+  400,
+  120
+ ],
+ "package_mm_spec": "500x400x120",
+ "fixture": "Ink Parade wall",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#0d2431",
+ "flood_colour": "#122b36",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": "#9a8f7c"
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/face.png",
+   "sha256": "a8ac33357cdfd6f0d7172079dcd79a8d6403195542f6cb0d90008c95f48c7711",
+   "px": [
+    1536,
+    1024
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39",
+ "windows_front_mm": [
+  "290.0,73.3,180.0,196.7",
+  "260.0,290.0,215.0,50.0"
+ ],
+ "flags": [
+  "window"
+ ],
+ "lowres": [],
+ "notes": "windows follow the arched diorama opening and the jar strip printed on the face",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

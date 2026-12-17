@@ -1,0 +1,56 @@
+{
+ "job_id": "studies/static-bloom-ear-cuffs",
+ "status": "ready",
+ "worker": "F4",
+ "template": "blister",
+ "package_format_spec": "blister",
+ "package_mm": [
+  120,
+  200,
+  30
+ ],
+ "package_mm_spec": "120x200x30",
+ "fixture": "Palace Charms island",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#131840",
+ "flood_colour": "#0d1125",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+   "sha256": "10754bba9c62736b0108f8d94ddc29fd0a6b738afa75e5c01e8fba6d0fbabf17",
+   "px": [
+    1122,
+    1402
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "bubble plan omitted",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

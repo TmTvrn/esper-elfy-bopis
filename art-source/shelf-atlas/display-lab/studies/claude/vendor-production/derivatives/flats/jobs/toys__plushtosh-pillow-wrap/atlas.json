@@ -1,0 +1,133 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/dieline.json",
+   "commit": null,
+   "sha256": "6d25921ed8d71f03cccb61423c6a1a2fa77fbb1b91664773c011610f07294cf4"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__plushtosh-pillow-wrap-flat-hi.png",
+   "commit": null,
+   "sha256": "ab6e9bfc5d61207ecb7552daafe29a44498d9d3132284a01fa6111b819579718"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "606d018db3c5096ac2258c46a164ba6190c14e512b855e6da99dc4cb9fa89c36",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.9837,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.984 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    985
+   ],
+   "size_mm": [
+    338,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.484863
+   ],
+   "uv_gl": [
+    0.003906,
+    0.515137,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    985
+   ],
+   "size_mm": [
+    338,
+    330
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.484863
+   ],
+   "uv_gl": [
+    0.503906,
+    0.515137,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1009,
+    1008,
+    677
+   ],
+   "size_mm": [
+    338,
+    227.0
+   ],
+   "uv": [
+    0.003906,
+    0.492676,
+    0.496094,
+    0.823242
+   ],
+   "uv_gl": [
+    0.003906,
+    0.176758,
+    0.496094,
+    0.507324
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 338,
+   "H": 330,
+   "gusset": 113.5,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__plushtosh-pillow-wrap-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:28Z"
+ }
+}

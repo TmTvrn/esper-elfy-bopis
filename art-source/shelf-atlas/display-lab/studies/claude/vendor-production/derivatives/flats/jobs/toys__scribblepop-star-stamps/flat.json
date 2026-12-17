@@ -1,0 +1,65 @@
+{
+ "job_id": "toys/scribblepop-star-stamps",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  200,
+  200,
+  60
+ ],
+ "package_mm_spec": "200x200x60",
+ "fixture": "Ink Parade island",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#491a62",
+ "flood_colour": "#491a62",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.png",
+   "sha256": "fdd5fdf69ae786ffa5da0554bfff9a2685f30501f1a5cdd843b289ba1f656641",
+   "px": [
+    578,
+    704
+   ],
+   "panel": "front"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face-2.png",
+   "sha256": "03637e10d30b5c4bb9f3a52564bd21b9d56bd48d4a18566cea4bbfb608005b64",
+   "px": [
+    1156,
+    712
+   ],
+   "panel": "right"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

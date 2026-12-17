@@ -1,0 +1,56 @@
+{
+ "job_id": "toys/baby-muscles-grip-rattle",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  417,
+  538,
+  227
+ ],
+ "package_mm_spec": "417x538x227",
+ "fixture": "Bay 30 Tumble Yard",
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#e4ddca",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+   "sha256": "7252147014ba9e2bbf431e3994e0ffcd79351c6f1f62ea63378bd695a1df356e",
+   "px": [
+    666,
+    890
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

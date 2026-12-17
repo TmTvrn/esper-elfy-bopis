@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1605.00mm" height="1169.75mm" viewBox="-15.00 -15.00 1605.00 1169.75">
+<title>studies/jireh-rift-echo-drums flat · studies/jireh-rift-echo-drums · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1605.00" height="1169.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="252.00,1063.00 254.86,832.00 256.98,863.01 164.13,991.00 13.02,991.00 12.01,821.34 -3.00,807.84 -3.00,292.16 12.03,278.64 13.02,236.99 105.87,109.00 256.98,109.00 257.98,277.00 792.02,277.00 793.02,109.00 944.13,109.00 1036.98,236.99 1034.86,268.00 1032.00,36.98 1033.50,36.99 1033.50,31.85 1034.16,25.17 1036.15,18.60 1039.39,12.55 1043.74,7.24 1049.05,2.89 1055.10,-0.35 1061.67,-2.34 1068.35,-3.00 1541.65,-3.00 1548.33,-2.34 1554.90,-0.35 1560.95,2.89 1566.26,7.24 1570.61,12.55 1573.85,18.60 1575.84,25.17 1576.50,31.85 1576.50,37.00 1578.00,37.00 1578.00,823.00 1037.98,823.00 1036.98,991.00 885.87,991.00 793.02,863.01 795.14,832.00 798.00,1063.00 796.50,1063.00 796.50,1068.15 795.84,1074.83 793.85,1081.40 790.61,1087.45 786.26,1092.76 780.95,1097.11 774.90,1100.35 768.33,1102.34 761.65,1103.00 288.35,1103.00 281.67,1102.34 275.10,1100.35 269.05,1097.11 263.74,1092.76 259.39,1087.45 256.15,1081.40 254.16,1074.83 253.50,1068.15 253.50,1063.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.8025"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="277.0" width="246" height="546"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(135.00 550.00) rotate(0) translate(-120.00 -270.00)"><rect x="-3" y="-3" width="246" height="546" fill="#020202"/><g transform="translate(5.00 475.20) rotate(-90)"><svg x="0.00" y="11.73" width="410.40" height="206.55" viewBox="188.00 314.72 780.80 392.96">
+
+
+<defs>
+<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="343.88" font-weight="900" letter-spacing="6.88" x="575" y="575" text-anchor="middle" xml:space="preserve">RIFT</text>
+<text id="left-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90.01" font-weight="800" font-style="italic" x="570" y="702" text-anchor="middle" xml:space="preserve">ECHO DRUMS</text>
+</defs>
+
+<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#8fe02a" stroke="#8fe02a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#c9ccd1"/></g>
+<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#c8f03a"/></g>
+</svg></g></g></g>
+<clipPath id="clip-front"><rect x="252.0" y="277.0" width="546" height="546"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(525.00 550.00) rotate(0) translate(-270.00 -270.00)"><rect x="-3" y="-3" width="546" height="546" fill="#000000"/><image href="../../../faces/studies__jireh-rift-echo-drums/face.png" xlink:href="../../../faces/studies__jireh-rift-echo-drums/face.png" x="0.00" y="67.50" width="540.00" height="405.00" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-right"><rect x="792.0" y="277.0" width="246" height="546"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(915.00 550.00) rotate(0) translate(-120.00 -270.00)"><rect x="-3" y="-3" width="246" height="546" fill="#020202"/><g transform="translate(5.00 475.20) rotate(-90)"><svg x="0.00" y="11.73" width="410.40" height="206.55" viewBox="188.00 314.72 780.80 392.96">
+
+
+<defs>
+<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="343.88" font-weight="900" letter-spacing="6.88" x="575" y="575" text-anchor="middle" xml:space="preserve">RIFT</text>
+<text id="right-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90.01" font-weight="800" font-style="italic" x="570" y="702" text-anchor="middle" xml:space="preserve">ECHO DRUMS</text>
+</defs>
+
+<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#8fe02a" stroke="#8fe02a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#c9ccd1"/></g>
+<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#c8f03a"/></g>
+</svg></g></g></g>
+<clipPath id="clip-back"><rect x="1032.0" y="277.0" width="546" height="546"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(1305.00 550.00) rotate(0) translate(-270.00 -270.00)"><rect x="-3" y="-3" width="546" height="546" fill="#020202"/><svg x="151.97" y="26.60" width="236.05" height="118.80" viewBox="188.00 314.72 780.80 392.96">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="343.88" font-weight="900" letter-spacing="6.88" x="575" y="575" text-anchor="middle" xml:space="preserve">RIFT</text>
+<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90.01" font-weight="800" font-style="italic" x="570" y="702" text-anchor="middle" xml:space="preserve">ECHO DRUMS</text>
+</defs>
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#8fe02a" stroke="#8fe02a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#c9ccd1"/></g>
+<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#c8f03a"/></g>
+</svg><text id="back-blurb" x="270.00" y="421.20" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:24.30px;fill:#f6f1e6">{{BLURB}}</text><svg x="210.00" y="512.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="clip-top"><rect x="1032.0" y="37.0" width="546" height="246"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(1305.00 160.00) rotate(180) translate(-270.00 -120.00)"><rect x="-3" y="-3" width="546" height="246" fill="#020202"/><svg x="103.09" y="36.00" width="333.81" height="168.00" viewBox="188.00 314.72 780.80 392.96">
+
+
+<defs>
+<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="343.88" font-weight="900" letter-spacing="6.88" x="575" y="575" text-anchor="middle" xml:space="preserve">RIFT</text>
+<text id="top-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90.01" font-weight="800" font-style="italic" x="570" y="702" text-anchor="middle" xml:space="preserve">ECHO DRUMS</text>
+</defs>
+
+<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#8fe02a" stroke="#8fe02a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#c9ccd1"/></g>
+<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#c8f03a"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_top"><rect x="1033.5" y="-3.0" width="543" height="46.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(1305.00 20.00) rotate(180) translate(-268.50 -20.00)"><rect x="-3" y="-3" width="543" height="46.0" fill="#020202"/></g></g>
+<clipPath id="clip-bottom"><rect x="252.0" y="817.0" width="546" height="246"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(525.00 940.00) rotate(0) translate(-270.00 -120.00)"><rect x="-3" y="-3" width="546" height="246" fill="#020202"/><svg x="150.78" y="60.00" width="238.44" height="120.00" viewBox="188.00 314.72 780.80 392.96">
+
+
+<defs>
+<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="343.88" font-weight="900" letter-spacing="6.88" x="575" y="575" text-anchor="middle" xml:space="preserve">RIFT</text>
+<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="90.01" font-weight="800" font-style="italic" x="570" y="702" text-anchor="middle" xml:space="preserve">ECHO DRUMS</text>
+</defs>
+
+<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#8fe02a" stroke="#8fe02a" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#c9ccd1"/></g>
+<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#c8f03a"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="253.5" y="1057.0" width="543" height="46.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(525.00 1080.00) rotate(0) translate(-268.50 -20.00)"><rect x="-3" y="-3" width="543" height="46.0" fill="#020202"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="285.00" width="230.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="260.00" y="285.00" width="530.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="800.00" y="285.00" width="230.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="1040.00" y="285.00" width="530.00" height="530.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="1040.00" y="45.00" width="530.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="1041.50" y="5.00" width="527.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="260.00" y="825.00" width="530.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+  <rect x="261.50" y="1065.00" width="527.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.963;stroke-dasharray:4.815 4.815"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,293.50 15.00,280.00 15.00,820.00 0.00,806.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.963" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M795.00,1060.00 L255.00,1060.00 M1035.00,40.00 L1575.00,40.00 M255.00,820.00 L15.00,820.00 L15.00,280.00 L255.00,280.00 L255.00,820.00 L795.00,820.00 L795.00,280.00 L1575.00,280.00 M1035.00,280.00 L1035.00,820.00 L795.00,820.00" style="fill:none;stroke:#00a651;stroke-width:1.605;stroke-dasharray:12.84 6.42"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M255.00,1060.00 L255.00,820.00 L254.00,862.00 L162.60,988.00 L16.00,988.00 L15.00,820.00 L0.00,806.50 L0.00,293.50 L15.00,280.00 L16.00,238.00 L107.40,112.00 L254.00,112.00 L255.00,280.00 L795.00,280.00 L796.00,112.00 L942.60,112.00 L1034.00,238.00 L1035.00,280.00 L1035.00,40.00 L1036.50,40.01 L1036.50,32.00 L1037.11,25.76 L1038.94,19.75 L1041.89,14.22 L1045.87,9.37 L1050.72,5.39 L1056.25,2.44 L1062.26,0.61 L1068.50,0.00 L1541.50,0.00 L1547.74,0.61 L1553.75,2.44 L1559.28,5.39 L1564.13,9.37 L1568.11,14.22 L1571.06,19.75 L1572.89,25.76 L1573.50,32.00 L1573.50,40.00 L1575.00,40.00 L1575.00,820.00 L1035.00,820.00 L1034.00,988.00 L887.40,988.00 L796.00,862.00 L795.00,820.00 L795.00,1060.00 L793.50,1060.00 L793.50,1068.00 L792.89,1074.24 L791.06,1080.25 L788.11,1085.78 L784.13,1090.63 L779.28,1094.61 L773.75,1097.56 L767.74,1099.39 L761.50,1100.00 L288.50,1100.00 L282.26,1099.39 L276.25,1097.56 L270.72,1094.61 L265.87,1090.63 L261.89,1085.78 L258.94,1080.25 L257.11,1074.24 L256.50,1068.00 L256.50,1060.00 L255.00,1060.00 M1035.00,40.00 L1036.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.605"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1128.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">studies/jireh-rift-echo-drums · </text>
+  <text x="-11.00" y="1139.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=540 H=540 D=240 glue=15.0 tuck=40.0 dust=168.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="1150.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

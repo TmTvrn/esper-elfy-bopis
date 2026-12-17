@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="765.00mm" height="531.75mm" viewBox="-15.00 -15.00 765.00 531.75">
+<title>toys/doodlevolt-stroke-kit flat · toys/doodlevolt-stroke-kit · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="765.00" height="531.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="72.00,444.00 74.43,392.99 76.91,392.57 53.46,426.00 13.07,426.00 12.03,382.36 -3.00,368.84 -3.00,93.16 12.12,79.55 13.09,69.43 36.54,36.00 76.93,36.00 77.93,78.00 372.07,78.00 373.07,36.00 413.46,36.00 436.91,69.43 434.43,69.01 432.00,17.98 433.50,17.99 433.50,16.65 433.87,12.93 434.99,9.22 436.82,5.79 439.29,2.79 442.29,0.32 445.72,-1.51 449.43,-2.63 453.15,-3.00 716.85,-3.00 720.57,-2.63 724.28,-1.51 727.71,0.32 730.71,2.79 733.18,5.79 735.01,9.22 736.13,12.93 736.50,16.65 736.50,18.00 738.00,18.00 738.00,384.00 437.93,384.00 436.93,426.00 396.54,426.00 373.09,392.57 375.57,392.99 378.00,444.00 376.50,444.00 376.50,445.35 376.13,449.07 375.01,452.78 373.18,456.21 370.71,459.21 367.71,461.68 364.28,463.51 360.57,464.63 356.85,465.00 93.15,465.00 89.43,464.63 85.72,463.51 82.29,461.68 79.29,459.21 76.82,456.21 74.99,452.78 73.87,449.07 73.50,445.35 73.50,444.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3825"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="78.0" width="66" height="306"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(45.00 231.00) rotate(0) translate(-30.00 -150.00)"><rect x="-3" y="-3" width="66" height="306" fill="#19181c"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="14.95" y="0.00" width="198.09" height="50.00" viewBox="157.31 103.89 969.61 244.73">
+
+
+<defs>
+<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="182.24" font-weight="900" font-style="italic" letter-spacing="-3.64" x="640" y="255" text-anchor="middle" xml:space="preserve">Doodlevolt</text>
+<text id="left-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="60.52" font-weight="700" letter-spacing="3.63" x="640" y="340" text-anchor="middle" xml:space="preserve">ART SUPPLIES</text>
+</defs>
+
+<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#101014" stroke="#101014" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#ff3d9a" stroke="#ff3d9a" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/></g>
+</svg></g></g></g>
+<clipPath id="clip-front"><rect x="72.0" y="78.0" width="306" height="306"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(225.00 231.00) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#191715"/><image href="../../../faces/toys__doodlevolt-stroke-kit/face.png" xlink:href="../../../faces/toys__doodlevolt-stroke-kit/face.png" x="0.00" y="102.27" width="300.00" height="95.47" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-right"><rect x="372.0" y="78.0" width="66" height="306"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(405.00 231.00) rotate(0) translate(-30.00 -150.00)"><rect x="-3" y="-3" width="66" height="306" fill="#19181c"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="14.95" y="0.00" width="198.09" height="50.00" viewBox="157.31 103.89 969.61 244.73">
+
+
+<defs>
+<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="182.24" font-weight="900" font-style="italic" letter-spacing="-3.64" x="640" y="255" text-anchor="middle" xml:space="preserve">Doodlevolt</text>
+<text id="right-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="60.52" font-weight="700" letter-spacing="3.63" x="640" y="340" text-anchor="middle" xml:space="preserve">ART SUPPLIES</text>
+</defs>
+
+<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#101014" stroke="#101014" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#ff3d9a" stroke="#ff3d9a" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/></g>
+</svg></g></g></g>
+<clipPath id="clip-back"><rect x="432.0" y="78.0" width="306" height="306"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(585.00 231.00) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#19181c"/><image href="../../../faces/toys__doodlevolt-stroke-kit/face-2.png" xlink:href="../../../faces/toys__doodlevolt-stroke-kit/face-2.png" x="48.78" y="66.00" width="202.44" height="144.00" preserveAspectRatio="none"/><svg x="41.05" y="5.00" width="217.90" height="55.00" viewBox="157.31 103.89 969.61 244.73">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="182.24" font-weight="900" font-style="italic" letter-spacing="-3.64" x="640" y="255" text-anchor="middle" xml:space="preserve">Doodlevolt</text>
+<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="60.52" font-weight="700" letter-spacing="3.63" x="640" y="340" text-anchor="middle" xml:space="preserve">ART SUPPLIES</text>
+</defs>
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#101014" stroke="#101014" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#ff3d9a" stroke="#ff3d9a" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/></g>
+</svg><text id="back-blurb" x="150.00" y="234.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:13.50px;fill:#f6f1e6">{{BLURB}}</text><svg x="90.00" y="272.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="clip-top"><rect x="432.0" y="18.0" width="306" height="66"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(585.00 51.00) rotate(180) translate(-150.00 -30.00)"><rect x="-3" y="-3" width="306" height="66" fill="#19181c"/><svg x="66.80" y="9.00" width="166.40" height="42.00" viewBox="157.31 103.89 969.61 244.73">
+
+
+<defs>
+<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="182.24" font-weight="900" font-style="italic" letter-spacing="-3.64" x="640" y="255" text-anchor="middle" xml:space="preserve">Doodlevolt</text>
+<text id="top-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="60.52" font-weight="700" letter-spacing="3.63" x="640" y="340" text-anchor="middle" xml:space="preserve">ART SUPPLIES</text>
+</defs>
+
+<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#101014" stroke="#101014" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#ff3d9a" stroke="#ff3d9a" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_top"><rect x="433.5" y="-3.0" width="303" height="27.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(585.00 10.50) rotate(180) translate(-148.50 -10.50)"><rect x="-3" y="-3" width="303" height="27.0" fill="#19181c"/></g></g>
+<clipPath id="clip-bottom"><rect x="72.0" y="378.0" width="306" height="66"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(225.00 411.00) rotate(0) translate(-150.00 -30.00)"><rect x="-3" y="-3" width="306" height="66" fill="#19181c"/><svg x="90.57" y="15.00" width="118.86" height="30.00" viewBox="157.31 103.89 969.61 244.73">
+
+
+<defs>
+<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="182.24" font-weight="900" font-style="italic" letter-spacing="-3.64" x="640" y="255" text-anchor="middle" xml:space="preserve">Doodlevolt</text>
+<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="60.52" font-weight="700" letter-spacing="3.63" x="640" y="340" text-anchor="middle" xml:space="preserve">ART SUPPLIES</text>
+</defs>
+
+<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#101014" stroke="#101014" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#ff3d9a" stroke="#ff3d9a" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="73.5" y="438.0" width="303" height="27.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(225.00 451.50) rotate(0) translate(-148.50 -10.50)"><rect x="-3" y="-3" width="303" height="27.0" fill="#19181c"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="86.00" width="50.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="80.00" y="86.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="380.00" y="86.00" width="50.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="440.00" y="86.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="440.00" y="26.00" width="290.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="441.50" y="5.00" width="287.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="80.00" y="386.00" width="290.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="81.50" y="446.00" width="287.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,94.50 15.00,81.00 15.00,381.00 0.00,367.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.459" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M375.00,441.00 L75.00,441.00 M435.00,21.00 L735.00,21.00 M75.00,381.00 L15.00,381.00 L15.00,81.00 L75.00,81.00 L75.00,381.00 L375.00,381.00 L375.00,81.00 L735.00,81.00 M435.00,81.00 L435.00,381.00 L375.00,381.00" style="fill:none;stroke:#00a651;stroke-width:0.765;stroke-dasharray:6.12 3.06"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M75.00,441.00 L75.00,381.00 L74.00,391.50 L51.90,423.00 L16.00,423.00 L15.00,381.00 L0.00,367.50 L0.00,94.50 L15.00,81.00 L16.00,70.50 L38.10,39.00 L74.00,39.00 L75.00,81.00 L375.00,81.00 L376.00,39.00 L411.90,39.00 L434.00,70.50 L435.00,81.00 L435.00,21.00 L436.50,21.01 L436.50,16.80 L436.82,13.52 L437.78,10.37 L439.33,7.47 L441.42,4.92 L443.97,2.83 L446.87,1.28 L450.02,0.32 L453.30,0.00 L716.70,0.00 L719.98,0.32 L723.13,1.28 L726.03,2.83 L728.58,4.92 L730.67,7.47 L732.22,10.37 L733.18,13.52 L733.50,16.80 L733.50,21.00 L735.00,21.00 L735.00,381.00 L435.00,381.00 L434.00,423.00 L398.10,423.00 L376.00,391.50 L375.00,381.00 L375.00,441.00 L373.50,441.00 L373.50,445.20 L373.18,448.48 L372.22,451.63 L370.67,454.53 L368.58,457.08 L366.03,459.17 L363.13,460.72 L359.98,461.68 L356.70,462.00 L93.30,462.00 L90.02,461.68 L86.87,460.72 L83.97,459.17 L81.42,457.08 L79.33,454.53 L77.78,451.63 L76.82,448.48 L76.50,445.20 L76.50,441.00 L75.00,441.00 M435.00,21.00 L436.50,21.00" style="fill:none;stroke:#e4002b;stroke-width:0.765"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="490.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/doodlevolt-stroke-kit · </text>
+  <text x="-11.00" y="501.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=300 D=60 glue=15.0 tuck=21.0 dust=42.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="512.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__charmstorm-letter-studio/dieline.json",
+   "commit": null,
+   "sha256": "efac656035018592f320565ca3160b1f63cf9310bca57beb87b99a69b54fddd4"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__charmstorm-letter-studio-flat-hi.png",
+   "commit": null,
+   "sha256": "418b0133b87cca3c9310af878946c43bb5be13ac9f3ba4dc89b26cd818e27f8e"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__charmstorm-letter-studio/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "db2017275f2bdf5cd3ddf242c6f7993245b4ecd38a316c28a146c13594dbfa8c",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.5437,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.544 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    283,
+    709
+   ],
+   "size_mm": [
+    80,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.14209,
+    0.350098
+   ],
+   "uv_gl": [
+    0.003906,
+    0.649902,
+    0.14209,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    307,
+    8,
+    1063,
+    709
+   ],
+   "size_mm": [
+    300,
+    200
+   ],
+   "uv": [
+    0.149902,
+    0.003906,
+    0.668945,
+    0.350098
+   ],
+   "uv_gl": [
+    0.149902,
+    0.649902,
+    0.668945,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1386,
+    8,
+    283,
+    709
+   ],
+   "size_mm": [
+    80,
+    200
+   ],
+   "uv": [
+    0.676758,
+    0.003906,
+    0.814941,
+    0.350098
+   ],
+   "uv_gl": [
+    0.676758,
+    0.649902,
+    0.814941,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    733,
+    1063,
+    709
+   ],
+   "size_mm": [
+    300,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.35791,
+    0.522949,
+    0.704102
+   ],
+   "uv_gl": [
+    0.003906,
+    0.295898,
+    0.522949,
+    0.64209
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1458,
+    1063,
+    283
+   ],
+   "size_mm": [
+    300,
+    80
+   ],
+   "uv": [
+    0.003906,
+    0.711914,
+    0.522949,
+    0.850098
+   ],
+   "uv_gl": [
+    0.003906,
+    0.149902,
+    0.522949,
+    0.288086
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1757,
+    1063,
+    283
+   ],
+   "size_mm": [
+    300,
+    80
+   ],
+   "uv": [
+    0.003906,
+    0.85791,
+    0.522949,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.522949,
+    0.14209
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300,
+   "H": 200,
+   "D": 80,
+   "glue": 15.0,
+   "tuck": 28.0,
+   "dust": 56.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__charmstorm-letter-studio/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__charmstorm-letter-studio-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__charmstorm-letter-studio/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:41Z"
+ }
+}

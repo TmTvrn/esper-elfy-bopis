@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
+   "commit": null,
+   "sha256": "540b498b5c7a51f936c394bf5f25d807d92bbbbef77ae956fb3c47f4b0232bd4"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__lord-of-the-dings-chime-game-flat-hi.png",
+   "commit": null,
+   "sha256": "72b45a4deb71aeff9c62a60f193508dc5cf0d92f45a03755374bbc7b6eecaa36"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "25b605beb94e113c2df0d0eefdf0597110eb1d8b294c0d69bb9eae2aeb618a3e",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.3625,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.362 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    283,
+    1276
+   ],
+   "size_mm": [
+    120,
+    540
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.14209,
+    0.626953
+   ],
+   "uv_gl": [
+    0.003906,
+    0.373047,
+    0.14209,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    307,
+    8,
+    709,
+    1276
+   ],
+   "size_mm": [
+    300,
+    540
+   ],
+   "uv": [
+    0.149902,
+    0.003906,
+    0.496094,
+    0.626953
+   ],
+   "uv_gl": [
+    0.149902,
+    0.373047,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    283,
+    1276
+   ],
+   "size_mm": [
+    120,
+    540
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.64209,
+    0.626953
+   ],
+   "uv_gl": [
+    0.503906,
+    0.373047,
+    0.64209,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1331,
+    8,
+    709,
+    1276
+   ],
+   "size_mm": [
+    300,
+    540
+   ],
+   "uv": [
+    0.649902,
+    0.003906,
+    0.996094,
+    0.626953
+   ],
+   "uv_gl": [
+    0.649902,
+    0.373047,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1300,
+    709,
+    283
+   ],
+   "size_mm": [
+    300,
+    120
+   ],
+   "uv": [
+    0.003906,
+    0.634766,
+    0.350098,
+    0.772949
+   ],
+   "uv_gl": [
+    0.003906,
+    0.227051,
+    0.350098,
+    0.365234
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    733,
+    1300,
+    709,
+    283
+   ],
+   "size_mm": [
+    300,
+    120
+   ],
+   "uv": [
+    0.35791,
+    0.634766,
+    0.704102,
+    0.772949
+   ],
+   "uv_gl": [
+    0.35791,
+    0.227051,
+    0.704102,
+    0.365234
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300,
+   "H": 540,
+   "D": 120,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__lord-of-the-dings-chime-game-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:05Z"
+ }
+}

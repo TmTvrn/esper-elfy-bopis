@@ -1,0 +1,106 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/dieline.json",
+   "commit": null,
+   "sha256": "a68342d61ddc8b1e48b6bce543ce163df8885f51abcf493fa73b6e584a25d15c"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bunker-boy-trail-beacon-flat-hi.png",
+   "commit": null,
+   "sha256": "aed13962deeeb29d95d6b14942ade62233fe0e684ec4807c30d1fb09784c825b"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "6d9ec3d4a64e00d7d1be6f0079b494aff85dfc3750a836ce587ea79d5446da33",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.0425,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1513
+   ],
+   "size_mm": [
+    200,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.742676
+   ],
+   "uv_gl": [
+    0.003906,
+    0.257324,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1513
+   ],
+   "size_mm": [
+    200,
+    300
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.742676
+   ],
+   "uv_gl": [
+    0.503906,
+    0.257324,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 200,
+   "H": 300,
+   "bubble_depth": 40,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bunker-boy-trail-beacon-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:06Z"
+ }
+}

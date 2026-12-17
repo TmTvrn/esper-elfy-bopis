@@ -1,0 +1,92 @@
+{
+ "job_id": "retail/buck-wild-camp-kitchen",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  279,
+  315,
+  150
+ ],
+ "package_mm_spec": "279x315x150",
+ "fixture": "Bay 37 Adventure Club (wall)",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#2f1b11",
+ "flood_colour": "#2f1b11",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png",
+   "sha256": "7d891963dab2c77c784a5f25e77e5021ac40d4bda21763711f6eef7913a4149a",
+   "px": [
+    1255,
+    1225
+   ],
+   "panel": "front"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-2.png",
+   "sha256": "28b05fb59b0e90f66237f5e97d8f3116cb9fe6536a985b37424b41295bf87326",
+   "px": [
+    648,
+    475
+   ],
+   "panel": "right"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.png",
+   "sha256": "c1c16a436751dae969f423300abfb5eb4b4697a5b01e668b52afc83f9acfcd42",
+   "px": [
+    392,
+    602
+   ],
+   "panel": "back"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-4.png",
+   "sha256": "3d2653c81d9f9fe0e01765855bd1965b4bb7def9f050e75840a67a0c1169aa0e",
+   "px": [
+    581,
+    584
+   ],
+   "panel": "back"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-5.png",
+   "sha256": "f9e0988987e630595f5f700818d1f0210cb1de75b52d8a618e60e6bc3112fdc4",
+   "px": [
+    633,
+    530
+   ],
+   "panel": "back"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

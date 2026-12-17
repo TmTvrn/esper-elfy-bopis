@@ -1,0 +1,56 @@
+{
+ "job_id": "toys/oddsock-club-letter-drawer",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  417,
+  538,
+  227
+ ],
+ "package_mm_spec": "417x538x227",
+ "fixture": "Bay 30 Tumble Yard",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#2c1d3e",
+ "flood_colour": "#161833",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/face.png",
+   "sha256": "8f710e60981ed8f5038ae729009a55004b246eb6368a621897922577d14d17f2",
+   "px": [
+    717,
+    584
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e3aa7c46ce122755907d3166d4fcd2680f47b14ccfe4fcad88e3ba46d9482689",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

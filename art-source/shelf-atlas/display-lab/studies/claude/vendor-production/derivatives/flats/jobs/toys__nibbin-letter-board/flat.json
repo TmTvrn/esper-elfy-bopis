@@ -1,0 +1,65 @@
+{
+ "job_id": "toys/nibbin-letter-board",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  417,
+  538,
+  227
+ ],
+ "package_mm_spec": "417x538x227",
+ "fixture": "Bay 30 Tumble Yard",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#d4a7a4",
+ "flood_colour": "#ded0bd",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face.png",
+   "sha256": "3c6d365706d87f451ae99f7a629912f61620d2f3b9e7d90eff34e0927e5829aa",
+   "px": [
+    916,
+    659
+   ],
+   "panel": "front"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+   "sha256": "690871f7bd0846ead8c5e4d461950a2fd90a7b04e1a3ecb2f18b2153e9fee2d3",
+   "px": [
+    916,
+    162
+   ],
+   "panel": "right"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

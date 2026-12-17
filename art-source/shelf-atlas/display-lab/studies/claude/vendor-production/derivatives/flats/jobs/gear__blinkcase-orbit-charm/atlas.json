@@ -1,0 +1,106 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/dieline.json",
+   "commit": null,
+   "sha256": "0f9a9a0f494e760c108cad752c50139e78df8e5f4d07624cd28210b2bd9d598e"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__blinkcase-orbit-charm-flat-hi.png",
+   "commit": null,
+   "sha256": "73dc537b6c877be0bc513f7b1e456982f098ddb72079a069b7e01bd7077663b9"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "53b10df75f23f3a8780edb204c58190926517e59c17798f58746218e90523e51",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 8.4042,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 8.404 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1681
+   ],
+   "size_mm": [
+    120,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.824707
+   ],
+   "uv_gl": [
+    0.003906,
+    0.175293,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1681
+   ],
+   "size_mm": [
+    120,
+    200
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.824707
+   ],
+   "uv_gl": [
+    0.503906,
+    0.175293,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 120,
+   "H": 200,
+   "bubble_depth": 30,
+   "flange": 8.0,
+   "hang": "tab"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__blinkcase-orbit-charm-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:39Z"
+ }
+}

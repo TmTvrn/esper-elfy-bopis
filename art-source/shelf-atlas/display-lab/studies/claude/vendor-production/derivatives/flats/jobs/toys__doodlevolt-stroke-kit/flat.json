@@ -1,0 +1,65 @@
+{
+ "job_id": "toys/doodlevolt-stroke-kit",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  300,
+  300,
+  60
+ ],
+ "package_mm_spec": "300x300x60",
+ "fixture": "Ink Parade island",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#191715",
+ "flood_colour": "#19181c",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face.png",
+   "sha256": "6c4f536169a949da3d821b51ec5f3a01d5dda658b8372281cf56d1fc525545fe",
+   "px": [
+    1257,
+    400
+   ],
+   "panel": "front"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.png",
+   "sha256": "efc652f4e2b8118bb91c8fa1d29b8a4e82ab9dccbc2ec734d9d829f7122c7752",
+   "px": [
+    1306,
+    929
+   ],
+   "panel": "back"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

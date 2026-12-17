@@ -1,0 +1,329 @@
+[
+ {
+  "job": "gear/patchbay-mini-synth",
+  "template": "carton",
+  "W": 360,
+  "H": 300,
+  "D": 120
+ },
+ {
+  "job": "retail/echo-pulse-makers",
+  "template": "carton",
+  "W": 420,
+  "H": 420,
+  "D": 160
+ },
+ {
+  "job": "retail/think-drip-makers",
+  "template": "carton",
+  "W": 300,
+  "H": 300,
+  "D": 50
+ },
+ {
+  "job": "retail/tideform-makers",
+  "template": "carton",
+  "W": 300,
+  "H": 300,
+  "D": 80
+ },
+ {
+  "job": "gear/arrowhead-ranch-trail-shelter",
+  "template": "carton",
+  "W": 700,
+  "H": 450,
+  "D": 300
+ },
+ {
+  "job": "gear/bunker-boy-trail-beacon",
+  "template": "blister",
+  "W": 200,
+  "H": 300,
+  "D": 40,
+  "hang": "hole",
+  "notes": "face already shows the clamshell; bubble plan omitted, product printed on the card",
+  "band": "#c9b48a"
+ },
+ {
+  "job": "gear/campoodle-nesting-flask",
+  "template": "blister",
+  "W": 220,
+  "H": 315,
+  "D": 90,
+  "hang": "tab",
+  "notes": "bubble plan omitted; flask and mug printed on the card"
+ },
+ {
+  "job": "retail/buck-wild-camp-kitchen",
+  "template": "carton",
+  "W": 279,
+  "H": 315,
+  "D": 150
+ },
+ {
+  "job": "retail/zipzap-camp-goods-foldout",
+  "template": "carton",
+  "W": 600,
+  "H": 400,
+  "D": 300,
+  "band": "#f3ead6"
+ },
+ {
+  "job": "studies/field-office-press-pocket-guide",
+  "template": "carton",
+  "W": 150,
+  "H": 220,
+  "D": 20,
+  "type_vb": [
+   50,
+   60,
+   620,
+   190
+  ],
+  "band": "#d8382a"
+ },
+ {
+  "job": "studies/nightcrawler-field-lamp",
+  "template": "blister",
+  "W": 200,
+  "H": 315,
+  "D": 200,
+  "hang": "hole",
+  "notes": "spec says carton; the face is a hanging blister card, so blister template; bubble plan omitted"
+ },
+ {
+  "job": "gear/coat-field-folding-room",
+  "template": "carton",
+  "W": 500,
+  "H": 400,
+  "D": 120,
+  "windows": [
+   [
+    0.58,
+    0.12,
+    0.94,
+    0.71
+   ],
+   [
+    0.52,
+    0.77,
+    0.95,
+    0.92
+   ]
+  ],
+  "notes": "windows follow the arched diorama opening and the jar strip printed on the face",
+  "band": "#9a8f7c"
+ },
+ {
+  "job": "gear/precision-finish-craft-paints",
+  "template": "carton",
+  "W": 360,
+  "H": 200,
+  "D": 197,
+  "windows": [
+   [
+    0.07,
+    0.68,
+    0.93,
+    0.92
+   ]
+  ],
+  "notes": "window follows the jar tray printed on the face"
+ },
+ {
+  "job": "toys/doodlevolt-stroke-kit",
+  "template": "carton",
+  "W": 300,
+  "H": 300,
+  "D": 60
+ },
+ {
+  "job": "toys/kiln-and-line-light-tiles",
+  "template": "carton",
+  "W": 300,
+  "H": 300,
+  "D": 80,
+  "windows": [
+   [
+    0.31,
+    0.11,
+    0.95,
+    0.88
+   ]
+  ],
+  "notes": "rounded-rectangle window inside the printed wavy window"
+ },
+ {
+  "job": "toys/paintpuddle-studio-roller-pods",
+  "template": "carton",
+  "W": 200,
+  "H": 200,
+  "D": 60,
+  "no_top_face": true
+ },
+ {
+  "job": "toys/scribblepop-star-stamps",
+  "template": "carton",
+  "W": 200,
+  "H": 200,
+  "D": 60
+ },
+ {
+  "job": "gear/fix-flow-effects-dial",
+  "template": "blister",
+  "W": 300,
+  "H": 300,
+  "D": 120,
+  "hang": "hole",
+  "notes": "spec says carton; the face is a die-cut hanging blister card, so blister template; bubble plan omitted",
+  "type_vb": [
+   130,
+   180,
+   1000,
+   170
+  ]
+ },
+ {
+  "job": "gear/lord-of-the-dings-chime-game",
+  "template": "carton",
+  "W": 300,
+  "H": 540,
+  "D": 120
+ },
+ {
+  "job": "retail/taffy-circuit-pixel-pod",
+  "template": "carton",
+  "W": 340,
+  "H": 206,
+  "D": 80
+ },
+ {
+  "job": "retail/wildflower-frequency-sound-vase",
+  "template": "carton",
+  "W": 300,
+  "H": 540,
+  "D": 300
+ },
+ {
+  "job": "studies/jireh-rift-echo-drums",
+  "template": "carton",
+  "W": 540,
+  "H": 540,
+  "D": 240
+ },
+ {
+  "job": "toys/baby-muscles-grip-rattle",
+  "template": "carton",
+  "W": 417,
+  "H": 538,
+  "D": 227
+ },
+ {
+  "job": "toys/fuzzy-theory-plush-and-clip",
+  "template": "carton",
+  "W": 329,
+  "H": 330,
+  "D": 227
+ },
+ {
+  "job": "gear/bloblight-lamp-pair",
+  "template": "carton",
+  "W": 428,
+  "H": 533,
+  "D": 300,
+  "front": "face-2.png",
+  "notes": "face.png is the logo detail; the lamp photo face-2 is used on FRONT and the logo goes to the back"
+ },
+ {
+  "job": "studies/snugbug-nook",
+  "template": "pouch",
+  "W": 338,
+  "H": 330,
+  "D": 227
+ },
+ {
+  "job": "toys/peppermoon-crescent-light",
+  "template": "carton",
+  "W": 400,
+  "H": 323,
+  "D": 200
+ },
+ {
+  "job": "toys/phantom-picnic-pouch",
+  "template": "carton",
+  "W": 250,
+  "H": 330,
+  "D": 227
+ },
+ {
+  "job": "toys/plushtosh-pillow-wrap",
+  "template": "pouch",
+  "W": 338,
+  "H": 330,
+  "D": 227,
+  "front": "face-2.png",
+  "notes": "face.png is only the name strip; the tray photo face-2 is used on FRONT"
+ },
+ {
+  "job": "toys/nibbin-letter-board",
+  "template": "carton",
+  "W": 417,
+  "H": 538,
+  "D": 227
+ },
+ {
+  "job": "toys/oddbean-learning-goods-slider-panel",
+  "template": "carton",
+  "W": 417,
+  "H": 538,
+  "D": 227
+ },
+ {
+  "job": "toys/oddsock-club-letter-drawer",
+  "template": "carton",
+  "W": 417,
+  "H": 538,
+  "D": 227
+ },
+ {
+  "job": "toys/soft-apocalypse-blocks",
+  "template": "carton",
+  "W": 417,
+  "H": 538,
+  "D": 227
+ },
+ {
+  "job": "gear/blinkcase-orbit-charm",
+  "template": "blister",
+  "W": 120,
+  "H": 200,
+  "D": 30,
+  "hang": "tab",
+  "notes": "bubble plan omitted"
+ },
+ {
+  "job": "gear/charmstorm-letter-studio",
+  "template": "carton",
+  "W": 300,
+  "H": 200,
+  "D": 80
+ },
+ {
+  "job": "gear/clink-club-chime-bracelet",
+  "template": "blister",
+  "W": 200,
+  "H": 200,
+  "D": 80,
+  "hang": "hole",
+  "notes": "spec says carton; the face is a blister card with a header, so blister template; bubble plan omitted"
+ },
+ {
+  "job": "studies/static-bloom-ear-cuffs",
+  "template": "blister",
+  "W": 120,
+  "H": 200,
+  "D": 30,
+  "hang": "tab",
+  "notes": "bubble plan omitted"
+ }
+]

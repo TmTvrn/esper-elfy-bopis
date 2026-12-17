@@ -1,0 +1,71 @@
+job_id	status	template	package_mm	flags
+gear/patchbay-mini-synth	ready	carton	360x300x120	
+retail/echo-pulse-makers	ready	carton	420x420x160	
+retail/think-drip-makers	ready	carton	300x300x50	
+retail/tideform-makers	ready	carton	300x300x80	
+gear/arrowhead-ranch-trail-shelter	ready	carton	700x450x300	
+gear/bunker-boy-trail-beacon	ready	blister	200x300x40	
+gear/campoodle-nesting-flask	ready	blister	220x315x90	
+gear/ravine-club-trail-pack	skip-not-boxed	-	350x450x150	hang (garment/hanger item, not boxed)
+retail/buck-wild-camp-kitchen	ready	carton	279x315x150	
+retail/zipzap-camp-goods-foldout	ready	carton	600x400x300	
+studies/field-office-press-pocket-guide	ready	carton	150x220x20	
+studies/nightcrawler-field-lamp	ready	blister	200x315x200	spec-carton
+gear/coat-field-folding-room	ready	carton	500x400x120	window
+gear/precision-finish-craft-paints	ready	carton	360x200x197	window
+toys/doodlevolt-stroke-kit	ready	carton	300x300x60	
+toys/kiln-and-line-light-tiles	ready	carton	300x300x80	window
+toys/paintpuddle-studio-roller-pods	ready	carton	200x200x60	
+toys/scribblepop-star-stamps	ready	carton	200x200x60	
+gear/fix-flow-effects-dial	ready	blister	300x300x120	spec-carton
+gear/lord-of-the-dings-chime-game	ready	carton	300x540x120	
+retail/taffy-circuit-pixel-pod	ready	carton	340x206x80	
+retail/wildflower-frequency-sound-vase	ready	carton	300x540x300	
+studies/jireh-rift-echo-drums	ready	carton	540x540x240	
+toys/baby-muscles-grip-rattle	ready	carton	417x538x227	
+toys/fuzzy-theory-plush-and-clip	ready	carton	329x330x227	
+gear/bloblight-lamp-pair	ready	carton	428x533x300	
+gear/pogoform-play-furniture	skip-not-boxed	-	1800x600x900	loose
+studies/snugbug-nook	ready	pouch	338x330x227	
+toys/peppermoon-crescent-light	ready	carton	400x323x200	
+toys/phantom-picnic-pouch	ready	carton	250x330x227	
+toys/plushtosh-pillow-wrap	ready	pouch	338x330x227	
+toys/nibbin-letter-board	ready	carton	417x538x227	
+toys/oddbean-learning-goods-slider-panel	ready	carton	417x538x227	
+toys/oddsock-club-letter-drawer	ready	carton	417x538x227	
+toys/soft-apocalypse-blocks	ready	carton	417x538x227	
+gear/basement-ufo-star-jacket	skip-not-boxed	-	600x1000x100	hang (garment/hanger item, not boxed)
+gear/cloudberry-rain-loop-cape	skip-not-boxed	-	600x1100x100	hang (garment/hanger item, not boxed)
+retail/bohemian-blends-hangtag	skip-not-boxed	-	500x900x80	hang (garment/hanger item, not boxed)
+retail/odd-orchid-apparel	skip-not-boxed	-	2400x3000x50	loose
+retail/velvet-zip-letter-pockets	skip-not-boxed	-	500x900x80	hang (garment/hanger item, not boxed)
+toys/packier-expedition-pack	skip-not-boxed	-	-	no face spec (Packier, Astra skip list)
+gear/blinkcase-orbit-charm	ready	blister	120x200x30	
+gear/charmstorm-letter-studio	ready	carton	300x200x80	
+gear/clink-club-chime-bracelet	ready	blister	200x200x80	spec-carton
+retail/velvet-comet-orbit-pouch	skip-not-boxed	-	200x300x40	hang (garment/hanger item, not boxed)
+studies/static-bloom-ear-cuffs	ready	blister	120x200x30	
+toys/loopie-charm-stand	skip-not-boxed	-	300x400x200	loose
+studies/mikes-hidden-workshop	skip-not-boxed	-	300x320x200	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+gear/turbo-fern-identity	skip-not-boxed	-	200x300x40	blister in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/jelly-milk-queue-board	skip-not-boxed	-	600x1100x400	loose in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/jelly-milk-side-menu	skip-not-boxed	-	355x640x255	loose in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/melt-house-counter	skip-not-boxed	-	355x640x255	loose in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/sprout-riot-menu	skip-not-boxed	-	355x640x255	loose in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/rh-hvac-access-panel	skip-not-boxed	-	330x425x250	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/power-pros-dock	skip-not-boxed	-	900x350x290	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+retail/vitra-floor-track-tiles	skip-not-boxed	-	900x350x290	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/gritvow-plate	skip-not-boxed	-	300x330x200	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/gritvow-sweepvolt	skip-not-boxed	-	300x330x200	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-bloblight	skip-not-boxed	-	428x533x300	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-bubble-gel	skip-not-boxed	-	110x330x110	hang in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-cobalt-glaze	skip-not-boxed	-	110x180x110	loose in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-double-slime	skip-not-boxed	-	428x300x428	jar in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-glow-fangs	skip-not-boxed	-	659x735x610	blister in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-iridescent-serif	skip-not-boxed	-	500x900x80	hang in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-liquid-chrome	skip-not-boxed	-	200x120x200	can in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-orange-blue-flock	skip-not-boxed	-	329x330x227	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-packed-beads	skip-not-boxed	-	300x271x370	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-rainbow-panels	skip-not-boxed	-	417x538x227	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-red-lacquer	skip-not-boxed	-	326x330x227	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack
+studies/finish-ruby-gummy	skip-not-boxed	-	326x330x227	carton in spec, but W11 marks it a sign/wayfinding face or texture swatch, not a pack

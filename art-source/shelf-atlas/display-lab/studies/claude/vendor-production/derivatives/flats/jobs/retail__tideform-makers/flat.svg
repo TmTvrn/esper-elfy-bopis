@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="805.00mm" height="585.75mm" viewBox="-15.00 -15.00 805.00 585.75">
+<title>retail/tideform-makers flat · retail/tideform-makers · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="805.00" height="585.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="92.00,491.00 94.57,419.99 96.93,423.05 65.75,467.00 13.05,467.00 12.02,409.36 -3.00,395.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 392.05,105.00 393.05,49.00 445.75,49.00 476.93,92.95 474.57,96.01 472.00,24.98 473.50,24.99 473.50,22.25 473.97,17.44 475.42,12.67 477.77,8.28 480.93,4.43 484.78,1.27 489.17,-1.08 493.94,-2.53 498.75,-3.00 751.25,-3.00 756.06,-2.53 760.83,-1.08 765.22,1.27 769.07,4.43 772.23,8.28 774.58,12.67 776.03,17.44 776.50,22.25 776.50,25.00 778.00,25.00 778.00,411.00 477.95,411.00 476.95,467.00 424.25,467.00 393.07,423.05 395.43,419.99 398.00,491.00 396.50,491.00 396.50,493.75 396.03,498.56 394.58,503.33 392.23,507.72 389.07,511.57 385.22,514.73 380.83,517.08 376.06,518.53 371.25,519.00 118.75,519.00 113.94,518.53 109.17,517.08 104.78,514.73 100.93,511.57 97.77,507.72 95.42,503.33 93.97,498.56 93.50,493.75 93.50,491.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4025"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="105.0" width="86" height="306"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(55.00 258.00) rotate(0) translate(-40.00 -150.00)"><rect x="-3" y="-3" width="86" height="306" fill="#313335"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="0.00" y="13.42" width="228.00" height="43.16" viewBox="21.18 223.53 179.00 33.89">
+
+
+<defs>
+<text id="left-type-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34.21" font-weight="700" letter-spacing="0.68" x="111" y="252" text-anchor="middle" xml:space="preserve">TIDEFORM</text>
+</defs>
+
+
+<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#1aa6c8" stroke="#1aa6c8" stroke-width="2.4" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#bff3ff"/></g>
+</svg></g></g></g>
+<clipPath id="clip-front"><rect x="92.0" y="105.0" width="306" height="306"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(245.00 258.00) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#2d2825"/><image href="../../../faces/retail__tideform-makers/face.png" xlink:href="../../../faces/retail__tideform-makers/face.png" x="31.38" y="0.00" width="237.23" height="300.00" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-right"><rect x="392.0" y="105.0" width="86" height="306"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(435.00 258.00) rotate(0) translate(-40.00 -150.00)"><rect x="-3" y="-3" width="86" height="306" fill="#313335"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="0.00" y="13.42" width="228.00" height="43.16" viewBox="21.18 223.53 179.00 33.89">
+
+
+<defs>
+<text id="right-type-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34.21" font-weight="700" letter-spacing="0.68" x="111" y="252" text-anchor="middle" xml:space="preserve">TIDEFORM</text>
+</defs>
+
+
+<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#1aa6c8" stroke="#1aa6c8" stroke-width="2.4" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#bff3ff"/></g>
+</svg></g></g></g>
+<clipPath id="clip-back"><rect x="472.0" y="105.0" width="306" height="306"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(625.00 258.00) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#313335"/><image href="../../../faces/retail__tideform-makers/face-2.png" xlink:href="../../../faces/retail__tideform-makers/face-2.png" x="56.23" y="66.00" width="187.55" height="144.00" preserveAspectRatio="none"/><svg x="5.00" y="5.05" width="290.00" height="54.90" viewBox="21.18 223.53 179.00 33.89">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34.21" font-weight="700" letter-spacing="0.68" x="111" y="252" text-anchor="middle" xml:space="preserve">TIDEFORM</text>
+</defs>
+
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#1aa6c8" stroke="#1aa6c8" stroke-width="2.4" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#bff3ff"/></g>
+</svg><text id="back-blurb" x="150.00" y="234.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:13.50px;fill:#f6f1e6">{{BLURB}}</text><svg x="90.00" y="272.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="clip-top"><rect x="472.0" y="25.0" width="306" height="86"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(625.00 68.00) rotate(180) translate(-150.00 -40.00)"><rect x="-3" y="-3" width="306" height="86" fill="#313335"/><svg x="30.00" y="17.28" width="240.00" height="45.44" viewBox="21.18 223.53 179.00 33.89">
+
+
+<defs>
+<text id="top-type-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34.21" font-weight="700" letter-spacing="0.68" x="111" y="252" text-anchor="middle" xml:space="preserve">TIDEFORM</text>
+</defs>
+
+
+<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#1aa6c8" stroke="#1aa6c8" stroke-width="2.4" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#bff3ff"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_top"><rect x="473.5" y="-3.0" width="303" height="34.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(625.00 14.00) rotate(180) translate(-148.50 -14.00)"><rect x="-3" y="-3" width="303" height="34.0" fill="#313335"/></g></g>
+<clipPath id="clip-bottom"><rect x="92.0" y="405.0" width="306" height="86"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(245.00 448.00) rotate(0) translate(-150.00 -40.00)"><rect x="-3" y="-3" width="306" height="86" fill="#313335"/><svg x="75.00" y="25.80" width="150.00" height="28.40" viewBox="21.18 223.53 179.00 33.89">
+
+
+<defs>
+<text id="bottom-type-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="34.21" font-weight="700" letter-spacing="0.68" x="111" y="252" text-anchor="middle" xml:space="preserve">TIDEFORM</text>
+</defs>
+
+
+<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#1aa6c8" stroke="#1aa6c8" stroke-width="2.4" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#bff3ff"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="93.5" y="485.0" width="303" height="34.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(245.00 502.00) rotate(0) translate(-148.50 -14.00)"><rect x="-3" y="-3" width="303" height="34.0" fill="#313335"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="113.00" width="70.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="100.00" y="113.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="400.00" y="113.00" width="70.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="480.00" y="113.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="480.00" y="33.00" width="290.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="481.50" y="5.00" width="287.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="100.00" y="413.00" width="290.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="101.50" y="493.00" width="287.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,121.50 15.00,108.00 15.00,408.00 0.00,394.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.483" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M395.00,488.00 L95.00,488.00 M475.00,28.00 L775.00,28.00 M95.00,408.00 L15.00,408.00 L15.00,108.00 L95.00,108.00 L95.00,408.00 L395.00,408.00 L395.00,108.00 L775.00,108.00 M475.00,108.00 L475.00,408.00 L395.00,408.00" style="fill:none;stroke:#00a651;stroke-width:0.805;stroke-dasharray:6.44 3.22"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M95.00,488.00 L95.00,408.00 L94.00,422.00 L64.20,464.00 L16.00,464.00 L15.00,408.00 L0.00,394.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L395.00,108.00 L396.00,52.00 L444.20,52.00 L474.00,94.00 L475.00,108.00 L475.00,28.00 L476.50,28.01 L476.50,22.40 L476.93,18.03 L478.21,13.83 L480.28,9.96 L483.06,6.56 L486.46,3.78 L490.33,1.71 L494.53,0.43 L498.90,0.00 L751.10,0.00 L755.47,0.43 L759.67,1.71 L763.54,3.78 L766.94,6.56 L769.72,9.96 L771.79,13.83 L773.07,18.03 L773.50,22.40 L773.50,28.00 L775.00,28.00 L775.00,408.00 L475.00,408.00 L474.00,464.00 L425.80,464.00 L396.00,422.00 L395.00,408.00 L395.00,488.00 L393.50,488.00 L393.50,493.60 L393.07,497.97 L391.79,502.17 L389.72,506.04 L386.94,509.44 L383.54,512.22 L379.67,514.29 L375.47,515.57 L371.10,516.00 L118.90,516.00 L114.53,515.57 L110.33,514.29 L106.46,512.22 L103.06,509.44 L100.28,506.04 L98.21,502.17 L96.93,497.97 L96.50,493.60 L96.50,488.00 L95.00,488.00 M475.00,28.00 L476.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:0.805"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="544.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/tideform-makers · </text>
+  <text x="-11.00" y="555.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=300 D=80 glue=15.0 tuck=28.0 dust=56.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="566.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>
