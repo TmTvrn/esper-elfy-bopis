@@ -213,11 +213,51 @@ export function adventureWindow(kit){
   logo('adventure',0,1.584,.459,1.415,.494)
 }
 
+// A breakaway tower in Smoulderjaw's path. Press the orange tab at
+// street level and its upper storeys tip away on the exposed brass hinge.
+// The stacked windows line up again when the roof clicks into place.
+function tipTower({box,ball},{drum,disc,stroke}){
+  const x=-.897,y=.41,a=.536,c=cos(a),s=sin(a)
+  const sea='#00abc0',foam='#a6fff7',navy='#184074',tangerine='#ff6631'
+  drum(-.782,.164,.365,.523,.116,.462,'#28b69a')
+  drum(-.782,.206,.365,.555,.031,.471,milk)
+  for(const upper of [false,true]){
+    const u=(h,k)=>x+(upper?c*h-s*k:h)
+    const v=(h,k)=>y+(upper?s*h+c*k:-k)
+    const piece=(h,k,z,w,H,d,t)=>box(u(h,k),v(h,k),z,w,H,d,t,0,0,upper?a:0)
+    piece(.129,.098,.346,.247,.157,.244,navy)
+    for(let j=0;j<3;j++)for(let i=0;i<2;i++){
+      piece(.059+j*.07,.072+i*.06,.471,.042,.034,.016,(j+i)%2?gold:foam)
+      piece(.013,.073+i*.06,.276+j*.07,.027,.032,.041,j%2?milk:gold)
+    }
+    piece(.129,.021,.351,.296,.041,.285,sea)
+    piece(.129,.169,.351,.294,.037,.277,sea)
+    piece(.129,.041,.494,.293,.016,.017,foam)
+    if(upper){
+      piece(.129,.205,.351,.227,.044,.208,foam)
+      piece(.129,.234,.354,.162,.029,.16,tangerine)
+      piece(.129,.283,.405,.024,.081,.032,ink)
+      ball(u(.129,.326),v(.129,.326),.405,.047,gold)
+    }
+  }
+  for(const [d,z,t] of [[.127,.439,ink],[.096,.496,gold],[.054,.53,navy]])
+    disc(x,y,z,d,.066,t)
+  box(x,y,.566,.042,.014,.013,milk,0,0,a)
+  box(x+.128,.184,.567,.128,.056,.054,ink)
+  box(x+.128,.184,.595,.096,.042,.034,tangerine)
+  // A burst of light through the opening, just clear of the hot claws.
+  for(let j=-1;j<=1;j++){
+    const b=a*.53+j*.174
+    stroke(x+.25*cos(b),y+.25*sin(b),x+.322*cos(b),y+.322*sin(b),.513,.017,.021,j?tangerine:gold)
+  }
+}
+
 // 038 • Vinyl Vault • Monster city. The oversized character at the end
-// of the street in 043 becomes a skyline of three sizes of rubber kaiju.
+// of the street in 043 becomes a pair of monsters toppling the skyline.
 export function vinylWindow(kit){
   const {box,figure,logo}=kit
-  const {disc,drum,base}=scene(kit,'#0a4f56')
+  const city=scene(kit,'#0a4f56')
+  const {disc,drum,base}=city
   const tomato='#e72c2c',jade='#28b69a',orange='#ff8026'
   base(.106,tomato,gold)
   disc(.616,.79,.068,.855,.033,orange)
@@ -229,12 +269,12 @@ export function vinylWindow(kit){
     if(i%2)box(x,.146+h,.119,.027,.112,.029,ink)
     for(let j=0;j<3;j++)box(x+(j%2?.04:-.04),h+.052-j*.069,.139,.055,.036,.014,i%2?gold:sky)
   }
+  tipTower(kit,city)
   for(const [id,x,size,y,z,a] of [
-    ['nightgrin',-.782,.485,.222,.369,.15],
     ['smoulderjaw',-.143,.691,.149,.39,-.27],
     ['zippermaw',.589,.79,.23,.377,-.12]
   ]){
-    const w=id==='nightgrin'?.523:.744
+    const w=.744
     drum(x,(y+.105)/2,.365,w,y-.105,.462,jade)
     drum(x,y-.016,.365,w+.032,.031,.471,milk)
     figure(id,x,y,z,size,a)

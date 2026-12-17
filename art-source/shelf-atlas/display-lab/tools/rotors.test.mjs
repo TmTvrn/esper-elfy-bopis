@@ -3,11 +3,12 @@ import { registerHooks } from 'node:module'
 import test from 'node:test'
 import { buildFloor } from '../floor/plan.js'
 import { loopPose } from '../floor/clockwork.js'
+import { plushTheater } from '../floor/theater-fronts.js'
 
 // Mirror the display lab's browser import map just while loading the renderer.
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hook=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
-const { Scene, Object3D, Vector3 }=await import('three')
+const { Scene, Object3D, Vector3, Box3, Euler, Matrix4 }=await import('three')
 const { addRotors }=await import('../floor/rotors.js')
 const { addMarbles, conveyor }=await import('../floor/marble-run.js')
 hook.deregister()
@@ -16,7 +17,7 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
   const {accents,world,extras,bays}=buildFloor(), scene=new Scene(), tracked=[]
   const spin=addRotors(scene,accents,(m,range)=>tracked.push({mesh:m,range,bounds:m.geometry.boundingBox.clone()}))
   const rotors=accents.filter(p=>p.rotor)
-  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle','paddle','pinwheel'])
+  assert.deepEqual(rotors.map(p=>p.rotor).sort(),['juggler','lens','lens','orrery','paddle','paddle','paddle','paddle','paddle','paddle','paddle','pinwheel'])
   assert.equal(tracked.length,rotors.length)
   assert.equal(scene.children.length,rotors.length)
   for(const [i,{rotor,x,y,z,ry,radius,speed}] of rotors.entries()){
@@ -39,10 +40,8 @@ test('each working demo uses one tracked draw at a fixed axle',()=>{
     // Every vertex sweeps a circle about local Z. Check its full extrema
     // against the box captured at rest, including angles between frames.
     const {min,max}=bounds
-    if(rotor==='pinwheel'){
-      assert.equal(tracked[i].range,16)
-      assert.ok(max.z<=.335,'folded tips exceed the pinwheel casing')
-    }
+    if(rotor==='pinwheel'||rotor==='juggler')assert.equal(tracked[i].range,16)
+    if(rotor==='pinwheel')assert.ok(max.z<=.335,'folded tips exceed the pinwheel casing')
     const limit=Math.min(-min.x,-min.y,max.x,max.y)
     const p=mesh.geometry.attributes.position
     assert.ok(p.count>0)
@@ -74,6 +73,32 @@ test('the canal wheel sits on its copper pin and clears the flume, lock and sign
   const [pin]=touched
   assert.equal(pin.color,'#ff853e')
   assert.ok(Math.hypot(x-pin.x,y-pin.y-pin.h/2)<1e-6)
+})
+
+test('the star wheel clears the velvet crescent and both trapeze lines all the way around',()=>{
+  const parts=[],scene=new Scene()
+  let rotor
+  function put(type,x,y,z,w,h,d,c,rx=0,ry=0,rz=0){
+    const matrix=new Matrix4().makeRotationFromEuler(new Euler(rx,ry,rz,'YXZ'))
+      .setPosition(x,y,z)
+    const half=new Vector3(w,h,d).multiplyScalar(.5)
+    parts.push(new Box3(half.clone().negate(),half).applyMatrix4(matrix))
+  }
+  plushTheater({put,box:(...p)=>put('box',...p),figure(){},
+    ball:(x,y,z,d)=>put('bulb',x,y,z,d,d,d),
+    rotor:(kind,x,y,z,radius,speed)=>{rotor={rotor:kind,x,y,z,radius,speed,ry:0}}})
+  assert.equal(rotor.rotor,'juggler')
+  addRotors(scene,[rotor],()=>{})
+  const {x,y,z,radius}=rotor
+  const {min,max}=scene.children[0].geometry.boundingBox
+  const through=parts.filter(b=>{
+    if(b.max.z<z+min.z*radius||b.min.z>z+max.z*radius)return false
+    const dx=Math.max(0,b.min.x-x,x-b.max.x),dy=Math.max(0,b.min.y-y,y-b.max.y)
+    return Math.hypot(dx,dy)<radius*max.x
+  })
+  assert.equal(through.length,1,'only the axle touches the swept cylinder')
+  const axis=through[0].getCenter(new Vector3())
+  assert.ok(Math.hypot(axis.x-x,axis.y-y)<.0001)
 })
 
 test('the looping locomotive runs on its wheels through the whole circuit',()=>{

@@ -86,6 +86,31 @@ export function tryMe(kit){
   }
 }
 
+// Three stars whirl inside a velvet crescent on the night trapeze.
+// The cradle follows the seat. Its clockwork face looks down the aisle
+// so the smallest star stays visible through the entire turn.
+function moonAct({put,ball,rotor}){
+  const x=-1.967,y=1.922
+  const boss=(z,r,t,c)=>put('rod',x,y,z,r,t,r,c,PI/2)
+  boss(.155,.336,.044,gold)
+  boss(.178,.316,.031,navy)
+  boss(.208,.049,.058,gold)
+  for(let i=-8;i<=8;i++){
+    const k=i/8,a=k*2.133,t=1-k*k
+    const r=.181+.019*k*k,w=.026+.071*t
+    const u=x-.019-r*cos(a),v=y+r*sin(a)
+    put('bead',u,v,.151,w+.026,.094,.127,gold,0,0,-a)
+    put('bead',u,v,.183,w,.084,.101,lilac,0,0,-a)
+    if(i%2===0)ball(u,v,.23,.017,ivory)
+  }
+  for(const s of [-1,1]){
+    put('bead',x-.028+s*.056,1.706,.161,.132,.06,.082,rose,0,0,s*.337)
+    put('gem',x-.028+s*.056,1.707,.208,.021,.046,.013,ivory)
+  }
+  // Keep the hand and stars forward of the velvet piping.
+  rotor('juggler',x,y,.257,.144,-.856)
+}
+
 // 18 • The flying act. Hang the miniature velvet trapezes from the
 // existing valance, outside the audience of boxed toys. Keep the beam
 // inscriptions, both floor standees and the six playbills in view.
@@ -104,8 +129,8 @@ export function plushTheater(kit){
       kit.ball(u,2.215,.297,.039,butter)
       ball(x,1.645,.005,.058,honey)
     }
-    box(0,1.639,0,.537,.035,.116,gold)
-    box(0,1.662,0,.491,.023,.111,seat)
+    box(0,1.639,0,.537,.035,.149,gold)
+    box(0,1.662,0,.491,.023,.144,seat)
     for(let i=-2;i<=2;i++){
       bead(i*.094,1.621,.047,.098,.071,.031,seat)
     }
@@ -114,8 +139,8 @@ export function plushTheater(kit){
       put('spire',s*.234,1.581,.043,.051,.082,.052,gold)
       ball(s*.234,1.54,.044,.023,butter)
     }
-    if(night)figure('moon_harlequin',-.007,1.673,.011,.48,.217)
-    else figure('clown_stack',0,1.673,.008,.482,-.231)
+    if(night)moonAct(kit)
+    else figure('clown_stack',0,1.6735,.008,.482,-.231)
 
     // A rosette above each rope pair, with a star and a sun where the
     // bows are tied. Warm bulbs stop short of the original centre title.

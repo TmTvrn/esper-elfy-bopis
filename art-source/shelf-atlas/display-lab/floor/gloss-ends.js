@@ -1,5 +1,7 @@
 // Dress-up accessories from 036 and the illustrated Moon Buddies boxes
 // from 134 sit directly below their open samples.
+import { liloon } from './liloon.js'
+
 const pi=Math.PI,ivory='#fff4d9',pearl='#fffbea',peach='#ffc59e',honey='#ffbc43'
 function counter({box,art},stock,c,trim){
   box(0,.033,.267,1.763,.066,.496,c)
@@ -116,6 +118,47 @@ export function mirrorEnd(kit){
   for(let j=-6;j<=6;j++)box(j*.033,.695,.485,.018,.017,.076,shell)
 }
 
+// A padded Liloon backrest, rolled bolsters and a tiny open star atlas.
+// The two leaves fold about the spine. A gold ribbon marks the chart
+// with the same travelling light as the nursery mascot.
+function readingChair({put,box,ball},x){
+  const fabric='#ff779c',welt='#912957',plum='#691f56',mint='#73ffe0',ink='#212562'
+  const pad=(...p)=>put('bead',...p)
+  for(const s of [-1,1]){
+    for(const v of [.226,.364])put('rod',x+s*.143,.574,v,.074,.076,.081,honey)
+    const u=x+s*.197
+    pad(u,.714,.32,.126,.186,.334,welt)
+    pad(u,.773,.321,.134,.101,.348,fabric)
+    put('rod',u,.736,.478,.091,.018,.091,plum,pi/2)
+    ball(u,.736,.491,.041,honey)
+  }
+  for(const [y,w,h,d,t] of [[.627,.525,.144,.386,plum],[.643,.534,.071,.39,honey],[.68,.487,.103,.379,fabric]])
+    pad(x,y,.328,w,h,d,t)
+  const head=(type,u,v,z,w,h,d,c,rx=0,a=0)=>
+    put(type,x+.497*u,.695+.446*v,.223+.209*z,.497*w,.446*h,.209*d,c,rx,0,a)
+  liloon(head,'#1aa9b5',1,true)
+
+  const tilt=.926,ct=Math.cos(tilt),st=Math.sin(tilt)
+  pad(x,.733,.368,.145,.097,.125,plum)
+  for(const s of [-1,1]){
+    const a=s*.225
+    function leaf(type,u,v,z,w,h,d,c){
+      const r=u*Math.sin(a)+v*Math.cos(a)
+      put(type,x+u*Math.cos(a)-v*Math.sin(a),.775+r*ct-z*st,.397+r*st+z*ct,
+        w,h,d,c,tilt,0,a)
+    }
+    leaf('box',s*.061,0,0,.123,.02,.151,ink)
+    leaf('box',s*.059,.016,0,.112,.014,.139,ivory)
+    leaf('box',s*.059,.024,0,.094,.004,.118,s>0?ink:'#504397')
+    const u=.062*s
+    leaf('gem',u,.028,0,.021,.009,.083,honey)
+    leaf('gem',u,.029,0,.069,.01,.018,mint)
+    for(let j=-1;j<=1;j++)leaf('bulb',u+.03*s*j,.028,.039*(j?1:-1),.011,.011,.011,pearl)
+  }
+  box(x,.712,.47,.016,.075,.012,honey,.183)
+  put('gem',x,.674,.467,.026,.045,.021,honey)
+}
+
 // Moon Buddies. A sleeping crescent lights the little reading chair.
 // The comet floats over a quilted daybed with a pull-cord star lamp.
 export function napEnd(kit){
@@ -159,12 +202,12 @@ export function napEnd(kit){
   box(lamp,1.183,.286,.011,.183,.011,honey)
   sparkle(lamp,1.082,.318,.124,honey)
 
-  // A braided mat catches the light of Loungelev's three floating rings.
+  // The braided mat is just wide enough for the chair's four brass feet.
   const arm=-.445
   put('rod',arm,.493,.288,.753,.039,.45,haze)
   put('rod',arm,.512,.289,.66,.022,.386,mint)
   put('rod',arm,.526,.289,.539,.019,.336,teal)
-  figure('loungelev',arm,.536,.329,.487,-.359)
+  readingChair(kit,arm)
   // The ends of the bed resemble the soft knobs of a wind-up toy.
   for(const s of [-1,1]){
     const u=.386+s*.399

@@ -59,6 +59,34 @@ function orrery(group){
   part(group,gem,0xf942a1,0,0,.194,.12,.12,.08)
 }
 
+// Three balanced curving arms end in stars. The narrowing trail of
+// pearls behind each one follows its flight around the Plush Theater.
+function juggler(group){
+  const disc=new CylinderGeometry(1,1,1,12).rotateX(Math.PI/2)
+  const bar=new BoxGeometry(),gem=new OctahedronGeometry()
+  part(group,new TorusGeometry(.716,.027,5,36),0x614698,0,0,-.018)
+  for(const [i,c] of [0xffdf63,0x63ffe9,0xff71ac].entries()){
+    const a=i*tau/3+.18
+    let u=0,v=0
+    for(let j=1;j<=4;j++){
+      const r=j*.179,b=a-.142*(4-j),x=r*Math.cos(b),y=r*Math.sin(b)
+      const arm=part(group,bar,0xffb437,(x+u)/2,(y+v)/2,0,Math.hypot(x-u,y-v)+.026,.059,.065)
+      arm.rotation.z=Math.atan2(y-v,x-u)
+      u=x
+      v=y
+    }
+    for(let j=1;j<=3;j++){
+      const b=a+.211*j+.139,r=.08-.014*j
+      part(group,disc,c,.716*Math.cos(b),.716*Math.sin(b),.035,r,r,.09)
+    }
+    part(group,gem,c,u,v,.059,.301,.079,.079).rotation.z=a
+    part(group,gem,c,u,v,.065,.088,.263,.079).rotation.z=a
+    part(group,gem,0xfffbea,u,v,.134,.105,.11,.05)
+  }
+  for(const [r,z,h,c] of [[.208,-.026,.252,0xda6c23],[.185,.117,.083,0xffdc63],[.118,.176,.058,0xff4c83]])
+    part(group,disc,c,0,0,z,r,r,h)
+}
+
 // Clip the carriage to the two vertical rails. Share one trip and
 // bounding box with the rider, even when motion is paused in the menu.
 export function liftDeck(rider){
@@ -80,7 +108,7 @@ export function liftDeck(rider){
 export function addRotors(scene,accents,track){
   const moving=accents.filter(p=>p.rotor).map(({rotor,x,y,z,ry,radius,speed})=>{
     const group=new Group(),optic=rotor==='lens'
-    const draw={lens:kaleidoscope,paddle:paddleWheel,orrery,pinwheel}[rotor]
+    const draw={lens:kaleidoscope,paddle:paddleWheel,orrery,pinwheel,juggler}[rotor]
     draw(group)
     const material=optic?new MeshBasicMaterial({vertexColors:true}):new MeshLambertMaterial({vertexColors:true})
     const mesh=bake(group,material,true)
@@ -93,7 +121,7 @@ export function addRotors(scene,accents,track){
     g.boundingBox.min.x=g.boundingBox.min.y=-1.04
     g.boundingBox.max.x=g.boundingBox.max.y=1.04
     scene.add(mesh)
-    track(mesh,rotor==='pinwheel'?16:undefined)
+    track(mesh,rotor==='pinwheel'||rotor==='juggler'?16:undefined)
     return {mesh,speed}
   })
   return time=>{for(const {mesh,speed} of moving)mesh.rotation.z=time*speed}
