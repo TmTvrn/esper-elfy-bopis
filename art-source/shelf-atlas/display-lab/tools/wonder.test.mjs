@@ -51,3 +51,26 @@ test('seeking or reducing motion never depends on earlier frames',()=>{
   assert.deepEqual(pose(497.3,true),finished)
   assert.deepEqual(pose(33,false),mid)
 })
+
+test('Thumbsquish rides above the seat on both faces, inside the wheel envelope',()=>{
+  assert.equal(pods.length,8)
+  for(const rider of [2,6]){
+    const pod=pods[rider]
+    assert.match(pod.name,/^Thumbsquish/)
+    const {position:p,color:c}=pod.geometry.attributes
+    const half=p.count/2
+    let crown=0
+    for(let i=0;i<half;i++){
+      assert.equal(p.getX(i),p.getX(i+half))
+      assert.equal(p.getY(i),p.getY(i+half))
+      assert.equal(p.getZ(i),-p.getZ(i+half))
+      if(p.getY(i)>.05){
+        assert.ok(p.getZ(i)>1.12 && p.getZ(i)<2.08)
+        assert.ok(Math.abs(p.getX(i))<.53 && p.getY(i)<.34)
+        assert.ok(Number.isFinite(c.getX(i)))
+        crown++
+      }
+    }
+    assert.ok(crown>100,'three raised eyes clear the axle')
+  }
+})

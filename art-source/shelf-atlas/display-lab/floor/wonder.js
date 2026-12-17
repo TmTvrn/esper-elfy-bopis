@@ -5,6 +5,7 @@ import {
   Group, InstancedMesh, Matrix3, Mesh, MeshBasicMaterial, MeshPhongMaterial, Object3D,
   Path, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector3,
 } from 'three'
+import { thumbCast } from './thumb-cast.js'
 
 const tau = Math.PI * 2, half = Math.PI / 2
 const { cos, sin } = Math
@@ -54,8 +55,10 @@ export function bake(root, material, turning = false, paired = false) {
     const { position, normal } = geom.attributes
     const offset = positions.length / 3
     // Parts use numeric paint IDs and CSS hex strings from the shop palette.
-    color.set(o.tint)
+    const paint = o.tint === null ? geom.attributes.color : null
+    if (!paint) color.set(o.tint)
     for (let i = 0; i < position.count; i++) {
+      if (paint) color.fromBufferAttribute(paint, i)
       p.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld)
       n.fromBufferAttribute(normal, i).applyNormalMatrix(matrix)
       const shade = turning ? 0.67 + Math.abs(n.z) * 0.44 : 0.96 + n.y * 0.32
@@ -219,7 +222,7 @@ const paints = [
   [0x7ddd60, petrol], [cherry, ivory], [0x55b9ff, gold], [0xff8a35, 0x9038ca],
 ]
 
-function passenger(i) {
+function passenger(i, rider) {
   const g = new Group(), [paint, trim] = paints[i], sign = i % 2 ? 1 : -1
   const form = i % 4
   // Two brass rods hinge at the pin. The lower shell is a round little
@@ -231,9 +234,17 @@ function passenger(i) {
   part(g, ball, ink, 0, -1.04, 1.48, 0.49, 0.2, 0.38)
   part(g, ball, trim, 0, -0.92, 1.48, 0.72, 0.273, 0.53)
   part(g, new TorusGeometry(0.68, 0.058, 5, 16), ivory, 0, -0.87, 1.48, 1, 0.72, 1).rotation.x = half
+  // Gallery 44 clutches its hands on the ascent. The same cast peers
+  // over the other side on the descent, with its spiral tail in view.
+  if (form === 2) {
+    const look = i === 2 ? -1 : 1
+    part(g, ball, paint, 0, -0.79, 1.51, 0.57, 0.12, 0.41)
+    part(g, rider, null, 0.077, -0.71, 1.61, 1.03).rotation.y = look * 0.24
+    return g
+  }
   // Each passenger grows a different crest from its off-center cap.
-  const w = [0.56, 0.48, 0.59, 0.52][form]
-  const h = [0.44, 0.57, 0.41, 0.52][form]
+  const w = form === 0 ? 0.56 : form === 1 ? 0.48 : 0.52
+  const h = form === 0 ? 0.44 : form === 1 ? 0.57 : 0.52
   part(g, ball, paint, 0, -0.54, 1.52, w, h, 0.4).rotation.z = sign * 0.18
   if (form === 0) {
     part(g, pip, paint, 0.32, -0.14, 1.51, 0.20, 0.34, 0.17).rotation.z = -0.73
@@ -241,18 +252,14 @@ function passenger(i) {
   } else if (form === 1) {
     part(g, new TorusGeometry(0.20, 0.066, 5, 15), trim, -0.12, 0.11, 1.55)
     part(g, bead, ivory, -0.12, 0.11, 1.54, 0.083)
-  } else if (form === 2) {
-    for (const s of [-1, 0, 1]) {
-      part(g, pip, s ? paint : trim, -0.09 + s * 0.229, -0.097, 1.5, 0.117, 0.318 + s * 0.081, 0.11).rotation.z = -s * 0.38
-    }
   } else {
     for (let j = 0; j < 3; j++) part(g, pip, j === 1 ? trim : paint, 0.08 * j, -0.09 + j * 0.13, 1.53, 0.39 - 0.076 * j, 0.117, 0.215)
   }
   part(g, ball, ink, 0, -0.534, 1.818, 0.42, 0.24, 0.155).rotation.z = 0.11 * sign
-  const eyes = [2, 1, 3, 2][form]
+  const eyes = form === 1 ? 1 : 2
   for (let eye = 0; eye < eyes; eye++) {
-    const x = (eye - (eyes - 1) / 2) * (eyes === 2 ? 0.317 : 0.214)
-    const r = eyes === 1 ? 0.163 : eyes === 3 ? 0.068 : eye ? 0.114 : 0.085
+    const x = (eye - (eyes - 1) / 2) * 0.317
+    const r = eyes === 1 ? 0.163 : eye ? 0.114 : 0.085
     const y = -0.52 + x * sign * 0.16, z = 1.965 - 0.4 * x * x
     part(g, pip, ivory, x, y, z, r, r * 1.16, 0.045)
     part(g, bead, petrol, x + 0.16 * r, y - 0.06 * r, z + 0.038, 0.62 * r, 0.72 * r, 0.028)
@@ -347,8 +354,11 @@ export function addWonder(scene, x, z) {
   const cap = bake(medallion(), material, false, true)
   wheel.position.y = cap.position.y = axle
   base.add(wheel, cap)
+  const rider = thumbCast()
+  rider.computeVertexNormals()
   const pods = paints.map((_, i) => {
-    const pod = bake(passenger(i), material, false, true)
+    const pod = bake(passenger(i, rider), material, false, true)
+    if (i % 4 === 2) pod.name = 'Thumbsquish · ' + (i === 2 ? 'ascent' : 'descent')
     const a = i * tau / count
     pod.position.set(track * cos(a), track * sin(a), 0)
     wheel.add(pod)
