@@ -1,30 +1,6 @@
-import {Float32BufferAttribute,Matrix3,Matrix4,ShaderChunk,Vector3} from 'three'
+import {Float32BufferAttribute,Matrix4,ShaderChunk,Vector3} from 'three'
 import {drops} from './cast-drops.js'
-
-// Each range is a complete UV shell from the reviewed export. Transform
-// the normals with the inverse transpose when changing proportions.
-function pose(g,first,end,m){
-  const {position,normal}=g.attributes
-  const axis=new Matrix3().getNormalMatrix(m)
-  const p=new Vector3()
-  for(let i=first;i<end;i++){
-    p.fromBufferAttribute(position,i).applyMatrix4(m)
-    position.setXYZ(i,p.x,p.y,p.z)
-    p.fromBufferAttribute(normal,i).applyNormalMatrix(axis)
-    normal.setXYZ(i,p.x,p.y,p.z)
-  }
-  position.needsUpdate=normal.needsUpdate=true
-}
-
-function point(g,yaw){
-  g.rotateY(yaw)
-  g.computeBoundingBox()
-  const center=g.boundingBox.getCenter(new Vector3())
-  const scale=1/Math.max(...g.boundingBox.getSize(new Vector3()).toArray())
-  g.translate(-center.x,-g.boundingBox.min.y,-center.z)
-  g.scale(scale,scale,scale)
-  g.computeBoundingSphere()
-}
+import {pose,point} from './cast-pose.js'
 
 // Bring the tooth roots just inside the gum, stagger the opposing tips
 // and set the smaller pair of eyes clear of their sockets. Compress depth

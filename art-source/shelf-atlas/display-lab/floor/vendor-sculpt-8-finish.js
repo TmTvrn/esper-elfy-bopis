@@ -1,32 +1,6 @@
-import {ConeGeometry,Float32BufferAttribute,Matrix3,Matrix4,Vector3} from 'three'
+import {ConeGeometry,Float32BufferAttribute,Matrix4,Vector3} from 'three'
 import {drops} from './cast-drops.js'
-
-// Operate on complete texture shells before sharing a mesh between views.
-// The normal matrix keeps the eye relief and bent teeth lit correctly.
-function pose(g,first,end,m){
-  const {position,normal}=g.attributes
-  const axis=new Matrix3().getNormalMatrix(m)
-  const p=new Vector3()
-  for(let i=first;i<end;i++){
-    p.fromBufferAttribute(position,i).applyMatrix4(m)
-    position.setXYZ(i,p.x,p.y,p.z)
-    p.fromBufferAttribute(normal,i).applyNormalMatrix(axis)
-    normal.setXYZ(i,p.x,p.y,p.z)
-  }
-  position.needsUpdate=normal.needsUpdate=true
-}
-
-// A turn can shift the center of a pose, especially with a long tail.
-// Refit the true bounds to a unit span on the same mounting surface.
-function point(g,yaw){
-  g.rotateY(yaw)
-  g.computeBoundingBox()
-  const center=g.boundingBox.getCenter(new Vector3())
-  const scale=1/Math.max(...g.boundingBox.getSize(new Vector3()).toArray())
-  g.translate(-center.x,-g.boundingBox.min.y,-center.z)
-  g.scale(scale,scale,scale)
-  g.computeBoundingSphere()
-}
+import {pose,point} from './cast-pose.js'
 
 // Seven small incisors follow the dark arch painted between the two tusks.
 // The cone tips point down and slightly out. Both axis flips preserve winding.

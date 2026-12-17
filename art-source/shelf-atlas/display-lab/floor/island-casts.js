@@ -256,8 +256,10 @@ function versus({box,figure,disk}){
     // Match Vertex Bruiser's triangular chest to its collector carton.
     if(side<0)figure('cram_yearn',x,1.812,.814,.537,.336)
     else {
-      box(x,1.866,.582,.169,.11,.032,jade)
-      insert(x,1.921,.582)
+      // Leave the raised blue glove clear of the insert, including in
+      // the original Neon stance used for comparison.
+      box(x,1.866,.536,.169,.11,.032,jade)
+      insert(x,1.921,.536)
       for(const [h,d,t] of [[1.828,.514,plum],[1.851,.46,mint]])
         disk(x,h,.799,d,.032,.41,t)
       figure('vertex_bruiser',x,1.867,.821,.552,-.343)

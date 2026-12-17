@@ -42,3 +42,18 @@ export function study(query,id,hash,expectedIssue){
   assert.deepEqual(Array.from(uv.array.subarray(0,source.uv.length*2)),source.uv.flat())
   return {g,m,source}
 }
+
+// From the real front pickup angle, each eye, jewel or arc must be the
+// first surface hit by a ray aimed at the center of that part.
+export function visibleAtPickup(g,first,end){
+  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))
+  mesh.rotation.set(.105,-.31,0)
+  mesh.updateMatrixWorld()
+  const bounds=new T.Box3(),point=new T.Vector3()
+  for(let i=first;i<end;i++)bounds.expandByPoint(point.fromBufferAttribute(g.attributes.position,i))
+  const origin=bounds.getCenter(point).applyMatrix4(mesh.matrixWorld)
+  origin.z+=2
+  const [hit]=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObject(mesh,false)
+  const i=hit?.face.a
+  assert.ok(i>=first&&i<end,'range '+first+'–'+end+' hidden by '+i)
+}

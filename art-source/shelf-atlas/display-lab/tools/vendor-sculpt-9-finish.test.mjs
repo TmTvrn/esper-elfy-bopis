@@ -3,10 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import * as T from '../../../../game/node_modules/three/build/three.module.js'
 import {puzzleEnd} from '../floor/play-ends.js'
 import {approved,cabinetPair,vendorSculpts9} from '../floor/cabinet-casts.js'
-import {study} from './vendor-study.mjs'
+import {study,visibleAtPickup} from './vendor-study.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
 const hook=registerHooks({resolve(id,ctx,next){
@@ -27,21 +26,6 @@ test('the vendor9 comparison keeps other installed figures in place',()=>{
   assert.deepEqual(cabinetPair('vendor9',false,['nightgrin']),{...vendorSculpts9,nightgrin:approved.nightgrin})
   assert.deepEqual(cabinetPair(null,false,['chitinarch']),{chitinarch:approved.chitinarch})
 })
-
-// From the real front pickup angle, each eye, jewel or arc must be the
-// first surface hit by a ray aimed at the center of that part.
-function visible(g,first,end){
-  const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))
-  mesh.rotation.set(.105,-.31,0)
-  mesh.updateMatrixWorld()
-  const bounds=new T.Box3(),point=new T.Vector3()
-  for(let i=first;i<end;i++)bounds.expandByPoint(point.fromBufferAttribute(g.attributes.position,i))
-  const origin=bounds.getCenter(point).applyMatrix4(mesh.matrixWorld)
-  origin.z+=2
-  const [hit]=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObject(mesh,false)
-  const i=hit?.face.a
-  assert.ok(i>=first&&i<end,'range '+first+'–'+end+' hidden by '+i)
-}
 
 for(const id of Object.keys(hashes))test(id+' keeps its authored maps and fits its Gallery pose',()=>{
   const {g,m,source}=study('vendor9',id,hashes[id])
@@ -65,24 +49,24 @@ for(const id of Object.keys(hashes))test(id+' keeps its authored maps and fits i
     assert.equal(g.index.count,3196*3)
     assert.ok(source.uv.every(([u])=>u>.008))
     for(let i=source.uv.length;i<uv.count;i++)assert.ok(uv.getX(i)>0&&uv.getX(i)<.008)
-    const pos=Array.from({length:position.count},(_,i)=>new T.Vector3().fromBufferAttribute(position,i).toArray())
+    const pos=Array.from({length:position.count},(_,i)=>[position.getX(i),position.getY(i),position.getZ(i)])
     const {groups}=castContacts({pos,indices:Array.from(g.index.array)})
     assert.equal(groups.filter(parts=>parts.length>1).length,1)
     assert.equal(groups.filter(parts=>parts.length===1).length,9)
     assert.equal(polish.array.filter(v=>v===4).length,9*60)
-    visible(g,590,623)
+    visibleAtPickup(g,590,623)
   }else assert.deepEqual(Array.from(g.index.array),source.indices)
   if(id==='frill_gulper'){
-    for(const i of [1181,1224,1310,1353])visible(g,i,i+43)
+    for(const i of [1181,1224,1310,1353])visibleAtPickup(g,i,i+43)
   }
   if(id==='chitinarch'){
     for(const i of [1754,1944,2134]){
       for(let j=i;j<i+70;j++)assert.ok(position.getY(j)>.23)
     }
   }
-  if(id==='cube_savant')visible(g,2110,2317)
-  if(id==='shield_hulk')for(const i of [3309,3352,3395])visible(g,i,i+43)
-  if(id==='flesh_cabinet')visible(g,996,1129)
+  if(id==='cube_savant')visibleAtPickup(g,2110,2317)
+  if(id==='shield_hulk')for(const i of [3309,3352,3395])visibleAtPickup(g,i,i+43)
+  if(id==='flesh_cabinet')visibleAtPickup(g,996,1129)
   if(id==='rope_pudding'){
     for(const map of ['map','normalMap','emissiveMap','aoMap']){
       assert.ok(shader.fragmentShader.includes('texture2D('+map+',clothUv),cheekMix)'),map)

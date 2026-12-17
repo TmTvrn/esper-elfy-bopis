@@ -126,7 +126,7 @@ function clearances(geometry,p){
       }
       distance=Math.min(distance,depth<=0?depth:Math.sqrt(nearest))
     }
-    if(distance<range)nearby.push({distance,type,center:center.toArray(),height:scale.y})
+    if(distance<range)nearby.push({distance,type,center:center.toArray(),height:scale.y,width:scale.x})
   }
   return nearby.sort((a,b)=>a.distance-b.distance)
 }
@@ -164,7 +164,10 @@ const vendorBounds={
   nightgrin:[.910,1,.508],shalegrin:[.834,1,.855],
   frill_gulper:[1,.977,.942],chitinarch:[.838,1,.854],arc_welder:[1,.956,.646],
   cube_savant:[.445,1,.243],strawhollow:[1,.933,.461],scrapjaw:[.987,1,.987],
-  shield_hulk:[1,.756,.938],flesh_cabinet:[.424,1,.400],rope_pudding:[1,.934,.809]
+  shield_hulk:[1,.756,.938],flesh_cabinet:[.424,1,.400],rope_pudding:[1,.934,.809],
+  plank_surveyor:[1,.943,.357],slate_porter:[1,.972,.694],hexblight_totem:[.654,1,.429],
+  cap_ronin:[1,.950,.715],kintsuga:[1,.980,.891],rivet_warden:[.757,1,.640],
+  ribcage_brute:[1,.620,.914],hivelancer:[1,.658,.894],vertex_bruiser:[1,.694,.428]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -174,7 +177,15 @@ const supports={
   frost_puff:{size:1.294,gap:.035},
   cube_savant:{size:.431,gap:.004,type:'box'},
   strawhollow:{size:.532,gap:.009,type:'box'},
-  scrapjaw:{size:.504,gap:.013,type:'box'}
+  scrapjaw:{size:.504,gap:.013,type:'box'},
+  plank_surveyor:{size:.418,gap:.007,type:'box'},
+  slate_porter:{size:.43,gap:.005,type:'box'},
+  hexblight_totem:{size:.43,gap:.018},
+  cap_ronin:{size:.399,gap:.062,type:'box'},
+  kintsuga:{size:.494,gap:.05,type:'box'},
+  rivet_warden:{size:.535,gap:.003},
+  hivelancer:{size:.31,gap:.009},
+  vertex_bruiser:{size:.552,gap:.019}
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -194,6 +205,9 @@ for(const [i,[name,edition]] of editions.entries()){
         unlitEmission:id==='patchgrowl'})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
+    // Include the unfitted comparison on the same mounts as the new
+    // edition, particularly the sloped game board and the pixel insert.
+    const raw=edition===approved&&Object.hasOwn(vendors.vendor10,id)?geometry.clone():null
     if(edition===approved){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
       geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
@@ -206,10 +220,10 @@ for(const [i,[name,edition]] of editions.entries()){
       model.indices=Array.from(geometry.index.array)
     }
     register(id,geometry,model.doubleSided,[aim])
-    studies.set(id,{model,geometry})
+    studies.set(id,{model,geometry,raw})
   }
 
-  for(const [id,{model,geometry}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
+  for(const [id,{model,geometry,raw}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
     const stats=checkMesh(model)
     const source=originals.get(id)
     const oldTris=(source.index?.count??source.attributes.position.count)/3
@@ -224,6 +238,10 @@ for(const [i,[name,edition]] of editions.entries()){
     else if(vendor&&id==='goggle_strider')assert.ok(stats.triangles<=2608)
     // Chromadrift gains separate interlocking teeth and swept fins.
     else if(vendor&&id==='chromadrift')assert.ok(stats.triangles<=1940)
+    // Paired barrels, a rib cage and the block fighter's original expression.
+    else if(vendor&&id==='rivet_warden')assert.ok(stats.triangles<=1792)
+    else if(vendor&&id==='ribcage_brute')assert.ok(stats.triangles<=2740)
+    else if(vendor&&id==='vertex_bruiser')assert.ok(stats.triangles<=672)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
@@ -248,6 +266,7 @@ for(const [i,[name,edition]] of editions.entries()){
       // Check both sides of the comparison. Some characters hover so an
       // empty neighbourhood is legal. Small positive values are plinth gaps.
       const variants=[['study',geometry],['packed',source]]
+      if(raw)variants.push(['raw Neon',raw])
       if(fallbacks.has(id))variants.push(['fallback',fallbacks.get(id)])
       for(const [name,g] of variants){
         const nearby=clearances(g,p)
@@ -258,6 +277,21 @@ for(const [i,[name,edition]] of editions.entries()){
         if(edition===approved&&id==='shalegrin'){
           const gem=nearby.find(part=>part.type==='gem')
           assert.ok(gem?.distance>.01,'Shalegrin crowds the dig tray')
+        }
+        if(raw){
+          assert.ok(Math.abs(nearby[0]?.distance)<1e-6,id+' '+name+' floats over its stand')
+          if(id==='hivelancer'){
+            const cap=nearby[0]
+            assert.equal(cap.type,'rod')
+            // Every lowest vertex must be inside the apothem of the
+            // twelve-sided top coin, including the rear pair of legs.
+            const {position}=g.attributes
+            for(let i=0;i<position.count;i++){
+              if(position.getY(i)>.0001)continue
+              const radius=p.size*Math.hypot(position.getX(i),position.getZ(i))
+              assert.ok(radius<cap.width*.5*Math.cos(Math.PI/12),name+' foot off coin')
+            }
+          }
         }
         if(edition===approved&&p.size===supports[id]?.size){
           assert.equal(nearby[0]?.type,supports[id].type??'rod',id+' missing support')

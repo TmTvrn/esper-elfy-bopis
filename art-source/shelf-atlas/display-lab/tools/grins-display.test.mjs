@@ -138,6 +138,10 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
       assert(clear>=11)
       assert(front<=-14.5)
     }
+    if(p.model==='ribcage_brute'&&edition==='installed'){
+      assert(clear>=27.99)
+      assert(front<=-37.9)
+    }
     if(p.model==='maw_maiden'&&edition==='installed'){
       assert(clear>=7.99)
       assert(front<=-33)
