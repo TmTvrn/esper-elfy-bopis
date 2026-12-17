@@ -12,6 +12,11 @@ let loaded
 const canPlay=()=>Object.hasOwn(films,toys[at].id)&&!unavailable.has(toys[at].id)
 const wantsFilm=()=>canPlay()&&mode==='browse'&&movieChosen
 const image=entry=>entry.title+' on the Wonder Wheel shop floor'
+const stories={
+  marquee:'SipZip catches five drops of rain in a blue visor and winks.',
+  boatyard:'Blueberry Current opens its carton and sails between the flags.',
+  moonmilk:'Little Dipper pours a shake. Five stars rise from the paper sleeve and form a constellation.'
+}
 const performanceLabels=['Play film','Pause film']
 
 function showPause(){
@@ -25,8 +30,7 @@ function projection(){
   $('alternate').hidden=!canPlay()
   if(enabled&&loaded!==toys[at].id){
     loaded=toys[at].id
-    video.setAttribute('aria-label',loaded==='marquee'?'SipZip catches five drops of rain in a blue visor':
-      'Blueberry Current opens its carton and sails between the flags.')
+    video.setAttribute('aria-label',stories[loaded])
     video.src=films[loaded]
   }
   $('alternate').textContent=enabled?'See the aisle':'Watch the film'

@@ -1,4 +1,4 @@
-"""Capture Blueberry Current in a single pass and deliver a film and an aisle copy."""
+"""Capture a private showroom loop in a single pass and deliver a film and an aisle copy."""
 import argparse
 from base64 import b64decode
 from pathlib import Path

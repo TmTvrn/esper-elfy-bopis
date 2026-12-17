@@ -14,6 +14,7 @@ const machine=async id=>import(new URL('../'+id+'/build.mjs',here))
 export const program=[
   ['marquee','rainfilm','SipZip','The rain catcher','Meet SipZip','Follow the drops through a glass visor. Turn the blue creature and compare three bottles with the drawings that started it all.','#78f7ee'],
   ['boatyard','boatyard','Blueberry Current','Five sails','Set sail','Unbox the split-hull racer or go straight to the pool. Release the bulb at just the right moment to land in the yellow ring.','#ffa7b7'],
+  ['moonmilk','moonmilk','Moonmilk','Little Dipper','Pour a shake','A one-eyed pitcher turns a night shake into a pocket sky. Pour a cup, unfold its sleeve and follow three tunes through five stars.','#ffbab1'],
   ['deepglow','deepglow','Deep Glow','Cave creatures','Crack the geode','Open the rock to unfurl a 26-blade fan. Pick a case to look inside, then flip it for the original Save Sparky painting.','#88efd7'],
   ['gunkworks','gunkworks','Gunkworks','Goo Crew','Meet Bubblepox','Open the window carton and take the tray out. A small squeeze and a stir bring a fresh batch of bubbles to life.','#d2f883'],
   ['goowells','goowells','Sludge Wink','Twin wells','Try the wells','Turn the little take-home kit. Pop the lime well and tip the pink one to see what comes out.','#ffadce'],
@@ -55,7 +56,7 @@ export async function catalog(){
 export async function page(){
   const toys=await catalog()
   const films={}
-  for(const [id,file] of [['marquee','sipzip'],['boatyard','blueberry']]){
+  for(const [id,file] of [['marquee','sipzip'],['boatyard','blueberry'],['moonmilk','moonmilk']]){
     const clip=readFileSync(new URL('prints/motion/'+file+'.webm',lab))
     assert.equal(clip.readUInt32BE(),0x1a45dfa3)
     films[id]=uri(clip,'video/webm')

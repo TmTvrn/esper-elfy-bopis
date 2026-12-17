@@ -12,7 +12,7 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 ## After Hours
 
-[Build the offline collection](showroom/README.md) for a phone or computer. Watch SipZip and Blueberry Current, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and both films.
+[Build the offline collection](showroom/README.md) for a phone or computer. Watch SipZip, Blueberry Current and Moonmilk, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and both films.
 
 Play [Little Dipper](moonmilk/README.md) on its own. Pour a night shake and play three tunes on the chart hidden in the sleeve.
 
