@@ -12,3 +12,43 @@ export function bayShot(bay,eye,sign,verticalFov,atCart){
   const rise=atCart ? Math.max(.45,distance*Math.tan(top-margin)) : .45
   return {from:[x,y+1.53,z],to:[bay.x,y+1.53+rise,bay.z]}
 }
+
+// Window stops have their own distance and yaw. Measure depth along the
+// authored sightline, including the small lateral offset at Prize Claw.
+// play.js lowers both ends of the ray to cart height after this pass.
+export function frontShot(bay,view,sign,verticalFov,atCart){
+  if(!atCart || !view || !sign)return view
+  const {from,to}=view,dx=to[0]-from[0],dz=to[2]-from[2]
+  const run=Math.hypot(dx,dz)
+  if(!run)return view
+  const c=Math.cos(bay.ry),s=Math.sin(bay.ry)
+  const u=(dx*c-dz*s)/run,v=(dx*s+dz*c)/run
+  const distance=((bay.x-from[0])*dx+(bay.z-from[2])*dz)/run
+  const rad=Math.PI/180, half=verticalFov*rad/2
+  let top=0
+  for(const p of sign.prims){
+    if(p.z<=0 || p.ry || p.y+p.h<=cartEye)continue
+    // The front relief is rolled in the plane of the sign. Include its
+    // projecting face and the high corners of the tilted enamel pieces.
+    const cs=Math.cos(p.rz),sn=Math.sin(p.rz)
+    const depth=distance+u*p.x+v*p.z-Math.abs(v)*(p.d||0)/2
+    for(const x of [-p.w/2,p.w/2])for(const y of [-p.h/2,p.h/2]){
+      const rise=p.y+p.h/2+x*sn+y*cs-cartEye
+      top=Math.max(top,Math.atan2(rise,depth+u*(x*cs-y*sn)))
+    }
+  }
+  // Preserve the floor under the closest low shelf. On a tight approach
+  // use some of the sky margin before letting the base leave the frame.
+  let near=distance-.46
+  for(const p of bay.prims){
+    if(p.y>=cartEye || p.y+p.h<=.05 || !['box','card','pack'].includes(p.kind))continue
+    const width=Math.abs(Math.cos(p.rz))*p.w+Math.abs(Math.sin(p.rz))*p.h
+    const depth=Math.abs(Math.cos(p.rx))*(p.d||.004)+Math.abs(Math.sin(p.rx))*p.h
+    const a=Math.cos(p.ry),b=Math.sin(p.ry)
+    near=Math.min(near,distance+u*p.x+v*p.z-
+      (Math.abs(u*a-v*b)*width+Math.abs(u*b+v*a)*depth)/2)
+  }
+  const pitch=Math.min(top-half+3.5*rad,half-Math.atan2(cartEye,near)-.5*rad)
+  if(pitch<=Math.atan2(to[1]-from[1],run))return view
+  return {...view,to:[to[0],from[1]+run*Math.tan(pitch),to[2]]}
+}

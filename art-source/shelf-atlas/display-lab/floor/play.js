@@ -1,3 +1,4 @@
+import { owlPostTraffic } from './shopper-parade.js'
 import { skyRay } from './sky-ray.js'
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
@@ -17,7 +18,7 @@ import { musicBox } from './music.js'
 import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
-import { bayShot, cartEye } from './shot-framing.js'
+import { bayShot, cartEye, frontShot } from './shot-framing.js'
 import { makeEyeCamera, FIELD_OF_VIEW } from '../../../../game/src/render/cameras.js'
 import { runGame, startError } from '../../../../game/src/run.js'
 import { ShiftView } from '../../../../game/src/render/shift-view.js'
@@ -90,6 +91,8 @@ if(visitRoom) {
   byId('headline').textContent=visitRooms[visitRoom].name
   byId('brief').textContent=visitRoom==='lanternLift'
     ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
+    : visitRoom==='checkout'
+    ? 'Choose Explore store. Watch the shoppers at Owl Post, then follow them to Luna Line. Press 0 to show or hide shoppers.'
     : visitRoom==='cargo'
     ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
     : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
@@ -152,6 +155,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   distant.catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
+  const crowd=owlPostTraffic(scene,reduced)
+  const shoppers=query.get('shoppers')
+  const withTraffic=shoppers==='1'||(shoppers!=='0'&&(!cameras.fixed||['rush','post','departures'].includes(query.get('shot'))))
+  crowd.enable(cameras.fixed && withTraffic)
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
   const glide=skyRay(scene)
@@ -183,7 +190,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  O Lift  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  O Lift  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  0 Shoppers  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
@@ -212,6 +219,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     bus.emit('sound','arrival')
   }
   loop.add({ fixedUpdate(dt){
+    if(exploring && controls.active && cameras.active===cameras.eyes)crowd.step(dt,player)
+    else if(cameras.fixed && !qa)crowd.step(dt)
     const ride=currentRide()
     if(ride.target===undefined)return
     ride.fixedUpdate(dt)
@@ -230,8 +239,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         browse.firstChild.textContent='✦   The Roof Wheel Express'
       }
     }
+    crowd.draw(alpha)
     for(const pose of moving)pose(time)
-    wheel(time,reduced); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
+    wheel(time,reduced); race(time); roll(time); spin(reduced?0:time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
     const ride=currentRide()
@@ -306,6 +316,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     lanternRide.cancel()
     cargoRide.cancel()
     exploring=mode==='browse'
+    crowd.enable(exploring&&withTraffic)
     cameras.eyes.position.y=eyeHeight
     canvas.classList.remove('tone-study')
     byId('hud').hidden=!query.has('debug')||!exploring
@@ -378,6 +389,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         display=-1
         spot=''
         if(!ride.begin(+e.code.at(-1)-1))toast('Already on '+levels[levelOf(player)].name)
+        return
+      }
+      if(e.code==='Digit0'){
+        crowd.enable(!crowd.enabled)
+        toast(crowd.enabled?'Owl Post   ·   Shoppers visible':'Owl Post   ·   Shoppers hidden')
         return
       }
       if(e.code==='KeyH'){
@@ -470,6 +486,9 @@ const views = {
   crewGate:{from:[-33.8,1.62,-5],to:[-34.2,1.91,0]},
   crossing:{from:[9.6,1.62,-12.3],to:[7.85,1.39,0]},
   freightRoad:{from:[-60,1.62,52],to:[-48,2.19,52]},
+  rush:{from:[-9.47,1.28,5.15],to:[-9.63,1.41,8.74]},
+  post:{from:[-6.15,1.59,7.18],to:[-8.78,1.12,8.87]},
+  departures:{from:[-4.54,1.26,1.71],to:[-7.73,1.04,3.51]},
   till:{from:[-7.1,1.53,10.89],to:[-9.38,1.39,8.77]},
   dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
   coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
@@ -497,6 +516,8 @@ const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {
   const sign=plan.extras.find(e=>e.level===b.level&&e.x===b.x&&e.z===b.z&&e.title===b.title)
   views['bay'+b.id]=bayShot(b,viewPoint(b),sign,FIELD_OF_VIEW,atCart)
+  const key='front'+Number(b.id)
+  if(views[key])views[key]=frontShot(b,views[key],sign,FIELD_OF_VIEW,atCart)
 }
 // Translate both points together to preserve each shot’s chosen pitch. The
 // cart comparison applies to named shots only. Explore keeps its C toggle.

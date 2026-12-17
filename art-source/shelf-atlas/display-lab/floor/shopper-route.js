@@ -1,0 +1,165 @@
+// A circuit from Luna Line, around Ink Parade, past the two Owl Post
+// counters and back to the airship. Both branches share the front walk.
+// Distances run from the scanner in metres, not seconds or frame numbers.
+import {lanes,till} from './checkout.js'
+import {PLAYER} from '../../../../game/src/game/player-state.js'
+
+const {hypot,abs,min,max,sin,cos,atan2,sqrt}=Math
+const left=lanes[0].x, right=lanes[1].x
+const gap=1.47
+const customerRadius=hypot(.35,.60)
+const clearance=customerRadius+PLAYER.halfWidth+.1
+const reader=till.z-.18
+const north=[
+  [-5.45,2.62],[-1.13,2.62,1.58],[-1.13,-33.5,1.12],
+  [1.13,-33.5,1.12],[1.13,15.69,2.45],[-4.18,15.69]
+]
+
+// A quadratic fillet at each flagged point gives a tangent rolling turn.
+// Record arc distance and exact tangent at each sample so the wheels turn
+// through the same distance on a bend as on a straight.
+function circuit(lane){
+  const controls=[
+    [lane.x,reader],
+    ...lane.side<0?[[left,7.94,.33],[-12.16,6.98,.49],[-12.16,2.62,1.95]]
+      :[[right,2.62,1.83]],
+    ...north,
+    ...lane.side<0?[[-12,15.69,1.83],[-12,12.02,.47],[left,11.02,.39]]
+      :[[right,15.69,1.7]],
+    [lane.x,reader]
+  ]
+  const points=[]
+  let length=0,merge
+  function add(x,z,u,v){
+    const prev=points.at(-1),r=hypot(u,v)
+    if(prev)length+=hypot(x-prev.x,z-prev.z)
+    points.push({x,z,fx:u/r,fz:v/r,d:length})
+  }
+  add(lane.x,reader,0,-1)
+  for(let i=1;i<controls.length-1;i++){
+    const [a,b]=controls[i-1],[x,z,cut]=controls[i],[c,d]=controls[i+1]
+    const prev=hypot(x-a,z-b), next=hypot(c-x,d-z)
+    const u=(x-a)/prev,v=(z-b)/prev,w=(c-x)/next,h=(d-z)/next
+    if(!cut){
+      add(x,z,u,v)
+      if(x===north[0][0]&&z===north[0][1])merge=length
+      continue
+    }
+    for(let j=0;j<=32;j++){
+      const t=j/32,s=1-t
+      add(x+cut*(w*t*t-u*s*s),z+cut*(h*t*t-v*s*s),u*s+w*t,v*s+h*t)
+    }
+  }
+  add(lane.x,reader,0,-1)
+  function at(distance){
+    const d=distance-Math.floor(distance/length)*length
+    let low=0,high=points.length-1
+    while(high-low>1){
+      const m=(low+high)>>1
+      if(points[m].d<=d)low=m
+      else high=m
+    }
+    const p=points[low],q=points[high], f=(d-p.d)/(q.d-p.d)
+    const x=p.x+(q.x-p.x)*f,z=p.z+(q.z-p.z)*f
+    const yaw=atan2(p.fx+(q.fx-p.fx)*f,p.fz+(q.fz-p.fz)*f)
+    return {x,z,yaw,fx:sin(yaw),fz:cos(yaw)}
+  }
+  return {at,length,lane,merge}
+}
+export const circuits=lanes.map(circuit)
+
+// Yield at the merge to the cart with less travel remaining. On shared
+// stretches a projection onto the cart's heading identifies the leader.
+function roomFor(cart,carts,player){
+  const {x,z,fx,fz}=cart.pose
+  let free=Infinity
+  for(const other of carts){
+    if(other===cart)continue
+    const dx=other.pose.x-x,dz=other.pose.z-z
+    const merge=cart.path.merge-cart.s, ahead=other.path.merge-other.s
+    if(cart.path!==other.path && abs(merge)<6 && abs(ahead)<6){
+      // At the turn, allow space along both approaches before entering the
+      // same strip. A centre-to-centre check alone can pinch the inside corner.
+      if(merge<ahead || (merge===ahead&&cart.id<other.id))continue
+      free=min(free,merge-ahead-(merge>1?2.5:gap))
+    }
+    const r2=dx*dx+dz*dz
+    if(r2>16||dx*fx+dz*fz<=0)continue
+    free=min(free,sqrt(r2)-gap)
+  }
+  if(player && player.y<1.66){
+    const dx=player.x-x,dz=player.z-z
+    if(dx*fx+dz*fz>0 && abs(dx*fz-dz*fx)<clearance)
+      free=min(free,hypot(dx,dz)-clearance)
+  }
+  return max(0,free)
+}
+
+// Cancel only the blocked component of a stride. A player placed by a
+// tour shortcut inside a cart can always walk away from it.
+export function avoidShoppers(p,carts){
+  if(p.y>=1.66)return
+  const r=clearance-.045
+  for(const {pose:{x,z}} of carts){
+    const dx=p.x-x,dz=p.z-z,d=hypot(dx,dz)
+    if(d>=r)continue
+    const a=p.prevX-x,b=p.prevZ-z,was=hypot(a,b)
+    if(d>=was)continue
+    // Stay inside this frame's swept rectangle, even beside the counter.
+    const allowX=hypot(dx,b)>=min(r,was),allowZ=hypot(a,dz)>=min(r,was)
+    if(allowX&&(!allowZ||abs(dx-a)>abs(dz-b)))p.z=p.prevZ
+    else if(allowZ)p.x=p.prevX
+    else{p.x=p.prevX;p.z=p.prevZ}
+  }
+}
+
+export function shopperFlow(){
+  // Begin during a transaction on each lane. The next two families wait
+  // behind the gold lines, with other parties already on their way in.
+  const carts=[]
+  function place(branch,kind,d,service=0){
+    const path=circuits[branch],s=d<0?path.length+d:d
+    const pose=path.at(s)
+    carts.push({id:carts.length,path,kind,pose,prev:pose,s,distance:s,velocity:0,
+      service,total:branch?6.8:4.6,served:0})
+  }
+  place(0,0,0,3.84)
+  place(1,2,0,2.95)
+  place(0,1,-1.54)
+  place(1,0,-1.59)
+  place(1,1,-9.5)
+  place(0,2,-22)
+  place(1,2,-29)
+  place(0,0,-39)
+  place(1,1,-54)
+  place(0,1,21)
+  place(1,0,10)
+  let time=0
+  function step(dt,player){
+    time+=dt
+    for(const c of carts){
+      c.prev=c.pose
+      if(c.service>0){
+        c.service=max(0,c.service-dt)
+        if(!c.service)c.served++
+        continue
+      }
+      const finish=c.path.length-c.s
+      const room=min(finish,roomFor(c,carts,player))
+      const turn=c.path.at(c.s+.77)
+      const bend=1-c.pose.fx*turn.fx-c.pose.fz*turn.fz
+      const speed=min(1.52-.073*c.kind,1.57/(1+1.96*bend),sqrt(2*1.56*room))
+      c.velocity=min(speed,c.velocity+dt*1.19)
+      const ds=min(room,c.velocity*dt)
+      c.s+=ds
+      c.distance+=ds
+      if(c.s>=c.path.length-1e-8){
+        c.s=0
+        c.service=c.total
+        c.velocity=0
+      }
+      c.pose=c.path.at(c.s)
+    }
+  }
+  return {carts,step,get time(){return time}}
+}

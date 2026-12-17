@@ -39,6 +39,43 @@ export function checkout({box,put,ball,label,solid}){
       }
     }
   }
+  // The entrance looks straight at the back of the counter. An enamel
+  // parcel flies over a punched ticket. On this face +X points to the
+  // viewer's left, toward the central doors and the Luna Line crossing.
+  const back=z-.56
+  for(const s of [-1,1]){
+    box(x+s*.783,1.69,back, .03,2.04,.017,gold)
+    box(x,1.69+s*1.004,back,1.58,.03,.017,gold)
+    for(let i=0;i<4;i++)disk(x+s*.694,1.69+i*.236,back-.011,.052,.016,i%2?paper:gold)
+  }
+  disk(x,2.08,back-.004,.98,.024,grape)
+  disk(x,2.08,back-.018,.891,.019,gold)
+  disk(x,2.08,back-.029,.84,.013,ink)
+  for(const s of [-1,1]){
+    for(let j=0;j<3;j++){
+      const u=x+s*(.415-.038*j),h=2.177-j*.086
+      box(u,h,back-.041,.402-.062*j,.083,.009,gold,0,0,s*.29)
+      box(u,h+.004,back-.049,.377-.062*j,.055,.008,j===2?mint:paper,0,0,s*.29)
+    }
+    // Double loop on the ribbon.
+    for(const [d,color,dz] of [[.12,gold,.04],[.068,ink,.052]])
+      disk(x+s*.077,2.292,back-dz,d,.012,color)
+  }
+  box(x,2.05,back-.06,.496,.327,.014,coral)
+  box(x,2.177,back-.069,.543,.093,.011,paper)
+  box(x,2.035,back-.075,.09,.385,.008,gold)
+  put('gem',x,2.19,back-.082,.127,.145,.014,mint)
+  for(const s of [-1,1]){
+    put('gem',x+s*.411,2.447,back-.026,.094,.146,.024,gold)
+    put('gem',x+s*.539,2.39,back-.016,.052,.079,.024,paper)
+  }
+  box(x,1.256,back-.009,1.399,.629,.024,jade)
+  label('EXIT',x-.157,1.311,back-.035,pi,.793,.328,jade,paper)
+  label('LUNA LINE',x, .82,back-.019,pi,1.128,.184,ink,mint)
+  box(x+.396,1.289,back-.035,.327,.063,.018,paper)
+  for(const s of [-1,1])box(x+.501,1.289+s*.074,back-.039,.235,.065,.019,paper,0,0,-s*.746)
+  for(const s of [-1,1])box(x,1.256+s*.297,back-.027,1.399,.032,.019,mint)
+
   // The winged envelope doubles as the crest above both cashiers.
   box(x,2.335,z-.437,.413,.264,.087,gold)
   box(x,2.335,z-.389,.383,.232,.017,paper)
