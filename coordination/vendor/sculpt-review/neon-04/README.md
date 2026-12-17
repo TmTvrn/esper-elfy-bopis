@@ -53,3 +53,11 @@ Each plate uses the original 1:1 Gallery print, the packed model, the Neon input
 The nine distinct casts drop from 89,878 to 29,154 triangles. Counting all twenty placements before culling gives 152,804 to 58,976. Each final model is one connected assembly with no strict self-crossings. All ten direct visits accept pickups from both 1.65 m and 0.95 m eye heights.
 
 From `art-source/shelf-atlas/display-lab`, run `node --test tools/{vendor-sculpt-4-finish,batch-casts,cast-contacts}.test.mjs` in Bash to check source fingerprints, canopy geometry, UVs, the cable rims, fixture clearance and direct pickup.
+
+## Seen from the aisle
+
+| Robot Commander | Gloop Lab |
+| --- | --- |
+| ![Pilot Mite in front of the gear on the assembly belt](commander.webp) | ![Jellykeep at the front of the Gloop Lab island](gloop.webp) |
+
+These 1184 × 768 captures come from standing visits on the full floor. The shopper can open the figure, turn it a quarter turn and close the view. Both 640 px pickup images for each of these two visits matched the approved hand renders byte for byte.
