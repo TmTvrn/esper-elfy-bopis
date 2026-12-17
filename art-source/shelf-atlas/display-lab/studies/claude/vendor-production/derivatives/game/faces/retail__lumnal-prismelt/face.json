@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Prismelt · twin ice",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lumnal-prismelt/face.png",
+    "commit": null,
+    "sha256": "ef92cfd3e6597d483494f80e43171f1acd6530d2dd9c783f37745887ecf1d31f",
+    "bytes": 134028,
+    "width": 389,
+    "height": 266,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:50:12Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 42312,
+      "sha256": "aba3ebf0de857f3a93612c60fa5057f7687eaa5438d8a5b22589d44b8530e7d4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        162,
+        1024,
+        700
+      ],
+      "uv": [
+        0.0,
+        0.158203,
+        1.0,
+        0.841797
+      ],
+      "aspect_h_over_w": 0.683594
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 453402,
+      "sha256": "93bef1c8608c2ee2d3d46f70b1f7a0fdefba91f37d1c1365e6c2820794716218",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        162,
+        1024,
+        700
+      ],
+      "uv": [
+        0.0,
+        0.158203,
+        1.0,
+        0.841797
+      ],
+      "aspect_h_over_w": 0.683594
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17384,
+      "sha256": "74bc1af86925216551bc46fee22efca7ccd911500a3f4de776afc65ef7d4bb77",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        81,
+        512,
+        350
+      ],
+      "uv": [
+        0.0,
+        0.158203,
+        1.0,
+        0.841797
+      ],
+      "aspect_h_over_w": 0.683594
+    }
+  ],
+  "wired": false
+}

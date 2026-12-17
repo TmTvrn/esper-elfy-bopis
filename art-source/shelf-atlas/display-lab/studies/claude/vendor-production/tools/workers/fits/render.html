@@ -1,0 +1,262 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fit render</title>
+<style>html,body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/home/user/esper-elfy-bopis/game/node_modules/three/build/three.module.js","three/addons/":"/home/user/esper-elfy-bopis/game/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+
+const cfg = await (await fetch(new URLSearchParams(location.search).get('cfg'))).json()
+const MM = 0.001
+const W = 1400, H = 1050
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true})
+renderer.setSize(W, H); renderer.setPixelRatio(1)
+renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.toneMapping = THREE.NeutralToneMapping
+renderer.localClippingEnabled = true
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+scene.background = new THREE.Color('#9a9894')
+scene.add(new THREE.HemisphereLight('#ffffff', '#5a5048', 1.6))
+const key = new THREE.DirectionalLight('#fff4e6', 2.2); key.position.set(1.2, 3, 2.5); scene.add(key)
+const fill = new THREE.DirectionalLight('#e6efff', 0.8); fill.position.set(-2, 1.5, 1); scene.add(fill)
+
+const P = cfg.package, shelfY = cfg.shelfY
+const root = new THREE.Group(); root.position.set(0, shelfY, 0); scene.add(root)
+// shelf deck and back wall
+const deckD = Math.max(0.6, (P.D || P.bubble?.depth || 100) * MM + 0.15)
+const deck = new THREE.Mesh(new THREE.BoxGeometry(Math.max(1.6, P.W * MM * 2.4), 0.025, deckD), new THREE.MeshStandardMaterial({color: '#c4ac80', roughness: 0.8}))
+deck.position.set(0, shelfY - 0.0125, -deckD / 2 + 0.05); scene.add(deck)
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshStandardMaterial({color: '#6f6a66', roughness: 1}))
+wall.position.set(0, shelfY + 0.8, -deckD + 0.04); scene.add(wall)
+
+const tl = new THREE.TextureLoader()
+async function atlas(url) { const t = await tl.loadAsync(url); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const GROUP = {right: 0, left: 1, top: 2, bottom: 3, front: 4, back: 5}
+function mapUV(geo, faces) {
+  // BoxGeometry: 4 verts per face in group order; remap 0..1 uv into the atlas rect (uv v-down, flipY=false)
+  const uv = geo.attributes.uv
+  for (const [name, g] of Object.entries(GROUP)) {
+    const f = faces[name]; if (!f) continue
+    const [u0, v0, u1, v1] = f.uv
+    for (let i = g * 4; i < g * 4 + 4; i++) uv.setXY(i, u0 + uv.getX(i) * (u1 - u0), v0 + (1 - uv.getY(i)) * (v1 - v0))
+  }
+  uv.needsUpdate = true
+}
+const hideTop = [], hideFront = [], occluders = [], plastics = []
+async function buildCarton() {
+  const tex = await atlas(P.atlas), aj = await (await fetch(P.atlasJson)).json()
+  const geo = new THREE.BoxGeometry(P.W * MM, P.H * MM, P.D * MM); mapUV(geo, aj.faces)
+  const mats = Object.keys(GROUP).map(n => new THREE.MeshStandardMaterial({map: aj.faces[n] ? tex : null, color: aj.faces[n] ? '#ffffff' : P.board, alphaTest: 0.5, roughness: 0.62, side: THREE.FrontSide}))
+  const box = new THREE.Mesh(geo, mats); box.position.set(0, P.H * MM / 2, -P.D * MM / 2); root.add(box)
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(P.W * MM - 0.002, P.H * MM - 0.002, P.D * MM - 0.002),
+    Object.keys(GROUP).map(() => new THREE.MeshStandardMaterial({color: P.inside || '#e8dcc6', roughness: 0.9, side: THREE.BackSide})))
+  inner.position.copy(box.position); root.add(inner)
+  hideTop.push(mats[2], inner.material[2]); hideFront.push(mats[4])
+  if (P.window) {   // PET film
+    const [x, y, w, h] = P.window
+    const film = new THREE.Mesh(new THREE.PlaneGeometry(w * MM, h * MM), new THREE.MeshPhysicalMaterial({color: '#eef6ff', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0, depthWrite: false}))
+    film.position.set((x + w / 2 - P.W / 2) * MM, (P.H - y - h / 2) * MM, -0.0015); root.add(film); hideTop.push(film.material)
+  }
+}
+async function buildBlister() {
+  const tex = await atlas(P.atlas), aj = await (await fetch(P.atlasJson)).json()
+  const t = (P.thick || 1.5) * MM
+  const geo = new THREE.BoxGeometry(P.W * MM, P.H * MM, t); mapUV(geo, aj.faces)
+  const mats = Object.keys(GROUP).map(n => new THREE.MeshStandardMaterial({map: aj.faces[n] ? tex : null, color: aj.faces[n] ? '#ffffff' : P.board, alphaTest: 0.5, roughness: 0.6}))
+  const card = new THREE.Mesh(geo, mats); card.position.set(0, P.H * MM / 2, -t / 2); root.add(card)
+  const shape = new THREE.Shape(P.bubble.points.map(([x, y]) => new THREE.Vector2((x - P.W / 2) * MM, (P.H - y) * MM)))
+  const bevel = 6 * MM
+  const bg = new THREE.ExtrudeGeometry(shape, {depth: P.bubble.depth * MM - bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: -0.0001, bevelSegments: 3, curveSegments: 4})
+  const bm = new THREE.MeshPhysicalMaterial({color: '#e9f6ff', transparent: true, opacity: 0.16, roughness: 0.05, depthWrite: false, side: THREE.DoubleSide})
+  const bubble = new THREE.Mesh(bg, bm); root.add(bubble)
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(bg, 25), new THREE.LineBasicMaterial({color: '#ffffff', transparent: true, opacity: 0.55}))
+  root.add(edges); hideTop.push(bm, edges.material); plastics.push(bubble)
+  if (P.bubble.flange) {   // flat PET heat-seal flange lying on the card print
+    const outer = new THREE.Shape(P.bubble.flange.map(([x, y]) => new THREE.Vector2((x - P.W / 2) * MM, (P.H - y) * MM)))
+    outer.holes.push(new THREE.Path(P.bubble.points.map(([x, y]) => new THREE.Vector2((x - P.W / 2) * MM, (P.H - y) * MM))))
+    const fm = new THREE.Mesh(new THREE.ShapeGeometry(outer, 4), new THREE.MeshPhysicalMaterial({color: '#eef6ff', transparent: true, opacity: 0.22, roughness: 0.1, depthWrite: false}))
+    fm.position.z = 0.0004; root.add(fm); plastics.push(fm); hideTop.push(fm.material)
+  }
+  if (P.roundPlinth) {   // Astra's round plinth: centred behind the datum, foremost point +50; not extended
+    const q = P.roundPlinth
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(q.r * MM, q.r * MM, q.h * MM, 72), new THREE.MeshStandardMaterial({color: '#101e3a', roughness: 0.7}))
+    pl.position.set(0, q.h * MM / 2, q.centre_z * MM); root.add(pl); occluders.push(pl)
+  }
+  if (P.plinth) {
+    const [pw, ph, pd] = P.plinth, depth = (pd ?? P.bubble.depth) * MM
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(pw * MM, ph * MM, depth - 0.002), new THREE.MeshStandardMaterial({color: '#101e3a', roughness: 0.7}))
+    pl.position.set(0, ph * MM / 2, depth / 2); root.add(pl); occluders.push(pl)
+  }
+}
+const prodGroup = new THREE.Group(); root.add(prodGroup)
+const glbCache = {}
+async function loadGLB(url) { return glbCache[url] ??= await new GLTFLoader().loadAsync(url) }
+const notes = []
+async function buildProducts() {
+  for (const p of cfg.products) {
+    const g = new THREE.Group()
+    if (p.kind === 'figure') {
+      const gl = await loadGLB(p.url)
+      let src; gl.scene.traverse(o => { if (o.userData?.model === p.model) src = o })
+      if (!src) throw new Error('missing model ' + p.model)
+      const m = new THREE.Mesh(src.geometry, new THREE.MeshBasicMaterial({vertexColors: true}))
+      m.scale.setScalar(p.size); m.rotation.y = p.yaw
+      g.add(m); g.position.y = p.base * MM; occluders.push(m)
+    } else if (p.kind === 'glb') {
+      const gl = await loadGLB(p.url); const s = gl.scene.clone(true)
+      const b = new THREE.Box3().setFromObject(s); const c = b.getCenter(new THREE.Vector3())
+      s.position.sub(new THREE.Vector3(c.x, b.min.y, c.z)); if (p.scale) s.scale.setScalar(p.scale)
+      g.add(s)
+    } else if (p.kind === 'shapes') {
+      for (const s of p.items) {
+        let geo
+        if (s.type === 'box') geo = new THREE.BoxGeometry(s.size[0] * MM, s.size[1] * MM, s.size[2] * MM)
+        if (s.type === 'cyl') geo = new THREE.CylinderGeometry(s.r * MM, (s.r2 ?? s.r) * MM, s.h * MM, 40)
+        if (s.type === 'ellipsoid') { geo = new THREE.SphereGeometry(1, 48, 32); geo.scale(s.size[0] * MM / 2, s.size[1] * MM / 2, s.size[2] * MM / 2) }
+        if (s.type === 'tube') geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(s.path.map(v => new THREE.Vector3(...v.map(q => q * MM)))), 32, s.r * MM, 12)
+        const mat = new THREE.MeshStandardMaterial({color: s.color, roughness: s.rough ?? 0.5, transparent: !!s.opacity, opacity: s.opacity ?? 1})
+        const mesh = new THREE.Mesh(geo, mat); if (s.pos) mesh.position.set(...s.pos.map(q => q * MM)); g.add(mesh)
+      }
+    } else if (p.kind === 'extrude') {
+      const pts = p.polygon.map(([x, y]) => new THREE.Vector2(x * MM, y * MM))
+      const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), {depth: p.depth * MM, bevelEnabled: true, bevelThickness: 3 * MM, bevelSize: 3 * MM, bevelSegments: 2})
+      geo.translate(0, 0, -p.depth * MM / 2)
+      // planar UVs from the cutout image on both caps
+      const pos = geo.attributes.position, uv = geo.attributes.uv
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) / MM - p.uvBox[0]) / p.uvBox[2], (pos.getY(i) / MM - p.uvBox[1]) / p.uvBox[3])
+      const t = await tl.loadAsync(p.texture); t.colorSpace = THREE.SRGBColorSpace
+      g.add(new THREE.Mesh(geo, [new THREE.MeshStandardMaterial({map: t, roughness: 0.5, alphaTest: 0.3}), new THREE.MeshStandardMaterial({color: p.sideColor || '#3a6fd0', roughness: 0.5})]))
+      if (p.label) notes.push(p.label)
+    }
+    // place: recentre in z/x if asked, then offset
+    const b = new THREE.Box3().setFromObject(g, true)
+    if (p.centerZ !== undefined) g.position.z += p.centerZ * MM - (b.min.z + b.max.z) / 2
+    if (p.centerX !== undefined) g.position.x += p.centerX * MM - (b.min.x + b.max.x) / 2
+    if (p.offset) g.position.add(new THREE.Vector3(...p.offset.map(q => q * MM)))
+    g.userData.id = p.id || p.kind
+    prodGroup.add(g)
+  }
+}
+if (P.type === 'carton') await buildCarton(); else await buildBlister()
+await buildProducts()
+for (const q of cfg.planes || []) {
+  const t = await tl.loadAsync(q.texture); t.colorSpace = THREE.SRGBColorSpace
+  const g = new THREE.Group()
+  const bgm = new THREE.Mesh(new THREE.BoxGeometry(q.size[0] * MM, q.size[1] * MM, 0.003), new THREE.MeshStandardMaterial({color: q.bg || '#222', roughness: 0.6}))
+  bgm.position.z = -0.0015
+  const fg = new THREE.Mesh(new THREE.PlaneGeometry(q.size[0] * MM * (q.full ? 1 : 0.96), q.size[1] * MM * (q.full ? 1 : 0.9)), new THREE.MeshStandardMaterial({map: t, transparent: !q.full, roughness: 0.6}))
+  fg.position.z = 0.0003; g.add(bgm, fg); g.position.set(...q.center.map(v => v * MM)); root.add(g)
+  if (q.occluder) occluders.push(bgm, fg)
+}
+const probes = []
+for (const q of cfg.probes || []) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(q.size[0] * MM, q.size[1] * MM), new THREE.MeshBasicMaterial({color: '#ffffff'}))
+  m.position.set(...q.center.map(v => v * MM)); m.layers.set(2); m.userData.id = q.id; root.add(m); probes.push(m)
+}
+root.updateMatrixWorld(true)
+
+// ---- measurements (package frame, mm)
+function verts(obj) {
+  const out = [], v = new THREE.Vector3(), inv = new THREE.Matrix4().copy(root.matrixWorld).invert()
+  obj.traverse(o => {
+    if (!o.isMesh) return
+    const pa = o.geometry.attributes.position, m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)
+    for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(m); out.push([v.x / MM, v.y / MM, v.z / MM]) }
+  })
+  return out
+}
+function hull2(pts) {
+  const p = pts.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const lo = [], up = []
+  for (const q of p) { while (lo.length >= 2 && cr(lo.at(-2), lo.at(-1), q) <= 0) lo.pop(); lo.push(q) }
+  for (const q of p.reverse()) { while (up.length >= 2 && cr(up.at(-2), up.at(-1), q) <= 0) up.pop(); up.push(q) }
+  return lo.slice(0, -1).concat(up.slice(0, -1))
+}
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1]; const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy) }
+function inside(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c } return c }
+const r2 = x => Math.round(x * 100) / 100
+const meas = {products: []}
+for (const g of prodGroup.children) {
+  const V = verts(g)
+  const mn = [0, 1, 2].map(i => Math.min(...V.map(v => v[i]))), mx = [0, 1, 2].map(i => Math.max(...V.map(v => v[i])))
+  const m = {id: g.userData.id, min: mn.map(r2), max: mx.map(r2), size: mx.map((v, i) => r2(v - mn[i])), vertices: V.length}
+  if (P.type === 'carton') {
+    m.walls = {left: r2(mn[0] + P.W / 2), right: r2(P.W / 2 - mx[0]), top: r2(P.H - mx[1]), bottom: r2(mn[1]), front: r2(-mx[2]), back: r2(mn[2] + P.D)}
+    if (P.window) {
+      const [x, y, w, h] = P.window, x0 = x - P.W / 2, x1 = x0 + w, y1 = P.H - y, y0 = y1 - h
+      m.window = {left: r2(mn[0] - x0), right: r2(x1 - mx[0]), top: r2(y1 - mx[1]), sill_below_lowest_point: r2(mn[1] - y0),
+        window_mm_package_frame: [r2(x0), r2(y0), r2(x1), r2(y1)], visible_fraction_of_window_width: r2((Math.min(mx[0], x1) - Math.max(mn[0], x0)) / w)}
+    }
+  } else {
+    const poly = P.bubble.points.map(([x, y]) => [x - P.W / 2, P.H - y])
+    const hl = hull2(V)
+    let dmin = Infinity, out = 0
+    for (const q of hl) { let d = Infinity; for (let i = 0; i < poly.length; i++) d = Math.min(d, segDist(q, poly[i], poly[(i + 1) % poly.length])); if (!inside(q, poly)) { out++; d = -d } dmin = Math.min(dmin, d) }
+    m.bubble = {plan_min: r2(dmin), hull_points_outside: out, front: r2(P.bubble.depth - mx[2]), back_to_card: r2(mn[2])}
+    m.card = {left: r2(mn[0] + P.W / 2), right: r2(P.W / 2 - mx[0]), top: r2(P.H - mx[1])}
+  }
+  meas.products.push(m)
+}
+window.__meas = meas
+
+// ---- views
+const C = new THREE.Vector3(0, shelfY + P.H * MM / 2, -(P.D || 0) * MM / 2)
+const ext = Math.max(P.W, P.H) * MM
+const rootBox = new THREE.Box3().setFromObject(root)
+function persp(pos, look = C, fill = 0.78) {
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.01, 50); cam.position.copy(pos); cam.lookAt(look); cam.updateMatrixWorld(true)
+  const dist = pos.distanceTo(look); cam.fov = 2 * Math.atan(ext * 0.5 / fill / dist) * 180 / Math.PI; cam.updateProjectionMatrix()
+  // widen until every corner of the package (card, bubble, plinth, lip) is in frame with a 6 % margin
+  for (let i = 0; i < 40; i++) {
+    let ok = true
+    for (let c = 0; c < 8; c++) { const v = new THREE.Vector3(c & 1 ? rootBox.max.x : rootBox.min.x, c & 2 ? rootBox.max.y : rootBox.min.y, c & 4 ? rootBox.max.z : rootBox.min.z).project(cam); if (Math.abs(v.x) > 0.94 || Math.abs(v.y) > 0.94) ok = false }
+    if (ok) break; cam.fov *= 1.06; cam.updateProjectionMatrix()
+  }
+  return cam
+}
+const views = {}
+for (const [k, e] of Object.entries(cfg.eyes || {front_eye_1620: 1.62, front_cart_950: 0.95})) views[k] = persp(new THREE.Vector3(0, e, cfg.viewDist))
+Object.assign(views, {
+  three_quarter: persp(new THREE.Vector3(cfg.viewDist * 0.72, shelfY + P.H * MM * 0.5 + 0.35, cfg.viewDist * 0.78)),
+})
+const shots = {}
+for (const [k, cam] of Object.entries(views)) { renderer.render(scene, cam); shots[k] = renderer.domElement.toDataURL('image/png') }
+if (cfg.frontCutaway) { for (const m of hideFront) m.visible = false; renderer.render(scene, views.front_cart_950); shots.front_cutaway = renderer.domElement.toDataURL('image/png'); for (const m of hideFront) m.visible = true }
+// probe masks: fraction of each probe hidden by opaque occluders (figure, plinth), per eye view
+const occl = {}
+if (probes.length) {
+  const rt = new THREE.WebGLRenderTarget(W, H), buf = new Uint8Array(W * H * 4)
+  const black = new THREE.MeshBasicMaterial({color: '#000000'}), saved = occluders.map(o => o.material)
+  const bgSave = scene.background; scene.background = new THREE.Color('#000000')
+  const count = cam => { renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.readRenderTargetPixels(rt, 0, 0, W, H, buf); renderer.setRenderTarget(null); let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 127) n++; return n }
+  for (const k of Object.keys(cfg.eyes || {})) {
+    const cam = views[k].clone(); occl[k] = {}
+    for (const pr of probes) {
+      cam.layers.set(2); for (const q of probes) q.visible = q === pr
+      const total = count(cam)
+      occluders.forEach(o => { o.material = black; o.layers.enable(2) })
+      const seen = count(cam)
+      const psaved = plastics.map(o => o.material); plastics.forEach(o => { o.material = black; o.layers.enable(2) })
+      const seenClear = count(cam)
+      plastics.forEach((o, i) => { o.material = psaved[i]; o.layers.disable(2) })
+      occluders.forEach((o, i) => { o.material = saved[i]; o.layers.disable(2) })
+      const fr = n => total ? Math.round(n / total * 1000) / 1000 : null
+      occl[k][pr.userData.id] = {probe_px: total, hidden_px: total - seen, hidden_fraction: fr(total - seen), behind_plastic_px: seen - seenClear, behind_plastic_fraction: fr(seen - seenClear), clear_fraction: fr(seenClear)}
+    }
+  }
+  for (const q of probes) q.visible = true
+  scene.background = bgSave
+}
+window.__occl = occl; meas.rootBox = [rootBox.min.toArray(), rootBox.max.toArray()]
+// top-down cutaway: lid and PET removed, orthographic, looking straight down
+for (const m of hideTop) m.visible = false
+const d = Math.max(P.D || P.bubble.depth, 1) * MM
+const half = Math.max(P.W * MM, d * W / H) * 0.62
+const top = new THREE.OrthographicCamera(-half, half, half * H / W, -half * H / W, 0.01, 20)
+top.position.set(0, shelfY + P.H * MM + 2, (P.type === 'carton' ? -d / 2 : d / 2)); top.up.set(0, 0, -1); top.lookAt(0, shelfY, top.position.z)
+renderer.render(scene, top); shots.top_cutaway = renderer.domElement.toDataURL('image/png')
+window.__shots = shots; window.__notes = notes; window.__done = true
+</script></body></html>

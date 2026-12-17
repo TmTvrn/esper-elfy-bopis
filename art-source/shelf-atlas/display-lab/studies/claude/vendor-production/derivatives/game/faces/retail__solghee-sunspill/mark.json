@@ -1,0 +1,115 @@
+{
+  "name": "mark",
+  "title": "Sunspill · popcorn drizzle",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/mark.png",
+    "commit": null,
+    "sha256": "437fd378f19b7a28bddac76faa700b0f8e664635626a66f32b60c8fd45725303",
+    "bytes": 63329,
+    "width": 176,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+    "made": "2026-12-17T22:52:46Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 269184,
+      "sha256": "11cb16197bf0c1d098c2f136d42c0d8cd49d81c68f6f7a272d2b32fa6aa90653",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        49,
+        1024,
+        925
+      ],
+      "uv": [
+        0.0,
+        0.048828,
+        1.0,
+        0.952148
+      ],
+      "aspect_h_over_w": 0.90332
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 958565,
+      "sha256": "642d9bfa1bee3e6ddfb45e3e94cb274c240e1cb95d0a124b1f184e2b16bb3f16",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        49,
+        1024,
+        925
+      ],
+      "uv": [
+        0.0,
+        0.048828,
+        1.0,
+        0.952148
+      ],
+      "aspect_h_over_w": 0.90332
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 105954,
+      "sha256": "b54e0381739083528c9350d05b2f6424f2b93c0d3c6b446d43d741f380af88b5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        24,
+        512,
+        463
+      ],
+      "uv": [
+        0.0,
+        0.048828,
+        1.0,
+        0.953125
+      ],
+      "aspect_h_over_w": 0.904297
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    176,
+    159
+  ],
+  "wired": false
+}

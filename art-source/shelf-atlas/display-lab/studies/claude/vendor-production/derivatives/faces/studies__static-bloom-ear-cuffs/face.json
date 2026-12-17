@@ -1,59 +1,61 @@
 {
- "job_id": "studies/static-bloom-ear-cuffs",
- "title": "Light-up ear cuffs",
- "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
- "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.txt",
- "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
- "master_sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
- "master_size": [
-  1122,
-  1402
- ],
- "placement": {
-  "board": "charms",
-  "note": null
- },
- "status": "ready",
- "worker": "W9",
- "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
- "output_size": [
-  1122,
-  1402
- ],
- "kind": "face",
- "face": "full-bleed merchandiser poster",
- "crop_quad_tl_tr_br_bl": [
-  [
-   0,
-   0
+  "job_id": "studies/static-bloom-ear-cuffs",
+  "title": "Light-up ear cuffs",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.txt",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
+  "master_size": [
+    1122,
+    1402
   ],
-  [
-   1122,
-   0
+  "placement": {
+    "board": "charms",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W9",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+  "output_size": [
+    1122,
+    1402
   ],
-  [
-   1122,
-   1402
+  "kind": "face",
+  "face": "full-bleed merchandiser poster",
+  "crop_quad_tl_tr_br_bl": [
+    [
+      0,
+      0
+    ],
+    [
+      1122,
+      0
+    ],
+    [
+      1122,
+      1402
+    ],
+    [
+      0,
+      1402
+    ]
   ],
-  [
-   0,
-   1402
-  ]
- ],
- "alpha": {
-  "present": false,
-  "coverage_pct": 100.0,
-  "source": null
- },
- "alpha_params": null,
- "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
- "aspect_basis": "measured edge lengths",
- "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
- "notes": "Wordmark runs edge to edge; kept whole and opaque.",
- "tool_source": {
-  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
-  "branch": "claude/vendor-production",
-  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-  "note": "worker script vendored into the repo; originally run from the session scratchpad"
- }
+  "alpha": {
+    "present": false,
+    "coverage_pct": 100.0,
+    "source": null
+  },
+  "alpha_params": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), opaque rectangle",
+  "aspect_basis": "measured edge lengths",
+  "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
+  "notes": "Wordmark runs edge to edge; kept whole and opaque.",
+  "tool_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+    "branch": "claude/vendor-production",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "note": "worker script vendored into the repo; originally run from the session scratchpad"
+  },
+  "runtime": "hold",
+  "runtime_note": "cuff flower reads as a luxury-house monogram; needs new art"
 }

@@ -1,0 +1,47 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small-live.svg",
+  "output_size": [
+    486.41,
+    419.71
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "blink",
+    "case"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small-spec.json",
+  "spec_sha256": "a57d9ff7525df43c23ee58ab287d65b4b684cfcc75c5dd6c7f6bafbca05e10d1",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "bf274f7076e27d76d29b9540c712bc57343b13809ef4aae0f809bb143c671e46",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Blinkcase",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Clear orbit charm merged with its purple card in gray at 66 mm and carried no name."
+}

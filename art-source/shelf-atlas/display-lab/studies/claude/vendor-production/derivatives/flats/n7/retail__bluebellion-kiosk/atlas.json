@@ -1,0 +1,160 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/dieline.json",
+      "commit": null,
+      "sha256": "2179d65cd92f8e0b9d3437c62e4abae2f905bbc6b25acb72ff9842951c0fed76"
+    },
+    {
+      "path": "../../..art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "commit": null,
+      "sha256": "2f8ed04576d0294bd541a8e2d206c90016a2596acd7634446e814d31d39e6d95"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "d5c5582843b55d6eb288351c5970c25043184e21fbbc112b1d72ab57d886dd38",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 16.0692,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 16.069 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "back": {
+      "rect_px": [
+        8,
+        8,
+        1008,
+        739
+      ],
+      "size_mm": [
+        62.76,
+        46.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.496094,
+        0.364746
+      ],
+      "uv_gl": [
+        0.003906,
+        0.635254,
+        0.496094,
+        0.996094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    },
+    "left": {
+      "rect_px": [
+        1032,
+        8,
+        1008,
+        739
+      ],
+      "size_mm": [
+        62.75,
+        46.0
+      ],
+      "uv": [
+        0.503906,
+        0.003906,
+        0.996094,
+        0.364746
+      ],
+      "uv_gl": [
+        0.503906,
+        0.635254,
+        0.996094,
+        0.996094
+      ],
+      "box_group": 1,
+      "has_alpha_hole": false
+    },
+    "front": {
+      "rect_px": [
+        8,
+        763,
+        1008,
+        739
+      ],
+      "size_mm": [
+        62.75,
+        46.0
+      ],
+      "uv": [
+        0.003906,
+        0.372559,
+        0.496094,
+        0.733398
+      ],
+      "uv_gl": [
+        0.003906,
+        0.266602,
+        0.496094,
+        0.627441
+      ],
+      "box_group": 4,
+      "has_alpha_hole": false
+    },
+    "right": {
+      "rect_px": [
+        1032,
+        763,
+        1008,
+        739
+      ],
+      "size_mm": [
+        62.75,
+        46.0
+      ],
+      "uv": [
+        0.503906,
+        0.372559,
+        0.996094,
+        0.733398
+      ],
+      "uv_gl": [
+        0.503906,
+        0.266602,
+        0.996094,
+        0.627441
+      ],
+      "box_group": 0,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "label",
+    "params": {
+      "circumference": 251.0,
+      "H": 46.0,
+      "dia": 80.0,
+      "overlap": 8.0,
+      "shape": "rect"
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "-o",
+      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.png",
+      "--max",
+      "2048",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T22:51:51Z"
+  }
+}

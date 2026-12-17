@@ -1,0 +1,115 @@
+{
+  "name": "mark",
+  "title": "Prismelt · twin ice",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lumnal-prismelt/mark.png",
+    "commit": null,
+    "sha256": "2258fa51e31dd5541332174eccaa7e4b1062e1bc2ab4b8824f35cb8ca8790df9",
+    "bytes": 77832,
+    "width": 185,
+    "height": 343,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:50:14Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 86358,
+      "sha256": "def83e9c3fb6a9d4a4b803cd4cc658bf58f3494bfb5eeeb9ce16f2cf500cf841",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        241,
+        0,
+        542,
+        1024
+      ],
+      "uv": [
+        0.235352,
+        0.0,
+        0.764648,
+        1.0
+      ],
+      "aspect_h_over_w": 1.889299
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 500323,
+      "sha256": "4adcdcd98d7a41c236a79792bd73a746e135615f37d967a9d6d730971e1ae74a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        241,
+        0,
+        542,
+        1024
+      ],
+      "uv": [
+        0.235352,
+        0.0,
+        0.764648,
+        1.0
+      ],
+      "aspect_h_over_w": 1.889299
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 40952,
+      "sha256": "94d5c4a01463502226922e57e4c161fc766a38858b3bf4bcd33effe161228b08",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        120,
+        0,
+        271,
+        512
+      ],
+      "uv": [
+        0.234375,
+        0.0,
+        0.763672,
+        1.0
+      ],
+      "aspect_h_over_w": 1.889299
+    }
+  ],
+  "trim_box_px": [
+    3,
+    1,
+    180,
+    340
+  ],
+  "wired": false
+}

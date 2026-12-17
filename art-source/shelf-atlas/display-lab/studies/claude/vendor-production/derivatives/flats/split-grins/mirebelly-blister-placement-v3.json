@@ -8,17 +8,15 @@
   667.0
  ],
  "units": "game mm",
- "coords": "front/back box = [x, y, w, h] from the card panel top-left, y down; lip = package frame (origin card bottom centre, z toward shoppers)",
+ "coords": "Every position states its origin. origin \"top\" = die layout (card panel, y down from the card top). origin \"base\" = shelf (y up from the local carton base, z forward from the carton front datum).",
  "rule": "name sits on the free card shoulder LEFT of the head, 10 mm clear of the opaque figure as projected from the 0.95 m and 1.62 m eyes 1.4 m out and orthographically, above the plinth line and below the euro slot",
- "head_bbox_mm": [
-  -39.9,
-  455.35,
-  73.78,
-  500.55,
-  29.24
- ],
- "plinth_occlusion_line_from_card_top": 544.0,
- "bubble_top_from_card_top": 156.45,
+ "head_bbox_mm": {
+  "origin": "base",
+  "x_min": -39.9,
+  "y_min": 455.35,
+  "x_max": 73.78,
+  "y_max": 500.55
+ },
  "name_height_mm": 40.5,
  "name_position": "header band (clear of the figure in all three projections)",
  "v2_header_name_projected_overlap_fraction": 0.0,
@@ -34,7 +32,9 @@
     33.5,
     165.33,
     46.5
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
    "element": "front name plate (header band (clear of the figure in all three projections))",
@@ -46,22 +46,25 @@
     269.33,
     40.5
    ],
-   "rule": null
+   "rule": null,
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
-   "element": "second reading: shelf-lip strip (card foot folded forward, standing at the plinth front edge)",
-   "file": "mirebelly/mirebelly-name-outlined.svg",
-   "panel": "lip",
+   "element": "second reading: separate vertical front plate (Astra cabinet surround)",
+   "file": "derivatives/flats/fits/split-grins/v2/mirebelly/front-plate.svg",
+   "panel": "front plate",
    "size_mm": [
-    117.44,
-    30.0
+    515.0,
+    105.0
    ],
-   "package_frame_center_mm": [
+   "origin": "base",
+   "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+   "center_mm": [
     0,
-    118.0,
-    480.66
-   ],
-   "note": "Needs the plinth top to run at least 40 mm in front of the bubble; the plinth itself is Astra's cabinet geometry and is not changed."
+    57.0,
+    63.0
+   ]
   },
   {
    "element": "side line (header strip on the back, blister cards have no side panel)",
@@ -78,7 +81,9 @@
     33.5,
     222.09,
     46
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   },
   {
    "element": "back panel: name + {{BLURB}}",
@@ -101,11 +106,25 @@
     105.82,
     578.67,
     205.36
-   ]
+   ],
+   "origin": "top",
+   "frame": "die: card panel, x from the left edge, y down from the card top"
   }
  ],
  "supersedes": [
   "v2 (header band)",
   "derivatives/lettering/split-grins/mirebelly/mirebelly-placement.json blister front items"
- ]
+ ],
+ "plinth_occlusion_line": {
+  "origin": "top",
+  "mm_from_card_top": 544.0,
+  "mm_above_card_base": 123.0
+ },
+ "bubble_top": {
+  "origin": "top",
+  "mm_from_card_top": 156.45,
+  "mm_above_card_base": 510.55
+ },
+ "blister_status": "provisional: needs continuous fascia",
+ "blister_status_reason": "The blister card hides only what is behind its bubble. With the bubble front on the carton datum, the round plinth (foremost +50) and the gap down to the front plate at +63 stay exposed beside and below the bubble, so the blister alternative needs a continuous fascia from card to plate. The open live display (lower row and Hushlurk) and the cartons do not."
 }

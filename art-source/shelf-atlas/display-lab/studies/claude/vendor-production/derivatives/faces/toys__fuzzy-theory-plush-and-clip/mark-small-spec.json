@@ -1,0 +1,46 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#1b1826",
+    "rx": 26
+  },
+  "lines": [
+    {
+      "text": "FUZZY",
+      "size": 120,
+      "fill": "#2f6cf5",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#ffffff",
+        "width": 8
+      },
+      "round": 6
+    },
+    {
+      "text": "THEORY",
+      "size": 120,
+      "fill": "#ff7a1a",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#ffffff",
+        "width": 8
+      },
+      "round": 6
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Fuzzy Theory",
+    "notes": "Simplified high-contrast shelf lockup. Mark was the yellow clip twin only; the brand never shows at one facing.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png"
+    ]
+  }
+}

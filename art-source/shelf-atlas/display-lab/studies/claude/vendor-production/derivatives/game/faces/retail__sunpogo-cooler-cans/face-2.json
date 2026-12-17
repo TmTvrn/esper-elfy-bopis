@@ -1,0 +1,106 @@
+{
+  "name": "face-2",
+  "title": "Checkout cooler cans",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-cooler-cans/face-2.png",
+    "commit": null,
+    "sha256": "b3bf9b977d6868ac350060b688cc1e448c0a8795086377d98922ca49e90b39e2",
+    "bytes": 436031,
+    "width": 405,
+    "height": 595,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:49:43Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 114058,
+      "sha256": "15e2c14b0b4dd0f24297e012d7197b9e20d86e62ab2258a5551a6dae7580421e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        163,
+        0,
+        697,
+        1024
+      ],
+      "uv": [
+        0.15918,
+        0.0,
+        0.839844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.469154
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 898298,
+      "sha256": "4ca5cd49ada7aba805ab31ebd5ee72e32cc5e203ae6ab5ef7e8281503e721275",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        163,
+        0,
+        697,
+        1024
+      ],
+      "uv": [
+        0.15918,
+        0.0,
+        0.839844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.469154
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 49330,
+      "sha256": "31c9f6bfb178728d0f8f8736c4264a16587c676d03da952c8c298bad29380bbf",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        81,
+        0,
+        349,
+        512
+      ],
+      "uv": [
+        0.158203,
+        0.0,
+        0.839844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.467049
+    }
+  ]
+}

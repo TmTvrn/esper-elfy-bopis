@@ -1,0 +1,39 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "pill",
+    "fill": "#f6eedb",
+    "stroke": "#1f4466",
+    "stroke_width": 8
+  },
+  "lines": [
+    {
+      "text": "Snugbug",
+      "size": 130,
+      "fill": "#1f4466",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "round": 4
+    },
+    {
+      "text": "HOME",
+      "size": 54,
+      "fill": "#c2552f",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper",
+      "tracking": 0.3
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Snugbug Home",
+    "notes": "Simplified high-contrast shelf lockup. Pale blue cushion mark vanished in gray; the plaque name was not in the mark.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png"
+    ]
+  }
+}

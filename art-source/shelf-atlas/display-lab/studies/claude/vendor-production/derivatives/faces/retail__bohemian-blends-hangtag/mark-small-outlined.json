@@ -1,0 +1,47 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small-outlined.svg",
+  "output_size": [
+    782.15,
+    293.54
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "BOHEMIAN",
+    "BLENDS"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small-spec.json",
+  "spec_sha256": "0ff8f81861274e9a55b8425137180214b200bbd4c72b85b11f0e29b821a709d3",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "3585a9eb18ba7e25e122f03452a272afa1d943d17c1a0162eabfd550e03484ff",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "a837846827ffd48f73bafa2c1f94c22e8a6eafee785e34f19832699ebd4bf63c",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Bohemian Blends",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Mark was an opaque square crop of the spiral with no name and no transparency."
+}

@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Moonmilk · night shakes",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__moonmilk-night-shakes/face.png",
+    "commit": null,
+    "sha256": "534b6cf31f3daef1d722ceb4fc9a7f751bb8e717afa141958e890c3ee8fa5b0b",
+    "bytes": 152851,
+    "width": 682,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:51:40Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 32156,
+      "sha256": "9d3229bb3cd0f13f6ad2f757b8e7a566140b8e1b5c963f771cd98c52181ff8d5",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        5,
+        1024,
+        246
+      ],
+      "uv": [
+        0.0,
+        0.019531,
+        1.0,
+        0.980469
+      ],
+      "aspect_h_over_w": 0.240234
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 256943,
+      "sha256": "d7533676ae80a88cd10d2ac1e1fd91250f55852d5e06a2c2b6df6f813b551052",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        5,
+        1024,
+        246
+      ],
+      "uv": [
+        0.0,
+        0.019531,
+        1.0,
+        0.980469
+      ],
+      "aspect_h_over_w": 0.240234
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 12562,
+      "sha256": "685ceceec41a31f540853f07c7b56c6626be9b6ba64413fd0d06d351975f9c5b",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        2,
+        512,
+        123
+      ],
+      "uv": [
+        0.0,
+        0.023438,
+        1.0,
+        0.984375
+      ],
+      "aspect_h_over_w": 0.240234
+    }
+  ],
+  "wired": false
+}

@@ -1,0 +1,54 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark-small-live.svg",
+  "output_size": [
+    775.73,
+    287.13
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Clink Club",
+    "MIX A CHIME"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark-small-spec.json",
+  "spec_sha256": "2cadcefb34913b104ea603756a13f350d462c4311bf97a945264d3ff7ab9120a",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "77204e8c74e54460cccdfb48549d00e11674d374117494bdc09e37eaa5a05711",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "4c379b32c7e77b49fa3ef7676b3b22234506f50514439f5a4c99644efad23aa2",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Clink Club",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Thin balloon script with dangling charms breaks up at shelf size."
+}

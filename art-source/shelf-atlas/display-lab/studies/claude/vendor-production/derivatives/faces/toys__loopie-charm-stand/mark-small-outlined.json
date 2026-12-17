@@ -1,0 +1,46 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small-outlined.svg",
+  "output_size": [
+    648.6,
+    259.13
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Loopie"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small-spec.json",
+  "spec_sha256": "cacdf614051e43619e7ed8f790aff3d8916447a5ad7bb71f404b1e86d97cd52a",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "e7487acc4a5207262f9c7d3d664084878fcebc20225f0f75381ede7fc81dbe99",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "20a4bf05879c8aaa9a317cc5179b0e7080d6534b1b59bcd2a45f5e6f4a948eb7",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Loopie",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Translucent pink tube script has almost no gray contrast."
+}

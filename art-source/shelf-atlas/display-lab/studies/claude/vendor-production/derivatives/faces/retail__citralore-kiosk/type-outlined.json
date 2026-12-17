@@ -1,0 +1,86 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/type-outlined.svg",
+  "output_size": [
+    504.69,
+    189.17
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Citralore",
+    "GIFT PRESERVE"
+  ],
+  "spec": {
+    "name": "citralore",
+    "lines": [
+      {
+        "text": "Citralore",
+        "size": 110,
+        "weight": 700,
+        "fill": "#4a1a34",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Gift preserve",
+        "size": 34,
+        "weight": 400,
+        "tracking": 0.2,
+        "case": "upper",
+        "fill": "#1f8a86",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Heavy plum serif as on the band; line from the master prompt (gift preserve).",
+      "job": "retail/citralore-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "tasting"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#f2c2b0",
+      "stroke": "#1f8a86",
+      "stroke_width": 3,
+      "rx": 8
+    }
+  },
+  "spec_sha256": "8b597a4b3a4fff092e6b88ee3627bd90b532332c00284bd55011be10cc27827e",
+  "sources": [],
+  "proposed_use": null,
+  "board": "tasting",
+  "prompt": null,
+  "notes": "Heavy plum serif as on the band; line from the master prompt (gift preserve).",
+  "job_id": "retail/citralore-kiosk",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8330bf004217adc110dd116428075bc864a9b1184c881fb9878f489c123777be"
+}

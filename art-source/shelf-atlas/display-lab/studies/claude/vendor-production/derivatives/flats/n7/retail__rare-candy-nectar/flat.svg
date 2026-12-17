@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="352.16mm" height="131.21mm" viewBox="-15.00 -15.00 352.16 131.21">
+<title>retail/rare-candy-nectar · Spark Twist · sour centers</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="352.16" height="131.21" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="325.16,76.20 -3.00,76.20 -3.00,-3.00 325.16,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="325.16,76.20 -3.00,76.20 -3.00,-3.00 325.16,-3.00" fill="#e97a38" /></g>
+<defs><clipPath id="clip-wrap"><rect x="-3.000" y="-3.000" width="320.160" height="79.200" /></clipPath></defs>
+<g id="art-wrap" clip-path="url(#clip-wrap)"><image href="../../../faces/retail__rare-candy-nectar/face.png" xlink:href="../../../faces/retail__rare-candy-nectar/face.png" x="106.465" y="-0.003" width="101.229" height="73.206" preserveAspectRatio="none" /></g>
+<g id="copy-right" transform="translate(235.62 36.60) rotate(0)" data-role="back_copy back+prov"><g transform="translate(3.92 0)"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-14.60" y="21.71" width="29.20" height="5.37" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc1-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc1-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc1-study-mark-line-1-layers"><use xlink:href="#bc1-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc1-study-mark-line-2-layers"><use xlink:href="#bc1-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="29.83" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 100×120×100 game mm</tspan></text><svg viewBox="49.16 24.66 915.72 146.73" x="-21.24" y="-30.65" width="42.49" height="6.81" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__rare-candy-nectar/type.svg">
+
+
+<defs>
+<text id="bc2-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="507.03" y="145.08" text-anchor="middle" xml:space="preserve">SPARK TWIST</text>
+</defs>
+
+<g id="bc2-type-line-1-layers"><use xlink:href="#bc2-type-line-1" fill="#f6e7c8" stroke="#f6e7c8" stroke-width="13" stroke-linejoin="round" /><use xlink:href="#bc2-type-line-1" fill="#7a1530" stroke="#7a1530" stroke-width="3" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="-2.87" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.40" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Turn the lid until the flame meets the</tspan><tspan x="0.00" dy="3.00">sweet. Every twist hides a tart red</tspan><tspan x="0.00" dy="3.00">center.</tspan></text></g></g><g id="copy-left" transform="translate(78.54 36.60) rotate(0)" data-role="back_copy spine"><g transform="translate(-3.92 0)"><svg viewBox="49.16 24.66 915.72 146.73" x="-25.80" y="-4.13" width="51.59" height="8.27" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__rare-candy-nectar/type.svg">
+
+
+<defs>
+<text id="bc3-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="507.03" y="145.08" text-anchor="middle" xml:space="preserve">SPARK TWIST</text>
+</defs>
+
+<g id="bc3-type-line-1-layers"><use xlink:href="#bc3-type-line-1" fill="#f6e7c8" stroke="#f6e7c8" stroke-width="13" stroke-linejoin="round" /><use xlink:href="#bc3-type-line-1" fill="#7a1530" stroke="#7a1530" stroke-width="3" stroke-linejoin="round" /></g>
+</svg></g></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="29.27" height="63.20" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="44.27" y="5.00" width="68.54" height="63.20" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="122.81" y="5.00" width="68.54" height="63.20" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="201.35" y="5.00" width="68.54" height="63.20" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="279.89" y="5.00" width="29.27" height="63.20" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="314.16,0.00 322.16,0.00 322.16,73.20 314.16,73.20" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M322.16,73.20 L0.00,73.20 L0.00,0.00 L322.16,0.00 L322.16,73.20" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="39.27,0.00 39.27,73.20" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="117.81,0.00 117.81,73.20" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="196.35,0.00 196.35,73.20" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="274.89,0.00 274.89,73.20" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="100.21" style="font-family:sans-serif;font-size:4.80px;fill:#333">retail/rare-candy-nectar · Spark Twist · sour centers</text>
+  <text x="-11.00" y="106.21" style="font-family:sans-serif;font-size:4.80px;fill:#333">circumference=314.16 H=73.2 dia=100.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="112.21" style="font-family:sans-serif;font-size:4.80px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

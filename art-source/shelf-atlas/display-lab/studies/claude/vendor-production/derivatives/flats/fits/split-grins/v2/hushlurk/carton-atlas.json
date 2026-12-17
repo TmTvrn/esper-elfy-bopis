@@ -4,8 +4,28 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dieline.json",
-   "commit": null,
    "sha256": "1714911f282abcea24562e7b6f789a371f678fa87eafb9b2104c4a907165e4c6"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dressed.svg",
+   "sha256": "00fbc0890c7ab2d40f42432f35f117be01c01425f80a907e08164afe5b62583c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-name-outlined.svg",
+   "sha256": "01217ae1dfab4cdc0123d081f3becd293336faf14fe17d944e4db089a3764eb7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-side-outlined.svg",
+   "sha256": "07cb82d016dcc1c6c646500d6ede962321ca5a1cb553ed91dafda1af6a079cd7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/hushlurk/hushlurk-back-outlined.svg",
+   "sha256": "f013ea0890c1eb9a06ac40feda2e0ba25e927e1f25a570dd82580b3f86520d5f"
   }
  ],
  "output": {
@@ -195,14 +215,15 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/fits/v2/tmp-hushlurk-carton.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dressed.svg (art layer only, rasterised at 2.95226 px/mm by tools/workers/fits/render_art.py; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:48:24Z"
- }
+  "wrapper": "tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dieline.json --px-per-mm 2.95226 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-atlas.png"
+ },
+ "art_note": "Reproducible: tools/workers/fits/render_art.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dressed.svg art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-dieline.json --px-per-mm 2.95226 -o art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/carton-atlas.png"
 }

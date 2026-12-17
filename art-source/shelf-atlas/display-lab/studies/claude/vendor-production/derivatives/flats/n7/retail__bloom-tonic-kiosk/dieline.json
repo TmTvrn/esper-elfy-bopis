@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 201.0,
+  "H": 83.0,
+  "dia": 64.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  239.0,
+  133.94
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    25.12,
+    83.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    31.12,
+    89.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    15.12,
+    73.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    25.12,
+    0,
+    50.25,
+    83.0
+   ],
+   "bleed_rect": [
+    22.12,
+    -3.0,
+    56.25,
+    89.0
+   ],
+   "safe_rect": [
+    30.12,
+    5.0,
+    40.25,
+    73.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    75.38,
+    0,
+    50.25,
+    83.0
+   ],
+   "bleed_rect": [
+    72.38,
+    -3.0,
+    56.25,
+    89.0
+   ],
+   "safe_rect": [
+    80.38,
+    5.0,
+    40.25,
+    73.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    125.62,
+    0,
+    50.25,
+    83.0
+   ],
+   "bleed_rect": [
+    122.62,
+    -3.0,
+    56.25,
+    89.0
+   ],
+   "safe_rect": [
+    130.62,
+    5.0,
+    40.25,
+    73.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    175.88,
+    0,
+    25.12,
+    83.0
+   ],
+   "bleed_rect": [
+    172.88,
+    -3.0,
+    31.12,
+    89.0
+   ],
+   "safe_rect": [
+    180.88,
+    5.0,
+    15.12,
+    73.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    201.0,
+    0,
+    8.0,
+    83.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    25.12,
+    0,
+    0.0,
+    83.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    75.38,
+    0,
+    0.0,
+    83.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    125.62,
+    0,
+    0.0,
+    83.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    175.88,
+    0,
+    0.0,
+    83.0
+   ]
+  }
+ ],
+ "cut_length_mm": 584.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "201",
+   "--h",
+   "83",
+   "--dia",
+   "64",
+   "--title",
+   "Bloom Tonic \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/dieline.svg"
+  ]
+ }
+}

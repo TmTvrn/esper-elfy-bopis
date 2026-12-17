@@ -380,7 +380,8 @@ def process(jd, blurb, render=False, stem='flat'):
     elif template == 'label':
         cands = [n for n in ('right', 'back_b', 'left', 'back_a') if n in names]
         widths = {n: _column(panels[n], obst, kept_images.get(n, []))[1] for n in cands}
-        copyp = max(cands, key=lambda n: (round(widths[n] / max(1, panels[n]['rect'][2]), 1), -cands.index(n)))
+        wmax = max(widths.values())
+        copyp = next(n for n in cands if widths[n] >= 0.85 * wmax)   # widest clear column, RIGHT first
         rest = [n for n in ('left', 'right') if n in names and n != copyp]
         plan = {copyp: 'back+prov'}
         if rest:

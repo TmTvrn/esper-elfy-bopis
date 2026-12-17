@@ -1,0 +1,82 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/type-outlined.svg",
+  "output_size": [
+    727.54,
+    188.24
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 600,
+      "italic": false,
+      "file": "InterDisplay-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BLUEBELLION",
+    "FLAKES"
+  ],
+  "spec": {
+    "name": "bluebellion",
+    "lines": [
+      {
+        "text": "Bluebellion",
+        "font": "Inter Display",
+        "weight": 800,
+        "size": 96,
+        "tracking": 0.02,
+        "case": "upper",
+        "fill": "#2b3a7c"
+      },
+      {
+        "text": "Flakes",
+        "font": "Inter Display",
+        "weight": 600,
+        "size": 36,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#4f73c4"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Condensed-feel heavy sans in navy as on the pale band; product line from the queue title.",
+      "job": "retail/bluebellion-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "tasting"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#dbe8f3",
+      "stroke": "#2b3a7c",
+      "stroke_width": 3,
+      "rx": 6
+    }
+  },
+  "spec_sha256": "9de650c57a9032df8eaf316c5c46de65474add5bf0dc89aef13be234cf10864f",
+  "sources": [],
+  "proposed_use": null,
+  "board": "tasting",
+  "prompt": null,
+  "notes": "Condensed-feel heavy sans in navy as on the pale band; product line from the queue title.",
+  "job_id": "retail/bluebellion-kiosk",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f619ef37cdb19c23867c6b01428f556e304fd0a1c9336d18b00c5eda313199d1"
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 504.69 189.17" width="504.69" height="189.17">
+<!-- citralore · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "citralore", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="citralore-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="700" x="252.34" y="106.87" text-anchor="middle" xml:space="preserve">Citralore</text>
+<text id="citralore-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="34" font-weight="400" letter-spacing="6.8" x="252.34" y="142.47" text-anchor="middle" xml:space="preserve">GIFT PRESERVE</text>
+</defs>
+<rect id="badge" x="5.5" y="5.5" width="493.69" height="178.17" rx="8" fill="#f2c2b0" stroke="#1f8a86" stroke-width="3" stroke-linejoin="round"/>
+<g id="citralore-line-1-layers"><use xlink:href="#citralore-line-1" fill="#4a1a34"/></g>
+<g id="citralore-line-2-layers"><use xlink:href="#citralore-line-2" fill="#1f8a86"/></g>
+</svg>

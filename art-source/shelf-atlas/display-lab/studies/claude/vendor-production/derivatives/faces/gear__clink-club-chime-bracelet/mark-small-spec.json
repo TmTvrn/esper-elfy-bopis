@@ -1,0 +1,42 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#0d3a40",
+    "rx": 26
+  },
+  "lines": [
+    {
+      "text": "Clink Club",
+      "size": 130,
+      "fill": "#ff4fa3",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#ffffff",
+        "width": 8
+      },
+      "round": 6
+    },
+    {
+      "text": "MIX A CHIME",
+      "size": 46,
+      "fill": "#d8ff3a",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper",
+      "tracking": 0.2
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Clink Club",
+    "notes": "Simplified high-contrast shelf lockup. Thin balloon script with dangling charms breaks up at shelf size.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark.png"
+    ]
+  }
+}

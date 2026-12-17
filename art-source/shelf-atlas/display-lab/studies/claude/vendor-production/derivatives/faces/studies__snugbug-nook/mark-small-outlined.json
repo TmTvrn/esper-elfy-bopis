@@ -1,0 +1,54 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small-outlined.svg",
+  "output_size": [
+    688.89,
+    304.99
+  ],
+  "output_units": "SVG px",
+  "status": "practice",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Snugbug",
+    "HOME"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small-spec.json",
+  "spec_sha256": "f9a6cc923a092e126016752f6e4e5d4dfe4e1510fc9cef2646e9a98c6577718f",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+      "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+      "sha256": "c5c2e2d04bc574550e36e6258afa5e450abb432ff60cf44d971e076938aa1536",
+      "pixels": null
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png",
+      "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+      "sha256": "0bce86e0579baf9dfd87761176264b6402540631e4aaf4a7bbff11f4242536fd",
+      "pixels": null
+    }
+  ],
+  "proposed_use": "Snugbug Home",
+  "board": null,
+  "prompt": null,
+  "notes": "Simplified high-contrast shelf lockup. Pale blue cushion mark vanished in gray; the plaque name was not in the mark."
+}

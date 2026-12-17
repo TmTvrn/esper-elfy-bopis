@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "Bloom Tonic",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/face.png",
+    "commit": null,
+    "sha256": "e2cdd1644e5d7ada98e4451c9b27a2e50eaa83634e4dd8fca5c9488787b0d02c",
+    "bytes": 156585,
+    "width": 266,
+    "height": 322,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:51:46Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 80752,
+      "sha256": "51f60bacc40df7fed7bbfaa561bb41621aae7f9ac6afc91eff543ab97b893dd6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        89,
+        0,
+        846,
+        1024
+      ],
+      "uv": [
+        0.086914,
+        0.0,
+        0.913086,
+        1.0
+      ],
+      "aspect_h_over_w": 1.210402
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 780639,
+      "sha256": "e4c8959fe3735d3b1cf156e84ca8107ba9e3f257588081dc47a9ce341c632270",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        89,
+        0,
+        846,
+        1024
+      ],
+      "uv": [
+        0.086914,
+        0.0,
+        0.913086,
+        1.0
+      ],
+      "aspect_h_over_w": 1.210402
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 37402,
+      "sha256": "c72d03a5efc431dfc9024a2f7a3ed2160d3b2e913883d6da8865a18ace74c0f3",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        44,
+        0,
+        423,
+        512
+      ],
+      "uv": [
+        0.085938,
+        0.0,
+        0.912109,
+        1.0
+      ],
+      "aspect_h_over_w": 1.210402
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "pill",
+    "fill": "#2a1030"
+  },
+  "lines": [
+    {
+      "text": "Loopie",
+      "size": 150,
+      "fill": "#ff5aa5",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#ffffff",
+        "width": 9
+      },
+      "round": 8
+    }
+  ],
+  "mark_lines": 1,
+  "source": {
+    "board": null,
+    "proposed_use": "Loopie",
+    "notes": "Simplified high-contrast shelf lockup. Translucent pink tube script has almost no gray contrast.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png"
+    ]
+  }
+}

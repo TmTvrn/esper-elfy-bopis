@@ -1,0 +1,42 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#1d0f33",
+    "rx": 26
+  },
+  "lines": [
+    {
+      "text": "Charmstorm",
+      "size": 120,
+      "fill": "#ffffff",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#e0258c",
+        "width": 9
+      },
+      "round": 4
+    },
+    {
+      "text": "STUDIO",
+      "size": 52,
+      "fill": "#47e3d4",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "upper",
+      "tracking": 0.3
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Charmstorm Studio",
+    "notes": "Simplified high-contrast shelf lockup. Bead-sticker wordmark is illegible and flat in gray at one facing.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__charmstorm-letter-studio/mark.png"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "retail/bohemian-blends-hangtag",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small.png",
+  "output_px": [
+    512,
+    192
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Bohemian Blends",
+  "reason": "Mark was an opaque square crop of the spiral with no name and no transparency.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small-spec.json",
+  "spec_sha256": "0ff8f81861274e9a55b8425137180214b200bbd4c72b85b11f0e29b821a709d3",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    43,
+    213
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "3585a9eb18ba7e25e122f03452a272afa1d943d17c1a0162eabfd550e03484ff"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "a837846827ffd48f73bafa2c1f94c22e8a6eafee785e34f19832699ebd4bf63c"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

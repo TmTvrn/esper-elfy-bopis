@@ -1,0 +1,41 @@
+{
+  "job_id": "studies/snugbug-nook",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small.png",
+  "output_px": [
+    512,
+    227
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Snugbug Home",
+  "reason": "Pale blue cushion mark vanished in gray; the plaque name was not in the mark.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small-spec.json",
+  "spec_sha256": "f9a6cc923a092e126016752f6e4e5d4dfe4e1510fc9cef2646e9a98c6577718f",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    60,
+    238
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "c5c2e2d04bc574550e36e6258afa5e450abb432ff60cf44d971e076938aa1536"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "0bce86e0579baf9dfd87761176264b6402540631e4aaf4a7bbff11f4242536fd"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

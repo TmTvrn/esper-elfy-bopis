@@ -1,0 +1,78 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/type.svg",
+  "output_size": [
+    355.53,
+    216.94
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Bloom",
+    "Tonic"
+  ],
+  "spec": {
+    "name": "bloom-tonic",
+    "lines": [
+      {
+        "text": "Bloom",
+        "size": 110,
+        "weight": 400,
+        "fill": "#5a2342",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Tonic",
+        "size": 110,
+        "weight": 400,
+        "fill": "#5a2342",
+        "gap": -10,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Name only, as the prompt asks.",
+      "job": "retail/bloom-tonic-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "tasting"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#f6d9de",
+      "stroke": "#c98ea2",
+      "stroke_width": 3,
+      "rx": 8
+    }
+  },
+  "spec_sha256": "256f70ce30fc946e715dd8f36334717a0e8e7f8fd307e5fd35e53e8ccae942cc",
+  "sources": [],
+  "proposed_use": null,
+  "board": "tasting",
+  "prompt": null,
+  "notes": "Name only, as the prompt asks.",
+  "job_id": "retail/bloom-tonic-kiosk",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "6c9d66d1c555ba4b1773e9d4ced0aad7eb7d0a24f0d680436953e5bc09c5a5de"
+}

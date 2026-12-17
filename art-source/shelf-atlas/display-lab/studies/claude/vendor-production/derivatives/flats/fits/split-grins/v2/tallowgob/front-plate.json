@@ -1,0 +1,28 @@
+{
+ "status": "ready",
+ "kind": "front plate print (second reading position)",
+ "size_mm": [
+  515.0,
+  105.0
+ ],
+ "png_px_per_mm": 2,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-name-outlined.svg",
+   "sha256": "d6dc42e45f95e930abef10295f111e192bd6336df0cba0cf246091c5945a7e08"
+  }
+ ],
+ "svg": "front-plate.svg",
+ "png": "front-plate.png",
+ "placement": {
+  "origin": "base",
+  "frame": "shelf: x from the carton centre line, y up from the local carton base, z forward from the carton front datum",
+  "center_mm": [
+   0,
+   57.0,
+   63.0
+  ],
+  "note": "new surround plate per Astra"
+ },
+ "tool": "tools/workers/fits/v2b.py"
+}

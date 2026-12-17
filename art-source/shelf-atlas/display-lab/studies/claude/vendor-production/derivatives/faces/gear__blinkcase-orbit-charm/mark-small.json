@@ -1,0 +1,41 @@
+{
+  "job_id": "gear/blinkcase-orbit-charm",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small.png",
+  "output_px": [
+    512,
+    442
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Blinkcase",
+  "reason": "Clear orbit charm merged with its purple card in gray at 66 mm and carried no name.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small-spec.json",
+  "spec_sha256": "a57d9ff7525df43c23ee58ab287d65b4b684cfcc75c5dd6c7f6bafbca05e10d1",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    19,
+    255
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "149f68da7caa08690174b0f15f79a480f10f7f09",
+      "sha256": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "149f68da7caa08690174b0f15f79a480f10f7f09",
+      "sha256": "bf274f7076e27d76d29b9540c712bc57343b13809ef4aae0f809bb143c671e46"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}
