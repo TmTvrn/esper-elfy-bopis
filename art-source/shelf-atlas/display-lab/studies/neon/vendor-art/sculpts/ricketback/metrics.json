@@ -1,0 +1,942 @@
+{
+  "asset": "ricketback",
+  "display_name": "Ricketback",
+  "gallery_source": 160,
+  "collection": "Ring",
+  "source_scenery": "scenery/loop.glb",
+  "model": "ricketback",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "ricketback",
+  "expected_assemblies": 1,
+  "triangles": 1924,
+  "raw_gltf_vertices": 5016,
+  "welded_1e5_vertices": 1088,
+  "welded_1e5_connected_shells": 63,
+  "materials": 1,
+  "material_names": [
+    "M_Ricketback"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "ricketback",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.338881,
+    -0.252577,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.338881,
+    0.252577,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.677761,
+    0.505154,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1088,
+    "welded_shells": 63,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "check_vendor_mesh": {
+    "exit_code": 0,
+    "stdout": "PASS ricketback 1924 triangles 63 outward shells"
+  },
+  "file_size_bytes": 1363724,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ricketback/ricketback.glb",
+      "  1924 triangles, 5016 positions, 5016 normals, 5016 UV0",
+      "  Mesh-local XYZ [-0.338881, 0, -0.252577] to [0.338881, 1, 0.252577], size [0.677761, 1, 0.505154]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_loop_glb": {
+    "original_packed_triangles": 2610,
+    "new_triangles": 1924,
+    "triangle_reduction_pct": 26.28,
+    "original_dims_blender_xyz": [
+      0.7758,
+      0.5285,
+      1.0
+    ],
+    "new_dims_blender_xyz_facing_neg_y": [
+      0.677761,
+      0.505154,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_core",
+      "role": "goblin_skin",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0056919,
+      "rect": [
+        0.55,
+        0.009,
+        0.801,
+        0.1764
+      ]
+    },
+    {
+      "name": "hunchback_dome",
+      "role": "goblin_skin",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0099122,
+      "rect": [
+        0.009,
+        0.009,
+        0.281,
+        0.2182
+      ]
+    },
+    {
+      "name": "hump_staple_0",
+      "role": "strap_tan",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3e-05,
+      "rect": [
+        0.11,
+        0.8523,
+        0.1854,
+        0.9109
+      ]
+    },
+    {
+      "name": "hump_staple_1",
+      "role": "strap_tan",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3e-05,
+      "rect": [
+        0.1944,
+        0.8523,
+        0.2697,
+        0.9109
+      ]
+    },
+    {
+      "name": "scarf_mantle",
+      "role": "mustard_cloth",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0022546,
+      "rect": [
+        0.1854,
+        0.2272,
+        0.3946,
+        0.3527
+      ]
+    },
+    {
+      "name": "scarf_tail_0",
+      "role": "mustard_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.67e-05,
+      "rect": [
+        0.009,
+        0.5994,
+        0.1241,
+        0.683
+      ]
+    },
+    {
+      "name": "scarf_tail_1",
+      "role": "mustard_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 8.17e-05,
+      "rect": [
+        0.1331,
+        0.5994,
+        0.2481,
+        0.683
+      ]
+    },
+    {
+      "name": "loincloth_belt",
+      "role": "rust_cloth",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0019126,
+      "rect": [
+        0.4036,
+        0.2272,
+        0.6127,
+        0.3527
+      ]
+    },
+    {
+      "name": "loincloth_flap_0",
+      "role": "rust_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.49e-05,
+      "rect": [
+        0.2571,
+        0.5994,
+        0.3722,
+        0.683
+      ]
+    },
+    {
+      "name": "loincloth_flap_1",
+      "role": "rust_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001212,
+      "rect": [
+        0.3812,
+        0.5994,
+        0.4962,
+        0.683
+      ]
+    },
+    {
+      "name": "loincloth_flap_2",
+      "role": "rust_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.34e-05,
+      "rect": [
+        0.5052,
+        0.5994,
+        0.6203,
+        0.683
+      ]
+    },
+    {
+      "name": "loincloth_flap_3",
+      "role": "rust_cloth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001348,
+      "rect": [
+        0.6293,
+        0.5994,
+        0.7443,
+        0.683
+      ]
+    },
+    {
+      "name": "neck_bridge",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000548,
+      "rect": [
+        0.7533,
+        0.5994,
+        0.8454,
+        0.6705
+      ]
+    },
+    {
+      "name": "head_skull",
+      "role": "goblin_skin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0018707,
+      "rect": [
+        0.29,
+        0.009,
+        0.541,
+        0.1973
+      ]
+    },
+    {
+      "name": "head_muzzle",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002322,
+      "rect": [
+        0.8544,
+        0.5994,
+        0.9464,
+        0.6705
+      ]
+    },
+    {
+      "name": "mouth_cavity",
+      "role": "dark_cavity",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.12e-05,
+      "rect": [
+        0.2787,
+        0.8523,
+        0.354,
+        0.9109
+      ]
+    },
+    {
+      "name": "buck_tooth_0",
+      "role": "ivory_nail",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.5e-06,
+      "rect": [
+        0.363,
+        0.8523,
+        0.4383,
+        0.9109
+      ]
+    },
+    {
+      "name": "buck_tooth_1",
+      "role": "ivory_nail",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.5e-06,
+      "rect": [
+        0.4473,
+        0.8523,
+        0.5226,
+        0.9109
+      ]
+    },
+    {
+      "name": "eye_ball_R",
+      "role": "eye_cream",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0001761,
+      "rect": [
+        0.81,
+        0.009,
+        0.9774,
+        0.1554
+      ]
+    },
+    {
+      "name": "eye_ball_L",
+      "role": "eye_cream",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0001376,
+      "rect": [
+        0.009,
+        0.2272,
+        0.1764,
+        0.3736
+      ]
+    },
+    {
+      "name": "ear_R",
+      "role": "ear_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002858,
+      "rect": [
+        0.6217,
+        0.2272,
+        0.7891,
+        0.3318
+      ]
+    },
+    {
+      "name": "ear_L",
+      "role": "ear_pink",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002859,
+      "rect": [
+        0.7981,
+        0.2272,
+        0.9655,
+        0.3318
+      ]
+    },
+    {
+      "name": "hair_tuft_0",
+      "role": "hair_tuft",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8e-06,
+      "rect": [
+        0.5316,
+        0.8523,
+        0.6069,
+        0.9109
+      ]
+    },
+    {
+      "name": "hair_tuft_1",
+      "role": "hair_tuft",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.4e-06,
+      "rect": [
+        0.6159,
+        0.8523,
+        0.6912,
+        0.9109
+      ]
+    },
+    {
+      "name": "hair_tuft_2",
+      "role": "hair_tuft",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8.8e-06,
+      "rect": [
+        0.7002,
+        0.8523,
+        0.7755,
+        0.9109
+      ]
+    },
+    {
+      "name": "hair_tuft_3",
+      "role": "hair_tuft",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.5e-06,
+      "rect": [
+        0.7845,
+        0.8523,
+        0.8598,
+        0.9109
+      ]
+    },
+    {
+      "name": "arm_R_upper",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006272,
+      "rect": [
+        0.009,
+        0.3826,
+        0.145,
+        0.482
+      ]
+    },
+    {
+      "name": "elbow_R",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.98e-05,
+      "rect": [
+        0.009,
+        0.692,
+        0.101,
+        0.7632
+      ]
+    },
+    {
+      "name": "arm_R_fore",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005051,
+      "rect": [
+        0.154,
+        0.3826,
+        0.29,
+        0.482
+      ]
+    },
+    {
+      "name": "hand_R_palm",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003089,
+      "rect": [
+        0.11,
+        0.692,
+        0.2021,
+        0.7632
+      ]
+    },
+    {
+      "name": "finger_R_scratch_0",
+      "role": "goblin_skin",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.69e-05,
+      "rect": [
+        0.2111,
+        0.692,
+        0.3031,
+        0.7632
+      ]
+    },
+    {
+      "name": "finger_R_scratch_1",
+      "role": "goblin_skin",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.8e-05,
+      "rect": [
+        0.3121,
+        0.692,
+        0.4042,
+        0.7632
+      ]
+    },
+    {
+      "name": "thumb_R_curl",
+      "role": "goblin_skin",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.03e-05,
+      "rect": [
+        0.4132,
+        0.692,
+        0.5052,
+        0.7632
+      ]
+    },
+    {
+      "name": "arm_L_upper",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005727,
+      "rect": [
+        0.299,
+        0.3826,
+        0.4349,
+        0.482
+      ]
+    },
+    {
+      "name": "elbow_L",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 9.61e-05,
+      "rect": [
+        0.5142,
+        0.692,
+        0.6063,
+        0.7632
+      ]
+    },
+    {
+      "name": "arm_L_fore",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000505,
+      "rect": [
+        0.4439,
+        0.3826,
+        0.5799,
+        0.482
+      ]
+    },
+    {
+      "name": "hand_L_palm",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001964,
+      "rect": [
+        0.6153,
+        0.692,
+        0.7073,
+        0.7632
+      ]
+    },
+    {
+      "name": "finger_L_0",
+      "role": "goblin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.11e-05,
+      "rect": [
+        0.7163,
+        0.692,
+        0.8084,
+        0.7632
+      ]
+    },
+    {
+      "name": "finger_L_1",
+      "role": "goblin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.01e-05,
+      "rect": [
+        0.8174,
+        0.692,
+        0.9094,
+        0.7632
+      ]
+    },
+    {
+      "name": "finger_L_2",
+      "role": "goblin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.33e-05,
+      "rect": [
+        0.009,
+        0.7722,
+        0.101,
+        0.8433
+      ]
+    },
+    {
+      "name": "finger_L_3",
+      "role": "goblin_skin",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.71e-05,
+      "rect": [
+        0.11,
+        0.7722,
+        0.2021,
+        0.8433
+      ]
+    },
+    {
+      "name": "leg_thigh_R",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004526,
+      "rect": [
+        0.5889,
+        0.3826,
+        0.7249,
+        0.482
+      ]
+    },
+    {
+      "name": "knee_R",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001212,
+      "rect": [
+        0.2111,
+        0.7722,
+        0.3031,
+        0.8433
+      ]
+    },
+    {
+      "name": "leg_shin_up_R",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002463,
+      "rect": [
+        0.7339,
+        0.3826,
+        0.8699,
+        0.482
+      ]
+    },
+    {
+      "name": "leg_shin_lo_R",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003523,
+      "rect": [
+        0.009,
+        0.491,
+        0.145,
+        0.5904
+      ]
+    },
+    {
+      "name": "foot_pad_R",
+      "role": "goblin_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000967,
+      "rect": [
+        0.154,
+        0.491,
+        0.29,
+        0.5904
+      ]
+    },
+    {
+      "name": "toe_R_0",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.3121,
+        0.7722,
+        0.4042,
+        0.8433
+      ]
+    },
+    {
+      "name": "nail_R_0",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.8688,
+        0.8523,
+        0.9441,
+        0.9109
+      ]
+    },
+    {
+      "name": "toe_R_1",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.4132,
+        0.7722,
+        0.5052,
+        0.8433
+      ]
+    },
+    {
+      "name": "nail_R_1",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.009,
+        0.9324,
+        0.0843,
+        0.991
+      ]
+    },
+    {
+      "name": "toe_R_2",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.5142,
+        0.7722,
+        0.6063,
+        0.8433
+      ]
+    },
+    {
+      "name": "nail_R_2",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.0933,
+        0.9324,
+        0.1686,
+        0.991
+      ]
+    },
+    {
+      "name": "leg_thigh_L",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003504,
+      "rect": [
+        0.299,
+        0.491,
+        0.4349,
+        0.5904
+      ]
+    },
+    {
+      "name": "knee_L",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001212,
+      "rect": [
+        0.6153,
+        0.7722,
+        0.7073,
+        0.8433
+      ]
+    },
+    {
+      "name": "leg_shin_up_L",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002727,
+      "rect": [
+        0.4439,
+        0.491,
+        0.5799,
+        0.5904
+      ]
+    },
+    {
+      "name": "leg_shin_lo_L",
+      "role": "goblin_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003228,
+      "rect": [
+        0.5889,
+        0.491,
+        0.7249,
+        0.5904
+      ]
+    },
+    {
+      "name": "foot_pad_L",
+      "role": "goblin_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000967,
+      "rect": [
+        0.7339,
+        0.491,
+        0.8699,
+        0.5904
+      ]
+    },
+    {
+      "name": "toe_L_0",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.7163,
+        0.7722,
+        0.8084,
+        0.8433
+      ]
+    },
+    {
+      "name": "nail_L_0",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.1776,
+        0.9324,
+        0.2529,
+        0.991
+      ]
+    },
+    {
+      "name": "toe_L_1",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.8174,
+        0.7722,
+        0.9094,
+        0.8433
+      ]
+    },
+    {
+      "name": "nail_L_1",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.2619,
+        0.9324,
+        0.3372,
+        0.991
+      ]
+    },
+    {
+      "name": "toe_L_2",
+      "role": "goblin_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.13e-05,
+      "rect": [
+        0.009,
+        0.8523,
+        0.101,
+        0.9234
+      ]
+    },
+    {
+      "name": "nail_L_2",
+      "role": "ivory_nail",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.6e-05,
+      "rect": [
+        0.3462,
+        0.9324,
+        0.4216,
+        0.991
+      ]
+    }
+  ]
+}

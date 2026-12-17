@@ -1,0 +1,617 @@
+{
+  "asset": "quillbreach",
+  "display_name": "Quillbreach",
+  "gallery_source": 224,
+  "shelf_zone": "Odd / scenery/loop.glb",
+  "model": "quillbreach",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "quillbreach",
+  "expected_assemblies": 1,
+  "uv_gutter_dilation_px": 6,
+  "triangles": 1940,
+  "raw_gltf_vertices": 4466,
+  "welded_1e5_vertices": 1046,
+  "welded_1e5_connected_shells": 38,
+  "materials": 1,
+  "material_names": [
+    "M_Quillbreach"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "quillbreach",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.472892,
+    -0.454963,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.472892,
+    0.454963,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.945783,
+    0.909926,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1046,
+    "welded_shells": 38,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2008000,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/quillbreach/quillbreach.glb",
+      "  1940 triangles, 4466 positions, 4466 normals, 4466 UV0",
+      "  Mesh-local XYZ [-0.472892, 0, -0.454963] to [0.472892, 1, 0.454963], size [0.945783, 1, 0.909926]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS quillbreach 1940 triangles 38 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_triangles": 1820,
+    "new_triangles": 1940,
+    "triangle_reduction_pct": -6.59,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.8805,
+      0.9077
+    ],
+    "new_dims_blender_xyz": [
+      0.945783,
+      0.909926,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "core_orb",
+      "role": "bone_carapace",
+      "verts": 130,
+      "tris": 256,
+      "vol": 0.0858897,
+      "rect": [
+        0.014,
+        0.525,
+        0.555,
+        0.986
+      ]
+    },
+    {
+      "name": "barrel_0",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.000806,
+      "rect": [
+        0.579,
+        0.8748,
+        0.6737,
+        0.982
+      ]
+    },
+    {
+      "name": "quill_0",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001368,
+      "rect": [
+        0.579,
+        0.3862,
+        0.6737,
+        0.501
+      ]
+    },
+    {
+      "name": "barrel_1",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008167,
+      "rect": [
+        0.6817,
+        0.8748,
+        0.7765,
+        0.982
+      ]
+    },
+    {
+      "name": "quill_1",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001459,
+      "rect": [
+        0.6817,
+        0.3862,
+        0.7765,
+        0.501
+      ]
+    },
+    {
+      "name": "barrel_2",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008382,
+      "rect": [
+        0.7845,
+        0.8748,
+        0.8792,
+        0.982
+      ]
+    },
+    {
+      "name": "quill_2",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001509,
+      "rect": [
+        0.7845,
+        0.3862,
+        0.8792,
+        0.501
+      ]
+    },
+    {
+      "name": "barrel_3",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008597,
+      "rect": [
+        0.8872,
+        0.8748,
+        0.982,
+        0.982
+      ]
+    },
+    {
+      "name": "quill_3",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001603,
+      "rect": [
+        0.8872,
+        0.3862,
+        0.982,
+        0.501
+      ]
+    },
+    {
+      "name": "barrel_4",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008382,
+      "rect": [
+        0.579,
+        0.7595,
+        0.6737,
+        0.8668
+      ]
+    },
+    {
+      "name": "quill_4",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001553,
+      "rect": [
+        0.579,
+        0.2635,
+        0.6737,
+        0.3782
+      ]
+    },
+    {
+      "name": "barrel_5",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008275,
+      "rect": [
+        0.6817,
+        0.7595,
+        0.7765,
+        0.8668
+      ]
+    },
+    {
+      "name": "quill_5",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001462,
+      "rect": [
+        0.6817,
+        0.2635,
+        0.7765,
+        0.3782
+      ]
+    },
+    {
+      "name": "barrel_6",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008705,
+      "rect": [
+        0.7845,
+        0.7595,
+        0.8792,
+        0.8668
+      ]
+    },
+    {
+      "name": "quill_6",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.000165,
+      "rect": [
+        0.7845,
+        0.2635,
+        0.8792,
+        0.3782
+      ]
+    },
+    {
+      "name": "barrel_7",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.000849,
+      "rect": [
+        0.8872,
+        0.7595,
+        0.982,
+        0.8668
+      ]
+    },
+    {
+      "name": "quill_7",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001556,
+      "rect": [
+        0.8872,
+        0.2635,
+        0.982,
+        0.3782
+      ]
+    },
+    {
+      "name": "barrel_8",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008275,
+      "rect": [
+        0.579,
+        0.6442,
+        0.6737,
+        0.7515
+      ]
+    },
+    {
+      "name": "quill_8",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001462,
+      "rect": [
+        0.579,
+        0.1408,
+        0.6737,
+        0.2555
+      ]
+    },
+    {
+      "name": "barrel_9",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0008167,
+      "rect": [
+        0.6817,
+        0.6442,
+        0.7765,
+        0.7515
+      ]
+    },
+    {
+      "name": "quill_9",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 0.0001415,
+      "rect": [
+        0.6817,
+        0.1408,
+        0.7765,
+        0.2555
+      ]
+    },
+    {
+      "name": "barrel_10",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0005592,
+      "rect": [
+        0.7845,
+        0.6442,
+        0.8792,
+        0.7515
+      ]
+    },
+    {
+      "name": "quill_10",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.16e-05,
+      "rect": [
+        0.7845,
+        0.1408,
+        0.8792,
+        0.2555
+      ]
+    },
+    {
+      "name": "barrel_11",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.000551,
+      "rect": [
+        0.8872,
+        0.6442,
+        0.982,
+        0.7515
+      ]
+    },
+    {
+      "name": "quill_11",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.96e-05,
+      "rect": [
+        0.8872,
+        0.1408,
+        0.982,
+        0.2555
+      ]
+    },
+    {
+      "name": "barrel_12",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.000551,
+      "rect": [
+        0.579,
+        0.529,
+        0.6737,
+        0.6362
+      ]
+    },
+    {
+      "name": "quill_12",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.02e-05,
+      "rect": [
+        0.579,
+        0.018,
+        0.6737,
+        0.1328
+      ]
+    },
+    {
+      "name": "barrel_13",
+      "role": "socket_barrel",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0005429,
+      "rect": [
+        0.6817,
+        0.529,
+        0.7765,
+        0.6362
+      ]
+    },
+    {
+      "name": "quill_13",
+      "role": "quill_lance",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.94e-05,
+      "rect": [
+        0.6817,
+        0.018,
+        0.7765,
+        0.1328
+      ]
+    },
+    {
+      "name": "leg_up_0",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0016613,
+      "rect": [
+        0.019,
+        0.3463,
+        0.1893,
+        0.5
+      ]
+    },
+    {
+      "name": "leg_knee_0",
+      "role": "bone_leg",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005298,
+      "rect": [
+        0.1993,
+        0.3463,
+        0.3697,
+        0.5
+      ]
+    },
+    {
+      "name": "leg_lo_0",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0009007,
+      "rect": [
+        0.3797,
+        0.3463,
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "name": "leg_up_1",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0014869,
+      "rect": [
+        0.019,
+        0.1827,
+        0.1893,
+        0.3363
+      ]
+    },
+    {
+      "name": "leg_knee_1",
+      "role": "bone_leg",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005298,
+      "rect": [
+        0.1993,
+        0.1827,
+        0.3697,
+        0.3363
+      ]
+    },
+    {
+      "name": "leg_lo_1",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008521,
+      "rect": [
+        0.3797,
+        0.1827,
+        0.55,
+        0.3363
+      ]
+    },
+    {
+      "name": "leg_up_2",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0015107,
+      "rect": [
+        0.019,
+        0.019,
+        0.1893,
+        0.1727
+      ]
+    },
+    {
+      "name": "leg_knee_2",
+      "role": "bone_leg",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005298,
+      "rect": [
+        0.1993,
+        0.019,
+        0.3697,
+        0.1727
+      ]
+    },
+    {
+      "name": "leg_lo_2",
+      "role": "bone_leg",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008232,
+      "rect": [
+        0.3797,
+        0.019,
+        0.55,
+        0.1727
+      ]
+    }
+  ]
+}

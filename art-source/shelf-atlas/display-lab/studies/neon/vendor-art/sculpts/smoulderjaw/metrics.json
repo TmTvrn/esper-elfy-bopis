@@ -1,0 +1,539 @@
+{
+  "asset": "smoulderjaw",
+  "display_name": "Smoulderjaw",
+  "gallery_source": 164,
+  "category": "Vinyl",
+  "model": "smoulderjaw",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "smoulderjaw",
+  "expected_assemblies": 1,
+  "triangles": 1556,
+  "raw_gltf_vertices": 3971,
+  "welded_1e5_vertices": 842,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_Smoulderjaw"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "smoulderjaw",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.290201,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.290201,
+    0.65112
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.580402,
+    0.65112
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 842,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.825726,
+    "min_dot_corner": 0.600386,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3600068,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/smoulderjaw/smoulderjaw.glb",
+      "  1556 triangles, 3971 positions, 3971 normals, 3971 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.290201] to [0.5, 0.65112, 0.290201], size [1, 0.65112, 0.580402]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS smoulderjaw 1556 triangles 32 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1656,
+    "new_triangles": 1556,
+    "triangle_reduction_pct": 6.04,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.5933,
+      0.6635
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.580402,
+      0.65112
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_body",
+      "role": "lava_basalt",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0493266,
+      "rect": [
+        0.012,
+        0.72,
+        0.38,
+        0.988
+      ]
+    },
+    {
+      "name": "upper_jaw",
+      "role": "lava_jaw",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.00631,
+      "rect": [
+        0.012,
+        0.49,
+        0.24,
+        0.702
+      ]
+    },
+    {
+      "name": "lower_jaw",
+      "role": "lava_jaw",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0073302,
+      "rect": [
+        0.258,
+        0.49,
+        0.486,
+        0.702
+      ]
+    },
+    {
+      "name": "maw_cavity",
+      "role": "furnace_maw",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0066733,
+      "rect": [
+        0.504,
+        0.49,
+        0.66,
+        0.702
+      ]
+    },
+    {
+      "name": "lava_tongue",
+      "role": "lava_tongue",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0017661,
+      "rect": [
+        0.678,
+        0.49,
+        0.824,
+        0.702
+      ]
+    },
+    {
+      "name": "brow_l",
+      "role": "basalt_brow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007202,
+      "rect": [
+        0.722,
+        0.286,
+        0.846,
+        0.472
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "magma_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002294,
+      "rect": [
+        0.842,
+        0.606,
+        0.988,
+        0.702
+      ]
+    },
+    {
+      "name": "brow_r",
+      "role": "basalt_brow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007277,
+      "rect": [
+        0.864,
+        0.286,
+        0.988,
+        0.472
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "magma_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002294,
+      "rect": [
+        0.842,
+        0.49,
+        0.988,
+        0.588
+      ]
+    },
+    {
+      "name": "spine_0",
+      "role": "dorsal_spike",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0017271,
+      "rect": [
+        0.296,
+        0.286,
+        0.42,
+        0.472
+      ]
+    },
+    {
+      "name": "spine_1",
+      "role": "dorsal_spike",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011076,
+      "rect": [
+        0.438,
+        0.286,
+        0.562,
+        0.472
+      ]
+    },
+    {
+      "name": "spine_2",
+      "role": "dorsal_spike",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007793,
+      "rect": [
+        0.58,
+        0.286,
+        0.704,
+        0.472
+      ]
+    },
+    {
+      "name": "tooth_u0",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.53e-05,
+      "rect": [
+        0.012,
+        0.012,
+        0.0952,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_u1",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.94e-05,
+      "rect": [
+        0.1112,
+        0.012,
+        0.1944,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_u2",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.71e-05,
+      "rect": [
+        0.2104,
+        0.012,
+        0.2936,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_u3",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.94e-05,
+      "rect": [
+        0.3096,
+        0.012,
+        0.3928,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_u4",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.53e-05,
+      "rect": [
+        0.4088,
+        0.012,
+        0.492,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_l0",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.38e-05,
+      "rect": [
+        0.508,
+        0.012,
+        0.5912,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_l1",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.99e-05,
+      "rect": [
+        0.6072,
+        0.012,
+        0.6904,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_l2",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.59e-05,
+      "rect": [
+        0.7064,
+        0.012,
+        0.7896,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_l3",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.99e-05,
+      "rect": [
+        0.8056,
+        0.012,
+        0.8888,
+        0.13
+      ]
+    },
+    {
+      "name": "tooth_l4",
+      "role": "lava_fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.39e-05,
+      "rect": [
+        0.9048,
+        0.012,
+        0.988,
+        0.13
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "lava_arm",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0077891,
+      "rect": [
+        0.398,
+        0.72,
+        0.684,
+        0.988
+      ]
+    },
+    {
+      "name": "claw_l0",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001663,
+      "rect": [
+        0.012,
+        0.148,
+        0.1597,
+        0.268
+      ]
+    },
+    {
+      "name": "claw_l1",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002676,
+      "rect": [
+        0.1777,
+        0.148,
+        0.3253,
+        0.268
+      ]
+    },
+    {
+      "name": "claw_l2",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001652,
+      "rect": [
+        0.3433,
+        0.148,
+        0.491,
+        0.268
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "lava_arm",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0077688,
+      "rect": [
+        0.702,
+        0.72,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "claw_r0",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001665,
+      "rect": [
+        0.509,
+        0.148,
+        0.6567,
+        0.268
+      ]
+    },
+    {
+      "name": "claw_r1",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002678,
+      "rect": [
+        0.6747,
+        0.148,
+        0.8223,
+        0.268
+      ]
+    },
+    {
+      "name": "claw_r2",
+      "role": "lava_claw",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001651,
+      "rect": [
+        0.8403,
+        0.148,
+        0.988,
+        0.268
+      ]
+    },
+    {
+      "name": "hind_l",
+      "role": "lava_hind",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0032065,
+      "rect": [
+        0.012,
+        0.286,
+        0.136,
+        0.472
+      ]
+    },
+    {
+      "name": "hind_r",
+      "role": "lava_hind",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0032065,
+      "rect": [
+        0.154,
+        0.286,
+        0.278,
+        0.472
+      ]
+    }
+  ]
+}
