@@ -4,7 +4,7 @@ N1 · Cabinet 13 · 16:9 · construction study
 2  art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
 3  One image containing matched front and side projections of the same Mab edition from the fit study.
 
-For input 3, run node studies/astra-kit/measure.mjs --html > /tmp/split-grins.html from art-source/shelf-atlas/display-lab with the game dependencies installed. Open the result locally. Select Mab Milktooth, record the edition and capture both views at the same scale without browser controls. Retain the guide with the study. If unavailable, defer the comparison. Only the fit study and a physical scene check can establish clearance.
+For input 3, use art-source/shelf-atlas/display-lab/studies/astra/fit-review/mab-neon3.svg (Neon round 3). For a new capture, run node studies/astra-kit/measure.mjs --html > /tmp/split-grins.html from art-source/shelf-atlas/display-lab with the game dependencies installed. Open the result locally. Select Mab Milktooth, record the edition and capture both views at the same scale without browser controls. Retain the guide with the study. If unavailable, defer the comparison. Only the fit study and a physical scene check can establish clearance.
 
 Prompt
 

@@ -4,6 +4,8 @@
 
 Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement has its own [follow-up](../../docs/bopis-idea-checklist.md#store-ideas-to-carry-into-review).
 
+Browse the [visual catalog](gallery/README.md) to compare original images, prompts and shelf photographs. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
+
 ## First three stops
 
 From the repository root run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` with the game dependencies and the art-source Git LFS files installed. These are the private display lab's test aisles. The boxes show the new art. They have no checkout or inventory behavior yet.

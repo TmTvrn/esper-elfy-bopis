@@ -1,0 +1,87 @@
+// Read the queue after its own refresh. All media stay under the two production folders.
+// The portable copy includes previews and prompt records, never source photography.
+import {readFileSync, writeFileSync, existsSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {resolve, dirname, relative} from 'node:path'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const root = resolve(here,'../../..')
+const read = path => readFileSync(resolve(root,path),'utf8')
+const queue = JSON.parse(read('coordination/vendor/queue/queue.json'))
+const base = 'art-source/shelf-atlas/display-lab/'
+const astra = base+'studies/astra/production/'
+const neon = base+'studies/neon/vendor-art/'
+const boards = new Map(queue.boards.map(b=>[b.id,b.title]))
+const desks = new Map(queue.studios.map(s=>[s.id,s.name]))
+
+// A floor visit is a view into the lab. It has no image-generation job.
+const rooms = [
+  ['tasting','The tasting counter','Look for the nectar collector with three wings. Its clear reservoir inspired the little amber jars below.'],
+  ['listening','The listening table','The violet tip writes a note. The pearl tip lifts it away. Listen for the tone as the satellite reaches each lit petal.'],
+  ['solweft','The reading nook','Find the sunrise across the cushion seam. Step sideways until the three rings of the Glowcurl puzzle line up.'],
+  ['solweftReturn','The textile wall','From the opposite aisle, match the paired cushions and the woven throw in the framed prints to the stock below.']
+]
+const plates = rooms.map(([shot,title,caption]) => ({
+  shot,title,caption,image:astra+'store/'+shot+'.webp',section:'Inside the store'
+})).filter(plate=>existsSync(resolve(root,plate.image)))
+
+function shelf(task){
+  if (task.owner !== 'Astra') return desks.get(task.owner)
+  if (task.board === 'grove') return 'Solweft'
+  if (task.board === 'duet') return 'Core Pulse'
+  if (task.board === 'orbit') return 'Calyx Orbit'
+  return 'The tasting counter'
+}
+const sections = ['Inside the store','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
+  ...queue.studios.slice(1).map(s=>s.name)]
+function productionFile(path) {
+  const normalized = relative(root,resolve(root,path)).replaceAll('\\','/')
+  assert(normalized.startsWith(astra)||normalized.startsWith(neon),'Unexpected path '+path)
+  return resolve(root,path)
+}
+for(const task of queue.tasks){
+  for(const master of task.masters ?? []){
+    const {studio,image,prompt,meta} = master
+    const record = read(productionFile(prompt))
+    const details = meta && JSON.parse(read(productionFile(meta)))
+    const text = details?.prompt ?? record.split('\nPrompt\n').at(-1).split('\nOriginal master ·')[0].trim()
+    const refs = details?.reference_relpaths ??
+      record.split('\nPrompt\n')[0].split('\n').filter(s=>/\.(?:jpg|jpeg|png|webp)$/i.test(s)).map(r=>queue.references+r)
+    const caption = queue.cards.find(c=>c.job===task.id)?.hook || task.condition || ''
+    plates.push({id:task.id,title:task.title,section:shelf(task),board:boards.get(task.board),
+      studio,lane:master.lane,caption,image,prompt,meta,text,refs})
+  }
+}
+assert(plates.some(p=>p.id),'Refresh coordination/vendor/queue/build.mjs with the production trees present first.')
+plates.sort((a,b)=>sections.indexOf(a.section)-sections.indexOf(b.section))
+for(const item of plates){
+  const image = productionFile(item.image)
+  const dims = execFileSync('magick',['identify','-ping','-format','%w %h',image],{encoding:'utf8'})
+  const [width,height] = dims.split(' ').map(Number)
+  Object.assign(item,{width,height})
+}
+function data(portable) {
+  const rows = plates.map(plate=>JSON.stringify(plate).replaceAll('<','\\u003c'))
+  return 'const portable = '+portable+', plates = [\n'+rows.join(',\n')+'\n]\n'
+}
+writeFileSync(resolve(here,'plates.js'),data(false))
+console.log(plates.length+' plates including '+plates.filter(p=>p.shot).length+' store views.')
+
+if(process.argv[2]){
+  assert(process.argv[2]==='--portable' && process.argv[3]?.endsWith('.html'),
+    'Use --portable /path/to/export.html')
+  const output = resolve(process.argv[3])
+  assert(output!==resolve(here,'index.html'),'Export the portable edition to a separate file.')
+  for(const plate of plates){
+    const bytes = execFileSync('magick',[productionFile(plate.image),
+      '-thumbnail',plate.shot?'1200x1200>':'820x820>','-quality','83','webp:-'],{maxBuffer:8*1024*1024})
+    plate.preview = 'data:image/webp;base64,'+bytes.toString('base64')
+  }
+  const source = read(resolve(here,'index.html'))
+  const token = '<script src="plates.js"></script>'
+  assert(source.includes(token))
+  writeFileSync(output,source.replace(token,()=>'<script>'+data(true)+'</script>'))
+  console.log('Portable gallery saved to '+output)
+}
