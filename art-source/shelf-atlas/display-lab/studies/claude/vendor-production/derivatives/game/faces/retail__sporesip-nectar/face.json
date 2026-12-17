@@ -1,106 +1,106 @@
 {
-  "name": "face",
-  "title": "Sporesip \u00b7 cloud fizz",
-  "kind": "face",
-  "status": "ready",
-  "source": {
-    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/face.png",
-    "commit": null,
-    "sha256": "629fbafd51fdd3e2e1a947d736923aeea208a1b343aca1859c728f0e677f448b",
-    "bytes": 582789,
-    "width": 433,
-    "height": 620,
-    "mode": "RGBA"
+ "name": "face",
+ "title": "Sporesip · cloud fizz",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/face.png",
+  "commit": null,
+  "sha256": "629fbafd51fdd3e2e1a947d736923aeea208a1b343aca1859c728f0e677f448b",
+  "bytes": 582789,
+  "width": 433,
+  "height": 620,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:49Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 227782,
+   "sha256": "bc2db9eb92c43af07c079556a35419cc96ad23e179770b259172099ff3c50fdf",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    154,
+    0,
+    715,
+    1024
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.848633,
+    1.0
+   ],
+   "aspect_h_over_w": 1.432168
   },
-  "tool": {
-    "script": "tools/game_derivative.py",
-    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
-    "made": "2026-12-17T22:49:49Z",
-    "params": {
-      "kind": "face",
-      "sizes": [
-        1024,
-        512
-      ],
-      "webp_quality": 92,
-      "webp_method": 4,
-      "key": "none",
-      "alpha_floor": 4,
-      "premultiply": true,
-      "steps": [
-        "srgb",
-        "lanczos-fit",
-        "pot-canvas",
-        "edge-extend"
-      ]
-    }
+  {
+   "file": "face.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1166858,
+   "sha256": "683521c2328caa2e46ad1ee14f44fa3fdc6f8d7190ca440687be58ecdcf15de6",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    154,
+    0,
+    715,
+    1024
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.848633,
+    1.0
+   ],
+   "aspect_h_over_w": 1.432168
   },
-  "colour_space": "sRGB",
-  "alpha": "none",
-  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
-  "outputs": [
-    {
-      "file": "face.webp",
-      "width": 1024,
-      "height": 1024,
-      "bytes": 227782,
-      "sha256": "bc2db9eb92c43af07c079556a35419cc96ad23e179770b259172099ff3c50fdf",
-      "gpu_bytes_rgba8_mips": 5592404,
-      "content_px": [
-        154,
-        0,
-        715,
-        1024
-      ],
-      "uv": [
-        0.150391,
-        0.0,
-        0.848633,
-        1.0
-      ],
-      "aspect_h_over_w": 1.432168
-    },
-    {
-      "file": "face.png",
-      "width": 1024,
-      "height": 1024,
-      "bytes": 1166858,
-      "sha256": "683521c2328caa2e46ad1ee14f44fa3fdc6f8d7190ca440687be58ecdcf15de6",
-      "gpu_bytes_rgba8_mips": 5592404,
-      "content_px": [
-        154,
-        0,
-        715,
-        1024
-      ],
-      "uv": [
-        0.150391,
-        0.0,
-        0.848633,
-        1.0
-      ],
-      "aspect_h_over_w": 1.432168
-    },
-    {
-      "file": "face-512.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 86002,
-      "sha256": "2494eda53afa5bfd7be42d7a6c8399b6cf3dc90e20019c0e86026ed61d3a1b42",
-      "gpu_bytes_rgba8_mips": 1398100,
-      "content_px": [
-        77,
-        0,
-        358,
-        512
-      ],
-      "uv": [
-        0.150391,
-        0.0,
-        0.849609,
-        1.0
-      ],
-      "aspect_h_over_w": 1.430168
-    }
-  ]
+  {
+   "file": "face-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 86002,
+   "sha256": "2494eda53afa5bfd7be42d7a6c8399b6cf3dc90e20019c0e86026ed61d3a1b42",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    77,
+    0,
+    358,
+    512
+   ],
+   "uv": [
+    0.150391,
+    0.0,
+    0.849609,
+    1.0
+   ],
+   "aspect_h_over_w": 1.430168
+  }
+ ]
 }

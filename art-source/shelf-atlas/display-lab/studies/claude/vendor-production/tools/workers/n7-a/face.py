@@ -121,7 +121,7 @@ def do_job(jid, cfg):
     img = cv2.imread(mpath)
     H, W = img.shape[:2]
     d = f'{FACES}/{jid.replace("/", "__")}'; os.makedirs(d, exist_ok=True); os.makedirs(TMP, exist_ok=True)
-    base = dict(job_id=jid, master=f'codex/vendor-production@{COMMIT[:7]}:{mrel}', master_path=mrel, master_commit=COMMIT,
+    base = dict(job_id=jid, master=mrel, master_path=mrel, master_commit=COMMIT,
                 master_branch='codex/vendor-production', master_sha256=sha(mpath), master_size=[W, H])
     place = dict(board=t['board'], note=t.get('note'), title=t['title'], form=cfg.get('form'))
     done = {}; outs = []

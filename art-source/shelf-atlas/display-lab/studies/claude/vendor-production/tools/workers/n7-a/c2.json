@@ -1,0 +1,579 @@
+{
+ "retail/prismmilk-nectar": {
+  "form": "four printed-glass mini bottles in a carrier: bottle fronts strip + carrier plaque (no dieline; the print is on the glass)",
+  "outputs": {
+   "face": {
+    "kind": "cyl",
+    "cyl": [
+     [
+      243,
+      490,
+      400,
+      690,
+      55
+     ],
+     [
+      535,
+      768,
+      365,
+      655,
+      55
+     ],
+     [
+      808,
+      1038,
+      330,
+      620,
+      55
+     ],
+     [
+      1077,
+      1307,
+      295,
+      585,
+      55
+     ]
+    ],
+    "desc": "four bottle fronts unwrapped and lined up: one, two, three and four nested drops (blue, violet, apricot, rose)"
+   },
+   "face-2": {
+    "kind": "quad",
+    "quad": [
+     [
+      533,
+      757
+     ],
+     [
+      1088,
+      750
+     ],
+     [
+      1090,
+      850
+     ],
+     [
+      536,
+      857
+     ]
+    ],
+    "desc": "PRISMMILK plaque on the carrier front, rectified"
+   },
+   "mark": {
+    "kind": "light",
+    "rect": [
+     1155,
+     388,
+     110,
+     132
+    ],
+    "args": [
+     215,
+     0.3
+    ],
+    "desc": "four-loop drop keyed white off the rose bottle"
+   }
+  },
+  "type": {
+   "font": "Inter",
+   "weight": 600,
+   "fill": "#ffffff",
+   "badge": {
+    "shape": "pill",
+    "fill": "#16545c"
+   },
+   "padding": 26,
+   "lines": [
+    {
+     "text": "PRISMMILK",
+     "case": "upper",
+     "size": 90,
+     "tracking": 0.32
+    }
+   ]
+  },
+  "game": {
+   "face": "face",
+   "face-2": "face",
+   "mark": "logo"
+  },
+  "proof_mark": "mark",
+  "notes": "## retail/prismmilk-nectar\n\nThe drops and loops are printed on the glass, so the faces are the four bottle fronts (lined up) and the carrier plaque. No dieline: there is no label or sleeve to fold. The white drop mark is thin and white; at one facing it needs the teal plaque or the bottle colour behind it (see type.svg, set on the plaque). No Earth fruit."
+ },
+ "retail/icespore-nectar": {
+  "form": "crushed-ice dispenser (counter display) + printed cup; base nameplate as the face",
+  "outputs": {
+   "face": {
+    "kind": "quad",
+    "quad": [
+     [
+      178,
+      1098
+     ],
+     [
+      968,
+      1098
+     ],
+     [
+      952,
+      1252
+     ],
+     [
+      190,
+      1256
+     ]
+    ],
+    "desc": "front of the dispenser base with ICESPORE, rectified"
+   },
+   "face-2": {
+    "kind": "gc",
+    "poly": [
+     [
+      150,
+      1100
+     ],
+     [
+      160,
+      560
+     ],
+     [
+      315,
+      430
+     ],
+     [
+      330,
+      240
+     ],
+     [
+      470,
+      40
+     ],
+     [
+      560,
+      60
+     ],
+     [
+      620,
+      90
+     ],
+     [
+      900,
+      90
+     ],
+     [
+      930,
+      560
+     ],
+     [
+      960,
+      1080
+     ],
+     [
+      975,
+      1260
+     ],
+     [
+      190,
+      1270
+     ]
+    ],
+    "fg": [
+     [
+      [
+       360,
+       250
+      ],
+      [
+       680,
+       250
+      ],
+      [
+       680,
+       550
+      ],
+      [
+       360,
+       550
+      ]
+     ],
+     [
+      [
+       420,
+       820
+      ],
+      [
+       640,
+       820
+      ],
+      [
+       640,
+       1030
+      ],
+      [
+       420,
+       1030
+      ]
+     ],
+     [
+      [
+       230,
+       1120
+      ],
+      [
+       900,
+       1120
+      ],
+      [
+       900,
+       1230
+      ],
+      [
+       230,
+       1230
+      ]
+     ]
+    ],
+    "bg": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       120,
+       1400
+      ],
+      [
+       0,
+       1400
+      ]
+     ],
+     [
+      [
+       1000,
+       0
+      ],
+      [
+       1122,
+       0
+      ],
+      [
+       1122,
+       1400
+      ],
+      [
+       1000,
+       1400
+      ]
+     ]
+    ],
+    "desc": "the whole dispenser cut out (counter display)"
+   },
+   "face-3": {
+    "kind": "crop",
+    "rect": [
+     400,
+     790,
+     272,
+     255
+    ],
+    "desc": "printed cup with the droplet emblem (crop)"
+   },
+   "mark": {
+    "kind": "gc",
+    "poly": [
+     [
+      318,
+      420
+     ],
+     [
+      355,
+      250
+     ],
+     [
+      440,
+      120
+     ],
+     [
+      505,
+      15
+     ],
+     [
+      560,
+      80
+     ],
+     [
+      640,
+      150
+     ],
+     [
+      700,
+      250
+     ],
+     [
+      730,
+      380
+     ],
+     [
+      700,
+      520
+     ],
+     [
+      600,
+      610
+     ],
+     [
+      500,
+      610
+     ],
+     [
+      400,
+      560
+     ],
+     [
+      330,
+      500
+     ]
+    ],
+    "fg": [
+     [
+      [
+       420,
+       280
+      ],
+      [
+       640,
+       280
+      ],
+      [
+       640,
+       520
+      ],
+      [
+       420,
+       520
+      ]
+     ]
+    ],
+    "desc": "frosted droplet handle with the hovering split-cap cutout"
+   }
+  },
+  "type": {
+   "font": "Inter",
+   "weight": 700,
+   "fill": "#eef3ff",
+   "outline": {
+    "color": "#3a1f7a",
+    "width": 5
+   },
+   "lines": [
+    {
+     "text": "ICESPORE",
+     "case": "upper",
+     "size": 110,
+     "tracking": 0.28
+    }
+   ]
+  },
+  "game": {
+   "face": "face",
+   "face-2": "sign",
+   "mark": "logo"
+  },
+  "proof_face": "face-2",
+  "notes": "## retail/icespore-nectar\n\nA counter display, not a pack: the faces are the base nameplate, the whole dispenser cut out, and the printed cup. Earth-plant watch: the openwork cap and stem read as an Earth mushroom (the brief asked for it, so noted only). No flat; the cup print is face-3 if a cup sleeve is wanted later."
+ },
+ "retail/zoomchews-nectar": {
+  "form": "tabletop dispenser (counter display); base lettering as the face",
+  "outputs": {
+   "face": {
+    "kind": "quad",
+    "quad": [
+     [
+      300,
+      1000
+     ],
+     [
+      1030,
+      1000
+     ],
+     [
+      1010,
+      1262
+     ],
+     [
+      300,
+      1262
+     ]
+    ],
+    "desc": "front of the dispenser base with ZOOMCHEWS, rectified"
+   },
+   "face-2": {
+    "kind": "gc",
+    "poly": [
+     [
+      20,
+      560
+     ],
+     [
+      60,
+      200
+     ],
+     [
+      200,
+      120
+     ],
+     [
+      560,
+      60
+     ],
+     [
+      800,
+      40
+     ],
+     [
+      860,
+      120
+     ],
+     [
+      840,
+      420
+     ],
+     [
+      760,
+      620
+     ],
+     [
+      860,
+      700
+     ],
+     [
+      1030,
+      780
+     ],
+     [
+      1040,
+      1240
+     ],
+     [
+      400,
+      1290
+     ],
+     [
+      100,
+      1170
+     ],
+     [
+      90,
+      900
+     ],
+     [
+      40,
+      780
+     ]
+    ],
+    "fg": [
+     [
+      [
+       380,
+       320
+      ],
+      [
+       620,
+       320
+      ],
+      [
+       620,
+       520
+      ],
+      [
+       380,
+       520
+      ]
+     ],
+     [
+      [
+       400,
+       1060
+      ],
+      [
+       980,
+       1060
+      ],
+      [
+       980,
+       1200
+      ],
+      [
+       400,
+       1200
+      ]
+     ]
+    ],
+    "bg": [
+     [
+      [
+       1080,
+       0
+      ],
+      [
+       1122,
+       0
+      ],
+      [
+       1122,
+       1400
+      ],
+      [
+       1080,
+       1400
+      ]
+     ]
+    ],
+    "desc": "the whole dispenser cut out"
+   },
+   "mark": {
+    "kind": "light",
+    "rect": [
+     360,
+     1025,
+     650,
+     215
+    ],
+    "args": [
+     170,
+     0.2
+    ],
+    "desc": "ZOOMCHEWS white speed lettering keyed off the purple base (extrude not included)"
+   }
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "fill": "#ffffff",
+   "outline": {
+    "color": "#4a1a8c",
+    "width": 7
+   },
+   "lines": [
+    {
+     "text": "ZOOMCHEWS",
+     "case": "upper",
+     "size": 130,
+     "tracking": -0.01
+    }
+   ]
+  },
+  "game": {
+   "face": "face",
+   "face-2": "sign",
+   "mark": "logo"
+  },
+  "proof_face": "face-2",
+  "notes": "## retail/zoomchews-nectar\n\nA counter display; faces are the lettered base and the whole dispenser. Watch: the jaws carry a row of human-looking front teeth although the prompt asked for no humanoid features; flag for Neon if the mouth is reused as a sign. The mark is the white lettering only (the violet extrude is not keyed). No Earth fruit."
+ }
+}

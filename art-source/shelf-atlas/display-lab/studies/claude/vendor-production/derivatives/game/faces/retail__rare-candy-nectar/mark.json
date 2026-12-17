@@ -1,114 +1,114 @@
 {
-  "name": "mark",
-  "title": "Spark Twist \u00b7 sour centers",
-  "kind": "logo",
-  "status": "ready",
-  "source": {
-    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/mark.png",
-    "commit": null,
-    "sha256": "cb7d62674419a47b7ff45569ce1139d9281d414e11d9eab57af43d2fe50d579b",
-    "bytes": 304104,
-    "width": 345,
-    "height": 355,
-    "mode": "RGBA"
-  },
-  "tool": {
-    "script": "tools/game_derivative.py",
-    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
-    "made": "2026-12-17T22:49:59Z",
-    "params": {
-      "kind": "logo",
-      "sizes": [
-        1024,
-        512
-      ],
-      "webp_quality": 92,
-      "webp_method": 4,
-      "key": "none",
-      "alpha_floor": 4,
-      "premultiply": true,
-      "steps": [
-        "srgb",
-        "alpha-floor-4",
-        "trim-alpha>32+2%",
-        "lanczos-fit",
-        "pot-canvas",
-        "colour-bleed-16"
-      ]
-    }
-  },
-  "colour_space": "sRGB",
-  "alpha": "straight",
-  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
-  "outputs": [
-    {
-      "file": "mark.webp",
-      "width": 1024,
-      "height": 1024,
-      "bytes": 195316,
-      "sha256": "bea471c89f2b9c3fbad84991b41d834be552169b02506b66d8db871bc92e3d58",
-      "gpu_bytes_rgba8_mips": 5592404,
-      "content_px": [
-        14,
-        0,
-        995,
-        1024
-      ],
-      "uv": [
-        0.013672,
-        0.0,
-        0.985352,
-        1.0
-      ],
-      "aspect_h_over_w": 1.029146
-    },
-    {
-      "file": "mark.png",
-      "width": 1024,
-      "height": 1024,
-      "bytes": 922549,
-      "sha256": "a6ba27fcd6fcbc4f497e6d7363a5ba42daf9dd55ec7cf874f9b4d0c2aac472e2",
-      "gpu_bytes_rgba8_mips": 5592404,
-      "content_px": [
-        14,
-        0,
-        995,
-        1024
-      ],
-      "uv": [
-        0.013672,
-        0.0,
-        0.985352,
-        1.0
-      ],
-      "aspect_h_over_w": 1.029146
-    },
-    {
-      "file": "mark-512.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 83504,
-      "sha256": "f980f374f1bb5bf513de068b925946a947a31c291518041944f17f6c632bd307",
-      "gpu_bytes_rgba8_mips": 1398100,
-      "content_px": [
-        7,
-        0,
-        498,
-        512
-      ],
-      "uv": [
-        0.013672,
-        0.0,
-        0.986328,
-        1.0
-      ],
-      "aspect_h_over_w": 1.028112
-    }
-  ],
-  "trim_box_px": [
+ "name": "mark",
+ "title": "Spark Twist · sour centers",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/mark.png",
+  "commit": null,
+  "sha256": "cb7d62674419a47b7ff45569ce1139d9281d414e11d9eab57af43d2fe50d579b",
+  "bytes": 304104,
+  "width": 345,
+  "height": 355,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:59Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 195316,
+   "sha256": "bea471c89f2b9c3fbad84991b41d834be552169b02506b66d8db871bc92e3d58",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    14,
     0,
+    995,
+    1024
+   ],
+   "uv": [
+    0.013672,
+    0.0,
+    0.985352,
+    1.0
+   ],
+   "aspect_h_over_w": 1.029146
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 922549,
+   "sha256": "a6ba27fcd6fcbc4f497e6d7363a5ba42daf9dd55ec7cf874f9b4d0c2aac472e2",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    14,
     0,
-    345,
-    355
-  ]
+    995,
+    1024
+   ],
+   "uv": [
+    0.013672,
+    0.0,
+    0.985352,
+    1.0
+   ],
+   "aspect_h_over_w": 1.029146
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 83504,
+   "sha256": "f980f374f1bb5bf513de068b925946a947a31c291518041944f17f6c632bd307",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    7,
+    0,
+    498,
+    512
+   ],
+   "uv": [
+    0.013672,
+    0.0,
+    0.986328,
+    1.0
+   ],
+   "aspect_h_over_w": 1.028112
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  345,
+  355
+ ]
 }

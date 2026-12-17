@@ -1,0 +1,19 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "italic": true,
+ "fill": "#ffffff",
+ "outline": {
+  "color": "#4a1a8c",
+  "width": 7
+ },
+ "lines": [
+  {
+   "text": "ZOOMCHEWS",
+   "case": "upper",
+   "size": 130,
+   "tracking": -0.01
+  }
+ ],
+ "name": "type"
+}
