@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="666.32mm" height="189.75mm" viewBox="-15.00 -15.00 666.32 189.75">
+<title>toys/black-lagoon-ooze-tin · Black Lagoon tin</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="666.32" height="189.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="639.32,123.00 -3.00,123.00 -3.00,-3.00 639.32,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.333159"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="78.54" height="120.00" style="fill:#f3ead7;stroke:none"/><text x="39.27" y="60.00" transform="rotate(0 39.27 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:9.42px;fill:#6b5a43">BACK</text><text x="39.27" y="68.48" transform="rotate(0 39.27 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.77px;fill:#8c7a60">78.5 × 120.0</text></g>
+  <g id="art-left"><rect x="78.54" y="0.00" width="157.08" height="120.00" style="fill:#f3ead7;stroke:none"/><text x="157.08" y="60.00" transform="rotate(0 157.08 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.40px;fill:#6b5a43">LEFT</text><text x="157.08" y="72.96" transform="rotate(0 157.08 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.76px;fill:#8c7a60">157.1 × 120.0</text></g>
+  <g id="art-front"><rect x="235.62" y="0.00" width="157.08" height="120.00" style="fill:#f3ead7;stroke:none"/><text x="314.16" y="60.00" transform="rotate(0 314.16 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.40px;fill:#6b5a43">FRONT</text><text x="314.16" y="72.96" transform="rotate(0 314.16 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.76px;fill:#8c7a60">157.1 × 120.0</text></g>
+  <g id="art-right"><rect x="392.70" y="0.00" width="157.08" height="120.00" style="fill:#f3ead7;stroke:none"/><text x="471.24" y="60.00" transform="rotate(0 471.24 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.40px;fill:#6b5a43">RIGHT</text><text x="471.24" y="72.96" transform="rotate(0 471.24 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.76px;fill:#8c7a60">157.1 × 120.0</text></g>
+  <g id="art-back_b"><rect x="549.78" y="0.00" width="78.54" height="120.00" style="fill:#f3ead7;stroke:none"/><text x="589.05" y="60.00" transform="rotate(0 589.05 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:9.42px;fill:#6b5a43">BACK</text><text x="589.05" y="68.48" transform="rotate(0 589.05 60.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.77px;fill:#8c7a60">78.5 × 120.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+  <rect x="83.54" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+  <rect x="240.62" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+  <rect x="397.70" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+  <rect x="554.78" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="628.32,0.00 636.32,0.00 636.32,120.00 628.32,120.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.399791" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M636.32,120.00 L0.00,120.00 L0.00,0.00 L636.32,0.00 L636.32,120.00" style="fill:none;stroke:#e4002b;stroke-width:0.666319"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="78.54,0.00 78.54,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
+  <polyline points="235.62,0.00 235.62,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
+  <polyline points="392.70,0.00 392.70,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
+  <polyline points="549.78,0.00 549.78,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="148.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/black-lagoon-ooze-tin · Black Lagoon tin</text>
+  <text x="-11.00" y="159.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=628.32 H=120.0 dia=200.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="170.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

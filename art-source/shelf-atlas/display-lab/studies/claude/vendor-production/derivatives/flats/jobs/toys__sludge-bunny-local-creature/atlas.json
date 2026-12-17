@@ -1,0 +1,180 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__sludge-bunny-local-creature/flat-dieline.json",
+   "commit": null,
+   "sha256": "8b71309bd08465bdaeba5f2e6c3b02803fd71342e230f622a82d936e47f17d47"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__sludge-bunny-local-creature/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "b6895143c419e18486261bb44d7f80e30ed326bbb265cd90fb6987124e1f7c02",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.8575,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.857 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    857,
+    857
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.422363,
+    0.422363
+   ],
+   "uv_gl": [
+    0.003906,
+    0.577637,
+    0.422363,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    881,
+    8,
+    673,
+    571
+   ],
+   "size_mm": [
+    235.62,
+    200.0
+   ],
+   "uv": [
+    0.430176,
+    0.003906,
+    0.758789,
+    0.282715
+   ],
+   "uv_gl": [
+    0.430176,
+    0.717285,
+    0.758789,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    881,
+    673,
+    571
+   ],
+   "size_mm": [
+    235.62,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.430176,
+    0.33252,
+    0.708984
+   ],
+   "uv_gl": [
+    0.003906,
+    0.291016,
+    0.33252,
+    0.569824
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    697,
+    881,
+    673,
+    571
+   ],
+   "size_mm": [
+    235.62,
+    200.0
+   ],
+   "uv": [
+    0.340332,
+    0.430176,
+    0.668945,
+    0.708984
+   ],
+   "uv_gl": [
+    0.340332,
+    0.291016,
+    0.668945,
+    0.569824
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1468,
+    673,
+    571
+   ],
+   "size_mm": [
+    235.62,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.716797,
+    0.33252,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.33252,
+    0.283203
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 942.48,
+   "H": 200.0,
+   "dia": 300.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__sludge-bunny-local-creature/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__sludge-bunny-local-creature-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__sludge-bunny-local-creature/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:19:23Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

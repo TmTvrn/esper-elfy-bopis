@@ -1,0 +1,129 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat-dieline.json",
+   "commit": null,
+   "sha256": "a0296a6b68fb7cada104b3bdd0b8cbf8b3b1744ecab98a42a562a5344f609fbd"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "afcd48a4ddfad0774444cdcee082d38b4504a2f6cd2a8ec167041360b618d9ed",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 7.7577,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 7.758 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1404
+   ],
+   "size_mm": [
+    130.0,
+    181.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.689453
+   ],
+   "uv_gl": [
+    0.003906,
+    0.310547,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1404
+   ],
+   "size_mm": [
+    130.0,
+    181.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.689453
+   ],
+   "uv_gl": [
+    0.503906,
+    0.310547,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1428,
+    1008,
+    388
+   ],
+   "size_mm": [
+    130.0,
+    50.0
+   ],
+   "uv": [
+    0.003906,
+    0.697266,
+    0.496094,
+    0.886719
+   ],
+   "uv_gl": [
+    0.003906,
+    0.113281,
+    0.496094,
+    0.302734
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 130.0,
+   "H": 181.0,
+   "gusset": 25.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__parasite-picnic-pack-comparison-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:09Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

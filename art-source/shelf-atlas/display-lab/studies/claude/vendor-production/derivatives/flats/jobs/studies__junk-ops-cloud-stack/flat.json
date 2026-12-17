@@ -1,0 +1,59 @@
+{
+ "job_id": "studies/junk-ops-cloud-stack",
+ "title": "Pop Ops \u00b7 Cloud Stack",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-cloud-stack/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "258x330x250",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "258",
+  "--h",
+  "330",
+  "--d",
+  "250"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+ "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/type.svg": {
+   "sha256": "304919ec36caf45a18b0dfbcc25c7ed8fa10f9e9f12254611add1887cc33f8c3",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.png": {
+   "sha256": "69ef7a762bd5114f86f3f120181423183252ca3bb8a30ea5c8acb28178beb7d0",
+   "size": [
+    532,
+    1062
+   ]
+  }
+ },
+ "dominant_colour": "#382522",
+ "front_fit": {
+  "mode": "letterbox on #ba5144",
+  "mm_per_px": 0.2858757062146893,
+  "x0_mm": 52.95706214689266,
+  "y0_mm": 13.200000000000003
+ },
+ "flags": [
+  "aspect"
+ ],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.5833
+}

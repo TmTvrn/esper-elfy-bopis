@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="160.00mm" height="446.00mm" viewBox="-15.00 -15.00 160.00 446.00">
+<title>toys/swamp-club-local-life · Four small discoveries</title>
+<defs><symbol id="brand-type" viewBox="0 0 679.08 399.23" overflow="visible">
+<!-- swamp-club · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="brand-type-swamp-club-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" letter-spacing="3.72" x="339.54" y="155.61" text-anchor="middle" xml:space="preserve">SWAMP</text>
+<text id="brand-type-swamp-club-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="84" font-weight="900" letter-spacing="5.04" x="339.54" y="250.73" text-anchor="middle" xml:space="preserve">CLUB</text>
+<text id="brand-type-swamp-club-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="0.9" x="339.54" y="318.95" text-anchor="middle" xml:space="preserve">Four small discoveries</text>
+</defs>
+
+<g id="brand-type-swamp-club-line-1-layers"><use xlink:href="#brand-type-swamp-club-line-1" fill="#2a3512" transform="translate(0 6)" stroke="#2a3512" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#brand-type-swamp-club-line-1" fill="#3f6b1e" stroke="#3f6b1e" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#brand-type-swamp-club-line-1" fill="#e9e1c8" stroke="#e9e1c8" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="brand-type-swamp-club-line-2-layers"><use xlink:href="#brand-type-swamp-club-line-2" fill="#5a3618" stroke="#5a3618" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#brand-type-swamp-club-line-2" fill="#efe6cf" stroke="#efe6cf" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="brand-type-swamp-club-line-3-layers"><use xlink:href="#brand-type-swamp-club-line-3" fill="#e2742a"/></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="126.000" height="166.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="446.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,397.37 -3.00,396.15 -3.00,384.70 -1.83,384.00 -3.00,383.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 116.15,-3.00 117.37,-2.88 118.68,-2.48 119.90,-1.83 120.96,-0.96 121.83,0.10 122.48,1.32 122.88,2.63 123.00,3.85 123.00,15.30 121.83,16.00 123.00,16.70 123.00,383.30 121.83,384.00 123.00,384.70 123.00,396.15 122.88,397.37 122.48,398.68 121.83,399.90 120.96,400.96 119.90,401.83 118.68,402.48 117.37,402.88 116.15,403.00 3.85,403.00 2.63,402.88 1.32,402.48 0.10,401.83 -0.96,400.96 -1.83,399.90 -2.48,398.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="-2.88,397.37 -3.00,396.15 -3.00,384.70 -1.83,384.00 -3.00,383.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 116.15,-3.00 117.37,-2.88 118.68,-2.48 119.90,-1.83 120.96,-0.96 121.83,0.10 122.48,1.32 122.88,2.63 123.00,3.85 123.00,15.30 121.83,16.00 123.00,16.70 123.00,383.30 121.83,384.00 123.00,384.70 123.00,396.15 122.88,397.37 122.48,398.68 121.83,399.90 120.96,400.96 119.90,401.83 118.68,402.48 117.37,402.88 116.15,403.00 3.85,403.00 2.63,402.88 1.32,402.48 0.10,401.83 -0.96,400.96 -1.83,399.90 -2.48,398.68" fill="#1b1b07"/></g>
+<g id="art-front-1" transform="translate(60.000,80.000) rotate(0) translate(-63.000,-83.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="126.000" height="166.000" fill="#1b1b07"/><image href="../../../faces/toys__swamp-club-local-life/face.png" xlink:href="../../../faces/toys__swamp-club-local-life/face.png" x="10.200" y="12.600" width="105.600" height="69.944" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-bottom-2" transform="translate(60.000,200.000) rotate(0) translate(-63.000,-43.000)"><use href="#brand-type" xlink:href="#brand-type" x="21.326" y="18.500" width="83.348" height="49.000"/></g>
+<g id="art-back-3" transform="translate(60.000,320.000) rotate(180) translate(-63.000,-83.000)"><use href="#brand-type" xlink:href="#brand-type" x="24.728" y="17.000" width="76.544" height="45.000"/><text id="blurb" x="63.000" y="92.000" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.86" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="28.900" y="144.514" width="68.200" height="11.486"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="110.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="165.00" width="110.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="245.00" width="110.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 120.00,0.00 120.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,390.00 120.00,390.00 120.00,400.00 0.00,400.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,10.00 8.00,10.00 8.00,160.00 0.00,160.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left"/>
+  <polygon points="112.00,10.00 120.00,10.00 120.00,160.00 112.00,160.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right"/>
+  <polygon points="0.00,240.00 8.00,240.00 8.00,390.00 0.00,390.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left_back"/>
+  <polygon points="112.00,240.00 120.00,240.00 120.00,390.00 112.00,390.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right_back"/>
+  <polygon points="0.00,136.00 8.00,136.00 36.00,200.00 8.00,264.00 0.00,264.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+  <polygon points="120.00,136.00 112.00,136.00 84.00,200.00 112.00,264.00 120.00,264.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,200.00 L120.00,200.00 M120.00,240.00 L0.00,240.00 M120.00,160.00 L0.00,160.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,396.78 L0.00,396.00 L0.00,386.40 L4.00,384.00 L0.00,381.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L116.00,0.00 L116.78,0.08 L117.53,0.30 L118.22,0.67 L118.83,1.17 L119.33,1.78 L119.70,2.47 L119.92,3.22 L120.00,4.00 L120.00,13.60 L116.00,16.00 L120.00,18.40 L120.00,381.60 L116.00,384.00 L120.00,386.40 L120.00,396.00 L119.92,396.78 L119.70,397.53 L119.33,398.22 L118.83,398.83 L118.22,399.33 L117.53,399.70 L116.78,399.92 L116.00,400.00 L4.00,400.00 L3.22,399.92 L2.47,399.70 L1.78,399.33 L1.17,398.83 L0.67,398.22 L0.30,397.53 L0.08,396.78" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 116.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <text x="48.00" y="14.50" style="font-family:sans-serif;font-size:3px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="421.70" style="font-family:sans-serif;font-size:2.12px;fill:#333">toys/swamp-club-local-life · Four small discoveries</text>
+  <text x="-11.00" y="424.35" style="font-family:sans-serif;font-size:2.12px;fill:#333">W=120.0 H=160.0 gusset=40.0 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="427.00" style="font-family:sans-serif;font-size:2.12px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

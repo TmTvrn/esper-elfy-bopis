@@ -1,0 +1,60 @@
+{
+ "job_id": "toys/crush-protocol-heart-lock",
+ "title": "Heart lock",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "200x200x80",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "200",
+  "--h",
+  "200",
+  "--d",
+  "80"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+ "master_sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/type.svg": {
+   "sha256": "ead3988bd6634a78dfbba5fb9ff1230c5865d2c98be5e226996645fe8efaea19",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/face.png": {
+   "sha256": "e27f619ade38321ffabf2970b9a93d872c31c685be0ad6138019e04df759bb87",
+   "size": [
+    873,
+    1351
+   ]
+  }
+ },
+ "dominant_colour": "#161341",
+ "front_fit": {
+  "mode": "letterbox on #161341",
+  "mm_per_px": 0.13619541080680977,
+  "x0_mm": 40.55070318282753,
+  "y0_mm": 8.0
+ },
+ "flags": [
+  "aspect",
+  "face-is-card"
+ ],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 4.1675
+}

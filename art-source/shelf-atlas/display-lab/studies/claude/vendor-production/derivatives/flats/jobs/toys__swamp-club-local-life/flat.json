@@ -1,0 +1,57 @@
+{
+ "job_id": "toys/swamp-club-local-life",
+ "title": "Four small discoveries",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "pouch",
+ "package_mm_WxHxD": "120x160x40",
+ "template": "pouch",
+ "dieline_args": [
+  "--w",
+  "120",
+  "--h",
+  "160",
+  "--d",
+  "40"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+ "master_sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/type.svg": {
+   "sha256": "5137788d49f414092734a4212dc409d7e0f5e2e65d96179b8a5af0ab61d2e9f8",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png": {
+   "sha256": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+   "size": [
+    1081,
+    716
+   ]
+  }
+ },
+ "dominant_colour": "#1b1b07",
+ "front_fit": {
+  "mode": "letterbox on #1b1b07",
+  "mm_per_px": 0.09768732654949121,
+  "x0_mm": 7.199999999999999,
+  "y0_mm": 9.6
+ },
+ "flags": [],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 8.4031
+}

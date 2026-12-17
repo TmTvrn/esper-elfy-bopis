@@ -1,0 +1,73 @@
+{
+ "kind": "dressed structural flat",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/dressed.svg",
+ "preview": "dressed.png",
+ "preview_px_per_mm": 3,
+ "neon_source": {
+  "branch": "neon/vendor-art",
+  "commit": "82bc214d51dd84eedf54e01e42ae947cbe89b23d",
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/crystal-cradle/crystal-cradle-dieline.svg",
+  "sha256": "2431007e4d67c578fa94dfbaba62e36774a129b41b0452524c803cda733fe1a7",
+  "dimensions_json": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/structural/crystal-cradle/dimensions.json",
+  "finished_mm": [
+   116.0,
+   116.0,
+   156.0
+  ],
+  "flat_mm": [
+   486.0,
+   428.0
+  ],
+  "note": "Neon's ink (01) and tooling (02) layers are copied verbatim; nothing of Neon's was edited."
+ },
+ "face_job": "toys/ghoul-patrol-searchlight",
+ "face_pick": {
+  "rule": "closest face.png aspect to the 116x156 side panel among face-groups 1-2",
+  "aspect_error": {
+   "retail/sector-13-puzzle-vault": 0.6,
+   "studies/fort-collins-turn-gate": 0.264,
+   "studies/jireh-updraft": 0.029,
+   "studies/junk-ops-cloud-stack": 0.326,
+   "studies/junk-ops-rock-drop": 1.085,
+   "studies/matts-latch-hideout": 0.043,
+   "toys/crush-protocol-heart-lock": 0.131,
+   "toys/cryptid-department-evidence": 1.96,
+   "toys/ghoul-patrol-searchlight": 0.046,
+   "toys/hazard-berry-charm-set": 1.405,
+   "toys/parasite-picnic-pack-comparison": 0.051,
+   "toys/renewal-portal": 0.241,
+   "toys/rotten-cherry-arcade-mystery-pack": 0.032,
+   "toys/wingman-pilot-duo": 1.386
+  },
+  "chosen": "toys/ghoul-patrol-searchlight"
+ },
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+ "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png": {
+   "sha256": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/type.svg": {
+   "sha256": "c9f057b709bc1678650f7b465c7406e3a60d28b6845f217fa9a55ad6c2e0bd3e"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "placement_mm": {
+  "left_right": {
+   "panel": "116x156",
+   "face_mm_per_px": 0.0887,
+   "kept_above_plinth_y": 269
+  },
+  "front": "flood on lintel/pillars/plinth; portal 80x94 (10 chamfer) left clear with ~6 mm of Neon copper frame showing; type on lintel (15 mm, below the 6 mm thumb notch) and plinth (9.5 mm)",
+  "rear": "flood with portal, duet hole and cord slot clear; {{BLURB}} on plinth, study mark in mulberry band",
+  "lid": "flood on 20 mm rim only; 76x76 skylight and its frame clear; type on the front rim"
+ },
+ "dominant_colour": "#251825",
+ "layer": "layer-bopis-dressing between Neon layer-artwork and layer-tooling",
+ "tool": "scratchpad f1/j_cradle.py"
+}

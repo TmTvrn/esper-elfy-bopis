@@ -1,0 +1,180 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat-dieline.json",
+   "commit": null,
+   "sha256": "79327aaaf28ad51c508fb892fefd38e561e94450f7f76af1858c136a23cbc326"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "b56b72926456a33bd04b5cd6c1fafb1cd14773279fc1b52662ee51dbc6de344f",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.295,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.295 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    982,
+    982
+   ],
+   "size_mm": [
+    428,
+    428
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.483398,
+    0.483398
+   ],
+   "uv_gl": [
+    0.003906,
+    0.516602,
+    0.483398,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1006,
+    8,
+    772,
+    509
+   ],
+   "size_mm": [
+    336.16,
+    222.0
+   ],
+   "uv": [
+    0.491211,
+    0.003906,
+    0.868164,
+    0.252441
+   ],
+   "uv_gl": [
+    0.491211,
+    0.747559,
+    0.868164,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    1006,
+    771,
+    509
+   ],
+   "size_mm": [
+    336.15,
+    222.0
+   ],
+   "uv": [
+    0.003906,
+    0.491211,
+    0.380371,
+    0.739746
+   ],
+   "uv_gl": [
+    0.003906,
+    0.260254,
+    0.380371,
+    0.508789
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    795,
+    1006,
+    771,
+    509
+   ],
+   "size_mm": [
+    336.15,
+    222.0
+   ],
+   "uv": [
+    0.388184,
+    0.491211,
+    0.764648,
+    0.739746
+   ],
+   "uv_gl": [
+    0.388184,
+    0.260254,
+    0.764648,
+    0.508789
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1531,
+    771,
+    509
+   ],
+   "size_mm": [
+    336.15,
+    222.0
+   ],
+   "uv": [
+    0.003906,
+    0.747559,
+    0.380371,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.380371,
+    0.252441
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 1344.6,
+   "H": 222.0,
+   "dia": 428.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__slime-division-tubs-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:19:16Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 3.81 px/mm; that temporary raster is not kept."
+}

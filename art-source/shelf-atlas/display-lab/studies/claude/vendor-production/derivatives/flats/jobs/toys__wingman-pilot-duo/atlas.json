@@ -1,0 +1,102 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.json",
+   "commit": null,
+   "sha256": "0a360427eedc77bda0dc45cae3b964a942aa7fddf5f802e6cfe3e429dac211b3"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "4a3cfe7d598d3a3aab070c95bcd4747a55fa22df775d51c682ad45d7a8512a89",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.6277,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.628 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1059,
+    1008
+   ],
+   "size_mm": [
+    292.0,
+    278.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.520996,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.520996,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1059,
+    1008
+   ],
+   "size_mm": [
+    292.0,
+    278.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.520996,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.520996,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": true
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 292.0,
+   "H": 278.0,
+   "bubble_depth": 30.0,
+   "flange": 8.0,
+   "hang": "tab"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__wingman-pilot-duo-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:33Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

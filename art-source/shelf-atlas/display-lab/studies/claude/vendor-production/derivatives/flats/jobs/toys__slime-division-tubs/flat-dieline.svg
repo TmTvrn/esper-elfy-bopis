@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1382.60mm" height="291.75mm" viewBox="-15.00 -15.00 1382.60 291.75">
+<title>toys/slime-division-tubs · Ready-made slime</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1382.60" height="291.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="1355.60,225.00 -3.00,225.00 -3.00,-3.00 1355.60,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.691301"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="168.08" height="222.00" style="fill:#f3ead7;stroke:none"/><text x="84.04" y="111.00" transform="rotate(0 84.04 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:20.17px;fill:#6b5a43">BACK</text><text x="84.04" y="129.15" transform="rotate(0 84.04 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:8.07px;fill:#8c7a60">168.1 × 222.0</text></g>
+  <g id="art-left"><rect x="168.08" y="0.00" width="336.15" height="222.00" style="fill:#f3ead7;stroke:none"/><text x="336.15" y="111.00" transform="rotate(0 336.15 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:26.64px;fill:#6b5a43">LEFT</text><text x="336.15" y="134.98" transform="rotate(0 336.15 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:10.66px;fill:#8c7a60">336.2 × 222.0</text></g>
+  <g id="art-front"><rect x="504.23" y="0.00" width="336.15" height="222.00" style="fill:#f3ead7;stroke:none"/><text x="672.30" y="111.00" transform="rotate(0 672.30 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:26.64px;fill:#6b5a43">FRONT</text><text x="672.30" y="134.98" transform="rotate(0 672.30 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:10.66px;fill:#8c7a60">336.2 × 222.0</text></g>
+  <g id="art-right"><rect x="840.38" y="0.00" width="336.15" height="222.00" style="fill:#f3ead7;stroke:none"/><text x="1008.45" y="111.00" transform="rotate(0 1008.45 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:26.64px;fill:#6b5a43">RIGHT</text><text x="1008.45" y="134.98" transform="rotate(0 1008.45 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:10.66px;fill:#8c7a60">336.2 × 222.0</text></g>
+  <g id="art-back_b"><rect x="1176.53" y="0.00" width="168.08" height="222.00" style="fill:#f3ead7;stroke:none"/><text x="1260.56" y="111.00" transform="rotate(0 1260.56 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:20.17px;fill:#6b5a43">BACK</text><text x="1260.56" y="129.15" transform="rotate(0 1260.56 111.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:8.07px;fill:#8c7a60">168.1 × 222.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="158.08" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="173.08" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="509.23" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="845.38" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="1181.53" y="5.00" width="158.08" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="1344.60,0.00 1352.60,0.00 1352.60,222.00 1344.60,222.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.829561" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M1352.60,222.00 L0.00,222.00 L0.00,0.00 L1352.60,0.00 L1352.60,222.00" style="fill:none;stroke:#e4002b;stroke-width:1.3826"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="168.08,0.00 168.08,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="504.23,0.00 504.23,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="840.38,0.00 840.38,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="1176.53,0.00 1176.53,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="250.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/slime-division-tubs · Ready-made slime</text>
+  <text x="-11.00" y="261.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=1344.6 H=222.0 dia=428.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="272.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>
