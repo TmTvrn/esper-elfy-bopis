@@ -21,7 +21,7 @@ export const tideBank={...rainSite,front:tideFront,reach:2.45,
   slots:tideStock.map(({id,u,w,h,base})=>({id,u,w,h:base+h/2,height:h+.014}))}
 const stop={name:'Splashworks • Blueberry Current',x:x-tideFront-1.65,y:0,z:z+berth,yaw,
   pitch:Math.atan2(raceDemo.h-1.65,1.65)}
-const view={from:[x-3.107,1.021,z-.172],to:[x-1.382,.51,z+berth]}
+const view={from:[x-3.148,1.113,z-.105],to:[x-1.382,.767,z+berth]}
 export default {stop,view,brief:'Choose Explore store. Aim at the little violet sail and press E to squeeze the air bulb. Look left of the pool for the boxed racer. Q visits Star Post.'}
 
 export function tideCase({box,label,put,ball}){

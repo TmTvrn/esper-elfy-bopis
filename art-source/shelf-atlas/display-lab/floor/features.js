@@ -1,3 +1,4 @@
+import pondpals from './pondpals-feature.js'
 import boatyard from './tide-feature.js'
 import goowells from './goowells-feature.js'
 import grins from './grins-feature.js'
@@ -15,7 +16,7 @@ import terrain from './terrain-feature.js'
 
 // Art, geometry and camera share a key. This file is also used in Node
 // to serve the list of prints and to reconstruct the walkable plan.
-export const features={chill,sipzip,rainfilm,canal,boatyard,cradle,milktooth,grins,goowells,zipper,pitlane,pour,orbitloom,terrain}
+export const features={chill,sipzip,rainfilm,canal,boatyard,pondpals,cradle,milktooth,grins,goowells,zipper,pitlane,pour,orbitloom,terrain}
 export const featureStops=Object.fromEntries(Object.entries(features)
   .filter(([,item])=>item.stop).map(([key,item])=>[key,item.stop]))
 export const featurePrints=Object.values(features).flatMap(item=>item.prints??[])

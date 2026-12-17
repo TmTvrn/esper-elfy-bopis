@@ -1,3 +1,4 @@
+import {pondTraysOnShelf} from './pondpals-feature.js'
 import {tideCase} from './tide-feature.js'
 import {sipzipCase} from './sipzip-feature.js'
 // 027 puts the overshot wheel above the boxed canals and the tap at the
@@ -40,17 +41,7 @@ function play(kit){
   sipzipCase(kit)
   cartons(-3.613,1.029,3.572,.61,[6,6,5,5,9,9,4,4])
   cartons(4.846,1.029,1.101,.61,[11,11])
-  // Two alternating casts seated in trays with illustrated header cards.
-  for(let i=0;i<6;i++){
-    const x=(i-2.5)*.593
-    box(x,1.323,.785,.567,.603,.134,paper)
-    box(x,1.278,.867,.539,.461,.053,i%2?ink:navy)
-    box(x,1.06,1.188,.571,.076,.598,pool)
-    // The last tray seats the Drowned Bather from the Sky & Water basin.
-    figure(i===5?'drowned_bather_3d':i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
-    logo('splash',x,1.555,.911,.417,.115)
-    box(x,1.084,1.486,.561,.083,.037,i%2?gold:orange)
-  }
+  pondTraysOnShelf(kit)
   shelf(0,1.808,10.965,ink)
   tag('WATERWHEEL FACTORY',-3.609,1.719,2.817)
   tag('POND PALS',0,1.719,1.428)
