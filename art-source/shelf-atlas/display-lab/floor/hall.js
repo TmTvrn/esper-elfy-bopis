@@ -23,6 +23,9 @@ function kit(scene) {
     rod:new T.CylinderGeometry(.5,.5,1,6), bead:new T.SphereGeometry(.5,8,5),
     bulb:new T.SphereGeometry(.5,6,3), spire:new T.CylinderGeometry(.04,.5,1,6),
   }
+  // A six metre cell roughly spans one gondola. Its unseen neighbours
+  // can drop out separately before the remaining parts are drawn together.
+  const cellSize=6
   const data = new Map(), dummy = new T.Object3D()
   function put(type,x,y,z,w,h,d,color,rx=0,ry=0,rz=0) {
     dummy.position.set(x,y,z)
@@ -30,7 +33,7 @@ function kit(scene) {
     dummy.scale.set(w,h,d)
     dummy.updateMatrix()
     const cell=Math.max(w,h,d)>13 ? 'shell' :
-      [Math.floor((x+30)/12),Math.floor((y+.02)/STEP),Math.floor(z/12)].join('/')
+      [Math.floor((x+30)/cellSize),Math.floor((y+.02)/STEP),Math.floor(z/cellSize)].join('/')
     if (!data.has(type)) data.set(type,new Map())
     const cells=data.get(type)
     if(!cells.has(cell)) cells.set(cell,[])

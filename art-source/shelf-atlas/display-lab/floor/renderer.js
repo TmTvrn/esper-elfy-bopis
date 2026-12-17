@@ -123,7 +123,7 @@ export function watchStore(scene,lab,query,extras=[]) {
     for(const batch of batches){
       const {box,nodes,near,far,maxDistance,detail}=batch
       const visible=!clip || (frustum.intersectsBox(box) && (!near||frustum.intersectsSphere(nodes[0].boundingSphere)) && !hiddenByBuilding(eye,box) &&
-        (!maxDistance || box.distanceToPoint(eye)<=maxDistance) && !racks.hides(eye,box))
+        (!maxDistance || batch.rangeBox.distanceToPoint(eye)<=maxDistance) && !racks.hides(eye,box))
       if(near){
         nodes[0].visible=!clip
         const d=clip&&visible?box.distanceToPoint(eye):0
@@ -143,5 +143,11 @@ export function watchStore(scene,lab,query,extras=[]) {
     drawHall(clip)
   }
   // Each sculpture arrives separately, after the static shelves have loaded.
-  return (obj,maxDistance,margin=.2)=>batches.push({box:new Box3().setFromObject(obj).expandByScalar(margin),nodes:[obj],maxDistance})
+  return (obj,maxDistance,margin=.2)=>{
+    const box=new Box3().setFromObject(obj)
+    // The soft 20 cm cutoff applies to distance only. A miniature on the
+    // far side of a shelf must not inherit that padding during occlusion.
+    const rangeBox=maxDistance?box.clone().expandByScalar(.2):null
+    batches.push({box:box.expandByScalar(margin),rangeBox,nodes:[obj],maxDistance})
+  }
 }

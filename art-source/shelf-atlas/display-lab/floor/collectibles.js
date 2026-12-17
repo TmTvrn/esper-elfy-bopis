@@ -26,7 +26,7 @@ export async function addCollectibles(scene,accents,track,paint,moving){
     })
     mesh.matrixAutoUpdate=false
     scene.add(mesh)
-    track(mesh,maxDistance)
+    track(mesh,maxDistance,items[0].model ? .01 : undefined)
   }
   // A brand or figure can span a wall and a distant island. Cull the
   // fixtures separately while sharing their geometry and material.
@@ -41,7 +41,7 @@ export async function addCollectibles(scene,accents,track,paint,moving){
 
   const byModel=Map.groupBy(accents.filter(p=>p.model),p=>p.model)
   async function figures(pack){
-    const file=new URL('../scenery/'+pack+'.glb?v=6',import.meta.url)
+    const file=new URL('../scenery/'+pack+'.glb?v=7',import.meta.url)
     const {scene:toys}=await new GLTFLoader().loadAsync(file.href)
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})

@@ -27,22 +27,19 @@ function turn(kit,x,z,angle){
 export function actions(kit){
   for(const side of [-1,1]){
     const flame=side<0,base=flame?'#962036':blue,rim=flame?gold:ice,lit=flame?'#ff6328':aqua
-    const {box,put,bead,pad,ball,disc,figure,logo}=turn(kit,side*2.817,.191,-side*.642)
-    kit.box(side*2.966,1.792,.157,.152,.102,.094,base)
-    box(0,1.812,0,.391,.199,.208,navy)
-    box(0,1.729,.108,.395,.027,.02,lit)
-    box(0,1.914,0,.412,.042,.251,rim)
-    logo('heroes',0,1.824,.123,.377,.134)
-    // The chevrons point up the card to a matching enamel insignia.
-    box(0,2.19,-.091,.354,.561,.041,base)
+    const {box,put,bead,pad,ball,disc,figure,logo}=turn(kit,side*2.815,.248,-side*.642)
+    kit.box(side*2.962,1.792,.198,.15,.102,.094,base)
+    box(0,1.812,0,.355,.199,.192,navy)
+    box(0,1.729,.1,.363,.027,.02,lit)
+    box(0,1.914,0,.372,.042,.206,rim)
+    logo('heroes',0,1.824,.114,.344,.124)
+    // Leave space behind each figure for the tail and the breaking wave.
     for(const s of [-1,1]){
-      box(.179*s,2.217,-.071,.023,.576,.046,rim)
-      for(let i=0;i<3;i++){
-        box(s*.08,2.075+.13*i,-.063,.191,.055,.019,i===1?lit:navy,0,0,-.48*s)
-      }
+      box(.159*s,2.214,-.071,.037,.578,.055,base)
+      box(.159*s,2.214,-.041,.019,.578,.012,rim)
     }
-    disc(0,2.473,-.073,.379,.061,rim)
-    disc(0,2.473,-.038,.327,.03,navy)
+    disc(0,2.473,-.073,.362,.061,rim)
+    disc(0,2.473,-.038,.316,.03,navy)
     if(flame){
       // Three tongues of fire above the little ash dancer.
       for(const s of [-1,0,1]){
@@ -51,10 +48,10 @@ export function actions(kit){
       ball(0,2.432,.021,.073,ivory)
       for(const s of [-1,1]){
         put('gem',s*.156,1.998,.075,.075,.229,.061,lit,0,0,-s*.18)
-        ball(s*.186,2.152,.081,.035,ivory)
+        ball(s*.16,2.152,.081,.035,ivory)
         ball(s*.161,2.222,.099,.025,gold)
       }
-      figure('cinderling',0,1.941,.03,.417,-.401)
+      figure('cinderling',.002,1.951,.019,.403,-.401)
     }else{
       // A hooked crest on the shield and a bubbling fountain at its foot.
       for(let j=0;j<7;j++){
@@ -63,13 +60,13 @@ export function actions(kit){
       }
       for(const s of [-1,1]){
         for(let j=0;j<4;j++){
-          const d=.088-.014*j
-          bead(s*(.137+.016*j),1.967+j*.079,.073,d,d,d,j%2?ice:aqua)
+          const d=.08-.014*j
+          bead(s*(.128+.012*j),1.967+j*.079,.073,d,d,d,j%2?ice:aqua)
         }
       }
-      figure('spume',0,1.943,.034,.425,.311)
+      figure('spume',-.022,1.951,-.028,.398,.311)
     }
-    pad(0,1.941,.036,.292,.021,.218,lit)
+    pad(0,1.941,0,.273,.021,.206,lit)
   }
 }
 
@@ -79,17 +76,17 @@ export function sets(kit){
   for(const side of [-1,1]){
     const pink=side<0,vein=pink?rose:'#8c64f7',cut=pink?'#ffd4dc':ice
     const {box,put,ball,disc,figure,logo,line}=turn(kit,2.505*side,.028,-side*.475)
-    kit.box(side*2.866,1.697,.073,.311,.067,.159,brass)
-    box(0,1.692,0,.809,.066,.454,navy)
-    box(0,1.713,.228,.808,.022,.021,gold)
+    kit.box(side*2.866,1.752,.073,.311,.067,.159,brass)
+    box(0,1.747,0,.809,.066,.454,navy)
+    box(0,1.768,.228,.808,.022,.021,gold)
     // A ring of rough stone and two-tone facets. The two halves of the
     // tunnel are cut at different angles, with a tall centre crystal.
-    box(0,2.014,-.237,.695,.611,.075,'#312458')
+    box(0,2.042,-.237,.695,.555,.075,'#312458')
     disc(0,2.299,-.229,.726,.077,'#312458')
     disc(0,2.299,-.175,.624,.042,'#13132e')
     for(let i=-4;i<=4;i++){
       const a=.373*i,x=.33*sin(a),y=2.287+.329*cos(a)
-      const t=i===0?.212:i%2?.148:.183
+      const t=i===0?.164:i%2?.148:.183
       put('gem',x,y,-.139,.152,t,.129,i%2?vein:'#644398',0,0,-a)
       if(i%2===0)put('gem',x-.015,y+.014,-.084,.051,t*.57,.043,cut,0,0,-a)
     }
@@ -98,25 +95,25 @@ export function sets(kit){
         const h=.17+i*.078,x=s*(.259+i*.046)
         put('gem',x,1.994+h*.31,.031,.108,h,.138,i%2?cut:vein,0,0,-s*.217)
       }
-      disc(s*.19,1.79,.151,.137,.052,'#4b4068')
-      disc(s*.19,1.79,.181,.09,.018,brass)
-      ball(s*.19,1.79,.197,.042,ivory)
+      disc(s*.19,1.845,.151,.137,.052,'#4b4068')
+      disc(s*.19,1.845,.181,.09,.018,brass)
+      ball(s*.19,1.845,.197,.042,ivory)
     }
-    box(0,1.91,.017,.556,.175,.356,'#592355')
-    for(const s of [-1,1])line(.261*s,1.835,.304*s,1.995,.196,.033,.031,gold)
-    box(0,1.989,.019,.625,.04,.397,brass)
-    box(0,2.007,.019,.581,.017,.376,cut)
-    logo('geode',0,1.912,.227,.475,.15)
-    figure(pink?'dame_clast':'deepvein_kol',0,2.015,.075,pink?.533:.555,pink?-.36:-.379)
+    box(0,1.964,.017,.556,.175,.356,'#592355')
+    for(const s of [-1,1])line(.261*s,1.889,.304*s,2.049,.196,.033,.031,gold)
+    box(0,2.043,.019,.625,.04,.397,brass)
+    box(0,2.061,.019,.581,.017,.376,cut)
+    logo('geode',0,1.966,.227,.475,.15)
+    figure(pink?'dame_clast':'deepvein_kol',0,2.069,.075,pink?.504:.52,pink?-.36:-.379)
   }
 }
 
-// 04 • Vinyl Vault. Match the two capsule machines with transparent-sided
-// spiral chutes, a coin dial and an open sample pod at each end.
+// 04 • Vinyl Vault. Match the capsule machines with zigzag chutes, a
+// coin dial and an open sample pod at each end.
 export function softVinyl(kit){
   for(const side of [-1,1]){
     const left=side<0,base=left?'#9f174c':'#006275',rim=left?'#ff5b82':aqua
-    const {box,put,pad,bead,ball,disc,figure,logo,line}=turn(kit,side*(left?2.739:2.802),.108,-side*.579)
+    const {box,put,pad,bead,ball,disc,figure,logo,line}=turn(kit,side*(left?2.739:2.791),.156,-side*.579)
     // Two short brackets in the blank outer return. Nothing crosses
     // the catalogue sign on the left or the capsule prices on the right.
     for(const y of [.844,1.692])kit.box(side*2.929,y,.095,.219,.063,.133,base)
@@ -142,13 +139,15 @@ export function softVinyl(kit){
     pad(0,1.89,.018,.467,.047,.389,ivory)
     pad(0,1.918,.018,.41,.018,.343,base)
     // The lid is hinged upright behind the sample, like a bright halo.
-    disc(0,2.139,-.118,.465,.062,rim)
-    disc(0,2.139,-.078,.412,.03,left?'#165968':'#f7a022')
+    const hinge=-.074*side
+    box(hinge,1.941,-.141,.126,.047,.105,base)
+    disc(hinge,2.139,-.168,.437,.049,rim)
+    disc(hinge,2.139,-.139,.385,.023,left?'#165968':'#f7a022')
     for(let i=-2;i<=2;i++){
       const a=i*.483
-      put('gem',.191*sin(a),2.14+.199*cos(a),-.043,.037,.059,.034,ivory,0,0,-a)
+      put('gem',hinge+.177*sin(a),2.14+.177*cos(a),-.114,.037,.059,.034,ivory,0,0,-a)
     }
-    figure(left?'quillbreach':'swarmhusk',0,1.927,.066,left?.442:.466,left?.112:-.212)
+    figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?.112:-.212)
   }
 }
 
@@ -157,10 +156,10 @@ export function softVinyl(kit){
 export function collectors(kit){
   for(const side of [-1,1]){
     const left=side<0,velvet='#9d1236',shade='#50102e',teal='#164859',glint='#fb635d'
-    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.63,.107,-side*.57)
+    const {box,put,bead,pad,ball,disc,figure,logo,line}=turn(kit,side*2.619,.084,-side*.57)
     const sky=left?'#3b2460':teal
     kit.box(side*2.891,1.035,.173,.275,.094,.218,shade)
-    kit.box(side*2.935,2.453,.162,.208,.081,.106,brass)
+    kit.box(side*2.931,2.453,.162,.208,.081,.106,brass)
     // Turned drops finish the underside like the bells of a fool's cap.
     put('spire',0,.914,.004,.681,.233,.384,velvet,PI)
     pad(0,.848,.004,.198,.037,.132,gold)
