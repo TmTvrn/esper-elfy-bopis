@@ -1,0 +1,106 @@
+{
+ "name": "face",
+ "title": "Mintkind",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png",
+  "commit": null,
+  "sha256": "b0465dacbec47c5700ecb17979952a3930b8b65bca2c51031dbd288a7a6cb5ab",
+  "bytes": 878177,
+  "width": 1310,
+  "height": 364,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+  "made": "2026-12-17T22:57:28Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 77060,
+   "sha256": "056f4ae6fe09b7dbf4c885f3da433f48f12159b9cfbb86a80ec34a647608750e",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    113,
+    1024,
+    285
+   ],
+   "uv": [
+    0.0,
+    0.222656,
+    1.0,
+    0.779297
+   ],
+   "aspect_h_over_w": 0.27832
+  },
+  {
+   "file": "face.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 460896,
+   "sha256": "40ad0fe1451d31d077adc7185e2e855f51c031a4db3f11d865bb3d700e7de6bc",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    113,
+    1024,
+    285
+   ],
+   "uv": [
+    0.0,
+    0.222656,
+    1.0,
+    0.779297
+   ],
+   "aspect_h_over_w": 0.27832
+  },
+  {
+   "file": "face-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 22712,
+   "sha256": "4d67b9ddd53ebe981d46d4101561f925bde8dbbb88683179b68378cec575b406",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    57,
+    512,
+    142
+   ],
+   "uv": [
+    0.0,
+    0.222656,
+    1.0,
+    0.777344
+   ],
+   "aspect_h_over_w": 0.277344
+  }
+ ]
+}

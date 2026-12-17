@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Mintkind",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/mark.png",
+  "commit": null,
+  "sha256": "af58625337f3546221ff62f96567a055bd802a55f4d424dfd61540cc33d986e8",
+  "bytes": 178502,
+  "width": 659,
+  "height": 145,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+  "made": "2026-12-17T22:57:29Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 256,
+   "bytes": 103222,
+   "sha256": "f0b93ac1ea01e345798e64ff2750e0df25c34a60781d2d04d9bf4ad153f4bfcf",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    15,
+    1024,
+    225
+   ],
+   "uv": [
+    0.0,
+    0.0625,
+    1.0,
+    0.941406
+   ],
+   "aspect_h_over_w": 0.219727
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 256,
+   "bytes": 298221,
+   "sha256": "8011f8de0436e4321611b3e060dfb9c40f4cf5acbec1d76e92b236cda9b0643b",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    15,
+    1024,
+    225
+   ],
+   "uv": [
+    0.0,
+    0.0625,
+    1.0,
+    0.941406
+   ],
+   "aspect_h_over_w": 0.219727
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 128,
+   "bytes": 44150,
+   "sha256": "71a733103ec98b5738e08b39fe30558c3dfb90905ab26e52c0946e7cee9bbda3",
+   "gpu_bytes_rgba8_mips": 349532,
+   "content_px": [
+    0,
+    7,
+    512,
+    113
+   ],
+   "uv": [
+    0.0,
+    0.0625,
+    1.0,
+    0.945312
+   ],
+   "aspect_h_over_w": 0.220703
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  659,
+  145
+ ]
+}

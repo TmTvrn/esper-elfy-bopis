@@ -1,0 +1,43 @@
+{
+ "job_id": "retail/licoria-kiosk",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/licoria-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/licoria-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "acb46ca673425f03bcf47ca21b48e258736600cc230948f2bb5c42abde3d3be5",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/type-outlined.svg",
+ "output_size": [
+  639.01,
+  154.57
+ ],
+ "output_units": "SVG px",
+ "alpha": true,
+ "method": "tools/lettering.py build (outlined) from type.spec.json",
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 400,
+   "italic": false,
+   "file": "Caladea-Regular.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "LICORIA"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/type.spec.json",
+ "type_note": "Fine Roman set in Caladea; the coiled L terminal of the master is not reproduced.",
+ "placement": {
+  "board": "treats",
+  "note": null,
+  "title": "Licoria",
+  "form": "stand-up zip pouch (front face + pouch flat)"
+ },
+ "status": "ready",
+ "worker": "N7-A",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+}

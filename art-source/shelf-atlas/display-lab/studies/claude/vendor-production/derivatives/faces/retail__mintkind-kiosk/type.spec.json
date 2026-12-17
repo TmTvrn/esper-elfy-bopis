@@ -1,0 +1,20 @@
+{
+ "font": "Inter Display",
+ "weight": 800,
+ "fill": "#ffffff",
+ "round": 6,
+ "badge": {
+  "shape": "pill",
+  "fill": "#127a78"
+ },
+ "padding": 28,
+ "lines": [
+  {
+   "text": "Mintkind",
+   "case": "as-is",
+   "size": 120,
+   "tracking": 0.0
+  }
+ ],
+ "name": "type"
+}
