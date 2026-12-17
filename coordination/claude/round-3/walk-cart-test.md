@@ -176,3 +176,12 @@ route-sweep gains a **B1r** route.
 **Baselines:** `baseline-d9d0ba8.json`, `baseline-45480f9.json` and `baseline-eba82d8.json`, all regenerated with the same set of rows (about 45–50 s each). Comparing d9d0ba8 with 45480f9:
 - **FIXED:** B1 (shopper, cart and walk), B1r walk, lane 01 reverse after 60 s, and the 01 landing passing gap (0.12 → 0.46).
 - **Changed:** A2 and C cart 0.14 → 0.20 (Alpine move); window-only figures 27 → 29.
+
+**Info rows (open-bugs.md triage).** Rows matching `INFO` in recheck.mjs are reported as `info`, or `INFO` when their raw check fails. They never fail and never count as regressions; a metric change still prints as `changed`. Each one is either by design (head-on lane stops, reverse lane 01 entry, the Luna cart's pusher standing beside it in the lift) or a review list (window-only figures).
+
+Baselines regenerated in this format:
+- `baseline-d9d0ba8.json`: 2 failing.
+- `baseline-dd5a7ae.json`: 2 failing.
+- `baseline-b7b2f31.json`: 1 failing.
+
+`baseline-eba82d8.json` and `baseline-45480f9.json` are **regenerated-format-pending**: those builds are no longer checked out. Comparing against them reports their former failures as FIXED.

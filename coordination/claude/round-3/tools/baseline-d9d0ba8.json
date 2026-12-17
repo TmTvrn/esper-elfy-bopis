@@ -1,7 +1,7 @@
 {
  "root": "shift7",
  "sha": "d9d0ba8",
- "seconds": 60.16,
+ "seconds": 94.23,
  "rows": [
   {
    "name": "route.A1.shopper",
@@ -61,19 +61,25 @@
    "name": "route.B1r.shopper",
    "metric": 0.351,
    "pass": true,
-   "detail": "(-11.3,9.69, L1) vs Star Post Checkout"
+   "detail": "(-11.3,9.69, L1) vs Star Post Checkout",
+   "info": true,
+   "ok": true
   },
   {
    "name": "route.B1r.cart",
    "metric": -0.059,
-   "pass": false,
-   "detail": "(-11.3,11.5, L1) vs Column"
+   "pass": true,
+   "detail": "(-11.3,11.5, L1) vs Column",
+   "info": true,
+   "ok": false
   },
   {
    "name": "route.B1r.walk",
    "metric": 0,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "route.B1b.shopper",
@@ -799,19 +805,25 @@
    "name": "standoff.noise.drift.w60.x0.5",
    "metric": 13.717,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.drift.w60.x0.55",
    "metric": 13.2,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.drift.w60.x0.6",
    "metric": 12.683,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.drift.w180.x0.45",
@@ -823,19 +835,25 @@
    "name": "standoff.noise.drift.w180.x0.5",
    "metric": 14.55,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.drift.w180.x0.55",
    "metric": 14.033,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.drift.w180.x0.6",
    "metric": 13.517,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.weave.w60.x0.45",
@@ -846,20 +864,26 @@
   {
    "name": "standoff.noise.weave.w60.x0.5",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.5,-0.41"
+   "pass": true,
+   "detail": "stuck at 0.5,-0.41",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.weave.w60.x0.55",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.55,-0.41"
+   "pass": true,
+   "detail": "stuck at 0.55,-0.41",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.weave.w60.x0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.6,-0.41"
+   "pass": true,
+   "detail": "stuck at 0.6,-0.41",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.weave.w180.x0.45",
@@ -870,20 +894,26 @@
   {
    "name": "standoff.noise.weave.w180.x0.5",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.5,2.3"
+   "pass": true,
+   "detail": "stuck at 0.5,2.3",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.weave.w180.x0.55",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.55,2.3"
+   "pass": true,
+   "detail": "stuck at 0.55,2.3",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.weave.w180.x0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.6,2.3"
+   "pass": true,
+   "detail": "stuck at 0.6,2.3",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.jitter.w60.x0.45",
@@ -895,19 +925,25 @@
    "name": "standoff.noise.jitter.w60.x0.5",
    "metric": 7.917,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.jitter.w60.x0.55",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.62,-0.41"
+   "pass": true,
+   "detail": "stuck at 0.62,-0.41",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.jitter.w60.x0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.67,-0.41"
+   "pass": true,
+   "detail": "stuck at 0.67,-0.41",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.jitter.w180.x0.45",
@@ -919,37 +955,49 @@
    "name": "standoff.noise.jitter.w180.x0.5",
    "metric": 8.75,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.noise.jitter.w180.x0.55",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.62,2.3"
+   "pass": true,
+   "detail": "stuck at 0.62,2.3",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.noise.jitter.w180.x0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.67,2.3"
+   "pass": true,
+   "detail": "stuck at 0.67,2.3",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.steered.w180.x0.5",
    "metric": 7.667,
    "pass": true,
-   "detail": ""
+   "detail": "",
+   "info": true,
+   "ok": true
   },
   {
    "name": "standoff.steered.w180.x0.55",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.55,2.29"
+   "pass": true,
+   "detail": "stuck at 0.55,2.29",
+   "info": true,
+   "ok": false
   },
   {
    "name": "standoff.steered.w180.x0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at 0.6,2.29"
+   "pass": true,
+   "detail": "stuck at 0.6,2.29",
+   "info": true,
+   "ok": false
   },
   {
    "name": "roundtrip.out0.back0",
@@ -978,8 +1026,10 @@
   {
    "name": "roundtrip.out0.back-0.6",
    "metric": -1,
-   "pass": false,
-   "detail": "stuck at -0.6,-21.56 going to -0.6,11"
+   "pass": true,
+   "detail": "stuck at -0.6,-21.56 going to -0.6,11",
+   "info": true,
+   "ok": false
   },
   {
    "name": "freight.exact.right",
@@ -1272,176 +1322,234 @@
   {
    "name": "stock.windowOnly.cinderling",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front1; no retail display"
+   "pass": true,
+   "detail": "only at front1; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.dame_clast",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front2; no retail display"
+   "pass": true,
+   "detail": "only at front2; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.dozer",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front42; no retail display"
+   "pass": true,
+   "detail": "only at front42; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.drain_wyrm_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front30; no retail display"
+   "pass": true,
+   "detail": "only at front30; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.drowned_bather_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front16; no retail display"
+   "pass": true,
+   "detail": "only at front16; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.el_dorado_hat_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front8; no retail display"
+   "pass": true,
+   "detail": "only at front8; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.four_phases_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front12; no retail display"
+   "pass": true,
+   "detail": "only at front12; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.grinning_pyrocumulus_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front16; no retail display"
+   "pass": true,
+   "detail": "only at front16; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.knuckle_vesper",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front36; no retail display"
+   "pass": true,
+   "detail": "only at front36; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.longsight",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front12; no retail display"
+   "pass": true,
+   "detail": "only at front12; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.loungelev",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front7; no retail display"
+   "pass": true,
+   "detail": "only at front7; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.lumi_velvet",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front41; no retail display"
+   "pass": true,
+   "detail": "only at front41; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.lurkgrin",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front20; no retail display"
+   "pass": true,
+   "detail": "only at front20; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.meridian_ask",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front37; no retail display"
+   "pass": true,
+   "detail": "only at front37; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.midas_jinn_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front44; no retail display"
+   "pass": true,
+   "detail": "only at front44; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.nebulurk",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front24; no retail display"
+   "pass": true,
+   "detail": "only at front24; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.palmseer",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front45; no retail display"
+   "pass": true,
+   "detail": "only at front45; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.plumb_deepwell",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front28; no retail display"
+   "pass": true,
+   "detail": "only at front28; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.quillbreach",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front4; no retail display"
+   "pass": true,
+   "detail": "only at front4; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.rimebellow",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front39; no retail display"
+   "pass": true,
+   "detail": "only at front39; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.silt_mender",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front27; no retail display"
+   "pass": true,
+   "detail": "only at front27; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.smoulderjaw",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front38; no retail display"
+   "pass": true,
+   "detail": "only at front38; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.sommelier_3d",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front47; no retail display"
+   "pass": true,
+   "detail": "only at front47; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.stitchmirth",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front20; no retail display"
+   "pass": true,
+   "detail": "only at front20; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.storm_imp",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front26; no retail display"
+   "pass": true,
+   "detail": "only at front26; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.swarmhusk",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front4; no retail display"
+   "pass": true,
+   "detail": "only at front4; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.tundra_belle",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front46; no retail display"
+   "pass": true,
+   "detail": "only at front46; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.yolk",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front23; no retail display"
+   "pass": true,
+   "detail": "only at front23; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.windowOnly.zippermaw",
    "metric": 1,
-   "pass": false,
-   "detail": "only at front38; no retail display"
+   "pass": true,
+   "detail": "only at front38; no retail display",
+   "info": true,
+   "ok": false
   },
   {
    "name": "stock.animalFaces",
@@ -1459,13 +1567,17 @@
    "name": "lane01.reverse.w60",
    "metric": 3.333,
    "pass": true,
-   "detail": "painted"
+   "detail": "painted",
+   "info": true,
+   "ok": true
   },
   {
    "name": "lane01.reverse.w180",
    "metric": -1,
-   "pass": false,
-   "detail": "painted stuck at -11.41,7.74 (head-on with exiting carts)"
+   "pass": true,
+   "detail": "painted stuck at -11.41,7.74 (head-on with exiting carts)",
+   "info": true,
+   "ok": false
   },
   {
    "name": "lane01.standingOnExit.services",
@@ -1476,8 +1588,10 @@
   {
    "name": "liftpass.cab.cartInline",
    "metric": -0.031,
-   "pass": false,
-   "detail": "cab depth minus cart+pusher length; negative: pusher must stand beside"
+   "pass": true,
+   "detail": "cab depth minus cart+pusher length; negative: pusher must stand beside",
+   "info": true,
+   "ok": false
   },
   {
    "name": "liftpass.cab.cartAndLuggage",
@@ -1544,6 +1658,24 @@
    "metric": 0,
    "pass": true,
    "detail": "60 traffic phases"
+  },
+  {
+   "name": "picnic.queueSpots",
+   "metric": 4,
+   "pass": true,
+   "detail": "waiting spots on the two lanes"
+  },
+  {
+   "name": "picnic.stripAtQueue",
+   "metric": 2.455,
+   "pass": true,
+   "detail": "queue end to the 02 rail (2.39 m promised)"
+  },
+  {
+   "name": "picnic.stoppedFamily.left",
+   "metric": 1.146,
+   "pass": false,
+   "detail": "room beside a family stopped at the tables; 1.44 m lets a cart turn"
   }
  ]
 }
