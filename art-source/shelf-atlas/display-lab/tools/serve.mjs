@@ -1,6 +1,7 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {openModelCache} from '../../../../coordination/vendor/stream/cache.mjs'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved} from '../floor/cabinet-casts.js'
@@ -21,13 +22,25 @@ vendorFiles.add(vendorPrint('goowells-kit'))
 vendorFiles.add(vendorPrint('gunkworks-kit'))
 vendorFiles.add(vendorPrint('monster-maker'))
 vendorFiles.add(vendorPrint('gearbench'))
+vendorFiles.add(vendorPrint('traildeck'))
+vendorFiles.add(vendorPrint('foodline'))
 const jobFace=(key,plate='face')=>vendorFiles.add(lab+
   'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
 for(const key of ['studies__matts-latch-hideout','retail__sector-13-puzzle-vault',
   'studies__fort-collins-turn-gate','toys__renewal-portal'])jobFace(key)
 jobFace('studies__matts-latch-hideout','face-2')
+jobFace('studies__jireh-updraft')
+jobFace('studies__jireh-updraft','face-2')
+jobFace('toys__wingman-pilot-duo')
+for(const id of ['studies__junk-ops-cloud-stack','studies__junk-ops-rock-drop']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
 const toyFace=(toy,plate)=>jobFace('toys__'+toy,plate)
-for(const toy of ['crush-protocol-heart-lock','ghoul-patrol-searchlight']){
+toyFace('nibbin-letter-board','face-2')
+toyFace('fuzzy-theory-plush-and-clip','face-2')
+for(const toy of ['fuzzy-theory-plush-and-clip','baby-muscles-grip-rattle','nibbin-letter-board','oddbean-learning-goods-slider-panel',
+  'crush-protocol-heart-lock','ghoul-patrol-searchlight']){
   toyFace(toy)
   toyFace(toy,'mark')
 }
@@ -103,6 +116,7 @@ async function castingGuide(){
   return Buffer.from(JSON.stringify({summary,ledger,substitutions,roster}))
 }
 
+const serveCachedModel=openModelCache(process.env.BOPIS_MODEL_CACHE)
 const port = +process.argv[2] || 5199
 http.createServer(async (req, res) => {
   function miss() { res.writeHead(404); res.end('not found') }
@@ -165,6 +179,7 @@ http.createServer(async (req, res) => {
   // Cast packs get rebuilt between reviews. Validate the file on refresh
   // and stream large meshes directly, including their exact byte length.
   if (rel.endsWith('.glb')) {
+    if(serveCachedModel(req,res,file))return
     const info=fs.statSync(file)
     const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
     res.setHeader('cache-control','private, no-cache')
