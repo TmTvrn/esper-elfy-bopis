@@ -59,6 +59,9 @@ import { fleeceCumulaCast } from './fleece-cumula-cast.js'
 import { aegisMaruCast } from './aegis-maru-cast.js'
 import { blushCast } from './blush-cast.js'
 import { rimeCast } from './rime-cast.js'
+import { wrackCast } from './wrack-cast.js'
+import { pithCast } from './pith-cast.js'
+import { puffclockCast } from './puffclock-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -322,6 +325,9 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='aegis_maru')return aegisMaruCast()
   if(toy.userData.model==='blush')return blushCast()
   if(toy.userData.model==='rime')return rimeCast()
+  if(toy.userData.model==='wrack')return wrackCast()
+  if(toy.userData.model==='pith')return pithCast()
+  if(toy.userData.model==='puffclock')return puffclockCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

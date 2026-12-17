@@ -190,7 +190,7 @@ function build({box,put,ball,logo,figure,label,art}){
   figure('amber_spile',-2.534,1.898,1.074,1.107,.209)
   figure('mountain_pell',1.769,1.905,.925,1.219,-.146)
   figure('resin',-.847,1.905,1.029,.613,.336)
-  figure('puffclock',2.648,2.267,.994,.828,facing.puffclock)
+  figure('puffclock',2.648,2.2705,.994,.828,facing.puffclock)
   log(2.648,2.075,.882,.448,.351,.432,oak)
   log(2.648,2.254,.882,.491,.033,.46,leaf)
   for(const [i,u] of [-2.955,-1.752,-1.43,-.369,.006,.312,.608,.884,2.613].entries()){

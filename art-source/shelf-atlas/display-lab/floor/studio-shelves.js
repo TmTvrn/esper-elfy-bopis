@@ -162,7 +162,7 @@ export function tinyBatch(kit){
     }else{
       for(const j of [-1,0,1])ball(x+j*.035,1.197+Math.abs(j)*.047,.586,.063,plum)
     }
-    figure(lime?'pith':'must',x,1.408,.361,lime?.855:.818,lime?-.18:-.48)
+    figure(lime?'pith':'must',x,1.408,lime?.4:.361,lime?.855:.818,lime?-.18:-.48)
   }
 }
 
