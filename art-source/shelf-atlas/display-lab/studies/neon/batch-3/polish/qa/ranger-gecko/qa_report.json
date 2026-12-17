@@ -1,0 +1,653 @@
+{
+  "auditor": "Independent QA Auditor \u2014 Moplurk (ranger_gecko) Batch-3 Art-Polish v2",
+  "asset": "ranger_gecko_b3_v2 (Moplurk v2)",
+  "glb_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko/ranger_gecko_b3_v2.glb",
+  "technical_verdict": "PASS",
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "gltf_nodes_0_name_eq_ranger_gecko": true,
+    "extras_model_eq_ranger_gecko": true,
+    "single_material": true,
+    "single_uv_layer": true,
+    "embedded_images_3x1024": true,
+    "raw_normals_clean": true,
+    "welded_topology_clean": true,
+    "shell_contact_single_component_zero_gap": true,
+    "strict_same_shell_self_intersection_zero": true,
+    "exact_uv_clean": true,
+    "scale_and_normalization_clean": true,
+    "metrics_json_reconciled_zero_discrepancies": true
+  },
+  "check_sculpt": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko/ranger_gecko_b3_v2.glb",
+      "  3456 triangles, 5212 positions, 5212 normals, 5212 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.362971] to [0.5, 0.948713, 0.362971], size [1, 0.948713, 0.725943]",
+      "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "raw_glb_audit": {
+    "file_size_bytes": 3196300,
+    "file_size_mib": 3.0482,
+    "nodes_count": 1,
+    "root_node": {
+      "name": "ranger_gecko",
+      "mesh": 0,
+      "extras": {
+        "model": "ranger_gecko",
+        "study": "neon-batch-3-v2"
+      },
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+    },
+    "materials_count": 1,
+    "material_names": [
+      "M_RangerGecko_B3_V2"
+    ],
+    "uv_layers": 1,
+    "triangles": 3456,
+    "raw_gltf_vertices": 5212,
+    "raw_components": 933,
+    "gltf_bbox_min": [
+      -0.5,
+      0.0,
+      -0.362971
+    ],
+    "gltf_bbox_max": [
+      0.5,
+      0.948713,
+      0.362971
+    ],
+    "blender_bbox_min_from_raw": [
+      -0.5,
+      -0.362971,
+      0.0
+    ],
+    "blender_bbox_max_from_raw": [
+      0.5,
+      0.362971,
+      0.948713
+    ],
+    "dimensions_blender_xyz": [
+      1.0,
+      0.725942,
+      0.948713
+    ],
+    "max_extent": 1.0,
+    "raw_normal_audit": {
+      "opposing_mean_vn": 0,
+      "opposing_any_corner": 0,
+      "zero_geo_area_tris": 0,
+      "min_unit_mean_vn_dot_gn": 0.913858,
+      "mean_unit_mean_vn_dot_gn": 0.990837,
+      "min_corner_vn_dot_gn": 0.695248,
+      "non_unit_normals": 0,
+      "nan_normals": 0
+    },
+    "embedded_images": {
+      "count": 3,
+      "images": [
+        {
+          "index": 0,
+          "name": "ranger_gecko_b3_v2_normal",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "byteLength": 1534643,
+          "vram_rgba8_bytes": 4194304,
+          "vram_rgba8_mib": 4.0,
+          "vram_rgba8_mipmaps_bytes": 5592405,
+          "vram_rgba8_mipmaps_mib": 5.3333
+        },
+        {
+          "index": 1,
+          "name": "ranger_gecko_b3_v2_orm",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "byteLength": 542701,
+          "vram_rgba8_bytes": 4194304,
+          "vram_rgba8_mib": 4.0,
+          "vram_rgba8_mipmaps_bytes": 5592405,
+          "vram_rgba8_mipmaps_mib": 5.3333
+        },
+        {
+          "index": 2,
+          "name": "ranger_gecko_b3_v2_albedo",
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "byteLength": 929592,
+          "vram_rgba8_bytes": 4194304,
+          "vram_rgba8_mib": 4.0,
+          "vram_rgba8_mipmaps_bytes": 5592405,
+          "vram_rgba8_mipmaps_mib": 5.3333
+        }
+      ],
+      "total_compressed_bytes": 3006936,
+      "total_compressed_mib": 2.8676,
+      "total_vram_rgba8_bytes": 12582912,
+      "total_vram_rgba8_mib": 12.0,
+      "total_vram_rgba8_mipmaps_bytes": 16777215,
+      "total_vram_rgba8_mipmaps_mib": 16.0
+    },
+    "facing_audit": {
+      "facing_minus_y_blender": true,
+      "y_min_blender": -0.362971,
+      "y_max_blender": 0.362971,
+      "hide_centroid_blender": [
+        -0.0405,
+        0.0513,
+        0.2604
+      ],
+      "eye_iris_centroid_blender": [
+        0.209,
+        -0.1287,
+        0.4998
+      ],
+      "eye_pupil_centroid_blender": [
+        0.2216,
+        -0.163,
+        0.5013
+      ],
+      "jaw_centroid_blender": [
+        0.2067,
+        -0.1423,
+        0.4224
+      ],
+      "mouth_centroid_blender": [
+        0.2224,
+        -0.1736,
+        0.468
+      ],
+      "gaze_unit_blender": [
+        0.3452,
+        -0.9376,
+        0.0418
+      ],
+      "gaze_dot_minus_y": 0.9376
+    }
+  },
+  "blender_import_audit": {
+    "object_name": "ranger_gecko",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "materials": [
+      "M_RangerGecko_B3_V2"
+    ],
+    "uv_layers": 1,
+    "extras_model": "ranger_gecko",
+    "bbox_min_blender_xyz": [
+      -0.5,
+      -0.362971,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.5,
+      0.362971,
+      0.948713
+    ],
+    "dimensions_blender_xyz": [
+      1.0,
+      0.725942,
+      0.948713
+    ]
+  },
+  "welded_topology_audit": {
+    "weld_tolerance": 1e-05,
+    "position_welded_vertices": 1968,
+    "welded_triangles": 3456,
+    "position_welded_shells": 120,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "non_manifold_flag_edges": 0,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "loose_verts": 0,
+    "inverted_shells": 0,
+    "min_shell_signed_volume": 1.128e-06,
+    "shell_contact_components": 1,
+    "max_shell_gap_m": 0.0
+  },
+  "strict_same_shell_self_intersection_audit": {
+    "shells_checked": 120,
+    "total_same_shell_pairs_tested": 95016,
+    "aabb_candidate_pairs": 19956,
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0,
+    "same_shell_coplanar": 0,
+    "same_shell_shared2v_folded": 0,
+    "examples": []
+  },
+  "uv_exact_audit": {
+    "total_uv_triangles": 3456,
+    "nan_uvs": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0,
+    "exact_uv_intersections": 0,
+    "max_overlap_area": 0.0,
+    "total_uv_area": 0.286899,
+    "gltf_uv_bounds_min": [
+      0.0222,
+      0.0222
+    ],
+    "gltf_uv_bounds_max": [
+      0.9778,
+      0.9778
+    ],
+    "blender_uv_bounds_min": [
+      0.0222,
+      0.0222
+    ],
+    "blender_uv_bounds_max": [
+      0.9778,
+      0.9778
+    ],
+    "overlap_examples": []
+  },
+  "original_attic_audit": {
+    "found": true,
+    "original_raw_glb_triangles": 16276,
+    "original_unique_triangles": 8138,
+    "original_duplicate_pct": 50.0,
+    "original_shells": 82,
+    "original_dimensions_xyz": [
+      1.0,
+      0.62258,
+      0.9635
+    ]
+  },
+  "metrics_reconciliation": {
+    "fields_checked": 44,
+    "discrepancy_count": 0,
+    "reconciled": true,
+    "discrepancies": [],
+    "checks": [
+      {
+        "field": "model",
+        "worker": "ranger_gecko",
+        "qa": "ranger_gecko",
+        "match": true
+      },
+      {
+        "field": "gltf_root_node_name",
+        "worker": "ranger_gecko",
+        "qa": "ranger_gecko",
+        "match": true
+      },
+      {
+        "field": "study",
+        "worker": "neon-batch-3-v2",
+        "qa": "neon-batch-3-v2",
+        "match": true
+      },
+      {
+        "field": "material",
+        "worker": "M_RangerGecko_B3_V2",
+        "qa": "M_RangerGecko_B3_V2",
+        "match": true
+      },
+      {
+        "field": "materials",
+        "worker": 1,
+        "qa": 1,
+        "match": true
+      },
+      {
+        "field": "uv_layers",
+        "worker": 1,
+        "qa": 1,
+        "match": true
+      },
+      {
+        "field": "embedded_images",
+        "worker": 3,
+        "qa": 3,
+        "match": true
+      },
+      {
+        "field": "texture_resolution",
+        "worker": [
+          1024,
+          1024
+        ],
+        "qa": [
+          1024,
+          1024
+        ],
+        "match": true
+      },
+      {
+        "field": "triangles",
+        "worker": 3456,
+        "qa": 3456,
+        "match": true
+      },
+      {
+        "field": "raw_gltf_vertices",
+        "worker": 5212,
+        "qa": 5212,
+        "match": true
+      },
+      {
+        "field": "position_welded_vertices",
+        "worker": 1968,
+        "qa": 1968,
+        "match": true
+      },
+      {
+        "field": "raw_components",
+        "worker": 933,
+        "qa": 933,
+        "match": true
+      },
+      {
+        "field": "position_welded_shells",
+        "worker": 120,
+        "qa": 120,
+        "match": true
+      },
+      {
+        "field": "non_manifold_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "boundary_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "wire_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "degenerate_faces",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "loose_verts",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "inverted_shells",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "shell_contact_components",
+        "worker": 1,
+        "qa": 1,
+        "match": true
+      },
+      {
+        "field": "max_shell_gap_m",
+        "worker": 0.0,
+        "qa": 0.0,
+        "diff": 0.0,
+        "tol": 1e-06,
+        "match": true
+      },
+      {
+        "field": "same_shell_non_adj",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "same_shell_shared1v",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "exact_uv_intersections",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "zero_area_uv_tris",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "oob_uvs",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "uv_bounds_min",
+        "worker": [
+          0.0222,
+          0.0222
+        ],
+        "qa": [
+          0.0222,
+          0.0222
+        ],
+        "max_diff": 0.0,
+        "tol": 0.001,
+        "match": true
+      },
+      {
+        "field": "uv_bounds_max",
+        "worker": [
+          0.9778,
+          0.9778
+        ],
+        "qa": [
+          0.9778,
+          0.9778
+        ],
+        "max_diff": 0.0,
+        "tol": 0.001,
+        "match": true
+      },
+      {
+        "field": "opposing_mean_vn",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "opposing_any_corner",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "min_unit_mean_vn_dot_gn",
+        "worker": 0.91386,
+        "qa": 0.913858,
+        "diff": 2e-06,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "min_corner_vn_dot_gn",
+        "worker": 0.69525,
+        "qa": 0.695248,
+        "diff": 2e-06,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "bbox_min_blender_xyz",
+        "worker": [
+          -0.5,
+          -0.36297,
+          0.0
+        ],
+        "qa": [
+          -0.5,
+          -0.362971,
+          0.0
+        ],
+        "max_diff": 1e-06,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "bbox_max_blender_xyz",
+        "worker": [
+          0.5,
+          0.36297,
+          0.94871
+        ],
+        "qa": [
+          0.5,
+          0.362971,
+          0.948713
+        ],
+        "max_diff": 3e-06,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "dimensions_blender_xyz",
+        "worker": [
+          1.0,
+          0.72594,
+          0.94871
+        ],
+        "qa": [
+          1.0,
+          0.725942,
+          0.948713
+        ],
+        "max_diff": 3e-06,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "origin_world",
+        "worker": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qa": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_diff": 0.0,
+        "tol": 1e-06,
+        "match": true
+      },
+      {
+        "field": "check_sculpt_exit_code",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.original_raw_glb_triangles",
+        "worker": 16276,
+        "qa": 16276,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.original_unique_triangles",
+        "worker": 8138,
+        "qa": 8138,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.original_duplicate_pct",
+        "worker": 50.0,
+        "qa": 50.0,
+        "diff": 0.0,
+        "tol": 0.05,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.original_shells",
+        "worker": 82,
+        "qa": 82,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.original_dimensions_xyz",
+        "worker": [
+          1.0,
+          0.62258,
+          0.9635
+        ],
+        "qa": [
+          1.0,
+          0.62258,
+          0.9635
+        ],
+        "max_diff": 0.0,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.triangle_reduction_vs_raw_pct",
+        "worker": 78.77,
+        "qa": 78.77,
+        "diff": 0.0,
+        "tol": 0.05,
+        "match": true
+      },
+      {
+        "field": "comparison_vs_original.triangle_reduction_vs_unique_pct",
+        "worker": 57.53,
+        "qa": 57.53,
+        "diff": 0.0,
+        "tol": 0.05,
+        "match": true
+      }
+    ]
+  },
+  "overall_verdict": "PASS",
+  "visual_audit": {
+    "verdict": "PASS",
+    "comparison_sheet": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/ranger-gecko/ranger_gecko_v2_qa.png",
+    "diagnostic_sheet": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/ranger-gecko/ranger_gecko_v2_diagnostic_views.png",
+    "render_settings": "Cycles CPU, Khronos PBR Neutral, #808080 Neutral Studio, 32 spp + Denoising, Color + Rec.709 Grayscale",
+    "checks": {
+      "matched_portrait_yaw_3q_vs_ref": "PASS \u2014 silhouette, crouched posture, arched spotted tail with chartreuse-lime frond brush, tactical vest/pouches/handle, and patrol cap closely match casting/refs/ranger_gecko.jpg in Color and Rec.709 Grayscale.",
+      "broad_toothy_grin_and_pale_lower_jaw": "PASS \u2014 broad mischievous grin with crisp ivory fangs/teeth over dark mouth cavity and bright pale cream-tan lower jaw reads clearly in close-up and Rec.709 luma (major upgrade over v1).",
+      "small_black_eye_slits": "PASS \u2014 wide yellow-green irises with crisp small vertical-oval glossy black eye slits looking mischievously forward.",
+      "olive_charcoal_brows_no_maroon": "PASS \u2014 v1 red/maroon brow blocks completely eliminated; replaced by heavy dark olive-charcoal hooded brow ridges.",
+      "tucked_cheek_spikes": "PASS \u2014 oversized flaring v1 cheek fins cleanly tucked and swept back along the jawline.",
+      "large_splayed_clawed_fingers_no_toe_pads": "PASS \u2014 hands and feet are boldly enlarged and widely splayed with angular bony 3-fingered digits tapering into sharp bone-ivory claws; ZERO round/bulbous lizard suction toe pads (Claude rule verified in 3/4 and overhead-3/4 views).",
+      "bopis_cart_height_pickup_v1_vs_v2": "PASS \u2014 at exact BOPIS cart height (Z=0.95m, 75 deg vFOV, 2.0m stop, 0.72m scale), v2 exhibits distinctly stronger face/grin/claw readability than v1 in both Color and Rec.709 Grayscale."
+    }
+  }
+}
