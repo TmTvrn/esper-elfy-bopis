@@ -27,3 +27,19 @@ Lustre Wane braces the cratered sphere between its arms. Mendmoss holds a sleepy
 Lode Bristle leans into the swing. Each spine follows the crouch. Potbloom’s toothy grin remains open at the side, with space between its jaw and the rim of the pot.
 
 ![Lode Bristle and Potbloom, from the square source to the back of each new toy](relay-garden.webp)
+
+### Frostbound, Coil City and the pit lane
+
+Thunderbud’s purple core sits behind a ring of cloud, with clear gaps between the curls. Overcharge carries its orange mass low over two dark boots. The ribbed windows and short wheelbase make Busling read as a coach even from the far side of the track.
+
+![Three stages of Thunderbud, Overcharge and Busling](expedition-casts.webp)
+
+### Two different ways to hang a figure
+
+Lady Aloft holds a full skirt off the floor with a raised heel. Stringfellow uses the theater’s existing support. Check the limbs from both sides of the body.
+
+![Lady Aloft and Stringfellow seen from the side and rear as well as the front](marionette-casts.webp)
+
+![The five figures at a simulated aisle distance alongside their full-size views](aisle-size-casts.webp)
+
+[Seven textured casts from Periscout to Orbitot](neon-02/README.md) · [Nine more from Groundkeep to Pluvia Grey](neon-03/README.md) · [Build an offline comparison tray](../turntable/README.md)

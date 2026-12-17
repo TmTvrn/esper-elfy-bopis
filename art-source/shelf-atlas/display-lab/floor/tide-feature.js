@@ -21,7 +21,7 @@ export const tideBank={...rainSite,front:tideFront,reach:2.45,
   slots:tideStock.map(({id,u,w,h,base})=>({id,u,w,h:base+h/2,height:h+.014}))}
 const stop={name:'Splashworks • Blueberry Current',x:x-tideFront-1.65,y:0,z:z+berth,yaw,
   pitch:Math.atan2(raceDemo.h-1.65,1.65)}
-const view={from:[x-3.148,1.113,z-.105],to:[x-1.382,.767,z+berth]}
+const view={from:[x-3.148,1.113,z-.105],to:[x-1.382,.861,z+berth]}
 export default {stop,view,brief:'Choose Explore store. Aim at the little violet sail and press E to squeeze the air bulb. Look left of the pool for the boxed racer. Q visits Star Post.'}
 
 export function tideCase({box,label,put,ball}){
@@ -53,8 +53,16 @@ export function tideCase({box,label,put,ball}){
   box(berth,.238,1.536,.902,.078,.028,ink)
   rim(berth,.289,.902,pink)
   label('SQUEEZE TO SAIL',berth,.237,1.555,0,.824,.07,ink,ice)
-  box(berth,.795,.842,.942,.114,.146,ink)
-  label('BLUEBERRY CURRENT',berth,.794,.918,0,.907,.092,ink,foam)
+  // The raceway above the pool hides a sign on the back wall from
+  // adult eye height. Pin it on the front edge with a pair of flags.
+  box(berth,.941,1.573,1.165,.125,.011,blue)
+  box(berth,.941,1.582,1.147,.111,.009,ink)
+  label('BLUEBERRY CURRENT',berth,.941,1.59,0,.908,.101,ink,foam)
+  for(const side of [-1,1]){
+    for(let j=0;j<2;j++)for(let k=0;k<2;k++){
+      box(berth+side*(.48+.045*j),.918+.046*k,1.59,.044,.045,.006,j===k?pink:ice)
+    }
+  }
   // An orange rail holds the stencil cards above the dry deck.
   const hook=tideStock.at(-1).u
   box(hook,.67,.951,.072,.149,.431,blue)

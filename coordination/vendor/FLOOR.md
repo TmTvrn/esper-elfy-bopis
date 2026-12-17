@@ -31,6 +31,18 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ![The character winking on the overhead sign](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/rainfilm.webp)
 
+## Sail a model, take a set
+
+[Visit the boatyard](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=boatyard). Aim at the violet sail and press **E**. A squeeze sends the little boat across the pool. The next squeeze sends it back. Rings, a tide maze, a boxed racer, targets, a water blaster and splash stencils share the same shelf.
+
+![Blueberry Current and the six water toys](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/boatyard.webp)
+
+[Look up to Pond Pals](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pondpals). Aim at a figure and press **E** to see it in hand. Aiming at the strip below buys a boxed one. The little drops count available sets across all matching trays. Dewdrop Minnow and Drizzle Bead have square Gallery inserts. Drowned Bather has a gold seal in place of a missing portrait.
+
+![Pond Pals with individual prices and stock lights](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pondpals.webp)
+
+**Try a mixed basket.** Take a $23 racer and $5 stencils. Press **Q** to visit the register, then **Q** again for the cookie rack. Take Quantum Cookies, press **N** to reach Cobalt Straw and take a bottle. Use **Q** and **E** to ring up [the $43 ticket](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/boatyard-till.webp).
+
 ## Play at the lock
 
 [Start a race](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) with **E** on the lever. Before the second gate opens, back a boat with its matching button or call a tie with the blue button. Try the return trip from the lower pool. The lock runs in both directions.
@@ -43,9 +55,21 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ![Calyx Orbit jewelry with a loose specimen and open window cartons](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp)
 
+## Read six messages
+
+[Visit the Split Grins wall](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=grins) and try the ticket rails. Find Hushlurk, Mab Milktooth and Tallowgob on the top row. Mirebelly, Madame Devoura and Gorehusk live downstairs. Each $24 claim pairs a boxed copy with a square print. The lit teeth tell you how many tickets remain.
+
+![Six open cabinets and six claim rails](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/grins.webp)
+
+## Pop one well and pour the other
+
+[Visit Sludge Wink](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goowells). Press **E** on the lime well, then the pink one. The twelve $9 take-home kits share three stepped rows to their right. The [offline toy](goowells/README.md) also lets you spin the package and see both tear seals.
+
+![The twin wells next to the sealed kits](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp)
+
 ## A closer look at the toys
 
-- [Nine more casts on 31 stands](sculpt-review/second-tray.md) include Dewdrop Minnow, Kettle Sen and Countess Carbuncle.
+- [The latest hand-shaped casts](sculpt-review/second-tray.md) include Dewdrop Minnow, Kettle Sen and Countess Carbuncle.
 
 - [Cabinet 13, Vitreel and the other Neon editions](sculpt-review/README.md) include the latest pair fitted to the current floor and measured in the carton.
 - [Four mineral creatures and two Gloop Lab figures](sculpt-review/miniatures.md) have new casts with the original poses, stock locations and fallbacks.
@@ -53,7 +77,7 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ## What follows
 
-1. Fit a mixed assortment of water toys in the remaining Splashworks bays. Keep reach and cart sightlines clear.
-2. Advance from printed faces to physical toy packages. Trial the Split Grins, Deep Glow and goo assortments in that order. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
+1. Bring the remaining food and snack packs to shared shelves. Keep aisles open around the demo trays.
+2. Fit the Deep Glow gift boxes and the larger Gunkworks pump kit. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
 3. Continue through the largest remaining toy casts and the busiest islands. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
 4. Walk the busiest path from arrival through the toy biomes, snack counter and checkout. Recheck cart turns and passing space alongside moving customers. Follow a separate shipment from receiving to the shelf.
