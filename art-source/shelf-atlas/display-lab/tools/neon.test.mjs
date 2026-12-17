@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
-import {cabinetCasts,cabinetPair} from '../floor/cabinet-casts.js'
+import {cabinetCasts,cabinetPair,batch2} from '../floor/cabinet-casts.js'
 
 test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
   assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
@@ -14,6 +14,15 @@ test('the corrected pair shares shelf and pickup defaults only with both files i
   for(const [key,pair] of Object.entries(cabinetCasts)){
     assert.equal(cabinetPair(key,true),pair)
     for(const [model,file] of Object.entries(pair))assert.ok(studies.some(([path,id])=>path+'.glb'===file&&model===id))
+  }
+})
+test('the four trial casts require opt-in and preserve the installed cabinet',()=>{
+  assert.deepEqual(Object.keys(batch2).sort(),['bin_brawler','hush_behind','moon_harlequin','sporelight_drifter'])
+  assert.deepEqual(cabinetPair('batch2',true),{...cabinetCasts.neon3,...batch2})
+  assert.deepEqual(cabinetPair('batch2',false),batch2)
+  for(const [model,file] of Object.entries(batch2)){
+    assert.equal(file,'batch-2/'+model.replaceAll('_','-')+'/'+model+'_b2.glb')
+    assert.equal(cabinetPair(null,true)[model],undefined)
   }
 })
 const studies=[

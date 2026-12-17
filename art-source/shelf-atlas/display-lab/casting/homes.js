@@ -1,3 +1,4 @@
+import {batch2} from '../floor/cabinet-casts.js'
 const el=id=>document.getElementById(id)
 const list=el('list'),detail=el('detail'),query=el('query')
 function make(tag,text,style){
@@ -71,7 +72,11 @@ function show(row,changes){
       '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon3'))
     detail.append(compare)
   }
-  if(['magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
+  if(Object.hasOwn(batch2,id)){
+    const study=new URLSearchParams({visit:entry.home.key,toy:id,cast:'batch2'})
+    detail.append(link('Inspect the Neon study','../floor/?'+study))
+  }
+  if(['gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }
