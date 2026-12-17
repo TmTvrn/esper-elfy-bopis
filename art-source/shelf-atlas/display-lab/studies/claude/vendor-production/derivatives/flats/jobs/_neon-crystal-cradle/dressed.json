@@ -1,7 +1,7 @@
 {
  "kind": "dressed structural flat",
  "status": "ready",
- "worker": "F1",
+ "worker": "F4 (re-dress of F1)",
  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_neon-crystal-cradle/dressed.svg",
  "preview": "dressed.png",
  "preview_px_per_mm": 3,
@@ -22,52 +22,58 @@
   ],
   "note": "Neon's ink (01) and tooling (02) layers are copied verbatim; nothing of Neon's was edited."
  },
- "face_job": "toys/ghoul-patrol-searchlight",
- "face_pick": {
-  "rule": "closest face.png aspect to the 116x156 side panel among face-groups 1-2",
-  "aspect_error": {
-   "retail/sector-13-puzzle-vault": 0.6,
-   "studies/fort-collins-turn-gate": 0.264,
-   "studies/jireh-updraft": 0.029,
-   "studies/junk-ops-cloud-stack": 0.326,
-   "studies/junk-ops-rock-drop": 1.085,
-   "studies/matts-latch-hideout": 0.043,
-   "toys/crush-protocol-heart-lock": 0.131,
-   "toys/cryptid-department-evidence": 1.96,
-   "toys/ghoul-patrol-searchlight": 0.046,
-   "toys/hazard-berry-charm-set": 1.405,
-   "toys/parasite-picnic-pack-comparison": 0.051,
-   "toys/renewal-portal": 0.241,
-   "toys/rotten-cherry-arcade-mystery-pack": 0.032,
-   "toys/wingman-pilot-duo": 1.386
-  },
-  "chosen": "toys/ghoul-patrol-searchlight"
- },
- "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
- "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "layer": "layer-bopis-dressing between Neon layer-artwork and layer-tooling",
+ "tool": "scratchpad f4/cradle.py",
+ "reason": "product identity over aspect",
+ "redress_note": "Astra, issue #1 20:26: the Ghoul Patrol pick by panel aspect was unrelated art. The live pack is Calyx Orbit, so the Calyx crystal front stays and the sides carry Calyx ornament. Aspect is only a tie-break inside one product family.",
+ "product": "Calyx Orbit · Crystal Cradle",
+ "face_job": "retail/calyx-orbit-pin",
  "sources": {
-  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png": {
-   "sha256": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93"
-  },
-  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/type.svg": {
-   "sha256": "c9f057b709bc1678650f7b465c7406e3a60d28b6845f217fa9a55ad6c2e0bd3e"
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__calyx-orbit-pin/pin.png": {
+   "sha256": "333a97b598cd86a86aa92b873434617d578576e43b361abfceb836ab9ccce1a2",
+   "master": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.png",
+   "master_sha256": "94e6f09ba68531612aee1afaab8b59db00f859585ee5e129d1ec50d66b49d201",
+   "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
   },
   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
    "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
   }
  },
  "placement_mm": {
-  "left_right": {
-   "panel": "116x156",
-   "face_mm_per_px": 0.0887,
-   "kept_above_plinth_y": 269
-  },
-  "front": "flood on lintel/pillars/plinth; portal 80x94 (10 chamfer) left clear with ~6 mm of Neon copper frame showing; type on lintel (15 mm, below the 6 mm thumb notch) and plinth (9.5 mm)",
-  "rear": "flood with portal, duet hole and cord slot clear; {{BLURB}} on plinth, study mark in mulberry band",
-  "lid": "flood on 20 mm rim only; 76x76 skylight and its frame clear; type on the front rim"
+  "front": "undressed: Neon's original Calyx Orbit front (CALYX ORBIT crown lettering, copper portal frame, CRYSTAL CRADLE) shows through; portal 80x94 clear",
+  "left": "ivory panel 116x134 with copper double frame; Calyx Orbit moonstone pin cutout (pin.png) at 80 mm wide; caption CALYX ORBIT · MOONSTONE",
+  "right": "ivory panel with copper double frame; vector prism diagram: mulberry beam enters a copper-edged prism and fans into a six-band Calyx spectrum (rose copper, peach, ivory, moonstone blue, lilac, mulberry) inside a dashed orbit; caption PRISM · LIGHT-THROUGH",
+  "rear": "Neon rear ink shows (portal, duet tag punch, cord slot clear); a 9.6 mm mulberry band above the plinth carries the unchanged {{BLURB}}; study mark on the plinth",
+  "lid": "undressed: Neon's CALYX ORBIT rim lettering and the 76x76 skylight frame show through"
  },
- "dominant_colour": "#251825",
- "layer": "layer-bopis-dressing between Neon layer-artwork and layer-tooling",
- "tool": "scratchpad f1/j_cradle.py"
+ "palette": {
+  "ivory": "#FFF0D6",
+  "copper": "#994525",
+  "mulberry": "#3B1828",
+  "spectrum": [
+   "#c9846a",
+   "#e7b08f",
+   "#f3e3c7",
+   "#b9c9e8",
+   "#9d8fc4",
+   "#6b3a63"
+  ]
+ },
+ "checks": {
+  "neon_ink_layer_unchanged": true,
+  "neon_tooling_layer_unchanged": true,
+  "blurb_element_unchanged": true
+ },
+ "superseded": {
+  "face_job": "toys/ghoul-patrol-searchlight",
+  "rule": "closest face.png aspect to the 116x156 side panel among face-groups 1-2",
+  "why_dropped": "unrelated product chosen by panel aspect"
+ },
+ "audit_unrelated_art": {
+  "checked": "2026-12-17",
+  "result": "ok after re-dress",
+  "previous": "practice: unrelated art (Ghoul Patrol by aspect)",
+  "list": "derivatives/flats/jobs/_audit-unrelated-art.tsv"
+ }
 }

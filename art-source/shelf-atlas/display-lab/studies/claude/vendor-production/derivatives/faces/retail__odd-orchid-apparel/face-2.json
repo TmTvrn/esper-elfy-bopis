@@ -88,5 +88,7 @@
  "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
  "aspect_basis": "measured edge lengths",
  "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
- "notes": "Rounded photo panel."
+ "notes": "Rounded photo panel.",
+ "runtime": "hold",
+ "runtime_note": "Astra, issue #1 2026-12-17 20:14 UTC: hold the portrait panel out of runtime; keep the master intact."
 }
