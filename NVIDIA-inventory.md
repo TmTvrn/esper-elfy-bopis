@@ -8,7 +8,7 @@ All 102 packaging manifests say **[CC BY 4.0](https://creativecommons.org/licens
 
 - Each package contains a geometry payload. Keep its textures and directory structure. Test one rack for scale, Z-up orientation, pivots, appearance and simplified collision before repeating it.
 - The source drive already lacked some vendor files listed in the original manifests. Text USD layers reference missing OmniPBR and OmniGlass MDL shaders. Check the preview material or rebuild it from the maps. The waste bin also references a missing glossy-metal ORM map. Use a constant roughness there. Preserve the numbered UDIM tiles on the magazines, kiosk, forklift and second basic shelf.
-- This was a file and reference audit. Scene imports and performance remain untested.
+- The [private Wonder Wheel store](art-source/shelf-atlas/display-lab/scenery/operations.md) uses a reduced GLB from 25 packages. Its racks, cartons and carts share geometry. The remaining packages have only had a file and reference audit.
 
 ## Initial shortlist
 
@@ -25,9 +25,9 @@ All 102 packaging manifests say **[CC BY 4.0](https://creativecommons.org/licens
 
 ## Refrigeration for the pickup study
 
-The break-room package `facilitySystem_kitchenette_module_a01` contains a refrigerator. Its `simready_usd/payloads/base.usda` names two doors (lines 177 and 215) and a body (253). Try extracting the fridge alone before converting the entire kitchenette. The door count does not establish a freezer compartment.
+The break-room package `facilitySystem_kitchenette_module_a01` contains a refrigerator. Its `simready_usd/payloads/base.usda` names two doors (lines 177 and 215) and a body (253). We extracted the fridge alone for the crew galley and both order cabinets. The door count does not establish a freezer compartment.
 
-No dedicated freezer or retail cooler surfaced in the local set. Use simple cabinets with legible address plates for the [pickup aisle](art-source/shelf-atlas/display-lab/staging/index.html). Separate customer-facing displays, order holding and staff food. The study uses no imported meshes.
+No dedicated freezer or retail cooler surfaced in the local set. The [pickup room](art-source/shelf-atlas/display-lab/PICKUP.md#pickup-room-study) uses two dressed copies of the fridge, including one standing in for frozen storage. Snack Express uses a custom display cooler and ice-pop chest. The employee fridge stays in the break room.
 
 ## Suggested first playtest
 

@@ -209,6 +209,10 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   for(const [z,text] of [[4.7,'CREW   •   RESTROOMS'],[40.7,'SHIPPING   •   DOCK']]) {
     box(-30,4.1,z,.34,1.8,3.4,ink)
     label(text,-29.8,3.75,z,Math.PI/2,3.35,.64,ink,milk)
+    if(z===4.7) {
+      box(-29.8,3.23,z,.116,.464,3.4,gold)
+      label('‹   PICKUP ROOM',-29.73,3.23,z,Math.PI/2,3.3,.412,gold,ink)
+    }
     for(const k of [-1,1]) box(-29.82,1.7,z+1.72*k,.09,3.4,.08,gold)
   }
   scene.background = new T.Color('#211c47')

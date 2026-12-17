@@ -1,6 +1,7 @@
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
 import { addRotors } from './rotors.js'
+import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
 import { tour as showcases, walks, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
@@ -33,6 +34,7 @@ const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
 const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
 const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
+const visitRoom=['holding','snacks'].includes(query.get('visit')) ? query.get('visit') : null
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
@@ -65,6 +67,12 @@ if(destination){
   hero.src=new URL('../../media/scenes/'+String(destination.ref).padStart(3,'0')+'.jpg',import.meta.url)
   hero.alt=destination.name+' inspiration'
 }
+if(visitRoom) {
+  byId('start').classList.add('visitor')
+  document.querySelector('.hero b').textContent='✦   STORE TOUR'
+  byId('headline').textContent=visitRoom==='holding'?'Pickup room':'Snack Express'
+  byId('brief').textContent='Choose Explore store to start here. Press U for the pickup room or X for Snack Express.'
+}
 const trial=document.createElement('button')
 trial.id='pickup-start'
 trial.dataset.mode='pickup'
@@ -85,6 +93,11 @@ function menuView(scene, renderer) {
   cover.fov=61
   cover.position.set(0,1.98,5.6)
   cover.lookAt(0,5.88,20)
+  if(visitRoom){
+    const {from,to}=views[visitRoom]
+    cover.position.set(...from)
+    cover.lookAt(...to)
+  }
   function paint() {
     if (menu.hidden || innerWidth<800 || innerHeight<560) return
     cover.setViewOffset(innerWidth,innerHeight,-Math.round(innerWidth*.208),0,innerWidth,innerHeight)
@@ -108,8 +121,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const tiles=miniatures(bays)
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
+  const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
+  operations.then(paint).catch(e=>console.error('Store props',e))
   const distant=lab.distantArt('display-lab/prints/00.webp',tiles).then(paint)
   distant.catch(e=>console.warn('Distant shelves',e))
   lab.setBillboards(!query.has('boxes'))
@@ -143,7 +158,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
@@ -202,7 +217,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const qa=query.get('qa')==='1'
   let pilot
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
-    assets:[distant,figures,cast],pilot}))
+    assets:[distant,figures,cast,operations],pilot}))
   if (cameras.fixed) return
   addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study})
   const status=document.createElement('div')
@@ -248,7 +263,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
           const aim=study.focus(destination,requestedToy,eyeHeight,displays,lab.sprites.visible)
           if(aim)Object.assign(player,aim)
         }
-      }else landing(0)
+      }else if(visitRoom)jump(places[visitRoom])
+      else landing(0)
     }
     else player.pitch=.15
   })
@@ -318,12 +334,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
         return
       }
-      if(/^(Key[NF]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
+      if(/^(Key[NFUX]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
         ref.hidden=true
         walking=false
         display=-1
       }
       if(e.code==='Tab')ref.hidden=true
+      if(e.code==='KeyU') return jump(places.holding)
+      if(e.code==='KeyX') return jump(places.snacks)
       if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
       if(/^Digit[4-7]$/.test(e.code)) return jump([places.show,places.lot,places.crew,places.dock][Number(e.code.at(-1))-4])
       if(e.code==='KeyF') return boardTrain()
@@ -349,6 +367,11 @@ const views = {
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},
   skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
+  dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
+  coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
+  carryout: {from:[-34.9,1.62,17.12],to:[-30.2,1.54,17.04]},
+  palletJack: {from:[-34.6,1.62,38.9],to:[-31.4,.95,37.5]},
+  staffEntry: {from:[-26.1,1.62,4.7],to:[-30,2.12,4.7]},
   pickup: {from:[-8,1.64,5.6],to:[-7.1,1.68,1]},
   hatchwood: {from:[-1.15,top+1.52,28.75],to:[0,top+1.34,31.55]},
   cart: {from:[0,top+.95,33.75],to:[0,top+1.3,36.5]},
@@ -358,7 +381,7 @@ const views = {
   attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
   toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
 }
-const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck'].map((key,i)=>[key,stops[i]]))
+const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks'].map((key,i)=>[key,stops[i]]))
 for(const stop of showcases)places[stop.key]=stop
 for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
   views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}

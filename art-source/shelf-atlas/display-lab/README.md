@@ -6,6 +6,8 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
+**Explore store** · **U** visits the [pickup room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=holding). **X** visits [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks). On foot, enter the crew door beside Tumble Yard and turn left for holding. The snack train sits at the front windows across from the ramp. Both are scenery. [NVIDIA placeholder credits and rebuild](scenery/operations.md)
+
 **[Pickup room study](staging/index.html)** pairs a read-only employee handheld with the holding aisle. Open the file directly to compare dry, mixed and oversize orders. [Scope and field evidence](PICKUP.md#pickup-room-study)
 
 **[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.

@@ -106,8 +106,9 @@ export function buildFloor() {
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) solid('Staff wall',-30.15,-29.85,a,b)
   solid('Wall',-30.15,-29.85,0,46,4.8,19)
   solid('Wander Stage',stage.x-3.15,stage.x+3.15,stage.z-1.55,stage.z+1.55,0,4.63)
-  const cases=[],art=[],accents=[]
+  const cases=[],art=[],accents=[],props=[]
   buildSite({
+    prop:(id,x,y,z,w,h,d,ry=0)=>props.push({id,x,y,z,w,h,d,ry}),
     logo:(logo,x,y,z,ry,w,h)=>accents.push({logo,x,y,z,ry,w,h}),
     figure:(model,x,y,z,size,ry,stop)=>accents.push({model,x,y,z,size,ry,stop}),
     art:(...item)=>art.push(item),face:(...item)=>cases.push(item),
@@ -164,5 +165,5 @@ export function buildFloor() {
   }
   const dressing=dressFloor(bays,exhibits,solid,cases,art,accents,fitEnd)
   world.departments=bays.length
-  return {world,bays,rails,job,accents,...dressing}
+  return {world,bays,rails,job,accents,props,...dressing}
 }

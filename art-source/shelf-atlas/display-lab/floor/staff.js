@@ -19,7 +19,7 @@ export const staffStops = [
   { name: 'Parcel Express', x:-47.3, z:47.4, yaw:pi+.84, pitch:.09 },
 ]
 
-export function staff({ box, ball, put, solid, label }) {
+export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   const rod = (x,y,z,w,h,c,rx=0,rz=0) => put('rod',x,y,z,w,h,w,c,rx,0,rz)
   const oval = (x,y,z,w,h,d,c) => put('bead',x,y,z,w,h,d,c)
   const block = (area,x,z,w,d,h=2) => solid(area,x-w/2,x+w/2,z-d/2,z+d/2,0,h)
@@ -91,24 +91,12 @@ export function staff({ box, ball, put, solid, label }) {
   }
   for (const z of [4.7,40.7]) for (let x=-49;x<-30;x+=1.1) rod(x,.026,z,.12,.012,mint)
 
-  // A reusable shipping carton, taped across the top and front.
-  function parcel(x,y,z,w,h,d,color=wood) {
-    box(x,y+h/2,z,w,h,d,color)
-    box(x,y+h/2,z,w+.012,h+.012,d*.15,gold)
-    box(x,y+h*.5,z,d*.14,h+.016,d+.014,skin)
-  }
-
   function seat(x,z,c) {
     block('Stool',x,z,.56,.56,.59)
     rod(x,.05,z,.54,.08,ink)
     rod(x,.26,z,.14,.37,gold)
     rod(x,.48,z,.62,.12,c)
     oval(x,.54,z,.62,.16,.62,c)
-  }
-  function mug(x,y,z,c) {
-    rod(x,y+.1,z,.18,.2,c)
-    rod(x,y+.2,z,.135,.01,dark)
-    oval(x+.105,y+.11,z,.105,.115,.058,c)
   }
   function plant(x,z) {
     block('Punchleaf',x,z,.77,.77,1.18)
@@ -146,8 +134,11 @@ export function staff({ box, ball, put, solid, label }) {
     rod(s,1.93,.177,1.12,.09,gold,side)
     rod(s,1.93,.23,.97,.073,ice,side)
     box(s,1.94,.273,.12,.72,.022,paper,0,0,-.64)
-    box(x,1.16,.28,.44,.46,.29,dark)
-    box(x,1.02,.45,.29,.105,.084,mint)
+    prop('dispenser',s+i*.54,1.02,.405,.15,.29,.15,-i*.22)
+    box(x,1.325,.132,.58,.66,.022,c)
+    prop('dryer',x,1.065,.286,.456,.52,.286)
+    block('Washroom bin',x,.42,.422,.434,.54)
+    prop('bin',x,.02,.42,.422,.52,.434)
     box(x,2.78,.24,3.5,.18,.25,ink)
     put('bulb',x,2.69,.25,3.31,.14,.22,paper)
   }
@@ -185,42 +176,54 @@ export function staff({ box, ball, put, solid, label }) {
     rod(x,.47,z,.19,.9,red)
     rod(x,.91,z,1.54,.13,teal)
     rod(x,.988,z,1.54,.037,paper)
-    mug(x-.28,1.01,z+.2,red)
-    rod(x+.15,1.03,z-.15,.48,.044,ice)
-    for(const k of [-1,0,1]) oval(x+.15+k*.12,1.11,z-.15,.16,.17,.21,k?gold:peach)
+    if (z<10) {
+      prop('mug',x-.25,1.0065,z+.21,.245,.196,.181,side+.6)
+      rod(x+.15,1.03,z-.15,.48,.044,ice)
+      for(const k of [-1,0,1]) oval(x+.15+k*.12,1.11,z-.15,.16,.17,.21,k?gold:peach)
+    } else {
+      prop('chips',x-.23,1.0065,z-.14,.354,.429,.19,pi-.49)
+      prop('can',x+.21,1.0065,z+.16,.154,.269,.154,pi-.25)
+    }
     seat(x+1.15,z,teal)
   }
-  // Small fridge, countertop, coffee pot, clock and vending machine.
+  // Leave a floor-to-ceiling recess for the fridge beside the five cabinets.
   block('Galley',-44.16,14.67,6.9,1.14,2.6)
-  box(-44.16,.51,14.65,6.9,1.02,1,teal)
-  box(-44.16,1.04,14.64,6.96,.12,1.14,paper)
+  box(-44.925,.51,14.65,5.34,1.02,1,teal)
+  box(-44.925,1.04,14.67,5.37,.12,1.14,paper)
   for(let i=0;i<5;i++) {
-    const x=-46.96+1.12*i
-    box(x,2.24,14.97,1.085,.95,.67,red)
+    const x=-47.045+1.06*i
+    box(x,2.24,14.97,1.035,.95,.67,red)
     box(x,1.92,14.62,.39,.072,.054,gold)
-    box(x,.57,14.124,1.05,.78,.054,blue)
+    box(x,.57,14.124,1,.78,.054,blue)
+    box(x,.84,14.079,.32,.065,.045,gold)
   }
-  box(-41.52,1.35,14.58,1.45,2.7,1.23,ink)
-  for (const [y,h] of [[.97,1.8],[2.27,.69]]) {
-    box(-41.52,y,13.943,1.38,h,.12,mint)
-    box(-42.03,y,13.853,.08,h*.53,.084,ink)
-  }
-  box(-45.8,1.46,14.42,.89,.73,.54,dark)
-  box(-45.8,1.74,14.26,.89,.18,.55,red)
-  for (const x of [-46,-45.55,-44.3]) mug(x,1.11,14.1,paper)
+  box(-44.925,1.421,15.257,5.34,.642,.082,teal)
+  put('bulb',-44.925,1.737,14.725,5.15,.054,.105,paper)
+  prop('fridge',-41.49,.0095,14.67,1.345,2.56,1.075,pi)
+  prop('toaster',-46.85,1.1,14.635,.635,.4,.45,pi+.14)
+  prop('kettle',-44.23,1.1,14.615,.58,.525,.456,pi-.36)
+  box(-45.555,1.124,14.59,.974,.048,.576,red)
+  for(const k of [-1,1]) prop('mug',-45.555+k*.201,1.148,14.58,.245,.196,.181,pi+k*.25)
+  prop('bottle',-42.895,1.1,14.774,.19,.425,.19,pi)
+  plate('COMET   CAFÉ',-44.925,2.327,14.613,pi,2.69,.43,red)
   rod(-44.7,3.45,15.2,.95,.14,ink,side)
   rod(-44.7,3.45,15.1,.82,.08,paper,side)
   box(-44.66,3.56,15.037,.04,.29,.04,ink,0,0,-.43)
   box(-44.82,3.45,15.03,.26,.045,.047,red)
   block('Vend',-40.78,12.86,1.22,2.01,2.8)
-  box(-40.72,1.4,12.86,1.17,2.8,2,red)
-  box(-41.33,1.56,12.86,.09,1.49,1.76,night)
-  plate('FIZZ',-41.37,2.54,12.86,-side,1.76,.4,red)
+  box(-40.625,1.4,12.86,.908,2.8,2,red)
+  box(-41.096,1.56,12.86,.048,1.49,1.76,night)
+  for(const k of [-1,1]) box(-41.225,1.4,12.86+k*.94,.302,2.8,.12,red)
+  box(-41.225,2.54,12.86,.302,.52,1.825,red)
+  plate('FIZZ',-41.389,2.54,12.86,-side,1.76,.4,red)
+  box(-41.225,.44,12.86,.302,.88,1.825,red)
+  box(-41.374,.48,12.86,.028,.26,1.32,ink)
   for(let i=0;i<3;i++) {
-    box(-41.43,.93+i*.46,12.86,.22,.045,1.69,gold)
-    for(let j=0;j<5;j++) rod(-41.44,1.14+i*.46,12.24+j*.31,.225,.32,[mint,peach,gold][(i+j)%3])
+    const y=.93+i*.46
+    box(-41.255,y,12.86,.27,.045,1.73,gold)
+    const [id,w,h,d]=[['can',.154,.269,.154],['bottle',.166,.372,.166],['chips',.283,.347,.152]][i]
+    for(let j=-2;j<=2;j++) if (j!==i-1) prop(id,-41.25,y+.0225,12.86+j*.32,w,h,d,-side)
   }
-  box(-41.335,.48,12.86,.1,.26,1.32,ink)
   plant(-40.93,7.54)
 
   // The dispatcher's desk overlooks a board of deliveries in progress.
@@ -232,9 +235,12 @@ export function staff({ box, ball, put, solid, label }) {
     box(-45.35,1.77,z,.15,.85,1.19,dark)
     box(-45.43,1.77,z,.04,.74,1.08,ice)
     box(-45.24,1.75,z,.085,.15,.24,teal)
-    box(-45.98,1.1,z,.43,.065,.95,ink)
   }
-  mug(-45.52,1.074,18,red)
+  prop('keyboard',-45.99,1.065,19.8,.827,.065,.293,-side)
+  prop('mouse',-46.028,1.065,20.511,.109,.068,.186,-side-.135)
+  prop('printer',-45.58,1.065,21.545,.847,.56,.714,-side)
+  prop('paper',-45.42,1.065,18.12,.502,.142,.373,side+.086)
+  prop('mug',-46.03,1.065,18.832,.245,.196,.181,-side-.52)
   seat(-47.22,19.86,violet)
   box(-47.55,1.03,19.86,.17,.85,.79,violet)
   box(-49.82,2.22,19.8,.18,2.54,4.99,ink)
@@ -252,44 +258,15 @@ export function staff({ box, ball, put, solid, label }) {
     box(x,y,22.32,.39,.13,.05,gold)
   }
   plant(-48.77,16.44)
-  // Order runners collect blue totes on one side, then pack on the other.
-  for (const z of [7.88,10.17,12.46]) {
-    block('Pick cart',-31.5,z,1.35,1.92,1.5)
-    for (const x of [-32.04,-30.96]) for (const off of [-.72,.72]) {
-      rod(x,.18,z+off,.33,.18,ink,0,side)
-      rod(x,.86,z+off,.082,1.27,teal)
+
+  // Keep the color of each load visible from both aisles. The tag sits
+  // on the side of the carton, below the shipping tape.
+  function parcel(x,y,z,w,h,d,color) {
+    prop('box',x,y,z,w,h,d)
+    for (const k of [-1,1]) {
+      box(x+k*(w/2+.007),y+h*.62,z+d*.195,.014,.235,.33,color)
+      box(x+k*(w/2+.018),y+h*.62,z+d*.195,.008,.098,.218,paper)
     }
-    for (const y of [.4,1.13]) {
-      box(-31.5,y,z,1.27,.12,1.69,gold)
-      for (const i of [-1,1]) {
-        box(-31.5,y+.25,z+i*.39,1.11,.4,.72,blue)
-        box(-31.5,y+.45,z+i*.39,1.15,.075,.76,teal)
-        box(-32.07,y+.26,z+i*.39,.032,.16,.33,paper)
-      }
-    }
-    rod(-31.5,1.58,z+.78,.117,1.18,red,0,side)
-  }
-  plate('PICK   /   01',-30.15,2.81,10.17,-side,4,.62,teal)
-  block('Pack bench',-37.82,16.1,1.74,8,1.74)
-  box(-37.84,.49,16.1,1.47,.98,7.8,red)
-  box(-37.84,1.01,16.1,1.73,.15,8,ink)
-  for(let i=0;i<22;i++) rod(-37.8,1.12,12.39+i*.24,.17,1.62,ice,0,side)
-  for(let i=0;i<4;i++) parcel(-37.82,1.22,12.87+i*1.33,1.08,.57+.16*(i%2),.79,[teal,wood,violet,red][i])
-  box(-37.84,1.13,18.9,1.59,.12,1.92,skin)
-  rod(-37.84,1.26,18.9,.98,.17,blue)
-  box(-38.35,1.63,18.9,.12,1.03,.15,dark)
-  box(-38.25,2,18.9,.16,.49,.89,ink)
-  plate('2.40',-38.144,2,18.9,side,.72,.32,ink,mint)
-  for (const z of [14,18.2]) rod(-38.61,2.11,z,.09,2.13,dark)
-  plate('PACK   /   02',-38.55,3,16.1,side,4.48,.64,red)
-  // A reserve of color-coded paper rolls and a ribbon cutter on the wall.
-  block('Paper',-30.96,18.3,1.7,5.85,2.76)
-  box(-30.81,.5,18.3,1.36,1,5.81,teal)
-  box(-30.91,1.03,18.3,1.59,.11,5.81,skin)
-  for (let i=0;i<7;i++) {
-    const z=16.12+i*.72
-    rod(-30.86,1.85,z,.56,1.5,[gold,peach,mint,blue,violet][i%5])
-    rod(-30.86,2.61,z,.18,.022,ink)
   }
 
   // Three freestanding pallet rows with side aisles and both ends open.
@@ -303,10 +280,10 @@ export function staff({ box, ball, put, solid, label }) {
     for (const y of [.2,1.57,2.94,4.31]) box(x,y,31.75,1.9,.19,11.62,gold)
     for (let i=0;i<4;i++) for (let j=0;j<3;j++) {
       if ((r*7+i*3+j)%11===0) continue
-      const z=27.46+2.86*i, y=.32+1.37*j
-      box(x,y+.07,z,1.68,.14,2.48,wood)
+      const z=27.46+2.86*i, y=.295+1.37*j
+      prop('pallet',x,y,z,1.68,.15,2.48)
       for(const k of [-1,1]) {
-        parcel(x,y+.15,z+k*.57,1.51,.78+.17*((i+j+r)%2),1.07,[wood,skin,c][(i+j+r)%3])
+        parcel(x,y+.15,z+k*.57,1.51,.78+.17*((i+j+r)%2),1.07,[violet,teal,c][(i+j+r)%3])
       }
     }
     for(const k of [-1,1]) plate('RACK  ' + 'ABC'[r],x,3.95,31.75+k*5.89,k>0?0:pi,1.96,.65,c)
@@ -315,11 +292,21 @@ export function staff({ box, ball, put, solid, label }) {
   block('Receiving station',-31.36,31.5,2.22,8.66,2.46)
   box(-31.21,.59,31.5,1.98,1.18,8.6,blue)
   box(-31.32,1.18,31.5,2.18,.15,8.64,gold)
-  for (const k of [-1,1]) for(const j of [-1,1]) parcel(-31.32,1.27,31.5+2.64*k+.64*j,1.34,.94,1.17,k>0?teal:wood)
+  for (const k of [-1,1]) for(const j of [-1,1]) parcel(-31.32,1.255,31.5+2.64*k+.64*j,1.34,.94,1.17,k>0?teal:red)
   box(-31.23,1.64,31.5,.16,.86,.26,ink)
   box(-31.23,2.06,31.5,.16,.78,1.52,ink)
   for (let i=0;i<4;i++) box(-31.33,1.85+i*.14,31.5,.046,.055,1.23-.16*(i%3),i===2?peach:mint)
+  prop('scanner',-31.902,1.255,30.563,.349,.438,.353,-side+.22)
+  prop('keyboard',-31.99,1.255,31.5,.827,.065,.293,-side)
+  prop('mouse',-32.017,1.255,32.163,.109,.068,.186,-side-.1)
+  prop('paper',-31.427,1.255,32.538,.5,.093,.376,-side+.12)
   plate('RECEIVING',-30.15,3.31,31.5,-side,5.72,.86,blue)
+
+  // Parked beside the bench with the handle towards shipping.
+  block('Pallet jack',-31.4,37.48,1.05,2.265,1.55)
+  prop('jack',-31.4,0,37.48,1.05,1.55,2.265)
+  for (const k of [-1,1]) box(-31.4+k*.715,.009,37.48,.076,.018,2.55,gold)
+  box(-31.4,.009,36.205,1.504,.018,.073,gold)
 
   // Level threshold from warehouse to truck apron, framed by signal lamps.
   for (const [x,c] of [[-46,red],[-36.5,teal]]) {
@@ -338,9 +325,9 @@ export function staff({ box, ball, put, solid, label }) {
   plate('03    /    SHIPPING',-41.25,4.55,45.78,pi,6.42,.64,ink,gold)
   for (const x of [-48.15,-33.11]) {
     block('Outbound pallet',x,44,2.54,2.56,1.6)
-    box(x,.1,44,2.52,.2,2.52,wood)
-    for (const i of [-1,1]) for(const j of [-1,1]) parcel(x+i*.601,.21,44+j*.601,1.11,.74,1.09,j>0?red:skin)
-    parcel(x,.96,44,1.56,.67,1.57,teal)
+    prop('pallet',x,0,44,2.52,.2,2.52)
+    for (const i of [-1,1]) for(const j of [-1,1]) parcel(x+i*.601,.2,44+j*.601,1.11,.74,1.09,j>0?red:blue)
+    parcel(x,.94,44,1.56,.66,1.57,teal)
   }
   // Midnight loading apron. Far buildings are shallow silhouettes on a
   // starry cyclorama rather than a false exit behind the truck.

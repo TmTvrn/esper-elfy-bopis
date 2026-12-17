@@ -1,11 +1,14 @@
 // The same coordinates as the 3D floor, with the front doors at the bottom.
 // A ramp appears on both connected plans. Never join two plans across the page.
 import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
-import { staffStops } from './staff.js'
+import { staffStops as crewStops } from './staff.js'
+import { holdingStop } from './holding.js'
+import { snackStop } from './snacks.js'
 import { arrivalStops } from './arrival.js'
 import { stage } from './site.js'
 import { items, stops as pickupStops } from './pickup-route.js'
 
+const staffStops = [...crewStops,holdingStop]
 const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
 const width = 1344, height = 756, card = 416, unit = 6.14
 const X = x => card / 2 - unit * x
@@ -20,7 +23,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop.'
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Find snacks beside the entrance and the pickup room in the crew wing.'
   canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -203,6 +206,8 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       }
       box(X(2.15),Y(0)-4,4.3*unit,9,2,gold)
       text('ENTRY',X(0),Y(0)+14,11,ink)
+      box(X(snackStop.x)-29,Y(0)+5,58,18,5,ink)
+      text('SNACKS',X(snackStop.x),Y(0)+14,11,gold)
       box(X(stage.x)-23,Y(stage.z)-9,46,18,5,ink)
       text('SHOW',X(stage.x),Y(stage.z),11,gold)
     }
@@ -409,9 +414,9 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       text('02   /   Switch ramps at the rear',667,727,16,paper,'left',650)
       text('03   /   Hatchwood & R1',1056,727,16,paper,'left',650)
     } else {
-      const shortcuts = [['4','Wander Stage'],['5','Lot'],['6','Crew'],['7','Dock'],['N','Next highlight']]
+      const shortcuts = [['4','Wander Stage'],['5','Lot'],['6','Crew'],['7','Dock'],['U','Pickup room'],['X','Snacks'],['N','Next highlight']]
       for (const [k,[key,name]] of shortcuts.entries()) {
-        const x = [292,542,684,832,989][k]
+        const x = [268,465,574,692,805,989,1122][k]
         box(x,714,26,26,6,gold)
         text(key,x+13,727,15,ink)
         text(name,x+37,727,16,paper,'left')
