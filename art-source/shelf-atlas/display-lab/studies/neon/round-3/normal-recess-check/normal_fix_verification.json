@@ -1,0 +1,205 @@
+{
+  "sharp_edge_rule": "e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(60.0))",
+  "mab_milktooth_r2_normals_fixed": {
+    "sharp_angle_threshold_deg": 60.0,
+    "sharp_edges_marked": 1738,
+    "before_r2": {
+      "triangles": 4204,
+      "raw_gltf_vertices": 4061,
+      "opposing_mean_vn_faces": 8,
+      "any_single_vn_opposing_faces": 43,
+      "min_dot_unit_mean_vn_gn": -0.675588,
+      "min_corner_vn_dot_gn": -0.72525,
+      "mean_dot_unit_mean_vn_gn": 0.931884,
+      "gltf_node_extras": [
+        {
+          "model": "mab_milktooth",
+          "study": "neon-round-2"
+        }
+      ],
+      "embedded_images": 3,
+      "materials": [
+        "M_MabMilktooth_R2"
+      ],
+      "bbox_min_gltf": [
+        -0.408947,
+        0.0,
+        -0.153073
+      ],
+      "bbox_max_gltf": [
+        0.408947,
+        1.0,
+        0.153073
+      ],
+      "uv_min": [
+        0.008,
+        0.008
+      ],
+      "uv_max": [
+        0.992,
+        0.992
+      ]
+    },
+    "after_fixed": {
+      "triangles": 4204,
+      "raw_gltf_vertices": 5099,
+      "opposing_mean_vn_faces": 0,
+      "any_single_vn_opposing_faces": 0,
+      "min_dot_unit_mean_vn_gn": 0.824037,
+      "min_corner_vn_dot_gn": 0.429571,
+      "mean_dot_unit_mean_vn_gn": 0.985754,
+      "gltf_node_extras": [
+        {
+          "model": "mab_milktooth",
+          "study": "neon-round-2"
+        }
+      ],
+      "embedded_images": 3,
+      "materials": [
+        "M_MabMilktooth_R2"
+      ],
+      "bbox_min_gltf": [
+        -0.408947,
+        0.0,
+        -0.153073
+      ],
+      "bbox_max_gltf": [
+        0.408947,
+        1.0,
+        0.153073
+      ],
+      "uv_min": [
+        0.008,
+        0.008
+      ],
+      "uv_max": [
+        0.992,
+        0.992
+      ]
+    },
+    "reimported_topology_uv_audit": {
+      "welded_vertices": 2298,
+      "welded_triangles": 4204,
+      "welded_shells": 103,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "wire_edges": 0,
+      "degenerate_faces": 0,
+      "loose_verts": 0,
+      "inward_shells": 0,
+      "exact_uv_intersections": 0,
+      "zero_area_uv_tris": 0,
+      "oob_uvs": 0
+    },
+    "check_sculpt_mjs": {
+      "exit_code": 0,
+      "stdout": [
+        "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/mab_milktooth_r2_normals_fixed.glb",
+        "  4204 triangles, 5099 positions, 5099 normals, 5099 UV0",
+        "  Mesh-local XYZ [-0.408947, 0, -0.153073] to [0.408947, 1, 0.153073], size [0.817894, 1, 0.306145]",
+        "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+      ]
+    }
+  },
+  "hushlurk_r2_normals_fixed": {
+    "sharp_angle_threshold_deg": 60.0,
+    "sharp_edges_marked": 668,
+    "before_r2": {
+      "triangles": 1362,
+      "raw_gltf_vertices": 2531,
+      "opposing_mean_vn_faces": 4,
+      "any_single_vn_opposing_faces": 10,
+      "min_dot_unit_mean_vn_gn": -0.517639,
+      "min_corner_vn_dot_gn": -0.910592,
+      "mean_dot_unit_mean_vn_gn": 0.95714,
+      "gltf_node_extras": [
+        {
+          "model": "seam_stalker",
+          "study": "neon-round-2"
+        }
+      ],
+      "embedded_images": 3,
+      "materials": [
+        "M_Hushlurk_R2"
+      ],
+      "bbox_min_gltf": [
+        -0.431241,
+        0.0,
+        -0.300882
+      ],
+      "bbox_max_gltf": [
+        0.431241,
+        1.0,
+        0.300882
+      ],
+      "uv_min": [
+        0.02,
+        0.024
+      ],
+      "uv_max": [
+        0.98,
+        0.98
+      ]
+    },
+    "after_fixed": {
+      "triangles": 1362,
+      "raw_gltf_vertices": 2717,
+      "opposing_mean_vn_faces": 0,
+      "any_single_vn_opposing_faces": 0,
+      "min_dot_unit_mean_vn_gn": 0.867631,
+      "min_corner_vn_dot_gn": 0.275108,
+      "mean_dot_unit_mean_vn_gn": 0.990043,
+      "gltf_node_extras": [
+        {
+          "model": "seam_stalker",
+          "study": "neon-round-2"
+        }
+      ],
+      "embedded_images": 3,
+      "materials": [
+        "M_Hushlurk_R2"
+      ],
+      "bbox_min_gltf": [
+        -0.431241,
+        0.0,
+        -0.300882
+      ],
+      "bbox_max_gltf": [
+        0.431241,
+        1.0,
+        0.300882
+      ],
+      "uv_min": [
+        0.02,
+        0.024
+      ],
+      "uv_max": [
+        0.98,
+        0.98
+      ]
+    },
+    "reimported_topology_uv_audit": {
+      "welded_vertices": 751,
+      "welded_triangles": 1362,
+      "welded_shells": 35,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "wire_edges": 0,
+      "degenerate_faces": 0,
+      "loose_verts": 0,
+      "inward_shells": 0,
+      "exact_uv_intersections": 0,
+      "zero_area_uv_tris": 0,
+      "oob_uvs": 0
+    },
+    "check_sculpt_mjs": {
+      "exit_code": 0,
+      "stdout": [
+        "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/hushlurk_r2_normals_fixed.glb",
+        "  1362 triangles, 2717 positions, 2717 normals, 2717 UV0",
+        "  Mesh-local XYZ [-0.431241, 0, -0.300882] to [0.431241, 1, 0.300882], size [0.862481, 1, 0.601764]",
+        "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+      ]
+    }
+  }
+}

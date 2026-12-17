@@ -1,0 +1,443 @@
+{
+  "recess_palette_srgb": {
+    "back_wall": "#0F1D3A",
+    "side_walls": "#162B52",
+    "shelf_deck": "#1D3564"
+  },
+  "view_transform": "Khronos PBR Neutral",
+  "grayscale_formula": "Rec.709 luma: Y_709 = 0.2126*R + 0.7152*G + 0.0722*B; Y_lin computed on sRGB-decoded linear RGB",
+  "columns": {
+    "ambient_gallery17": {
+      "title": "Store Ambient | Gallery 17 Box (R2)",
+      "glb": "hushlurk_r2.glb",
+      "light_mode": "store_ambient",
+      "framing": "gallery17_box",
+      "region_luminance": {
+        "face": {
+          "pixels": 1898,
+          "mean_y709": 0.3864,
+          "median_y709": 0.3961,
+          "p10_y709": 0.2156,
+          "p90_y709": 0.5399,
+          "mean_gray_255": 98.5,
+          "mean_ylin": 0.14374,
+          "median_ylin": 0.13456
+        },
+        "teeth": {
+          "pixels": 53,
+          "mean_y709": 0.4628,
+          "median_y709": 0.473,
+          "p10_y709": 0.2296,
+          "p90_y709": 0.6964,
+          "mean_gray_255": 118.0,
+          "mean_ylin": 0.22317,
+          "median_ylin": 0.1905
+        },
+        "throat": {
+          "pixels": 179,
+          "mean_y709": 0.0362,
+          "median_y709": 0.007,
+          "p10_y709": 0.0,
+          "p90_y709": 0.0963,
+          "mean_gray_255": 9.2,
+          "mean_ylin": 0.00596,
+          "median_ylin": 0.00054
+        },
+        "mantle": {
+          "pixels": 2915,
+          "mean_y709": 0.3292,
+          "median_y709": 0.3461,
+          "p10_y709": 0.083,
+          "p90_y709": 0.5206,
+          "mean_gray_255": 83.9,
+          "mean_ylin": 0.11422,
+          "median_ylin": 0.09921
+        },
+        "claws": {
+          "pixels": 597,
+          "mean_y709": 0.3338,
+          "median_y709": 0.3123,
+          "p10_y709": 0.0998,
+          "p90_y709": 0.6021,
+          "mean_gray_255": 85.1,
+          "mean_ylin": 0.13968,
+          "median_ylin": 0.09389
+        },
+        "recess": {
+          "pixels": 18977,
+          "mean_y709": 0.038,
+          "median_y709": 0.038,
+          "p10_y709": 0.0276,
+          "p90_y709": 0.0486,
+          "mean_gray_255": 9.7,
+          "mean_ylin": 0.00341,
+          "median_ylin": 0.00338
+        },
+        "shelf": {
+          "pixels": 8486,
+          "mean_y709": 0.1604,
+          "median_y709": 0.1811,
+          "p10_y709": 0.0787,
+          "p90_y709": 0.1976,
+          "mean_gray_255": 40.9,
+          "mean_ylin": 0.02917,
+          "median_ylin": 0.03394
+        }
+      },
+      "contrast_ratios": {
+        "L_face_over_L_recess": {
+          "ratio_y709_srgb": 10.17,
+          "ratio_ylin_physical": 42.15,
+          "wcag_contrast": 3.63,
+          "delta_gray_255": 88.8
+        },
+        "L_teeth_over_L_throat": {
+          "ratio_y709_srgb": 12.78,
+          "ratio_ylin_physical": 37.44,
+          "wcag_contrast": 4.88,
+          "delta_gray_255": 108.8
+        },
+        "L_mantle_over_L_recess": {
+          "ratio_y709_srgb": 8.66,
+          "ratio_ylin_physical": 33.5,
+          "wcag_contrast": 3.07,
+          "delta_gray_255": 74.3
+        },
+        "L_claws_over_L_shelf": {
+          "ratio_y709_srgb": 2.08,
+          "ratio_ylin_physical": 4.79,
+          "wcag_contrast": 2.4,
+          "delta_gray_255": 44.2
+        },
+        "L_mantle_shadow_p10_over_L_recess": {
+          "ratio_y709_srgb": 2.18,
+          "delta_gray_255": 11.5
+        }
+      }
+    },
+    "ambient_cart095": {
+      "title": "Store Ambient | 0.95m Cart 75\u00b0 vFOV (R2)",
+      "glb": "hushlurk_r2.glb",
+      "light_mode": "store_ambient",
+      "framing": "cart_095m",
+      "region_luminance": {
+        "face": {
+          "pixels": 348,
+          "mean_y709": 0.3855,
+          "median_y709": 0.394,
+          "p10_y709": 0.2181,
+          "p90_y709": 0.5322,
+          "mean_gray_255": 98.3,
+          "mean_ylin": 0.1421,
+          "median_ylin": 0.13285
+        },
+        "teeth": {
+          "pixels": 11,
+          "mean_y709": 0.475,
+          "median_y709": 0.4583,
+          "p10_y709": 0.3629,
+          "p90_y709": 0.6736,
+          "mean_gray_255": 121.1,
+          "mean_ylin": 0.21174,
+          "median_ylin": 0.17956
+        },
+        "throat": {
+          "pixels": 33,
+          "mean_y709": 0.0718,
+          "median_y709": 0.0536,
+          "p10_y709": 0.0121,
+          "p90_y709": 0.1245,
+          "mean_gray_255": 18.3,
+          "mean_ylin": 0.01182,
+          "median_ylin": 0.00562
+        },
+        "mantle": {
+          "pixels": 568,
+          "mean_y709": 0.342,
+          "median_y709": 0.3531,
+          "p10_y709": 0.1176,
+          "p90_y709": 0.5167,
+          "mean_gray_255": 87.2,
+          "mean_ylin": 0.11855,
+          "median_ylin": 0.10462
+        },
+        "claws": {
+          "pixels": 123,
+          "mean_y709": 0.3401,
+          "median_y709": 0.3406,
+          "p10_y709": 0.1004,
+          "p90_y709": 0.6003,
+          "mean_gray_255": 86.7,
+          "mean_ylin": 0.14296,
+          "median_ylin": 0.10403
+        },
+        "recess": {
+          "pixels": 3481,
+          "mean_y709": 0.0392,
+          "median_y709": 0.0385,
+          "p10_y709": 0.0278,
+          "p90_y709": 0.0486,
+          "mean_gray_255": 10.0,
+          "mean_ylin": 0.00355,
+          "median_ylin": 0.00339
+        },
+        "shelf": {
+          "pixels": 2237,
+          "mean_y709": 0.1654,
+          "median_y709": 0.1842,
+          "p10_y709": 0.0859,
+          "p90_y709": 0.1999,
+          "mean_gray_255": 42.2,
+          "mean_ylin": 0.03057,
+          "median_ylin": 0.03515
+        }
+      },
+      "contrast_ratios": {
+        "L_face_over_L_recess": {
+          "ratio_y709_srgb": 9.83,
+          "ratio_ylin_physical": 40.03,
+          "wcag_contrast": 3.59,
+          "delta_gray_255": 88.3
+        },
+        "L_teeth_over_L_throat": {
+          "ratio_y709_srgb": 6.62,
+          "ratio_ylin_physical": 17.91,
+          "wcag_contrast": 4.23,
+          "delta_gray_255": 102.8
+        },
+        "L_mantle_over_L_recess": {
+          "ratio_y709_srgb": 8.72,
+          "ratio_ylin_physical": 33.39,
+          "wcag_contrast": 3.15,
+          "delta_gray_255": 77.2
+        },
+        "L_claws_over_L_shelf": {
+          "ratio_y709_srgb": 2.06,
+          "ratio_ylin_physical": 4.68,
+          "wcag_contrast": 2.39,
+          "delta_gray_255": 44.5
+        },
+        "L_mantle_shadow_p10_over_L_recess": {
+          "ratio_y709_srgb": 3.05,
+          "delta_gray_255": 20.2
+        }
+      }
+    },
+    "rimfill_gallery17": {
+      "title": "Box Rim-Fill | Gallery 17 Box (Fixed)",
+      "glb": "hushlurk_r2_normals_fixed.glb",
+      "light_mode": "box_rim_fill",
+      "framing": "gallery17_box",
+      "region_luminance": {
+        "face": {
+          "pixels": 1898,
+          "mean_y709": 0.7812,
+          "median_y709": 0.8243,
+          "p10_y709": 0.6244,
+          "p90_y709": 0.8831,
+          "mean_gray_255": 199.2,
+          "mean_ylin": 0.60612,
+          "median_ylin": 0.65935
+        },
+        "teeth": {
+          "pixels": 53,
+          "mean_y709": 0.8481,
+          "median_y709": 0.9037,
+          "p10_y709": 0.6482,
+          "p90_y709": 0.9459,
+          "mean_gray_255": 216.3,
+          "mean_ylin": 0.71317,
+          "median_ylin": 0.79875
+        },
+        "throat": {
+          "pixels": 179,
+          "mean_y709": 0.116,
+          "median_y709": 0.0276,
+          "p10_y709": 0.012,
+          "p90_y709": 0.3383,
+          "mean_gray_255": 29.6,
+          "mean_ylin": 0.04525,
+          "median_ylin": 0.00236
+        },
+        "mantle": {
+          "pixels": 2915,
+          "mean_y709": 0.5375,
+          "median_y709": 0.5696,
+          "p10_y709": 0.1609,
+          "p90_y709": 0.9104,
+          "mean_gray_255": 137.1,
+          "mean_ylin": 0.34557,
+          "median_ylin": 0.28574
+        },
+        "claws": {
+          "pixels": 597,
+          "mean_y709": 0.509,
+          "median_y709": 0.5037,
+          "p10_y709": 0.1745,
+          "p90_y709": 0.8709,
+          "mean_gray_255": 129.8,
+          "mean_ylin": 0.31059,
+          "median_ylin": 0.23717
+        },
+        "recess": {
+          "pixels": 18977,
+          "mean_y709": 0.0703,
+          "median_y709": 0.0657,
+          "p10_y709": 0.041,
+          "p90_y709": 0.1058,
+          "mean_gray_255": 17.9,
+          "mean_ylin": 0.00847,
+          "median_ylin": 0.00659
+        },
+        "shelf": {
+          "pixels": 8486,
+          "mean_y709": 0.3753,
+          "median_y709": 0.385,
+          "p10_y709": 0.2531,
+          "p90_y709": 0.4787,
+          "mean_gray_255": 95.7,
+          "mean_ylin": 0.13801,
+          "median_ylin": 0.13628
+        }
+      },
+      "contrast_ratios": {
+        "L_face_over_L_recess": {
+          "ratio_y709_srgb": 11.11,
+          "ratio_ylin_physical": 71.56,
+          "wcag_contrast": 11.22,
+          "delta_gray_255": 181.3
+        },
+        "L_teeth_over_L_throat": {
+          "ratio_y709_srgb": 7.31,
+          "ratio_ylin_physical": 15.76,
+          "wcag_contrast": 8.01,
+          "delta_gray_255": 186.7
+        },
+        "L_mantle_over_L_recess": {
+          "ratio_y709_srgb": 7.65,
+          "ratio_ylin_physical": 40.8,
+          "wcag_contrast": 6.77,
+          "delta_gray_255": 119.1
+        },
+        "L_claws_over_L_shelf": {
+          "ratio_y709_srgb": 1.36,
+          "ratio_ylin_physical": 2.25,
+          "wcag_contrast": 1.92,
+          "delta_gray_255": 34.1
+        },
+        "L_mantle_shadow_p10_over_L_recess": {
+          "ratio_y709_srgb": 2.45,
+          "delta_gray_255": 24.3
+        }
+      }
+    },
+    "rimfill_cart095": {
+      "title": "Box Rim-Fill | 0.95m Cart 75\u00b0 vFOV (Fixed)",
+      "glb": "hushlurk_r2_normals_fixed.glb",
+      "light_mode": "box_rim_fill",
+      "framing": "cart_095m",
+      "region_luminance": {
+        "face": {
+          "pixels": 348,
+          "mean_y709": 0.7799,
+          "median_y709": 0.8221,
+          "p10_y709": 0.6394,
+          "p90_y709": 0.8786,
+          "mean_gray_255": 198.9,
+          "mean_ylin": 0.60384,
+          "median_ylin": 0.6557
+        },
+        "teeth": {
+          "pixels": 11,
+          "mean_y709": 0.8453,
+          "median_y709": 0.8829,
+          "p10_y709": 0.7911,
+          "p90_y709": 0.9452,
+          "mean_gray_255": 215.5,
+          "mean_ylin": 0.7131,
+          "median_ylin": 0.76132
+        },
+        "throat": {
+          "pixels": 33,
+          "mean_y709": 0.2608,
+          "median_y709": 0.213,
+          "p10_y709": 0.1104,
+          "p90_y709": 0.4529,
+          "mean_gray_255": 66.5,
+          "mean_ylin": 0.10442,
+          "median_ylin": 0.0445
+        },
+        "mantle": {
+          "pixels": 568,
+          "mean_y709": 0.5692,
+          "median_y709": 0.6148,
+          "p10_y709": 0.1769,
+          "p90_y709": 0.9203,
+          "mean_gray_255": 145.2,
+          "mean_ylin": 0.3738,
+          "median_ylin": 0.33835
+        },
+        "claws": {
+          "pixels": 123,
+          "mean_y709": 0.5369,
+          "median_y709": 0.5515,
+          "p10_y709": 0.2069,
+          "p90_y709": 0.8852,
+          "mean_gray_255": 136.9,
+          "mean_ylin": 0.33222,
+          "median_ylin": 0.27245
+        },
+        "recess": {
+          "pixels": 3481,
+          "mean_y709": 0.0723,
+          "median_y709": 0.0655,
+          "p10_y709": 0.041,
+          "p90_y709": 0.1081,
+          "mean_gray_255": 18.4,
+          "mean_ylin": 0.00968,
+          "median_ylin": 0.00651
+        },
+        "shelf": {
+          "pixels": 2237,
+          "mean_y709": 0.3742,
+          "median_y709": 0.3827,
+          "p10_y709": 0.2643,
+          "p90_y709": 0.4739,
+          "mean_gray_255": 95.4,
+          "mean_ylin": 0.13684,
+          "median_ylin": 0.13505
+        }
+      },
+      "contrast_ratios": {
+        "L_face_over_L_recess": {
+          "ratio_y709_srgb": 10.79,
+          "ratio_ylin_physical": 62.38,
+          "wcag_contrast": 10.96,
+          "delta_gray_255": 180.4
+        },
+        "L_teeth_over_L_throat": {
+          "ratio_y709_srgb": 3.24,
+          "ratio_ylin_physical": 6.83,
+          "wcag_contrast": 4.94,
+          "delta_gray_255": 149.0
+        },
+        "L_mantle_over_L_recess": {
+          "ratio_y709_srgb": 7.87,
+          "ratio_ylin_physical": 38.62,
+          "wcag_contrast": 7.1,
+          "delta_gray_255": 126.7
+        },
+        "L_claws_over_L_shelf": {
+          "ratio_y709_srgb": 1.43,
+          "ratio_ylin_physical": 2.43,
+          "wcag_contrast": 2.05,
+          "delta_gray_255": 41.5
+        },
+        "L_mantle_shadow_p10_over_L_recess": {
+          "ratio_y709_srgb": 2.7,
+          "delta_gray_255": 28.4
+        }
+      }
+    }
+  }
+}

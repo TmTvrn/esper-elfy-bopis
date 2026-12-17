@@ -1,0 +1,1331 @@
+{
+  "test_definition": "dot(mean(vn0, vn1, vn2), cross(b - a, c - a)) <= 0 on raw glTF POSITION/NORMAL/indices buffers",
+  "mab_milktooth_r2": {
+    "asset": "mab_milktooth_r2",
+    "glb_path": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/mab_milktooth_r2.glb",
+    "total_triangles": 4204,
+    "raw_vertices": 4061,
+    "welded_shells": 103,
+    "opposing_mean_vn_faces_count": 8,
+    "any_single_vn_opposing_faces_count": 43,
+    "min_dot_unit_mean_vn_gn": -0.675588,
+    "max_dihedral_angles_on_bad_faces_deg": [
+      179.72,
+      179.73,
+      179.93,
+      179.93,
+      179.72,
+      179.73,
+      179.93,
+      179.93
+    ],
+    "opposing_faces": [
+      {
+        "face_index": 862,
+        "anatomical_part": "left_bow_upper_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          -0.177687,
+          0.893586,
+          0.016704
+        ],
+        "geometric_area_m2": 8.853389e-05,
+        "area_mm2": 88.5339,
+        "dot_mean_vn_cross": -5.244226e-05,
+        "dot_unit_mean_vn_gn": -0.675588,
+        "angle_mean_vn_to_gn_deg": 132.5,
+        "shell_id": 35,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          -0.19874,
+          0.87209,
+          -0.00586
+        ],
+        "shell_bbox_max_gltf": [
+          -0.05532,
+          0.96023,
+          0.02274
+        ],
+        "shell_size_mm": [
+          143.42,
+          88.14,
+          28.61
+        ],
+        "blend_match": {
+          "blend_poly_index": 862,
+          "blend_center_xyz": [
+            -0.177687,
+            -0.016704,
+            0.893586
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 8.8534e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.653,
+            0.6718
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 864,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 868,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3118,
+            "dihedral_angle_deg": 179.72,
+            "neighbor_area": 0.001197097,
+            "area_ratio_nb_over_self": 13.52,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1471,
+            "welded_vert_idx": 861,
+            "vn_dot_gn": -0.72102,
+            "vn_angle_deg": 136.14,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1487,
+            "welded_vert_idx": 865,
+            "vn_dot_gn": 0.55373,
+            "vn_angle_deg": 56.38,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1475,
+            "welded_vert_idx": 862,
+            "vn_dot_gn": -0.72122,
+            "vn_angle_deg": 136.16,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 863,
+        "anatomical_part": "left_bow_upper_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          -0.177132,
+          0.893526,
+          0.021142
+        ],
+        "geometric_area_m2": 8.853438e-05,
+        "area_mm2": 88.5344,
+        "dot_mean_vn_cross": -5.229733e-05,
+        "dot_unit_mean_vn_gn": -0.67257,
+        "angle_mean_vn_to_gn_deg": 132.27,
+        "shell_id": 35,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          -0.19874,
+          0.87209,
+          -0.00586
+        ],
+        "shell_bbox_max_gltf": [
+          -0.05532,
+          0.96023,
+          0.02274
+        ],
+        "shell_size_mm": [
+          143.42,
+          88.14,
+          28.61
+        ],
+        "blend_match": {
+          "blend_poly_index": 863,
+          "blend_center_xyz": [
+            -0.177132,
+            -0.021142,
+            0.893526
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 8.8534e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.6649,
+            0.6718
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 869,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 865,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111326,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3120,
+            "dihedral_angle_deg": 179.73,
+            "neighbor_area": 0.001201681,
+            "area_ratio_nb_over_self": 13.57,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1479,
+            "welded_vert_idx": 863,
+            "vn_dot_gn": -0.72007,
+            "vn_angle_deg": 136.06,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1492,
+            "welded_vert_idx": 866,
+            "vn_dot_gn": 0.55372,
+            "vn_angle_deg": 56.38,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1483,
+            "welded_vert_idx": 864,
+            "vn_dot_gn": -0.7197,
+            "vn_angle_deg": 136.03,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 881,
+        "anatomical_part": "left_bow_lower_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          -0.155709,
+          0.82811,
+          0.00402
+        ],
+        "geometric_area_m2": 6.778374e-05,
+        "area_mm2": 67.7837,
+        "dot_mean_vn_cross": -4.059483e-05,
+        "dot_unit_mean_vn_gn": -0.665599,
+        "angle_mean_vn_to_gn_deg": 131.73,
+        "shell_id": 36,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          -0.17347,
+          0.80961,
+          -0.01523
+        ],
+        "shell_bbox_max_gltf": [
+          -0.05284,
+          0.95517,
+          0.01062
+        ],
+        "shell_size_mm": [
+          120.63,
+          145.56,
+          25.85
+        ],
+        "blend_match": {
+          "blend_poly_index": 881,
+          "blend_center_xyz": [
+            -0.155709,
+            -0.00402,
+            0.82811
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 6.7784e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.53,
+            0.619
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 883,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 887,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3127,
+            "dihedral_angle_deg": 179.93,
+            "neighbor_area": 0.001190915,
+            "area_ratio_nb_over_self": 17.57,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1520,
+            "welded_vert_idx": 877,
+            "vn_dot_gn": -0.72525,
+            "vn_angle_deg": 136.49,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1536,
+            "welded_vert_idx": 881,
+            "vn_dot_gn": 0.55216,
+            "vn_angle_deg": 56.48,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1524,
+            "welded_vert_idx": 878,
+            "vn_dot_gn": -0.72524,
+            "vn_angle_deg": 136.49,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 882,
+        "anatomical_part": "left_bow_lower_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          -0.154946,
+          0.828073,
+          0.008427
+        ],
+        "geometric_area_m2": 6.778383e-05,
+        "area_mm2": 67.7838,
+        "dot_mean_vn_cross": -4.055853e-05,
+        "dot_unit_mean_vn_gn": -0.664777,
+        "angle_mean_vn_to_gn_deg": 131.67,
+        "shell_id": 36,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          -0.17347,
+          0.80961,
+          -0.01523
+        ],
+        "shell_bbox_max_gltf": [
+          -0.05284,
+          0.95517,
+          0.01062
+        ],
+        "shell_size_mm": [
+          120.63,
+          145.56,
+          25.85
+        ],
+        "blend_match": {
+          "blend_poly_index": 882,
+          "blend_center_xyz": [
+            -0.154946,
+            -0.008427,
+            0.828073
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 6.7784e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.5418,
+            0.619
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 888,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 884,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3129,
+            "dihedral_angle_deg": 179.93,
+            "neighbor_area": 0.001192003,
+            "area_ratio_nb_over_self": 17.59,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1528,
+            "welded_vert_idx": 879,
+            "vn_dot_gn": -0.72491,
+            "vn_angle_deg": 136.46,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1541,
+            "welded_vert_idx": 882,
+            "vn_dot_gn": 0.55222,
+            "vn_angle_deg": 56.48,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1532,
+            "welded_vert_idx": 880,
+            "vn_dot_gn": -0.72484,
+            "vn_angle_deg": 136.46,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 971,
+        "anatomical_part": "right_bow_upper_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          0.273658,
+          0.856632,
+          0.032347
+        ],
+        "geometric_area_m2": 8.853387e-05,
+        "area_mm2": 88.5339,
+        "dot_mean_vn_cross": -5.243963e-05,
+        "dot_unit_mean_vn_gn": -0.67558,
+        "angle_mean_vn_to_gn_deg": 132.5,
+        "shell_id": 41,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          0.15129,
+          0.83514,
+          0.00978
+        ],
+        "shell_bbox_max_gltf": [
+          0.29471,
+          0.92328,
+          0.03839
+        ],
+        "shell_size_mm": [
+          143.42,
+          88.14,
+          28.61
+        ],
+        "blend_match": {
+          "blend_poly_index": 971,
+          "blend_center_xyz": [
+            0.273658,
+            -0.032347,
+            0.856632
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 8.8534e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.53,
+            0.5134
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 973,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 977,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111326,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3183,
+            "dihedral_angle_deg": 179.72,
+            "neighbor_area": 0.001197097,
+            "area_ratio_nb_over_self": 13.52,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1685,
+            "welded_vert_idx": 960,
+            "vn_dot_gn": -0.72122,
+            "vn_angle_deg": 136.16,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1701,
+            "welded_vert_idx": 964,
+            "vn_dot_gn": 0.55377,
+            "vn_angle_deg": 56.37,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1689,
+            "welded_vert_idx": 961,
+            "vn_dot_gn": -0.72102,
+            "vn_angle_deg": 136.14,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 972,
+        "anatomical_part": "right_bow_upper_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          0.273103,
+          0.856571,
+          0.036786
+        ],
+        "geometric_area_m2": 8.853389e-05,
+        "area_mm2": 88.5339,
+        "dot_mean_vn_cross": -5.229704e-05,
+        "dot_unit_mean_vn_gn": -0.672569,
+        "angle_mean_vn_to_gn_deg": 132.27,
+        "shell_id": 41,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          0.15129,
+          0.83514,
+          0.00978
+        ],
+        "shell_bbox_max_gltf": [
+          0.29471,
+          0.92328,
+          0.03839
+        ],
+        "shell_size_mm": [
+          143.42,
+          88.14,
+          28.61
+        ],
+        "blend_match": {
+          "blend_poly_index": 972,
+          "blend_center_xyz": [
+            0.273103,
+            -0.036786,
+            0.856571
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 8.8534e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.5418,
+            0.5134
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 978,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 974,
+            "dihedral_angle_deg": 170.25,
+            "neighbor_area": 0.000111325,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3185,
+            "dihedral_angle_deg": 179.73,
+            "neighbor_area": 0.001201681,
+            "area_ratio_nb_over_self": 13.57,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1693,
+            "welded_vert_idx": 962,
+            "vn_dot_gn": -0.7197,
+            "vn_angle_deg": 136.03,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1706,
+            "welded_vert_idx": 965,
+            "vn_dot_gn": 0.55372,
+            "vn_angle_deg": 56.38,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1697,
+            "welded_vert_idx": 963,
+            "vn_dot_gn": -0.72007,
+            "vn_angle_deg": 136.06,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 990,
+        "anatomical_part": "right_bow_lower_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          0.25168,
+          0.791155,
+          0.019663
+        ],
+        "geometric_area_m2": 6.77838e-05,
+        "area_mm2": 67.7838,
+        "dot_mean_vn_cross": -4.059484e-05,
+        "dot_unit_mean_vn_gn": -0.665598,
+        "angle_mean_vn_to_gn_deg": 131.73,
+        "shell_id": 42,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          0.14881,
+          0.77266,
+          0.00042
+        ],
+        "shell_bbox_max_gltf": [
+          0.26945,
+          0.91822,
+          0.02627
+        ],
+        "shell_size_mm": [
+          120.63,
+          145.56,
+          25.85
+        ],
+        "blend_match": {
+          "blend_poly_index": 990,
+          "blend_center_xyz": [
+            0.25168,
+            -0.019663,
+            0.791156
+          ],
+          "match_dist_m": 1e-07,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 6.7784e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.653,
+            0.5134
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 992,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 996,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5607e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3192,
+            "dihedral_angle_deg": 179.93,
+            "neighbor_area": 0.001190916,
+            "area_ratio_nb_over_self": 17.57,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1734,
+            "welded_vert_idx": 976,
+            "vn_dot_gn": -0.72524,
+            "vn_angle_deg": 136.49,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1750,
+            "welded_vert_idx": 980,
+            "vn_dot_gn": 0.55216,
+            "vn_angle_deg": 56.48,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1738,
+            "welded_vert_idx": 977,
+            "vn_dot_gn": -0.72525,
+            "vn_angle_deg": 136.49,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      },
+      {
+        "face_index": 991,
+        "anatomical_part": "right_bow_lower_notched_ribbon_tail (notch foldback cap)",
+        "root_cause": "build_mab_milktooth_r2.py:823-833 steps p_notch backwards along -t_end on the same front/back ribbon plane, creating 179.7-179.9 deg foldback triangles [r[0],r[1],vn_f] & [r[2],r[3],vn_b]. Because line 1589 sets use_smooth=True on all polygons with no sharp edges, the 13.5x larger ribbon shaft faces drag the shared corner vertex normals ~136 deg past the cap face normal.",
+        "gltf_center_xyz": [
+          0.250917,
+          0.791119,
+          0.024071
+        ],
+        "geometric_area_m2": 6.77838e-05,
+        "area_mm2": 67.7838,
+        "dot_mean_vn_cross": -4.055851e-05,
+        "dot_unit_mean_vn_gn": -0.664777,
+        "angle_mean_vn_to_gn_deg": 131.67,
+        "shell_id": 42,
+        "shell_face_count": 28,
+        "shell_bbox_min_gltf": [
+          0.14881,
+          0.77266,
+          0.00042
+        ],
+        "shell_bbox_max_gltf": [
+          0.26945,
+          0.91822,
+          0.02627
+        ],
+        "shell_size_mm": [
+          120.63,
+          145.56,
+          25.85
+        ],
+        "blend_match": {
+          "blend_poly_index": 991,
+          "blend_center_xyz": [
+            0.250917,
+            -0.024071,
+            0.791119
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 6.7784e-05,
+          "vertex_groups": [
+            "bows"
+          ],
+          "mean_uv": [
+            0.6649,
+            0.5134
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 997,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5607e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 993,
+            "dihedral_angle_deg": 168.9,
+            "neighbor_area": 8.5606e-05,
+            "area_ratio_nb_over_self": 1.26,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 3194,
+            "dihedral_angle_deg": 179.93,
+            "neighbor_area": 0.001192002,
+            "area_ratio_nb_over_self": 17.59,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1742,
+            "welded_vert_idx": 978,
+            "vn_dot_gn": -0.72484,
+            "vn_angle_deg": 136.46,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1755,
+            "welded_vert_idx": 981,
+            "vn_dot_gn": 0.55222,
+            "vn_angle_deg": 56.48,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1746,
+            "welded_vert_idx": 979,
+            "vn_dot_gn": -0.72491,
+            "vn_angle_deg": 136.46,
+            "faces_sharing_raw_vert": 1,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "hushlurk_r2": {
+    "asset": "hushlurk_r2",
+    "glb_path": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/hushlurk_r2.glb",
+    "total_triangles": 1362,
+    "raw_vertices": 2531,
+    "welded_shells": 35,
+    "opposing_mean_vn_faces_count": 4,
+    "any_single_vn_opposing_faces_count": 10,
+    "min_dot_unit_mean_vn_gn": -0.517639,
+    "max_dihedral_angles_on_bad_faces_deg": [
+      157.62,
+      176.91,
+      165.46,
+      167.46
+    ],
+    "opposing_faces": [
+      {
+        "face_index": 183,
+        "anatomical_part": "head_to_neck_nape_junction (neck_rings[0]->neck_rings[1] seam)",
+        "root_cause": "build_hushlurk_r2.py:563,821 smooth-shades both the back-cranium ring (v_mid_back->v_rear) and the sharply turning S-swoop upper neck ring (neck_rings[0]->neck_rings[1]) across a 157.6-176.9 deg dihedral crease with no sharp edge split; the 2.7-3.8x larger cranium faces pull shared vertex normals past 90 deg.",
+        "gltf_center_xyz": [
+          0.188014,
+          0.870745,
+          -0.002289
+        ],
+        "geometric_area_m2": 0.0004026052,
+        "area_mm2": 402.6052,
+        "dot_mean_vn_cross": -3.607526e-05,
+        "dot_unit_mean_vn_gn": -0.086676,
+        "angle_mean_vn_to_gn_deg": 94.97,
+        "shell_id": 0,
+        "shell_face_count": 338,
+        "shell_bbox_min_gltf": [
+          -0.33741,
+          0.29483,
+          -0.06623
+        ],
+        "shell_bbox_max_gltf": [
+          0.39768,
+          1.0,
+          0.18156
+        ],
+        "shell_size_mm": [
+          735.09,
+          705.17,
+          247.79
+        ],
+        "blend_match": {
+          "blend_poly_index": 183,
+          "blend_center_xyz": [
+            0.188014,
+            0.002289,
+            0.870745
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 0.000402605,
+          "vertex_groups": [],
+          "mean_uv": [
+            0.5047,
+            0.3447
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 948,
+            "dihedral_angle_deg": 157.62,
+            "neighbor_area": 0.000625976,
+            "area_ratio_nb_over_self": 1.55,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 184,
+            "dihedral_angle_deg": 95.73,
+            "neighbor_area": 0.000769962,
+            "area_ratio_nb_over_self": 1.91,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 836,
+            "dihedral_angle_deg": 90.33,
+            "neighbor_area": 0.001524168,
+            "area_ratio_nb_over_self": 3.79,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 281,
+            "welded_vert_idx": 60,
+            "vn_dot_gn": 0.12417,
+            "vn_angle_deg": 82.87,
+            "faces_sharing_raw_vert": 2,
+            "faces_sharing_welded_vert": 8,
+            "opposing_gn_faces_at_raw_vert": 1,
+            "max_face_angle_at_raw_vert_deg": 157.62
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 890,
+            "welded_vert_idx": 217,
+            "vn_dot_gn": -0.91059,
+            "vn_angle_deg": 155.59,
+            "faces_sharing_raw_vert": 6,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 5,
+            "max_face_angle_at_raw_vert_deg": 164.27
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 285,
+            "welded_vert_idx": 61,
+            "vn_dot_gn": 0.65201,
+            "vn_angle_deg": 49.31,
+            "faces_sharing_raw_vert": 2,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 1,
+            "max_face_angle_at_raw_vert_deg": 95.73
+          }
+        ]
+      },
+      {
+        "face_index": 184,
+        "anatomical_part": "head_to_neck_nape_junction (neck_rings[0]->neck_rings[1] seam)",
+        "root_cause": "build_hushlurk_r2.py:563,821 smooth-shades both the back-cranium ring (v_mid_back->v_rear) and the sharply turning S-swoop upper neck ring (neck_rings[0]->neck_rings[1]) across a 157.6-176.9 deg dihedral crease with no sharp edge split; the 2.7-3.8x larger cranium faces pull shared vertex normals past 90 deg.",
+        "gltf_center_xyz": [
+          0.177402,
+          0.848215,
+          0.001496
+        ],
+        "geometric_area_m2": 0.0007699617,
+        "area_mm2": 769.9617,
+        "dot_mean_vn_cross": -0.0003823812,
+        "dot_unit_mean_vn_gn": -0.501561,
+        "angle_mean_vn_to_gn_deg": 120.1,
+        "shell_id": 0,
+        "shell_face_count": 338,
+        "shell_bbox_min_gltf": [
+          -0.33741,
+          0.29483,
+          -0.06623
+        ],
+        "shell_bbox_max_gltf": [
+          0.39768,
+          1.0,
+          0.18156
+        ],
+        "shell_size_mm": [
+          735.09,
+          705.17,
+          247.79
+        ],
+        "blend_match": {
+          "blend_poly_index": 184,
+          "blend_center_xyz": [
+            0.177402,
+            -0.001496,
+            0.848215
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 0.000769962,
+          "vertex_groups": [],
+          "mean_uv": [
+            0.5193,
+            0.3447
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 949,
+            "dihedral_angle_deg": 41.78,
+            "neighbor_area": 0.000482528,
+            "area_ratio_nb_over_self": 0.63,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 837,
+            "dihedral_angle_deg": 176.91,
+            "neighbor_area": 0.002066506,
+            "area_ratio_nb_over_self": 2.68,
+            "shared_raw_verts": 0
+          },
+          {
+            "neighbor_face": 183,
+            "dihedral_angle_deg": 95.73,
+            "neighbor_area": 0.000402605,
+            "area_ratio_nb_over_self": 0.52,
+            "shared_raw_verts": 2
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 890,
+            "welded_vert_idx": 217,
+            "vn_dot_gn": 0.45344,
+            "vn_angle_deg": 63.04,
+            "faces_sharing_raw_vert": 6,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 3,
+            "max_face_angle_at_raw_vert_deg": 105.89
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 287,
+            "welded_vert_idx": 62,
+            "vn_dot_gn": -0.41386,
+            "vn_angle_deg": 114.45,
+            "faces_sharing_raw_vert": 4,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 41.78
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 285,
+            "welded_vert_idx": 61,
+            "vn_dot_gn": -0.78451,
+            "vn_angle_deg": 141.68,
+            "faces_sharing_raw_vert": 2,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 1,
+            "max_face_angle_at_raw_vert_deg": 95.73
+          }
+        ]
+      },
+      {
+        "face_index": 186,
+        "anatomical_part": "head_to_neck_nape_junction (neck_rings[0]->neck_rings[1] seam)",
+        "root_cause": "build_hushlurk_r2.py:563,821 smooth-shades both the back-cranium ring (v_mid_back->v_rear) and the sharply turning S-swoop upper neck ring (neck_rings[0]->neck_rings[1]) across a 157.6-176.9 deg dihedral crease with no sharp edge split; the 2.7-3.8x larger cranium faces pull shared vertex normals past 90 deg.",
+        "gltf_center_xyz": [
+          0.199639,
+          0.751204,
+          -0.019671
+        ],
+        "geometric_area_m2": 0.0006619734,
+        "area_mm2": 661.9734,
+        "dot_mean_vn_cross": -0.000134059,
+        "dot_unit_mean_vn_gn": -0.207843,
+        "angle_mean_vn_to_gn_deg": 102.0,
+        "shell_id": 0,
+        "shell_face_count": 338,
+        "shell_bbox_min_gltf": [
+          -0.33741,
+          0.29483,
+          -0.06623
+        ],
+        "shell_bbox_max_gltf": [
+          0.39768,
+          1.0,
+          0.18156
+        ],
+        "shell_size_mm": [
+          735.09,
+          705.17,
+          247.79
+        ],
+        "blend_match": {
+          "blend_poly_index": 186,
+          "blend_center_xyz": [
+            0.199639,
+            0.019671,
+            0.751204
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 0.000661973,
+          "vertex_groups": [],
+          "mean_uv": [
+            0.5707,
+            0.3447
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 951,
+            "dihedral_angle_deg": 47.23,
+            "neighbor_area": 0.000213673,
+            "area_ratio_nb_over_self": 0.32,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 952,
+            "dihedral_angle_deg": 150.3,
+            "neighbor_area": 0.000627602,
+            "area_ratio_nb_over_self": 0.95,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 839,
+            "dihedral_angle_deg": 165.46,
+            "neighbor_area": 0.002159565,
+            "area_ratio_nb_over_self": 3.26,
+            "shared_raw_verts": 0
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 289,
+            "welded_vert_idx": 63,
+            "vn_dot_gn": 0.03596,
+            "vn_angle_deg": 87.94,
+            "faces_sharing_raw_vert": 3,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 0,
+            "max_face_angle_at_raw_vert_deg": 47.23
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 893,
+            "welded_vert_idx": 220,
+            "vn_dot_gn": 0.40067,
+            "vn_angle_deg": 66.38,
+            "faces_sharing_raw_vert": 6,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 1,
+            "max_face_angle_at_raw_vert_deg": 150.3
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 291,
+            "welded_vert_idx": 64,
+            "vn_dot_gn": -0.7404,
+            "vn_angle_deg": 137.77,
+            "faces_sharing_raw_vert": 3,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 2,
+            "max_face_angle_at_raw_vert_deg": 150.3
+          }
+        ]
+      },
+      {
+        "face_index": 309,
+        "anatomical_part": "left_front_arm_palm_end_cap (add_closed_tube cap_end=True)",
+        "root_cause": "build_hushlurk_r2.py:944-955 sets smooth=True on both the flared forearm-to-palm pad shaft and its flat end cap across a 157.9-167.5 deg rim crease; the 6.45x larger forearm/palm flank pulls cap vertex normals ~121 deg past the cap geometric normal.",
+        "gltf_center_xyz": [
+          -0.072559,
+          0.041293,
+          0.02591
+        ],
+        "geometric_area_m2": 0.0003169598,
+        "area_mm2": 316.9598,
+        "dot_mean_vn_cross": -0.0001128993,
+        "dot_unit_mean_vn_gn": -0.517639,
+        "angle_mean_vn_to_gn_deg": 121.17,
+        "shell_id": 18,
+        "shell_face_count": 72,
+        "shell_bbox_min_gltf": [
+          -0.2484,
+          0.0095,
+          -0.01496
+        ],
+        "shell_bbox_max_gltf": [
+          0.05165,
+          0.49333,
+          0.30088
+        ],
+        "shell_size_mm": [
+          300.05,
+          483.83,
+          315.84
+        ],
+        "blend_match": {
+          "blend_poly_index": 309,
+          "blend_center_xyz": [
+            -0.072559,
+            -0.02591,
+            0.041293
+          ],
+          "match_dist_m": 0.0,
+          "blend_poly_use_smooth": true,
+          "blend_poly_area": 0.00031696,
+          "vertex_groups": [],
+          "mean_uv": [
+            0.6022,
+            0.5935
+          ]
+        },
+        "edge_neighbors": [
+          {
+            "neighbor_face": 1064,
+            "dihedral_angle_deg": 157.88,
+            "neighbor_area": 0.000686652,
+            "area_ratio_nb_over_self": 2.17,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 310,
+            "dihedral_angle_deg": 81.63,
+            "neighbor_area": 0.000448408,
+            "area_ratio_nb_over_self": 1.41,
+            "shared_raw_verts": 2
+          },
+          {
+            "neighbor_face": 1058,
+            "dihedral_angle_deg": 167.46,
+            "neighbor_area": 0.002045876,
+            "area_ratio_nb_over_self": 6.45,
+            "shared_raw_verts": 2
+          }
+        ],
+        "vertex_normal_contribs": [
+          {
+            "corner": 0,
+            "raw_vert_idx": 1137,
+            "welded_vert_idx": 333,
+            "vn_dot_gn": -0.68552,
+            "vn_angle_deg": 133.28,
+            "faces_sharing_raw_vert": 7,
+            "faces_sharing_welded_vert": 7,
+            "opposing_gn_faces_at_raw_vert": 6,
+            "max_face_angle_at_raw_vert_deg": 167.46
+          },
+          {
+            "corner": 1,
+            "raw_vert_idx": 1145,
+            "welded_vert_idx": 340,
+            "vn_dot_gn": -0.3038,
+            "vn_angle_deg": 107.69,
+            "faces_sharing_raw_vert": 6,
+            "faces_sharing_welded_vert": 6,
+            "opposing_gn_faces_at_raw_vert": 3,
+            "max_face_angle_at_raw_vert_deg": 157.88
+          },
+          {
+            "corner": 2,
+            "raw_vert_idx": 1138,
+            "welded_vert_idx": 334,
+            "vn_dot_gn": 0.45503,
+            "vn_angle_deg": 62.93,
+            "faces_sharing_raw_vert": 5,
+            "faces_sharing_welded_vert": 5,
+            "opposing_gn_faces_at_raw_vert": 3,
+            "max_face_angle_at_raw_vert_deg": 167.46
+          }
+        ]
+      }
+    ]
+  }
+}
