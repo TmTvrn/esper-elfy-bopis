@@ -60,7 +60,7 @@ async function original(id,pack){
 }
 
 let floor
-export async function checkMounts(id,pack,study){
+export async function checkMounts(id,pack,study,{hanging=false}={}){
   floor??=buildFloor()
   const mounts=floor.accents.filter(p=>p.model===id)
   assert.ok(mounts.length,id+' has no floor position')
@@ -70,9 +70,13 @@ export async function checkMounts(id,pack,study){
       const matrix=new Matrix4().makeRotationY(ry).scale(new Vector3().setScalar(size)).setPosition(x,y,z)
       const world=points.map(p=>p.clone().applyMatrix4(matrix))
       const name=[id,edition,size].join(' ')
-      const feet=new Set(world.filter(p=>Math.abs(p.y-y)<1e-5))
-      assert.ok(feet.size>=(edition==='packed'?1:2),name+' has no base')
-      cases.push({world,indices,feet,name,y,bounds:new Box3().setFromPoints(world)})
+      const bounds=new Box3().setFromPoints(world)
+      // For a hanging figurine seat the topmost vertices against the
+      // underside of the hook. Its toes should swing clear of the shelf.
+      const joint=hanging?bounds.max.y:y
+      const anchors=new Set(world.filter(p=>Math.abs(p.y-joint)<1e-5))
+      assert.ok(anchors.size>=(edition==='packed'?1:2),name+' has no mount points')
+      cases.push({world,indices,anchors,name,y,bounds,joint})
     }
   }
   const center=new Vector3()
@@ -81,20 +85,22 @@ export async function checkMounts(id,pack,study){
     center.set(x,y,z)
     const radius=Math.hypot(w,h,d)/2
     for(const spec of cases){
-      const {world,indices,feet,name,bounds}=spec
+      const {world,indices,anchors,name,bounds}=spec
       if(bounds.distanceToPoint(center)>radius+.008)continue
       const m=new Matrix4().makeRotationFromEuler(new Euler(rx,ry,rz,'YXZ'))
       m.scale(new Vector3(w,h,d)).setPosition(center)
       const box=unit.clone().applyMatrix4(m)
       m.invert()
-      if(!rx&&!rz&&(type==='box'||type==='rod')&&Math.abs(y+h/2-spec.y)<.008){
-        for(const p of feet){
+      const contact=hanging?y-h/2:y+h/2
+      if(!rx&&!rz&&(type==='box'||type==='rod')&&Math.abs(contact-spec.joint)<(hanging?1e-5:.008)){
+        for(const p of anchors){
           const local=p.clone().applyMatrix4(m)
           local.y=0
-          if(shapes[type].every(plane=>plane.distanceToPoint(local)<1e-6))feet.delete(p)
+          if(shapes[type].every(plane=>plane.distanceToPoint(local)<1e-6))anchors.delete(p)
         }
       }
-      if(box.max.y<=spec.y+1e-6||!box.intersectsBox(bounds))continue
+      const clear=hanging?box.min.y>=bounds.max.y-1e-6:box.max.y<=spec.y+1e-6
+      if(clear||!box.intersectsBox(bounds))continue
       const local=world.map(p=>p.clone().applyMatrix4(m))
       for(let i=0;i<indices.length;i+=3){
         const tri=[local[indices[i]],local[indices[i+1]],local[indices[i+2]]]
@@ -105,7 +111,7 @@ export async function checkMounts(id,pack,study){
   const api={put,box:(...a)=>put('box',...a),ball:(x,y,z,r,c)=>put('bulb',x,y,z,r,r,r,c),label(){},face(){}}
   buildSite(api)
   floor.decorate(api)
-  for(const {name,feet} of cases){
-    if(feet.size)assert.fail(name+' unsupported at '+[...feet][0].toArray())
+  for(const {name,anchors} of cases){
+    if(anchors.size)assert.fail(name+' unsupported at '+[...anchors][0].toArray())
   }
 }

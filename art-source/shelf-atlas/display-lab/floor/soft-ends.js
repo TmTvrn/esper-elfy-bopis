@@ -117,7 +117,7 @@ export function nurseryEnd(kit){
   for(const [x,y,X,Y] of limbs)stick(x,y,X,Y,.127,.081,bark)
   for(const [x,y,k,a,c] of [[-.76,1.577,.811,-.749,jade],[-.663,1.634,.957,.69,apple],
     [-.387,1.625,.791,-1.004,mint],[-.178,1.657,.705,.682,jade],
-    [.156,1.587,.619,-.879,apple],[.37,1.622,.913,1.122,jade],
+    [.217,1.587,.619,-.879,apple],[.37,1.622,.913,1.122,jade],
     [.678,1.659,.966,-.788,apple],[.765,1.507,.889,.521,mint]])
     leaf(x,y,.214,k,a,c)
   logo('hatch',0,1.893,.391,1.395,.438)
@@ -132,8 +132,9 @@ export function nurseryEnd(kit){
   // A silk cradle with a ring of hanging starlight around the wings.
   const cocoon=.074
   oval(cocoon,1.161,.061,.39,.924,.038,haze)
-  put('rod',cocoon,1.588,.199,.019,.145,.019,yellow)
-  put('rod',cocoon,1.609,.162,.035,.106,.035,wood,pi/2)
+  // Both antennae turn back into the brass tip beneath the branch.
+  put('rod',cocoon+.007,1.583,.221,.026,.082,.026,yellow)
+  put('rod',cocoon+.007,1.609,.171,.035,.136,.035,wood,pi/2)
   figure('chrysalis',cocoon,.749,.21,.793,.05)
   for(const s of [-1,1]){
     leaf(cocoon+s*.129,.837,.168,.662,s*.566,jade)

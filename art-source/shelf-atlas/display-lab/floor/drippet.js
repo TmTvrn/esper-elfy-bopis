@@ -64,6 +64,9 @@ import { pithCast } from './pith-cast.js'
 import { puffclockCast } from './puffclock-cast.js'
 import { mustCast } from './must-cast.js'
 import { verdigrisCast } from './verdigris-cast.js'
+import { chrysalisCast } from './chrysalis-cast.js'
+import { puddleCast } from './puddle-cast.js'
+import { veilCast } from './veil-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -332,6 +335,9 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='puffclock')return puffclockCast()
   if(toy.userData.model==='must')return mustCast()
   if(toy.userData.model==='verdigris')return verdigrisCast()
+  if(toy.userData.model==='chrysalis')return chrysalisCast()
+  if(toy.userData.model==='puddle')return puddleCast()
+  if(toy.userData.model==='veil')return veilCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
