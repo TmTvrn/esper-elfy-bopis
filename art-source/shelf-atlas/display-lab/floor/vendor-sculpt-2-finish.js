@@ -48,16 +48,30 @@ function skylight(shader){
       float rim = pow(1.-max(0.,dot(eye,normal)), 3.);
       float light = smoothstep(.66,.99,dot(ray,normalize(vec3(-.64,.62,.45))));
       if(vMapUv.y<.5){
-        outgoingLight += vec3(.72,.83,1.) * (.26*light + .29*rim);
+        outgoingLight += vec3(.72,.83,1.) * (.12*light + .14*rim);
       }else{
         float stripe = 1. - smoothstep(.015,.18,abs(ray.y-.08));
-        outgoingLight += vec3(1.,.93,.81)*(.44*stripe + .72*light + .25*rim);
+        outgoingLight *= .4 + .27 * smoothstep(-.4,.85,ray.y);
+        outgoingLight += vec3(1.,.88,.76)*(.63*stripe + .77*light + .18*rim);
       }
     }
     #include <opaque_fragment>
   `)
 }
 
+function throat(shader){
+  shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+    #include <emissivemap_fragment>
+    if(vMapUv.x>.5 && vMapUv.y<.55){
+      float side = smoothstep(.16,.23,abs(vMapUv.x-.75));
+      float lip = smoothstep(.35,1.85,vColor.r);
+      totalEmissiveRadiance *= vColor.r;
+      totalEmissiveRadiance += vec3(.11,.001,.30) * (.68*side + lip);
+    }
+  `)
+}
+
+const pole=new Vector3(0,.145,-.058).normalize(),pivot=new Vector3(0,.472,-.085)
 const up=new Vector3(0,1,0),front=new Vector3(0,0,1)
 export function finishVendorSculpt2(id,geometry,material){
   if(!Object.hasOwn(sizes,id))return
@@ -68,7 +82,10 @@ export function finishVendorSculpt2(id,geometry,material){
   if(id==='prism_titan')reverseFaces(geometry,2520,2536,6051,6053) // spectrum end caps
   if(id==='drip_harpist')ivoryBow(uv)
   if(id==='orbitot')material.onBeforeCompile=skylight
-  material.metalness=id==='orbitot'?.42:.32
+  if(id==='maw_chest')material.onBeforeCompile=throat
+  if(id==='prism_titan')material.emissiveIntensity*=.68
+  if(id==='orbitot')material.emissiveIntensity*=.84
+  material.metalness=id==='orbitot' ? .79 : id==='maw_chest' ? .46 : .32
   material.aoMapIntensity=.74
   const color=new Float32BufferAttribute(new Float32Array(vertices*3).fill(1),3)
   const p=new Vector3(),n=new Vector3()
@@ -86,6 +103,10 @@ export function finishVendorSculpt2(id,geometry,material){
         p.y+=.805
         n.applyAxisAngle(front,-.108)
       }else if(i>=1970&&i<2167){
+        if(i>=2117){
+          p.sub(pivot).applyAxisAngle(pole,-1.05).add(pivot)
+          n.applyAxisAngle(pole,-1.05)
+        }
         p.x+=(p.y-.478)*.68
         n.y-=.68*n.x
         n.normalize()
@@ -96,19 +117,24 @@ export function finishVendorSculpt2(id,geometry,material){
       // Crimson boards, brass hardware and the brighter enamel fangs.
       if(u<.5&&v>.32)color.setXYZ(i,1.57*key,1.9*key,2.03*key)
       else if(v<.25||u<.5)color.setXYZ(i,1.68*key,1.53*key,1.35*key)
-      else if(v>.45)color.setXYZ(i,.55,.23,.55)
+      else if(v>.45){
+        // Keep the rear of the cavity dark and throw violet onto the lip.
+        const t=Math.max(0,Math.min(1,(p.z+.24)/.507))
+        const glow=.17+1.78*t*t
+        color.setXYZ(i,glow,.48*glow,glow)
+      }
     }else if(id==='patchgrowl'){
       if(v>.45)color.setXYZ(i,1.31*key,1.38*key,1.43*key)
       else if(u>.24&&u<.73&&v>.11)color.setXYZ(i,1.32*key,1.35*key,1.23*key)
       else color.setXYZ(i,1.21,1.19,1.16)
     }else if(id==='drip_harpist'){
-      if(v<.245||v<.28&&u>.5)color.setXYZ(i,1.63*key,1.3*key,1.02*key)
+      if(v<.245||(v<.28&&u>.5))color.setXYZ(i,1.63*key,1.3*key,1.02*key)
       else if(u<.52&&v>.29)color.setXYZ(i,1.35*key,1.48*key,1.78*key)
       else if(v>.52||v<.46)color.setXYZ(i,1.58*key,1.91*key,2.42*key)
     }else if(id==='prism_titan'){
       // Keep the spectrum separate from the cool facets of the slate.
-      if(u>.5&&v>.5||u<.5&&v<.46){
-        const edge=.66+.88*Math.max(0,.83*n.y-.5*n.x+.28*n.z)
+      if((u>.5&&v>.5)||(u<.5&&v<.46)){
+        const edge=.51+1.23*Math.max(0,.83*n.y-.5*n.x+.28*n.z)
         color.setXYZ(i,1.51*edge,1.69*edge,2.03*edge)
       }else if(u<.5&&v>.73)color.setXYZ(i,.65,.65,.65)
       else color.setXYZ(i,1.31*key,1.31*key,1.42*key)
@@ -116,8 +142,19 @@ export function finishVendorSculpt2(id,geometry,material){
       if(u<.73&&v>.45)color.setXYZ(i,1.34*key,1.08*key,.87*key)
       else color.setXYZ(i,1.46*key,1.23*key,1.1*key)
     }else if(id==='orbitot'){
+      // The original dark lining is buried inside the enamel. Bring its
+      // front up behind the teeth and bend the corners along the lip.
+      if(i>=1341&&i<1405){
+        p.x*=1.065
+        p.y=.478+.739*(p.y-.492)+2.10*p.x*p.x
+        p.z=.176+.96*(p.z-.15)-1.24*p.x*p.x
+        n.y/=.739
+        n.z/=.96
+        n.x=n.x/1.065-4.20*p.x*n.y+2.48*p.x*n.z
+        n.normalize()
+      }
       // Open the claws around the shoulder pivots to frame the grin.
-      if(i>=1861&&i<2069||i>=2135){
+      if((i>=1861&&i<2069)||i>=2135){
         const s=Math.sign(p.x)
         p.x-=s*.268
         p.z+=.047
@@ -126,7 +163,8 @@ export function finishVendorSculpt2(id,geometry,material){
         p.z-=.047
         n.applyAxisAngle(up,s*.21)
       }
-      if(u>.5&&v<.5)color.setXYZ(i,1.27*key,1.31*key,1.4*key)
+      if(i>=1555&&i<1795)color.setXYZ(i,1.89*key,1.71*key,1.63*key)
+      else if(u>.5&&v<.5)color.setXYZ(i,1.27*key,1.31*key,1.4*key)
       else if(u<.5&&v>.49)color.setXYZ(i,1.45*key,1.38*key,1.44*key)
       else if(v>.5)color.setXYZ(i,1.38,1.32,1.63)
     }
