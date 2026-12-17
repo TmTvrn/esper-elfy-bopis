@@ -31,4 +31,5 @@ export const sheets = [
   [69,{fluff:[44,446],friends:[454,840],cuddle:[848,1244]}],
   [68,{tumble:[0,438],falls:[440,840],bricks:[840,1254]}],
   [67,{trial:[14,420],lift:[420,838],fold:[838,1254]}],
+  [66,{alpine:[28,424],ladder:[446,812],'two-player':[876,1226]}],
 ]

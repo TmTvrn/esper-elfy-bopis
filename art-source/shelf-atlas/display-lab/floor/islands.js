@@ -124,7 +124,7 @@ export function buildIslands(ctx,exhibits){
   return poses
 }
 
-function viaduct({rack,hero,box,put,ball,banner}){
+function viaduct({rack,hero,box,put,ball,logo}){
   const kits=inventory(16,1,2,3,4,5)
   for(const k of [-1,1]){
     const x=k*1.36
@@ -140,7 +140,9 @@ function viaduct({rack,hero,box,put,ball,banner}){
   box(0,2.601,0,4.24,.24,1.42,wood)
   for(const k of [-1,1])box(0,2.743,k*.485,4.3,.073,.075,gold)
   for(let i=-9;i<=9;i++)box(i*.218,2.715,0,.135,.04,1.27,ink)
-  banner('ALPINE   ✦   EXPRESS',0,2.45,.743,2.48,.365,jade)
+  // Trim the front beam and the south face of the trestle together.
+  for(const side of [-1,1])box(0,2.524,side*.736,3.195,.389,.094,jade)
+  crest(logo,'alpine',0,2.491,0,.804,2.953,.928)
   hero(.37,2.779,0,2.96)
   for(let i=0;i<5;i++)ball(-.45-i*.4,4.68+i*.224,-.21,.33+i*.101,paper)
 }
@@ -193,7 +195,7 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
   figure('gloaming_daub',.932,3.728,.153,1.281,-.17)
 }
 
-function tread({rack,box,disk,hero,banner,figure,ball}){
+function tread({rack,box,disk,hero,logo,figure,ball}){
   const ids=inventory(23,1,2,3,4,5)
   rack(0,-.644,3.55,.846,3,.576,ids,ink,gold,5)
   const h=rack(-1.108,.52,1.33,1.47,4,.45,ids,blue,gold,2)
@@ -244,7 +246,8 @@ function tread({rack,box,disk,hero,banner,figure,ball}){
     }
     ball(u-.146,2.244,-.291,.063,[cherry,gold,mint][j])
   }
-  banner('CLIMB  THE  RUNGS',.79,3.35,-.65,1.94,.42,ink,gold)
+  box(.79,3.374,-.681,1.846,.237,.143,ink)
+  crest(logo,'ladder',.79,3.394,-.672,.19,2.196,.668)
   for(const u of [.06,1.52]){
     box(u,2.625,-.838,.061,1.447,.061,gold)
     box(u,3.313,-.762,.061,.069,.175,gold)
@@ -401,7 +404,7 @@ function lab({rack,hero,disk,bead,ball,figure,logo}){
   }
 }
 
-function pad({rack,hero,box,disk,ball,banner}){
+function pad({rack,hero,box,disk,ball,logo}){
   const ids=inventory(58,1,2,3,4,5,6)
   rack(-.55,-.65,2.56,.868,3,.582,ids,ink,sky,4)
   const h=rack(1.189,.112,.96,2.447,3,.574,ids,plum,mint,2)
@@ -422,7 +425,8 @@ function pad({rack,hero,box,disk,ball,banner}){
   }
   for(const sign of [-1,1])box(-.11+sign*.937,4.146,-.293,.057,.067,.714,mint)
   hero(-.127,h+.108,.079,2.565)
-  banner('TWO CAN PLAY',-.113,4.331,.033,2.437,.354,blue)
+  box(-.11,4.302,.035,2.296,.308,.082,plum)
+  crest(logo,'two-player',-.113,4.395,.033,.062,2.786,.805)
 }
 
 function prizes({rack,hero,box,bead,ball,disk,banner,figure,logo,label}){
