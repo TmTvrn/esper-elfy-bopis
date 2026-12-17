@@ -1,3 +1,4 @@
+import {tideCase} from './tide-feature.js'
 import {sipzipCase} from './sipzip-feature.js'
 // 027 puts the overshot wheel above the boxed canals and the tap at the
 // other end of the aisle. Follow the orange raceway to find the tap kits.
@@ -32,7 +33,7 @@ function play(kit){
   }
   shelf(0,.199,10.965,navy)
   cartons(-3.613,.207,3.572,.644,[3,3,4,4,4,9,9])
-  cartons(.016,.207,3.628,.644,[8,8,8,8,8])
+  tideCase(kit)
   cartons(4.846,.207,1.101,.644,[7,10,5])
   shelf(-1.841,1.015,7.283,orange)
   shelf(4.881,1.015,1.203,orange)

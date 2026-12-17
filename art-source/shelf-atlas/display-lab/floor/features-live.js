@@ -1,3 +1,6 @@
+import boatyard from './tide-live.js'
+import goowells from './goowells-live.js'
+import grins from './grins-live.js'
 import cradle from './cradle-live.js'
 import canal from './canal-live.js'
 import rainfilm from './rainfilm-live.js'
@@ -10,4 +13,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,sipzip,rainfilm,canal,cradle,milktooth,zipper,pitlane,pour,orbitloom,terrain]
+export const performances=[chill,sipzip,rainfilm,canal,boatyard,cradle,milktooth,grins,goowells,zipper,pitlane,pour,orbitloom,terrain]

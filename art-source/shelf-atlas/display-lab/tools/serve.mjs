@@ -15,6 +15,8 @@ const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
 const rainfilm=lab+'prints/motion/sipzip.webm'
 vendorFiles.add(rainfilm)
+vendorFiles.add(vendorPrint('goowells-kit'))
+vendorFiles.add(vendorPrint('tide-stock'))
 vendorFiles.add(study('vendor-art/structural/crystal-cradle/crystal-cradle-front.webp'))
 for(const key of ['mab','hushlurk','tallowgob','mirebelly','madame-devoura','gorehusk'])
   vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/lettering/split-grins/'+key+'/'+key+'-name-outlined.svg')
