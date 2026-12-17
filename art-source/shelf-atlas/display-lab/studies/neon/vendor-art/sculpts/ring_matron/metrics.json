@@ -1,0 +1,754 @@
+{
+  "asset": "ring_matron",
+  "model": "ring_matron",
+  "gallery_id": 74,
+  "collection": "Runway",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "ring_matron",
+  "expected_assemblies": 1,
+  "triangles": 3386,
+  "raw_gltf_vertices": 2999,
+  "welded_1e5_vertices": 1769,
+  "welded_1e5_connected_shells": 49,
+  "materials": 1,
+  "material_names": [
+    "M_RingMatron"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "ring_matron",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.400802,
+    -0.205586,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.400802,
+    0.205586,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.801603,
+    0.411172,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1769,
+    "welded_shells": 49,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.565493,
+    "min_dot_corner": 0.208443,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2749184,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ring_matron/ring_matron.glb",
+      "  3386 triangles, 2999 positions, 2999 normals, 2999 UV0",
+      "  Mesh-local XYZ [-0.400802, 0, -0.205586] to [0.400802, 1, 0.205586], size [0.801603, 1, 0.411172]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 11834,
+    "new_triangles": 3386,
+    "triangle_reduction_pct": 71.39,
+    "original_dims_blender_xyz": [
+      0.8604,
+      0.5277,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.801603,
+      0.411172,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head",
+      "role": "orc_head",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0025555,
+      "rect": [
+        0.012,
+        0.72,
+        0.255,
+        0.988
+      ]
+    },
+    {
+      "name": "ear_l",
+      "role": "orc_skin",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.8e-05,
+      "rect": [
+        0.015,
+        0.3454,
+        0.131,
+        0.422
+      ]
+    },
+    {
+      "name": "ear_r",
+      "role": "orc_skin",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.8e-05,
+      "rect": [
+        0.137,
+        0.3454,
+        0.253,
+        0.422
+      ]
+    },
+    {
+      "name": "tusk_l",
+      "role": "ivory_tusk",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.5e-06,
+      "rect": [
+        0.259,
+        0.3454,
+        0.375,
+        0.422
+      ]
+    },
+    {
+      "name": "tusk_r",
+      "role": "ivory_tusk",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.5e-06,
+      "rect": [
+        0.381,
+        0.3454,
+        0.497,
+        0.422
+      ]
+    },
+    {
+      "name": "neck_chest",
+      "role": "orc_skin",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0046737,
+      "rect": [
+        0.722,
+        0.575,
+        0.858,
+        0.705
+      ]
+    },
+    {
+      "name": "hair_bun",
+      "role": "dark_braid",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0029586,
+      "rect": [
+        0.503,
+        0.3454,
+        0.619,
+        0.422
+      ]
+    },
+    {
+      "name": "hair_ring_crown",
+      "role": "carved_gold",
+      "verts": 36,
+      "tris": 72,
+      "vol": 0.0002014,
+      "rect": [
+        0.625,
+        0.3454,
+        0.741,
+        0.422
+      ]
+    },
+    {
+      "name": "braid_0",
+      "role": "dark_braid",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0016968,
+      "rect": [
+        0.747,
+        0.3454,
+        0.863,
+        0.422
+      ]
+    },
+    {
+      "name": "braid_1",
+      "role": "dark_braid",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0017462,
+      "rect": [
+        0.869,
+        0.3454,
+        0.985,
+        0.422
+      ]
+    },
+    {
+      "name": "braid_2",
+      "role": "dark_braid",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0016869,
+      "rect": [
+        0.015,
+        0.2628,
+        0.131,
+        0.3394
+      ]
+    },
+    {
+      "name": "hair_ring_0",
+      "role": "carved_gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001273,
+      "rect": [
+        0.137,
+        0.2628,
+        0.253,
+        0.3394
+      ]
+    },
+    {
+      "name": "hair_ring_1",
+      "role": "carved_gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001273,
+      "rect": [
+        0.259,
+        0.2628,
+        0.375,
+        0.3394
+      ]
+    },
+    {
+      "name": "hair_ring_2",
+      "role": "carved_gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001273,
+      "rect": [
+        0.381,
+        0.2628,
+        0.497,
+        0.3394
+      ]
+    },
+    {
+      "name": "corset",
+      "role": "quilted_corset",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0147585,
+      "rect": [
+        0.268,
+        0.72,
+        0.515,
+        0.988
+      ]
+    },
+    {
+      "name": "high_collar",
+      "role": "quilted_collar",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0015299,
+      "rect": [
+        0.528,
+        0.72,
+        0.765,
+        0.988
+      ]
+    },
+    {
+      "name": "peplum",
+      "role": "quilted_peplum",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0196795,
+      "rect": [
+        0.778,
+        0.72,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "sleeve_l",
+      "role": "quilted_sleeve",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0044117,
+      "rect": [
+        0.522,
+        0.575,
+        0.71,
+        0.705
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "carved_gold",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0007287,
+      "rect": [
+        0.503,
+        0.2628,
+        0.619,
+        0.3394
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "orc_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001303,
+      "rect": [
+        0.625,
+        0.2628,
+        0.741,
+        0.3394
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "orc_skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 3.14e-05,
+      "rect": [
+        0.747,
+        0.2628,
+        0.863,
+        0.3394
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "orc_skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 3.26e-05,
+      "rect": [
+        0.869,
+        0.2628,
+        0.985,
+        0.3394
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "orc_skin",
+      "verts": 27,
+      "tris": 50,
+      "vol": 2.54e-05,
+      "rect": [
+        0.015,
+        0.1802,
+        0.131,
+        0.2568
+      ]
+    },
+    {
+      "name": "arcane_halo",
+      "role": "arcane_violet",
+      "verts": 72,
+      "tris": 144,
+      "vol": 8.17e-05,
+      "rect": [
+        0.722,
+        0.44,
+        0.858,
+        0.565
+      ]
+    },
+    {
+      "name": "orbit_ring_0",
+      "role": "carved_gold",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0001505,
+      "rect": [
+        0.137,
+        0.1802,
+        0.253,
+        0.2568
+      ]
+    },
+    {
+      "name": "orbit_ring_1",
+      "role": "carved_gold",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0001505,
+      "rect": [
+        0.259,
+        0.1802,
+        0.375,
+        0.2568
+      ]
+    },
+    {
+      "name": "orbit_ring_2",
+      "role": "carved_gold",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0001505,
+      "rect": [
+        0.381,
+        0.1802,
+        0.497,
+        0.2568
+      ]
+    },
+    {
+      "name": "orbit_ring_3",
+      "role": "carved_gold",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0001505,
+      "rect": [
+        0.503,
+        0.1802,
+        0.619,
+        0.2568
+      ]
+    },
+    {
+      "name": "upper_sleeve_r",
+      "role": "quilted_sleeve",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.003056,
+      "rect": [
+        0.522,
+        0.44,
+        0.71,
+        0.565
+      ]
+    },
+    {
+      "name": "forearm_sleeve_r",
+      "role": "quilted_sleeve",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0011559,
+      "rect": [
+        0.625,
+        0.1802,
+        0.741,
+        0.2568
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "carved_gold",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0006769,
+      "rect": [
+        0.747,
+        0.1802,
+        0.863,
+        0.2568
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "orc_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001666,
+      "rect": [
+        0.869,
+        0.1802,
+        0.985,
+        0.2568
+      ]
+    },
+    {
+      "name": "hand_gem_0",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.015,
+        0.0976,
+        0.131,
+        0.1742
+      ]
+    },
+    {
+      "name": "hand_gem_1",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.137,
+        0.0976,
+        0.253,
+        0.1742
+      ]
+    },
+    {
+      "name": "hand_gem_2",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.259,
+        0.0976,
+        0.375,
+        0.1742
+      ]
+    },
+    {
+      "name": "trouser_l",
+      "role": "harem_silk",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0196499,
+      "rect": [
+        0.012,
+        0.44,
+        0.255,
+        0.705
+      ]
+    },
+    {
+      "name": "trouser_r",
+      "role": "harem_silk",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0152134,
+      "rect": [
+        0.268,
+        0.44,
+        0.51,
+        0.705
+      ]
+    },
+    {
+      "name": "anklet_l",
+      "role": "carved_gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001227,
+      "rect": [
+        0.381,
+        0.0976,
+        0.497,
+        0.1742
+      ]
+    },
+    {
+      "name": "foot_l_skin",
+      "role": "orc_skin",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0004172,
+      "rect": [
+        0.503,
+        0.0976,
+        0.619,
+        0.1742
+      ]
+    },
+    {
+      "name": "wedge_l",
+      "role": "carved_gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.00016,
+      "rect": [
+        0.87,
+        0.575,
+        0.988,
+        0.705
+      ]
+    },
+    {
+      "name": "gem_fl_0",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.625,
+        0.0976,
+        0.741,
+        0.1742
+      ]
+    },
+    {
+      "name": "gem_fl_1",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.747,
+        0.0976,
+        0.863,
+        0.1742
+      ]
+    },
+    {
+      "name": "gem_fl_2",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.869,
+        0.0976,
+        0.985,
+        0.1742
+      ]
+    },
+    {
+      "name": "anklet_r",
+      "role": "carved_gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001168,
+      "rect": [
+        0.015,
+        0.015,
+        0.131,
+        0.0916
+      ]
+    },
+    {
+      "name": "foot_r_skin",
+      "role": "orc_skin",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.000415,
+      "rect": [
+        0.137,
+        0.015,
+        0.253,
+        0.0916
+      ]
+    },
+    {
+      "name": "wedge_r",
+      "role": "carved_gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000481,
+      "rect": [
+        0.87,
+        0.44,
+        0.988,
+        0.565
+      ]
+    },
+    {
+      "name": "gem_fr_0",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.259,
+        0.015,
+        0.375,
+        0.0916
+      ]
+    },
+    {
+      "name": "gem_fr_1",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.381,
+        0.015,
+        0.497,
+        0.0916
+      ]
+    },
+    {
+      "name": "gem_fr_2",
+      "role": "amethyst_gem",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3.2e-06,
+      "rect": [
+        0.503,
+        0.015,
+        0.619,
+        0.0916
+      ]
+    }
+  ]
+}
