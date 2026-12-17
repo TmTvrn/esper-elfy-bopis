@@ -497,7 +497,7 @@ function circulation({solid,box,put,label,ball}) {
 
 // The moored Luna Line gondola and boarding platform. The living
 // pressure chamber above the four stays is animated in luna-line.js.
-function airship({box,put,ball,label,solid}) {
+function airship({box,put,ball,solid}) {
   const z=-37.6
   box(0,-.1,-36,12,.19,10,plum)
   box(0,.015,-33,5.54,.008,4,petrol)
@@ -529,7 +529,5 @@ function airship({box,put,ball,label,solid}) {
     box(k*1.224,1.481,z+2.078,.092,2.823,.133,gold)
     ball(k*.151,1.091,z+2.201,.152,gold)
   }
-  box(0,3,z+2.082,3.36,.766,.223,gold)
-  box(0,3,z+2.11,3.21,.65,.24,ink)
-  label('LUNA  LINE',0,3,z+2.25,0,3,.56,ink,cream)
+  // The dimensional Luna Line title is mounted by hall.js.
 }

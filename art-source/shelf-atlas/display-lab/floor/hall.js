@@ -1,3 +1,4 @@
+import { lunaCrest } from './luna-crest.js'
 import { moonPalace } from './moon-palace.js'
 import { moonTheatre } from './moon-theatre.js'
 import { abyssWindow } from './abyss-window.js'
@@ -210,6 +211,7 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   const {put,box,ball,build}=kit(scene)
   windows(scene,{box,ball,put})
   buildSite({put,box,ball,label,face:()=>{}})
+  scene.add(lunaCrest())
   liftTower({put,box,label})
   freightTower({put,box,label})
   abyssWindow({put,box,ball})
