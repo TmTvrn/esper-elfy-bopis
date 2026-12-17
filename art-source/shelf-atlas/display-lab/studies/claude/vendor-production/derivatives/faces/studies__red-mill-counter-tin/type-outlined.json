@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/type-outlined.svg",
+  "output_size": [
+    648.62,
+    196.76
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 500,
+      "italic": false,
+      "file": "InterDisplay-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "CINDERPIP",
+    "HOUSE SPICE"
+  ],
+  "spec": {
+    "name": "cinderpip",
+    "source": {
+      "board": "food",
+      "job": "studies/red-mill-counter-tin",
+      "proposed_use": "Cinderpip",
+      "notes": "Astra, issue #1 23:02: CINDERPIP over HOUSE SPICE. Ivory serif capitals over spaced small capitals, as laid out on the tin."
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#1b0b05",
+      "stroke": "#8a1c0c",
+      "stroke_width": 4,
+      "rx": 8
+    },
+    "padding": 30,
+    "lines": [
+      {
+        "text": "Cinderpip",
+        "font": "Caladea",
+        "weight": 700,
+        "size": 110,
+        "tracking": 0.03,
+        "case": "upper",
+        "fill": "#f1e2c4"
+      },
+      {
+        "text": "House spice",
+        "font": "Inter Display",
+        "weight": 500,
+        "size": 36,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#f4c684",
+        "gap": 12
+      }
+    ]
+  },
+  "spec_sha256": "9d873f21f5e60f89ad6da15b9990ccae9033c21d8c68f621d5b825eb9db28f8d",
+  "sources": [],
+  "proposed_use": "Cinderpip",
+  "board": "food",
+  "prompt": null,
+  "notes": "Astra, issue #1 23:02: CINDERPIP over HOUSE SPICE. Ivory serif capitals over spaced small capitals, as laid out on the tin.",
+  "job_id": "studies/red-mill-counter-tin",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a"
+}

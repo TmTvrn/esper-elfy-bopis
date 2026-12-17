@@ -5,17 +5,17 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/face.png",
-    "commit": null,
-    "sha256": "3ef07ea929aa91ca06184937842fe201a0d6ab00713a5aca3f470b51619bfa85",
-    "bytes": 768141,
-    "width": 628,
-    "height": 540,
+    "commit": "1b84255ed33ad364968347d2e0691ebc78340bf2",
+    "sha256": "b5844ca7826d1fd0883d9ed50b7a4aaeb517aaad3e798bc4c4c4c1ba6b858ce1",
+    "bytes": 828688,
+    "width": 1256,
+    "height": 1080,
     "mode": "RGBA"
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
-    "made": "2026-12-17T22:57:05Z",
+    "repo_head": "7cfa94b53abf00a4d8402f47c5b2729f8c40d4b1",
+    "made": "2026-12-17T23:55:02Z",
     "params": {
       "kind": "face",
       "sizes": [
@@ -43,8 +43,8 @@
       "file": "face.webp",
       "width": 1024,
       "height": 1024,
-      "bytes": 291394,
-      "sha256": "3601cf99f11b4058a8431193b01b69c8d06859894ade2b3639a9dc71ff6b77a9",
+      "bytes": 53908,
+      "sha256": "ae70fca322744476a45200b1b0b80b1d69577026724eb21cc1db14b636c2919f",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         0,
@@ -64,8 +64,8 @@
       "file": "face.png",
       "width": 1024,
       "height": 1024,
-      "bytes": 1519667,
-      "sha256": "babc33bb0755c89e478570c73b05f1fb381a0a3708a9b819ada69a35c5eff8c0",
+      "bytes": 629492,
+      "sha256": "2735bc16db0235ed7a1a93be87dda7c97300c9ee78a920041b18b39981047f7e",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         0,
@@ -85,8 +85,8 @@
       "file": "face-512.webp",
       "width": 512,
       "height": 512,
-      "bytes": 111160,
-      "sha256": "7a66a9ca39acc9cb3408ea5620844f9df849f6740fba5562ea81a88d26a85957",
+      "bytes": 21832,
+      "sha256": "1cf0ed9c900c7dc9b39fef547a8362f9f65494606b8530574cf7a45d44ba6ee6",
       "gpu_bytes_rgba8_mips": 1398100,
       "content_px": [
         0,

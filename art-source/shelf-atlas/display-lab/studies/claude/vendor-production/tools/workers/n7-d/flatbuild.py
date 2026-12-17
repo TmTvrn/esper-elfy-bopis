@@ -27,8 +27,10 @@ def median_edge(path):
     return '#%02x%02x%02x' % tuple(int(v) for v in np.median(ring[:, :3], 0))
 
 
-def build(job, template, args, face='face.png', span_deg=None, copy='', size_line='', ink='#1d1d1d', flood=None, paper=None):
-    """template 'label' (wrap) or 'pouch'. span_deg: angular span of the unwrapped face (labels)."""
+def build(job, template, args, face='face.png', span_deg=None, copy='', size_line='', ink='#1d1d1d', flood=None, paper=None, extras=None):
+    """template 'label' (wrap) or 'pouch'. span_deg: angular span of the unwrapped face (labels).
+    extras: optional linked overlays drawn on top of the face, each {'href': repo path, 'panel': name, 'rect': [x, y, w, h] mm
+    relative to that panel, 'id': ...} (e.g. the Solweft trim strip)."""
     slug = job.replace('/', '__')
     out = os.path.join(FLATS, slug); os.makedirs(out, exist_ok=True)
     fdir = os.path.join(FACES, slug)
@@ -84,6 +86,11 @@ def build(job, template, args, face='face.png', span_deg=None, copy='', size_lin
         copy_rect = [B[0] + 12, B[1] + B[3] * 0.48, B[2] - 24, B[3] * 0.4]
         type_rect = [B[0] + 12, B[1] + B[3] * 0.12, B[2] - 24, B[3] * 0.3]
         notes.append('back panel art is drawn upright here, then the group is turned 180 deg to match the flat')
+    for ex in (extras or []):
+        pr = P[ex.get('panel', 'front')]['rect']; ex_x, ex_y, ex_w, ex_h = ex['rect']
+        href = os.path.relpath(os.path.join(REPO, ex['href']), out)
+        parts.append(f'<image id="{ex.get("id", "extra")}" x="{pr[0] + ex_x:.2f}" y="{pr[1] + ex_y:.2f}" width="{ex_w:.2f}" height="{ex_h:.2f}" preserveAspectRatio="none" href="{href}"/>')
+        notes.append(f'{ex.get("id", "extra")}: {ex.get("note", ex["href"])}')
     # type (outlined SVG, linked)
     tw, th = json.load(open(os.path.join(fdir, 'type-outlined.json')))['output_size'] if os.path.exists(os.path.join(fdir, 'type-outlined.json')) else (0, 0)
     tparts = []

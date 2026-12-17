@@ -9,8 +9,8 @@
   <rect x="91.12" y="-3.00" width="68.75" height="76.00" fill="#2b2a1e"/>
   <rect x="153.88" y="-3.00" width="68.75" height="76.00" fill="#2b2a1e"/>
   <rect x="216.62" y="-3.00" width="37.38" height="76.00" fill="#2b2a1e"/>
-  <image id="face" x="85.06" y="0.23" width="80.88" height="69.54" preserveAspectRatio="none" href="../../../faces/studies__red-mill-counter-tin/face.png"/>
-  <image id="type" x="34.38" y="28.35" width="48.68" height="13.30" href="../../../faces/studies__red-mill-counter-tin/type-outlined.svg"/>
+  <image id="face" x="85.06" y="0.23" width="80.88" height="69.54" preserveAspectRatio="none" href="../../../../faces/_archive/studies__red-mill-counter-tin__source-name/face.png"/>
+  <image id="type" x="34.38" y="28.35" width="48.68" height="13.30" href="../../../../faces/_archive/studies__red-mill-counter-tin__source-name/type-outlined.svg"/>
   <text id="copy" x="192.28" y="13.00" font-family="Inter, sans-serif" font-size="5.00" fill="#f1e2c4" text-anchor="middle"><tspan x="192.28" dy="0.00">House spice from</tspan><tspan x="192.28" dy="6.25">the burger</tspan><tspan x="192.28" dy="6.25">counter. Twist</tspan><tspan x="192.28" dy="6.25">the knob and</tspan><tspan x="192.28" dy="6.25">shake over the</tspan><tspan x="192.28" dy="6.25">tray.</tspan></text>
   <text id="size" x="192.28" y="61.00" font-family="Inter, sans-serif" font-size="3.00" fill="#f1e2c4" text-anchor="middle">Provisional size: tin 80 mm across, wrap 70 mm tall (game mm)</text>
 </g>

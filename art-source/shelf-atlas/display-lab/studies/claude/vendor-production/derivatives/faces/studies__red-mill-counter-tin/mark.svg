@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<linearGradient id="ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b43f10"/><stop offset=".55" stop-color="#8a1c0c"/><stop offset="1" stop-color="#540903"/></linearGradient>
+<radialGradient id="glow" cx=".68" cy=".25" r=".55"><stop offset="0" stop-color="#4b4528"/><stop offset=".7" stop-color="#362310"/><stop offset="1" stop-color="#1b0b05"/></radialGradient>
+<linearGradient id="gilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#de8321"/><stop offset=".5" stop-color="#f7d58a"/><stop offset="1" stop-color="#e2a640"/></linearGradient>
+</defs>
+
+<g><line x1="91.8" y1="226.0" x2="45.5" y2="213.6" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="99.1" y1="206.4" x2="55.8" y2="185.6" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="109.9" y1="188.5" x2="71.3" y2="160.0" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="123.8" y1="172.9" x2="91.2" y2="137.7" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="140.4" y1="160.2" x2="114.9" y2="119.5" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="159.1" y1="150.7" x2="141.5" y2="106.1" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="179.2" y1="145.0" x2="170.3" y2="97.8" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="200.0" y1="143.0" x2="200.0" y2="95.0" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="220.8" y1="145.0" x2="229.7" y2="97.8" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="240.9" y1="150.7" x2="258.5" y2="106.1" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="259.6" y1="160.2" x2="285.1" y2="119.5" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="276.2" y1="172.9" x2="308.8" y2="137.7" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="290.1" y1="188.5" x2="328.7" y2="160.0" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="300.9" y1="206.4" x2="344.2" y2="185.6" stroke="#de8321" stroke-width="7" stroke-linecap="round"/>
+<line x1="308.2" y1="226.0" x2="354.5" y2="213.6" stroke="#de8321" stroke-width="7" stroke-linecap="round"/></g>
+<g id="seed">
+<path d="M196.2,174.6 C158.2,195.5 122.1,243.0 131.6,292.4 C139.2,328.5 173.4,349.4 196.2,353.2 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="2.8" transform="rotate(-5 200.0 353.2)"/>
+<path d="M203.8,174.6 C241.8,195.5 277.9,243.0 268.4,292.4 C260.8,328.5 226.6,349.4 203.8,353.2 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="2.8" transform="rotate(5 200.0 353.2)"/>
+<path d="M160.1,225.9 C152.5,252.5 154.4,290.5 171.5,319.0" fill="none" stroke="#de8321" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+<path d="M239.9,225.9 C247.5,252.5 245.6,290.5 228.5,319.0" fill="none" stroke="#de8321" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+<circle id="seed-hole" cx="200.0" cy="266.8" r="14.2" fill="#1b0b05" stroke="#de8321" stroke-width="3.8"/>
+</g>
+<g id="plume" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200.0,178.4 C188.6,148.0 230.4,130.9 222.8,100.5 C215.2,72.0 177.2,77.7 182.9,104.3 C186.7,121.4 209.5,119.5 207.6,104.3" stroke="#de8321" stroke-width="10.4"/>
+<path d="M200.0,178.4 C188.6,148.0 230.4,130.9 222.8,100.5 C215.2,72.0 177.2,77.7 182.9,104.3 C186.7,121.4 209.5,119.5 207.6,104.3" stroke="#f4c684" stroke-width="3.1" opacity=".85"/>
+<path d="M205.7,180.3 C230.4,159.4 262.7,149.9 268.4,119.5 C274.1,94.8 255.1,81.5 241.8,92.9" stroke="#de8321" stroke-width="7.6"/>
+<path d="M205.7,180.3 C230.4,159.4 262.7,149.9 268.4,119.5 C274.1,94.8 255.1,81.5 241.8,92.9" stroke="#f4c684" stroke-width="2.3" opacity=".85"/>
+<path d="M194.3,180.3 C169.6,163.2 146.8,149.9 144.9,123.3 C143.0,104.3 160.1,96.7 169.6,106.2" stroke="#de8321" stroke-width="7.6"/>
+<path d="M194.3,180.3 C169.6,163.2 146.8,149.9 144.9,123.3 C143.0,104.3 160.1,96.7 169.6,106.2" stroke="#f4c684" stroke-width="2.3" opacity=".85"/>
+</g>
+<circle id="aperture" cx="196.2" cy="100.5" r="6.6" fill="#1b0b05" stroke="#f4c684" stroke-width="2.8"/>
+</svg>
