@@ -1,4 +1,4 @@
-// Contract for the two imported, unmodified GLBs from 1359258. Read only
+// Contract for the original GLBs in 1359258 and the revisions in 298bfed. Read only
 // the known glTF layout of this handoff. Never load scripts or external URIs.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -6,11 +6,13 @@ import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
 const studies=[
-  ['mab-milktooth/mab_milktooth','mab_milktooth',3978,2167],
-  ['hushlurk/hushlurk','seam_stalker',1522,819]
+  ['mab-milktooth/mab_milktooth_study','mab_milktooth',3978,2167],
+  ['hushlurk/hushlurk_study','seam_stalker',1522,819],
+  ['round-2/mab-milktooth/mab_milktooth_r2','mab_milktooth',4204,2298],
+  ['round-2/hushlurk/hushlurk_r2','seam_stalker',1362,751]
 ]
 function read(name){
-  const b=readFileSync(new URL('../studies/neon/'+name+'_study.glb',import.meta.url))
+  const b=readFileSync(new URL('../studies/neon/'+name+'.glb',import.meta.url))
   assert.equal(b.toString('ascii',0,4),'glTF','fetch Git LFS assets for '+name)
   const end=20+b.readUInt32LE(12)
   const doc=JSON.parse(b.toString('utf8',20,end))
@@ -70,9 +72,11 @@ function intersections(triangles){
 }
 
 const {accents}=buildFloor()
-for(const [name,id,triangles,welded] of studies)test(id+' uses the correct two placements and self-contained PBR maps',t=>{
+for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two placements and self-contained PBR maps',t=>{
   const {doc,bytes,pos,uv,normals,indices}=read(name)
-  assert.deepEqual(doc.nodes,[{mesh:0,name:id}])
+  const revised=name.startsWith('round-2/')
+  assert.deepEqual(doc.nodes,[{mesh:0,name:id,...revised?{extras:{model:id,study:'neon-round-2'}}:{}}])
+  assert.ok(doc.buffers.every(buffer=>!buffer.uri))
   assert.equal(doc.materials.length,1)
   assert.equal(doc.images.length,3)
   for(const img of doc.images){
@@ -119,5 +123,5 @@ for(const [name,id,triangles,welded] of studies)test(id+' uses the correct two p
   t.diagnostic(pairs.length+' overlapping UV pairs, summed area '+summed.toFixed(2)+' texels. '+JSON.stringify(pairs.slice(0,2)))
   // Regression ceiling for the unedited handoff. A revised bake should
   // aim for zero and must never add overlaps.
-  assert.ok(id==='mab_milktooth'?pairs.length<=28&&summed<165:pairs.length===0)
+  assert.ok(!revised&&id==='mab_milktooth'?pairs.length<=28&&summed<165:pairs.length===0)
 })

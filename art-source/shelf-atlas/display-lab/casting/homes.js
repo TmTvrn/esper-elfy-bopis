@@ -65,8 +65,9 @@ function show(row,changes){
   if(replaced)detail.append(make('p','Replaced at '+replaced.stop+' with a '+replaced.prop.toLowerCase()+'.','note'))
   if(id==='mab_milktooth'||id==='seam_stalker'){
     const compare=make('p',null,'note')
-    compare.append(link('Inspect the Neon study','../floor/?visit=cabinet&toy='+id+'&cast=neon'),
-      '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon'))
+    compare.append(link('Inspect the revised cast','../floor/?visit=cabinet&toy='+id+'&cast=neon2'),
+      '  ·  ',link('First Neon study','../floor/?visit=cabinet&toy='+id+'&cast=neon'),
+      '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon2'))
     detail.append(compare)
   }
   if(['wax_wailer','bell_crawler','peony','brack'].includes(id)){

@@ -55,9 +55,10 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       // hand inspection must register the same geometry under Gallery 14.
       let geometry=castGeometry(toy,originalCast)
       let material=glass?clear:painted
-      if(cast==='neon' && (model==='mab_milktooth'||model==='seam_stalker')){
+      if((cast==='neon'||cast==='neon2') && (model==='mab_milktooth'||model==='seam_stalker')){
         const path=model==='mab_milktooth'?'mab-milktooth/mab_milktooth':'hushlurk/hushlurk'
-        const url=new URL('../studies/neon/'+path+'_study.glb',import.meta.url)
+        const file=cast==='neon2'?'round-2/'+path+'_r2.glb':path+'_study.glb'
+        const url=new URL('../studies/neon/'+file,import.meta.url)
         const {scene}=await new GLTFLoader().loadAsync(url.href)
         const study=scene.getObjectByName(model)
         geometry=study.geometry
