@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "TAFFY CIRCUIT PIXEL POD",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png",
+    "commit": null,
+    "sha256": "a70e2ae869593901a9ea7b8428b42eed679f1befd2a59a08df258400c4129e8a",
+    "bytes": 1999012,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:29Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 155912,
+      "sha256": "429f4526781092f3f34e6f4b62b8e20493779443fb86aa8c2191c66632aabd83",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1264873,
+      "sha256": "d650f08423136d6f7d58d920c3007d5f3cad787320f038cca04002323aa15194",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 55266,
+      "sha256": "ef18b0d6d2bb92c12ca4aa1cb6c719f2545b888d93de30c9f9a903d5f93860d8",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "job_id": "retail/taffy-circuit-pixel-pod",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d8611d3aedb137026db0ccc4ab0d9b6eb31a85ba4703dd80f8e07d4cddea1bea",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Pixel rhythm pod"
+  }
+}

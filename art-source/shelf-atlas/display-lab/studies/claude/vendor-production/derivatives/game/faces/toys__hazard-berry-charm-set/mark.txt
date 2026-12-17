@@ -1,0 +1,23 @@
+HAZARD PULSE
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for HAZARD PULSE (toys/hazard-berry-charm-set), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/hazard-berry-charm-set
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene-jar.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/hazard-berry/hazard-berry-scene-accessories.png
+art-source/shelf-atlas/display-lab/casting/refs/springjeer.jpg
+
+Prompt
+Create a collectible toy still life, landscape 3:2. A real artist vinyl charm with its closed pocket-sized collector tub and two die-cut stickers, a set of four pieces photographed on black plum satin. The dark surface catches one broad magenta reflection. Medium-high three-quarter product view. Tub back left and charm on its right, stickers angled apart in the foreground, generous clear dark space between edges, everything fully included in frame. The silhouette of the charm fits well inside the tub. Get close enough to see molded vinyl seams, the sharp mechanical closure on the swivel clasp and the cut paper edges. Deep focus. Single bright white glint in the chrome hardware, broad soft key, grounded contact shadows.
+
+The character answers a visual joke. What if a spring tried to keep itself from uncoiling? Take only the wicked timing and tension from the last reference. One fat smooth grape-purple vinyl coil squeezed into an asymmetric rounded TRIANGLE with two stacked turns. A tiny matte ink-black face lives in the gap, its narrow pale eyes darting sideways in mock alarm at its own loose purple end springing out, one eye screwed tight. Single uninterrupted tube body. No arms or legs. One tiny pink end cap. The upper turn swells into a stout pierced eyelet. A real silver split ring passes through this hole and holds a shiny swivel lobster clasp resting on the surface. Print the very same creature twice as two white-bordered little stickers, a scrunched-up tightly wound version and the same creature sprung way open, both with that pink end cap. No extra objects.
+
+Borrow the proportions from reference two's squat clear collector jar. Make it translucent violet injection-molded plastic, wide screw lid with grippy flutes, a single molded triangular coil symbol visible on top. A short inky wrap label on its front gets the extravagant liquid lettering of reference one, adapted to a new name. Write precisely “HAZARD” in inflated glossy hot pink over “PULSE” in thick, flowing violet strokes with a pale keyline. Preserve all counters. One yellow and black caution tape from the seal snakes behind the H, peeks through the gap between words and reemerges just under the E. Use reference three only for that overlapping rhythm. ABSOLUTELY NO fruit, clustered beads, leaves, food references, animals, antennae, people, fashion items, website, slogans or other words anywhere.
+
+Original master · 1536 × 1024 px · native, no upscaling

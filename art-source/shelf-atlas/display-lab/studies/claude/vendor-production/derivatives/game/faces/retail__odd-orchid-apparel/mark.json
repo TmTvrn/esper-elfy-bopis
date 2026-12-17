@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Odd Orchid",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/mark.png",
+    "commit": null,
+    "sha256": "b9e9c67964a12eaec4930ac60445e7623ee8c9df1b28f8c8be4700fa813254d6",
+    "bytes": 467632,
+    "width": 541,
+    "height": 640,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:06Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 135826,
+      "sha256": "904da5390dedab31027cdf0562bf6ba0f507089c7022fd3bdfb5c718f253ceef",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        79,
+        0,
+        866,
+        1024
+      ],
+      "uv": [
+        0.077148,
+        0.0,
+        0.922852,
+        1.0
+      ],
+      "aspect_h_over_w": 1.182448
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 655584,
+      "sha256": "9f77a4cec23d7a90001ff1c3736503612700ec6491c098cd49dc11ee14140d91",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        79,
+        0,
+        866,
+        1024
+      ],
+      "uv": [
+        0.077148,
+        0.0,
+        0.922852,
+        1.0
+      ],
+      "aspect_h_over_w": 1.182448
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 52408,
+      "sha256": "c1427f8d33cbd92952274397450fabc877eae3cd65c2c22e8209708dc26c8e7a",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        39,
+        0,
+        433,
+        512
+      ],
+      "uv": [
+        0.076172,
+        0.0,
+        0.921875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.182448
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    541,
+    640
+  ],
+  "job_id": "retail/odd-orchid-apparel",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

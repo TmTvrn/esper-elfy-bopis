@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "RIFT ECHO DRUMS",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.png",
+    "commit": null,
+    "sha256": "7750409af2284e28152446293e1c06846a34a0d1a0df16cc2379a40c15916d82",
+    "bytes": 790732,
+    "width": 1152,
+    "height": 864,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:08Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 81648,
+      "sha256": "7d7792875b9e615ea6211e0e47f13460a85d7ad1bc67448f76111c3fbd88f0b1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        128,
+        1024,
+        768
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 616509,
+      "sha256": "80db4c317af25c4d1ca2517be415e5bbb5a5fb9147a34a458deed9137ddf703c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        128,
+        1024,
+        768
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 27678,
+      "sha256": "00371eb68581ca9101378945729bf96daf3708661f3f3d4dbb580d51b2be3661",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        64,
+        512,
+        384
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    }
+  ],
+  "job_id": "studies/jireh-rift-echo-drums",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "RIFT Echo Drums"
+  }
+}

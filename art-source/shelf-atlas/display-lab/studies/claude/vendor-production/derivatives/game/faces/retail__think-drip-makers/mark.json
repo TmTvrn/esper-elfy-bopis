@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "THINK DRIP",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/mark.png",
+    "commit": null,
+    "sha256": "454d7a1d163d2246f88211059f713e6a4c86c6f8728a41a5d74e3bfe4e0eb46a",
+    "bytes": 85863,
+    "width": 233,
+    "height": 154,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:35Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 82808,
+      "sha256": "a6d41bb786d42f2dfd958e6e63f05059ef5283a2260e738186d3607809358fe2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        677
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.661133
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 798738,
+      "sha256": "abef37e6e0385031444c0e753de52bca03a3ed9509e7b3f3ead769dca5a708fb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        677
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.661133
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 40242,
+      "sha256": "26a41fe6665838f60d67b0faacdf604dc8ed6670cdfd37d5e4ccb77ebf9273fd",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        87,
+        512,
+        338
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.830078
+      ],
+      "aspect_h_over_w": 0.660156
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    233,
+    154
+  ],
+  "job_id": "retail/think-drip-makers",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Think Drip · ink maze"
+  }
+}

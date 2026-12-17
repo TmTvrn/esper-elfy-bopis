@@ -1,0 +1,21 @@
+Charmstorm studio
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Charmstorm studio (gear/charmstorm-letter-studio), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/charmstorm-letter-studio
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/charmstorm-studio/charmstorm-studio-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/charmstorm-studio/charmstorm-studio-scene.png
+
+Prompt
+Photograph one real hands-on maker kit in an orderly 3:2 horizontal overhead flat lay. Bold graphic silhouette and tactile product design. Saturated matte violet packaging board surrounds a large rounded, irregular turquoise inset tray, with just one fat lacquered hot-pink splash coming in from its left perimeter, like the swooping forms of image 2. Clean whole product, all components fully in frame. One continuous shot, absolutely vertical lens, fibers and chrome standing out from the backing beneath a raking strip of daylight.
+
+The name IS the product. In the upper half of the tray, faithfully reproduce the two rows of the dimensional handmade logo from image 1. Each individual glyph is a removable jewellery bead nesting snugly inside its own precisely letter-shaped turquoise recess with a fine dark shadow gap around it and one shallow fingernail notch. Spell “Charmstorm” once in big beads, exact order C h a r m s t o r m, blush confetti C, fuzzy violet h, sparkling cyan a, mirror metal r, candy yellow m, pink s, a banded t, clear glittery o, checkerboard r, yellow m. The word “Studio” snapped in below in six smaller mixed-shape tile beads, exactly one letter per tile. Let loose thin hot pink satin cord peek through the generous side-drilled eyelets and reappear between the letters. Give all beads visibly hollow threading holes. Hand-cut contours, plush nap, real checker lacquer, foil inclusions, dimensional shadows rather than flat printing.
+
+In the lower half present a take-home project in progress. A single half-finished bracelet made of alternating thick violet flock, chrome and clear glitter donut beads on a hot-pink braided cord, curled as a broad C. Bare pink tip protrudes beyond the final ring. Just a small air gap separates this tip from the visible hole of the next waiting yellow glitter bead. Make that next move unmistakable. No hands, people, animals, web layout, controls, labels, other text or extra logos.
+
+Original master · 1536 × 1024 px · native, no upscaling

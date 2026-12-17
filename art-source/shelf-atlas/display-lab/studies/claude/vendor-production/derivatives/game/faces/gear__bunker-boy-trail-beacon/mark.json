@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "BUNKER BOY TRAIL BEACON",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/mark.png",
+    "commit": null,
+    "sha256": "df5c2baa0c86016a1df78efcb9e397d7af6ae448675e21d05c03dafb4d75a5cf",
+    "bytes": 159866,
+    "width": 363,
+    "height": 216,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:26Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 101066,
+      "sha256": "807b7690bc8f9fc1ea5ef98892db0a17d493a360cacde3df42a735bcf3ff740a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        207,
+        1024,
+        609
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.797852
+      ],
+      "aspect_h_over_w": 0.594727
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 661704,
+      "sha256": "1853d620cc22091bc993fe3c6756b4903fa04fd6e46077ef8caffe2190f47fb1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        207,
+        1024,
+        609
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.797852
+      ],
+      "aspect_h_over_w": 0.594727
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 47540,
+      "sha256": "70f98239368cd6d1c720545819ac50ae8a954ab1742efcd8eff5fa18d3bdcb83",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        103,
+        512,
+        305
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.595703
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    363,
+    216
+  ],
+  "job_id": "gear/bunker-boy-trail-beacon",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Clip-on trail beacon"
+  }
+}

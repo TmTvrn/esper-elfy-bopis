@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "VF COPPER TURN TILE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "25c1dd7fa338a3b6a3a7ed74fbca779a8000c6538f77b5570688f941135ff4da",
+    "bytes": 28756,
+    "width": 128,
+    "height": 128,
+    "mode": "RGB"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:54Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 55228,
+      "sha256": "dbbf25aad645969a5046fadd3bcbb8046a91066c61a102c434f5515850c1d206",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 575180,
+      "sha256": "0a4a16127e44546f09a86c26123bef819a6fd947f7d7785863cabedc313091bb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 23370,
+      "sha256": "30ff5320d31dbd7597ffa23e019ce1a04d75febb9f58ef80993a881999d2c391",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "job_id": "retail/vitra-floor-track-tiles",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "7bedd21e82300663d39eec918ff5ca560335d6ca10c050a7dc7e7866ce3f4f98",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "title": "Copper turn tile",
+    "note": null
+  }
+}

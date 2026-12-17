@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "GLOSS GARAGE GLIDE SHELLS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "159838fdb62d7b05026dce985906b0ebd1e0c86597bb4412f8d306aacbc94554",
+    "bytes": 76544,
+    "width": 370,
+    "height": 134,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:52Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 48608,
+      "sha256": "caf0d20e345509c89c7978108d9f1264b90eb64c3b8a140b69986266e7912d9e",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        70,
+        1024,
+        371
+      ],
+      "uv": [
+        0.0,
+        0.138672,
+        1.0,
+        0.863281
+      ],
+      "aspect_h_over_w": 0.362305
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 374887,
+      "sha256": "6be03408ff8e5c03721e854f4ca116a51da133ec348aa6a21425ec815d680231",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        70,
+        1024,
+        371
+      ],
+      "uv": [
+        0.0,
+        0.138672,
+        1.0,
+        0.863281
+      ],
+      "aspect_h_over_w": 0.362305
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 22698,
+      "sha256": "a5e8ce0e874de6b565bdf0e5224f60c461e4751b20af6c8814f9e84d368d4127",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        35,
+        512,
+        185
+      ],
+      "uv": [
+        0.0,
+        0.140625,
+        1.0,
+        0.863281
+      ],
+      "aspect_h_over_w": 0.361328
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    370,
+    134
+  ],
+  "job_id": "gear/gloss-garage-shell-kit",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__gloss-garage-shell-kit/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

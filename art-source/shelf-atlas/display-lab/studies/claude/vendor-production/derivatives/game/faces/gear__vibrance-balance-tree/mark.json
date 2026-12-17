@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "VIBRANCE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "e3193a0c3ad49dbdb1ea89befdd276fdf6a77c6b2c28f730b60da4be25197553",
+    "bytes": 1822535,
+    "width": 1224,
+    "height": 1225,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:29Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 296330,
+      "sha256": "d01e617331a2951e738aa8dbd47744dd9fea1470b6bd412e3e26c5fe794ef72a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1023,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        0.999023,
+        1.0
+      ],
+      "aspect_h_over_w": 1.000978
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1303699,
+      "sha256": "4d9560446ba8327426a800db79015eacd1af8eafcc9cf400d974988b129f82cd",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1023,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        0.999023,
+        1.0
+      ],
+      "aspect_h_over_w": 1.000978
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 114638,
+      "sha256": "fa4c67490ea65f5c7b5aac701663fc715a4f3b210692ad7b361b7c9904ef3ab5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1224,
+    1225
+  ],
+  "job_id": "gear/vibrance-balance-tree",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "7a28c490635ef7d9368bc9ac678ff136af601f3b6d3ce9f0542b1bf92c0d0730",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Balance tree"
+  }
+}

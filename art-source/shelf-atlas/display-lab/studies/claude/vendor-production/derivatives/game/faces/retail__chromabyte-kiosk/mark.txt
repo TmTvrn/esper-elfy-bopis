@@ -1,0 +1,15 @@
+CHROMABYTE Tricolor crisps
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for CHROMABYTE Tricolor crisps (retail/chromabyte-kiosk), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Reference material in studies/astra/packaging/references/
+chromabyte/chromabyte-pack.png
+
+Prompt
+Design the actual print artwork for the front of a bag of irresistible alien vegetable crisps in an extravagant extraterrestrial toy emporium. A perfectly flat full bleed square 1:1 graphic, straight-on, no bag mockup or edges. Take only the spectacular colorful bubbled chip surface from the provided reference. Completely invent the artwork. The viewer sees wall-to-wall print: a matte deep midnight-aubergine field. A commanding bespoke cream chunky italic display wordmark "CHROMABYTE" spelled precisely, with subtle warm orange drop shadow, occupies most of the width across the top in one beautiful line with a small square bite missing in the top right of the B. Under this a tiny but bold warm yellow phrase "Tricolor crisps". Absolutely no other lettering. Hero composition: a huge circular window occupying most of the lower two thirds, with three big square steps bitten out of its right edge. A glowing tangerine inner rim frames an appetizing photo-real avalanche of thin irregular ruby-magenta, emerald and marigold crisps within that window. Three especially vivid, paper thin, salt-crystal-dusted curled chips fly in front, each showing three clustered pinholes and luminous branching veins unique to the cross-section of a trifold alien tuber. Tiny cubes breaking from the stepped rim turn into dotted trajectories circling the snack. Three thoughtful bright spot color screenprint shapes, dry ink at the edges and a few flecks of gold. The visual language is high-end Japanese and Latin American snack packaging art, dynamic, sophisticated, rhythmic and very clearly structured at thumbnail size. Hero lettering and food fit safely within 90% of the square. Keep the outside corners flat dark indigo-purple. No Earth vegetables, no animals, no white bag, logo from the photo, hexagons, pricing, brand symbols, clutter, starfield, extra text or framing. Art only, no shadows outside the picture.
+
+Original master · 1254 × 1254 px · native, no upscaling

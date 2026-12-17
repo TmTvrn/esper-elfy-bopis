@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Ravine CLUB",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/mark.png",
+    "commit": null,
+    "sha256": "b198b3a6351530a2575cdbb24b3c30bf590538d50668ea55f59830927d0884a9",
+    "bytes": 422781,
+    "width": 582,
+    "height": 302,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:17Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 160184,
+      "sha256": "db5ac48d8cf1bf50850e0a4c1c8f0c30f99774c45f9d34df84fe265c3d6377ce",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        246,
+        1024,
+        531
+      ],
+      "uv": [
+        0.0,
+        0.241211,
+        1.0,
+        0.759766
+      ],
+      "aspect_h_over_w": 0.518555
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 838987,
+      "sha256": "6890c4ae54088583ff4cc2f477ce744cd6f98c16c3166dfee71db2eab5d590e1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        246,
+        1024,
+        531
+      ],
+      "uv": [
+        0.0,
+        0.241211,
+        1.0,
+        0.759766
+      ],
+      "aspect_h_over_w": 0.518555
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65078,
+      "sha256": "aef6eb25acc8b2274566816030f8eb08e775821430fc3fb2cf727bb2dc3970f5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        123,
+        512,
+        266
+      ],
+      "uv": [
+        0.0,
+        0.240234,
+        1.0,
+        0.759766
+      ],
+      "aspect_h_over_w": 0.519531
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    582,
+    302
+  ],
+  "job_id": "gear/ravine-club-trail-pack",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Canyon daypack"
+  }
+}

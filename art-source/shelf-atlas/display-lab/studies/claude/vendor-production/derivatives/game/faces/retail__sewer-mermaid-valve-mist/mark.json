@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Drainlight",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "9b3915413d260f9a15be36911d27cd5113c0511f3efc68ea968f3f21d9987d05",
+    "bytes": 549620,
+    "width": 915,
+    "height": 273,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:40Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 137004,
+      "sha256": "12c212357b6fbd8d4da6754080fdd699acc1703e6f9bbbc90ae9f767d409470b",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        103,
+        1024,
+        306
+      ],
+      "uv": [
+        0.0,
+        0.201172,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.298828
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 453843,
+      "sha256": "2e8cd5bed9e43ab4c520d1297b93b9418bbbb77c058844e94b39896f3ff34dd9",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        103,
+        1024,
+        306
+      ],
+      "uv": [
+        0.0,
+        0.201172,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.298828
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 52254,
+      "sha256": "e2168240127049f0683186a6a7a60c324fdf4cb4bfa86c55b7f99935ac528378",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        51,
+        512,
+        153
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.298828
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    915,
+    273
+  ],
+  "job_id": "retail/sewer-mermaid-valve-mist",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Valve mist"
+  }
+}

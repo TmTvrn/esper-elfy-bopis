@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "POP OPS ROCK DROP",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/mark.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "eca24824bf9f354720c9fb5a38717b461ce56b51339fdbbb052c997fe08698ec",
+    "bytes": 268438,
+    "width": 711,
+    "height": 202,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:17Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 89468,
+      "sha256": "ece8f9857723fd1c2e12e5034ebeb463ec6a766f3479cf8066764bed1b4c57f8",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        110,
+        1024,
+        291
+      ],
+      "uv": [
+        0.0,
+        0.216797,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.28418
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 470500,
+      "sha256": "535ae165d2b10c1debac9d56cdb3a99ff35d6cc6f064341a943e078bb0095f00",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        110,
+        1024,
+        291
+      ],
+      "uv": [
+        0.0,
+        0.216797,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.28418
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 33830,
+      "sha256": "037d797117b2a66b9e2f077bea7acdef76b9b2c6372fdd2586c65697177b0c92",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        55,
+        512,
+        145
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.283203
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    711,
+    202
+  ],
+  "job_id": "studies/junk-ops-rock-drop",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+    "master_px": [
+      1536,
+      1024
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Rock Drop",
+    "note": null
+  }
+}

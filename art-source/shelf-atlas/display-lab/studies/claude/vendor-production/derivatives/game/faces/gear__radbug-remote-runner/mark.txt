@@ -1,0 +1,21 @@
+R A D B U G REMOTE STUNT BUGGY
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for R A D B U G REMOTE STUNT BUGGY (gear/radbug-remote-runner), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/radbug-remote-runner
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/radbug/radbug-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/radbug/radbug-scene.png
+
+Prompt
+Landscape 3:2 professional product photograph of ONE factory-packed remote control stunt buggy. Strong fidelity to the first supplied RADBUG badge is the main goal. Use that full isolated badge unaltered as the entire raised die-cut carton header. Preserve the exact custom letter shapes and angles: red R, yellow A, royal blue D, white B, green U, orange G. Keep each inflated glossy letter panel's original scale, spacing, bolt heads, black bevels, black top bar, side tire edges, tiny red coils and yellow and orange underside skids. Top carton edge follows its mechanical outline with every dip and rise. Only “RADBUG” carries text.
+
+Beneath the logo is a broad, deep, dark molded display tray inside a clipped-corner window carton. Hero real toy: a short wheelbase radio buggy at rest secured with one chunky treaded wheel perched up over a sloping front corner of its tray to demonstrate the active suspension. Four huge black rubber tires, bright orange rims, black cage of thick bent tubes, glossy royal blue panels and acid lime bumpers. Make the red working coil springs behind the two front wheels easy to see, one slightly compressed. Show the entire toy cleanly in the left two-thirds of the window. At right set a matching squat two-stick controller upright in its own shaped pocket on a deep cobalt clipped-corner background panel. A huge cropped red coil spring graphic runs around the short side wall, inspired by reference two. No word balloons, people, insect imagery, other marks, website copy, numbers or props.
+
+Camera at toy height, frontal with the right return and folded edge just visible. Fit the whole box with a calm neutral gray border of studio space around it, soft shadow on the ground. A clean narrow glint at the outer edge of the PET window. Use controlled softbox highlights on the actual toys and high contrast on the name. Let orange satin rims, textured rubber and bright springs look tangible to the touch.
+
+Original master · 1536 × 1024 px · native, no upscaling

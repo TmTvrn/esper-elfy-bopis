@@ -1,0 +1,23 @@
+BOLT CREW FOLD-OUT SERVICE BAY
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for BOLT CREW FOLD-OUT SERVICE BAY (toys/mobile-mechanic-bench), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/mobile-mechanic-bench
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mobile-mechanic/mobile-mechanic-logo.png
+art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp
+art-source/shelf-atlas/pack-study/study-02/05/023-02.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/c-and-b/c-and-b-logo.png
+
+Prompt
+Take a real studio catalog photograph of ONE complete boxed interplanetary toy mechanic's playset. Horizontal 3:2, comfortable margin on every side on a cool light concrete sweep, box almost square to camera with a slim visible cobalt carton side and top. Powerful dark charcoal and signal yellow package front cut open for one vast polygonal clear window. Taut PET glints only at the edges. Design a box a child could actually carry with a real folded card handle and radiused corners, crisp printed ink, folded tabs and tabs retaining the toys.
+
+Make the physical toy in the window a very close sculptural interpretation of the VAN in reference 1. An unbadged, chunky, streamlined charcoal van faces right with diagonal yellow bars and chunky tread on yellow hubs. Giant opening in its flank with a visible lower hinge, side panel lowered outward horizontally as a workbench. In the lit opening, two tiny warm working lamps pick out a graduated row of little chrome sockets and bright red drawers. On that bench a bright yellow toy double grabber with two angular segmented arms bending inwards like reference 4's arch, dark jaws, visible pin joints, central silver hex bolt. On the interior card to the left, print a small crisp graphic vignette of the yellow CRANE from reference 3 with black tread, yellow hubs and orange boom. Show the attachment going on the boom tip with one oversized matching bolt and a curved motion arrow. No lettering on this drawing.
+
+At upper left use exactly the reference 2 “BOLT CREW” mark, yellow and cream, cobalt contour, real black tire for the O, chunky relief. Along the low front sill: two rows of large tightly fitted italic industrial cream capitals “MOBILE MECHANIC” on a diecut black nameplate with the reference 1 silhouette. Physically clipped to the right end of that nameplate like part of the logo, a large removable satin-silver toy wrench lying horizontally, its unmistakable open crescent jaw pointing outward to the right, gap clearly visible. The jaw fits the grabber bolt. This is a photograph of manufactured merchandise with believable material joins, print grain and shadows. Only text anywhere is “BOLT CREW” and “MOBILE MECHANIC”. Exclude automotive badges, any other marks, people, captions, watermarks or service graphics.
+
+Original master · 1536 × 1024 px · native, no upscaling

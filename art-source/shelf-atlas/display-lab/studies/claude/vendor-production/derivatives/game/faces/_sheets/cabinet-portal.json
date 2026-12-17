@@ -1,0 +1,664 @@
+{
+  "name": "cabinet-portal",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:37Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "cabinet-portal.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 278276,
+      "sha256": "41c7ca097241f3765c9e2ee13f937daacdd24f6caf3b6d6814def1f0982b6640",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "cabinet-portal.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1292663,
+      "sha256": "d73a34b9b60aaf7cbe112396ff3979cb674f2288bc5484cf76c98e2778e18e60",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.189498,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "cd4877d4426f2dd6f65109e752a712d63c422169a6b517c61853e9e7fed51a0e",
+        "bytes": 451665,
+        "width": 521,
+        "height": 438,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sector-13-puzzle-vault",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sector-13-puzzle-vault",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.939759,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "fb891a654525f0ce2d596f8d79b5113b8c06e2173f3d05a44c737d75de377f44",
+        "bytes": 1015027,
+        "width": 702,
+        "height": 747,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/fort-collins-turn-gate",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__fort-collins-turn-gate",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 3.795181,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face-2.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "26325e4a3076c1bdc4f2e2a2395bc97023cc3b591d8cc2eeff4b1e317d61088c",
+        "bytes": 179621,
+        "width": 630,
+        "height": 166,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/jireh-updraft",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__jireh-updraft",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.76506,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "ed4aea3fda041271223911cfb23642891d66db7bb82e6acafe6cc30dfb71d417",
+        "bytes": 1136000,
+        "width": 762,
+        "height": 996,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/jireh-updraft",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__jireh-updraft",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.500942,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "69ef7a762bd5114f86f3f120181423183252ca3bb8a30ea5c8acb28178beb7d0",
+        "bytes": 1070537,
+        "width": 532,
+        "height": 1062,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/junk-ops-cloud-stack",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__junk-ops-cloud-stack",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.550107,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "2a869ac36be1b42f233b47ef9d55c0653aaea0ecc4a4ab8e30445487ba6a90e3",
+        "bytes": 2182298,
+        "width": 1454,
+        "height": 938,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/junk-ops-rock-drop",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__junk-ops-rock-drop",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.782934,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face-2.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "285f807f9938df7055aac3433769320e4f21b78d1fbd5447dcf6711614b15837",
+        "bytes": 434543,
+        "width": 523,
+        "height": 668,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/matts-latch-hideout",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__matts-latch-hideout",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.775785,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "07f1b2f8ca9b5806c50adaa6b2b2cf33042838227a1aee07110bad258dd1563a",
+        "bytes": 410707,
+        "width": 519,
+        "height": 669,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/matts-latch-hideout",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__matts-latch-hideout",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.646188,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "e27f619ade38321ffabf2970b9a93d872c31c685be0ad6138019e04df759bb87",
+        "bytes": 2252985,
+        "width": 873,
+        "height": 1351,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/crush-protocol-heart-lock",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__crush-protocol-heart-lock",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.201258,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "01d2acef6094ea2ecb1f46673525e399755a21dcfe42623329e993d4678a3baa",
+        "bytes": 2785590,
+        "width": 1750,
+        "height": 795,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/cryptid-department-evidence",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__cryptid-department-evidence",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.777616,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93",
+        "bytes": 2690295,
+        "width": 1070,
+        "height": 1376,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/ghoul-patrol-searchlight",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__ghoul-patrol-searchlight",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.909722,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-2.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "bffef34085ba02e21b31679775bfcb9d5e72493fc4d79f4df7a47eb3fcbbee4f",
+        "bytes": 531442,
+        "width": 524,
+        "height": 576,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/hazard-berry-charm-set",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__hazard-berry-charm-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.439286,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-3.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "73315b25f6e94cb7a7e5f1952b56ef3dc6776ca9a78f9512453c1e36a6345849",
+        "bytes": 217656,
+        "width": 403,
+        "height": 280,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/hazard-berry-charm-set",
+      "face": "face-3",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__hazard-berry-charm-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.155488,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-4.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "d096eae043f1087d68c5e9b2b742d31746b1ebc4971bbfd5d7e2d497a75d348f",
+        "bytes": 470251,
+        "width": 707,
+        "height": 328,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/hazard-berry-charm-set",
+      "face": "face-4",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__hazard-berry-charm-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.788462,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "2c206417c3eb3a2bbe3b1045b33f1dd6af861d28baa13c1afd1ee643d6e2f77b",
+        "bytes": 312696,
+        "width": 558,
+        "height": 312,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/hazard-berry-charm-set",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__hazard-berry-charm-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.737705,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face-2.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "8846fa10783a9033f3cc2de621318605c2e56b7e0713067b2a3c7d7fab7a7360",
+        "bytes": 1001679,
+        "width": 675,
+        "height": 915,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/parasite-picnic-pack-comparison",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__parasite-picnic-pack-comparison",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.705818,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "5398c9212aacdc07045611e36a316f0c6b0b59f5faa54043f6f35fb89beea752",
+        "bytes": 1081294,
+        "width": 643,
+        "height": 911,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/parasite-picnic-pack-comparison",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__parasite-picnic-pack-comparison",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.922948,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/face.png",
+        "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+        "sha256": "b8c06a31ebd961599fbf3bffde77e13ac9a02139d15bba7ca460c43de3f1d311",
+        "bytes": 2646898,
+        "width": 1102,
+        "height": 1194,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/renewal-portal",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__renewal-portal",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.715655,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "07aa4e1d4f1f500cd0a2709dbc8518183de7cada56534b30e3fbd53b9061aa0d",
+        "bytes": 532811,
+        "width": 448,
+        "height": 626,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__rotten-cherry-arcade-mystery-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.720154,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "a55ffecee16dccd818db89ac9a254c0b006af50c2c1b620e0905afcfd246dc8d",
+        "bytes": 745026,
+        "width": 561,
+        "height": 779,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__rotten-cherry-arcade-mystery-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.774011,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png",
+        "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+        "sha256": "89c3569ed103a55cc6bac79603257579f0c730779d56cb75fbee27f8dedb2433",
+        "bytes": 1864657,
+        "width": 1570,
+        "height": 885,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/wingman-pilot-duo",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__wingman-pilot-duo",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2"
+    }
+  ],
+  "family": "cabinet-portal",
+  "wired": false
+}

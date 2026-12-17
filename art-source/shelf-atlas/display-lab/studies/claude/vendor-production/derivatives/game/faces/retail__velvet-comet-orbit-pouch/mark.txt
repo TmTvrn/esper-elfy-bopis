@@ -1,0 +1,21 @@
+Velvet Comet
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Velvet Comet (retail/velvet-comet-orbit-pouch), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/velvet-comet-orbit-pouch
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-comet/velvet-comet-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/velvet-comet/velvet-comet-scene.png
+
+Prompt
+One vertical 4:5 close editorial display card for a luxurious little purse with a secret. Real photographic still life on a deep plum matte ground with the whole pouch at a jaunty diagonal, the velvety front turned almost square to us. Keep the upper quarter for the “Velvet Comet” mark, faithfully following reference one. Hand-drawn sweeping, deeply slanted curves in burgundy over cobalt, thin raised gold bevel, gold-edged pink elliptical orbit and jewel-like dots. Preserve the star-shaped terminal. One legible logo, no other words. Use the second image for the luxurious blue quilting, plush surfaces and candy-pink resin.
+
+The star of the photograph is a solitary softly rounded royal blue velvet pouch in the lower three quarters. Oversized lofted diamond quilting and glancing cobalt highlights, subtle pressure creases. One hot pink braided cord describes a broad shallow orbital arc across the front of the bag, following a hidden zip in a curved seam. A tactile oversized translucent rose resin shooting comet with three tapered tails sits halfway along the braid. The cord passes through a visible drilled tunnel in its round glossy head. A little gold connector holds it against the concealed zipper slider. Show how the motion works, the stretch of seam behind the slider opens into one crescent-shaped mouth exposing glossy raspberry satin lining and the top of one small gold star tucked just inside. Ahead of the slider the velvet seam stays quietly shut. Loop a little warm cream hangtag from one side near the top, printed with the same pink curve ending in a small arrow and nothing else.
+
+Photograph with a large gridded key across the nap, a thin rim catching the tiny threads of the braid and one honey-colored accent on the gold hidden inside, dark velvety contact shadow. No scattered props, animals, models, text on the hangtag, other copy, labels, website graphics or price.
+
+Original master · 1122 × 1402 px · native, no upscaling

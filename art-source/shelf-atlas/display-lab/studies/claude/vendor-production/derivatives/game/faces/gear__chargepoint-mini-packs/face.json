@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Charge Point POWER DUO",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
+    "bytes": 2230046,
+    "width": 1009,
+    "height": 1354,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:30Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 145718,
+      "sha256": "bf9cc38676a561b2aa7fcf50fe89878463e6da040b4109a51c0f3753d9904fff",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        130,
+        0,
+        763,
+        1024
+      ],
+      "uv": [
+        0.126953,
+        0.0,
+        0.87207,
+        1.0
+      ],
+      "aspect_h_over_w": 1.342071
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1155542,
+      "sha256": "a0b2494c72231b6ece9d347d8eadf5013d78f3d03ed60f77525253c23d6fc710",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        130,
+        0,
+        763,
+        1024
+      ],
+      "uv": [
+        0.126953,
+        0.0,
+        0.87207,
+        1.0
+      ],
+      "aspect_h_over_w": 1.342071
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 38942,
+      "sha256": "9c29b2739ab6f89b42212ac22d1027f6c5c66be87b9b59112c0472973ef8a9d8",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        65,
+        0,
+        382,
+        512
+      ],
+      "uv": [
+        0.126953,
+        0.0,
+        0.873047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.340314
+    }
+  ],
+  "job_id": "gear/chargepoint-mini-packs",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

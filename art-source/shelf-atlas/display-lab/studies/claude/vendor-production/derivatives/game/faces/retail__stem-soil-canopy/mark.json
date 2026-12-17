@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Stem & Soil",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "1d5964ac45234676cbeb2499c90f5b1ab21bbe678d7afd385e434d0cd66ecd75",
+    "bytes": 65149,
+    "width": 160,
+    "height": 173,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:24Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 131276,
+      "sha256": "efddfbe10345f69bb3ff3c2345db2cd6643eefbc7297fab432d16a500f78da49",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        39,
+        0,
+        946,
+        1024
+      ],
+      "uv": [
+        0.038086,
+        0.0,
+        0.961914,
+        1.0
+      ],
+      "aspect_h_over_w": 1.082452
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 818912,
+      "sha256": "0d22203632530494601f418e9845b6e61e83b650d557a8999885045f0eb2beaa",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        39,
+        0,
+        946,
+        1024
+      ],
+      "uv": [
+        0.038086,
+        0.0,
+        0.961914,
+        1.0
+      ],
+      "aspect_h_over_w": 1.082452
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56924,
+      "sha256": "4852460a6f9c627883d82a222ee35ef2077bda156aef91d21b8d106b89dcb377",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        19,
+        0,
+        473,
+        512
+      ],
+      "uv": [
+        0.037109,
+        0.0,
+        0.960938,
+        1.0
+      ],
+      "aspect_h_over_w": 1.082452
+    }
+  ],
+  "trim_box_px": [
+    1,
+    1,
+    158,
+    171
+  ],
+  "job_id": "retail/stem-soil-canopy",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": "Branching structure with opening seed chambers and a hand-scale matching sample at Little Wild.",
+    "title": "Root to canopy"
+  }
+}

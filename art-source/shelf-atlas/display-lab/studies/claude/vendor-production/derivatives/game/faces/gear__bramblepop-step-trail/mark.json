@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "B r a m b l e p o p",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "c5d4f6127cfbc9565262cd0d4fe08cf83e2d7cee648fd735db7fae141b245605",
+    "bytes": 372240,
+    "width": 877,
+    "height": 195,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:58:18Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 110748,
+      "sha256": "0c6f2dc202cf82bd01e971e45300a5a2fadbd69c486461e63d353d1ac1001036",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        14,
+        1024,
+        228
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.945312
+      ],
+      "aspect_h_over_w": 0.222656
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 384755,
+      "sha256": "10649951a8f842bb4d8fb298f4c08b5d01200389f596b6b269ee920cbd0e66b4",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        14,
+        1024,
+        228
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.945312
+      ],
+      "aspect_h_over_w": 0.222656
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 36546,
+      "sha256": "4b41f314139b8b038481ca2d3627c37280c9c746da4bbba7c172451b03a14618",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        7,
+        512,
+        114
+      ],
+      "uv": [
+        0.0,
+        0.054688,
+        1.0,
+        0.945312
+      ],
+      "aspect_h_over_w": 0.222656
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    877,
+    195
+  ],
+  "job_id": "gear/bramblepop-step-trail",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1b2dd22f36a694031bc0ef266de05c6fad0f5c31b06f1bf0841168ffcc478b8c",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "note": null
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BOLT CREW SCRAP SNAP",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "94a1b0061f4e07e695c5214327c050c271402c61264d3bbefd0b543c89b2fdec",
+    "bytes": 3407873,
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:51Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 349000,
+      "sha256": "c3773410e118b9112d8a700a69c57bd1bd08216a3d622ee9186fcecd89063c08",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        128,
+        1024,
+        768
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1585253,
+      "sha256": "4655b934c68f1ad0e33e5b7bc7c98861edd18a5b8bde93f5b51a161662439ff4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        128,
+        1024,
+        768
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 101462,
+      "sha256": "88d1c7995bda08cdef69b015c7417cf7972e52a4c65fff892a6f0e7d5b318858",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        64,
+        512,
+        384
+      ],
+      "uv": [
+        0.0,
+        0.125,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.75
+    }
+  ],
+  "job_id": "toys/recycling-ron-scrap-snap",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "salvage",
+    "note": "Working press with a new illustrated Astra carton. Keep the real-store background study off the shelf.",
+    "title": "Scrap Snap"
+  }
+}

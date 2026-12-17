@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BOLT CREW TWIN CLAWS",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "5342790ebb509d11fbe941b1b98dc3be68ffa94467c97708c6cb66032e25e43b",
+    "bytes": 1231130,
+    "width": 918,
+    "height": 675,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:37Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 205228,
+      "sha256": "fcf30e8d021ef3ea5648704066e0ac20f7a8bec3780838e9e22342902a4e3c76",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        135,
+        1024,
+        753
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.868164
+      ],
+      "aspect_h_over_w": 0.735352
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1325847,
+      "sha256": "8dc648c60e4572403fec8a3e477a1d5f0c6e83497719455ec03152230409d6cb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        135,
+        1024,
+        753
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.868164
+      ],
+      "aspect_h_over_w": 0.735352
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 73124,
+      "sha256": "6b1a917ab1e33dbacfdce36fe53141a533dc6fbd7463e4bed318aabede9cdf50",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        68,
+        512,
+        376
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.867188
+      ],
+      "aspect_h_over_w": 0.734375
+    }
+  ],
+  "job_id": "toys/c-and-b-bolt-crew-claws",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__c-and-b-bolt-crew-claws/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": "Twin grabber at the salvage bench.",
+    "title": "Bolt Crew · Twin Claws"
+  }
+}

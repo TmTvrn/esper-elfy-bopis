@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Amber and stone",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "b23207b76402d2c681524f1078e1df46dad7609d7eeb9a10c6a7d3cd87a84a7a",
+    "bytes": 7225,
+    "width": 85,
+    "height": 40,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:07Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 82296,
+      "sha256": "2abe4eeab2b032d814e7dc2eaf0cffcb9a6bff0506bf02ffb0f83d42c00d101c",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        25,
+        1024,
+        462
+      ],
+      "uv": [
+        0.0,
+        0.048828,
+        1.0,
+        0.951172
+      ],
+      "aspect_h_over_w": 0.451172
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 224597,
+      "sha256": "e6ea9169d88f1ef4344d731c9b9a9880b18eb24c3f1161e6679d32e80749b825",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        25,
+        1024,
+        462
+      ],
+      "uv": [
+        0.0,
+        0.048828,
+        1.0,
+        0.951172
+      ],
+      "aspect_h_over_w": 0.451172
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 33976,
+      "sha256": "0fed8c2bcb3db5a26033f0e0e6f6240dfabe9cad6bee8ec5f3c413a3b3ed29b2",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        12,
+        512,
+        231
+      ],
+      "uv": [
+        0.0,
+        0.050781,
+        1.0,
+        0.953125
+      ],
+      "aspect_h_over_w": 0.451172
+    }
+  ],
+  "trim_box_px": [
+    1,
+    1,
+    82,
+    37
+  ],
+  "job_id": "retail/common-scent-gift-set",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Amber and stone"
+  }
+}

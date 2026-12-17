@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "PATCH BAY BEND THE BEAT",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/mark.png",
+    "commit": null,
+    "sha256": "3a4fc346611cdb72cd45b75cff6b66f775d669749b373cd214fc17aec3cdefbd",
+    "bytes": 78341,
+    "width": 505,
+    "height": 99,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:03Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 93298,
+      "sha256": "95ddf90669a66495d4882d2ea5b480824153d64299b0402400cf17c4d41c1754",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        27,
+        1024,
+        201
+      ],
+      "uv": [
+        0.0,
+        0.109375,
+        1.0,
+        0.894531
+      ],
+      "aspect_h_over_w": 0.196289
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 321814,
+      "sha256": "f49b5ee2032430ce2dd34fe77ddef6d57827c35d1729777c5868b2c8f5b9474f",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        27,
+        1024,
+        201
+      ],
+      "uv": [
+        0.0,
+        0.109375,
+        1.0,
+        0.894531
+      ],
+      "aspect_h_over_w": 0.196289
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 36556,
+      "sha256": "3a8514f21532130d9351d029910adb585f32b9a7dc2516ca40ccb1d7dbcb66f4",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        14,
+        512,
+        100
+      ],
+      "uv": [
+        0.0,
+        0.109375,
+        1.0,
+        0.890625
+      ],
+      "aspect_h_over_w": 0.195312
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    505,
+    99
+  ],
+  "job_id": "gear/patchbay-mini-synth",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "music",
+    "note": "Patchbay sign and twelve cartons beside a playable chord demo.",
+    "title": "Pocket patch synth"
+  }
+}

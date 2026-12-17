@@ -1,0 +1,374 @@
+{
+  "name": "ooze",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:39Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "ooze.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 129052,
+      "sha256": "4231f987debe6f40f2ca5eef1830cc8a859ed9adb660138e7210571ebafab8d5",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "ooze.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 648821,
+      "sha256": "7241856a3dcd9465b826bc04da8367049a8be15e41cfeda9500e620c132c15eb",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "a7141f270d018cdd5a69f9f3286bb5714fae77013b370e1581fff460a60f516c",
+        "bytes": 462849,
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/black-lagoon-ooze-tin",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__black-lagoon-ooze-tin",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.198148,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "3370c3c34785e4deb0127f696b389eb8b6eff418e49ec1d565c482e81f905baf",
+        "bytes": 62702,
+        "width": 107,
+        "height": 540,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/gunkworks-mixing-kit",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__gunkworks-mixing-kit",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.312963,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "dd13f251250d16cfa1b370b74ee89ccbe5ca1daa08036dcedd4f6a061f274d52",
+        "bytes": 712524,
+        "width": 709,
+        "height": 540,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/gunkworks-mixing-kit",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__gunkworks-mixing-kit",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.464286,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "abd0427462a18a4178669209e7cedd99d953337a34ec77c442bfc2b336e0f4b9",
+        "bytes": 242699,
+        "width": 621,
+        "height": 252,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/mondomold-spiral-mold",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__mondomold-spiral-mold",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.77504,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "659ced62771164711296f11a42131a13051ee05f35900f4c350ea509ada0f0e4",
+        "bytes": 2108932,
+        "width": 975,
+        "height": 1258,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/mutation-station-letter-kit",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__mutation-station-letter-kit",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.367713,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face-2.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "01e90e2337da42fd0fdaf088947885bf94b9737ac9c93dee5519d07c07c92e32",
+        "bytes": 224212,
+        "width": 528,
+        "height": 223,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/slime-division-tubs",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face-3.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "5590475bfe98774b534ad6c610427cd225799ff2d4127e4216f7c592533b5e3a",
+        "bytes": 95481,
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/slime-division-tubs",
+      "face": "face-3",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face-4.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "95fefdd674de131788690312f2ea0e22043ce464e8cd83c9e10a6f4d2bc08abb",
+        "bytes": 95053,
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/slime-division-tubs",
+      "face": "face-4",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.35426,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__slime-division-tubs/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "ff1113105295839d3312606657b33d8c222158771a486e6262068a8042970cbd",
+        "bytes": 226141,
+        "width": 525,
+        "height": 223,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/slime-division-tubs",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__slime-division-tubs",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.392185,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__sludge-bunny-local-creature/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "dca203d30d07adf72e4ab69b03f017d8a9458a7bbbf7e3d3ffb1ceca043e5e00",
+        "bytes": 1195009,
+        "width": 962,
+        "height": 691,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/sludge-bunny-local-creature",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__sludge-bunny-local-creature",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b8db669e31e93c780f8508ab7005fa6fe12a6bd09bf5221dce2f435b889d1f79"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.509777,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__swamp-club-local-life/face.png",
+        "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+        "sha256": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+        "bytes": 1649616,
+        "width": 1081,
+        "height": 716,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/swamp-club-local-life",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__swamp-club-local-life",
+      "master": null,
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3"
+    }
+  ],
+  "family": "ooze",
+  "wired": false
+}

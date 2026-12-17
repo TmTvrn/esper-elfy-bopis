@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "ARCHWAYS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/mark.png",
+    "commit": "efe84059cc1b5b0ed8a2e7061c83abafdd8d72cd",
+    "sha256": "b567e17db33c98fa94f8b736f62977dfd82ddfc0b8ae17872ec6754a215b3d6d",
+    "bytes": 544638,
+    "width": 796,
+    "height": 464,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:39Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 174610,
+      "sha256": "74a389fb7473317a13731533fb880944987811340b888e7221cac37ff7945b07",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        213,
+        1024,
+        597
+      ],
+      "uv": [
+        0.0,
+        0.208984,
+        1.0,
+        0.791992
+      ],
+      "aspect_h_over_w": 0.583008
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 881813,
+      "sha256": "f9920fc7abc0c92e85262b53b0a10bd4c849d0c8db4431fda69e689f1fd1516d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        213,
+        1024,
+        597
+      ],
+      "uv": [
+        0.0,
+        0.208984,
+        1.0,
+        0.791992
+      ],
+      "aspect_h_over_w": 0.583008
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 58806,
+      "sha256": "0c4951a904f30dde157b7fcd203e03883d208fb5a140c987ccb6dc5e12884ee6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        107,
+        512,
+        298
+      ],
+      "uv": [
+        0.0,
+        0.208984,
+        1.0,
+        0.791016
+      ],
+      "aspect_h_over_w": 0.582031
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    796,
+    464
+  ],
+  "job_id": "gear/abes-habitat-tiles",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": "Tiles and an arch above the two paths of the orange scout.",
+    "title": "Archways tiles"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "HALO STACK COLOR MOBILE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.png",
+    "commit": null,
+    "sha256": "2bf51289090463ce3aef93975f6fbec8f35374b4b093d2b4bc52ec8965cf7c77",
+    "bytes": 179540,
+    "width": 455,
+    "height": 497,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:43Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 143508,
+      "sha256": "6f4bac60f0cdb674b072baa1a8ce7dcaa4002ecb23135d468a1021903340d622",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        43,
+        0,
+        937,
+        1024
+      ],
+      "uv": [
+        0.041992,
+        0.0,
+        0.957031,
+        1.0
+      ],
+      "aspect_h_over_w": 1.09285
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 673750,
+      "sha256": "1d8dac6edd22e5c297801087a16ad5efd1eba518e84f28b1da6db4ba03376b9e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        43,
+        0,
+        937,
+        1024
+      ],
+      "uv": [
+        0.041992,
+        0.0,
+        0.957031,
+        1.0
+      ],
+      "aspect_h_over_w": 1.09285
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61574,
+      "sha256": "7bbb48103d76f86bf67d1e108efef988d6b6c875afadc042f1f6f60b6d124c18",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        21,
+        0,
+        469,
+        512
+      ],
+      "uv": [
+        0.041016,
+        0.0,
+        0.957031,
+        1.0
+      ],
+      "aspect_h_over_w": 1.091684
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    455,
+    497
+  ],
+  "job_id": "retail/clearspace-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Halo Stack · color mobile"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "BLACK LAGOON",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "77aa11c50e80ce1b3d15a57c4116ee01648fb0c0f2c2610507651c02b592faae",
+    "bytes": 755887,
+    "width": 647,
+    "height": 527,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:18Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 313842,
+      "sha256": "1f20da1665da1fba3457a1c7d819c3ea36babc561c691e5238bb50e6024d3b50",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        95,
+        1024,
+        834
+      ],
+      "uv": [
+        0.0,
+        0.092773,
+        1.0,
+        0.907227
+      ],
+      "aspect_h_over_w": 0.814453
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1216604,
+      "sha256": "1bfab2c805fbee08e4ed54feefb08501be8d0682941fb085c9d23f75dbf4555d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        95,
+        1024,
+        834
+      ],
+      "uv": [
+        0.0,
+        0.092773,
+        1.0,
+        0.907227
+      ],
+      "aspect_h_over_w": 0.814453
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 124346,
+      "sha256": "b2a11335ab8fa435d9b24f07b6dc531a5897f03e7fdc2d8127e53170cb66a311",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        47,
+        512,
+        417
+      ],
+      "uv": [
+        0.0,
+        0.09375,
+        1.0,
+        0.908203
+      ],
+      "aspect_h_over_w": 0.814453
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    647,
+    527
+  ],
+  "job_id": "studies/finish-liquid-chrome",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "22b568610fd10de310a5aa67b4b5355a9c3afad1dac9bbe3f0a507e3bb9aa05e",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Black Lagoon",
+    "note": null
+  }
+}

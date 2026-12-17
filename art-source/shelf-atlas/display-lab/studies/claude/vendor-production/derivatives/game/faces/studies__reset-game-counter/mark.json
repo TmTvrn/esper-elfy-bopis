@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "RESET RETURN DEMO PACKS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "467f649d26f1a5c75d95ad4c539b4330e887728e47b88393624921349e9c9a7c",
+    "bytes": 135711,
+    "width": 689,
+    "height": 123,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:22Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 93922,
+      "sha256": "d2c44d51dc388dd84f1baee82e7f8325c95d17a86fa1bc72851f133d263daa03",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        36,
+        1024,
+        183
+      ],
+      "uv": [
+        0.0,
+        0.144531,
+        1.0,
+        0.859375
+      ],
+      "aspect_h_over_w": 0.178711
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 334322,
+      "sha256": "c65f1a4f4ebd5fc6463da1683b0167a9a582cba5bd1a8fc514dca459dc92d88c",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        36,
+        1024,
+        183
+      ],
+      "uv": [
+        0.0,
+        0.144531,
+        1.0,
+        0.859375
+      ],
+      "aspect_h_over_w": 0.178711
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 33756,
+      "sha256": "a97249ab1beb244fc4210753a665ff87fc7a8a5b7a9136ee0e18d0091dbb6e47",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        18,
+        512,
+        91
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.859375
+      ],
+      "aspect_h_over_w": 0.177734
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    689,
+    123
+  ],
+  "job_id": "studies/reset-game-counter",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

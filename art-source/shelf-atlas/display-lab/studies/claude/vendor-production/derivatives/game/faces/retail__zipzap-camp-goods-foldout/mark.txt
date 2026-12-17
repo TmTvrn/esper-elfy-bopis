@@ -1,0 +1,22 @@
+ZipZap CAMP GOODS
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for ZipZap CAMP GOODS (retail/zipzap-camp-goods-foldout), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/zipzap-camp-goods-foldout
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zipzap-camp-goods/zipzap-camp-goods-scene.png
+
+Prompt
+Landscape 3:2 toy box art. One photograph from a high three-quarter angle of a clever soft playset with a fold-out map, made entirely from real camp textiles. A cloth storybook in three dimensions. Adapt the supplied site's stitched brand lettering, quilted bag, camping colors and compass details. Erase the whole site, people, trees and copy.
+
+On moss-green canvas lay ONE indigo miniature backpack unzipped to open flat like a book, with olive padded shoulder straps visible curling out from underneath. Show the entire backpack perimeter with a continuous black zipper track around the edge, orange webbing tabs on all four corners, ivory topstitch along fold lines. At the far end turn one pocket inside out to become a cozy three-dimensional A-frame tent, door open, cream lining. To its left a miniature burnt orange quilted sleeping bag with royal blue interior unrolls from its attached cuff. Add a tiny green canteen beside it for scale.
+
+All the activity radiates from a black round brass-trimmed compass connected to the zipper by orange flecked cord at the front left corner. Nest it inside a sewn circle. Its red spinner needle points to a golden yellow trail of raised chain stitches embroidered on the navy pack lining. Follow the yellow route to a miniature appliqué grove of jade-green hollow loops with one amber bead cupped inside each opening. Two more snaking stitched trails in different colors depart from the same spot on the compass, one going to an arch of pierced grey stone and the other to a patch of folded luminous peach seed chambers. Rich directional lighting reveals the stuffed, embroidered landscape. No familiar plants or animals.
+
+At top, a clear dark evergreen strip of smooth canvas. Sew “ZipZap” on it in large padded multicolored orange, blue, ochre and olive letters with cream topstitch, then “CAMP GOODS” on one narrow cream patch just below. Only this name anywhere in the composition. No letters on the compass. No buttons from the web, frames, borders, hands, inset scenes or cardboard box. One joyful tactile landscape, full bleed.
+
+Original master · 1536 × 1024 px · native, no upscaling

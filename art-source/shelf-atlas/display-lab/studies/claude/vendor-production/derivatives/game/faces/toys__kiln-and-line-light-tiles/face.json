@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Kiln & Line",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+    "commit": null,
+    "sha256": "966aa7bebf30498533d44241e0dbacfed43c88113b2f5dcb35933d8ecc7b8404",
+    "bytes": 1899962,
+    "width": 1084,
+    "height": 952,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:55Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 257778,
+      "sha256": "a10f6c9dea30668c095471c69fbe8326fc71aa4d3c3b5162a4a8849517d5c157",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        62,
+        1024,
+        899
+      ],
+      "uv": [
+        0.0,
+        0.061523,
+        1.0,
+        0.939453
+      ],
+      "aspect_h_over_w": 0.87793
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1531720,
+      "sha256": "6e48ee08175ea5ec6d5bf7123092dd092399733cffcef54cb8b251754addf300",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        62,
+        1024,
+        899
+      ],
+      "uv": [
+        0.0,
+        0.061523,
+        1.0,
+        0.939453
+      ],
+      "aspect_h_over_w": 0.87793
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 74706,
+      "sha256": "327072790bdb6d12f2f35d34fb637a53f9393bf60a7602928d8da952f3f56862",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        31,
+        512,
+        450
+      ],
+      "uv": [
+        0.0,
+        0.060547,
+        1.0,
+        0.939453
+      ],
+      "aspect_h_over_w": 0.878906
+    }
+  ],
+  "job_id": "toys/kiln-and-line-light-tiles",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Turning light tiles"
+  }
+}

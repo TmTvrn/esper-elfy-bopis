@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "ARC FORGE CARVING HOVERBOARD",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "e67c980b75d37460487b0584eb87d07d4693316dc7883b8d78d101e435bdc024",
+    "bytes": 101802,
+    "width": 740,
+    "height": 231,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:57:54Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 83758,
+      "sha256": "c5bd8a341c8ecaf78293776b3e67333c45d248c95bfc43596bf6c6a9cf874bb9",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        96,
+        1024,
+        320
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.3125
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 224615,
+      "sha256": "72f840ee9dc1244b10715caab41c71553f364195164a0b8a8cca58cc46b0a939",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        96,
+        1024,
+        320
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.3125
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 32440,
+      "sha256": "a98e9e046027a6c9b3fc195053ea8e376e7d6c55e7f0161d9d5954d80096b9d9",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        48,
+        512,
+        160
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.3125
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    740,
+    231
+  ],
+  "job_id": "gear/arc-forge-hoverboard",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "aaa991d71b4f23894a051d7f8dbf317c39d9e73d1e7fe5db53b03d2907ddda62",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

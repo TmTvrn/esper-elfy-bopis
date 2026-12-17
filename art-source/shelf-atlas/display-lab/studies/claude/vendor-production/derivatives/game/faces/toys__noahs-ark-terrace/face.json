@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "STILLGROVE Drifting Terrace",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "da63da979cadf7c5902adbd4a26f17b4320f46080b3e40c2a2a1f9dfe4f73e1a",
+    "bytes": 121005,
+    "width": 295,
+    "height": 198,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:57Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 79334,
+      "sha256": "82143f9dca1898937e1fe5698b94c2e54f4f751491046bef338740396c607235",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        168,
+        1024,
+        687
+      ],
+      "uv": [
+        0.0,
+        0.165039,
+        1.0,
+        0.835938
+      ],
+      "aspect_h_over_w": 0.670898
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 682721,
+      "sha256": "a7e5f8a17835e953b15c93c5433f94305a09970e6b3ed731ccc272d077263099",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        168,
+        1024,
+        687
+      ],
+      "uv": [
+        0.0,
+        0.165039,
+        1.0,
+        0.835938
+      ],
+      "aspect_h_over_w": 0.670898
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 36586,
+      "sha256": "1826346b311aec66a53ddf29b71560d0c2d2f55e9c77ce395d5d5ede62fd5b56",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        84,
+        512,
+        344
+      ],
+      "uv": [
+        0.0,
+        0.164062,
+        1.0,
+        0.835938
+      ],
+      "aspect_h_over_w": 0.671875
+    }
+  ],
+  "job_id": "toys/noahs-ark-terrace",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Drifting Terrace"
+  }
+}

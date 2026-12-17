@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "SV SweepVolt SV-42",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "709107f75b51f205bf60d08f53db937dddaad6d15c66d003065519ce67ebb525",
+    "bytes": 287616,
+    "width": 522,
+    "height": 242,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:42Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 103136,
+      "sha256": "6806e6d47a603ff01ac1e92c3d7a5a0361d46af285b2c87c8f1249608052f29f",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        18,
+        1024,
+        475
+      ],
+      "uv": [
+        0.0,
+        0.037109,
+        1.0,
+        0.964844
+      ],
+      "aspect_h_over_w": 0.463867
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 507594,
+      "sha256": "937634275f8488c2b82da48fa0a02de304b518a8f423aad586f339cb97d867ae",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        18,
+        1024,
+        475
+      ],
+      "uv": [
+        0.0,
+        0.037109,
+        1.0,
+        0.964844
+      ],
+      "aspect_h_over_w": 0.463867
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 44640,
+      "sha256": "aadc1a35e53f2728a25903d2d831cce70cc818bf1735f164d85871f8450c3c13",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        9,
+        512,
+        237
+      ],
+      "uv": [
+        0.0,
+        0.039062,
+        1.0,
+        0.964844
+      ],
+      "aspect_h_over_w": 0.462891
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    522,
+    242
+  ],
+  "job_id": "studies/gritvow-plate",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8",
+    "master_px": [
+      1224,
+      1285
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "facilities",
+    "title": "SV maker’s plate",
+    "note": null
+  }
+}

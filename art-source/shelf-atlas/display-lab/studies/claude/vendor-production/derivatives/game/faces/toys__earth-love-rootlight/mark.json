@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Rootlight",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "483bb3c9bbedfb7b2455a301090d8156a2520718911529b745ed51189fc353ef",
+    "bytes": 142052,
+    "width": 283,
+    "height": 240,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:49Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 119928,
+      "sha256": "3ae3b311aacae1948a77d77ab8012070417fbba84fd3e1ad398e4fa68f8a87c6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        78,
+        1024,
+        868
+      ],
+      "uv": [
+        0.0,
+        0.076172,
+        1.0,
+        0.923828
+      ],
+      "aspect_h_over_w": 0.847656
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 730295,
+      "sha256": "0406c461fc01ea41c0dc5c38fbbbc6f56fe1a44ca1023ad6f79f4d6305fad018",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        78,
+        1024,
+        868
+      ],
+      "uv": [
+        0.0,
+        0.076172,
+        1.0,
+        0.923828
+      ],
+      "aspect_h_over_w": 0.847656
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 54404,
+      "sha256": "3ec0ba51c04a210cfb77cc6836a1ad8b3b6ca18cafd9e3bf16b8d8ba0b7ce893",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        39,
+        512,
+        434
+      ],
+      "uv": [
+        0.0,
+        0.076172,
+        1.0,
+        0.923828
+      ],
+      "aspect_h_over_w": 0.847656
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    283,
+    240
+  ],
+  "job_id": "toys/earth-love-rootlight",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Rootlight"
+  }
+}

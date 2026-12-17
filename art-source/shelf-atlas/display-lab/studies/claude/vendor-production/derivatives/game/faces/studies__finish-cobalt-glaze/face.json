@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "The Daily Pour",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-cobalt-glaze/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "2b3070dd925b278d103aaae87acf0a578478b78434aeaf6493457e685f04c637",
+    "bytes": 67511,
+    "width": 256,
+    "height": 128,
+    "mode": "RGB"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:08Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 79220,
+      "sha256": "4defcfb85c5862ceb7ad9014339ea7ce8e76fbfbbce0ca5a21d45d1adcf0c114",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 597056,
+      "sha256": "720029bc96b92907d4efe38765da6ef836edec2706400bf21886552c3fb99bbe",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 36030,
+      "sha256": "644cd89e768cb2d322f225498fb9a6bb570cfdd37d68f734e26523b2e5f01367",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        0,
+        512,
+        256
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 0.5
+    }
+  ],
+  "job_id": "studies/finish-cobalt-glaze",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-cobalt-glaze/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-cobalt-glaze/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-cobalt-glaze.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e897b47b73f17bc690312506b7ae45e338bd35bfb56d72d9fefd33888932688e",
+    "master_px": [
+      1312,
+      1199
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "The Daily Pour",
+    "note": "Glazed cup artwork on three boxes below the samples."
+  }
+}

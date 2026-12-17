@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Campoodle outdoors",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/mark.png",
+    "commit": null,
+    "sha256": "c148ce9215556e6980cb5696b607b5efc3b7cff1c630be536510ab9e8cd36222",
+    "bytes": 344477,
+    "width": 702,
+    "height": 356,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:29Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 216188,
+      "sha256": "4b01db2c6e18e8df65f259acec45dc7737df1774f94df8533648783d755134df",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        252,
+        1024,
+        519
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.506836
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 773895,
+      "sha256": "e78b809110ce91c357ed1457f5221f312191caddbdb9e588adb0b1ff97fdf2ff",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        252,
+        1024,
+        519
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.506836
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 82218,
+      "sha256": "23fa93cb728e259b852c855625acd5a9289ad93cbc78cbec5e1a1ffc163030b6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        126,
+        512,
+        260
+      ],
+      "uv": [
+        0.0,
+        0.246094,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.507812
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    702,
+    356
+  ],
+  "job_id": "gear/campoodle-nesting-flask",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Map flask and mug"
+  }
+}

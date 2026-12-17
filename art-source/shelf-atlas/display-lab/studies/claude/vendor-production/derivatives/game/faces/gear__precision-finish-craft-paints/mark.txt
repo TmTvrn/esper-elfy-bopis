@@ -1,0 +1,22 @@
+PRECISION FINISH MODEL PAINTS
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for PRECISION FINISH MODEL PAINTS (gear/precision-finish-craft-paints), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/precision-finish-craft-paints
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png
+
+Prompt
+Landscape format, 3:2 front elevation of a premium six-color model painting kit box, all edges visible against near black. Brilliant racing-style graphic art, careful chrome airbrush painting with punchy controlled reflections, and a photographic window of product below. Preserve the attached emblem’s indented metallic cobalt honeycomb field with double red lacquer and chrome rim. Remove every trace of car, auto industry and source subtitle.
+
+Upper band: Convert the paint sprayer into a fine artist's miniature chrome pen airbrush, polished fingertip lever and little chrome paint cup. From its nozzle fan four long graceful ribbons of deep blue, red, orange and gold. Show exactly what is being painted. At upper right sits a fantastical sculptural desktop musical toy: two tall, hollow ribbon loops rise asymmetrically out of a low, rounded triangular housing around one glowing amber sound crystal. The four curving ribbons cling perfectly to its ribbed surface, bending and foreshortening over every ridge. Leave an obvious wedge of plain matte gray casting resin at the right edge, with the loops already in deep, lustrous paint. Fully visible above the lettering. No tools other than the pen airbrush.
+
+Center: dominant, beautifully legible, forward leaning, beveled brushed-silver “PRECISION” above slightly smaller cherry-red lacquer “FINISH”, matched to the supplied wordmark, silver racing pinstripes at the sides and a narrow blue footer tab reading “MODEL PAINTS” in white caps. 
+
+Lower quarter: one long, close-fitting clear window displaying exactly six real glass paint pots with plain unprinted bodies and knurled sample lids. Left to right, indigo, bright blue, red, orange, gold, pearl silver. Show an even row, thin specular lines along the window, dark air gaps between the pots. Strong hierarchy of demonstration, brand and palette. No other text, hands, vehicle shapes, extra badges or website graphics. Single professional retail package study.
+
+Original master · 1536 × 1024 px · native, no upscaling

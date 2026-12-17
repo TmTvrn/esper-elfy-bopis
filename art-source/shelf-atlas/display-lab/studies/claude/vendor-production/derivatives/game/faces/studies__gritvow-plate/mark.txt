@@ -1,0 +1,17 @@
+SV SweepVolt SV-42
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for SV SweepVolt SV-42 (studies/gritvow-plate), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · studies/gritvow-plate
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gritvow/gritvow-logo.png
+
+Prompt
+One landscape detail photograph of the side panel of an actual walk-behind floor scrubber in a toy store workroom. Visually redevelop just the small scrubber in the source illustration. Remove the entire illustration, wording and background. Photograph the new machine very close, three degrees above the slightly angled service seam, its stippled graphite polymer shell occupying the frame. The handle end and a cropped ribbed suction hose are on our left, the nose on our right, with one edge of black brush deck and yellow bristle tips below. A few polish striations, a rubbed corner and dried water specks tell of regular use. Broad cold overhead light grazes across the lettering.
+Design a precise NEW two-letter monogram. Read exactly "SV". A forward-slanted silver S, folded from one substantial strip of satin brushed aluminum, nests closely against a bold signal-yellow V. Give the S a small dark chamfer and two unmistakable open ends. Integrate the V into the tank by continuing its long right arm up and right, then bending it horizontal to become a thin safety stripe following the perimeter. One medium-scale SV in relief on the machine. On the upper left just above the service seam, a compact black metal manufacturer's plate on four flush silver rivets, with a miniature of that same SV followed by "SweepVolt" in a single heavy italic line, Sweep silver and Volt yellow. The one model number below reads exactly "SV-42" printed black on a narrow yellow inlay. Make that small plate tack sharp, its slanted terminals closely related to the custom brushed S. This is practical identification hardware mounted on a working machine. No G, no GV, no contractor name, no other writing, no ad, no hovering marks, no people, no wall graphics or ripped backdrop.
+
+Original master · 1224 × 1285 px · native, no upscaling

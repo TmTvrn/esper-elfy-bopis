@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "CHROMABYTE Tricolor crisps",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face-2.png",
+    "commit": null,
+    "sha256": "1e48616ea2911ebcd6ab32ead5d752ac807b0146dbbce6913ad0fc48e7bfdf71",
+    "bytes": 1346578,
+    "width": 745,
+    "height": 863,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:59Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 291338,
+      "sha256": "f79ed6e485dc2c2a13a0512efb0bc24b08a8c4128805c0cf1c167fa4468ce9ad",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        70,
+        0,
+        884,
+        1024
+      ],
+      "uv": [
+        0.068359,
+        0.0,
+        0.931641,
+        1.0
+      ],
+      "aspect_h_over_w": 1.158371
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1593919,
+      "sha256": "8f713f873c9448900715150e231306d50e888e930996da41a39b690a4b26e911",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        70,
+        0,
+        884,
+        1024
+      ],
+      "uv": [
+        0.068359,
+        0.0,
+        0.931641,
+        1.0
+      ],
+      "aspect_h_over_w": 1.158371
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 91986,
+      "sha256": "878a137431f846020fb8e1152dd0a1417517ea11bf542eb2e3c4770b71398a77",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        35,
+        0,
+        442,
+        512
+      ],
+      "uv": [
+        0.068359,
+        0.0,
+        0.931641,
+        1.0
+      ],
+      "aspect_h_over_w": 1.158371
+    }
+  ],
+  "job_id": "retail/chromabyte-kiosk",
+  "family": "kiosk",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1f743b330485b2f87bbe1e0ab7290bc2cfdd5b6eb0b8f32b56459f8ade3301bd",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "tasting",
+    "note": "Seven printed pouches and an overhead sign. The stepped window carries the bite. Cut the B for larger type.",
+    "title": "Chromabyte"
+  }
+}

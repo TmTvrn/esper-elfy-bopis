@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "ROTTEN GLITCH ARCADE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "07aa4e1d4f1f500cd0a2709dbc8518183de7cada56534b30e3fbd53b9061aa0d",
+    "bytes": 532811,
+    "width": 448,
+    "height": 626,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:09Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 146920,
+      "sha256": "f2049345adc8122d9aca9c4e86ed7a842100323d26a115d4dce54ce6aa165060",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        145,
+        0,
+        733,
+        1024
+      ],
+      "uv": [
+        0.141602,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.396999
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1056660,
+      "sha256": "9aab6558c20e1617d90b10ad4c3a99b6190143aeeaa6b57184a43d44176cde71",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        145,
+        0,
+        733,
+        1024
+      ],
+      "uv": [
+        0.141602,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.396999
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61962,
+      "sha256": "1fa7067112c3f4a770aa1a1e17797d163d670268bf50755b6fe216c0c1a4bbb6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        73,
+        0,
+        366,
+        512
+      ],
+      "uv": [
+        0.142578,
+        0.0,
+        0.857422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.398907
+    }
+  ],
+  "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Rotten Glitch Arcade"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Spiral press",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/mark.png",
+    "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4",
+    "sha256": "399cb129377f111abf1ff2ccc5d62aabdcd0b7cb2babbb0d511f99efd20f7f6d",
+    "bytes": 75797,
+    "width": 455,
+    "height": 84,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:27Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 67916,
+      "sha256": "ab3656f870c3bb99a2b614191dadf7e60b0f1c34ae5c432b9a7b889dee6b36a1",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        33,
+        1024,
+        189
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.18457
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 272354,
+      "sha256": "48433d3a870993c079b0fc27890c7da80d6b264d9488a71ddbe3b45c71f81236",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        33,
+        1024,
+        189
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.18457
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 31756,
+      "sha256": "43ff7583f1ca228cf8ea4d3f357fbf6943d716c2159388f0864217b216c10079",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        16,
+        512,
+        95
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.875
+      ],
+      "aspect_h_over_w": 0.185547
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    455,
+    84
+  ],
+  "job_id": "toys/mondomold-spiral-mold",
+  "family": "ooze",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/mark.json",
+    "master": null,
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": null
+  }
+}

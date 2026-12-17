@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Clickle LAB GRABBER",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "0deb5e47d8a428d1d3f09e0c71a86be14b3150047775988ba83d82a874ee5320",
+    "bytes": 712357,
+    "width": 630,
+    "height": 725,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:39Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 163866,
+      "sha256": "b96f39ac8a5b14e4906dd127b424344c98810f72ca13b2cab17439b602cfa6a6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        67,
+        0,
+        890,
+        1024
+      ],
+      "uv": [
+        0.06543,
+        0.0,
+        0.93457,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1088519,
+      "sha256": "a70a4d0fd99f3d1977aba2a91b899c007a7d48e6a98c11f78f18f31345f7fe62",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        67,
+        0,
+        890,
+        1024
+      ],
+      "uv": [
+        0.06543,
+        0.0,
+        0.93457,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 66680,
+      "sha256": "c15b94ec893968cc1b2363b052c1407100ed5f938e8c719a5e2a894d3df834a7",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        33,
+        0,
+        445,
+        512
+      ],
+      "uv": [
+        0.064453,
+        0.0,
+        0.933594,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    }
+  ],
+  "job_id": "toys/clickle-lab-grabber",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Build a grabber"
+  }
+}

@@ -1,0 +1,20 @@
+RIFT ECHO DRUMS
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for RIFT ECHO DRUMS (studies/jireh-rift-echo-drums), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Lane: 05-adventure-tools-music
+Slug: jireh-rift-echo-drums
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/jireh-rift-echo-drums.txt
+AspectRatio: 4:3
+
+References
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-sensory-grips.png
+
+Prompt
+Design the flat landscape front of a box for a tabletop electronic percussion toy. Spell exactly “RIFT” above “ECHO DRUMS”. Build the four letters of RIFT in massive nicked silver with thick chamfered edges, a few recessed pinheads, black sidewalls, a narrow electric lime return and a slight upward sweep. Tuck a black curved rail close beneath. Across it paint ECHO DRUMS in fast, dry, slanted chartreuse brush capitals. Give the underline a blunt start and a long split bristle tail that becomes a single pulse of sound.
+
+Three physically connected playing pads rise from the contour of the word. Their staggered arcs give the top its outline. The central pad flexes in a shallow dimple, with one lime ripple reflected successively in the two smaller membranes. Use fine molded ribs for the edge grips, matte charcoal rubber and one translucent violet rim. Keep the lettering legible at thumbnail size. Leave calm black on either side. Only musical objects and a pulse. No vehicles, scrap, furniture, hauling, tools, debris, scenery, industrial service copy or source names. Strict QA fix: full-bleed edge-to-edge black box-front artwork filling the entire 4:3 frame with zero white border or outer studio margin; set ONLY the words "RIFT" and "ECHO DRUMS" with zero extra corner labels, age ratings, or subtitles.

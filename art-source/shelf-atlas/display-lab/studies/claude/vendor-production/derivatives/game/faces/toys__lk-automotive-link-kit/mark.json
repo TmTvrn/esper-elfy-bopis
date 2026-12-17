@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "LINK KIT",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/mark.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "926c0a0cbe5e417673471820db7ff6049764280b5af678e5227a3d05b3c0063e",
+    "bytes": 310931,
+    "width": 496,
+    "height": 310,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:17Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 112104,
+      "sha256": "be5721ebd75c0c20164780698dd542eca582077287b8e2a094fa5d617a677012",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        192,
+        1024,
+        640
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.625
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1012107,
+      "sha256": "ab4ca191b5274cc9f8d8838430d25af8be5e7bbc6665e03f59670aa9e0946d7c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        192,
+        1024,
+        640
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.625
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51314,
+      "sha256": "c89143859296e13dd30e46fb7fafdbab0988d14171768c31d5816f6160efeb53",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        96,
+        512,
+        320
+      ],
+      "uv": [
+        0.0,
+        0.1875,
+        1.0,
+        0.8125
+      ],
+      "aspect_h_over_w": 0.625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    496,
+    310
+  ],
+  "job_id": "toys/lk-automotive-link-kit",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": null,
+    "title": "Link Kit"
+  }
+}

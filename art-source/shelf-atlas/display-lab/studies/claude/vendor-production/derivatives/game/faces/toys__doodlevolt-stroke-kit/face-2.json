@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "Doodlevolt ART SUPPLIES",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.png",
+    "commit": null,
+    "sha256": "efc652f4e2b8118bb91c8fa1d29b8a4e82ab9dccbc2ec734d9d829f7122c7752",
+    "bytes": 2467279,
+    "width": 1306,
+    "height": 929,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:49Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 282448,
+      "sha256": "9c4e8939b53ba63c08204d3d146dffecc2bab9369943b6e87889aca905f99849",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        148,
+        1024,
+        728
+      ],
+      "uv": [
+        0.0,
+        0.144531,
+        1.0,
+        0.855469
+      ],
+      "aspect_h_over_w": 0.710938
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1419416,
+      "sha256": "ac4b35e32cb96b1ec7d0f19c4617f4508caa089c25ae84c4a162782bc0e7094a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        148,
+        1024,
+        728
+      ],
+      "uv": [
+        0.0,
+        0.144531,
+        1.0,
+        0.855469
+      ],
+      "aspect_h_over_w": 0.710938
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 77832,
+      "sha256": "cf9a6e8b738734c23ccddff95b4742e33d0be20e93dac6c92dbd8fecc8959ae1",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        74,
+        512,
+        364
+      ],
+      "uv": [
+        0.0,
+        0.144531,
+        1.0,
+        0.855469
+      ],
+      "aspect_h_over_w": 0.710938
+    }
+  ],
+  "job_id": "toys/doodlevolt-stroke-kit",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Three-stroke drawing kit"
+  }
+}

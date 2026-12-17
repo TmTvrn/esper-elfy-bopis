@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "MUTATION STATION",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "ec54ee4617a06f201ee6ac53d85b90527a005cca61d21aadfac966578d2695f3",
+    "bytes": 976748,
+    "width": 970,
+    "height": 474,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:31Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 201676,
+      "sha256": "ca7a8436e07e0f05624f0b79c458e5dae36b12423fc0e7deb89d1b29bf2f480e",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        6,
+        1024,
+        500
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.488281
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1005261,
+      "sha256": "8481b3724718a9a7dbcddbdcfafb7ca20ab45d41491bdc499880f4ca8df414b7",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        6,
+        1024,
+        500
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.488281
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 69576,
+      "sha256": "e64e629a9550ffdb6cba86df670a4bf57fddeed07bc74c633382475c5472456d",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        3,
+        512,
+        250
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.488281
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    970,
+    474
+  ],
+  "job_id": "studies/finish-rainbow-panels",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-rainbow-panels.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2de200321367e5f6cbab3b9c6be9bcabb1405df288ce54f676d34f7d5c2e1403",
+    "master_px": [
+      1122,
+      1402
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Mutation Station",
+    "note": null
+  }
+}

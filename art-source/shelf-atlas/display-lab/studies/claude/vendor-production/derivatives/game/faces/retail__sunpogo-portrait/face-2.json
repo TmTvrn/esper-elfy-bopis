@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "Casting and framing study",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face-2.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "0d402344eaa38c76324fe484ded9ac615dca6db9a704e73cee7c94631d0654d3",
+    "bytes": 1579630,
+    "width": 1015,
+    "height": 990,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:44Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 195810,
+      "sha256": "87c510d0d0ca05028418ca7d5edbbc1452e759eb800f29a16ab640a13a9cd62f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        12,
+        1024,
+        999
+      ],
+      "uv": [
+        0.0,
+        0.012695,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.975586
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1375852,
+      "sha256": "4570325316ad9f09a2f78327586c964244104c8fd909b432713e7afb2a21c7c3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        12,
+        1024,
+        999
+      ],
+      "uv": [
+        0.0,
+        0.012695,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.975586
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 69182,
+      "sha256": "fa938ac877766eeb4f6be04b90e764f90a438d3497802d26bbf314846a896502",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        6,
+        512,
+        499
+      ],
+      "uv": [
+        0.0,
+        0.013672,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.974609
+    }
+  ],
+  "job_id": "retail/sunpogo-portrait",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Casting and framing study"
+  }
+}

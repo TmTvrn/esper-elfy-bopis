@@ -1,0 +1,126 @@
+{
+  "name": "face-2",
+  "title": "Melt House ICE CREAM",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face-2.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "2724fa2bdf38e7f8a33b8930c4912bcea3bcdb82efb9148da2b64a5435e1b65e",
+    "bytes": 1925063,
+    "width": 1190,
+    "height": 1082,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:32Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 165028,
+      "sha256": "f6e215f2ba6d0f0e8325dc1dbf3a51a60a12d8dec7e1acb28ebd6bb2c41a444a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        46,
+        1024,
+        931
+      ],
+      "uv": [
+        0.0,
+        0.045898,
+        1.0,
+        0.955078
+      ],
+      "aspect_h_over_w": 0.90918
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1319626,
+      "sha256": "5a6e7c9d5ed372278eaf29f6287ef24deaae39f1fb0f56180ae5bad16465c7ae",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        46,
+        1024,
+        931
+      ],
+      "uv": [
+        0.0,
+        0.045898,
+        1.0,
+        0.955078
+      ],
+      "aspect_h_over_w": 0.90918
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59478,
+      "sha256": "c5859ac08be2d83e55c5dde130557c1049f077f091fdf02dee9f904918362f2b",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        23,
+        512,
+        466
+      ],
+      "uv": [
+        0.0,
+        0.044922,
+        1.0,
+        0.955078
+      ],
+      "aspect_h_over_w": 0.910156
+    }
+  ],
+  "job_id": "studies/finish-red-lacquer",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Melt House",
+    "note": "Melt House crest above the cones."
+  }
+}

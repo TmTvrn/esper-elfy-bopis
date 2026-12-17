@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Bloom TURBO",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "e0d3aa05de5d8e798359483f03f68dbd9889b7e567096d3af731a9e9f855a4d0",
+    "bytes": 1017616,
+    "width": 878,
+    "height": 528,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:43Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 230152,
+      "sha256": "6ca6630132c502622e83a62634363b9dbcce43de9450fd1d0f349e6bd5b33719",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        204,
+        1024,
+        616
+      ],
+      "uv": [
+        0.0,
+        0.199219,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.601562
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1073629,
+      "sha256": "1219fd27a76406539dddf10edbfc5e3a21c9db0b9ee4fde38289f743ccd6308f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        204,
+        1024,
+        616
+      ],
+      "uv": [
+        0.0,
+        0.199219,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.601562
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 85332,
+      "sha256": "b39e03f87d733fe8174305338fdb534452be3ba857761244f9a3b87b0fd67f83",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        102,
+        512,
+        308
+      ],
+      "uv": [
+        0.0,
+        0.199219,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.601562
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    878,
+    528
+  ],
+  "job_id": "retail/tulip-turbo-seed-race",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Bloom Turbo"
+  }
+}

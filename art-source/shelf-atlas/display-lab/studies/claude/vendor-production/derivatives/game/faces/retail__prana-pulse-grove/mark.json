@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "PULSE GARDEN RHYTHM LAMP",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "eae7d8cdc5aee93362d304371a075673847e2742c6b71cd366237af808d6f6e8",
+    "bytes": 427303,
+    "width": 633,
+    "height": 520,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:31Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 454650,
+      "sha256": "7aea904c7eed0550e51439d9104a55dcdb37cb61d2f0bb3908f191f9dff39242",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        91,
+        1024,
+        841
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.911133
+      ],
+      "aspect_h_over_w": 0.821289
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1310304,
+      "sha256": "8441adc0563b0914511c4ec5223297bcf6678ae155780180dacf537ab1c13444",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        91,
+        1024,
+        841
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.911133
+      ],
+      "aspect_h_over_w": 0.821289
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 153566,
+      "sha256": "3b516f8169894bb81ff03bf610a3eae877d8fb817c700dbcd77d395c1cac33ff",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        45,
+        512,
+        421
+      ],
+      "uv": [
+        0.0,
+        0.089844,
+        1.0,
+        0.912109
+      ],
+      "aspect_h_over_w": 0.822266
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    633,
+    520
+  ],
+  "job_id": "retail/prana-pulse-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Pulse Garden · rhythm lamp"
+  }
+}

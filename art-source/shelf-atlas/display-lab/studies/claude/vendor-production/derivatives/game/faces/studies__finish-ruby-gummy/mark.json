@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "Jelly milk",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "0a581fe0fb2769d5a44aafe2c2aa42822d2cc7057affbe8b6060ffce06409d4d",
+    "bytes": 130337,
+    "width": 427,
+    "height": 162,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:40Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 83520,
+      "sha256": "9d7683cd505a2a56457618973d50e51519402bd6bce6e566ccbcb5bcdfbe6be2",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        62,
+        1024,
+        388
+      ],
+      "uv": [
+        0.0,
+        0.121094,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.378906
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 489467,
+      "sha256": "d3adb3c2b85465b5f78941ea90e5df70a9325ef270a5b8ba313644176d47383c",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        62,
+        1024,
+        388
+      ],
+      "uv": [
+        0.0,
+        0.121094,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.378906
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 35878,
+      "sha256": "3e4a93447bceaed065a466193f188d9ceb2c47e7eea25b63cb5148a9d11e2d29",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        31,
+        512,
+        194
+      ],
+      "uv": [
+        0.0,
+        0.121094,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.378906
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    427,
+    162
+  ],
+  "job_id": "studies/finish-ruby-gummy",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "93dc530f31ef4d2470ab18c41b8f9e96818e966f0622950d374b2431339b57c1",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Jelly Milk",
+    "note": "Jelly Milk pudding packs below the counter."
+  }
+}

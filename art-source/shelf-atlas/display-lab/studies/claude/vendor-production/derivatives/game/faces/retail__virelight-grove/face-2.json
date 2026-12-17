@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "VIRELIGHT BROOCH",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/face-2.png",
+    "commit": null,
+    "sha256": "68d8445add9749e4dee4a91264d5392ed2150493564d45b192ca6a52dc778775",
+    "bytes": 704487,
+    "width": 692,
+    "height": 557,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:57Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 147278,
+      "sha256": "968dceee3313b6deafa5846c730b9fe1f9d19eb29ff3215346b74c9301485f02",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        100,
+        1024,
+        824
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.902344
+      ],
+      "aspect_h_over_w": 0.804688
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 949154,
+      "sha256": "a2d0c633f0aad28f3ecb2184a9a2608038ee97df54498f54af996d3318752d35",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        100,
+        1024,
+        824
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.902344
+      ],
+      "aspect_h_over_w": 0.804688
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59944,
+      "sha256": "2778ab1caea34e3ec713449274212a518a59be8e31bccdd536071f188961f056",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        50,
+        512,
+        412
+      ],
+      "uv": [
+        0.0,
+        0.097656,
+        1.0,
+        0.902344
+      ],
+      "aspect_h_over_w": 0.804688
+    }
+  ],
+  "job_id": "retail/virelight-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Virelight · brooch"
+  }
+}

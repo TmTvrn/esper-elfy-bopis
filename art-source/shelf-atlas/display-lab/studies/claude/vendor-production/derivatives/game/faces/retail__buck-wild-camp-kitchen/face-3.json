@@ -1,0 +1,123 @@
+{
+  "name": "face-3",
+  "title": "FLIPSTONE CAMP KITCHEN",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.png",
+    "commit": null,
+    "sha256": "c1c16a436751dae969f423300abfb5eb4b4697a5b01e668b52afc83f9acfcd42",
+    "bytes": 397951,
+    "width": 392,
+    "height": 602,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:38Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-3.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 151646,
+      "sha256": "e636c23f155eebbb1f2535507487eaa0b0019f4870c9aebf826d8a11713cefce",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        178,
+        0,
+        667,
+        1024
+      ],
+      "uv": [
+        0.173828,
+        0.0,
+        0.825195,
+        1.0
+      ],
+      "aspect_h_over_w": 1.535232
+    },
+    {
+      "file": "face-3.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 822640,
+      "sha256": "f0b7a3d08995a8256983f4536aa850a63eb6a8dca1a4c52ad2e407f2cb651fcd",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        178,
+        0,
+        667,
+        1024
+      ],
+      "uv": [
+        0.173828,
+        0.0,
+        0.825195,
+        1.0
+      ],
+      "aspect_h_over_w": 1.535232
+    },
+    {
+      "file": "face-3-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59024,
+      "sha256": "8b2438ddbb26ae8658f739d6ba3b15ad80cedbd2a6071386b1e538574d69a004",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        89,
+        0,
+        333,
+        512
+      ],
+      "uv": [
+        0.173828,
+        0.0,
+        0.824219,
+        1.0
+      ],
+      "aspect_h_over_w": 1.537538
+    }
+  ],
+  "job_id": "retail/buck-wild-camp-kitchen",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Flipstone camp kitchen"
+  }
+}

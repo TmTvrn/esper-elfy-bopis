@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "CROWN CHIMES",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/mark.png",
+    "commit": null,
+    "sha256": "952c5b8c1ef2bf49f240ec94e009b1eef376f20b913ca5a6f7c8fc002f23c4ff",
+    "bytes": 708845,
+    "width": 833,
+    "height": 448,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:57Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 144730,
+      "sha256": "d0c58b8146329161fe694d17f16979296eb0437bb529fe0b73665fec8ece35c6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        236,
+        1024,
+        551
+      ],
+      "uv": [
+        0.0,
+        0.231445,
+        1.0,
+        0.769531
+      ],
+      "aspect_h_over_w": 0.538086
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 906763,
+      "sha256": "daa7028912d5fb6087da6e3896ec84deddc67108d382b44c9169e31bd4aa3cb7",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        236,
+        1024,
+        551
+      ],
+      "uv": [
+        0.0,
+        0.231445,
+        1.0,
+        0.769531
+      ],
+      "aspect_h_over_w": 0.538086
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 53148,
+      "sha256": "ef1833e2dd5fc8c647cc7d515a7d9103a881c943d7503f989a70fbc96c247d37",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        118,
+        512,
+        275
+      ],
+      "uv": [
+        0.0,
+        0.232422,
+        1.0,
+        0.769531
+      ],
+      "aspect_h_over_w": 0.537109
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    833,
+    448
+  ],
+  "job_id": "gear/lord-of-the-dings-chime-game",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Crown chimes"
+  }
+}

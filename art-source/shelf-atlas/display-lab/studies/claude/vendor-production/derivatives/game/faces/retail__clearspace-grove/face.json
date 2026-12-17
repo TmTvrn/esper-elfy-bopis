@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "HALO STACK COLOR MOBILE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.png",
+    "commit": null,
+    "sha256": "92cbca563bd60a78c9a63468b5160d25a2f9117e55ea347bb63af3aa90395cae",
+    "bytes": 94083,
+    "width": 726,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:41Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 22090,
+      "sha256": "1878afe00f93fe83747c936f77deb682ac5142f1467ec270a8ed44a423864478",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        60,
+        1024,
+        135
+      ],
+      "uv": [
+        0.0,
+        0.238281,
+        1.0,
+        0.765625
+      ],
+      "aspect_h_over_w": 0.131836
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 161208,
+      "sha256": "43884de94879547c28ba960b004b78f8caca4ee49fab85973b147a7069da3222",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        60,
+        1024,
+        135
+      ],
+      "uv": [
+        0.0,
+        0.238281,
+        1.0,
+        0.765625
+      ],
+      "aspect_h_over_w": 0.131836
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 7638,
+      "sha256": "bfc36464d9415bc0179db4857ed7aa959ed4f1bbe0af60c4322f48027c169045",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        30,
+        512,
+        68
+      ],
+      "uv": [
+        0.0,
+        0.234375,
+        1.0,
+        0.765625
+      ],
+      "aspect_h_over_w": 0.132812
+    }
+  ],
+  "job_id": "retail/clearspace-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Halo Stack · color mobile"
+  }
+}

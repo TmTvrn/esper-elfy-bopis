@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "GLASS GROVE LIGHT TREE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/mark.png",
+    "commit": null,
+    "sha256": "be3980d32ba804a6896ec0979baea6991cf0d45657d63d8f58b2fe4745fa4321",
+    "bytes": 106924,
+    "width": 193,
+    "height": 291,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:59Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 329432,
+      "sha256": "4f30c813661d692aa8d57cd98f23fbe16c934aa09b2686b3ca294284a7aebf60",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        172,
+        0,
+        679,
+        1024
+      ],
+      "uv": [
+        0.167969,
+        0.0,
+        0.831055,
+        1.0
+      ],
+      "aspect_h_over_w": 1.5081
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 869011,
+      "sha256": "b63d1fff6376d325fa2b3132177b9bf15aace2038cc61e093618802002ef7988",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        172,
+        0,
+        679,
+        1024
+      ],
+      "uv": [
+        0.167969,
+        0.0,
+        0.831055,
+        1.0
+      ],
+      "aspect_h_over_w": 1.5081
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 116812,
+      "sha256": "d39837ec2f0b5c8a3fdf3c941daa9d53609b5748ea57e799de8fe006b1e00ed8",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        86,
+        0,
+        340,
+        512
+      ],
+      "uv": [
+        0.167969,
+        0.0,
+        0.832031,
+        1.0
+      ],
+      "aspect_h_over_w": 1.505882
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    193,
+    291
+  ],
+  "job_id": "retail/glass-grove-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Glass Grove · light tree"
+  }
+}

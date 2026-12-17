@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Oddbean LEARNING GOODS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "133312c84ca2166c6f7465c4ad57a3f328b714e262998f30b9f765e3e5fbbd72",
+    "bytes": 599432,
+    "width": 1205,
+    "height": 330,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:41Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 78522,
+      "sha256": "b46383e0d10d3cdba145f86d6b70e90b149cf01995a9e87af3724c938014b7ca",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        116,
+        1024,
+        280
+      ],
+      "uv": [
+        0.0,
+        0.226562,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.273438
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 429273,
+      "sha256": "f280ce5a2cdd34b3889954a54478483fb14c35d0e8aca07a202912774e307b6d",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        116,
+        1024,
+        280
+      ],
+      "uv": [
+        0.0,
+        0.226562,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.273438
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 33122,
+      "sha256": "3780d9d9265ad586d2b677cb3d32672273d8e43c77d3883041652ef16c2dc9c3",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        58,
+        512,
+        140
+      ],
+      "uv": [
+        0.0,
+        0.226562,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.273438
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1205,
+    330
+  ],
+  "job_id": "toys/oddbean-learning-goods-slider-panel",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddbean-learning-goods-slider-panel/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": null
+  }
+}

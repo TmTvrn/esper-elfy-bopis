@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "DEAD BATTERY SOCIETY",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/mark.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "766fd0df5b1f02ea13f49c504fa52687c3bc5e3bfd5eb2c2028e71c08a4c5f1a",
+    "bytes": 181292,
+    "width": 475,
+    "height": 312,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:11Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 154876,
+      "sha256": "3c52cd33559b8af5bc80983fcc60f04ae63d1449d2da747dd1a00017c3141a1b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        175,
+        1024,
+        673
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.829102
+      ],
+      "aspect_h_over_w": 0.657227
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 667491,
+      "sha256": "92d030b7ae3ddc61f46958882644b51e31653d3cb8427a34de4c5caccdac5334",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        175,
+        1024,
+        673
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.829102
+      ],
+      "aspect_h_over_w": 0.657227
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 64562,
+      "sha256": "1100351193b405cc06d5b5e2bd32a13353d33aa60c96b6b65f4b3f2117f72145",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        88,
+        512,
+        336
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.828125
+      ],
+      "aspect_h_over_w": 0.65625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    475,
+    312
+  ],
+  "job_id": "retail/dead-battery-society-fragrance",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "The daydream pose"
+  }
+}

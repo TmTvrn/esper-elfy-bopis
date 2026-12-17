@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Scribblepop",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.png",
+    "commit": null,
+    "sha256": "fdd5fdf69ae786ffa5da0554bfff9a2685f30501f1a5cdd843b289ba1f656641",
+    "bytes": 868653,
+    "width": 578,
+    "height": 704,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:07Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 206714,
+      "sha256": "775740338bbf674c265c0bad5839d4b97bea2bf49a8a1063151dd78e4408f4fa",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        91,
+        0,
+        841,
+        1024
+      ],
+      "uv": [
+        0.088867,
+        0.0,
+        0.910156,
+        1.0
+      ],
+      "aspect_h_over_w": 1.217598
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1206229,
+      "sha256": "76b6860f77548cbd91fc6fd1e0b177c0a5f8be06b86b955f72a416914d9bb027",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        91,
+        0,
+        841,
+        1024
+      ],
+      "uv": [
+        0.088867,
+        0.0,
+        0.910156,
+        1.0
+      ],
+      "aspect_h_over_w": 1.217598
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 71800,
+      "sha256": "0a332a5db9f20106f2014258fd1f81c6d54c0694c469f80ff3c15767089d53e5",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        46,
+        0,
+        420,
+        512
+      ],
+      "uv": [
+        0.089844,
+        0.0,
+        0.910156,
+        1.0
+      ],
+      "aspect_h_over_w": 1.219048
+    }
+  ],
+  "job_id": "toys/scribblepop-star-stamps",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Nested wax stars"
+  }
+}

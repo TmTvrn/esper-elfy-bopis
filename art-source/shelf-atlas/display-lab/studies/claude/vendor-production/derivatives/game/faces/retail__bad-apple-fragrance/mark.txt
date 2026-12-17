@@ -1,0 +1,23 @@
+Bad Apple RESEARCH LAB
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Bad Apple RESEARCH LAB (retail/bad-apple-fragrance), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/bad-apple-fragrance
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bad-apple/bad-apple-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bad-apple/bad-apple-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/fadefrond.jpg
+art-source/shelf-atlas/display-lab/casting/refs/amethyst_crawler.jpg
+
+Prompt
+Flat full-bleed 3:2 horizontal poster for a playful off-world fragrance. Uncoated black print surface with a single huge broken acid-lime marker loop under the left and one dry violet ink scrape under the right. Three strong silhouettes, separated by black air. Conserve the deliberate bitten apple exception. No web layout. 
+
+Upper left, the entire first supplied Bad Apple mark faithfully rebuilt as a little dimensional object, including thick candy-red “Bad Apple” lettering, enamel outlines, black and yellow warning trim, tiny pressure gauge, green luminous liquid flowing through bent transparent tubing, and the white equipment plate with black “RESEARCH LAB” below. Keep all other microtext off. Center, tall soft ivory arch cut like the second reference’s portrait mask, filled with a very close warm photograph of an original mineral girl. At right, generously scaled and isolated against black, one glassy, mouthwateringly translucent apple icon, vivid lime across its whole upper half and electric violet below. Cut a single exaggerated scalloped bite out of its right edge so even at a distance the bite is obvious. Small crossed adhesive bandage low on the skin. One clear drop suspended from the lowest tooth of the bite, no splash.
+
+Inside the portrait we meet her slightly tilted gaze straight on. Quietly mischievous. She leans forward over her folded forearm with her little red glass apple-shaped perfume bottle raised beside her cheek on the viewer’s left. Little scallop missing from its side to echo the large icon. A glinting enamel leaf by a small spray head. Three broad mineral fingertips curl just under the collar and leave the front white “Bad Apple” label clear. She wears a loose black tee layered over narrow rose and black stripes, fine chain and pendant. Capture the reference’s intimacy while replacing the human completely. Use the last two studies as physics cues only. Her shoulders and head form one spreading fan of overlapping smoked mica folds. Luminous copper flecks catch the thin broken edges. They curl inward to frame an irregular hollow faceted face where only two warm amber points of light peer out from the shadow, one partly hooded by a low fold. A few upper folds gather into a tousled knot held with scarlet clips. Visible fabric tension at the odd joints. No human skin, hair or facial features, animal parts, stock fantasy species or gray alien. Art direct it as tangible high-end creature effects in a contemporary fashion shoot. Keep a gap between the laboratory lettering, portrait and floating apple. No price, promo badge, buttons, slogan, extra product or other text.
+
+Original master · 1536 × 1024 px · native, no upscaling

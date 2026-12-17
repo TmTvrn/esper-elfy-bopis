@@ -1,0 +1,22 @@
+Cloudberry Rain
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Cloudberry Rain (gear/cloudberry-rain-loop-cape), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/cloudberry-rain-loop-cape
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cloudberry-rain/cloudberry-rain-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/cloudberry-rain/cloudberry-rain-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/vitreel.jpg
+
+Prompt
+Design one bright, joyful, high-key 4:5 portrait department-store fashion poster for the rain cape called “Cloudberry Rain”. Build the upper title with the actual look of reference 1, two lines of thick hand-formed puffy rainbow gel letters with shiny highlights, protective sky-blue swoops over C and R. Exact spelling “Cloudberry” then “Rain”. Omit the tagline. Vast warm white photography sweep, light through translucent edges, a few perfectly frozen water globules, very fresh colors, no graphics or lettering elsewhere. Take the laughing upward tilt, large teal hood and yellow accents from the second reference, leave behind humans, clothing models, website and props.
+
+Cast an original young floating rain listener, a chubby, many-faceted translucent kite of soft apricot, lemon and turquoise glass panels, like the small stained-glass life form in image 3. A single huge amber lens with a vertical iris looks up delightedly at an approaching raindrop. Its lower eyelid arcs up in a smiling expression. No mouth, nose, human limbs or separate neck. The creature's two large open oval organs of hearing grow up from its crown like asymmetrical rings of sea-glass, one tipped outward. Each is an actual hollow loop with visible white sky through it. Suspend a single tiny faceted amber chime stone by one fine filament from the top INSIDE each loop. 
+
+Let this model fill the lower three quarters, close three-quarter pose. A lustrous dark teal rubberized rain cape flares gently around the tapered body, realistic water beading on the sewn folds. Custom hood has TWO separate raised storm gaskets in sunshine yellow fitting snugly around the loop bases, edges and seam tape clear. At the collar attach one miniature cloud-shaped white paper hangtag printed with one rainbow stripe, nothing written. Main focus on the front of the garment is a large raised cobalt blue cloud pocket. Show a clever hydrophilic fabric trick. Most is solid blue with a few fat clear droplets tracking down it. Only at and immediately beneath each globule does a vivid little rainbow trail appear. White catchlights, crisp backlit rain, no fruit, Earth animals, generic alien or human anatomy, no other copy.
+
+Original master · 1122 × 1402 px · native, no upscaling

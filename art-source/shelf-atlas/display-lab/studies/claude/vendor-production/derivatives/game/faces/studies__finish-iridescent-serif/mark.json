@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "BOHEMIAN BLENDS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "c5bf86760f1b975640c32d7a3af25cec3228c24abb3d572ff930a9826dc99bd8",
+    "bytes": 533311,
+    "width": 548,
+    "height": 475,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:15Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 250494,
+      "sha256": "e010c22927fa897490c7a8e37d4095afe787517d1045d9e8dceef3773fb6fb14",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        68,
+        1024,
+        888
+      ],
+      "uv": [
+        0.0,
+        0.066406,
+        1.0,
+        0.933594
+      ],
+      "aspect_h_over_w": 0.867188
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1030824,
+      "sha256": "949e9db919e364adf9d7a90bcbf18a9c58ab2ca9e0acdc37af8bb48707485923",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        68,
+        1024,
+        888
+      ],
+      "uv": [
+        0.0,
+        0.066406,
+        1.0,
+        0.933594
+      ],
+      "aspect_h_over_w": 0.867188
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 105104,
+      "sha256": "36225eb30c3396a97b6b1373f6564d848dcc89efd427d57e8bf59efb5718533e",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        34,
+        512,
+        444
+      ],
+      "uv": [
+        0.0,
+        0.066406,
+        1.0,
+        0.933594
+      ],
+      "aspect_h_over_w": 0.867188
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    548,
+    475
+  ],
+  "job_id": "studies/finish-iridescent-serif",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568",
+    "master_px": [
+      1122,
+      1402
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Bohemian Blends",
+    "note": null
+  }
+}

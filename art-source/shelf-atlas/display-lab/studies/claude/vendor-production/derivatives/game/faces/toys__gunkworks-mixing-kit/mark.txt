@@ -1,0 +1,31 @@
+Make your own goo
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Make your own goo (toys/gunkworks-mixing-kit), cut from the approved master None at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Slug: gunkworks-mixing-kit
+Lane: 02-slime-habitats-sensory
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/gunkworks-mixing-kit.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg
+Aspect Ratio: 3:4
+Dimensions: 864x1152
+Format: JPEG
+Bytes: 640288
+SHA-256: 6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3
+
+Input References (3 of 4 listed; omitted gunkworks-scene.png web mockup to stay within 3-image cap and avoid website UI artifacts; gloop-lab.webp converted read-only to /tmp/ref_gloop-lab.png):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png
+- art-source/shelf-atlas/display-lab/casting/refs/bubblepox.jpg
+- art-source/shelf-atlas/display-lab/prints/logos/gloop-lab.webp
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero Earth animals, people, website UI elements, or spilled slime. Supplied Gunkworks logo artwork and "EXPERIMENTAL KIT 01" plate preserved intact with glossy fluids, metallic collars, and matte midnight-violet carton board. Small "GLOOP LAB" mark and orange "01" tab cleanly printed on right side panel. Low arched blister window clearly showcases squat Bubblepox squeeze pump (rose cheeks, sleepy smirk, turquoise crown bubbles) physically connected via clear hose to lime mixing cup with purple paddle.
+
+Verbatim Prompt:
+Create one 3:2 landscape studio photograph of a premium boxed slime mixing toy for the Gloop Lab aisle. Frame a single closed, wide folding carton, turned just enough to show its slim right edge and a sliver of lid. Soft charcoal sweep, firm contact shadow, generous margin. The box should read across a busy toy store.
+
+Use the supplied Gunkworks artwork intact as the dominant front print. Preserve its full outline, exact letter shapes, colored fluid, round metal tank, gauges, hoses and “EXPERIMENTAL KIT 01” plate in their original positions. Leave quiet midnight-violet board around every drip. Use selective gloss over the fluids, satin silver ink on the collars and dry matte board elsewhere. Let the supplied machinery carry the illustration. Keep the Gloop Lab aisle mark small on the side flap.
+
+Beneath the lettering, a single low arched window reveals a squat Bubblepox squeeze pump clipped into a dark tray. Keep the supplied toy’s puffy rose cheeks, sleepy smirk and turquoise crown bubbles. A short clear hose physically connects its side to one lime mixing cup with a purple paddle. Leave the face and connection unobstructed, with a broad cardboard bridge between window and plate. Echo the orange number tab on the narrow end. Keep the loose inventory on the unseen back. No spilled slime, loose props, people, website elements, extra words or floating graphics.

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "ECLIPSE ATELIER CLOAK",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/mark.png",
+    "commit": null,
+    "sha256": "a65fffeadb72df151b472c5a49f368b234d78e4315ee9955f831db0118f61f0a",
+    "bytes": 23051,
+    "width": 122,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:50Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 144106,
+      "sha256": "250f2057e951b79b168bce2c3530ce69ebda6d50eb7d73ef3b4db873c6576d12",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        677
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.661133
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 546884,
+      "sha256": "d167e9a652f0165a56693135c65668604647bf1eca00f4d2c15caad5c80fd381",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        173,
+        1024,
+        677
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.831055
+      ],
+      "aspect_h_over_w": 0.661133
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65148,
+      "sha256": "79379708202a01517ca1cbf8a4c712c5fc0798675d5d2ef526a3cbcdd545a3c4",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        86,
+        512,
+        339
+      ],
+      "uv": [
+        0.0,
+        0.169922,
+        1.0,
+        0.832031
+      ],
+      "aspect_h_over_w": 0.662109
+    }
+  ],
+  "trim_box_px": [
+    1,
+    0,
+    121,
+    80
+  ],
+  "job_id": "retail/eclipse-atelier-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": "Reverse view of the cape and companion cartons.",
+    "title": "Eclipse Atelier · cloak"
+  }
+}

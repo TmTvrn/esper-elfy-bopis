@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "STILLGROVE TURNING TREE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "1b15d0e1040b9bb98a2f56751cd88b05d4180cbdd11aa538a5a413791fbbb006",
+    "bytes": 1348844,
+    "width": 860,
+    "height": 864,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:45Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 234412,
+      "sha256": "1b14fe7a1124ce692e3b944e5a0f1eeacd95a1782ab06bb4c2cfa96fbd12d394",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        2,
+        0,
+        1019,
+        1024
+      ],
+      "uv": [
+        0.001953,
+        0.0,
+        0.99707,
+        1.0
+      ],
+      "aspect_h_over_w": 1.004907
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1624412,
+      "sha256": "15291ab2ec7b699bc908c1a095a78b4d8699166221419fe94142470c71648aa3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        2,
+        0,
+        1019,
+        1024
+      ],
+      "uv": [
+        0.001953,
+        0.0,
+        0.99707,
+        1.0
+      ],
+      "aspect_h_over_w": 1.004907
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 85796,
+      "sha256": "be316ef4bf89326798cdc1c2d9554e632e7998e2b131e664b56dd710f585264d",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        1,
+        0,
+        510,
+        512
+      ],
+      "uv": [
+        0.001953,
+        0.0,
+        0.998047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.003922
+    }
+  ],
+  "job_id": "gear/yard-solutions-turning-tree",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "garden",
+    "note": null,
+    "title": "Stillgrove · Turning Tree"
+  }
+}
