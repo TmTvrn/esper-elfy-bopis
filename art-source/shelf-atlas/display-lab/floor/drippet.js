@@ -67,6 +67,8 @@ import { verdigrisCast } from './verdigris-cast.js'
 import { chrysalisCast } from './chrysalis-cast.js'
 import { puddleCast } from './puddle-cast.js'
 import { veilCast } from './veil-cast.js'
+import { polypCast } from './polyp-cast.js'
+import { comaCast } from './coma-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -336,6 +338,8 @@ const molds=Object.freeze({
   chrysalis:chrysalisCast,
   puddle:puddleCast,
   veil:veilCast,
+  polyp:polypCast,
+  coma:comaCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

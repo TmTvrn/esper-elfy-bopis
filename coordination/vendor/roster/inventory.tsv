@@ -320,7 +320,7 @@ lather	Lather	727	Gallery	GLB	in use	bubble-tricks	1	0	1	0.574	bubble-tricks=1	c
 lumen	Lumen	728	Gallery	packed	Gallery 251+	marionettes	1	0	1	0.697	marionettes=1	casting/refs/lumen.jpg	scenery/attic.glb					scenery/attic.glb	6554	1
 chew	Chew	729	Gallery	packed	Gallery 251+	island-gloop	1	0	1	0.473	island-gloop=1	casting/refs/chew.jpg	scenery/station.glb					scenery/station.glb	6676	0
 mistral	Mistral	730	Gallery	packed	Gallery 251+	choir	1	0	1	0.578	choir=1	casting/refs/mistral.jpg	scenery/attic.glb					scenery/attic.glb	2969	0
-polyp	Polyp	731	Gallery	packed	Gallery 251+	abyss	2	0	2	0.761	abyss=2	casting/refs/polyp.jpg	scenery/loop.glb					scenery/loop.glb	9954	0
+polyp	Polyp	731	Gallery	custom	in use	abyss	2	0	2	0.761	abyss=2	casting/refs/polyp.jpg	floor/polyp-cast.js					scenery/loop.glb	9954	0
 blot	Blot	732	Gallery	packed	Gallery 251+	island-crayons	1	1	2	0.402	island-crayons=1,front15=1	casting/refs/blot.jpg	scenery/station.glb					scenery/station.glb	2686	0
 globule	Globule	733	Gallery	packed	Gallery 251+	island-gloop	1	0	1	0.503	island-gloop=1	casting/refs/globule.jpg	scenery/station.glb					scenery/station.glb	5127	0
 nacre	Nacre	734	Gallery	custom	in use	charms	2	0	2	2.049	charms=2	casting/refs/nacre.jpg	floor/nacre-cast.js					scenery/attic.glb	11914	0
@@ -354,7 +354,7 @@ spume	Spume	766	Gallery	packed	Gallery 251+	tide	1	1	2	0.492	tide=1,front1=1	cas
 lac	Lac	767	Gallery	packed	Gallery 251+	island-crayons	1	0	1	0.541	island-crayons=1	casting/refs/lac.jpg	scenery/station.glb					scenery/station.glb	10203	0
 stamen	Stamen	768	Gallery	packed	Gallery 251+	thimble	1	0	1	0.446	thimble=1	casting/refs/stamen.jpg	scenery/attic.glb					scenery/attic.glb	6842	0
 roe	Roe	769	Gallery	GLB	in use	guild	1	0	1	0.414	guild=1	casting/refs/roe.jpg	studies/neon/batch-5/roe/roe_b5.glb	4210				scenery/station.glb	42009	0
-coma	Coma	770	Gallery	packed	Gallery 251+	dreams	1	0	1	0.679	dreams=1	casting/refs/coma.jpg	scenery/attic.glb					scenery/attic.glb	4668	0
+coma	Coma	770	Gallery	custom	in use	dreams	1	0	1	0.679	dreams=1	casting/refs/coma.jpg	floor/coma-cast.js					scenery/attic.glb	4668	0
 chrysalis	Chrysalis	771	Gallery	custom	in use	nursery	1	0	1	0.793	nursery=1	casting/refs/chrysalis.jpg	floor/chrysalis-cast.js					scenery/attic.glb	3758	0
 geyser	Geyser	775	Gallery	packed	Gallery 251+	bath	1	0	1	0.627	bath=1	casting/refs/geyser.jpg	scenery/station.glb					scenery/station.glb	9138	1
 fulgur	Fulgur	777	Gallery	packed	Gallery 251+	choir	1	0	1	0.554	choir=1	casting/refs/fulgur.jpg	scenery/attic.glb					scenery/attic.glb	5627	0
