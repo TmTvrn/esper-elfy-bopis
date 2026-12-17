@@ -10,7 +10,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/flat.svg",
    "sha256": "e2f88058860082d20e18d6b9e57adb501c8fa90d93712f24016a07f5b374209b",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

@@ -10,7 +10,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel/flat.svg",
    "sha256": "f27308ee1d21cbb29d2ef32071671b309016ed4221d3f11b6aab456dba93a5c2",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

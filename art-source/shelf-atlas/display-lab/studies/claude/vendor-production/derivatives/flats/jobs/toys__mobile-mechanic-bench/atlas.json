@@ -9,7 +9,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.svg",
    "sha256": "7ce1c055c53f145a9f9bfc2f89f012c34d7a0e11e2d3bdfc002bb2e03fc448a9",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

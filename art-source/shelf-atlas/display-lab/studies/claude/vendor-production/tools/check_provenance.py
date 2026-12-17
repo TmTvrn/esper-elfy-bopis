@@ -101,7 +101,7 @@ def main():
     wt, ref = Counter(), Counter()
     wt_lines = defaultdict(list)
     for rel in tracked:
-        if not re.search(r'\.(json|tsv|md|py)$', rel) or rel.endswith('derivatives/PROVENANCE-CHECK.md'):
+        if not re.search(r'\.(json|tsv|md|py)$', rel) or rel.endswith(('derivatives/PROVENANCE-CHECK.md', 'tools/check_provenance.py')):
             continue
         p = os.path.join(REPO, rel)
         if os.path.exists(p):

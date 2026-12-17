@@ -10,7 +10,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/flat.svg",
    "sha256": "429ef56160b237f5b457e4192d1aa8644e2252d4eb88c2c0d23cc2603f3340d7",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

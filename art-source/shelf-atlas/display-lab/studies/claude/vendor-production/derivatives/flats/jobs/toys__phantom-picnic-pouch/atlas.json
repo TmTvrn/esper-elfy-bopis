@@ -10,7 +10,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/flat.svg",
    "sha256": "2f910caeec557600dfcc26032dd5733b45575797872f1f540799851bdbbf967e",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

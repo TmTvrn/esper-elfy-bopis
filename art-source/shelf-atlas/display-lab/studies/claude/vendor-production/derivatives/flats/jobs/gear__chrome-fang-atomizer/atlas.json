@@ -10,7 +10,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer/flat.svg",
    "sha256": "91b392d173782ac5e71bd0e1d189da4229a68622be9a4d6e5a6c9bbd58d8dcd4",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

@@ -9,7 +9,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.svg",
    "sha256": "8d16d4f62b5a8649a8a9e99da65e6adc0cb0c2f8bd792c13a7e1d20d42f0a52a",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

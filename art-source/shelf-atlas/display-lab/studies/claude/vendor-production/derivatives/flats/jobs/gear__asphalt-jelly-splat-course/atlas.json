@@ -9,7 +9,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.svg",
    "sha256": "c09ab319033a8701f3a93047fafb36d911786b1fe84f717679bf6167dfe42e99",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

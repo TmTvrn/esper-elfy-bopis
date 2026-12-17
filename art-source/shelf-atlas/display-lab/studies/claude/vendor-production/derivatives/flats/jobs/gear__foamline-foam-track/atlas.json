@@ -9,7 +9,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.svg",
    "sha256": "16dba0dcdb8a225030adfc450b4e0bd82be55ce86b4c9c53159b604accde34f4",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

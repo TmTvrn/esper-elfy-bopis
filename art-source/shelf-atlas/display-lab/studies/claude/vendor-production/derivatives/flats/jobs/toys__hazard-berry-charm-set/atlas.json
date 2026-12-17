@@ -4,13 +4,13 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
-   "sha256": "43f193d136243a43a5250d30f3425354e48b6c5c9ae5c2af4ba6a4a33f454b5b",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)"
+   "sha256": "be28a41d7d327111466306ec9fe34ffc89add55bd355d5fc0a1809153c24c2a4",
+   "commit": "bf05528"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat.svg",
    "sha256": "b546adeb8dc962b4cb8bb85af046e7e819fdc8daa9028b0d8c3cfd3a87c2b37e",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

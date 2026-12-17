@@ -9,7 +9,7 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.svg",
    "sha256": "47b8b5cf0535ae604eb8b7efdbc70ce2b1a38f863a3f57ca15c1da0fa0f9315a",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

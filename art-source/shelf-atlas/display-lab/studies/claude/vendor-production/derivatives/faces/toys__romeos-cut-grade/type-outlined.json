@@ -42,7 +42,7 @@
   "spec_source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.spec.json",
     "branch": "claude/vendor-production",
-    "commit": null,
-    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256); commit pending"
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
   }
 }

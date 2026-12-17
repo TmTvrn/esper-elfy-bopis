@@ -4,13 +4,13 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.json",
-   "sha256": "c0f84e79234684a012552bcb0bb7c77f8fb72025161e9cb66daf40b20b1b28e8",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)"
+   "sha256": "44875da017eefe826b02c965558c11582579de136e1e8734569afc4894c8df7c",
+   "commit": "bf05528"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat.svg",
    "sha256": "1fde64026981011e42205b8a576937f1f6bf59d0372186e7711051f38adcfc4d",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

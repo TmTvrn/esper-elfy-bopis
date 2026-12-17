@@ -5,12 +5,12 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat-dieline.json",
    "sha256": "f12a52abb1d3772844253be3b0eb1d7ada2ffd972ae584d7eac2c4c9a58f340c",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)"
+   "commit": "bf05528"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg",
    "sha256": "70d52a3c8f7fa99af2ac2e2ea17458c6e922b80d7efbe737756567d50d16bb21",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {

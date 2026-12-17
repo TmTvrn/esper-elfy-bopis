@@ -5,12 +5,12 @@
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat-dieline.json",
    "sha256": "64b1337520be01e9a90c6eda93335538a32922c944f41cd4d1244a0bcddf99c2",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)"
+   "commit": "bf05528"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat.svg",
    "sha256": "f8cfa3125674ea72ebe222acff40775f7104ec4cae6339c1cca681ad68a0fe5c",
-   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "commit": "bf05528",
    "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
   },
   {
