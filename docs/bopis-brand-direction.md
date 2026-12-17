@@ -4,6 +4,8 @@ Steven’s reference pass · 17 December 2026
 
 Start with [the brand notes](bopis-brand-notes.md), [the local image viewer](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html), [original file index](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sources.tsv) and [draft prompts](../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md). The references and prompt drafts are private studies. Store locations below describe design intent. The live floor and product list have not changed.
 
+For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor plan revisions](bopis-floor-plan-revisions.md). The checklist keeps the Steven Casteel material studies separate so each can find a use.
+
 ## What the store should feel like
 
 **Toys that children would desperately want and adults would proudly display on their shelves.** A child should recognize what they can do with a toy before they read the label. Up close, give an adult a reason to linger, such as a real seam, a working latch or a tiny character doing something inside a letter.
@@ -26,7 +28,8 @@ Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids,
 | --- | --- |
 | Cabinet 13 | Start with Split Grins. Test Coral Dentistry’s gold-edged enamel and Lumina Dental’s opalescent tooth as treatments for the existing tooth monsters. |
 | Gloop Lab and Goo Crew | Refine Gunkworks into a boxed kit and contrast it with Slime Division tubs. Explore a local successor to Sludge Bunny. Keep Black Lagoon as a name and find a use beyond radio. |
-| Apparel and beauty | Odd Orchid models together, Dead Battery Society’s lean and layered outfit, charms and wearable accessories. Preserve the Sunpogo model and composition cues separately from the rejected logo. |
+| Apparel and beauty | Build Bohemian Blends around its original spiral, foil lettering and sunset hangtag. Odd Orchid models together, Dead Battery Society’s lean and layered outfit, charms and wearable accessories. Preserve the Sunpogo model and composition cues separately from the rejected logo. |
+| Plant section | Let distinct alien biomes spill into neighboring displays and form overhangs. Use Stem & Soil and The Plant Room to connect the plant toys with camping and hiking. |
 | Home and outdoors | Explore a Pogoform section beside Pillow Forts and Cozy Construct. Pair Ravine Club packs with camping and hiking. Try alien specimens among plant toys and outdoor gear. Refine BlobLight lamps. |
 | Ride-ons | Steven wants the scale and freedom of a Toys “R” Us bike and ride-on department. Plan for players to try the products. Consider hoverboards, pogo sticks, a Zoomkin hover scooter and a local tree-and-gear emblem. |
 | Electronics and music | Consider small ChargePoint battery packs near Video Games. Use Patchbay’s socket mark and stacked graphics for an unfamiliar synth beside Noise Parade. |

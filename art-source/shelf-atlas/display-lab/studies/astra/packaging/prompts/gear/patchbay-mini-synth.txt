@@ -1,13 +1,14 @@
 References
+../../references/patchbay/patchbay-logo.png
 ../../references/patchbay/patchbay-scene.png
 ../../references/plainspoken-systems/plainspoken-systems-scene.png
 
 Study
-Noise Parade mini synth concept. The disc control and the headline “BEND THE BEAT” are proposals.
+Noise Parade mini synth concept. The disc control and headline “BEND THE BEAT” are proposals.
 
 Prompt
-Create a single 3:2 landscape sign for an otherworldly tabletop synthesizer named “Patchbay” in the Noise Parade music department. Borrow the first source’s socket-grid badge, lime cable and stacked “WE FIX TECH” typography. Borrow the second source’s radially brushed silver disc and intense green beside electric violet on black.
+Create a single 3:2 landscape sign for an otherworldly tabletop synthesizer named “PATCHBAY” in the Noise Parade music department. Turn the first reference’s emblem into the playable face of the instrument. A square black panel has exactly sixteen metal sockets in four rows of four, rimmed in alternating violet, silver and acid green. Plug a neon green lead into the upper left socket. Follow the sweeping S curve of the original cable to its other plug in the lower right socket. Show a bright pulse traveling along the lead and light the two connected rings. Selecting two sockets makes a chord.
 
-Give the instrument a shallow violet crescent body with two open, differently sized acoustic loops rising behind it. Suspend a small amber resonator inside each loop. Across the front, a curved field of inset sockets lights up under one floating silver disc. Show the disc tilted just above three bright green sockets, with a narrow gap and a separate shadow. A short lime patch cord physically joins a socket at either end, leaving the middle open for the disc to glide through. Repeat that exact cable bend on a chunky square badge beside the chrome and lime “Patchbay” wordmark. Give the surface hand-sized forms, soft rubber edges and the precise molded seams of a collectible instrument. No piano keys or computer equipment.
+Give the instrument a violet crescent body with two unequal open acoustic loops rising behind the grid. Suspend one amber resonator in each loop. In front of the grid, a separate curved ribbon of light carries a hovering, radially brushed silver disc inspired by the last reference. Moving the disc bends the chord. Show a narrow air gap and a soft shadow beneath the disc. Keep every socket visible in a slightly elevated three-quarter view of the complete synth on the right.
 
-Fill the right two thirds with the complete synth in a slightly elevated three-quarter view. At left stack “BEND” in vivid purple, “THE” in lime and “BEAT” in brushed silver. Set the smaller brand above the stack. Use strong material contrast and a dark, clean stage. Output the sign face alone without a frame, people, service imagery, extra words or website controls.
+At left, match the logo’s squared metallic “PATCH” and bright green “BAY”, linked by an underlining cable and violet coupler. Omit the repair subtitle. Borrow the second reference’s stacked lettering for “BEND” in purple, “THE” in lime and “BEAT” in brushed silver beneath the logo. Output the sign face alone. No piano keys, people, computer imagery, service text, other copy or website controls.
