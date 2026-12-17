@@ -8,7 +8,36 @@ const {hypot,abs,min,max,sin,cos,atan2,sqrt}=Math
 const left=lanes[0].x, right=lanes[1].x
 const gap=1.47
 const customerRadius=hypot(.35,.60)
-const clearance=customerRadius+PLAYER.halfWidth+.1
+const sideBuffer=.10,frontBuffer=.16
+// Use the actual cart axes. The visitor has a square collision footprint,
+// so project it onto each cart axis before adding the walking margin.
+function space(p,x,z){
+  const dx=x-p.x,dz=z-p.z
+  const half=PLAYER.halfWidth*(abs(p.fx)+abs(p.fz))
+  return max(abs(dx*p.fz-dz*p.fx)-.35-half-sideBuffer,
+             abs(dx*p.fx+dz*p.fz)-.60-half-frontBuffer)
+}
+
+// Inspect the swept corners as well as the nose. The maximum stopping
+// distance at cruise speed is .75 m. Looking 1.1 m ahead allows the
+// brakes to engage before a bend swings the side toward a visitor.
+function walkingRoom(c,{x,z}){
+  const d=hypot(c.pose.x-x,c.pose.z-z)
+  if(d>customerRadius+1.1+Math.SQRT2*PLAYER.halfWidth+frontBuffer)return Infinity
+  let previous=space(c.pose,x,z)
+  for(let i=1;i<=22;i++){
+    const travel=i*.05
+    const ahead=space(c.path.at(c.s+travel),x,z)
+    if(ahead<0 && ahead<previous){
+      // A direct jump to a tour stop may place a visitor inside a cart.
+      // Never close that gap further. A departing cart can roll away.
+      if(previous<=0)return 0
+      return travel-.05+.05*previous/(previous-ahead)
+    }
+    previous=ahead
+  }
+  return Infinity
+}
 const reader=till.z-.18
 const north=[
   [-5.45,2.62],[-1.13,2.62,1.58],[-1.13,-33.5,1.12],
@@ -87,11 +116,7 @@ function roomFor(cart,carts,player){
     if(r2>16||dx*fx+dz*fz<=0)continue
     free=min(free,sqrt(r2)-gap)
   }
-  if(player && player.y<1.66){
-    const dx=player.x-x,dz=player.z-z
-    if(dx*fx+dz*fz>0 && abs(dx*fz-dz*fx)<clearance)
-      free=min(free,hypot(dx,dz)-clearance)
-  }
+  if(player && player.y<1.66)free=min(free,walkingRoom(cart,player))
   return max(0,free)
 }
 
@@ -99,15 +124,16 @@ function roomFor(cart,carts,player){
 // tour shortcut inside a cart can always walk away from it.
 export function avoidShoppers(p,carts){
   if(p.y>=1.66)return
-  const r=clearance-.045
-  for(const {pose:{x,z}} of carts){
-    const dx=p.x-x,dz=p.z-z,d=hypot(dx,dz)
-    if(d>=r)continue
-    const a=p.prevX-x,b=p.prevZ-z,was=hypot(a,b)
-    if(d>=was)continue
+  for(const {pose} of carts){
+    if(abs(pose.x-p.x)>1.5||abs(pose.z-p.z)>1.5)continue
+    const gap=space(pose,p.x,p.z)
+    if(gap>=-.045)continue
+    const threshold=min(-.045,space(pose,p.prevX,p.prevZ))
+    if(gap>=threshold)continue
     // Stay inside this frame's swept rectangle, even beside the counter.
-    const allowX=hypot(dx,b)>=min(r,was),allowZ=hypot(a,dz)>=min(r,was)
-    if(allowX&&(!allowZ||abs(dx-a)>abs(dz-b)))p.z=p.prevZ
+    const allowX=space(pose,p.x,p.prevZ)>=threshold
+    const allowZ=space(pose,p.prevX,p.z)>=threshold
+    if(allowX&&(!allowZ||abs(p.x-p.prevX)>abs(p.z-p.prevZ)))p.z=p.prevZ
     else if(allowZ)p.x=p.prevX
     else{p.x=p.prevX;p.z=p.prevZ}
   }

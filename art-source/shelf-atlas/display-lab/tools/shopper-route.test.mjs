@@ -84,7 +84,10 @@ test('a stride into a waiting cart is stopped but a customer can back away or pa
     p.x+=PLAYER.runSpeed*dt
     avoidShoppers(p,carts)
   }
-  assert.ok(x-p.x>.95)
+  // The side rail is 35 cm from the centre. Pass beside it with the
+  // entire player footprint clear and at least 5 cm of space left over.
+  assert.ok(x-p.x>.35+PLAYER.halfWidth+.05)
+  assert.ok(x-p.x<.8,'a side approach still uses the old turning circle')
   p.prevX=p.x
   p.x-=.1
   avoidShoppers(p,carts)
@@ -96,4 +99,28 @@ test('a stride into a waiting cart is stopped but a customer can back away or pa
   Object.assign(p,{y:5.4,x,prevX:x-.1})
   avoidShoppers(p,carts)
   assert.equal(p.x,x)
+})
+
+test('a visitor near the doorway or pickup counter leaves room for both streams to pass',()=>{
+  // Compare 3 minutes of traffic with a visitor arriving ten seconds in.
+  // Include the extreme edge positions beside both door jambs.
+  function services(x,z){
+    const sim=shopperFlow()
+    const visitor={x,z,y:0}
+    const wall={minX:x-PLAYER.halfWidth,maxX:x+PLAYER.halfWidth,
+      minZ:z-PLAYER.halfWidth,maxZ:z+PLAYER.halfWidth}
+    let nearest=Infinity
+    for(let i=0;i<60*180;i++){
+      const active=i>=600&&Number.isFinite(x)
+      sim.step(dt,active?visitor:undefined)
+      if(active)for(const c of sim.carts)nearest=Math.min(nearest,separation(c.pose,wall))
+    }
+    assert.ok(nearest>.095,'cart came within '+nearest+' m at '+[x,z])
+    return lanes.map(l=>sim.carts.reduce((n,c)=>n+(c.path.lane===l?c.served:0),0))
+  }
+  const baseline=services()
+  assert.ok(baseline.every(n=>n>0))
+  for(const point of [[0,-.2],[.1,-.2],[-.3,-.2],[.42,-.2],[1.9,-.2],[-1.9,-.2],[-8.85,1.6],[-8.85,1.8]]){
+    assert.deepEqual(services(...point),baseline,'unexpected queue at '+point)
+  }
 })
