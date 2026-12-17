@@ -59,6 +59,10 @@ function ballet({put,box,ball,figure},x) {
     const a=i*.341
     put('bead',x+.691*sin(a),2.066,.95+.448*cos(a),.235,.172,.159,i%2?lilac:pink)
   }
+  // Raise the ice turntable to the tips of Countess Driftbell's tendrils.
+  put('rod',x,2.161,1.006,1.042,.148,.71,blue)
+  put('rod',x,2.235,1.006,1.168,.02,.774,gold)
+  put('rod',x,2.255,1.006,1.127,.02,.753,ice)
   for(const [shift,length] of [[-.592,.87],[0,.812],[.612,.549]]){
     put('rod',x+shift,4.426-length/2,1.014,.019,length,.019,paper)
     if(shift)put('gem',x+shift,4.426-length,1.014,.151,.233,.129,pink)
@@ -112,14 +116,15 @@ function reef(api){
       ball(u,v+.182*s,.821,.13*s,gold)
     }
   }
-  fan(-3.986,1.702,.714,coral)
+  fan(-4.078,1.702,.714,coral)
   fan(-.984,1.694,.504,pink)
   fan(.612,1.697,.562,aqua)
   for(let j=0;j<14;j++){
     const x=-3.856+j*.366
-    // Leave the ice plinth clear of the reef under Groundkeep's boots.
+    // Keep the reef beneath Groundkeep and Brack below both plinths.
     const y=1.746+.066*Math.cos(j*1.43)
-    put('bulb',x,Math.abs(x+1.803)<.59?Math.min(y,1.69):y,1.153,.52,.302,.53,j%3?sea:lilac)
+    const limit=Math.abs(x+1.803)<.59?1.69:Math.abs(x+.233)<.72?1.749:y
+    put('bulb',x,Math.min(y,limit),1.153,.52,.302,.53,j%3?sea:lilac)
   }
   put('rod',-1.803,1.761,.88,1.683,.081,1.37,ink)
   put('rod',-1.803,1.82,.88,1.655,.052,1.357,ice)
@@ -127,12 +132,22 @@ function reef(api){
   treasure(api,-3.324)
   // A walking tide pool at the other end of the reef. The coral doll
   // blows a trail of bubbles up to Wrack's suspended wave crest.
-  put('rod',-.203,1.834,.983,1.293,.138,1.002,blue)
+  put('rod',-.203,1.84,1.038,1.293,.138,1.002,blue)
   figure('brack',-.233,1.909,1.059,1.169,-.143)
-  put('bead',.655,2.007,1.062,.557,.552,.52,lilac)
-  put('rod',.656,2.228,1.072,.521,.079,.513,ice)
+  put('bead',.655,1.981,1.062,.557,.552,.52,lilac)
+  put('rod',.675,2.233,1.122,.596,.08,.554,ice)
   figure('polyp',.687,2.273,1.131,.761,-.292)
-  put('rod',1.003,4.561,.915,.022,.251,.022,ice)
+  // Hang the rim from the tank hood on either side of the wave.
+  // Leave the centre clear for the tall rolling crest.
+  for(const s of [-1,1]){
+    const x=1.003+s*.441
+    put('rod',x,4.668,.807,.071,.055,.073,gold)
+    put('rod',x,4.074,.807,.014,1.19,.014,ice)
+    ball(x,3.489,.807,.049,gold)
+  }
+  put('rod',1.003,3.464,.9,.986,.034,.663,sea)
+  put('rod',1.003,3.48,.9,.933,.019,.631,gold)
+  put('rod',1.003,3.505,.915,.857,.04,.56,ice)
   figure('wrack',1.003,3.525,.915,.976,-.214)
 
   // The gold bathyscaphe is shown in section. Its captain looks through

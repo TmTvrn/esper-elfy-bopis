@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 53 | 93 | 199 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 58 | 108 | 179 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 53 | 93 | 286 | 22 | 671 | 66 | 735 |
+| All | 454 | 58 | 108 | 266 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -15,21 +15,7 @@
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Gorehusk at [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=ribcage_brute) · [ribcage_brute.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ribcage_brute/ribcage_brute.glb)
-- Capblade at [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=cap_ronin) · [cap_ronin.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/cap_ronin/cap_ronin.glb)
-- Level Dawn at [island-crayons](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-crayons&toy=plank_surveyor) · [plank_surveyor.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/plank_surveyor/plank_surveyor.glb)
-- Batten Squall at [quarry](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=quarry&toy=slate_porter) · [slate_porter.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/slate_porter/slate_porter.glb)
-- Vertex Bruiser at [island-gamepad](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gamepad&toy=vertex_bruiser) · [vertex_bruiser.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/vertex_bruiser/vertex_bruiser.glb)
-- Rivet Warden at [robotShop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=robotShop&toy=rivet_warden) · [rivet_warden.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rivet_warden/rivet_warden.glb)
-- Hexblight Totem at [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=hexblight_totem) · [hexblight_totem.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hexblight_totem/hexblight_totem.glb)
-- Kintsuga at [island-fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-fort&toy=kintsuga) · [kintsuga.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kintsuga/kintsuga.glb)
-- Hivelancer at [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=hivelancer) · [hivelancer.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hivelancer/hivelancer.glb)
-- Dreamdoor at [afterlight](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=afterlight&toy=dreamdoor) · [dreamdoor.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dreamdoor/dreamdoor.glb)
-- Tidebauble at [tide](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=tide&toy=tidebauble) · [tidebauble.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb)
-- Nacrelle at [front8](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=front8&toy=nacrelle) · [nacrelle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/nacrelle/nacrelle.glb)
-- Boggleflop at [odd](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=odd&toy=boggleflop) · [boggleflop.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/boggleflop/boggleflop.glb)
-- Snickerling at [circus](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=circus&toy=snickerling) · [snickerling.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/snickerling/snickerling.glb)
-- Wardenmoss at [island-fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-fort&toy=wardenmoss) · [wardenmoss.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wardenmoss/wardenmoss.glb)
+No pending editions in the tracked deliveries.
 
 ## Next display candidates
 

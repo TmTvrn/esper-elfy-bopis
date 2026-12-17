@@ -85,3 +85,11 @@ Look for the stars at the points of Comethorn's hat and the light through the ke
 Meridian Ask holds a gold compass at arm’s length. The stone uprights on Gatemaw form one long smile. A line of six flames runs between Papier’s fans, with the wick attached to the first flame. Shortening the display pin above Papier clears both hats by 10 mm.
 
 ![Meridian Ask, Gatemaw and Papier beside the square paintings and the packed models](journey-casts.webp)
+
+### Fleece and pearl armor
+
+The fine limbs on Fleece Cumula leave room to see the shears around the cloud. Aegis Maru raises an open hand against a shell of separate panels. The coral fan now sits 90 mm left of its former position so both editions of the shell fit. The neighboring reef has a suspended wave, a rim for the ballerina and two deeper bases.
+
+![Fleece and Maru beside their portraits and earlier toys](guardians-casts.webp)
+
+![All five figures compared at shelf size](journey-and-guardians-stamps.webp)
