@@ -9,7 +9,7 @@ const allow = [
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
   /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
-  /^art-source\/shelf-atlas\/display-lab\/(?:catalog\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
+  /^art-source\/shelf-atlas\/display-lab\/(?:(?:catalog|staging)\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
   /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
   /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,
@@ -38,7 +38,7 @@ http.createServer((req, res) => {
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab || rel === lab + 'catalog/') rel += 'index.html'
+  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/') rel += 'index.html'
   const floor = rel === lab + 'floor/'
   const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'

@@ -6,6 +6,8 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
+**[Pickup room study](staging/index.html)** pairs a read-only employee handheld with the holding aisle. Open the file directly to compare dry, mixed and oversize orders. [Scope and field evidence](PICKUP.md#pickup-room-study)
+
 **[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
 
 **Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 38 walls. **9** tours 14 islands. **G** tours 160 displays, including the backs of the gondolas, the claw machine and the storybook. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a package or a Save Sparky figure. Turn a figure with **,** and **.**. Move or repeat the inspection key to put it back.

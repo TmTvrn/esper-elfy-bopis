@@ -27,7 +27,25 @@ The local index covers 103 photographs and excludes 14 duplicate contact sheets.
 
 The tote swings into view. The scanner must hit the raised tag before the item counts. There is no competing tote in this trial. The code is a fictional game cue. This pilot has no customer records, network integration or real barcode reader. Keep field photos, raw text, labels and the local review gallery off the remote and out of builds.
 
-**Later** · Consider shortages with a return-to-list option, substitutions and approval, loose oversize boxes, several totes, partial staging, delayed arrivals, retrieval exceptions and interruptions with resume. A removal screen alone cannot establish that every removal was a declined substitution. Grocery weighing and cold storage stay outside this toy workflow. Revisit broader inventory only after the catalog settles.
+**Later** · Consider shortages with a return-to-list option, substitutions and approval, loose oversize boxes, several totes, partial staging, delayed arrivals, retrieval exceptions and interruptions with resume. A removal screen alone cannot establish that every removal was a declined substitution. The playable pilot stays dry. Cold storage is a separate study below. Revisit broader inventory only after the catalog settles.
+
+## Pickup room study
+
+[Open the employee handheld and staging aisle](staging/index.html) directly in a browser. No server, player input or active shift is required. Choose an order, move along the timeline and select a label on the handheld to find it in the room. **Order history** shows the records behind each moment. The other two orders stay staged for comparison.
+
+| Example | What changes |
+| --- | --- |
+| Rill · 4472 | Three toys in one dry bag. Tote 03, bag B01, address A03 and Bay 03 identify different things. |
+| Pip · 4473 | One toy, juice and an ice pop take three locations. Compare **Staging** with **Retrieving** to see how a partially moved order appears. |
+| Moro · 4474 | A ride-on car gets a loose label and a low parking space. One bag plus one loose box means two labels at carryout. |
+
+**Observed at Safeway** · Frames 48–56 show location-first feedback and progress by zone. Frames 63–70 show cabinets facing open shelves, location cards, dark totes and an orange cart. Frames 71–79 show an approaching customer, several storage locations, a wrong read and partial retrieval. The examples combine evidence across orders.
+
+**Proposed for BOPIS** · Put the packing bench at the store end, keep the cart to one side and leave a straight lane to curbside. Use big address plates that stay visible behind a full cart. The drawing opens the aisle for visibility. The specific doors, labels, capacity and assignments are invented. A label stays with its parcel when the location changes. Check-in and staging progress are independent. In this study each slot holds one label, all labels need storage before retrieval and the bay needs a complete cart before verification. A rejected read changes no counts. The real app’s full rules remain unknown.
+
+**Snack experiment** · Try one checkout endcap with packaged snacks, a slim cooler and a single freezer basket for wrapped treats. Repeat one toy line’s graphics on its drink and ice pop. In back, reserve separate chilled and frozen pickup space opposite dry stock. Keep the crew fridge separate. Compare one order across three holds against the dry baseline before expanding food. If freezer space costs a toy fixture, start with drinks and shelf snacks.
+
+The [NVIDIA shortlist](../../../NVIDIA-inventory.md) covers props to try later. This drawing uses original vector placeholders. The replay is local and resets on refresh. Shared shelves, removals, substitutions and multiple active runners are deferred. Test with `node --test tools/staging.test.mjs` from the Display Lab directory.
 
 ## Review
 
