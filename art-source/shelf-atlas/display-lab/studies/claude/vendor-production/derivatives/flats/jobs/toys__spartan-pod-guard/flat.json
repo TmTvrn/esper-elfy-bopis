@@ -1,0 +1,48 @@
+{
+ "job_id": "toys/spartan-pod-guard",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "carton",
+ "package_mm_WxHxD": [
+  300.0,
+  380.0,
+  160.0
+ ],
+ "template": "carton --w 300.0 --h 380.0 --d 160.0",
+ "label_height_mm": null,
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+   "sha256": "1a01c29587f810f9b933fc93243a3f2e8918f3e9042101f7b8588aa6ff467079",
+   "px": [
+    684,
+    773
+   ],
+   "role": "front",
+   "panel": "front"
+  }
+ ],
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/type.svg",
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#222011",
+  "front_letterbox_edge": "#222011",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 2.65,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "front: lettering band above the face (name kept out of the lower third)"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+}

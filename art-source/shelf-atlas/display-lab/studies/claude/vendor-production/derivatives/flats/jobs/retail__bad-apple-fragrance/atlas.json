@@ -1,0 +1,158 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/dieline.json",
+   "commit": null,
+   "sha256": "49713cd954da1659298c688368ab5902e85d0abeeec8e364c1e9cd85ef5e3970"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__bad-apple-fragrance/art.png",
+   "commit": null,
+   "sha256": "8ef234c34733ed55ab3c3f0fcbdacd38ff77b0b5088fe4fa978be1614e64ed4a"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "45d25b0d1885da83a17977b8e58198bf7247fc6d8d61950645659c80702de3fe",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 13.4467,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 13.447 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    950,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    75.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.467773,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.467773,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    974,
+    8,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.475586,
+    0.003906,
+    0.939941,
+    0.496094
+   ],
+   "uv_gl": [
+    0.475586,
+    0.503906,
+    0.939941,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.468262,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.468262,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    975,
+    1032,
+    951,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    75.0
+   ],
+   "uv": [
+    0.476074,
+    0.503906,
+    0.94043,
+    0.996094
+   ],
+   "uv_gl": [
+    0.476074,
+    0.003906,
+    0.94043,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 75.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__bad-apple-fragrance/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:34Z"
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer/dieline.json",
+   "commit": null,
+   "sha256": "ef36c47f5e4c4d64f359804f4e9427ec6a2b51705066b080c079804477e97de0"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__chrome-fang-atomizer/art.png",
+   "commit": null,
+   "sha256": "cf0a0be7ce6ca48767f5263479cd07aecd913426d5b20da565b9b6e365cd5588"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "e7f6329b9f88036b0c33d6ac7d6b4e955e595e218c3a6372749668e852070508",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 12.6062,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 12.606 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    792,
+    1008
+   ],
+   "size_mm": [
+    62.84,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.390625,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.390625,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    816,
+    8,
+    792,
+    1008
+   ],
+   "size_mm": [
+    62.83,
+    80.0
+   ],
+   "uv": [
+    0.398438,
+    0.003906,
+    0.785156,
+    0.496094
+   ],
+   "uv_gl": [
+    0.398438,
+    0.503906,
+    0.785156,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    792,
+    1008
+   ],
+   "size_mm": [
+    62.83,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.390625,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.390625,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    816,
+    1032,
+    792,
+    1008
+   ],
+   "size_mm": [
+    62.83,
+    80.0
+   ],
+   "uv": [
+    0.398438,
+    0.503906,
+    0.785156,
+    0.996094
+   ],
+   "uv_gl": [
+    0.398438,
+    0.003906,
+    0.785156,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 251.33,
+   "H": 80.0,
+   "dia": 80.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__chrome-fang-atomizer/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chrome-fang-atomizer/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:32Z"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "job_id": "retail/plume-shard-makers",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "blister",
+ "package_mm_WxHxD": [
+  220.0,
+  300.0,
+  40.0
+ ],
+ "template": "blister --w 220.0 --h 300.0 --bubble 56x40%@50,73 --depth 40.0",
+ "label_height_mm": null,
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/face.png",
+   "sha256": "4c086b95642a90e0e403073fb9cd20dc473f072f034947dcbf509739ba03042f",
+   "px": [
+    297,
+    69
+   ],
+   "role": "front",
+   "panel": "front (header above bubble)"
+  }
+ ],
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/type.svg",
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#2b2b2a",
+  "front_letterbox_edge": "#2c2c2b",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 0.5,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "blister: face sits in the header above the formed bubble"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+}

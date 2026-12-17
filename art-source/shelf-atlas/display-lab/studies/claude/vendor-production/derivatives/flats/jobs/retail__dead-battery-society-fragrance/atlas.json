@@ -1,0 +1,158 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/dieline.json",
+   "commit": null,
+   "sha256": "2057ec70cfff7f60fe703a2f876cb98a95e762b413864e37d30b9393b4dbf09d"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__dead-battery-society-fragrance/art.png",
+   "commit": null,
+   "sha256": "d7aa4b680a9efea7ef131e11f29e2c7d0703b921ed0cbbb5418649884de6e934"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "87acbde549ba070fcdd783fd81067771e7123901e3cc2747fb243aac34ff9909",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 12.9295,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 12.929 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    938,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    938,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 78.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__dead-battery-society-fragrance/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__dead-battery-society-fragrance/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:37Z"
+ }
+}

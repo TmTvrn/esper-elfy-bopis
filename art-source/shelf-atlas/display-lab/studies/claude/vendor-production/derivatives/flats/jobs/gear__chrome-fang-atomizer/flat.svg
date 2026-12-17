@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="289.33mm" height="134.08mm" viewBox="-15.00 -15.00 289.33 134.08">
+<title>gear/chrome-fang-atomizer</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="289.33" height="134.08" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="262.33,83.00 -3.00,83.00 -3.00,-3.00 262.33,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-back_a"><rect x="-18.71" y="-43.00" width="37.42" height="86.00"/></clipPath><clipPath id="clip-left"><rect x="-34.41" y="-43.00" width="68.83" height="86.00"/></clipPath><clipPath id="clip-front"><rect x="-34.41" y="-43.00" width="68.83" height="86.00"/></clipPath><clipPath id="clip-right"><rect x="-34.41" y="-43.00" width="68.83" height="86.00"/></clipPath><clipPath id="clip-back_b"><rect x="-18.71" y="-43.00" width="37.42" height="86.00"/></clipPath></defs>
+<g id="art-back_a" transform="translate(15.71 40.00) rotate(0)" clip-path="url(#clip-back_a)"><rect x="-18.71" y="-43.00" width="37.42" height="86.00" fill="#1d1325"/></g>
+<g id="art-left" transform="translate(62.84 40.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-34.41" y="-43.00" width="68.83" height="86.00" fill="#1d1325"/><svg x="-21.13" y="-4.64" width="42.26" height="9.27" viewBox="0 0 944.5 207.23" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i172-chrome-fang-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="472.25" y="131.03" text-anchor="middle" xml:space="preserve">CHROME FANG</text>
+</defs>
+
+<g id="i172-chrome-fang-line-1-layers"><use xlink:href="#i172-chrome-fang-line-1" fill="#d81f26" transform="translate(5 6)" stroke="#d81f26" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i172-chrome-fang-line-1" fill="#1336c8" stroke="#1336c8" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i172-chrome-fang-line-1" fill="#eef1f6" stroke="#eef1f6" stroke-width="4" stroke-linejoin="round"/></g>
+</svg></g>
+<g id="art-front" transform="translate(125.66 40.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-34.41" y="-43.00" width="68.83" height="86.00" fill="#1d1325"/><image xlink:href="../../../faces/gear__chrome-fang-atomizer/face.png" x="-28.90" y="-37.49" width="57.80" height="74.97" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-right" transform="translate(188.50 40.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-34.41" y="-43.00" width="68.83" height="86.00" fill="#1d1325"/><svg x="-18.49" y="-35.00" width="36.98" height="8.11" viewBox="0 0 944.5 207.23" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i173-chrome-fang-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="472.25" y="131.03" text-anchor="middle" xml:space="preserve">CHROME FANG</text>
+</defs>
+
+<g id="i173-chrome-fang-line-1-layers"><use xlink:href="#i173-chrome-fang-line-1" fill="#d81f26" transform="translate(5 6)" stroke="#d81f26" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i173-chrome-fang-line-1" fill="#1336c8" stroke="#1336c8" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i173-chrome-fang-line-1" fill="#eef1f6" stroke="#eef1f6" stroke-width="4" stroke-linejoin="round"/></g>
+</svg><text id="blurb-173" x="0" y="-20.31" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:3.77px;fill:#f6f1e4">{{BLURB}}</text><svg x="-16.38" y="29.48" width="32.75" height="5.52" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i174-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i174-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i174-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i174-study-mark-line-1-layers"><use xlink:href="#i174-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i174-study-mark-line-2-layers"><use xlink:href="#i174-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g>
+<g id="art-back_b" transform="translate(235.62 40.00) rotate(0)" clip-path="url(#clip-back_b)"><rect x="-18.71" y="-43.00" width="37.42" height="86.00" fill="#1d1325"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="21.42" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="36.42" y="5.00" width="52.83" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="99.25" y="5.00" width="52.83" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="162.08" y="5.00" width="52.83" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="224.91" y="5.00" width="21.42" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="251.33,0.00 259.33,0.00 259.33,80.00 251.33,80.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M259.33,80.00 L0.00,80.00 L0.00,0.00 L259.33,0.00 L259.33,80.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="31.42,0.00 31.42,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="94.25,0.00 94.25,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="157.08,0.00 157.08,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="219.91,0.00 219.91,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="105.27" style="font-family:sans-serif;font-size:3.92px;fill:#333">gear/chrome-fang-atomizer</text>
+  <text x="-11.00" y="110.18" style="font-family:sans-serif;font-size:3.92px;fill:#333">circumference=251.33 H=80.0 dia=80.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="115.08" style="font-family:sans-serif;font-size:3.92px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

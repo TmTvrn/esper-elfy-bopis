@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/dieline.json",
+   "commit": null,
+   "sha256": "dbf804ec3c3011c8b1253913e3397f2ba192a63fe82b37e16c8e60b1fdccfef0"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__noahs-ark-terrace/art.png",
+   "commit": null,
+   "sha256": "5e4aae81fb49601f916df62e71127439a6b7c3a07299e82f272f7ae2a911ae6e"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "fad1486152bed047f57786ab88acb86eca8ce6746461c357cc715c0748d33fcf",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.3817,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.382 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    572,
+    714
+   ],
+   "size_mm": [
+    240.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.283203,
+    0.352539
+   ],
+   "uv_gl": [
+    0.003906,
+    0.647461,
+    0.283203,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    596,
+    8,
+    1000,
+    714
+   ],
+   "size_mm": [
+    420.0,
+    300.0
+   ],
+   "uv": [
+    0.291016,
+    0.003906,
+    0.779297,
+    0.352539
+   ],
+   "uv_gl": [
+    0.291016,
+    0.647461,
+    0.779297,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    738,
+    572,
+    714
+   ],
+   "size_mm": [
+    240.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.360352,
+    0.283203,
+    0.708984
+   ],
+   "uv_gl": [
+    0.003906,
+    0.291016,
+    0.283203,
+    0.639648
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    596,
+    738,
+    1000,
+    714
+   ],
+   "size_mm": [
+    420.0,
+    300.0
+   ],
+   "uv": [
+    0.291016,
+    0.360352,
+    0.779297,
+    0.708984
+   ],
+   "uv_gl": [
+    0.291016,
+    0.291016,
+    0.779297,
+    0.639648
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1468,
+    1000,
+    572
+   ],
+   "size_mm": [
+    420.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.716797,
+    0.492188,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.492188,
+    0.283203
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1024,
+    1468,
+    1000,
+    572
+   ],
+   "size_mm": [
+    420.0,
+    240.0
+   ],
+   "uv": [
+    0.5,
+    0.716797,
+    0.988281,
+    0.996094
+   ],
+   "uv_gl": [
+    0.5,
+    0.003906,
+    0.988281,
+    0.283203
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 420.0,
+   "H": 300.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__noahs-ark-terrace/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:20:44Z"
+ }
+}

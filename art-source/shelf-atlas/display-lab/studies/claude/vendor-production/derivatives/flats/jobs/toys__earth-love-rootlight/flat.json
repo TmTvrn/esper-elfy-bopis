@@ -1,0 +1,48 @@
+{
+ "job_id": "toys/earth-love-rootlight",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "carton",
+ "package_mm_WxHxD": [
+  300.0,
+  360.0,
+  160.0
+ ],
+ "template": "carton --w 300.0 --h 360.0 --d 160.0",
+ "label_height_mm": null,
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/face.png",
+   "sha256": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
+   "px": [
+    713,
+    975
+   ],
+   "role": "front",
+   "panel": "front"
+  }
+ ],
+ "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/type.svg",
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#43472d",
+  "front_letterbox_edge": "#43472d",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 3.54,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "front: lettering band above the face (name kept out of the lower third)"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+}

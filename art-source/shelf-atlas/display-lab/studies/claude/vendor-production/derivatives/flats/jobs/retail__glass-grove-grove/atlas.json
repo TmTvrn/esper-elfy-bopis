@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/dieline.json",
+   "commit": null,
+   "sha256": "1bd8294315108525e0eea351d25edec20ca49c6c0ce392e7d5c7ad03bc21f53c"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__glass-grove-grove/art.png",
+   "commit": null,
+   "sha256": "c62419ba24c48a582bd3d467d4c2f7329d1ea2b2e4a7041e2d1c05a32a41f19d"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "fc0b0f052a91e403ec20f24dc86d9944f87005a21f2898cc93a0f5244f6f42b5",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.8336,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.834 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    642,
+    1008
+   ],
+   "size_mm": [
+    350.0,
+    550.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.317383,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.317383,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    666,
+    8,
+    642,
+    1008
+   ],
+   "size_mm": [
+    350.0,
+    550.0
+   ],
+   "uv": [
+    0.325195,
+    0.003906,
+    0.638672,
+    0.496094
+   ],
+   "uv_gl": [
+    0.325195,
+    0.503906,
+    0.638672,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1324,
+    8,
+    642,
+    1008
+   ],
+   "size_mm": [
+    350.0,
+    550.0
+   ],
+   "uv": [
+    0.646484,
+    0.003906,
+    0.959961,
+    0.496094
+   ],
+   "uv_gl": [
+    0.646484,
+    0.503906,
+    0.959961,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    642,
+    1008
+   ],
+   "size_mm": [
+    350.0,
+    550.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.317383,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.317383,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    666,
+    1032,
+    642,
+    642
+   ],
+   "size_mm": [
+    350.0,
+    350.0
+   ],
+   "uv": [
+    0.325195,
+    0.503906,
+    0.638672,
+    0.817383
+   ],
+   "uv_gl": [
+    0.325195,
+    0.182617,
+    0.638672,
+    0.496094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1324,
+    1032,
+    642,
+    642
+   ],
+   "size_mm": [
+    350.0,
+    350.0
+   ],
+   "uv": [
+    0.646484,
+    0.503906,
+    0.959961,
+    0.817383
+   ],
+   "uv_gl": [
+    0.646484,
+    0.182617,
+    0.959961,
+    0.496094
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 350.0,
+   "H": 550.0,
+   "D": 350.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 157.5,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__glass-grove-grove/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:22Z"
+ }
+}
