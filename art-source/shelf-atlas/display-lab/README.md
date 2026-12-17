@@ -143,6 +143,8 @@ The packed [figures](scenery/collectibles.glb) and three additional [floor packs
 
 From this folder, `node --test tools/*.test.mjs` checks all 47 displays, the ramps, both walk-through arches, the tour, culling, shelf inspection and both deliveries. Run `node tools/catalog.mjs --check --files` with the original media and `node tools/scenery.mjs --check` for the 15 lightweight models. Rebuild shelf textures on macOS with `node tools/print.mjs` (Swift and cwebp). Add `--preview-only` to update the distant artwork alone.
 
+The tour always checks all scene numbers against the atlas. The separate local archive test skips only when the entire private `media/scenes/` folder is absent. With that folder present, every referenced photograph must exist. Use `BOPIS_REQUIRE_SCENES=1 node --test tools/originals.test.mjs` on the archive computer to require the full set. Keep the photos local.
+
 Run `node tools/smoke.mjs` to check all 20 reference modules, their file references, crops, geometry and photo reuse. Pass a two-digit bay number to narrow the check.
 
 Each file under `displays/` builds one bay using [the shared contract](CONTRACT.md). Photo assignments in `lab/items.js` are pinned to the studied catalog. Some builds rely on their exact order. Review changes to those lists and crops together before regenerating.

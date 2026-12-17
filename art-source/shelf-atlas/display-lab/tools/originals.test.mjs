@@ -114,7 +114,7 @@ test('inspect every new facing and aim at stock in all 47 displays in either mod
   }
 })
 
-test('island stock and tour photos point back to the original atlas', () => {
+test('island stock and tour stops point back to the original atlas', () => {
   const {bays,extras}=buildFloor()
   const prints=new Set(bays.flatMap(b=>b.prims).filter(p=>p.img).map(p=>p.img))
   const keys=new Set(STOCK.map(p=>p.id))
@@ -131,6 +131,15 @@ test('island stock and tour photos point back to the original atlas', () => {
     assert.ok(facings.some(p=>p.source===key),key)
   }
   assert.equal(new Set(tour.map(s=>s.key)).size,tour.length)
+  const sourceIds=new Set([...ARCHIVE,...STOCK].map(p=>Number(p.id.split('-')[0])))
+  for(const s of tour)assert.ok(sourceIds.has(s.ref),s.key+' points outside the atlas')
+})
+
+// The entire media directory is deliberately gitignored. Any local scene
+// directory must be complete, even if it currently contains no photographs.
+test('private tour photographs are present in the local archive',t=>{
+  if(!existsSync(new URL('media/scenes/',atlas))&&process.env.BOPIS_REQUIRE_SCENES!=='1')
+    return t.skip('Local store photographs are absent on this computer')
   for(const s of tour){
     const file='media/scenes/'+String(s.ref).padStart(3,'0')+'.jpg'
     assert.ok(existsSync(new URL(file,atlas)),file)
