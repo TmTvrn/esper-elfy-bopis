@@ -1,3 +1,4 @@
+import { addJawbox } from './jawbox.js'
 import { visitorHelp } from './visitor-help.js'
 import { starPostTraffic } from './shopper-parade.js'
 import { lunaLine } from './luna-line.js'
@@ -78,6 +79,9 @@ if(destination){
   byId('start').classList.add('visitor')
   byId('headline').textContent=destination.name
   byId('brief').textContent='Explore store starts here on '+levels[destination.level].name+'. Aim at a figure and press E to inspect it. Press G for the next display.'+(photo?' Press H for concept art.':'')
+  if(destination.key==='jawbox'){
+    byId('brief').textContent='Choose Explore store. Watch the tooth curtains open on the miniature stage, then turn around for the Court of Fools.'+(photo?' Press H for concept art.':'')
+  }
   if(route.includes(visitIndex)){
     byId('brief').textContent='Explore store starts the '+keys.length+'-stop walk. Press G to advance, Shift G to go back and E to inspect a toy. The number keys leave this walk.'
   }
@@ -164,6 +168,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   crowd.enable(cameras.fixed && withTraffic)
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
+  const theater=addJawbox(scene,track,moving,reduced).then(paint)
+  theater.catch(e=>console.error('Jawbox Theater',e))
   const glide=skyRay(scene)
   const breathe=lunaLine(scene)
   if(!reduced)moving.push(glide,breathe)
@@ -284,7 +290,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const qa=query.get('qa')==='1'
   let pilot
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
-    assets:[distant,figures,cast,operations],pilot}))
+    assets:[distant,figures,cast,operations,theater],pilot}))
   if (cameras.fixed) return
   addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study})
   const status=document.createElement('div')
@@ -468,6 +474,8 @@ const views = {
   receivingGate:{from:[-34.8,1.62,39.15],to:[-31.9,1.87,42.6]},
   porthole:{from:[-33.72,STEP+1.62,40.86],to:[-39,STEP+2.27,41.41]},
   bells:{from:[-38.52,STEP+1.62,41.47],to:[-42.28,STEP+2.26,41.45]},
+  'plush-head':{from:[-4.88,2*STEP+1.62,26.51],to:[-4.88,2*STEP+2.06,30.42]},
+  forest:{from:[23.069,2*STEP+1.62,28.786],to:[28.149,2*STEP+4.319,28.951]},
   glider:{from:[-35.17,STEP+1.62,44.52],to:[-37,STEP+3.35,41.36]},
   cargoLoop:{from:[-26.9,STEP+1.62,40.6],to:[-35.2,STEP+2.52,40.63]},
   moonPalace:{from:[-34.37,top+1.62,41.26],to:[-41.82,top+3.13,41.55]},
@@ -537,6 +545,8 @@ if(atCart){
     to[1]-=drop
   }
 }
+if(views.jawbox)views.thirdVoice={from:[-16.8,8,31.5],to:[-16.8,8.04,29.92]}
+
 async function play(){
   if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
   await runGame({ world,job,views,createRenderer,setup,otherArt,colorBrowse:true })

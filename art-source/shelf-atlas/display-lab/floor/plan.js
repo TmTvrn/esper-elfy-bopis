@@ -1,6 +1,7 @@
 import { rampPoint, half, stations, sideX } from './curve.js'
 import { freightWalls } from './freight.js'
 import { liftWalls, mouth } from './lift-shaft.js'
+import { jawbox,hasStage } from './jawbox-site.js'
 import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
 export { exhibits }
@@ -129,6 +130,15 @@ export function buildFloor() {
   // Their swept radius is .88 m at rest and up to 1.05 m in the bounce.
   const swing=1.05
   solid('Ollo',ollo.x-swing,ollo.x+swing,ollo.z-swing,ollo.z+swing,0,2.2)
+
+  // The puppet and cartons are part of the stage. Only its physical
+  // footprint belongs in the plan, with no second shelf of stock.
+  if(hasStage){
+    const wing=jawbox.width*jawbox.scale/2
+    const stageBox=bounds(jawbox,-wing,wing,0,jawbox.depth*jawbox.scale)
+    solid(jawbox.name,stageBox.x0,stageBox.x1,stageBox.z0,stageBox.z1,
+      jawbox.y,jawbox.y+jawbox.height*jawbox.scale)
+  }
 
   for (const x of [-10.8,10.8]) for (const z of [6,12.6,19.4,26])
     solid('Column',x-.33,x+.33,z-.33,z+.33)

@@ -4,6 +4,7 @@ import { windowTour } from './show-windows.js'
 import { endTour } from './endcaps.js'
 import { rearDisplays } from './rear-shelves.js'
 import { STEP } from './levels.js'
+import { jawbox,hasStage } from './jawbox-site.js'
 import { walls } from './walls.js'
 import { exhibits, returns } from './islands.js'
 
@@ -39,6 +40,7 @@ export const tour=[
   ['orchestra','Noise Parade • Mechanical orchestra',3,0,-3.42,27.42,-5.3,32.29,2.1],
   ['kiosk','Pixel Play',45,1,3.85,26.66,4.75,30.2,1.77],
   ['handheld','Pocket arcade',30,1,-3.85,26.66,-4.75,30.12,1.98],
+  [jawbox.key,jawbox.name,jawbox.ref,jawbox.level,jawbox.x,jawbox.z+5.15,jawbox.x,jawbox.z,2.54],
   ['plush','Moon Buddies',124,2,-1.71,26.54,-4.88,31.45,2.99],
   ['starline','Starline',134,2,1.51,26.61,3.32,30.87,2.34],
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
@@ -52,7 +54,7 @@ export const tour=[
   }),
   ...rearDisplays.map(([,key,name,ref,l,x,z,X,Z])=>[key,name,ref,l,x,z,X,Z,1.43]),
   ...endTour, ...windowTour, ...wallTour, ...islandTour,
-].map(([key,name,ref,level,x,z,X,Z,h])=>({
+].filter(([key])=>hasStage||key!==jawbox.key).map(([key,name,ref,level,x,z,X,Z,h])=>({
   key,name,ref,level,x,z,y:level*STEP,yaw:Math.atan2(x-X,z-Z),
   pitch:Math.atan2(h-1.62,Math.hypot(x-X,z-Z))
 }))
@@ -62,7 +64,7 @@ export const islandStart=tour.length-islandTour.length
 
 // Short collector walks share the stops, reference art and cameras above.
 export const walks={
-  grins:['Teeth after dark', 'cabinet front20 witching dollhouse marionettes market story-end'.split(' ')],
+  grins:['Teeth after dark', 'cabinet jawbox front20 witching dollhouse marionettes market story-end'.split(' ').filter(key=>hasStage||key!==jawbox.key)],
   rocks:['Crystal hunters', 'geode front2 minerals quarry relay charms'.split(' ')],
   duels:['Heroes & rivals', 'heroes front35 front1 rampart relay island-fort ring island-gamepad titans'.split(' ')],
   craft:['Tools & machines', 'crane lift forge robotShop metal front27 front29 pit'.split(' ')],

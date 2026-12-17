@@ -1,12 +1,14 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const study=file=>lab+'studies/neon/'+file
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
+cabinetFiles.add(study(stageFile))
 const allow = [
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
@@ -30,15 +32,17 @@ function floorPage(html) {
   const scenes=fs.existsSync(dir) ? fs.readdirSync(dir,{withFileTypes:true})
     .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
     .map(entry=>entry.name.slice(0,3)) : []
-  const pair=Object.values(cabinetCasts.neon3).every(file=>{
+  function installed(file){
     const name=path.join(root,study(file))
     // A Git LFS pointer is a short text file, even when it ends in .glb.
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
-  })
+  }
+  const pair=Object.values(cabinetCasts.neon3).every(installed)
   return html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
+    ${installed(stageFile)?'<meta name="lab-jawbox" content="installed">':''}
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
