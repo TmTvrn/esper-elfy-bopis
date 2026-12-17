@@ -174,8 +174,7 @@ function createRenderer(canvas) {
   return { renderer, backendName: 'WebGL 2' }
 }
 
-// Paint the actual atrium once while the player is in the menu. The game
-// loop stays asleep and the cover shares the same renderer and textures.
+// Share the store renderer and textures while the game loop is asleep.
 function menuView(scene, renderer) {
   const menu=byId('start')
   const cover=makeEyeCamera()
@@ -188,16 +187,26 @@ function menuView(scene, renderer) {
     cover.position.set(...from)
     cover.lookAt(...to)
   }
+  // Several packs and logo sheets can finish between browser frames.
+  // Draw their changes together, and never overwrite a newly started game.
+  const visible=()=>!menu.hidden && innerWidth>=800 && innerHeight>=560
+  let pending=false
   function paint() {
-    if (menu.hidden || innerWidth<800 || innerHeight<560) return
+    pending=false
+    if (!visible()) return
     cover.setViewOffset(innerWidth,innerHeight,-Math.round(innerWidth*.208),0,innerWidth,innerHeight)
     renderer.render(scene,cover)
     menu.classList.add('showcase')
   }
-  window.addEventListener('resize',paint)
-  new MutationObserver(paint).observe(menu,{attributes:true,attributeFilter:['hidden']})
-  requestAnimationFrame(paint)
-  return paint
+  function requestPaint() {
+    if (pending || !visible()) return
+    pending=true
+    requestAnimationFrame(paint)
+  }
+  window.addEventListener('resize',requestPaint)
+  new MutationObserver(requestPaint).observe(menu,{attributes:true,attributeFilter:['hidden']})
+  requestPaint()
+  return requestPaint
 }
 
 function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
