@@ -2,6 +2,7 @@
 import { motorKit, platformLinks } from './arrival-links.js'
 import {welcomeParade} from './welcome-parade.js'
 import {shiftTicket} from './shift-ticket.js'
+import {starfallTrain} from './starfall-train.js'
 const pi = Math.PI, half = pi / 2, { sin, cos } = Math
 const ink = '#221940', plum = '#4d325e', violet = '#674593', vermilion = '#e24a52'
 const petrol = '#105563', jade = '#18b7b0', mint = '#85ffe5'
@@ -356,27 +357,7 @@ function starfall({box,put,ball}) {
     ball(31.82,2.42+5.64*cos(a),-17+5.64*sin(a),.27,gold)
   }
   for(const z of [-22.64,-11.36]) box(32.68,1.29,z,1.66,2.55,.71,plum)
-  for(let i=0;i<5;i++) {
-    const z=-24.5+3.81*i, c=candy[i]
-    box(32.8,9.13,z,1.81,.4,3.78,ink)
-    for(const offset of [-1.12,0,1.12]) {
-      put('rod',31.86,9.13,z+offset,.86,.24,.86,vermilion,0,0,half)
-      put('rod',31.73,9.13,z+offset,.57,.14,.57,gold,0,0,half)
-    }
-    if(i===0) {
-      put('rod',32.8,9.99,z-.45,1.38,3.16,1.38,vermilion,-half)
-      put('spire',32.8,10.82,z-1.21,1.08,1.27,1.08,ink,pi)
-      ball(32.8,10.03,z-2.05,.82,white)
-      for(let k=0;k<6;k++) {
-        const size=.75+.3*k
-        put('bead',32.8,12.1+k*.96,z-1.2+k*k*.26,size,size,size*1.26,cream)
-      }
-    }
-    const length=i?3.46:1.47, mid=i?z:z+1.08
-    box(32.8,10.05,mid,1.85,1.83,length,c)
-    box(32.8,11.03,mid,2.13,.29,length+.23,petrol)
-    for(let j=0;j<(i?3:1);j++) put('bulb',31.85,10.31,i?mid+j-1:mid,.24,.94,.77,cream)
-  }
+  starfallTrain({box,put,ball})
 }
 
 // Low brass rails follow the deck edge, including the two new extensions.
