@@ -1,11 +1,11 @@
 diff --git a/art-source/shelf-atlas/display-lab/floor/expedition-end.js b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
-index ea57240..df0518f 100644
+index 3a04833..662380f 100644
 --- a/art-source/shelf-atlas/display-lab/floor/expedition-end.js
 +++ b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
 @@ -76,6 +76,8 @@ export function expeditionEnd(kit){
    box(0,.629,.491,.768,.146,.042,pine)
    label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
-   figure('ranger_gecko',-.155,.8,.286,.718,-.045)
+   figure('ranger_gecko',-.155,.8,.303,.699,-.045)
 +  // Longsight scouts beside Moplurk at the end of the rope bridge.
 +  figure('longsight',.3,.8,.33,.3,-.3)
  
@@ -154,7 +154,7 @@ index fcd27bf..b065e93 100644
    ['Paper Works',paperWorks,7,['cone_tusker','scrivener_3d','spore_abbot_3d','wickerwight','weeping_palm_3d'],
      p=>p.x>1.07&&p.x<2.85&&p.y>2.125&&p.z>.1,[1.053,2.86,2.103,2.71,.65]],
 diff --git a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
-index 5d103bc..2be651e 100644
+index 70818c3..a11534d 100644
 --- a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
 +++ b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
 @@ -42,7 +42,7 @@ test('the name shared by an island and wall leads to the right fixture',()=>{
@@ -189,7 +189,7 @@ index 8ea6413..dc0b029 100644
    assert.equal(shelves.solids.filter(s=>s==='Moon Buddies').length,5)
    assert.equal(shelves.art.length,56)
 diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
-index bed7a62..28bd3a0 100644
+index 19d34a7..4e7cb59 100644
 --- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
 +++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
 @@ -98,7 +98,17 @@ const choices={
@@ -213,10 +213,10 @@ index bed7a62..28bd3a0 100644
  // These associations are deliberate. Department IDs alone conflate
 @@ -113,7 +123,8 @@ const related={
    motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
-   'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31'],
+   'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31','front1'],
    front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
--  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15']
-+  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15'],
+-  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
++  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34'],
 +  nursery:['front23'],puzzle:['front45'],bake:['front47']
  }
  const special={

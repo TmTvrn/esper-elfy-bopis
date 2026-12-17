@@ -96,3 +96,19 @@ Also rendered: `tight-nursery.png`, where Yolk reads between the cradles, and `t
      for(const l of windowOnly)row('stock.windowOnly.'+l.id,1,false,'only at '+l.home.key+'; no retail display')
 +    for(const [id,role] of Object.entries(guests))row('stock.windowGuest.'+id,1,true,role)
 ```
+
+## Rebase to dd9cdeb, confirmed on 468ee0f [V]
+- **Codex already applied:** none of the 9 homes or the 5 roles. Codex did restock chrome_splat (Ink Parade foil print) and spume (Bubbleform pearl crest) in its own way. Of the casting-remaining set, only silt_mender and loungelev remain, and both are boxed in their own windows per Codex's `window-stock.test.mjs`.
+- **Differs:** Codex moved Moplurk to z .303 / size .699 and the far handrail to z .093 (2e9cfec). Longsight stays at (.3,.8,.33,.3,−.3). Its behind clearance improves from 36 to 60 mm; nearest figure 32 mm, front strip 6 mm, edge 1 mm, 100 % visible. The other eight fits and rays are unchanged from the 427fa8e table.
+- **Patches rebuilt** (homes: same 13 files, +42/−17; roles: toy-homes only). `apply --check` is clean on fresh dd9cdeb and on 468ee0f, applying homes and then roles.
+- **dd9cdeb checks:** `node --test` 471 pass / 1 fail (the usual `originals.test.mjs`); toy-homes cross-line 0, `stopsWithoutPickable` `[]`.
+- **Window-only count at dd9cdeb:**
+
+  | State | windowOnlyCount |
+  |---|---|
+  | before | **16** |
+  | with window-homes | **7** |
+  | with window-roles too | **2** (loungelev, silt_mender), plus 5 passing `stock.windowGuest.*` rows |
+
+  If Codex's own-window boxes for loungelev and silt_mender count as intentional, they could be declared too.
+- **468ee0f exterior hiding:** `hiddenByBuilding` only changes for eyes outside the front (z<0). All nine shopper-stop eyes are inside, and none of the nine bounding boxes is hidden (`scratchpad/r3/wh/tool/vis468.mjs`), so the ray numbers stand.

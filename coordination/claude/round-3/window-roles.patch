@@ -1,5 +1,5 @@
 diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
-index 28bd3a0..474e614 100644
+index 4e7cb59..03cbf3b 100644
 --- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
 +++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
 @@ -108,7 +108,19 @@ const choices={
