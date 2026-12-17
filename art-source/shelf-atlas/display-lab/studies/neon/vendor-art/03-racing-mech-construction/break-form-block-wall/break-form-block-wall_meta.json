@@ -1,0 +1,23 @@
+{
+  "job_id": "gear/break-form-block-wall",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "lane": "03-racing-mech-construction",
+  "slug": "break-form-block-wall",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/break-form-block-wall.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/break-form/break-form-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/break-form/break-form-scene.png"
+  ],
+  "width": 1248,
+  "height": 832,
+  "format": "JPEG",
+  "bytes": 796919,
+  "sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
+  "aspect_ratio": "3:2",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Edge-to-edge 3:2 landscape package front. Assembled interlocking BF toy wall pairs speckled concrete-gray molded B blocks (two broad openings, rounded edges, shallow registration pegs/holes) with brushed graphite F along a full-depth orange zigzag join. Compact orange tracked excavator presses the protruding orange release tab at the joint, tipping the upper corner of the B outward to reveal pegs while keeping both letters legible. Narrow left orange/black diagonal panel holds intact BF wall silhouette; heavy black stencil BREAK / FORM (orange slash) and orange DROP WALL across charcoal foot below warm gray backdrop. Zero people, dust clouds, demolition sites, service copy, or Earth animals.",
+  "prompt": "Make one 3:2 landscape package front for a build-and-topple toy. Reproduce the first image’s squat, interlocking BF as the assembled toy itself. The B is a block wall of lightly speckled concrete-gray molded pieces with two broad openings. Build the adjoining F in graphite with a brushed finish. Follow the zigzag join with an unmistakable orange line running through the full depth of the wall. Give the blocks softly rounded edges, shallow registration pegs and matching holes for repeated assembly.\n\nShow one compact, chunky orange excavator at the right. Its articulated arm reaches forward to press a protruding orange release tab at the joint. Catch the instant the upper corner of the B tips outward to reveal the pegs. Keep both letters legible. Repeat the second reference’s orange slash in a narrow diagonal panel at left with a small, clean silhouette of the intact wall. Use low raking light so the textures read clearly at toy scale. Separate the charcoal work surface from a warm gray paper background.\n\nPlace “BREAK / FORM” across the foot in heavy black stencil type with an orange slash, then “DROP WALL” beneath in smaller orange capitals. Output the flat print face edge to edge. Omit people, real demolition sites, dust clouds, service language, extra text and web controls."
+}

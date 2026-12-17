@@ -1,0 +1,25 @@
+Slug: three-aces-water-blaster
+Job ID: gear/three-aces-water-blaster
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/three-aces-water-blaster.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg
+Aspect Ratio: 16:9
+Dimensions: 1344x756
+Format: JPEG
+Bytes: 950326
+SHA-256: 66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1
+Would Benefit From 2K: true
+
+Input References (3):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-jets.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-logo-spades.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/three-aces/three-aces-scene.jpg
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero realistic firearm styling, people, animals, grass, licensed marks, service copy, or web controls. Exuberant chunky molded water blaster oriented handle-lower-right with three distinct sunlit water fans sweeping left from green, higher-center blue, and red rotating nozzle collars against a deep cobalt sunburst field. Translucent turquoise bubble tank with visible tilted waterline, oversized tethered orange refill cap, ribbed lime sliding pump, thick blue loop handle, and exact green/taller-blue/red "A" spade crests on tank side. Tightly fitted bottom-left navy badge cleanly reads beveled white "3 ACES", lime "SPLASH", and small silver "TRIPLE SPRAY" clear of the spray. Flagged would_benefit_from_2k=true for wide package-front spray detail.
+
+Verbatim Prompt:
+Make a single landscape 2:1 package front for an exuberant pump-action water toy. Translate the first emblem’s three fountains into a chunky rotating spray head with three bright round outlets. Two side outlets splay outward from a slightly higher central one. Freeze three distinct fans of sunlit water against the deep cobalt field of the third image. Give the toy a translucent turquoise bubble tank with a visible tilted waterline, an oversized orange refill cap, a lime ribbed sliding pump and a thick blue loop handle. Use rounded, unmistakably playful molded forms. Show the complete toy from a low three-quarter angle, handle at lower right and water sweeping left.
+
+Place the second reference’s green, taller blue and red spade crests in that order on the side of the tank. Keep a crisp white A on each. Mirror those colors on the three nozzle collars. Give the bottom left a tightly fitted navy badge with beveled white “3 ACES”, lime “SPLASH” and a small silver “TRIPLE SPRAY”. Keep the lettering clear of the spray. The toy should read even when the package is small. Output the print artwork only. No realistic firearm shapes, tactical details, people, licensed brands, grass, service copy, performance claims, contact details or web controls.

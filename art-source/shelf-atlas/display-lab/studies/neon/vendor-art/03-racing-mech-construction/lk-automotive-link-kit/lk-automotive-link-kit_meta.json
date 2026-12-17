@@ -1,0 +1,22 @@
+{
+  "job_id": "toys/lk-automotive-link-kit",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "lane": "03-racing-mech-construction",
+  "slug": "lk-automotive-link-kit",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/lk-automotive-link-kit.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lk-automotive/lk-automotive-logo.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "format": "JPEG",
+  "bytes": 757749,
+  "sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+  "aspect_ratio": "1:1",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Open shield-shaped construction kit case on charcoal sweep with lid facing camera, matching the ribbed navy field, bronze bevels, mountain crest, and tapered lower point, with bolted LINK KIT nameplate and automotive wording omitted. Red molded L interlocks beneath the lower arm of brushed silver K in fitted recesses; bronze crank pin and linkage visibly lift the K's upper diagonal like a hinged beam exposing the dark recess behind it, with piston seated in the lower point. Whole case visible with rear tray and latches; zero people, animals, or other text.",
+  "prompt": "Photograph a single open construction kit in a shield-shaped case on a charcoal sweep. Face the lid toward the camera. Match the reference’s ribbed navy field, bronze bevels and tapered lower point. Spell “LINK KIT” on the bolted nameplate. Omit the automotive wording.\n\nMake the red L and brushed silver K actual interlocking toy parts in fitted recesses inside the lid. Slide the foot of the L into a channel beneath the lower arm of the K. Connect the piston in the bottom point to a bronze crank pin. Show the pin turned halfway, lifting the K’s upper diagonal like a hinged beam. Reveal the empty recess behind it so the movement reads at once. Keep the whole case visible. No people, animals or other text."
+}

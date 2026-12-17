@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/to-gt-loop-hauler",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "lane": "03-racing-mech-construction",
+  "slug": "to-gt-loop-hauler",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/to-gt-loop-hauler.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/to-gt/to-gt-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 728731,
+  "sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Three-quarter rear view of chunky double-decker toy transporter on shallow tabletop route. Hinged ribbed ramp with four red edge lights meets the lower deck flush; silver cube with violet corner rides a slotted pallet on the lower deck; compact yellow toy pickup rig sits between molded track stops and folding rails on the upper deck. Curved red arrow extends onto the printed playmat path leading back to the ochre dig tray. Intact BOLT CREW emblem and LOOP HAULER lettering on the side; zero world map, sports cars, place names, shipping copy, humans, or Earth animals.",
+  "prompt": "Three-quarter rear view of a double-decker toy transporter on a shallow tabletop route. A ramp with tiny red edge lights meets the lower deck flush. One silver cube with a violet corner rides a slotted pallet. The upper deck holds a compact yellow pickup rig. A single curved red arrow on the side turns into a printed path on the mat leading back to an ochre dig tray. Emphasize the hinge, track stops and folding rails. Apply the supplied Bolt Crew emblem and “LOOP HAULER”. No world map, sports cars, place names or shipping copy."
+}

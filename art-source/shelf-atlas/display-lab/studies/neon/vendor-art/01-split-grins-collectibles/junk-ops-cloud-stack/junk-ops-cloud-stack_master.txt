@@ -1,0 +1,24 @@
+Lane: 01-split-grins-collectibles
+Slug: junk-ops-cloud-stack
+Job ID: studies/junk-ops-cloud-stack
+Tool: generate_image
+Would Benefit From 2K: true
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-cloud-stack.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg
+Aspect Ratio: 3:4
+Native Dimensions: 864 x 1152
+Format: JPEG (RGB)
+File Size Bytes: 639522
+SHA-256: fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/junk-ops/junk-ops-logo-burst.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-black-crust-core.png
+
+QA Verdict: APPROVED
+QA Note: Premium straight-on toy box front for POP OPS: CLOUD STACK. Lobed pitted charcoal foam crown with glowing glossy amber core rises above a telescoping scarlet concertina bellows encircled by three broad translucent orange hoops (lowest hoop settling toward the big red star button on the wide stable base). Reset grip lever and matching star docking socket are clearly visible at right side of base; crisp chunky dimensional cracked ivory POP and bright red OPS (with dark star hole in the O) above cream CLOUD STACK on the lower rail. Zero real explosion, weapons, rubbish, furniture, service copy, humans, or Earth animals.
+
+Verbatim Prompt:
+Create one premium toy box front straight on. Let the outline climb into a billowing, lobed charcoal foam crown high above a telescoping scarlet bellows. Two broad translucent orange hoops sit at different heights around the bellows. Show a third hoop just settling over the big star button at the base, releasing the crown upward. The spectacular red light comes from inside the molded material. Borrow the second image’s pitted dark shell around a glossy amber core. Keep the concertina seams, reset grip and wide stable base plainly visible.
+
+Set “POP OPS” in tightly fitted, chunky dimensional lettering low across the carton, cracked ivory POP and bright red OPS. A dark star hole cuts through the red O. Print “CLOUD STACK” in cream on the small lower rail. A matching star socket remains visible at the right side of the base. All action comes from toy parts. No real explosion, burning, weapons, flying rubbish, furniture, service graphics or additional words.

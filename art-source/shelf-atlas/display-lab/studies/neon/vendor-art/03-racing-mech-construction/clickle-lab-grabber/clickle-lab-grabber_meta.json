@@ -1,0 +1,23 @@
+{
+  "job_id": "toys/clickle-lab-grabber",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "lane": "03-racing-mech-construction",
+  "slug": "clickle-lab-grabber",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/clickle-lab-grabber.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/clickle-lab/clickle-lab-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-toy-filled-shells.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 660482,
+  "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Straight-on studio photograph on soft graphite sweep of oversized clear hollow capital C clamshell packaging with polished double lip, left spine hinge, orange snap at lower tip, bright edges, and empty center. Curved cobalt rails, punched turquoise/lime struts, hot pink ball ends, and chunky orange pivot pins sit neatly in shallow pockets matching Clickle lettering hardware. Deep blue card cradle faithfully reproduces the supplied Clickle ball-joint lettering and three-tile LAB mark, yellow GRABBER tab, and crisp side illustration of crossed struts with orange pivots and cobalt jaws pinching a pink ball. Zero hands, people, extra copy, or Earth animals. Flagged would_benefit_from_2k for extra crispness on the small cradle diagram and clear shell ribs.",
+  "prompt": "Photograph one playful construction kit in its retail packaging, straight on, complete in frame on a soft graphite studio sweep. The package itself is an oversized clear, hollow capital C with a generous open gap at the right. Show a polished double lip, a small hinge at the spine and an orange snap at the lower tip. Keep the clear edges bright and the center empty. Borrow the transparent shell treatment from the second reference. Only the parts packed inside give the letter its color.\n\nNest curved cobalt rails around the outer arc. Fit punched turquoise and lime struts, hot pink ball ends and chunky orange pivot pins into shallow pockets between them. Match the hole spacing, pin heads and overlapping joints of the supplied Clickle lettering. Make the inventory easy to see through controlled reflections.\n\nSeat the C in a narrow, flat-bottomed deep blue card cradle. Reproduce “Clickle” in assembled toy lettering with “LAB” on three colored tiles below. Add “GRABBER” on a yellow tab. Beside it, print one crisp drawing of the finished toy. Show crossed struts joined by orange pivots extending into a pair of cobalt curved jaws that pinch a pink ball. Make every illustrated part recognizable in the case. Exclude other lettering, signatures, hands, people, scenery and web controls."
+}

@@ -1,0 +1,23 @@
+{
+  "lane": "01-split-grins-collectibles",
+  "slug": "jireh-updraft",
+  "job_id": "studies/jireh-updraft",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/jireh-updraft.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo-lift.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-suspended-blobs.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 702850,
+  "sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+  "aspect_ratio": "3:4",
+  "qa_status": "APPROVED",
+  "qa_note": "Spot-on straight-on tabletop product photograph of the Updraft Sky Seeds toy. Stout scuffed navy lid with molded ribs, thick orange carry handle, single lime latch, twin glowing green side lights, and crisp raised orange UPDRAFT lettering. Transparent flared bell chamber with fine suspended bubbles and curved highlights sits on a curved ivory base labeled SKY SEEDS with a large orange thumb wheel; swirling lime air cone lifts three jewel-colored hollow seeds (ruby caught at top, sapphire spinning mid-air, emerald near base). Zero vehicles, refuse, furniture, service/location copy, humans, or Earth animals.",
+  "prompt": "Photograph a single portable tabletop toy straight on. A stout navy lid with a thick orange handle and a single lime latch bears tall, raised orange “UPDRAFT” lettering. Keep the scuffs, molded ribs, one green light at each side and the wide underside of the reference. Beneath, hang a transparent bell chamber on a curved ivory base labeled “SKY SEEDS”. Let the handle, lid and flared chamber define the whole profile.\n\nA large orange thumb wheel in the base controls a visible swirl of air. Inside the sealed chamber lift three ultralight jewel-colored hollow seeds toward matching recesses in the lid. Show one just caught, one spinning and one near the base. A cone of lime light makes their spiraling path obvious. Borrow the second reference’s tiny bubbles and bright curved highlights for the clear shell. Keep every toy part grounded or contained. No vehicles, refuse, furniture, service copy, locations, other logos or additional type."
+}
