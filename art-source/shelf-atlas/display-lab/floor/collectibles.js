@@ -7,7 +7,7 @@ import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
 import { sheets } from './brand-sheets.js'
 
-export async function addCollectibles(scene,accents,track,paint,moving){
+export async function addCollectibles(scene,accents,track,paint,moving,inspection){
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -27,6 +27,7 @@ export async function addCollectibles(scene,accents,track,paint,moving){
     mesh.matrixAutoUpdate=false
     scene.add(mesh)
     track(mesh,maxDistance,items[0].model ? .01 : undefined)
+    if(items[0].model)inspection?.register(mesh,items[0].model,items)
   }
   // A brand or figure can span a wall and a distant island. Cull the
   // fixtures separately while sharing their geometry and material.

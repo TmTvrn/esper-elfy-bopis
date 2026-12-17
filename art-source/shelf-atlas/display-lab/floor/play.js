@@ -6,6 +6,7 @@ import { tour as showcases, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
 import { stage, stops } from './site.js'
 import { musicBox } from './music.js'
+import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
 import { makeEyeCamera } from '../../../../game/src/render/cameras.js'
@@ -27,6 +28,8 @@ import { addPickup } from './pickup.js'
 const plan=buildFloor(), { world, bays, job } = plan
 const query = new URLSearchParams(location.search)
 const byId = id => document.getElementById(id)
+const visitIndex=showcases.findIndex(s=>s.key===query.get('visit'))
+const destination=showcases[visitIndex]
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
 document.title = 'BOPIS · The Wonder Wheel'
@@ -46,6 +49,15 @@ for(const [path,title] of [['../../research/index.html','Collector archive'],['.
   links.append(a)
 }
 byId('start').append(links)
+if(destination){
+  byId('start').classList.add('visitor')
+  byId('headline').textContent=destination.name
+  byId('brief').textContent='Explore store starts here on '+levels[destination.level].name+'. Aim at a figure and press E to inspect it. Press G for the next display or H for the concept art.'
+  document.querySelector('.hero b').textContent='✦   '+levels[destination.level].name.toUpperCase()
+  const hero=document.querySelector('.hero img')
+  hero.src=new URL('../../media/scenes/'+String(destination.ref).padStart(3,'0')+'.jpg',import.meta.url)
+  hero.alt=destination.name+' inspiration'
+}
 const trial=document.createElement('button')
 trial.id='pickup-start'
 trial.dataset.mode='pickup'
@@ -98,7 +110,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
   addMarbles(scene,plan.accents,track,moving)
-  const figures=addCollectibles(scene,plan.accents,track,paint,moving)
+  const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
+  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study)
   figures.catch(e=>console.error('Wall artwork',e))
   const cast=mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
@@ -178,7 +191,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
     assets:[distant,figures,cast],pilot}))
   if (cameras.fixed) return
-  addInspection({player,controls,cameras,bays:displays,bus,loop,lab})
+  addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study})
   const status=document.createElement('div')
   status.className='floor-mode'
   status.setAttribute('role','status')
@@ -213,7 +226,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     cameras.eyes.position.y=eyeHeight
     canvas.classList.remove('tone-study')
     byId('hud').hidden=!query.has('debug')||!exploring
-    if(exploring) {display=tour=-1;landing(0)}
+    if(exploring) {
+      display=tour=-1
+      if(destination)lookAtDisplay(visitIndex)
+      else landing(0)
+    }
     else player.pitch=.15
   })
   bus.on('sensitivity',value=>toast('Look speed  '+value+'%'))
@@ -240,6 +257,13 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     ref.firstChild.alt=s.name+' reference'
     ref.lastChild.textContent=id+'   /   '+s.name+'    ·    H Close'
   }
+  function lookAtDisplay(index) {
+    display=index
+    const exhibit=showcases[index]
+    moveTo(exhibit.x,exhibit.y,exhibit.z,exhibit.yaw,exhibit.pitch)
+    if(!ref.hidden)showRef()
+    spot=exhibit.name
+  }
   function jump(stop) {
     leaveTrain()
     tour=stops.indexOf(stop)
@@ -264,10 +288,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         const lo=e.code==='Digit8'?wallStart:e.code==='Digit9'?islandStart:0
         const hi=e.code==='Digit8'?islandStart:showcases.length
         display=display<lo||display>=hi ? (e.shiftKey?hi-1:lo) : lo+(display-lo+(e.shiftKey?-1:1)+hi-lo)%(hi-lo)
+        lookAtDisplay(display)
         const exhibit=showcases[display]
-        moveTo(exhibit.x,exhibit.y,exhibit.z,exhibit.yaw,exhibit.pitch)
-        if(!ref.hidden)showRef()
-        spot=exhibit.name
         toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
         return
       }
@@ -297,8 +319,6 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
 }
 const top=STEP*2
 const views = {
-  splashAisle:{from:[25.55,1.86,13.73],to:[27.71,1.76,19.816]},
-  orbitAisle:{from:[13.14,1.86,42.61],to:[7.41,1.55,43.14]},
   bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},

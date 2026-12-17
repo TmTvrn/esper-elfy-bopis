@@ -5,6 +5,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const allow = [
+  /^art-source\/shelf-atlas\/display-lab\/casting\/roster\.tsv$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
   /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
@@ -28,7 +29,7 @@ function floorPage(html) {
     .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
+const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
 const port = +process.argv[2] || 5199
 http.createServer((req, res) => {
   function miss() { res.writeHead(404); res.end('not found') }

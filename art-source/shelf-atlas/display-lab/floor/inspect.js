@@ -57,10 +57,22 @@ export function inspectionTarget(bays, player, eye, turning) {
       if (miss > 0.035 + distance*0.023) continue
       // A direct hit on a visible front wins over an adjacent near miss.
       const score = miss ? range + miss / distance + distance*0.002 : distance
-      if (score < best) { best = score; hit = { bay, p } }
+      if (score < best) { best = score; hit = { bay, p, miss, distance } }
     }
   }
   return hit
+}
+
+// A direct hit beats assistance near a silhouette. When both are on
+// target, pick the nearer object so a box cannot claim the toy in front.
+export function nearestExhibit(pack,figure){
+  if(!pack||!figure)return pack||figure
+  if(!pack.miss&&figure.miss)return pack
+  if(!figure.miss&&pack.miss)return figure
+  if(pack.miss&&figure.miss){
+    return figure.miss/figure.distance<pack.miss/pack.distance?figure:pack
+  }
+  return figure.distance<pack.distance?figure:pack
 }
 
 // A shelf's exact center sometimes lands in the gap between two packages.
@@ -100,6 +112,9 @@ const css = `
 #study .reticle { position:absolute; width:10px; height:10px; border:2px solid #1d173a; box-shadow:0 0 0 1px #fff1d4; background:#ffd265; border-radius:50% }
 #study .prompt { position:absolute; top:calc(50% + 24px); font-weight:750; font-size:14px; background:#1d173af2; border-radius:30px; padding:7px 12px 7px 7px; box-shadow:0 3px 8px #1d173a40 }
 #study kbd { display:inline-block; border-radius:14px; padding:1px 7px; font:bold 14px system-ui; background:#ffd265; color:#1d173a; margin-right:4px }
+#study.figure canvas { background:radial-gradient(ellipse at center,#5a487d,#2d244d); border:1px solid #75699b }
+#study .rotate { display:none }
+#study.figure .rotate { display:inline-block; margin-right:1em }
 #study.open { background:#120c2b80 }
 #study.open .reticle,#study.open .prompt,#study:not(.open) article { display:none }
 #study article { width:min(90vw,530px,78vh); text-align:center; padding:clamp(10px,2.3vh,22px); border:3px solid #ffd265; background:#21193e; box-shadow:0 10px 0 #130c2d,0 12px 46px #0f0a2e99; border-radius:26px }
@@ -110,29 +125,55 @@ const css = `
 #study .close { font-size:14px; font-weight:650; margin-top:1.8vh }
 `
 
-export function addInspection({ player, controls, cameras, bays, bus, loop, lab }) {
+export function addInspection({ player, controls, cameras, bays, bus, loop, lab, study }) {
   const style = document.createElement('style')
   style.textContent = css
   document.head.append(style)
   const ui = document.createElement('div')
   ui.id = 'study'
   ui.hidden = true
-  ui.innerHTML = '<div class="reticle"></div><div class="prompt"><kbd>E</kbd> Inspect</div>' +
+  ui.innerHTML = '<div class="reticle"></div><div class="prompt"><kbd>E</kbd><span>Inspect</span></div>' +
     '<article aria-live="polite"><div class="shelf"></div><canvas></canvas><h3></h3><div class="source"></div>' +
-    '<div class="close"><kbd>E</kbd> Put back</div></article>'
+    '<div class="close"><span class="rotate"><kbd> , </kbd> <kbd> . </kbd> Turn</span><kbd>E</kbd> Put back</div></article>'
   document.body.append(ui)
   const menu = document.getElementById('start'), canvas = ui.querySelector('canvas')
   let browsing = false, opened, request, target, last
   const eligible = () => browsing && controls.active && menu.hidden && cameras.active === cameras.eyes
-  const ray = () => inspectionTarget(bays, player, cameras.eyes.position.y, lab.sprites.visible)
+  const ray = () => {
+    const eye=cameras.eyes.position.y
+    return nearestExhibit(inspectionTarget(bays, player, eye, lab.sprites.visible),study.hit(player,eye))
+  }
   function close() {
     if (request) { request.onload = request.onerror = null; request.removeAttribute('src'); request = null }
     ui.hidden = true
-    ui.classList.remove('open')
+    ui.classList.remove('open','figure')
     opened = last = target = null
   }
 
-  function inspect({ bay, p }) {
+  function reveal(hit){
+    ui.hidden=false
+    ui.classList.add('open')
+    const {x,y,z,yaw,pitch}=player
+    opened={x,y,z,yaw,pitch,height:cameras.eyes.position.y,model:hit.model,angle:0}
+  }
+  window.addEventListener('keydown',e=>{
+    if(!opened?.model||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!eligible())return
+    if(e.code!=='Comma' && e.code!=='Period')return
+    e.preventDefault()
+    opened.angle+=e.code==='Comma'?-1:1
+    study.draw(canvas,opened.model,opened.angle)
+  })
+  function inspect(hit) {
+    if(hit.model){
+      if(!study.draw(canvas,hit.model))return
+      const {name,shelf,source}=study.describe(hit)
+      ui.querySelector('.shelf').textContent=shelf
+      ui.querySelector('h3').textContent=name
+      ui.querySelector('.source').textContent=source
+      ui.classList.add('figure')
+      return reveal(hit)
+    }
+    const { bay, p }=hit
     const stock = catalog.get(p.source), original = ORIGINAL_ITEMS[p.img]
     const meta = stock || original || ITEMS[p.img]
     if (!meta) return
@@ -142,10 +183,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab 
     ui.querySelector('h3').textContent = meta.title
     ui.querySelector('.source').textContent = kind + '   ·   ' + detail
     canvas.width = canvas.height = 1
-    ui.hidden = false
-    ui.classList.add('open')
-    const { x, y, z, yaw, pitch } = player
-    opened = { x, y, z, yaw, pitch, height: cameras.eyes.position.y }
+    reveal(hit)
     function load(full) {
       const image = request = new Image()
       image.decoding = 'async'
@@ -188,13 +226,14 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab 
       const input = controls.intent()
       if (input.x || input.z || input.turn || input.tilt || opened.height !== height ||
         Math.hypot(x-opened.x,y-opened.y,z-opened.z) > 0.08 ||
-        Math.hypot(yaw-opened.yaw,pitch-opened.pitch) > 0.025) close()
+        Math.hypot(yaw-opened.yaw,pitch-opened.pitch) > (opened.model?.13:.025)) close()
       return
     }
-    const key = [x,y,z,yaw,pitch,height,lab.sprites.visible].join()
+    const key = [x,y,z,yaw,pitch,height,lab.sprites.visible,study.version].join()
     if (key === last) return
     last = key
     target = ray()
     ui.hidden = !target
+    if(target)ui.querySelector('.prompt span').textContent=target.model?study.describe(target).name:'Inspect'
   } })
 }

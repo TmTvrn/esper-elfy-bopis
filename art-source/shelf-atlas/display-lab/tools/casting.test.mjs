@@ -9,7 +9,7 @@ test('every original sheet has a unique record and every placed figure has a sto
   assert.equal(rows.length,454)
   assert.equal(rows.filter(r=>r.review==='part').length,15)
   assert.equal(rows.filter(r=>r.source==='companion').length,93)
-  const links=new Set([...tour.map(t=>t.key),'orbitAisle','splashAisle'])
+  const links=new Set(tour.map(t=>t.key))
   for(const row of rows){
     assert.ok(row.name && row.reason && row.suggestion,row.id)
     for(const site of row.sites){

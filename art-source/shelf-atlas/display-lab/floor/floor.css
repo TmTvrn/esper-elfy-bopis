@@ -71,3 +71,7 @@
 .reference img { display:block; max-width:29vw; max-height:43vh; border-radius:10px }
 .reference figcaption { font-size:clamp(.65rem,1vw,.9rem); font-weight:760; padding:.42rem .24rem .14rem; text-align:center }
 .render-stats { position:fixed; top:4.2rem; right:1rem; padding:.45rem .65rem; z-index:9; color:#9cffdb; background:#140f30eb; font:12px ui-monospace,monospace; pointer-events:none }
+
+#start.visitor #browse{background:var(--mint);color:var(--ink);box-shadow:0 4px #31977f}
+#start.visitor #begin{background:#453464;color:#fff2dc;box-shadow:0 4px #24153f}
+#start.visitor .hero img{border-radius:10px}

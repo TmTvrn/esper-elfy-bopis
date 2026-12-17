@@ -43,6 +43,8 @@ export const tour=[
   ['games','Game Night',47,2,9.47,28.57,9.26,32.66,1.81],
   ['minerals','Deep Glow • Mineral Case',2,0,-25.86,37.15,-29.35,37.29,1.94],
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
+  ['splashAisle','Splashworks · Canal races',27,0,25.55,13.73,27.71,19.816,1.52],
+  ['orbitAisle','Orbit League · Flick court',31,0,13.14,42.61,7.41,43.14,1.31],
   ...rearDisplays.map(([,key,name,ref,l,x,z,X,Z])=>[key,name,ref,l,x,z,X,Z,1.43]),
   ...endTour, ...windowTour, ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({

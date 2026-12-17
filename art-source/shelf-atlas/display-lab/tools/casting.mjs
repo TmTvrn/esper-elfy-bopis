@@ -9,9 +9,8 @@ import { levels } from '../floor/levels.js'
 const actors=new URL('../casting/roster.tsv',import.meta.url)
 const otherGame=new Set(['pincer','rotor','wizard','stepper','poles','mimic','die','bonk'])
 // Sites built before featureKit lack a display ID. Four permanent
-// attractions and the play tables have their own approach views.
+// attractions have fixed approach views.
 const attractions={orbitot:'plush',galaxy_stirrer:'starline',patchgrowl:'studio',scoreblaze:'synth'}
-const tables={'Splashworks · Canal races':'splashAisle','Orbit League · Flick court':'orbitAisle'}
 
 export function casting(){
   const roster=readFileSync(actors,'utf8').trimEnd().split('\n').slice(1).map(line=>{
@@ -30,7 +29,7 @@ export function casting(){
     const distance=t=>Math.hypot(fixture.x-t.x,fixture.z-t.z)
     const stop=fixture?tour.filter(t=>t.name===fixture.title && t.level===fixture.level)
       .sort((a,b)=>distance(a)-distance(b))[0]:tour.find(t=>t.key===attractions[item.model])
-    const key=stop?.key??tables[fixture?.title]
+    const key=stop?.key
     if(!key)throw Error('No visit for '+item.model+' on '+fixture?.title)
     const name=fixture?.title??stop.name,level=fixture?.level??stop.level
     let visit=row.sites.find(s=>s.key===key)
