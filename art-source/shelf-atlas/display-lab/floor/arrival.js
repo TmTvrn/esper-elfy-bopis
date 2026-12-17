@@ -1,5 +1,6 @@
 // From the forecourt the shop faces -Z. Positive X is screen left.
 import { motorKit, platformLinks } from './arrival-links.js'
+import {welcomeParade} from './welcome-parade.js'
 const pi = Math.PI, half = pi / 2, { sin, cos } = Math
 const ink = '#221940', plum = '#4d325e', violet = '#674593', vermilion = '#e24a52'
 const petrol = '#105563', jade = '#18b7b0', mint = '#85ffe5'
@@ -124,6 +125,7 @@ function storefront(api) {
     ball(i*.59,16.33,-1.53,.2,white)
   }
   wordmark(api)
+  welcomeParade(api)
 
   // A fluted proscenium with a warm, lit underside and a clear central path.
   for (const x of [-2.73,2.73]) {
