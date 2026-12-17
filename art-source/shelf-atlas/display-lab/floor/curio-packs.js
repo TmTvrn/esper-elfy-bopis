@@ -176,11 +176,11 @@ function shell(){
 function skip(g){
   part(g,box,ink,0,165,-50.5,298,330,99)
   for(const side of [-1,1]){
-    part(g,box,side>0?cherry:violet,side*149,165,-50,2,330,100)
-    part(g,box,ink,side*149.5,165,-50,1,301,88)
-    for(const y of [46,276])part(g,box,cherry,side*149.75,y,-50,.5,11,76)
+    part(g,box,side>0?cherry:violet,side*148.65,165,-50,1.9,330,100)
+    part(g,box,ink,side*149.66,165,-50,.36,301,88)
+    for(const y of [46,276])part(g,box,cherry,side*149.88,y,-50,.24,11,76)
     for(let i=0;i<3;i++){
-      part(g,box,i===1?0xe4ff37:plum,side*149.5,155+i*22,-50,1,13,15+19*i)
+      part(g,box,i===1?0xe4ff37:plum,side*149.88,155+i*22,-50,.24,13,15+19*i)
     }
     part(g,box,cherry,0,165+161*side,-1.4,298,5,2.8)
   }

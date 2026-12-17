@@ -1,0 +1,76 @@
+stop	location	floor	id	name	price	capacity	points	value	job	basis	model	source	live
+chill	Star Post • Cold Snap	The Station	cookies	Quantum Cookies	3	3	1	9				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	ribbons	Licoria	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	rings	Void Snacks · Rings	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	solar	Solarchew	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	crisps	Chromabyte	3	3	1	9				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	wedges	Void Snacks · Wedges	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	mints	Mintkind	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	moons	Void Snacks · Crescents	2	3	1	6				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	petals	Sunpogo · Petals	2	4	2	8				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	coil	Sunpogo · Coil	2	4	2	8				floor/post-stock.js	floor/chill-live.js
+chill	Star Post • Cold Snap	The Station	stars	Sunpogo · Stars	2	4	2	8				floor/post-stock.js	floor/chill-live.js
+cooler	Snack Express • Cold drinks	The Station	car-wave-0	Tideglass Still	2	2	1	4	retail/flowstate-tideglass	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-wave-1	Tideglass Ripple	2	2	1	4	retail/flowstate-tideglass	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-wave-2	Tideglass Surge	2	2	1	4	retail/flowstate-tideglass	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-can	Sporesip Sun	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-sip-0	Sporesip Blush	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-sip-1	Sporesip Dusk	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-sip-2	Sporesip Zest	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-sip-3	Sporesip Flare	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-sip-4	Sporesip Leaf	2	2	1	4	retail/sporesip-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-bloom-0	Bloom Tonic Bud	2	2	1	4	retail/bloom-tonic-kiosk	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-bloom-1	Bloom Tonic Blush	2	2	1	4	retail/bloom-tonic-kiosk	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-cap-0	Cap Fizz Honey	2	2	1	4	retail/mycobucha-kiosk	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-cap-1	Cap Fizz Spice	2	2	1	4	retail/mycobucha-kiosk	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-milk-0	Prismmilk Cascade	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-milk-1	Prismmilk Twilight	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-milk-2	Prismmilk Sunspark	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+cooler	Snack Express • Cold drinks	The Station	car-milk-3	Prismmilk Gleam	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+frostbox	Snack Express • Frost chest	The Station	car-prismelt	Prismelt	2	3	1	6	retail/lumnal-prismelt	job		floor/frostbox-feature.js	floor/frostbox-live.js
+frostbox	Snack Express • Frost chest	The Station	car-ghost	Ghost Cream	2	2	1	4	retail/ghost-cream-kiosk	job		floor/frostbox-feature.js	floor/frostbox-live.js
+sipzip	Splashworks • SipZip	The Station	sip-blue	Cobalt Straw	12	3	1	36				floor/sipzip-feature.js	floor/sipzip-live.js
+sipzip	Splashworks • SipZip	The Station	sip-pink	Fuchsia Sip	12	3	1	36				floor/sipzip-feature.js	floor/sipzip-live.js
+sipzip	Splashworks • SipZip	The Station	sip-lime	Lime Loop	12	3	1	36				floor/sipzip-feature.js	floor/sipzip-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-rings	Float Rings	8	3	1	24	retail/tumbletub-floating-rings	job		floor/tide-feature.js	floor/tide-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-tide	Tide Maze	17	4	1	68	gear/blue-basin-tide-puzzle	job		floor/tide-feature.js	floor/tide-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-racer	Sail Racer	23	3	1	69	gear/blueberry-current-sail-racer	job		floor/tide-feature.js	floor/tide-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-spray	Splash Targets	14	3	1	42	gear/three-aces-splash-targets	job		floor/tide-feature.js	floor/tide-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-triple	Triple Spray	11	3	1	33	gear/three-aces-water-blaster	job		floor/tide-feature.js	floor/tide-live.js
+boatyard	Splashworks • Blueberry Current	The Station	tide-stencil	Stencils	5	4	1	20	retail/sunclub-splash-stencils	job		floor/tide-feature.js	floor/tide-live.js
+pondpals	Splashworks • Pond Pals	The Station	pond-dewdrop_minnow	Dewdrop Minnow	15	3	3	45			dewdrop_minnow	floor/pondpals-feature.js	floor/pondpals-live.js
+pondpals	Splashworks • Pond Pals	The Station	pond-drip_harpist	Drizzle Bead	15	2	2	30			drip_harpist	floor/pondpals-feature.js	floor/pondpals-live.js
+pondpals	Splashworks • Pond Pals	The Station	pond-drowned_bather_3d	Drowned Bather	21	1	1	21			drowned_bather_3d	floor/pondpals-feature.js	floor/pondpals-live.js
+gearbench	Little Inventors • Gear bench	The Station	drop-wall	Drop Wall	19	4	1	76				floor/gearbench-feature.js	floor/gearbench-live.js
+gearbench	Little Inventors • Gear bench	The Station	clickle-grabber	Clickle Grabber	14	6	1	84				floor/gearbench-feature.js	floor/gearbench-live.js
+gearbench	Little Inventors • Gear bench	The Station	lk-link-kit	Link Kit	11	8	1	88				floor/gearbench-feature.js	floor/gearbench-live.js
+gearbench	Little Inventors • Gear bench	The Station	mobile-mechanic	Mobile Mechanic	23	3	1	69				floor/gearbench-feature.js	floor/gearbench-live.js
+cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-dawn	Dawn Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
+cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-tide	Tide Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
+cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-dusk	Dusk Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
+deepglow	Deep Glow • Crack the geode	The Station	geode-gazestone	Gazestone	28	3	1	84			gazestone	floor/deep-glow-feature.js	floor/deep-glow-live.js
+deepglow	Deep Glow • Crack the geode	The Station	geode-quakebelly	Quakebelly	28	3	1	84			quakebelly	floor/deep-glow-feature.js	floor/deep-glow-live.js
+deepglow	Deep Glow • Crack the geode	The Station	geode-corona	Corona	28	3	1	84			corona	floor/deep-glow-feature.js	floor/deep-glow-live.js
+deepglow	Deep Glow • Crack the geode	The Station	geode-sulkstone	Sulkstone	28	3	1	84			sulkstone	floor/deep-glow-feature.js	floor/deep-glow-live.js
+deepglow	Deep Glow • Crack the geode	The Station	plume-shard	Plume Shard	18	3	1	54				floor/deep-glow-feature.js	floor/deep-glow-live.js
+grins	Split Grins • Box office	The Loop	grins-frill_gulper	Mirebelly	24	3	1	72			frill_gulper	floor/grins-feature.js	floor/grins-live.js
+grins	Split Grins • Box office	The Loop	grins-maw_maiden	Madame Devoura	24	3	1	72			maw_maiden	floor/grins-feature.js	floor/grins-live.js
+grins	Split Grins • Box office	The Loop	grins-ribcage_brute	Gorehusk	24	3	1	72			ribcage_brute	floor/grins-feature.js	floor/grins-live.js
+grins	Split Grins • Box office	The Loop	grins-seam_stalker	Hushlurk	24	3	1	72			seam_stalker	floor/grins-feature.js	floor/grins-live.js
+grins	Split Grins • Box office	The Loop	grins-mab_milktooth	Mab Milktooth	24	3	1	72			mab_milktooth	floor/grins-feature.js	floor/grins-live.js
+grins	Split Grins • Box office	The Loop	grins-apron_ghoul	Tallowgob	24	3	1	72			apron_ghoul	floor/grins-feature.js	floor/grins-live.js
+curiopacks	Cabinet 13 • The curio counter	The Loop	cryptid-department-evidence	Cryptid Department	28	3	1	84	toys/cryptid-department-evidence	id		floor/curio-feature.js	floor/curio-live.js
+curiopacks	Cabinet 13 • The curio counter	The Loop	hazard-berry-charm-set	Hazard Pulse	16	2	1	32	toys/hazard-berry-charm-set	id		floor/curio-feature.js	floor/curio-live.js
+curiopacks	Cabinet 13 • The curio counter	The Loop	parasite-picnic-pack-comparison	Parasite Picnic pouch	9	6	1	54	toys/parasite-picnic-pack-comparison	id		floor/curio-feature.js	floor/curio-live.js
+curiopacks	Cabinet 13 • The curio counter	The Loop	parasite-picnic-pack-comparison-blister	Parasite Picnic blister	12	4	1	48				floor/curio-feature.js	floor/curio-live.js
+curiopacks	Cabinet 13 • The curio counter	The Loop	rotten-cherry-arcade-mystery-pack	Rotten Glitch Arcade	24	4	1	96	toys/rotten-cherry-arcade-mystery-pack	id		floor/curio-feature.js	floor/curio-live.js
+lockworks	Puzzle Palace • Three little locks	The Attic	matts-latch-hideout	Latch Pocket Hideout	26	2	1	52	studies/matts-latch-hideout	id		floor/lockworks-feature.js	floor/lockworks-live.js
+lockworks	Puzzle Palace • Three little locks	The Attic	sector-13-puzzle-vault	Sector 13	24	2	1	48	retail/sector-13-puzzle-vault	id		floor/lockworks-feature.js	floor/lockworks-live.js
+lockworks	Puzzle Palace • Three little locks	The Attic	renewal-portal	Renewal Turn Gate	32	2	1	64	toys/renewal-portal	id		floor/lockworks-feature.js	floor/lockworks-live.js
+goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
+gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
+monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
+monstermaker	Gloop Lab • Monster Maker	The Station	mondomold	Mondomold	8	4	1	32				floor/monster-feature.js	floor/monster-live.js
+monstermaker	Gloop Lab • Monster Maker	The Station	swamp-club	Swamp Club	5	6	1	30				floor/monster-feature.js	floor/monster-live.js
+pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	crush-protocol-heart-lock	Crush Protocol	22	4	1	88	toys/crush-protocol-heart-lock	id		floor/pocket-feature.js	floor/pocket-live.js
+pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	ghoul-patrol-searchlight	Ghoul Patrol	26	3	1	78	toys/ghoul-patrol-searchlight	id		floor/pocket-feature.js	floor/pocket-live.js

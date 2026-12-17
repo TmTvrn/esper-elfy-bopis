@@ -29,6 +29,34 @@ Each drink costs $2. Try taking both bottles from one lane, putting one back and
 
 ![The four shelves on the left of the dining car](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cooler.webp)
 
+At the other end of the car, [turn the Ghost Cream sample](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox) through four flavors with **E**. The curl completes the little ghost on the paper. Take a cup or a Prismelt pop for $2 and point at the green **PAY** screen to settle the entire basket.
+
+![Prismelt and Ghost Cream next to the Snack Express till](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/frostbox.webp)
+
+[Check the receipt from cart height](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/frost-paid.webp) · [All working shelves and stock](stock/README.md)
+
+## Look through the evidence
+
+[Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) has five rows of stock. Align the clear sheets, spring a clip or restore the missing pixel on a foil pack. A $9 mystery pouch and a $12 clear blister hold the same Parasite Picnic character.
+
+![Boxes, jars, bags and blisters on the evidence counter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/curiopacks.webp)
+
+## Unlock a workshop
+
+[Visit Puzzle Palace](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks). Slide the white shutter, dial 13 on the striped wheels, then turn the portal at the right to step between worlds. Look into the amber window first. The jewel you can see inside comes out when the vault opens.
+
+![The solved display under Crack the Code](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks.webp)
+
+[See the three solutions up close](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/lockworks-solved.webp)
+
+## Work the machines
+
+At [Little Inventors](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gearbench) aim high to try a toy and low to pick up a carton. Tap **E** to tip the wall, pinch the ball, move the linkage or open the van. Four different kits share the pegboard. One of each costs $67.
+
+![The working models and the twenty-one matching kits](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gearbench.webp)
+
+[The same shelf seen from the cart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gearbench-low.webp)
+
 ## Try five samples in two aisles
 
 At [Pocket Arcade](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketduo), repeat the three beats on the pink pads. A missed beat replays the signal. Aim at the green dial next door and press **E** to sweep the room for a wisp. The boxed heart lock is $22 and the boxed light is $26.
@@ -39,7 +67,7 @@ Down at [Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab
 
 ![Three experiments and the matching packages in a single bay](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/monstermaker.webp)
 
-[After Hours](showroom/README.md) also brings the SipZip film and a selection of working toys to a standalone file you can take with you.
+[After Hours](showroom/README.md) also brings both films and nine working exhibits to a standalone file you can take with you.
 
 ## Catch the rain
 
@@ -47,7 +75,9 @@ Down at [Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab
 
 [Face the water wall](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip). Press **E** on the blue character for five droplets and a rain song. Aim at a bottle instead to take one. Three colors, three copies of each and a shared register let you bring a bottle back with your cookies. [This receipt](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cross-store.webp) is for one cookie pouch and two Cobalt Straw bottles.
 
-Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rainfilm) plays the [short film](marquee/) from both sides. Its enamel tubes follow the bend in the straw. The film pauses when the sign leaves view. Reduced motion keeps a printed version and the rain song.
+Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rainfilm) alternates [SipZip](marquee/) and [Blueberry Current](boatyard/) on both sides. Its enamel tubes follow the bend in the straw. The film pauses when the sign leaves view. Reduced motion keeps a printed version and the rain song.
+
+![The Blueberry Current carton on the overhead sign](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/blueberry-board.webp)
 
 ![The character winking on the overhead sign](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/rainfilm.webp)
 

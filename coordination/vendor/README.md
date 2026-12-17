@@ -12,7 +12,11 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 ## After Hours
 
-[Build the offline collection](showroom/README.md) for a phone or computer. Watch the SipZip film, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and film.
+[Build the offline collection](showroom/README.md) for a phone or computer. Watch SipZip and Blueberry Current, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and both films.
+
+## Pack a basket
+
+Press **Shift + Q** in Explore store to browse products by department, name or price. Try `ice cream`, `water $12` or `checkout drinks`. Use the guide to travel to a shelf, then aim and press **E**. The [stock list](stock/README.md) shows what each location sells and which pickup points draw from the same supply. Take the basket to Star Post or the green Snack Express terminal.
 
 ## Take the Stamp Rally
 

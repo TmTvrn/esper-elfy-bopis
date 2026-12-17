@@ -1,5 +1,7 @@
 // Atlas 023's crane and four-across kit cartons, with the stepped sample
 // stands of 018 and the working instrument counter of 013.
+import {workingShelf} from './gearbench-feature.js'
+
 const ink='#102032',iron='#183745',teal='#00636b',enamel='#0b9796',aqua='#85f3df'
 const copper='#ac5724',brass='#da8624',gold='#ffbe27',cream='#fff1c5'
 const red='#e93428',wine='#8e2030',steel='#b6d2d8',white='#f8ffff'
@@ -55,16 +57,7 @@ function bench({put,box,ball,art,label,logo,figure}){
       box(x,.895,1.597,.154,.052,.006,cream)
     }
   }
-  for(let row=0;row<2;row++){
-    const y=.214+row*.545
-    box(0,y-.032,.957,3.166,.064,1.137,teal)
-    for(let j=0;j<4;j++){
-      const x=(j-1.5)*.777
-      box(x,y+.242,1.167,.753,.483,.547,brass)
-      art((j<2)===(row===0)?'023-02':'023-03',x,y+.242,1.45,0,.744,.477)
-      box(x-.199,y-.023,1.534,.149,.041,.012,cream)
-    }
-  }
+  workingShelf({box,label,art})
   box(0,1.348,.814,6.139,.158,1.524,copper)
   box(0,1.424,.814,6.146,.069,1.535,gold)
   for(const x of [-2.843,2.843])for(let i=0;i<3;i++)box(x+(i-1)*.118,1.335,1.582,.064,.108,.015,ink,0,0,-.58)
