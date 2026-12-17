@@ -48,6 +48,19 @@ test('ground lift serves the entrance and the east ramp via Alpine Express',()=>
   trip(0,[0,1.6],[0,9.38],[6.35,9.38],cabin)
 })
 
+test('two carts can turn past each other at the Station lift landing',()=>{
+  const jamb=world.solids.filter(b=>b.area==='Lantern Lift'&&b.minY<1)
+  const rail=world.solids.filter(b=>b.area==='Alpine Express'&&b.minY<1)
+  assert.ok(jamb.length&&rail.length)
+  const lip=Math.max(...jamb.map(b=>b.maxZ)), face=Math.min(...rail.map(b=>b.minZ))
+  assert.ok(face-lip>=2.68-1e-6,'Alpine Express intrudes into the waiting area')
+  // Both turning circles must fit side by side across the landing.
+  const mid=(face+lip)/2, x=cabin[0]
+  trip(0,[x-1.5,mid],[x-1.5,lip+.72])
+  trip(0,[x,mid],cabin)
+  assert.ok(1.5>2*pivot)
+})
+
 test('upper lift serves both front galleries, the picnic tables and the ramp landings',()=>{
   for(const level of [1,2]){
     for(const x of [-11.61,11.61])trip(level,[x,4.68],apron,cabin)

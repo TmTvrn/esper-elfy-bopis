@@ -525,7 +525,7 @@ for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
 }
 // Back the still camera up to the edge of the Alpine Express plinth so
 // the lintel fits. The walk-in stop stays in the middle of the cart aisle.
-views.lanternLift={from:[shaft.x,1.62,9.84],to:[shaft.x,2.183,8.54]}
+views.lanternLift={from:[shaft.x,1.62,10.84],to:[shaft.x,2.183,8.54]}
 const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {
   const sign=plan.extras.find(e=>e.level===b.level&&e.x===b.x&&e.z===b.z&&e.title===b.title)
