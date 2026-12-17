@@ -136,7 +136,7 @@ export function timeTrial(kit){
 
 export function pocketCircus(kit){
   const {put,box,ball,art,label,logo,figure}=kit
-  const marcel='copycat_marcel_3d',midas='midas_jinn_3d',bunny='snickerling'
+  const marcel='copycat_marcel_3d',walker='stumbleshanks',jumper='snickerling'
   const drum=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   const glint=(x,y,z,w,c)=>{
     put('gem',x,y,z,w,w*.24,.017,c)
@@ -151,7 +151,7 @@ export function pocketCircus(kit){
     box(x,.417,z-.188,w,.618,.376,book?wine:red)
     art(id,x,.417,z+.01,0,w-.012,.607)
   }
-  const performers=[[midas,'GILT WRAITH',blue],[bunny,'SNICKERLING',grape],[marcel,'COPYCAT MIRRO',ink]]
+  const performers=[[walker,'STUMBLESHANKS',blue],[jumper,'SNICKERLING',grape],[marcel,'COPYCAT MIRRO',ink]]
   performers.forEach(([id,name,tint],i)=>{
     const x=-1.111+i*.789,z=.589+.033*(i%2)
     box(x,.417,z-.407,.765,.618,.034,tint)
@@ -171,9 +171,9 @@ export function pocketCircus(kit){
   // The cards at either end of the fan tilt out from the brim. Print
   // pips at local card coordinates so they follow the corners exactly.
   const hat=-1.909
-  function card(x,y,z,a,tint){
+  function card(x,y,z,a,tint,face=ivory){
     box(x,y,z,.64,1.079,.014,gold,0,0,a)
-    box(x,y,z+.012,.602,1.041,.01,ivory,0,0,a)
+    box(x,y,z+.012,.602,1.041,.01,face,0,0,a)
     for(const u of [-.198,.198])for(const v of [-.395,.395]){
       const px=x+u*cos(a)-v*sin(a),py=y+u*sin(a)+v*cos(a)
       put('gem',px,py,z+.021,.098,.158,.014,tint,0,0,a)
@@ -183,9 +183,9 @@ export function pocketCircus(kit){
   }
   card(hat-.438,1.939,.038,.481,red)
   card(hat+.438,1.937,.04,-.481,ink)
-  card(hat,2.101,.079,.056,red)
-  // Midas rises from an upside-down silk hat, the crown planted on
-  // the shelf and his curling tail just above the hollow black brim.
+  card(hat,2.132,.079,.056,gold,blue)
+  // The whole high wire packs into the silk hat. The turned-up shoes
+  // of Stumbleshanks balance on a tiny wheeled carriage over the brim.
   drum(hat,1.062,.339,1.192,.422,.511,ink)
   drum(hat,.874,.339,1.239,.048,.543,grape)
   drum(hat,1.238,.339,1.218,.149,.536,red)
@@ -197,13 +197,24 @@ export function pocketCircus(kit){
     const a=j*.388
     glint(hat+.574*sin(a),1.034,.342+.264*cos(a),j%2?.067:.111,gold)
   }
-  figure(midas,hat,1.391,.381,1.219)
-  for(const [x,y,d] of [[-2.685,1.554,.11],[-2.578,1.687,.084],[-1.32,1.59,.137]]){
-    put('rod',x,y,.449,d,.037,d,gold,1.17,.142,.096)
+  box(hat,1.241,.579,.827,.109,.069,red)
+  label('HIGH WIRE',hat,1.241,.616,0,.795,.094,red,ivory)
+  for(const s of [-1,1]){
+    const post=hat+s*.615
+    drum(post,1.491,.412,.051,.231,.051,red)
+    ball(post,1.611,.412,.096,gold)
+    box(hat+s*.389,1.528,.412,.461,.023,.022,ivory,0,0,s*.269)
+    put('rod',hat+s*.153,1.503,.438,.081,.171,.081,blue,PI/2)
+    put('rod',hat+s*.153,1.503,.532,.049,.025,.049,gold,PI/2)
+    glint(hat+s*.716,1.755,.341,.15,gold)
+    glint(hat+s*.627,1.89,.341,.061,ivory)
   }
+  box(hat,1.465,.412,.356,.023,.022,ivory)
+  box(hat,1.554,.432,.503,.049,.316,gold)
+  figure(walker,hat-.073,1.579,.371,1.027,.259)
 
-  // A three-cup illusion. The centre cup is upside down under the
-  // lifted rabbit, and its missing ball sits beside the right cup.
+  // Three cups. Snickerling's spiral tail springs from the overturned
+  // middle cup. The missing ball has escaped beside the right one.
   const table=.039
   box(table,1.746,.041,1.918,1.782,.024,wine)
   for(let j=-4;j<=4;j++){
@@ -212,7 +223,8 @@ export function pocketCircus(kit){
   logo('circus',table,2.281,.522,2.203,.791)
   box(table,.931,.333,1.977,.163,.566,red)
   box(table,1.011,.337,2.007,.047,.603,gold)
-  for(let j=-5;j<=5;j++)ball(table+.18*j,.921,.62,.054,ivory)
+  for(let j=-5;j<=5;j++)if(Math.abs(j)>=3)ball(table+.18*j,.921,.62,.054,ivory)
+  label('THREE CUPS',table,.926,.623,0,.882,.108,red,ivory)
   for(let i=-1;i<=1;i++){
     const x=table+.606*i,y=1.035,z=i?.391:.307
     drum(x,y+.108,z,.322,.214,.301,i?blue:grape)
@@ -224,7 +236,8 @@ export function pocketCircus(kit){
   ball(table-.806,1.494,.324,.131,red)
   ball(table-.607,1.65,.337,.117,gold)
   ball(table+.827,1.103,.457,.135,ivory)
-  figure(bunny,table,1.27,.339,.624,.087)
+  drum(table-.04,1.28,.315,.397,.023,.311,aqua)
+  figure(jumper,table,1.292,.339,.581,.087)
   glint(table+.662,1.563,.239,.16,gold)
   glint(table+.484,1.751,.222,.084,ivory)
 

@@ -5,6 +5,8 @@ const pink='#ff3694',wine='#851250',red='#f32643',orange='#ff672d'
 const sky='#2a80fd',mint='#15f6d5',ice='#a4ecff',lilac='#9677ff'
 const brass='#be591d',gold='#ffc327',lemon='#ffef52',cream='#fff7dc'
 const sides=[-1,1],{PI,sin,cos}=Math
+const gorm={id:'gorm_the_guzzler',name:'GORM THE GUZZLER'}
+const gullet={id:'lord_gullet',name:'LORD GULLET'}
 
 export function vinylRing(kit){
   const {put,box,ball,figure,art,logo,label}=kit
@@ -81,8 +83,23 @@ export function vinylRing(kit){
     const y=1.046+i*.228
     line([-1.523,y,.056],[1.523,y,.056],.018,[sky,cream,red][i])
   }
-  figure('zippermaw',-.709,.828,.349,1.027,.16)
-  figure('lord_gullet',.652,.828,.367,.917,-.05)
+  // A sprung blue corner raises Gorm's broad grin to the level of
+  // Gullet's jaws. Leave room between the rear and front ropes for
+  // both casts, including the back of Gorm's belt.
+  const spring=-.709
+  for(const s of sides){
+    const u=spring+s*.184
+    put('rod',u,.923,.339,.212,.186,.22,navy)
+    for(let i=0;i<3;i++)put('rod',u,.864+i*.054,.339,.231,.024,.245,mint)
+  }
+  put('rod',spring,1.019,.339,.842,.074,.532,sky)
+  put('rod',spring,1.06,.339,.852,.019,.547,ice)
+  figure(gorm.id,spring,1.07,.349,.703,.181)
+  figure(gullet.id,.682,.828,.351,.883,-.047)
+  // The referee's enamel badge hangs between the two spotlights.
+  const badge=1.789
+  for(const [d,z,c] of [[.353,.127,gold],[.313,.149,ink]])box(0,badge,z,d,d,.023,c,0,0,PI/4)
+  label('VS',0,badge,.166,0,.254,.151,ink,lemon)
 
   // The team names sit above the leather belt. The buckle is a miniature
   // enamel crown with a ruby at its centre and brass snaps down the strap.
@@ -91,7 +108,7 @@ export function vinylRing(kit){
   box(0,.355,.644,2.251,.206,.005,plum)
   for(const s of sides){
     const c=s<0?mint:pink
-    label(s<0?'ZIPPERMAW':'LORD GULLET',s*.751,.624,.648,0,.823,.112,ink,c)
+    label(s<0?gorm.name:gullet.name,s*.751,.624,.648,0,s<0?1.185:.921,.112,ink,c)
     for(let i=0;i<3;i++)for(const j of sides){
       disk(s*(.824+i*.112),.356+j*.048,.65,.043,.043,gold)
     }
@@ -156,11 +173,42 @@ export function vinylRing(kit){
   bag(2.351,1.441,'RICKETBACK',wine,orange,lilac,.762,.611,[
     ['ricketback',0,.112,.357,.749,-.16]
   ])
-  bag(-2.351,.11,'GORM THE GUZZLER',wine,pink,lilac,.862,.639,[
-    ['gorm_the_guzzler',0,.115,.35,.71,0]
-  ])
+  // A practice bag hangs from two chains. The belt and gloves clip
+  // onto a narrow folded insert under the header.
+  bag(-2.351,.11,'TRAINING KIT',wine,pink,lilac,.862,.639,[])
+  const punch=-2.539
+  for(const s of sides)line([punch+s*.083,.812,.371],[punch,1.023,.397],.022,gold)
+  put('rod',punch,.592,.368,.304,.43,.299,red)
+  for(const y of [.42,.789]){
+    put('rod',punch,y,.368,.312,.08,.31,wine)
+    put('rod',punch,y,.368,.317,.019,.313,gold)
+  }
+  put('rod',punch,.607,.368,.311,.148,.306,cream)
+  gem(punch,.608,.533,.113,.134,red)
+  const gloves=-2.161
+  box(gloves,.69,.255,.314,.697,.038,plum)
+  box(gloves,.994,.321,.281,.039,.171,wine)
+  for(const s of sides){
+    const x=gloves+s*.091
+    put('bead',x,.72,.367,.18,.237,.226,sky,0,0,-s*.201)
+    ball(x-s*.046,.68,.46,.098,ice)
+    box(x,.609,.369,.162,.069,.173,navy)
+    box(x,.617,.461,.116,.029,.015,lemon)
+  }
+  box(gloves,.445,.378,.363,.123,.109,brass)
+  disk(gloves,.445,.444,.244,.208,gold)
+  disk(gloves,.445,.45,.195,.157,wine)
+  gem(gloves,.445,.46,.078,.114,lemon)
+
+  // Two tiers keep the silhouettes separate in the take-home ring.
+  // The pair in the bag always matches the champions on stage.
   bag(2.351,.11,'CHAMPION PAIR',navy,sky,ice,.92,.592,[
-    ['zippermaw',-.233,.133,.366,.489,.125],
-    ['lord_gullet',.162,.359,.379,.438,-.05]
+    [gorm.id,-.208,.172,.363,.381,.125],
+    [gullet.id,.191,.348,.371,.393,-.044]
   ])
+  for(const s of sides){
+    const x=2.351+(s<0?-.208:.191),h=s<0?.314:.49
+    box(x,(h+.218)/2,.367,.381,h-.218,.299,navy)
+    box(x,h-.022,.367,.385,.044,.334,s<0?mint:pink)
+  }
 }

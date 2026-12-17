@@ -8,6 +8,7 @@ import {casting,totals} from './casting.mjs'
 // Start with the one-home review, then account for changed displays,
 // compound toys and secondary appearances that do not offer separate stock.
 const choices={
+  stumbleshanks:['circus','The hat act demonstrates the Pocket Circus figure and its matching carton.'],
   stock_still:['optics','The weather apparatus previews the optical range at Prism Play.'],
   ash_cartographer_3d:['forge','The survey crew previews the Sky Forge building set.'],
   tracewalker:['signal','The copper circuit board previews its Signal Club set on the wired controller.'],
