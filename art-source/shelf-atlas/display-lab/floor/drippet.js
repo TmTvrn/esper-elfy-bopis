@@ -12,6 +12,8 @@ import { waveCast } from './wave-cast.js'
 import { thumbCast } from './thumb-cast.js'
 import { voltCast } from './volt-cast.js'
 import { eddyCast } from './eddy-cast.js'
+import { patinaCast } from './patina-cast.js'
+import { globboCast } from './globbo-cast.js'
 
 const {sin,cos,PI}=Math
 const butter=0xffcf87,cream=0xffe8b3,apricot=0xff9a5e,ruby=0xc32635
@@ -226,5 +228,7 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='thumbsquish')return thumbCast()
   if(toy.userData.model==='voltkin')return voltCast()
   if(toy.userData.model==='galaxy_stirrer')return eddyCast()
+  if(toy.userData.model==='patinaut')return patinaCast()
+  if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
 }

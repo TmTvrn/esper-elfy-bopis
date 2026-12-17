@@ -12,7 +12,7 @@ const {Box3,Color,Mesh,MeshBasicMaterial,Raycaster,Vector3}=await import('three'
 const {castGeometry}=await import('../floor/drippet.js')
 hooks.deregister()
 
-export function castStudy(id,pack){
+export function castStudy(id,pack,{maxTriangles}={}){
   const file=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
   const doc=JSON.parse(file.subarray(20,20+file.readUInt32LE(12)))
   const node=doc.nodes.find(t=>t.extras?.model===id)
@@ -26,7 +26,8 @@ export function castStudy(id,pack){
   function dimensions(t){
     assert.equal(castGeometry(toy,true),toy.geometry)
     const triangles=doc.accessors[prim.indices].count/3
-    assert.ok(g.index.count/3<triangles&&points.length<source.count)
+    assert.ok(g.index.count/3<=(maxTriangles??triangles-1))
+    assert.ok(points.length<source.count)
     assert.equal(position.count,color.count)
     assert.ok(position.array.every(Number.isFinite))
     assert.ok(color.array.every(c=>c>=0&&c<=1))
