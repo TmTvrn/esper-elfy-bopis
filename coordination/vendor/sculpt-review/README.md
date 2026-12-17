@@ -1,6 +1,8 @@
-# Save Sparky sculpt review
+# Save Sparky sculpt review · first thirteen
 
-The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) now uses eleven reviewed Neon figures when their GLBs are present. Six replace packed figures, two replace earlier Cabinet studies and three keep their previous Neon editions. Moplurk and Crinkleton stay in their packed form.
+The [next five](batch-five.md) bring the full installation to sixteen new sculpts across eighteen reviewed characters.
+
+The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) uses eleven of these thirteen figures when their GLBs are present. Six replace packed figures, two replace earlier Cabinet studies and three keep their previous Neon editions. Moplurk and Crinkleton stay in their packed form.
 
 ## Visual decisions
 
@@ -39,8 +41,9 @@ Keep Hushlurk’s front open. A copy of Mab’s window would intersect Hushlurk 
 
 ![Mab selected on stage above the two fitted cartons](cabinet-shelf.webp)
 
-## Verification
+## Verification of the first thirteen
 
 * All thirteen source GLBs matched the SHA-256 digests in [Neon’s manifest](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md). The eleven defaults total 36,692 triangles per set of unique meshes, down from 96,145 for the previous mixed set. Optional file size rises from 8.55 to 23.03 MiB. The packed sources stay intact.
-* Chromium loaded the real [shelf registration code](../../../art-source/shelf-atlas/display-lab/floor/collectibles.js) and verified that the scene and hand inspection share geometry and materials at all 28 placements. With the full installation it fetched eleven study GLBs. Simulated partial installation metadata for one Cabinet file plus Vitreel fetched three when the previous pair was present and one when absent. Empty installation metadata and `cast=original` each fetched zero. Explicit `gallery`, `zero` and `neon3` comparisons fetched thirteen, two and two respectively. All eight runs completed without failed requests.
-* From `art-source/shelf-atlas/display-lab`, run `node --test tools/{neon,cast-contacts,batch-casts}.test.mjs` in Bash. The 68 checks cover the reviewed file hashes, mesh and UV integrity, independent shells, matched pairs, shelf clearance and pickup at both 1.65 m and 0.95 m eye heights.
+* Before Batch 5, Chromium loaded the real [shelf registration code](../../../art-source/shelf-atlas/display-lab/floor/collectibles.js) and verified that the scene and hand inspection share geometry and materials at all 28 placements. With the full installation it fetched eleven study GLBs. Simulated partial installation metadata for one Cabinet file plus Vitreel fetched three when the previous pair was present and one when absent. Empty installation metadata and `cast=original` each fetched zero. Explicit `gallery`, `zero` and `neon3` comparisons fetched thirteen, two and two respectively. All eight runs completed without failed requests.
+* In the full floor, thirteen fresh visits each loaded the same eleven study files once, plus the optional Jawbox stage. Each visit selected the intended figure, opened it with **E**, changed the view with **.** and returned it with **E**. There were no failed requests or page errors.
+* From `art-source/shelf-atlas/display-lab`, run `node --test tools/{neon,cast-contacts,batch-casts}.test.mjs` in Bash. At this review, 68 checks covered the reviewed file hashes, mesh and UV integrity, independent shells, matched pairs, shelf clearance and pickup at both 1.65 m and 0.95 m eye heights.

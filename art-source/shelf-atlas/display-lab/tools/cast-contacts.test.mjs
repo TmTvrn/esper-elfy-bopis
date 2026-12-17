@@ -6,8 +6,9 @@ import {batchMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
 // Vitreel has seven floating shards. The two halves of Mab's tooth ring
-// hover above her finger. All other reviewed toys have a single assembly.
-const expected={vitreel:8,mab_milktooth:3}
+// hover above her finger. Lux has an inner laser triangle, Roe has seven
+// floating marbles and Tundra Belle carries four suspended ice flowers.
+const expected={vitreel:8,mab_milktooth:3,orbit_raver:2,roe:8,tundra_belle:5}
 function checkStudy(id,file){
   const assemblies=expected[id]??1
   const emissive=!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)

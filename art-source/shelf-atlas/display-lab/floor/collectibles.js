@@ -6,13 +6,38 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
-import { cabinetPair } from './cabinet-casts.js'
+import { batch5, cabinetCasts, cabinetPair } from './cabinet-casts.js'
+import { finishSculpt } from './batch-five.js'
 import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
   const originalCast=cast==='original'
   const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
   const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3',installed)
+  const studies=new Map()
+  async function loadStudy(model){
+    const file=pair[model]
+    const url=new URL('../studies/neon/'+file,import.meta.url)
+    try{
+      const {scene}=await new GLTFLoader().loadAsync(url.href)
+      const study=scene.getObjectByName(model)
+      if(!study?.isMesh)throw Error('No matching mesh in '+file)
+      if(file===batch5[model]&&cast!=='batch5')finishSculpt(model,study.geometry,study.material)
+      return study
+    }catch(error){
+      // A selective checkout can change after the server listed the files.
+      // Keep both original parts. Explicit comparisons must fail visibly.
+      if(cast)throw error
+      console.warn('Using packed figure for '+model,error)
+      return null
+    }
+  }
+  // Keep the Cabinet pair matched even if a file disappears mid-load.
+  const heroes=Object.keys(cabinetCasts.zero)
+  if(!cast&&pair&&heroes.every(id=>Object.hasOwn(pair,id))){
+    const both=Promise.all(heroes.map(loadStudy))
+    heroes.forEach((id,i)=>studies.set(id,both.then(parts=>parts.every(Boolean)?parts[i]:null)))
+  }
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -54,22 +79,20 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
-      // Keep the baked source intact for direct comparison. Shelf and
-      // hand inspection must register the same geometry as the toy in the display.
-      let geometry=castGeometry(toy,originalCast)
-      let material=glass?clear:painted
+      // The body and its translucent shell carry the same model ID. Resolve
+      // one replacement regardless of part order, before either drawing path.
+      let study
       if(pair&&Object.hasOwn(pair,model)){
-        const file=pair[model]
-        const url=new URL('../studies/neon/'+file,import.meta.url)
-        const {scene}=await new GLTFLoader().loadAsync(url.href)
-        const study=scene.getObjectByName(model)
-        geometry=study.geometry
-        material=study.material
+        if(!studies.has(model))studies.set(model,loadStudy(model))
+        study=await studies.get(model)
+        if(study&&glass)continue
       }
+      const geometry=study?.geometry??castGeometry(toy,originalCast)
+      const material=study?.material??(glass?clear:painted)
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
       for(const p of placements)if(p.motion){
-        const mesh=new Mesh(geometry,glass?clear:painted)
+        const mesh=new Mesh(geometry,material)
         mesh.scale.setScalar(p.size)
         mesh.name=model
         if(p.motion.lift&&!glass)liftDeck(mesh)

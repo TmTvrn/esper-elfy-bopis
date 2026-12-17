@@ -55,6 +55,16 @@ export const gallery={
   vitreel:'batch-4/vitreel/vitreel_b4.glb'
 }
 
+// Each fifth-group file includes all of its own surfaces. In particular,
+// Lather's bubbles and Lux's jacket replace the packed transparent shells.
+export const batch5={
+  lather:'batch-5/lather/lather_b5.glb',
+  orbit_raver:'batch-5/orbit-raver/orbit_raver_b5.glb',
+  scoreblaze:'batch-5/scoreblaze/scoreblaze_b5.glb',
+  roe:'batch-5/roe/roe_b5.glb',
+  tundra_belle:'batch-5/tundra-belle/tundra_belle_b5.glb'
+}
+
 // Only these exact files have passed shelf, pickup and likeness review.
 // Moplurk's grin and Crinkleton's foil still need work in the Gallery.
 const singles={
@@ -66,7 +76,8 @@ const singles={
   vitreel:gallery.vitreel,
   spout_tortoise:gallery.spout_tortoise,
   cone_tusker:gallery.cone_tusker,
-  thornwail:gallery.thornwail
+  thornwail:gallery.thornwail,
+  ...batch5
 }
 export const approved={...singles,...cabinetCasts.zero}
 
@@ -82,6 +93,7 @@ export function cabinetPair(cast,available,installed=[]){
   if(cast==='polish')return available?{...cabinetCasts.neon3,...polished}:polished
   if(cast==='gallery')return {...cabinetPair(null,available,installed),...gallery}
   if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
+  if(cast==='batch5')return {...cabinetPair(null,available,installed),...batch5}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return null

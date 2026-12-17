@@ -7,9 +7,10 @@ import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loade
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {casting} from './casting.mjs'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
+import {castContacts} from './cast-contacts.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {approved,batch2,polished,batch3,gallery} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,batch5,gallery} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -19,10 +20,11 @@ const hook=registerHooks({resolve(id,ctx,next){
 }})
 const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
+const {finishSculpt}=await import('../floor/batch-five.js')
 hook.deregister()
 
-const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['installed',approved]]
-const ids=Object.keys({...batch2,...batch3,...gallery,...approved})
+const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['fifth group',batch5],['installed',approved]]
+const ids=Object.keys({...batch2,...batch3,...gallery,...batch5,...approved})
 const {accents,bays,extras,decorate}=buildFloor()
 const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
 const displays=[...bays,...extras]
@@ -41,17 +43,32 @@ function register(model,geometry,doubleSided=false,targets=aims){
 
 // The incoming GLBs are only read as data. The loader is used exclusively
 // for the installed reference packs and competing figures in the aisle.
-const originals=new Map()
+const originals=new Map(),glassParts=new Map()
 for(const pack of packs){
   const b=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
   const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
   for(const mesh of scene.children){
     const {model,baked}=mesh.userData
     if(ids.includes(model)){
-      assert.ok(baked&&!mesh.userData.glass&&!originals.has(model),model)
-      originals.set(model,mesh.geometry)
+      const parts=mesh.userData.glass?glassParts:originals
+      assert.ok(baked&&!parts.has(model),model)
+      parts.set(model,mesh.geometry)
     }else if(baked)register(model,castGeometry(mesh))
   }
+}
+// The bubble legs in Lather's separate glass node reach the floor. Measure
+// the original body and shell together, including both in the triangle count.
+assert.deepEqual([...glassParts.keys()].sort(),['lather','orbit_raver'])
+for(const [id,shell] of glassParts){
+  const points=[],v=new T.Vector3()
+  for(const g of [originals.get(id),shell]){
+    const {position}=g.attributes
+    for(let i=0;i<(g.index?.count??position.count);i++){
+      v.fromBufferAttribute(position,g.index?.getX(i)??i)
+      points.push(v.x,v.y,v.z)
+    }
+  }
+  originals.set(id,new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(points,3)))
 }
 
 // Match the close-up solids in hall.js and local carton transforms in
@@ -116,6 +133,10 @@ const portraitBounds={
   cone_tusker:[.591,.779,1],ranger_gecko:[1,.949,.726],
   thornwail:[1,.927,.546],vitreel:[.578,1,.256]
 }
+const fifthBounds={
+  lather:[.707,1,.375],orbit_raver:[.972,1,.402],scoreblaze:[1,.907,.333],
+  roe:[.888,1,.392],tundra_belle:[.997,1,.238]
+}
 const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
@@ -133,6 +154,14 @@ for(const [i,[name,edition]] of editions.entries()){
       {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
+    if(edition===approved&&edition[id]===batch5[id]){
+      geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
+      geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
+      finishSculpt(id,geometry,new T.MeshStandardMaterial())
+      const vectors=a=>Array.from({length:a.count},(_,i)=>new T.Vector3().fromBufferAttribute(a,i).toArray())
+      model.pos=vectors(geometry.attributes.position)
+      model.normals=vectors(geometry.attributes.normal)
+    }
     register(id,geometry,model.doubleSided,[aim])
     studies.set(id,{model,geometry})
   }
@@ -148,7 +177,13 @@ for(const [i,[name,edition]] of editions.entries()){
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
-    const target=portrait&&portraitBounds[id]
+    const fifth=edition[id]===batch5[id]
+    const target=fifth?(edition===approved&&id==='roe'?[.888,1,.442]:fifthBounds[id]):portrait&&portraitBounds[id]
+    if(fifth&&edition===approved){
+      const {groups,crossings}=castContacts(model)
+      assert.deepEqual(crossings,[])
+      assert.equal(groups.length,({orbit_raver:2,roe:8,tundra_belle:5})[id]??1)
+    }
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
     else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
     const center=geometry.boundingBox.getCenter(new T.Vector3())

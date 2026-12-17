@@ -3,13 +3,13 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
-import {cabinetCasts,batch2,batch3,gallery,polished,approved} from '../floor/cabinet-casts.js'
+import {cabinetCasts,batch2,batch3,batch5,gallery,polished,approved} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const study=file=>lab+'studies/neon/'+file
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
-for(const series of [batch2,batch3,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
+for(const series of [batch2,batch3,batch5,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
 const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
