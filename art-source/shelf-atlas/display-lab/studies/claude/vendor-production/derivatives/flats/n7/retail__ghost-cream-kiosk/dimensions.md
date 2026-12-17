@@ -13,4 +13,6 @@ Template `label` with circ=620, h=250. Panels: back_a 77.5×250, left 155.0×250
 
 Back copy (18 words): “Swirled fresh at the Melt House counter. The cup prints the ghost; the soft serve finishes its head.”
 
-The cup tapers (rim 90, base 68 real), so the true print flat is an arc sector. This rectangular wrap at the mean circumference is the provisional runtime layout; the ghost arc spans 140 degrees across FRONT and part of each side.
+The cup tapers (rim 90, base 68 real), so the true print flat is an arc sector. Astra (issue #1, 23:21): use this rectangle on the live tapered mesh, mapping the same angle around each radius, so u is angle (0..360 degrees, seam at the back between BACK halves) and v runs rim to base. The ghost arc spans 140 degrees centred on FRONT at its measured aspect, so the face stays round near the centre. Game art only; a physical sheet would need the sector.
+
+**Usage:** game art only (rectangular wrap on tapered mesh); a physical sheet needs an arc sector.

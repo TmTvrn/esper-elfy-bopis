@@ -8,16 +8,12 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/madame-devoura/blister-dressed.svg",
-   "sha256": "4b7c44827caff041653d494fb1bc2a05f04a90e599b1f18916b8fc206724ba65"
+   "sha256": "0f1ba8bbb6c135c6d90d8affa12bb2d33e6089bb63a6c56716dc82a4752e6b1a"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
-  },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-name-outlined.svg",
-   "sha256": "0b1dc573c1473c174706c7e9a08f88d596914a28cb5b548212b270620b72dee4"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-side-outlined.svg",
@@ -32,7 +28,7 @@
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/madame-devoura/blister-atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "182b56c6125c1d9f2361e39411141b1f746b0653bfbf652d9b9b882c49418c41",
+  "sha256": "ca3f8f81bae22cfa9ad60910397308c0118e0bc424807bafc1058577ebab32e3",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5311,

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="-9.0 -9.0 978.0 540.0" width="978.00mm" height="540.00mm">
+<title>Veinlight book-box cover</title>
+<defs><pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#4b1f38"/><path d="M0 1 H4 M0 3 H4" stroke="#5c2a46" stroke-width="0.6" stroke-opacity="0.35"/><path d="M1 0 V4 M3 0 V4" stroke="#3a1529" stroke-width="0.6" stroke-opacity="0.45"/></pattern><pattern id="slub" width="37" height="23" patternUnits="userSpaceOnUse"><path d="M3 5 h9 M20 14 h11 M8 19 h6 M27 3 h5" stroke="#5c2a46" stroke-width="0.9" stroke-opacity="0.35"/></pattern><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf86"/><stop offset="0.5" stop-color="#c9973f"/><stop offset="1" stop-color="#8f6427"/></linearGradient><radialGradient id="deboss"><stop offset="0" stop-color="#3a1529"/><stop offset="0.8" stop-color="#3a1529"/><stop offset="1" stop-color="#5c2a46"/></radialGradient></defs>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<rect x="-3.0" y="-3.0" width="966.0" height="506.0" fill="url(#cloth)" data-role="plum cloth weave"/>
+<rect x="-3.0" y="-3.0" width="966.0" height="506.0" fill="url(#slub)" data-role="cloth slubs"/>
+<rect x="430.0" y="-3.0" width="100.0" height="506.0" fill="#3a1529" fill-opacity="0.18" data-role="spine shade"/>
+<g id="gold-vein" data-role="stamped gold vein, continuous across back, spine and front"><path d="M -3.0 400.0 C 20.8 395.8 89.5 395.0 140.0 375.0 C 190.5 355.0 243.3 304.2 300.0 280.0 C 356.7 255.8 420.0 235.8 480.0 230.0 C 540.0 224.2 606.7 230.0 660.0 245.0 C 713.3 260.0 749.5 294.2 800.0 320.0 C 850.5 345.8 935.8 386.7 963.0 400.0" fill="none" stroke="#5e3a17" stroke-width="7" stroke-linecap="round" stroke-opacity="0.55" transform="translate(0.8 1.2)"/><path d="M -3.0 400.0 C 20.8 395.8 89.5 395.0 140.0 375.0 C 190.5 355.0 243.3 304.2 300.0 280.0 C 356.7 255.8 420.0 235.8 480.0 230.0 C 540.0 224.2 606.7 230.0 660.0 245.0 C 713.3 260.0 749.5 294.2 800.0 320.0 C 850.5 345.8 935.8 386.7 963.0 400.0" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/><path d="M 611.1 234.4 Q 627.5 201.2 680.0 168.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 759.2 296.3 Q 776.6 249.1 830.0 202.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 611.1 234.4 Q 663.5 294.7 680.0 355.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 759.2 296.3 Q 812.6 355.6 830.0 415.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 171.1 359.5 Q 230.6 412.2 240.0 465.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 260.3 300.9 Q 275.1 240.5 330.0 180.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/><path d="M 90.5 388.6 Q 125.2 339.3 140.0 310.0" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="gold-pores" data-role="four pores, one per chocolate"><circle cx="680.0" cy="168.0" r="6" fill="url(#gold)" stroke="#7a521f" stroke-width="0.8"/><circle cx="678.4" cy="166.2" r="1.6" fill="#f0cf86"/><circle cx="830.0" cy="202.0" r="6" fill="url(#gold)" stroke="#7a521f" stroke-width="0.8"/><circle cx="828.4" cy="200.2" r="1.6" fill="#f0cf86"/><circle cx="680.0" cy="355.0" r="6" fill="url(#gold)" stroke="#7a521f" stroke-width="0.8"/><circle cx="678.4" cy="353.2" r="1.6" fill="#f0cf86"/><circle cx="830.0" cy="415.0" r="6" fill="url(#gold)" stroke="#7a521f" stroke-width="0.8"/><circle cx="828.4" cy="413.2" r="1.6" fill="#f0cf86"/></g>
+<g id="thumb-deboss" data-role="oval thumb deboss"><ellipse cx="904.0" cy="250.0" rx="13" ry="30" fill="url(#deboss)"/><ellipse cx="904.0" cy="250.0" rx="13" ry="30" fill="none" stroke="#260c1a" stroke-width="1.4"/><path d="M 893.0 256.0 A 11 28 0 0 0 915.0 256.0" fill="none" stroke="#5c2a46" stroke-width="1.2" stroke-opacity="0.8"/></g>
+<g id="wordmark" data-role="Veinlight, gold foil"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0.0 0.0 619.65 201.31" x="600.00" y="90.00" width="250.00" height="81.22" data-source="derivatives/faces/retail__sweet-mycelia-kiosk/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="cv-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="400" letter-spacing="5.2" x="309.82" y="136.21" text-anchor="middle" xml:space="preserve">Veinlight</text>
+</defs>
+
+
+<g id="cv-type-layers"><use xlink:href="#cv-type-line-1" fill="url(#gold)"/></g>
+</svg></g>
+<g id="spine-title" transform="translate(480.0 250.0) rotate(90)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0.0 0.0 619.65 201.31" x="-95.00" y="-31.00" width="190.00" height="61.73" data-source="derivatives/faces/retail__sweet-mycelia-kiosk/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="cv-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="400" letter-spacing="5.2" x="309.82" y="136.21" text-anchor="middle" xml:space="preserve">Veinlight</text>
+</defs>
+
+
+<g id="cv-type-layers"><use xlink:href="#cv-type-line-1" fill="url(#gold)"/></g>
+</svg></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><rect x="-3.0" y="-3.0" width="966.0" height="506.0" fill="none" stroke="#00aeef" stroke-width="0.5"/></g>
+<g inkscape:groupmode="layer" inkscape:label="board" id="layer-board" sodipodi:insensitive="true"><rect x="30.0" y="30.0" width="400.0" height="440.0" fill="none" stroke="#0071bc" stroke-width="0.6" stroke-dasharray="3 2"/><rect x="430.0" y="30.0" width="100.0" height="440.0" fill="none" stroke="#0071bc" stroke-width="0.6" stroke-dasharray="3 2"/><rect x="530.0" y="30.0" width="400.0" height="440.0" fill="none" stroke="#0071bc" stroke-width="0.6" stroke-dasharray="3 2"/></g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease"><line x1="430.0" y1="0" x2="430.0" y2="500.0" stroke="#00a651" stroke-width="0.8" stroke-dasharray="4 2"/><line x1="530.0" y1="0" x2="530.0" y2="500.0" stroke="#00a651" stroke-width="0.8" stroke-dasharray="4 2"/></g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><rect x="0" y="0" width="960.0" height="500.0" fill="none" stroke="#e4002b" stroke-width="0.8"/></g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true"><text x="-3.0" y="516.0" style="font-family:Inter;font-size:9px;fill:#333">Veinlight book-box cover · back | spine | front · boards 400×440, spine 100, turn-in 30 · provisional size, game mm (real ×2.5) · cut red · crease green · board blue</text></g>
+</svg>

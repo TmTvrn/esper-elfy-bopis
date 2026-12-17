@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="110mm" height="110mm" viewBox="-15 -15 110 110">
+<title>Cinderpip lid · provisional 80 mm · game mm</title>
+<defs>
+<linearGradient id="ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b43f10"/><stop offset=".55" stop-color="#8a1c0c"/><stop offset="1" stop-color="#540903"/></linearGradient>
+<radialGradient id="glow" cx=".68" cy=".25" r=".55"><stop offset="0" stop-color="#4b4528"/><stop offset=".7" stop-color="#362310"/><stop offset="1" stop-color="#1b0b05"/></radialGradient>
+<linearGradient id="gilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#de8321"/><stop offset=".5" stop-color="#f7d58a"/><stop offset="1" stop-color="#e2a640"/></linearGradient>
+</defs>
+<rect x="-15" y="-15" width="110" height="110" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art"><circle cx="40" cy="40" r="43" fill="#1b0b05"/><circle cx="40" cy="40" r="36.5" fill="none" stroke="url(#gilt)" stroke-width="0.7"/><g transform="translate(4,-10) scale(0.18000000000000002)"><line x1="113.1" y1="226.7" x2="64.8" y2="213.8" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="118.9" y1="211.0" x2="73.9" y2="189.3" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="127.6" y1="196.6" x2="87.4" y2="166.9" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="138.8" y1="184.0" x2="104.8" y2="147.4" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="152.1" y1="173.8" x2="125.5" y2="131.5" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="167.1" y1="166.2" x2="148.9" y2="119.7" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="183.3" y1="161.6" x2="174.0" y2="112.4" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="110.0" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="216.7" y1="161.6" x2="226.0" y2="112.4" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="232.9" y1="166.2" x2="251.1" y2="119.7" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="247.9" y1="173.8" x2="274.5" y2="131.5" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="261.2" y1="184.0" x2="295.2" y2="147.4" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="272.4" y1="196.6" x2="312.6" y2="166.9" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="281.1" y1="211.0" x2="326.1" y2="189.3" stroke="#de8321" stroke-width="6" stroke-linecap="round"/>
+<line x1="286.9" y1="226.7" x2="335.2" y2="213.8" stroke="#de8321" stroke-width="6" stroke-linecap="round"/><g id="seed">
+<path d="M196.8,188.4 C164.8,206.0 134.4,246.0 142.4,287.6 C148.8,318.0 177.6,335.6 196.8,338.8 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="2.4" transform="rotate(-5 200.0 338.8)"/>
+<path d="M203.2,188.4 C235.2,206.0 265.6,246.0 257.6,287.6 C251.2,318.0 222.4,335.6 203.2,338.8 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="2.4" transform="rotate(5 200.0 338.8)"/>
+<path d="M166.4,231.6 C160.0,254.0 161.6,286.0 176.0,310.0" fill="none" stroke="#de8321" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+<path d="M233.6,231.6 C240.0,254.0 238.4,286.0 224.0,310.0" fill="none" stroke="#de8321" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+<circle id="seed-hole" cx="200.0" cy="266.0" r="12.0" fill="#1b0b05" stroke="#de8321" stroke-width="3.2"/>
+</g>
+<g id="plume" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200.0,191.6 C190.4,166.0 225.6,151.6 219.2,126.0 C212.8,102.0 180.8,106.8 185.6,129.2 C188.8,143.6 208.0,142.0 206.4,129.2" stroke="#de8321" stroke-width="8.8"/>
+<path d="M200.0,191.6 C190.4,166.0 225.6,151.6 219.2,126.0 C212.8,102.0 180.8,106.8 185.6,129.2 C188.8,143.6 208.0,142.0 206.4,129.2" stroke="#f4c684" stroke-width="2.6" opacity=".85"/>
+<path d="M204.8,193.2 C225.6,175.6 252.8,167.6 257.6,142.0 C262.4,121.2 246.4,110.0 235.2,119.6" stroke="#de8321" stroke-width="6.4"/>
+<path d="M204.8,193.2 C225.6,175.6 252.8,167.6 257.6,142.0 C262.4,121.2 246.4,110.0 235.2,119.6" stroke="#f4c684" stroke-width="1.9" opacity=".85"/>
+<path d="M195.2,193.2 C174.4,178.8 155.2,167.6 153.6,145.2 C152.0,129.2 166.4,122.8 174.4,130.8" stroke="#de8321" stroke-width="6.4"/>
+<path d="M195.2,193.2 C174.4,178.8 155.2,167.6 153.6,145.2 C152.0,129.2 166.4,122.8 174.4,130.8" stroke="#f4c684" stroke-width="1.9" opacity=".85"/>
+</g>
+<circle id="aperture" cx="196.8" cy="126.0" r="5.6" fill="#1b0b05" stroke="#f4c684" stroke-width="2.4"/></g><circle cx="40" cy="6.5" r="1.8" fill="#1b0b05" stroke="#e2a640" stroke-width="0.5"/><text x="40" y="69" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="6.4" letter-spacing=".3" fill="#f1e2c4">CINDERPIP</text></g>
+<g id="dieline-layers"><g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="40" cy="40" r="40" fill="none" stroke="#e4002b" stroke-width="0.5"/><circle cx="40" cy="40" r="43" fill="none" stroke="#00aeef" stroke-width="0.25"/></g></g>
+</svg>

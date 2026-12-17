@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 540" width="628" height="540">
+<defs>
+<linearGradient id="ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b43f10"/><stop offset=".55" stop-color="#8a1c0c"/><stop offset="1" stop-color="#540903"/></linearGradient>
+<radialGradient id="glow" cx=".68" cy=".25" r=".55"><stop offset="0" stop-color="#4b4528"/><stop offset=".7" stop-color="#362310"/><stop offset="1" stop-color="#1b0b05"/></radialGradient>
+<linearGradient id="gilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#de8321"/><stop offset=".5" stop-color="#f7d58a"/><stop offset="1" stop-color="#e2a640"/></linearGradient>
+</defs>
+
+<rect width="628" height="540" fill="url(#glow)"/>
+<text x="-34" y="520" font-family="Caladea" font-weight="700" font-size="660" fill="#8a1c0c" opacity=".92">C</text>
+<path id="gold-arch" d="M30,214 C60,70 230,18 352,22 C470,26 580,70 612,128" fill="none" stroke="url(#gilt)" stroke-width="3.2"/>
+<circle id="arch-aperture" cx="352" cy="22" r="7" fill="#1b0b05" stroke="#e2a640" stroke-width="2.4"/>
+<line x1="375.5" y1="130.2" x2="339.8" y2="117.2" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="380.6" y1="119.6" x2="348.3" y2="99.6" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="387.8" y1="110.2" x2="360.2" y2="84.1" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="396.7" y1="102.5" x2="374.9" y2="71.4" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="407.0" y1="96.7" x2="392.0" y2="61.9" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="418.3" y1="93.2" x2="410.6" y2="56.0" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="430.0" y1="92.0" x2="430.0" y2="54.0" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="441.7" y1="93.2" x2="449.4" y2="56.0" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="453.0" y1="96.7" x2="468.0" y2="61.9" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="463.3" y1="102.5" x2="485.1" y2="71.4" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="472.2" y1="110.2" x2="499.8" y2="84.1" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="479.4" y1="119.6" x2="511.7" y2="99.6" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<line x1="484.5" y1="130.2" x2="520.2" y2="117.2" stroke="#de8321" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0,0)"><g id="seed">
+<path d="M428.2,109.7 C409.8,119.8 392.3,142.8 396.9,166.7 C400.6,184.2 417.1,194.3 428.2,196.2 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="1.4" transform="rotate(-5 430.0 196.2)"/>
+<path d="M431.8,109.7 C450.2,119.8 467.7,142.8 463.1,166.7 C459.4,184.2 442.9,194.3 431.8,196.2 Z" fill="url(#ember)" stroke="#e2a640" stroke-width="1.4" transform="rotate(5 430.0 196.2)"/>
+<path d="M410.7,134.5 C407.0,147.4 407.9,165.8 416.2,179.6" fill="none" stroke="#de8321" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+<path d="M449.3,134.5 C453.0,147.4 452.1,165.8 443.8,179.6" fill="none" stroke="#de8321" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+<circle id="seed-hole" cx="430.0" cy="154.3" r="6.9" fill="#1b0b05" stroke="#de8321" stroke-width="1.8"/>
+</g>
+<g id="plume" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M430.0,111.5 C424.5,96.8 444.7,88.5 441.0,73.8 C437.4,60.0 419.0,62.8 421.7,75.6 C423.6,83.9 434.6,83.0 433.7,75.6" stroke="#de8321" stroke-width="5.1"/>
+<path d="M430.0,111.5 C424.5,96.8 444.7,88.5 441.0,73.8 C437.4,60.0 419.0,62.8 421.7,75.6 C423.6,83.9 434.6,83.0 433.7,75.6" stroke="#f4c684" stroke-width="1.5" opacity=".85"/>
+<path d="M432.8,112.4 C444.7,102.3 460.4,97.7 463.1,83.0 C465.9,71.0 456.7,64.6 450.2,70.1" stroke="#de8321" stroke-width="3.7"/>
+<path d="M432.8,112.4 C444.7,102.3 460.4,97.7 463.1,83.0 C465.9,71.0 456.7,64.6 450.2,70.1" stroke="#f4c684" stroke-width="1.1" opacity=".85"/>
+<path d="M427.2,112.4 C415.3,104.2 404.2,97.7 403.3,84.8 C402.4,75.6 410.7,72.0 415.3,76.6" stroke="#de8321" stroke-width="3.7"/>
+<path d="M427.2,112.4 C415.3,104.2 404.2,97.7 403.3,84.8 C402.4,75.6 410.7,72.0 415.3,76.6" stroke="#f4c684" stroke-width="1.1" opacity=".85"/>
+</g>
+<circle id="aperture" cx="428.2" cy="73.8" r="3.2" fill="#1b0b05" stroke="#f4c684" stroke-width="1.4"/></g>
+<rect x="262" y="198" width="356" height="5" fill="#8a1c0c"/>
+<text x="440" y="285" text-anchor="middle" font-family="Caladea" font-weight="700" font-size="66" letter-spacing="1.5" fill="#f1e2c4">CINDERPIP</text>
+<rect x="282" y="304" width="316" height="3" fill="#e2a640"/>
+<text x="440" y="346" text-anchor="middle" font-family="Inter Display" font-weight="500" font-size="27" letter-spacing="6" fill="#f4c684">HOUSE SPICE</text>
+<rect x="262" y="372" width="356" height="5" fill="#8a1c0c"/>
+<path id="sweep" d="M0,470 C150,420 330,500 470,452 C540,428 600,410 628,412 L628,436 C590,440 540,456 470,478 C330,524 150,452 0,500 Z" fill="#8a1c0c"/>
+<path d="M0,500 C150,452 330,524 470,478 C540,456 590,440 628,436" fill="none" stroke="#e2a640" stroke-width="1.6" opacity=".8"/>
+</svg>

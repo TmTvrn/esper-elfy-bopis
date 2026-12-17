@@ -1,0 +1,34 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/face_proof.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/proof-cover.jpg",
+ "kind": "proof",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face.png"
+ ],
+ "shelf_h": 96,
+ "face": "face-cover.png"
+}

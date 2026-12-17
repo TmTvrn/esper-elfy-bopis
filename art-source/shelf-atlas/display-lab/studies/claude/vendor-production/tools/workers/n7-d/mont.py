@@ -1,6 +1,7 @@
 import sys
 from PIL import Image
-F='/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/'
+import os
+F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','derivatives','faces')+'/'
 out=sys.argv[1]; jobs=sys.argv[2:]
 ims=[Image.open(F+j.replace('/','__')+'/proof.jpg') for j in jobs]
 ims=[i.crop((0,0,1730,i.height)).resize((1300,int(i.height*1300/1730))) for i in ims]

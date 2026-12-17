@@ -1,39 +1,37 @@
 {
+ "job_id": "studies/static-bloom-ear-cuffs",
+ "name": "type",
  "font": "Inter Display",
  "weight": 900,
  "italic": true,
- "case": "as-is",
- "round": 8,
  "lines": [
   {
-   "text": "Static",
+   "text": "STATIC",
    "size": 140,
-   "case": "upper",
-   "fill": "#cfd3d8",
+   "fill": "#d7dbe1",
    "outline": {
-    "color": "#ff5a5a",
+    "color": "#ff3b5c",
     "width": 5
-   }
+   },
+   "tracking": 0.02
   },
   {
    "text": "Bloom",
-   "size": 140,
-   "fill": "#d8f52a",
+   "size": 150,
+   "fill": "#d6f52a",
    "outline": {
-    "color": "#2a1a4a",
-    "width": 6
+    "color": "#1c1840",
+    "width": 7
    }
   }
  ],
- "corrections": "Brushed-silver STATIC and molten chartreuse Bloom set as solid fills.",
- "name": "type",
+ "corrections": "Comet edition: silver STATIC with a red edge and chartreuse Bloom with round open Os; no flower glyphs.",
  "source": {
-  "proposed_use": "Pack lettering for Light-up ear cuffs (studies/static-bloom-ear-cuffs)",
+  "proposed_use": "Pack lettering for Light-up ear cuffs (studies/static-bloom-ear-cuffs), Comet edition",
   "board": "charms",
   "files": [
-   "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
-   "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.txt"
-  ],
-  "notes": null
+   "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+   "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt"
+  ]
  }
 }

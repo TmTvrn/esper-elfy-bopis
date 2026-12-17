@@ -5,4 +5,6 @@
 - Form: label
 - Front: `../../../faces/studies__red-mill-counter-tin/face.png`
 - Lettering: `../../../faces/studies__red-mill-counter-tin/type-outlined.svg`
-- Back copy (14 words): House spice from the burger counter. Twist the knob and shake over the tray.
+- Back copy (15 words): Cinderpip house spice from the burger counter. Twist the knob and shake over the tray.
+- Lid: round, 80 mm across (provisional), `lid.svg` / `lid.png` / `lid-atlas.png`
+- Name: Cinderpip (Astra, issue #1, 23:02). The earlier source-name edition is archived in `../_archive/studies__red-mill-counter-tin__source-name/`.

@@ -1,0 +1,60 @@
+{
+ "template": "lid",
+ "params": {
+  "D": 80.0
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  110.0,
+  110.0
+ ],
+ "bleed": 3,
+ "safe": 4,
+ "panels": [
+  {
+   "name": "top",
+   "label": "LID",
+   "face": "top",
+   "rot": 0,
+   "rect": [
+    0.0,
+    0.0,
+    80.0,
+    80.0
+   ],
+   "bleed_rect": [
+    -3,
+    -3,
+    86.0,
+    86.0
+   ],
+   "safe_rect": [
+    4.0,
+    4.0,
+    72.0,
+    72.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [],
+ "hang": [],
+ "guides": [
+  {
+   "name": "lid_circle",
+   "bbox": [
+    0,
+    0,
+    80.0,
+    80.0
+   ]
+  }
+ ],
+ "notes": [
+  "Round lid insert, 80 mm across (provisional). The square panel holds the circle; corners are trimmed by the round cut."
+ ],
+ "tool": "tools/workers/n7-d/cinderpip.py (lid)"
+}

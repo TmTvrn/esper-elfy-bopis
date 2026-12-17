@@ -1,0 +1,125 @@
+{
+  "name": "face-2",
+  "title": "Static Bloom · Comet",
+  "kind": "sign",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face-2.png",
+    "commit": null,
+    "sha256": "91b09ce7e35fc64636d4f79405c914b80a88b4efc2dfc89dc4ee5e0575d84579",
+    "bytes": 1335680,
+    "width": 1103,
+    "height": 748,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py",
+    "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py"
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 238958,
+      "sha256": "d25cc9d4cb15bcc9678d40783609c889ec499e47c6812e5e7244c6845947ad85",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        165,
+        1024,
+        694
+      ],
+      "uv": [
+        0.0,
+        0.161133,
+        1.0,
+        0.838867
+      ],
+      "aspect_h_over_w": 0.677734
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1238150,
+      "sha256": "804ead7eb5e577b6fbedc07be901490e221d2d2f7077b803cfa95d58e56d8a85",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        165,
+        1024,
+        694
+      ],
+      "uv": [
+        0.0,
+        0.161133,
+        1.0,
+        0.838867
+      ],
+      "aspect_h_over_w": 0.677734
+    },
+    {
+      "file": "face-2.pm.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 191816,
+      "sha256": "0572813ac338e6d9bbcb4d02e6e1dea86dac288e5b119e4858b8bb71f5c2d62a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "alpha": "premultiplied",
+      "content_px": [
+        0,
+        165,
+        1024,
+        694
+      ],
+      "uv": [
+        0.0,
+        0.161133,
+        1.0,
+        0.838867
+      ],
+      "aspect_h_over_w": 0.677734
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 73000,
+      "sha256": "e38901ba28a99f364fe688452321e75afbbb34a10842256b9979e76f39ff6fa7",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        82,
+        512,
+        347
+      ],
+      "uv": [
+        0.0,
+        0.162109,
+        1.0,
+        0.839844
+      ],
+      "aspect_h_over_w": 0.677734
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1103,
+    748
+  ],
+  "job_id": "studies/static-bloom-ear-cuffs",
+  "wired": false,
+  "edition": "Comet",
+  "master": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "branch": "codex/vendor-production",
+    "commit": "de2c979f",
+    "sha256": "dacc55e9b8e7e21b4c774a385a5f3252f8c9c942558baedc0f459b587c432cd9",
+    "prompt": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt"
+  }
+}

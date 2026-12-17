@@ -8,16 +8,12 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-dressed.svg",
-   "sha256": "29d213a8191aab742480fbb73de0252ae615a8811afed6f0030da85d8036b6a4"
+   "sha256": "2cebaa25e902a4562bb9004ba64a6cba1a50ef4fc9892fcb4df3197f2907c43f"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
-  },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-name-outlined.svg",
-   "sha256": "d6dc42e45f95e930abef10295f111e192bd6336df0cba0cf246091c5945a7e08"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-side-outlined.svg",
@@ -32,7 +28,7 @@
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/tallowgob/blister-atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "389f919b3fc308d84a818d8cc958017f66ef72a61ed7d0c25f948c65ddad74f8",
+  "sha256": "59b013f1ba4139a18cd57324bc937f0c0c5daec8cda616e63087c73592155fb8",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5311,

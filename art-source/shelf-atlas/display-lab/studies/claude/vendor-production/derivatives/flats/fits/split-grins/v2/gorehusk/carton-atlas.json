@@ -8,16 +8,12 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-dressed.svg",
-   "sha256": "0069efd1a20246edd63df18dcac66c46a225df072d1e9c6da8fe0237f82907b9"
+   "sha256": "3b8aa0defb04b69e8d37bf5db8783094644c2819a292f6267a6677033dc671ea"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
-  },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/gorehusk/gorehusk-name-outlined.svg",
-   "sha256": "42437c6cb92ea53183cc83bf076cfc83de4db072d70e0e5dd7923fc900e93dfd"
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/gorehusk/gorehusk-side-outlined.svg",
@@ -32,7 +28,7 @@
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/gorehusk/carton-atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "339a437c4103b24b3c255d6bcddf19952491d8fadd27da5f771f714f46ebebd2",
+  "sha256": "046234606d6a172dfeab36fa0d3f65c0bc21d0e2466c43e4dc560ccb56047552",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.0997,

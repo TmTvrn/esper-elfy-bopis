@@ -3,8 +3,8 @@ import hashlib, json, os, subprocess, math, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 
-SRC = os.environ.get('VP_MASTERS', '/home/user/esper-elfy-bopis')  # checkout holding the masters (codex/vendor-production @ 3fc7db0)
 REPO = os.environ.get('VP_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 9))
+SRC = os.environ.get('VP_MASTERS', REPO)  # checkout holding the masters (codex/vendor-production @ 3fc7db0)
 VP = REPO + '/art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP + '/derivatives/faces'
 TOOLS = VP + '/tools'

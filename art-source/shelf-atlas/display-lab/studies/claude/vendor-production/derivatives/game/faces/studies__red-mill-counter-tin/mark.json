@@ -5,17 +5,17 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
-    "commit": null,
-    "sha256": "0246bb3e16a9d86bc30bb39b9cdb7da308012a495c1025f8883bbf141f63a3df",
-    "bytes": 142591,
-    "width": 290,
-    "height": 205,
+    "commit": "1b84255ed33ad364968347d2e0691ebc78340bf2",
+    "sha256": "22b5df69cf0aaf0516556a67d2fde6cce16c9636650aa63202f54659040fb5d9",
+    "bytes": 99649,
+    "width": 818,
+    "height": 722,
     "mode": "RGBA"
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
-    "made": "2026-12-17T22:57:07Z",
+    "repo_head": "7cfa94b53abf00a4d8402f47c5b2729f8c40d4b1",
+    "made": "2026-12-17T23:55:03Z",
     "params": {
       "kind": "logo",
       "sizes": [
@@ -45,71 +45,71 @@
       "file": "mark.webp",
       "width": 1024,
       "height": 1024,
-      "bytes": 132172,
-      "sha256": "c33a1221340967613f68e59b1c2329b5f24761423f7a148d459be6162e7c07e6",
+      "bytes": 219462,
+      "sha256": "b12c976022ea69669e6131e59bfe9294e3b0703551d06e6b89e7732f34140e64",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         0,
-        150,
+        60,
         1024,
-        724
+        904
       ],
       "uv": [
         0.0,
-        0.146484,
+        0.058594,
         1.0,
-        0.853516
+        0.941406
       ],
-      "aspect_h_over_w": 0.707031
+      "aspect_h_over_w": 0.882812
     },
     {
       "file": "mark.png",
       "width": 1024,
       "height": 1024,
-      "bytes": 1069539,
-      "sha256": "9fb117fbaf9bc43c52f067b1ba0bccd10f2c70d5ddacf891b92eb99edf84c144",
+      "bytes": 568370,
+      "sha256": "6b95e1ebcbecbbef72734f065f1774ab93283e06d2f9fde90a9cae39ca59081f",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
         0,
-        150,
+        60,
         1024,
-        724
+        904
       ],
       "uv": [
         0.0,
-        0.146484,
+        0.058594,
         1.0,
-        0.853516
+        0.941406
       ],
-      "aspect_h_over_w": 0.707031
+      "aspect_h_over_w": 0.882812
     },
     {
       "file": "mark-512.webp",
       "width": 512,
       "height": 512,
-      "bytes": 62832,
-      "sha256": "c488cc95b3e414270959dc0d46330bc910365acf59c728355fc6d90bb71c64d2",
+      "bytes": 87030,
+      "sha256": "c220a93c54e62c176aab37bda6a22e01798988b2ab6460b77ea9c2b664f7da5b",
       "gpu_bytes_rgba8_mips": 1398100,
       "content_px": [
         0,
-        75,
+        30,
         512,
-        362
+        452
       ],
       "uv": [
         0.0,
-        0.146484,
+        0.058594,
         1.0,
-        0.853516
+        0.941406
       ],
-      "aspect_h_over_w": 0.707031
+      "aspect_h_over_w": 0.882812
     }
   ],
   "trim_box_px": [
     0,
     0,
-    290,
-    205
+    818,
+    722
   ],
   "wired": false,
   "worker": "N7-D"

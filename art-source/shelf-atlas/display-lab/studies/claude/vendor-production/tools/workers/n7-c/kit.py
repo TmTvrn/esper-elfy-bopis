@@ -5,7 +5,7 @@ Paths resolve from the environment (no scratch paths are written into outputs):
   VP_MASTERS  checkout of codex/vendor-production @ 3fc7db0 holding the masters (default: repo root)
   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
   VP_SCRATCH  intermediates (default: <vendor-production>/_scratch, untracked)
-Usage: python jobs_n7c.py <job> [<job> ...]   (kit.py is the library; job configs and the entry point are in jobs_n7c.py)
+Usage: python kit.py <job> [<job> ...]   (job configs live in jobs_n7c.py beside this file)
 """
 import os, re, io, json, glob, math, hashlib, subprocess, shutil, sys
 import numpy as np, cv2
@@ -338,6 +338,7 @@ def flat(job, F):
                       'note': 'art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py'}]
     aj['tool'] = {'script': 'tools/flat_to_texture.py', 'argv': [rel(djp), '--art', rel(job.flat + 'flat.svg'), '--px-per-mm', '3', '-o', rel(job.flat + 'atlas.png'),
                   '--max', str(F.get('atlas_max', 2048))], 'note': 'run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer'}
+    if F.get('usage'): aj['usage'] = F['usage']
     json.dump(aj, open(job.flat + 'atlas.json', 'w'), indent=1)
     srcs = sorted({it[1] for v in F['panels'].values() for it in v if it[0] == 'image'} | ({F['front']} if t == 'label' else set()) | {F.get('mark', 'mark.png')})
     rec = dict(job.base(), kind='carrier flat', template=t, form=F['form'], dims_game_mm=d, scale=f'{SCALE} game mm per real mm (provisional)',
@@ -346,6 +347,7 @@ def flat(job, F):
                type_svg={'path': rel(typ), 'sha256': sha(typ), 'embedded': 'inline live SVG, ids prefixed per instance'},
                outputs={'flat.svg': 'layered; face PNGs linked by relative path', 'flat.png': '3 px/mm', 'atlas.png': list(Image.open(job.flat + 'atlas.png').size),
                         'dieline.json': 'panel rects in mm'}, flags=(['lowres:' + '+'.join(sorted(set(lowres)))] if lowres else []) + F.get('flags', []))
+    if F.get('usage'): rec['usage'] = F['usage']
     json.dump(rec, open(job.flat + 'flat.json', 'w'), indent=1, ensure_ascii=False)
     L = [f'# {job.cfg.get("brand")} · {F["form"]}', '', f'**Provisional size, game mm.** Real sizes are an estimate from the master and are scaled ×{SCALE} '
          '(the counter-stock scale assumed in `derivatives/flats/snacks`). Astra owns the final numbers.', '',
@@ -354,7 +356,7 @@ def flat(job, F):
         L.append(f'| {k} | {v} | {round(v * SCALE, 1)} |')
     L += ['', f'Template `{t}` with {", ".join(f"{k}={v}" for k, v in d.items())}. Panels: ' +
           ', '.join(f'{p["name"]} {p["rect"][2]}×{p["rect"][3]}' for p in dj['panels']) + '.', '',
-          f'Back copy ({len(F["copy"].split())} words): “{F["copy"]}”', '', F.get('note', '')]
+          f'Back copy ({len(F["copy"].split())} words): “{F["copy"]}”', '', F.get('note', '')] + ([f'', f'**Usage:** {F["usage"]}.'] if F.get('usage') else [])
     open(job.flat + 'dimensions.md', 'w').write('\n'.join(L).strip() + '\n')
     return rec
 

@@ -34,11 +34,14 @@ def ghost_cream(job):
     K.flat(job, dict(template='label', form='cup wrap (paper sleeve printed on a tapered cup)',
         dims={'circ': 620, 'h': 250}, real={'rim diameter': 90, 'base diameter': 68, 'printed wall height': 100, 'mean circumference': 248},
         front='face.png', front_mm=241, flood='#f5f2f4', ink='#1a181e',
+        usage='game art only (rectangular wrap on tapered mesh); a physical sheet needs an arc sector',
         copy='Swirled fresh at the Melt House counter. The cup prints the ghost; the soft serve finishes its head.',
         panels={'left': [('mark', lambda uw, uh, s: (s, uh * 0.25, uw * 0.55, uh * 0.5))],
                 'right': [('copy', lambda uw, uh, s: uh * 0.32, 9.5, (0.36, 0.96)), ('study', (0.36, 0.96))]},
-        note='The cup tapers (rim 90, base 68 real), so the true print flat is an arc sector. This rectangular wrap at the mean '
-             'circumference is the provisional runtime layout; the ghost arc spans 140 degrees across FRONT and part of each side.'))
+        note='The cup tapers (rim 90, base 68 real), so the true print flat is an arc sector. Astra (issue #1, 23:21): use this rectangle on the '
+             'live tapered mesh, mapping the same angle around each radius, so u is angle (0..360 degrees, seam at the back between BACK halves) '
+             'and v runs rim to base. The ghost arc spans 140 degrees centred on FRONT at its measured aspect, so the face stays round near the '
+             'centre. Game art only; a physical sheet would need the sector.'))
     finish(job, 'cup wrap', 'Cup wall unwrapped (140°). Mark = ghost + wordmark ink. Embossed napkin ghost not extracted (blind emboss, no ink). Flat = label wrap at mean circumference.')
 
 # ------------------------------------------------------------------ Petalwhip (jar + lid)

@@ -1,39 +1,20 @@
 {
   "name": "face",
-  "title": "STATIC Bloom",
+  "title": "Static Bloom · Comet",
   "kind": "face",
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
     "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-    "sha256": "10754bba9c62736b0108f8d94ddc29fd0a6b738afa75e5c01e8fba6d0fbabf17",
-    "bytes": 2880603,
-    "width": 1122,
-    "height": 1402,
+    "sha256": "fe99d0c29e616945534fe184e87a1b97552c66b4813f60e9a848dad22e36022a",
+    "bytes": 966519,
+    "width": 1096,
+    "height": 617,
     "mode": "RGBA"
   },
   "tool": {
-    "script": "tools/game_derivative.py",
-    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
-    "made": "2026-12-17T20:01:25Z",
-    "params": {
-      "kind": "face",
-      "sizes": [
-        1024,
-        512
-      ],
-      "webp_quality": 92,
-      "webp_method": 4,
-      "key": "none",
-      "alpha_floor": 4,
-      "premultiply": true,
-      "steps": [
-        "srgb",
-        "lanczos-fit",
-        "pot-canvas",
-        "edge-extend"
-      ]
-    }
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py",
+    "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py"
   },
   "colour_space": "sRGB",
   "alpha": "none",
@@ -43,80 +24,74 @@
       "file": "face.webp",
       "width": 1024,
       "height": 1024,
-      "bytes": 266432,
-      "sha256": "e88856b80a90501c07082d48e60ce57c4ea77f7f4e2e6f1ccb9fa50577086181",
+      "bytes": 138358,
+      "sha256": "d84bc6ce1273a28f4878d5017cdd3db775bbeede042fcdd4941eddce43b2f40a",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
-        102,
         0,
-        819,
-        1024
+        224,
+        1024,
+        576
       ],
       "uv": [
-        0.099609,
         0.0,
-        0.899414,
-        1.0
+        0.21875,
+        1.0,
+        0.78125
       ],
-      "aspect_h_over_w": 1.250305
+      "aspect_h_over_w": 0.5625
     },
     {
       "file": "face.png",
       "width": 1024,
       "height": 1024,
-      "bytes": 1498367,
-      "sha256": "62a3459b96a2068612dc579ce0aeae730d0e40f3cf9f51ce94b8fb3184d2df0f",
+      "bytes": 760340,
+      "sha256": "4f02c314c4540ea3340de1a383b9c0101b05863b4125dad00d73679bf43572ba",
       "gpu_bytes_rgba8_mips": 5592404,
       "content_px": [
-        102,
         0,
-        819,
-        1024
+        224,
+        1024,
+        576
       ],
       "uv": [
-        0.099609,
         0.0,
-        0.899414,
-        1.0
+        0.21875,
+        1.0,
+        0.78125
       ],
-      "aspect_h_over_w": 1.250305
+      "aspect_h_over_w": 0.5625
     },
     {
       "file": "face-512.webp",
       "width": 512,
       "height": 512,
-      "bytes": 84432,
-      "sha256": "399a84044b0dd75f5d29905ceee823e9e5eb46debcc566d3a4dcf6853f340e27",
+      "bytes": 48662,
+      "sha256": "3a34c0bacf409aed7f3173e58417fece8b5ab15c6a8e38c658241462f157a7be",
       "gpu_bytes_rgba8_mips": 1398100,
       "content_px": [
-        51,
         0,
-        410,
-        512
+        112,
+        512,
+        288
       ],
       "uv": [
-        0.099609,
         0.0,
-        0.900391,
-        1.0
+        0.21875,
+        1.0,
+        0.78125
       ],
-      "aspect_h_over_w": 1.24878
+      "aspect_h_over_w": 0.5625
     }
   ],
   "job_id": "studies/static-bloom-ear-cuffs",
-  "family": "plush",
   "wired": false,
-  "upstream": {
-    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
-    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.json",
-    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
-    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-    "master_sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
-    "master_px": null,
-    "quad": null
-  },
-  "placement": {
-    "board": "charms",
-    "note": null
+  "edition": "Comet",
+  "master": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "branch": "codex/vendor-production",
+    "commit": "de2c979f",
+    "sha256": "dacc55e9b8e7e21b4c774a385a5f3252f8c9c942558baedc0f459b587c432cd9",
+    "prompt": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt"
   }
 }

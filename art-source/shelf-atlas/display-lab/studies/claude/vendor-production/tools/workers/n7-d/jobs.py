@@ -32,7 +32,7 @@ def run_job(j):
     c=J[j]; em=os.path.join(FACES,c['ext_mark']) if c.get('ext_mark') else None
     do_job(j,c['ops'],c.get('type'),ext_mark=em)
     f=c.get('flat')
-    if f: FB.build(j,f['template'],f['args'],span_deg=f.get('span_deg'),copy=f['copy'],size_line=f['size_line'],ink=f.get('ink','#1d1d1d'),face=f.get('face','face.png'),paper=f.get('paper'))
+    if f: FB.build(j,f['template'],f['args'],span_deg=f.get('span_deg'),copy=f['copy'],size_line=f['size_line'],ink=f.get('ink','#1d1d1d'),face=f.get('face','face.png'),paper=f.get('paper'),extras=f.get('extras'))
     FB.game(j,[n for n in ('face','face-2','face-3','face-4','mark') if os.path.exists(os.path.join(outdir(j),n+'.png'))])
 
 J['retail/fireroot-kiosk']=dict(
@@ -99,7 +99,8 @@ J['retail/solbird-grove']=dict(
       dict(out='face-2',kind='quad',q=[[399,990],[549,962],[562,1012],[411,1042]],label='SOLWEFT hang tag')],
  type=T('solweft',[dict(text='Solweft',size=96,weight=400,tracking=0.3,case='upper',fill='#f0e2c8',**SERIF),dict(text='Throw',size=32,weight=400,tracking=0.4,case='upper',fill='#e4b98c',**SERIF)],
    badge=dict(shape='rect',fill='#8a3a22',stroke='#f0e2c8',stroke_width=2,rx=4),notes='Wide-spaced serif capitals as on the tag.'),
- flat=dict(template='tag',args=['--w',60,'--h',30],face='face-2.png',copy='Fired clay knit with six cream cords. Fold over a rail, or spread wide.',size_line='Provisional size: tag 60 x 30 mm (game mm)',ink='#f0e2c8',paper='#8a3a22'),
+ flat=dict(template='tag',args=['--w',60,'--h',30],face='face-2.png',copy='Fired clay knit with six cream cords. Fold over a rail, or spread wide.',size_line='Provisional size: tag 60 x 30 mm (game mm)',ink='#f0e2c8',paper='#8a3a22',
+   extras=[dict(id='trim',panel='front',rect=[3,26,54,3.2],href='art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/trim-strip.svg',note='production trim: six cream cords grouped 1+2+3 (Astra, issue #1 23:49); drawn by tools/workers/solweft/trim.py')]),
  form='hang tag (throw face + tag); mark reused from derivatives/faces/retail__solweft/textile-emblem.png',
  ext_mark='retail__solweft/textile-emblem.png', flags='master throw shows seven tassels; Astra asks for six cords on future versions')
 

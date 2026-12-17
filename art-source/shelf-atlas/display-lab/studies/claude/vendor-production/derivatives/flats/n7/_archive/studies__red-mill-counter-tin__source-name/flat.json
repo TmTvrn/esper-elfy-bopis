@@ -1,0 +1,50 @@
+{
+  "job_id": "studies/red-mill-counter-tin",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "label",
+  "template": "label --w 251 --h 70 --dia 80",
+  "provisional_size": "Provisional size: tin 80 mm across, wrap 70 mm tall (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__red-mill-counter-tin__source-name/face.png",
+      "sha256": "3ef07ea929aa91ca06184937842fe201a0d6ab00713a5aca3f470b51619bfa85",
+      "px": [
+        628,
+        540
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__red-mill-counter-tin__source-name/type-outlined.svg",
+  "colours": {
+    "paper": "#2b2a1e",
+    "ink": "#f1e2c4"
+  },
+  "copy": {
+    "blurb": "House spice from the burger counter. Twist the knob and shake over the tray.",
+    "words": 14,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "front art spans 116 deg of the wrap (80.9 mm) centred on FRONT"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

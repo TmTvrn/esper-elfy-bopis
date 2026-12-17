@@ -1,57 +1,44 @@
 {
- "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/type-outlined.svg",
- "output_size": [
-  638.03,
-  407.71
- ],
- "output_units": "SVG px",
- "status": "ready",
- "tool": "tools/lettering.py",
- "params": {
-  "command": "build",
-  "set": {}
- },
- "fonts": [
-  {
-   "family": "Inter Display",
-   "weight": 900,
-   "italic": true,
-   "file": "InterDisplay-BlackItalic.otf",
-   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
-  }
- ],
- "text": [
-  "STATIC",
-  "Bloom"
- ],
- "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/type.spec.json",
- "spec_sha256": "bb91f3b3fb2d938016c395134e13371b8112accd269d659e5d8393f57c3f7489",
- "sources": [
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
-   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-   "sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
-   "pixels": [
-    1122,
-    1402
-   ]
+  "job_id": "studies/static-bloom-ear-cuffs",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/type-outlined.svg",
+  "master": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "branch": "codex/vendor-production",
+    "commit": "de2c979f",
+    "ref": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "sha256": "dacc55e9b8e7e21b4c774a385a5f3252f8c9c942558baedc0f459b587c432cd9",
+    "size": [
+      1122,
+      1402
+    ],
+    "prompt": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt",
+    "record": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.json"
   },
-  {
-   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.txt",
-   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-   "sha256": "c03d24f6536fccbd9ad595eb284b4bfba944a931989bac986a171826e899952e"
-  }
- ],
- "proposed_use": "Pack lettering for Light-up ear cuffs (studies/static-bloom-ear-cuffs)",
- "board": "charms",
- "prompt": null,
- "notes": null,
- "job_id": "studies/static-bloom-ear-cuffs",
- "kind": "type",
- "placement": {
-  "board": "charms",
-  "note": null
- },
- "worker": "W9",
- "corrections": "Brushed-silver STATIC and molten chartreuse Bloom set as solid fills."
+  "edition": "Comet (approved; replaces the four-petal edition, archived at art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__static-bloom-ear-cuffs__four-petal/)",
+  "status": "ready",
+  "worker": "static-bloom-comet",
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py",
+    "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py"
+  },
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/type.spec.json",
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "STATIC",
+    "Bloom"
+  ],
+  "output_size": [
+    645.03,
+    421.99
+  ],
+  "output_units": "SVG px"
 }

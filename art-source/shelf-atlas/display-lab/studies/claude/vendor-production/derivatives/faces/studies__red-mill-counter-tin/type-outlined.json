@@ -1,12 +1,12 @@
 {
   "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/type-outlined.svg",
   "output_size": [
-    670.9,
-    183.36
+    648.62,
+    196.76
   ],
   "output_units": "SVG px",
   "status": "ready",
-  "tool": "tools/lettering.py",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/cinderpip.py",
   "params": {
     "command": "build",
     "set": {}
@@ -28,58 +28,54 @@
     }
   ],
   "text": [
-    "HOUSE SPICE",
-    "SEASONING TIN"
+    "CINDERPIP",
+    "HOUSE SPICE"
   ],
   "spec": {
-    "name": "house-seasoning",
-    "lines": [
-      {
-        "text": "House Spice",
-        "size": 100,
-        "weight": 700,
-        "tracking": 0.02,
-        "case": "upper",
-        "fill": "#f1e2c4",
-        "font": "Caladea",
-        "fallback": [
-          "Liberation Serif"
-        ]
-      },
-      {
-        "text": "Seasoning tin",
-        "font": "Inter Display",
-        "weight": 500,
-        "size": 34,
-        "tracking": 0.3,
-        "case": "upper",
-        "fill": "#e0b25a"
-      }
-    ],
-    "padding": 28,
+    "name": "cinderpip",
     "source": {
-      "notes": "Working name only (House seasoning tin). The master prints a brand name that may collide with a real food brand; it is not re-set here. Awaiting a vendor name from Astra.",
+      "board": "food",
       "job": "studies/red-mill-counter-tin",
-      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
-      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-      "board": "food"
+      "proposed_use": "Cinderpip",
+      "notes": "Astra, issue #1 23:02: CINDERPIP over HOUSE SPICE. Ivory serif capitals over spaced small capitals, as laid out on the tin."
     },
     "badge": {
       "shape": "rect",
-      "fill": "#2a2a1f",
-      "stroke": "#a5331f",
-      "stroke_width": 3,
-      "rx": 6
-    }
+      "fill": "#1b0b05",
+      "stroke": "#8a1c0c",
+      "stroke_width": 4,
+      "rx": 8
+    },
+    "padding": 30,
+    "lines": [
+      {
+        "text": "Cinderpip",
+        "font": "Caladea",
+        "weight": 700,
+        "size": 110,
+        "tracking": 0.03,
+        "case": "upper",
+        "fill": "#f1e2c4"
+      },
+      {
+        "text": "House spice",
+        "font": "Inter Display",
+        "weight": 500,
+        "size": 36,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#f4c684",
+        "gap": 12
+      }
+    ]
   },
-  "spec_sha256": "632d66341715311c1fe77654bde7e13aa20d00d285d539e5b21c30a44f1e84c6",
+  "spec_sha256": "9d873f21f5e60f89ad6da15b9990ccae9033c21d8c68f621d5b825eb9db28f8d",
   "sources": [],
-  "proposed_use": null,
+  "proposed_use": "Cinderpip",
   "board": "food",
   "prompt": null,
-  "notes": "Working name only (House seasoning tin). The master prints a brand name that may collide with a real food brand; it is not re-set here. Awaiting a vendor name from Astra.",
+  "notes": "Astra, issue #1 23:02: CINDERPIP over HOUSE SPICE. Ivory serif capitals over spaced small capitals, as laid out on the tin.",
   "job_id": "studies/red-mill-counter-tin",
-  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
-  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
   "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a"
 }
