@@ -35,7 +35,8 @@ function mixers({box,disk,bead,ball,figure}){
   disk(.754,4.146,-.347,.089,.731,.089,mint,half)
   disk(.754,4.058,.013,.101,.225,.101,jade)
   disk(.754,3.955,.013,.162,.085,.162,plum)
-  for(let i=0;i<3;i++)bead(.754,3.898-i*.126,.013,.072,.114-i*.018,.072,lime)
+  // Leave daylight between the last drop and Vesselwraith's stopper.
+  for(let i=0;i<3;i++)bead(.754,3.898-i*.098,.013,.072,.084-i*.018,.072,lime)
   box(.893,y-.06,-.374,1.696,.12,1.39,plum)
   box(.893,y-.015,-.374,1.7,.031,1.391,mint)
   disk(.316,y+.04,-.244,.478,.08,.416,jade)
@@ -46,7 +47,7 @@ function mixers({box,disk,bead,ball,figure}){
   disk(.754,y+.116,.016,.511,.232,.512,jade)
   disk(.754,y+.223,.016,.563,.082,.563,plum)
   disk(.754,y+.268,.016,.499,.045,.499,lime)
-  figure('flask_imp',.754,y+.289,.016,.442,.09)
+  figure('flask_imp',.754,y+.291,.016,.442,.09)
   for(let i=0;i<7;i++){
     const a=(i-3)*.469,x=.754+Math.sin(a)*.233,z=.016+Math.cos(a)*.233
     const drop=[.168,.312,.182,.436,.257,.191,.374][i]

@@ -136,7 +136,8 @@ export function elementEnd(kit){
     const h=i%2?.081:.049
     put('spire',-.505+.106*i,.795-h/2,.512,.089,h,.036,cyan,PI)
   }
-  figure('ice_maw',-.502,.808,.313,.545,.62)
+  // Clear the panel behind the icy mane on the small snow shelf.
+  figure('ice_maw',-.502,.808,.321,.545,.62)
 
   // Three flames rise through separate gaps behind the volcanic ledge.
   // Their bright centres put a clean edge around the dark rock figure.

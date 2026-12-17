@@ -82,7 +82,8 @@ function vault(api){
   for(const y of [1.818,3.441])put('rod',-4.376,y,.771,.361,.536,.361,gold)
   put('rod',cx,1.494,.972,2.146,.953,1.057,tomato)
   put('rod',cx,1.96,.972,2.253,.089,1.142,gold)
-  figure('chalkfiend',cx,2.007,1.063,2.404,.211)
+  // Keep the chalkboard's back clear of the dial and both feet on the oval.
+  figure('chalkfiend',cx,2.007,1.063,2.404,.08)
   tag('CHALKFIEND',cx,1.538,1.521,1.422,.268,tomato,cream)
   box(1.717,3.703,.334,5.768,1.283,.233,ivory)
   box(1.717,3.703,.478,5.641,1.149,.097,teal)

@@ -10,7 +10,7 @@ import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {approved,batch2,polished,batch3,batch5,gallery} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,batch5,gallery,vendorSculpts} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -22,6 +22,7 @@ const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
 const {finishSculpt}=await import('../floor/batch-five.js')
 const {finishGallery}=await import('../floor/gallery-finish.js')
+const {finishVendorSculpt}=await import('../floor/vendor-sculpt-finish.js')
 hook.deregister()
 
 const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['fifth group',batch5],['installed',approved]]
@@ -138,6 +139,9 @@ const fifthBounds={
   lather:[.707,1,.375],orbit_raver:[.972,1,.402],scoreblaze:[1,.907,.333],
   roe:[.888,1,.392],tundra_belle:[.997,1,.238]
 }
+const vendorBounds={
+  magma_boulder:[.951,1,.913],thermal_brute:[.788,.852,1],flask_imp:[.705,1,.607]
+}
 const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
@@ -155,7 +159,9 @@ for(const [i,[name,edition]] of editions.entries()){
       {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
-    const finish=edition[id]===batch5[id]?finishSculpt:edition[id]===gallery[id]?finishGallery:null
+    const finish=edition[id]===batch5[id]?finishSculpt:
+      edition[id]===gallery[id]?finishGallery:
+      edition[id]===vendorSculpts[id]?finishVendorSculpt:null
     if(edition===approved&&finish){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
       geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
@@ -163,6 +169,9 @@ for(const [i,[name,edition]] of editions.entries()){
       const vectors=a=>Array.from({length:a.count},(_,i)=>new T.Vector3().fromBufferAttribute(a,i).toArray())
       model.pos=vectors(geometry.attributes.position)
       model.normals=vectors(geometry.attributes.normal)
+      const uv=geometry.attributes.uv
+      model.uv=Array.from({length:uv.count},(_,i)=>[uv.getX(i),uv.getY(i)])
+      model.indices=Array.from(geometry.index.array)
     }
     register(id,geometry,model.doubleSided,[aim])
     studies.set(id,{model,geometry})
@@ -175,17 +184,20 @@ for(const [i,[name,edition]] of editions.entries()){
     // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
     // shards and an iris. Cap this specific study at its reviewed cost.
     const portrait=edition[id]===gallery[id]
+    const vendor=edition[id]===vendorSculpts[id]
     if(portrait&&id==='vitreel')assert.ok(stats.triangles<=3016)
+    // Rimefang restores the crown of snow and individual ice teeth.
+    else if(vendor&&id==='ice_maw')assert.ok(stats.triangles<=3242)
     else assert.ok(stats.triangles<oldTris)
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
     const fifth=edition[id]===batch5[id]
     const adjusted=edition===approved&&({crinkleton:[.838,1,.449],roe:[.888,1,.442]})[id]
-    const target=adjusted||(fifth?fifthBounds[id]:portrait&&portraitBounds[id])
-    if(edition===approved&&(fifth||id==='crinkleton'||id==='ranger_gecko')){
+    const target=adjusted||(vendor&&vendorBounds[id])||(fifth?fifthBounds[id]:portrait&&portraitBounds[id])
+    if(edition===approved&&(fifth||vendor||id==='crinkleton'||id==='ranger_gecko')){
       const {groups,crossings}=castContacts(model)
       assert.deepEqual(crossings,[])
-      assert.equal(groups.length,({orbit_raver:2,roe:8,tundra_belle:5})[id]??1)
+      assert.equal(groups.length,({orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6})[id]??1)
     }
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
     else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
@@ -213,12 +225,15 @@ for(const [i,[name,edition]] of editions.entries()){
     t.diagnostic('nearest fixture gaps in mm, within 100 mm — '+gaps.join(', '))
   })
 
-  test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
+  test(label+'all static study stops permit a direct pickup at walking and cart height',t=>{
     const roster=casting()
     for(const id of Object.keys(edition)){
       const {sites}=roster.find(r=>r.id===id)
-      assert.ok(sites.length,id)
-      for(const {key} of sites){
+      // Moving riders such as Snorkmaw's lift are scenery. Their copies
+      // at the static stop still need to be reachable from both heights.
+      const stops=sites.filter(site=>site.pickable)
+      assert.ok(stops.length,id)
+      for(const {key} of stops){
         const stop=tour.find(v=>v.key===key)
         const shots=[]
         for(const eye of [PLAYER.eyeHeight,cartEye]){

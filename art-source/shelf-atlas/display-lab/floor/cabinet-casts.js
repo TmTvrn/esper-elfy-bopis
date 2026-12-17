@@ -65,14 +65,21 @@ export const batch5={
   tundra_belle:'batch-5/tundra-belle/tundra_belle_b5.glb'
 }
 
-// Only these exact files have passed shelf, pickup and likeness review.
-// Preserve the raw Gallery and Batch 5 inputs for opt-in comparisons.
+// Only the reviewed vendor sculpts enter the store. Other exports in the
+// same folder can stay under review without being requested by the client.
+export const vendorSculpts=Object.fromEntries([
+  'chrome_splat','ice_maw','magma_boulder','thermal_brute',
+  'flask_imp','hazard_ogre','chalkfiend'
+].map(id=>[id,'vendor-art/sculpts/'+id+'/'+id+'.glb']))
+
+// Preserve the unmodified inputs for opt-in comparisons.
 const singles={
   moon_harlequin:polished.moon_harlequin,
   bin_brawler:polished.bin_brawler,
   sporelight_drifter:polished.sporelight_drifter,
   ...gallery,
-  ...batch5
+  ...batch5,
+  ...vendorSculpts
 }
 export const approved={...singles,...cabinetCasts.zero}
 
@@ -89,6 +96,7 @@ export function cabinetPair(cast,available,installed=[]){
   if(cast==='gallery')return {...cabinetPair(null,available,installed),...gallery}
   if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
   if(cast==='batch5')return {...cabinetPair(null,available,installed),...batch5}
+  if(cast==='vendor')return {...cabinetPair(null,available,installed),...vendorSculpts}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return null
