@@ -1,3 +1,9 @@
+import atomizers from './atomizers-feature.js'
+import pogoform from './pogoform-feature.js'
+import stillgrove from './stillgrove-feature.js'
+import seedgames from './seedgames-feature.js'
+import gardenbench from './gardenbench-feature.js'
+import powerbay from './powerbay-feature.js'
 import firstcrack from './firstcrack-feature.js'
 import scentbar from './scentbar-feature.js'
 import sproutlab from './sproutlab-feature.js'
@@ -32,7 +38,7 @@ import terrain from './terrain-feature.js'
 
 // Art, geometry and camera share a key. This file is also used in Node
 // to serve the list of prints and to reconstruct the walkable plan.
-export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,sproutlab,scentbar,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,foodline,orbitloom,terrain}
+export const features={chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,sproutlab,gardenbench,seedgames,stillgrove,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,pour,foodline,orbitloom,terrain}
 export const featureStops=Object.fromEntries(Object.entries(features)
   .filter(([,item])=>item.stop).map(([key,item])=>[key,item.stop]))
 export const featurePrints=Object.values(features).flatMap(item=>item.prints??[])

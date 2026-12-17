@@ -86,12 +86,27 @@ firstcrack	Oddle • The First Crack	The Attic	fuzzy-theory-plush-and-clip	Fuzzy
 firstcrack	Oddle • The First Crack	The Attic	baby-muscles-grip-rattle	Baby Muscles Grip Rattle	14	2	1	28	toys/baby-muscles-grip-rattle	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
 firstcrack	Oddle • The First Crack	The Attic	nibbin-letter-board	Nibbin Letter Board	30	2	1	60	toys/nibbin-letter-board	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
 firstcrack	Oddle • The First Crack	The Attic	oddbean-learning-goods-slider-panel	Oddbean Learning Goods	36	2	1	72	toys/oddbean-learning-goods-slider-panel	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
+pogoform	Pogoform • Sofa and fort	The Attic	pogoform-play-furniture	Pogoform Play Furniture	84	3	1	252	gear/pogoform-play-furniture	id		floor/pogoform-feature.js	floor/pogoform-live.js
 sproutlab	Little Wild • Sprout lab	The Attic	earth-love-rootlight	Rootlight	16	4	1	64	toys/earth-love-rootlight	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
 sproutlab	Little Wild • Sprout lab	The Attic	spartan-pod-guard	Pod Guard	18	4	1	72	toys/spartan-pod-guard	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
 sproutlab	Little Wild • Sprout lab	The Attic	relax-ripple	Stillgrove Ripple	21	4	1	84	toys/relax-ripple	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
+gardenbench	Stillgrove • Garden bench	The Attic	juanitos-furrow	Furrow	17	2	1	34	toys/juanitos-furrow	job		floor/gardenbench-feature.js	floor/gardenbench-live.js
+gardenbench	Stillgrove • Garden bench	The Attic	noahs-ark-terrace	Drifting Terrace	22	2	1	44	toys/noahs-ark-terrace	job		floor/gardenbench-feature.js	floor/gardenbench-live.js
+gardenbench	Stillgrove • Garden bench	The Attic	mudberry-garden-club-clay-letters	Clay Letter Bed	13	4	1	52	gear/mudberry-garden-club-clay-letters	job		floor/gardenbench-feature.js	floor/gardenbench-live.js
+gardenbench	Stillgrove • Garden bench	The Attic	neat-and-green-flock-roller	Flock Roller	11	9	1	99	gear/neat-and-green-flock-roller	job		floor/gardenbench-feature.js	floor/gardenbench-live.js
+seedgames	Stillgrove • Seed games	The Attic	vibrance-balance-tree	Balance Tree	23	2	1	46	gear/vibrance-balance-tree	job		floor/seedgames-feature.js	floor/seedgames-live.js
+seedgames	Stillgrove • Seed games	The Attic	tulip-turbo-seed-race	Bloom Turbo	19	6	1	114	retail/tulip-turbo-seed-race	job		floor/seedgames-feature.js	floor/seedgames-live.js
+stillgrove	Stillgrove • Specimen house	The Attic	garden-eden	Garden Eden	24	1	1	24	gear/garden-eden	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
+stillgrove	Stillgrove • Specimen house	The Attic	yard-solutions-turning-tree	Turning Tree	27	2	1	54	gear/yard-solutions-turning-tree	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
+stillgrove	Stillgrove • Specimen house	The Attic	plant-room-trail-display	Specimen Window	21	2	1	42	gear/plant-room-trail-display	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
+stillgrove	Stillgrove • Specimen house	The Attic	tom-neff-tile-mist-alcove	Misting Alcove	26	2	1	52	gear/tom-neff-tile-mist-alcove	job		floor/stillgrove-feature.js	floor/stillgrove-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	daytide-scent-pair	Daytide • Twin scents	18	2	1	36	retail/daytide-scent-pair	job		floor/scentbar-feature.js	floor/scentbar-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	sewer-mermaid-valve-mist	Drainlight	15	2	1	30	retail/sewer-mermaid-valve-mist	job		floor/scentbar-feature.js	floor/scentbar-live.js
 scentbar	Dress Circle • Fragrance bar	The Attic	velvet-chainsaw-scent-trio	Velvet Chainsaw • Miniatures	24	2	1	48	retail/velvet-chainsaw-scent-trio	job		floor/scentbar-feature.js	floor/scentbar-live.js
+atomizers	Fashion Dolls • Pocket scents	The Attic	bad-apple-fragrance	Bad Apple	17	2	1	34	retail/bad-apple-fragrance	job		floor/atomizers-feature.js	floor/atomizers-live.js
+atomizers	Fashion Dolls • Pocket scents	The Attic	dead-battery-society-fragrance	Dead Battery Society	19	2	1	38	retail/dead-battery-society-fragrance	job		floor/atomizers-feature.js	floor/atomizers-live.js
+atomizers	Fashion Dolls • Pocket scents	The Attic	chrome-fang-atomizer	Chrome Fang	14	2	1	28	gear/chrome-fang-atomizer	job		floor/atomizers-feature.js	floor/atomizers-live.js
+atomizers	Fashion Dolls • Pocket scents	The Attic	common-scent-gift-set	Amber and stone	21	2	1	42	retail/common-scent-gift-set	job		floor/atomizers-feature.js	floor/atomizers-live.js
 goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
 gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
@@ -99,6 +114,8 @@ monstermaker	Gloop Lab • Monster Maker	The Station	mondomold	Mondomold	8	4	1	3
 monstermaker	Gloop Lab • Monster Maker	The Station	swamp-club	Swamp Club	5	6	1	30				floor/monster-feature.js	floor/monster-live.js
 pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	crush-protocol-heart-lock	Crush Protocol	22	4	1	88	toys/crush-protocol-heart-lock	id		floor/pocket-feature.js	floor/pocket-live.js
 pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	ghoul-patrol-searchlight	Ghoul Patrol	26	3	1	78	toys/ghoul-patrol-searchlight	id		floor/pocket-feature.js	floor/pocket-live.js
+powerbay	Video Games • Power bay	The Loop	fuzion-core	Phase Core	13	4	1	52				floor/powerbay-feature.js	floor/powerbay-live.js
+powerbay	Video Games • Power bay	The Loop	chargepoint-duo	Power Duo	12	6	1	72				floor/powerbay-feature.js	floor/powerbay-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-cloud	Melt Cup Cloud	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-vanilla	Melt Cup Vanilla	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
 pour	The Daily Pour • Blue coffee	The Loop	melt-berry	Melt Cup Berry	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js

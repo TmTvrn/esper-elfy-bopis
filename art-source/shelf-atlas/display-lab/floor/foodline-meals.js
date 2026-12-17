@@ -221,7 +221,7 @@ export function season(add,base){
     block(cap,brass,156*sin(a),28,156*cos(a),11,27,7).rotation.y=a
   }
   line(cap,light,9,[[-47,0,153],[-23,32,158],[0,37,158],[23,32,158],[47,0,153]])
-  const topper=add(cap,'Red Mill • arch',0,283,0)
+  const topper=add(cap,'Cinderpip • arch',0,283,0)
   return t=>{
     topper.rotation.y=-1.6+t*1.6
     topper.position.y=283+35*sin(t*PI)

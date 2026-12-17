@@ -1,3 +1,4 @@
+import { fashionEnd } from './atomizers-feature.js'
 import { buildWindow } from './show-windows.js'
 import { mountEnd } from './endcaps.js'
 import { rearShelf } from './rear-shelves.js'
@@ -119,8 +120,8 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
   for(const side of [-1,1]){
     const x0=side*5
     const {face}=fixture(10,x0,31,1,0,'Video Games')
-    for(const [x,y,z,ry,w,h,i] of cases)if(Math.sign(x)===side){
-      const p=games[i%games.length]
+    for(const [x,y,z,ry,w,h,i,cover] of cases)if(Math.sign(x)===side){
+      const p=cover??games[i%games.length]
       face(x-x0,y-STEP-h*.5-.012,z-31,w,h,.01,ry,'kit',{...p,w,h})
     }
   }
@@ -166,6 +167,11 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       if(!end){
         box(sign*3.057,0,z,.038,2.035,width,base)
         endSign(b,kit,sign,z,width,2.035,3.078)
+        continue
+      }
+      if(n===6&&sign===1){
+        const top=fashionEnd(kit,end,z,width)
+        endSign(b,kit,sign,z,width,top,end)
         continue
       }
       const high=(n%2?1:-1)===sign

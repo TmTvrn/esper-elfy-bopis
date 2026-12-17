@@ -82,13 +82,26 @@ function seasoning(c,m,index){
   c.strokeStyle='#efb24a'
   c.lineWidth=9
   c.strokeRect(11,11,362,278)
+  c.lineWidth=4
+  c.beginPath()
+  c.arc(192,113,86,Math.PI,2*Math.PI)
+  c.stroke()
+  c.fillStyle='#69732e'
+  c.fillRect(18,208,348,65)
+  c.fillStyle='#d43c25'
+  c.fill(new Path2D('M193 120Q120 106 180 56Q171 98 193 120 M201 119Q189 72 232 80Q247 109 201 119'))
+  c.stroke(new Path2D('M193 101Q177 73 203 66Q222 58 205 46'))
+  c.fillStyle='#281712'
+  c.beginPath()
+  c.arc(221,97,8,0,2*PI)
+  c.fill()
   c.fillStyle='#ffd486'
-  c.font='900 83px serif'
+  c.font='900 77px serif'
   c.textAlign='center'
-  c.fillText('RED MILL',192,143,347)
-  c.fillStyle='#ebb554'
-  c.font='bold 48px serif'
-  c.fillText('HOUSE SPICE',192,224,304)
+  c.fillText('CINDERPIP',192,188,337)
+  c.fillStyle='#fff0bb'
+  c.font='bold 43px serif'
+  c.fillText('HOUSE SPICE',192,254,286)
 }
 const tones=[
   [[0,.02,.15,.14,900],[4,.29,.17,.16,1250],[7,.56,.22,.15,1450],[11,.84,.43,.19,1760]],

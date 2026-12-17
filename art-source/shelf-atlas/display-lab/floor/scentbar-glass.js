@@ -13,7 +13,7 @@ const frost=[0x69ddd6,0xff967b]
 
 // Set colour at each ring before batching so that even at shelf size
 // the coloured foot and the light on the shoulder stay distinct.
-function bottle(g,profile,sides=18){
+export function bottle(g,profile,sides=18){
   const glass=turn(g,null,profile,sides)
   const colors=[]
   for(let j=0;j<=sides;j++)for(const [,,paint] of profile)colors.push(...new Color(paint).toArray())

@@ -6,7 +6,7 @@ The [queue](../queue/index.html) can show the print proof, markup notes, individ
 
 ## Intake
 
-The first twelve batches and the first seventeen food deliveries cover **183 products** with **1,008 files** matched to **185 source images**. There are **171 ready** and **12 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
+The first twelve batches and the full N7 food run cover **196 products** with **1,085 files** matched to **198 source images**. There are **183 ready** and **13 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
 
 - Keep the Loop Hauler emblem and Veyr Scout cutout as details. Neither gives us a whole box. Use Stem & Soil’s lantern and plinth as separate pieces. The other partials are surface samples, signs and architectural details.
 - Preserve the approved blue SipZip character’s colors and alien anatomy. For Odd Orchid, isolate the clothing and leave the human model off the floor. Use the lid and wall art separately on round Hazard Berry and Mondomold tubs.
@@ -15,7 +15,7 @@ The first twelve batches and the first seventeen food deliveries cover **183 pro
 
 The runtime holds on the Odd Orchid portrait and Static Bloom cuff design appear as partial sets. Their source art stays available for review. Ten simplified shelf marks include editable type, outlines and a small raster. When the type record names the shared lettering specification instead of a job, the verifier checks its link to the job’s raster, the specification hash and the hashes of the two local images.
 
-Individual prints and folded packaging have separate checks. At 29ceeb4d all seventeen food proofs passed the print checks. N7-A corrected its source paths and hashes. The atlas checker still flagged paths in six packages from N7-C and N7-D. [Print desk follow-up](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823833453).
+Individual prints and folded packaging have separate checks. At f9482480 all 186 atlases passed, with 1,136 verified source references. This includes the N7-C and N7-D repairs. Keep the original seasoning face off the floor. Sprout Riot uses the new Cinderpip lettering. [Print desk decisions](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7823950934).
 
 ## Refresh
 

@@ -210,7 +210,13 @@ function floor(scene,level,bays) {
 export function buildHall(scene,{bays,rails,decorate},label) {
   const {put,box,ball,build}=kit(scene)
   windows(scene,{box,ball,put})
-  buildSite({put,box,ball,label,face:()=>{}})
+  // Capture the same opaque, axis-aligned back we draw. A collision
+  // volume can include empty space around the displays and above them.
+  scene.userData.opaqueBacks=[]
+  buildSite({put,box,ball,label,face:()=>{},opaqueBack(x,y,z,w,h,d,color){
+    box(x,y,z,w,h,d,color)
+    scene.userData.opaqueBacks.push({x,y,z,w,h,d})
+  }})
   scene.add(lunaCrest())
   liftTower({put,box,label})
   freightTower({put,box,label})

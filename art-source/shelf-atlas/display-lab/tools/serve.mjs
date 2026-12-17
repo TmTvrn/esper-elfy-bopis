@@ -24,6 +24,7 @@ vendorFiles.add(vendorPrint('monster-maker'))
 vendorFiles.add(vendorPrint('gearbench'))
 vendorFiles.add(vendorPrint('traildeck'))
 vendorFiles.add(vendorPrint('powerbay'))
+vendorFiles.add(vendorPrint('softcourse'))
 vendorFiles.add(vendorPrint('foodline'))
 const jobFace=(key,plate='face')=>vendorFiles.add(lab+
   'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
@@ -40,6 +41,19 @@ for(const id of ['studies__junk-ops-cloud-stack','studies__junk-ops-rock-drop'])
 for(const id of ['daytide-scent-pair','sewer-mermaid-valve-mist','velvet-chainsaw-scent-trio'])
   jobFace('retail__'+id)
 jobFace('retail__velvet-chainsaw-scent-trio','face-2')
+for(const id of ['retail__bad-apple-fragrance','retail__dead-battery-society-fragrance','gear__chrome-fang-atomizer']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+jobFace('retail__common-scent-gift-set')
+jobFace('retail__common-scent-gift-set','face-2')
+for(const id of ['lunar-vine','root-rising','ember-glass','fern-spiral','clearspace','glass-grove','prana-pulse']){
+  const name='retail__'+id+'-grove'
+  jobFace(name)
+  jobFace(name,'mark')
+  if(['ember-glass','fern-spiral','prana-pulse'].includes(id))jobFace(name,'face-2')
+  if(id==='fern-spiral')jobFace(name,'face-3')
+}
 const toyFace=(toy,plate)=>jobFace('toys__'+toy,plate)
 for(const id of ['toys__juanitos-furrow','toys__noahs-ark-terrace']){
   jobFace(id)
@@ -50,6 +64,13 @@ for(const id of ['mudberry-garden-club-clay-letters','neat-and-green-flock-rolle
   'plant-room-trail-display','tom-neff-tile-mist-alcove'])jobFace('gear__'+id)
 jobFace('gear__garden-eden','face-2')
 jobFace('retail__tulip-turbo-seed-race')
+for(const id of ['gear__pogoform-play-furniture','gear__bloblight-lamp-pair','studies__snugbug-nook',
+  'toys__peppermoon-crescent-light','toys__phantom-picnic-pouch','toys__plushtosh-pillow-wrap']){
+  jobFace(id)
+  jobFace(id,'mark')
+  if(id!=='gear__pogoform-play-furniture')jobFace(id,'face-2')
+}
+vendorFiles.add(vendorPrint('dipper'))
 for(const id of ['earth-love-rootlight','spartan-pod-guard','relax-ripple'])toyFace(id)
 toyFace('spartan-pod-guard','mark')
 toyFace('nibbin-letter-board','face-2')

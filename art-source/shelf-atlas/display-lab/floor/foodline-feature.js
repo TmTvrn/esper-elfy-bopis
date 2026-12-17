@@ -22,7 +22,7 @@ export const meals=[
 })
 export const buttons=[
   {label:'Stack the plant burger',u:-.972,w:1.026,h:1.37,height:.791,key:'stack'},
-  {label:'Turn the Red Mill spice tin',u:-.062,w:.553,h:1.238,height:.634,key:'spice'},
+  {label:'Turn the Cinderpip spice tin',u:-.062,w:.553,h:1.238,height:.634,key:'spice'},
   {label:'Shake the Jelly Milk cup',u:.735,w:.76,h:1.326,height:.804,key:'shake'}
 ]
 export const till={u:1.398,w:.344,h:1.247,height:.47,till:'Sprout Riot'}

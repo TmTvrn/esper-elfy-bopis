@@ -1,3 +1,4 @@
+import { games, gameSheet } from '../floor/game-shelf.js'
 import { tour } from '../floor/tour.js'
 import assert from 'node:assert/strict'
 import { closeSync, existsSync, openSync, readSync } from 'node:fs'
@@ -114,13 +115,23 @@ test('inspect every new facing and aim at stock in all 47 displays in either mod
   }
 })
 
-test('island stock and tour stops point back to the original atlas', () => {
+test('island stock and tour stops trace to the atlas and published games to their exact panels', () => {
   const {bays,extras}=buildFloor()
   const prints=new Set(bays.flatMap(b=>b.prims).filter(p=>p.img).map(p=>p.img))
   const keys=new Set(STOCK.map(p=>p.id))
   const facings=extras.flatMap(b=>b.prims).filter(p=>p.img)
   for(const p of facings) {
-    assert.ok(prints.has(p.img) && p.img!==night,p.img)
+    // The two arcade islands share the published sheet with the dressed
+    // shelf. The catalogue retains the original photograph of each box.
+    if(p.img===gameSheet) {
+      const release=games.find(g=>g.key===p.game?.key)
+      assert.ok(release,p.title)
+      assert.equal(p.title,release.title)
+      const panel=p.isSpine?release.spine:release.cover
+      assert.ok(panel,p.title)
+      assert.deepEqual(p.crop,panel.crop)
+      assert.deepEqual(p.uv,panel.uv)
+    } else assert.ok(prints.has(p.img) && p.img!==night,p.img)
     if(p.source)assert.ok(keys.has(p.source),p.source)
     assert.ok([p.x,p.y,p.z,p.ry,p.w,p.d,p.h].every(Number.isFinite))
     assert.ok(p.w>0 && p.h>0 && p.d>0)

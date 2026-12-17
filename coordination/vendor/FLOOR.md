@@ -23,11 +23,11 @@ The [shelf geometry](../../art-source/shelf-atlas/display-lab/floor/post-packs.j
 
 ## Build lunch on the balcony
 
-[Visit Sprout Riot](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline). The floating layers drop in order when you press **E**. Try the Red Mill tin and the Jelly Milk shake beside them. Aim down at a price to take one of the 24 packed orders. The little green **Pay** pad works for the whole basket.
+[Visit Sprout Riot](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline). The floating layers drop in order when you press **E**. Try the Cinderpip tin and the Jelly Milk shake beside them. Aim down at a price to take one of the 24 packed orders. The little green **Pay** pad works for the whole basket.
 
 Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pour.webp) share one rail. Take a $6 House Stack, $4 Jelly Milk, $4 Vanilla Melt Cup and $5 Pearl Ring Cup and pay at Sprout Riot. [Check the $19 ticket](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/balcony-paid.webp). The two cart lanes between lunch and the balcony rail stay open.
 
-![Stack a plant burger under the clipped menu, twist the Red Mill tin and shake the Jelly Milk cup.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/foodline.webp)
+![Stack a plant burger under the clipped menu, twist the Cinderpip tin and shake the Jelly Milk cup.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/foodline.webp)
 
 ## Launch number 14 under Pit Lane
 
@@ -52,6 +52,42 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 [Visit Fragrance bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=scentbar). Walk behind the compact mirror on the vanity. A gold ticket offers a sample. The smaller dark ticket beside it sells a gift set. There are two of each on the counter.
 
 ![Join two caps into a wave, turn a mist valve and pull the velvet heart to open three miniatures.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/scentbar.webp)
+
+## Garden bench
+
+[Visit Garden bench](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gardenbench). Start at the red hood. Push to turn the three little paddles, then lift the seed bed next door. Mudberry stamps its letters in clay. Roll the green path one way and brush it smooth on the way back. Seventeen kits fit under the four toys.
+
+![Till a spiral, fold a terrace out of a pot, stamp a sign and comb a path through the flock.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gardenbench.webp)
+
+## Seed games
+
+[Visit Seed games](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=seedgames). Balance Tree and Bloom Turbo share the middle of the six metre shelf. Try the little red heart between the bases of the two climbing plants. Lift a take-home set from the matching ticket below each game.
+
+![Tip the gold tree toward a seed or pull the heart to start a race up two coils.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/seedgames.webp)
+
+## Specimen house
+
+[Visit Specimen house](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=stillgrove). Look through Garden Eden’s round die cut. Its route lights up when you press the button. Follow three turning branch collars to a small specimen window. Two rows of tiles and a copper arch frame the final misting experiment.
+
+![Light the stones, turn three brass collars, unfold a sprout and mist the tiled arch.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/stillgrove.webp)
+
+## Power bay
+
+[Visit Power bay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=powerbay). Look behind Video Games for a little return dock. The practice cell belongs to the station. Use **E** to send it back. Two peg runs hold four Phase Cores and six Power Duos to take home. The surrounding games use the store’s eleven Z-Pix titles on 82 covers and 11 spines.
+
+![Turn the Phase Core, flip the pair of pocket batteries and return a sample to RESET.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/powerbay.webp)
+
+## Four atomizers
+
+[Visit Four atomizers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=atomizers). Look at the short end of Fashion Dolls, across the aisle from the big compact. The four samples sit above two rows of take-home gifts. Use the gold tickets to try them and the dark prices to buy two of each.
+
+![Press a leaf, tip a pink bottle, turn a collar and open an amber arch.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/atomizers.webp)
+
+## Turn a sofa into a fort
+
+[Visit Pogoform](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pogoform). Press E on the [sofa](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pogoform-sofa.webp) to unfold a fort. See where the bolsters tuck under the arch, then press E again to rebuild the sofa. Pull a card from the rack to pay for the set at checkout.
+
+![Move all six cushions on the play mat, then take a claim card from the rack.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pogoform.webp)
 
 ## Find a drink on Snack Express
 

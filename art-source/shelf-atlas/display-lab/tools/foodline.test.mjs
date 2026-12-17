@@ -107,7 +107,7 @@ test('the three samples and coffee valve do not take food. A return restores the
     for(const slot of free)slot.demo()
     run(1.3)
     assert(crown.position.y>low+.15)
-    assert.equal(find('Red Mill • arch').rotation.y,0)
+    assert.equal(find('Cinderpip • arch').rotation.y,0)
     assert.equal(events.length,4)
     assert.equal(cart.ticket().total,0)
     for(const [i,p] of cafeItems.entries()){

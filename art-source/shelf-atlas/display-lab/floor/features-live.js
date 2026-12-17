@@ -1,3 +1,9 @@
+import atomizers from './atomizers-live.js'
+import pogoform from './pogoform-live.js'
+import stillgrove from './stillgrove-live.js'
+import seedgames from './seedgames-live.js'
+import gardenbench from './gardenbench-live.js'
+import powerbay from './powerbay-live.js'
 import firstcrack from './firstcrack-live.js'
 import scentbar from './scentbar-live.js'
 import sproutlab from './sproutlab-live.js'
@@ -30,4 +36,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,sproutlab,scentbar,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,foodline,orbitloom,terrain]
+export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,pogoform,sproutlab,gardenbench,seedgames,stillgrove,scentbar,atomizers,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,powerbay,pour,foodline,orbitloom,terrain]

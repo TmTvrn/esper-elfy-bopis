@@ -72,7 +72,7 @@ function hallDraws(scene,cells){
 // Dynamic objects retain Three's per-mesh frustum test. Here we can also
 // skip whole static batches before the renderer traverses their materials.
 export function watchStore(scene,lab,query,extras=[]) {
-  const racks=shelfScreens(extras)
+  const racks=shelfScreens(extras,scene.userData.opaqueBacks)
   const batches=[], matrix=new Matrix4(), frustum=new Frustum(), eye=new Vector3()
   for(const m of scene.children)if(m.userData.cell){
     m.computeBoundingBox()
