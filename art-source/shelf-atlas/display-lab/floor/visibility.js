@@ -11,8 +11,27 @@ function misses(eye,start,end,near,far,low,high){
          (eye+(end-eye)*near<low && eye+(end-eye)*far<low)
 }
 
+// Main storefront in windows.js at z=-.24. Pad each opening by six
+// centimetres and allow the entire ground sill for the central doors.
+// Keep the spandrels solid, but never count a mullion as an occluder.
+const openings=[
+  [-15.46,6.66,0,4.46],
+  [-15.46,2.26,STEP+.7,STEP+4.46],
+  [-19.86,19.86,2*STEP+.7,2*STEP+4.46]
+]
+function behindFront(p,a,b){
+  if(p.z>-.6 || p.y<0 || a.y<0 || p.y>16.14 || b.y>16.14)return false
+  const r=(-.24-p.z)/(a.z-p.z),s=(-.24-p.z)/(b.z-p.z)
+  for(const [left,right,bottom,top] of openings){
+    if(!misses(p.y,a.y,b.y,r,s,bottom,top) && !misses(p.x,a.x,b.x,r,s,left,right))return false
+  }
+  return true
+}
+
 export function hiddenByBuilding(p,{min:a,max:b}){
-  if(inside(p.x,p.z) && inside(a.x,a.z) && inside(b.x,b.z)){
+  const outside=p.z<0 && p.x>=-29.94 && p.x<=29.94
+  if((inside(p.x,p.z)||outside) && inside(a.x,a.z) && inside(b.x,b.z)){
+    if(outside&&behindFront(p,a,b))return true
     // The balcony occupies 0.0025 to 0.4775 m below each floor.
     // Either inside face can hide a whole box near the atrium rim.
     for(let i=1;i<=2;i++)for(let j=0;j<2;j++){
@@ -20,6 +39,9 @@ export function hiddenByBuilding(p,{min:a,max:b}){
       if(Math.abs(p.y-plane)<.32)continue
       if(!((p.y<plane && a.y>plane)||(p.y>plane && b.y<plane))) continue
       const r=(plane-p.y)/(a.y-p.y), s=(plane-p.y)/(b.y-p.y)
+      // An outside eye may cross this height before reaching the
+      // building. Require every projected corner to be over the slab.
+      if(outside && p.z+(a.z-p.z)*Math.min(r,s)<.06)continue
       if(misses(p.x,a.x,b.x,r,s,-10.88,10.88) || misses(p.z,a.z,b.z,r,s,5.92,26.08)) return true
     }
   }

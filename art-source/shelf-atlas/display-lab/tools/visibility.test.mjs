@@ -4,6 +4,7 @@ import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { rampPoint } from '../floor/curve.js'
 import { STEP, ramps, run } from '../floor/levels.js'
 import { hiddenByBuilding, shelfScreens } from '../floor/visibility.js'
+import { cartEye } from '../floor/shot-framing.js'
 
 const point=(x,y,z)=>({x,y,z})
 const bounds=(min,max=min)=>({min,max})
@@ -64,14 +65,52 @@ test('crew and shipping doors pass sightlines both ways, the separating wall and
   assert.equal(hidden(wall,point(-35,eye,20)),false)
 })
 
-test('the parking lot, city, loading dock and objects straddling the facade survive the building test',()=>{
-  const attic=point(-19,2*STEP+eye,22)
-  for(const p of [point(0,eye,-12),point(-37,eye,-7),point(-40,eye,51),point(35,eye,12)]) {
+test('the front balcony screens deep stock from the lot but preserves the view out',()=>{
+  const attic=point(-19,2*STEP+eye,22),lot=point(0,eye,-12)
+  // The ray passes x=-16.0, z=16.7 in the west slab. The city and
+  // parking batches on the other side never enter the storefront test.
+  assert.equal(hidden(lot,attic),true)
+  assert.equal(hidden(attic,lot),false)
+  assert.equal(hidden(lot,point(-8,2*STEP+eye,.4)),false,'through the Attic window')
+  for(const p of [point(-37,eye,-7),point(-40,eye,51),point(35,eye,12)]) {
     assert.equal(hidden(p,attic),false)
     assert.equal(hidden(attic,p),false)
   }
   assert.equal(hiddenByBuilding(attic,bounds(point(-20,.3,-.8),point(-17,1.8,.4))),false)
   assert.equal(hiddenByBuilding(attic,bounds(point(-44,.2,44),point(-37,2,47))),false)
+})
+
+test('every storefront opening passes both eye heights and solid walls screen all three levels',()=>{
+  for(const y of [cartEye,eye]){
+    for(let l=0;l<3;l++){
+      const h=l*STEP+y
+      for(let i=l===2?-4:-3;i<=[1,0,4][l];i++){
+        const x=i*4.4
+        assert.equal(hidden(point(x,h,-2.37),point(x,h,19)),false,'window '+i+' level '+l)
+      }
+      for(const x of [-24,24])assert.equal(hidden(point(x,h,-2.37),point(x,h,19)),true)
+    }
+    // From under the open entrance the upper target clears both lips.
+    const entry=point(0,y,-1.16)
+    assert.equal(hidden(entry,point(0,2*STEP+y,25.5)),false)
+    assert.equal(hidden(entry,point(0,STEP+y,5.5)),true)
+    // Equal heights behind solid wall and open glass can share a batch.
+    const a=point(-29,y,.4),b=point(29,y,1),p=point(0,y,-2)
+    for(const x of [a.x,b.x])for(const z of [a.z,b.z])assert.equal(hidden(p,point(x,y,z)),true)
+    assert.equal(hiddenByBuilding(p,bounds(a,b)),false,'central doorway')
+  }
+})
+
+test('a glimpse over a floor reached outside the store preserves the whole batch',()=>{
+  const p=point(-8.8,eye,-4)
+  const a=point(-8.9,6.5,.4),b=point(-8.7,7.05,4)
+  // The distant edge is behind the front slab. The top of the near
+  // edge has already cleared the slab before it reaches the window.
+  assert.equal(hidden(p,b),true)
+  assert.equal(hidden(p,point(a.x,b.y,a.z)),false)
+  assert.equal(hiddenByBuilding(p,bounds(a,b)),false)
+  const side=point(18,eye,-1)
+  assert.equal(hiddenByBuilding(side,bounds(point(17,1,-.1),point(19,2,.14))),false,'straddling the facade')
 })
 
 test('a visible corner keeps the entire box, even when its center is occluded',()=>{
