@@ -1,0 +1,588 @@
+{
+  "asset": "spiral_stitcher",
+  "display_name": "Hexgrin",
+  "gallery_source_id": 25,
+  "department": "Decoder / Puzzle Palace",
+  "model": "spiral_stitcher",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "spiral_stitcher",
+  "expected_assemblies": 1,
+  "triangles": 2608,
+  "raw_gltf_vertices": 6806,
+  "welded_1e5_vertices": 1376,
+  "welded_1e5_connected_shells": 36,
+  "materials": 1,
+  "material_names": [
+    "M_SpiralStitcher"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "spiral_stitcher",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.14409,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.14409,
+    0.937751
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.288179,
+    0.937751
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1376,
+    "welded_shells": 36,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3172708,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/spiral_stitcher/spiral_stitcher.glb",
+      "  2608 triangles, 6806 positions, 6806 normals, 6806 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.14409] to [0.5, 0.937751, 0.14409], size [1, 0.937751, 0.288179]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_attic_glb_raw_triangles": 6744,
+    "original_attic_glb_note": "Original attic.glb spiral_stitcher was 6,744 tris vertex-color-only with 0 UVs, collapsed checker triangles on face and palms.",
+    "new_triangles": 2608,
+    "raw_reduction_pct": 61.33,
+    "original_dims_blender_xyz": [
+      0.83651,
+      0.52376,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.288179,
+      0.937751
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_ragdoll",
+      "role": "ragdoll_face",
+      "verts": 182,
+      "tris": 360,
+      "vol": 0.0055377,
+      "rect": [
+        0.014,
+        0.514,
+        0.5,
+        0.986
+      ]
+    },
+    {
+      "name": "collar_spike_0",
+      "role": "parchment_patch",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6e-05,
+      "rect": [
+        0.521,
+        0.389,
+        0.6022,
+        0.493
+      ]
+    },
+    {
+      "name": "collar_spike_1",
+      "role": "parchment_patch",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.76e-05,
+      "rect": [
+        0.6162,
+        0.389,
+        0.6974,
+        0.493
+      ]
+    },
+    {
+      "name": "collar_spike_2",
+      "role": "parchment_patch",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.61e-05,
+      "rect": [
+        0.7114,
+        0.389,
+        0.7926,
+        0.493
+      ]
+    },
+    {
+      "name": "collar_spike_3",
+      "role": "parchment_patch",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.76e-05,
+      "rect": [
+        0.8066,
+        0.389,
+        0.8878,
+        0.493
+      ]
+    },
+    {
+      "name": "collar_spike_4",
+      "role": "parchment_patch",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6e-05,
+      "rect": [
+        0.9018,
+        0.389,
+        0.983,
+        0.493
+      ]
+    },
+    {
+      "name": "hat_horn_r",
+      "role": "striped_cloth",
+      "verts": 80,
+      "tris": 156,
+      "vol": 0.0018088,
+      "rect": [
+        0.76,
+        0.514,
+        0.986,
+        0.742
+      ]
+    },
+    {
+      "name": "hat_horn_l",
+      "role": "striped_cloth",
+      "verts": 80,
+      "tris": 156,
+      "vol": 0.001474,
+      "rect": [
+        0.518,
+        0.514,
+        0.744,
+        0.742
+      ]
+    },
+    {
+      "name": "torso_core",
+      "role": "charcoal_core",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.001049,
+      "rect": [
+        0.1823,
+        0.387,
+        0.3337,
+        0.493
+      ]
+    },
+    {
+      "name": "torso_coil",
+      "role": "stitched_ribbon",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.0010086,
+      "rect": [
+        0.017,
+        0.387,
+        0.1683,
+        0.493
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "striped_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0003021,
+      "rect": [
+        0.1823,
+        0.267,
+        0.3337,
+        0.373
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "striped_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002487,
+      "rect": [
+        0.3477,
+        0.267,
+        0.499,
+        0.373
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "striped_cloth",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0006477,
+      "rect": [
+        0.3477,
+        0.387,
+        0.499,
+        0.493
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "striped_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004354,
+      "rect": [
+        0.017,
+        0.267,
+        0.1683,
+        0.373
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "spiral_palm",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0006168,
+      "rect": [
+        0.518,
+        0.758,
+        0.744,
+        0.986
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 6.57e-05,
+      "rect": [
+        0.017,
+        0.136,
+        0.1022,
+        0.241
+      ]
+    },
+    {
+      "name": "light_l_0",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.521,
+        0.197,
+        0.6022,
+        0.363
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.91e-05,
+      "rect": [
+        0.1162,
+        0.136,
+        0.2014,
+        0.241
+      ]
+    },
+    {
+      "name": "light_l_1",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.6162,
+        0.197,
+        0.6974,
+        0.363
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 8.7e-05,
+      "rect": [
+        0.2154,
+        0.136,
+        0.3006,
+        0.241
+      ]
+    },
+    {
+      "name": "light_l_2",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.7114,
+        0.197,
+        0.7926,
+        0.363
+      ]
+    },
+    {
+      "name": "finger_l_3",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.91e-05,
+      "rect": [
+        0.3146,
+        0.136,
+        0.3998,
+        0.241
+      ]
+    },
+    {
+      "name": "light_l_3",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.8066,
+        0.197,
+        0.8878,
+        0.363
+      ]
+    },
+    {
+      "name": "finger_l_4",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 5.99e-05,
+      "rect": [
+        0.4138,
+        0.136,
+        0.499,
+        0.241
+      ]
+    },
+    {
+      "name": "light_l_4",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.9018,
+        0.197,
+        0.983,
+        0.363
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "spiral_palm",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0005267,
+      "rect": [
+        0.76,
+        0.758,
+        0.986,
+        0.986
+      ]
+    },
+    {
+      "name": "finger_r_0",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 5.69e-05,
+      "rect": [
+        0.017,
+        0.017,
+        0.1022,
+        0.122
+      ]
+    },
+    {
+      "name": "light_r_0",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.521,
+        0.017,
+        0.6022,
+        0.183
+      ]
+    },
+    {
+      "name": "finger_r_1",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.45e-05,
+      "rect": [
+        0.1162,
+        0.017,
+        0.2014,
+        0.122
+      ]
+    },
+    {
+      "name": "light_r_1",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.6162,
+        0.017,
+        0.6974,
+        0.183
+      ]
+    },
+    {
+      "name": "finger_r_2",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 8.08e-05,
+      "rect": [
+        0.2154,
+        0.017,
+        0.3006,
+        0.122
+      ]
+    },
+    {
+      "name": "light_r_2",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.7114,
+        0.017,
+        0.7926,
+        0.183
+      ]
+    },
+    {
+      "name": "finger_r_3",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 7.32e-05,
+      "rect": [
+        0.3146,
+        0.017,
+        0.3998,
+        0.122
+      ]
+    },
+    {
+      "name": "light_r_3",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.8066,
+        0.017,
+        0.8878,
+        0.183
+      ]
+    },
+    {
+      "name": "finger_r_4",
+      "role": "striped_cloth",
+      "verts": 22,
+      "tris": 40,
+      "vol": 6.3e-05,
+      "rect": [
+        0.4138,
+        0.017,
+        0.499,
+        0.122
+      ]
+    },
+    {
+      "name": "light_r_4",
+      "role": "green_glow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 4.72e-05,
+      "rect": [
+        0.9018,
+        0.017,
+        0.983,
+        0.183
+      ]
+    }
+  ]
+}
