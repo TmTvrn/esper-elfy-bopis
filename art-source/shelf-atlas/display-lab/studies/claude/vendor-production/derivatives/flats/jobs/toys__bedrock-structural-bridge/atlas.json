@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-dl-atlas.json",
+   "commit": null,
+   "sha256": "82568279eee30ba4cfb69ad3a741d80ff105b9260b9386d775c004b7d54d7f51"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-art.png",
+   "commit": null,
+   "sha256": "dd23b5c672b10a359978ee086420f4b548ef1c5815c349e3abd5f7b8019d3b66"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "af3d67eb59959f72904be377c4d25f4644c4ffce2294fce70a621e75944fc45f",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.1937,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.194 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    709,
+    812
+   ],
+   "size_mm": [
+    323.0,
+    370.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.350098,
+    0.400391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.599609,
+    0.350098,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    733,
+    8,
+    709,
+    812
+   ],
+   "size_mm": [
+    323.0,
+    370.0
+   ],
+   "uv": [
+    0.35791,
+    0.003906,
+    0.704102,
+    0.400391
+   ],
+   "uv_gl": [
+    0.35791,
+    0.599609,
+    0.704102,
+    0.996094
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    836,
+    812,
+    594
+   ],
+   "size_mm": [
+    370.0,
+    271.0
+   ],
+   "uv": [
+    0.003906,
+    0.408203,
+    0.400391,
+    0.698242
+   ],
+   "uv_gl": [
+    0.003906,
+    0.301758,
+    0.400391,
+    0.591797
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    836,
+    836,
+    709,
+    594
+   ],
+   "size_mm": [
+    323.0,
+    271.0
+   ],
+   "uv": [
+    0.408203,
+    0.408203,
+    0.754395,
+    0.698242
+   ],
+   "uv_gl": [
+    0.408203,
+    0.301758,
+    0.754395,
+    0.591797
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1446,
+    812,
+    594
+   ],
+   "size_mm": [
+    370.0,
+    271.0
+   ],
+   "uv": [
+    0.003906,
+    0.706055,
+    0.400391,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.400391,
+    0.293945
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    836,
+    1446,
+    709,
+    594
+   ],
+   "size_mm": [
+    323.0,
+    271.0
+   ],
+   "uv": [
+    0.408203,
+    0.706055,
+    0.754395,
+    0.996094
+   ],
+   "uv_gl": [
+    0.408203,
+    0.003906,
+    0.754395,
+    0.293945
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 323.0,
+   "H": 271.0,
+   "D": 370.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 145.35,
+   "window": "16.2,72.3,290.7,110.6",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:00Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 2.81 px/mm"
+}

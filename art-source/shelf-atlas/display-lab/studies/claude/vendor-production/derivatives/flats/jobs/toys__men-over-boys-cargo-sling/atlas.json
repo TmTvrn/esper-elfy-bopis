@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-dl-atlas.json",
+   "commit": null,
+   "sha256": "1d8e12c5a783e52454c84b943cd1f715ba8d1773155158fd832721090666b4b8"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-art.png",
+   "commit": null,
+   "sha256": "75449ff9a488b9b75562b8e5efca654e179b10f89ae141eaffd48d11162c337b"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "ed369e57629085cc7a4f71a89fc3e5a1e08c6f751468cb4e816377b0af530929",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.0847,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.085 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    750
+   ],
+   "size_mm": [
+    240.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.248047,
+    0.370117
+   ],
+   "uv_gl": [
+    0.003906,
+    0.629883,
+    0.248047,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    524,
+    8,
+    1001,
+    750
+   ],
+   "size_mm": [
+    480.0,
+    360.0
+   ],
+   "uv": [
+    0.255859,
+    0.003906,
+    0.744629,
+    0.370117
+   ],
+   "uv_gl": [
+    0.255859,
+    0.629883,
+    0.744629,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    774,
+    500,
+    750
+   ],
+   "size_mm": [
+    240.0,
+    360.0
+   ],
+   "uv": [
+    0.003906,
+    0.37793,
+    0.248047,
+    0.744141
+   ],
+   "uv_gl": [
+    0.003906,
+    0.255859,
+    0.248047,
+    0.62207
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    524,
+    774,
+    1001,
+    750
+   ],
+   "size_mm": [
+    480.0,
+    360.0
+   ],
+   "uv": [
+    0.255859,
+    0.37793,
+    0.744629,
+    0.744141
+   ],
+   "uv_gl": [
+    0.255859,
+    0.255859,
+    0.744629,
+    0.62207
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1540,
+    1001,
+    500
+   ],
+   "size_mm": [
+    480.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.751953,
+    0.492676,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.492676,
+    0.248047
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1025,
+    1540,
+    1001,
+    500
+   ],
+   "size_mm": [
+    480.0,
+    240.0
+   ],
+   "uv": [
+    0.500488,
+    0.751953,
+    0.989258,
+    0.996094
+   ],
+   "uv_gl": [
+    0.500488,
+    0.003906,
+    0.989258,
+    0.248047
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 480.0,
+   "H": 360.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:03Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 1.04 px/mm"
+}

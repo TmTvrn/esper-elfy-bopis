@@ -1,0 +1,429 @@
+{
+ "job_id": "toys/bedrock-structural-bridge",
+ "title": "Lift Bridge",
+ "board": "construction",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton (window)",
+ "package_format": "carton",
+ "package_mm": [
+  323.0,
+  271.0,
+  370.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 323.0,
+   "H": 271.0,
+   "D": 370.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 145.35,
+   "window": "16.2,72.3,290.7,110.6",
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1431.0,
+   1160.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     410.0,
+     370.0,
+     271.0
+    ],
+    "bleed_rect": [
+     12.0,
+     407.0,
+     376.0,
+     277.0
+    ],
+    "safe_rect": [
+     20.0,
+     415.0,
+     360.0,
+     261.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     385.0,
+     410.0,
+     323.0,
+     271.0
+    ],
+    "bleed_rect": [
+     382.0,
+     407.0,
+     329.0,
+     277.0
+    ],
+    "safe_rect": [
+     390.0,
+     415.0,
+     313.0,
+     261.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     708.0,
+     410.0,
+     370.0,
+     271.0
+    ],
+    "bleed_rect": [
+     705.0,
+     407.0,
+     376.0,
+     277.0
+    ],
+    "safe_rect": [
+     713.0,
+     415.0,
+     360.0,
+     261.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     1078.0,
+     410.0,
+     323.0,
+     271.0
+    ],
+    "bleed_rect": [
+     1075.0,
+     407.0,
+     329.0,
+     277.0
+    ],
+    "safe_rect": [
+     1083.0,
+     415.0,
+     313.0,
+     261.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     1078.0,
+     40.0,
+     323.0,
+     370.0
+    ],
+    "bleed_rect": [
+     1075.0,
+     37.0,
+     329.0,
+     376.0
+    ],
+    "safe_rect": [
+     1083.0,
+     45.0,
+     313.0,
+     360.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     1079.5,
+     0.0,
+     320.0,
+     40.0
+    ],
+    "bleed_rect": [
+     1076.5,
+     -3.0,
+     326.0,
+     46.0
+    ],
+    "safe_rect": [
+     1084.5,
+     5.0,
+     310.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     385.0,
+     681.0,
+     323.0,
+     370.0
+    ],
+    "bleed_rect": [
+     382.0,
+     678.0,
+     329.0,
+     376.0
+    ],
+    "safe_rect": [
+     390.0,
+     686.0,
+     313.0,
+     360.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     386.5,
+     1051.0,
+     320.0,
+     40.0
+    ],
+    "bleed_rect": [
+     383.5,
+     1048.0,
+     326.0,
+     46.0
+    ],
+    "safe_rect": [
+     391.5,
+     1056.0,
+     310.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "rrect",
+    "kind": "die-cut",
+    "bbox": [
+     401.2,
+     482.3,
+     290.7,
+     110.6
+    ],
+    "points": [
+     [
+      685.26,
+      482.3
+     ],
+     [
+      686.98,
+      482.53
+     ],
+     [
+      688.58,
+      483.19
+     ],
+     [
+      689.96,
+      484.24
+     ],
+     [
+      691.01,
+      485.62
+     ],
+     [
+      691.67,
+      487.22
+     ],
+     [
+      691.9,
+      488.94
+     ],
+     [
+      691.9,
+      586.26
+     ],
+     [
+      691.67,
+      587.98
+     ],
+     [
+      691.01,
+      589.58
+     ],
+     [
+      689.96,
+      590.96
+     ],
+     [
+      688.58,
+      592.01
+     ],
+     [
+      686.98,
+      592.67
+     ],
+     [
+      685.26,
+      592.9
+     ],
+     [
+      407.84,
+      592.9
+     ],
+     [
+      406.12,
+      592.67
+     ],
+     [
+      404.52,
+      592.01
+     ],
+     [
+      403.14,
+      590.96
+     ],
+     [
+      402.09,
+      589.58
+     ],
+     [
+      401.43,
+      587.98
+     ],
+     [
+      401.2,
+      586.26
+     ],
+     [
+      401.2,
+      488.94
+     ],
+     [
+      401.43,
+      487.22
+     ],
+     [
+      402.09,
+      485.62
+     ],
+     [
+      403.14,
+      484.24
+     ],
+     [
+      404.52,
+      483.19
+     ],
+     [
+      406.12,
+      482.53
+     ],
+     [
+      407.84,
+      482.3
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     410.0,
+     15.0,
+     271.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 6646.12,
+  "crease_length_mm": 3856.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(323.0,271.0,370.0, window='16.2,72.3,290.7,110.6')"
+  }
+ },
+ "window_spec": "16.2,72.3,290.7,110.6",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#2c2e21"
+ },
+ "dominant_colour": "#342f21",
+ "edge_colour": "#2c2e21",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/face.png",
+   "sha256": "9ec8cfdcaf16b653fb488007c302afa9b4fafe665333a2652f17bdb600dff874",
+   "px": [
+    908,
+    444
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.svg",
+  "sha256": "de62c78a49d70fa6d2a45a08feffdb4dd50a92e907903e1e08aeab0d8fd7790c",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1431 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "job_id": "toys/lk-automotive-link-kit",
+ "title": "Link Kit",
+ "board": "construction",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  170.0,
+  300.0,
+  110.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 170.0,
+   "H": 300.0,
+   "D": 110.0,
+   "glue": 15.0,
+   "tuck": 38.5,
+   "dust": 76.5,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   605.0,
+   666.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     148.5,
+     110.0,
+     300.0
+    ],
+    "bleed_rect": [
+     12.0,
+     145.5,
+     116.0,
+     306.0
+    ],
+    "safe_rect": [
+     20.0,
+     153.5,
+     100.0,
+     290.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     125.0,
+     148.5,
+     170.0,
+     300.0
+    ],
+    "bleed_rect": [
+     122.0,
+     145.5,
+     176.0,
+     306.0
+    ],
+    "safe_rect": [
+     130.0,
+     153.5,
+     160.0,
+     290.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     295.0,
+     148.5,
+     110.0,
+     300.0
+    ],
+    "bleed_rect": [
+     292.0,
+     145.5,
+     116.0,
+     306.0
+    ],
+    "safe_rect": [
+     300.0,
+     153.5,
+     100.0,
+     290.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     405.0,
+     148.5,
+     170.0,
+     300.0
+    ],
+    "bleed_rect": [
+     402.0,
+     145.5,
+     176.0,
+     306.0
+    ],
+    "safe_rect": [
+     410.0,
+     153.5,
+     160.0,
+     290.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     405.0,
+     38.5,
+     170.0,
+     110.0
+    ],
+    "bleed_rect": [
+     402.0,
+     35.5,
+     176.0,
+     116.0
+    ],
+    "safe_rect": [
+     410.0,
+     43.5,
+     160.0,
+     100.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     406.5,
+     0.0,
+     167.0,
+     38.5
+    ],
+    "bleed_rect": [
+     403.5,
+     -3.0,
+     173.0,
+     44.5
+    ],
+    "safe_rect": [
+     411.5,
+     5.0,
+     157.0,
+     28.5
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     125.0,
+     448.5,
+     170.0,
+     110.0
+    ],
+    "bleed_rect": [
+     122.0,
+     445.5,
+     176.0,
+     116.0
+    ],
+    "safe_rect": [
+     130.0,
+     453.5,
+     160.0,
+     100.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     126.5,
+     558.5,
+     167.0,
+     38.5
+    ],
+    "bleed_rect": [
+     123.5,
+     555.5,
+     173.0,
+     44.5
+    ],
+    "safe_rect": [
+     131.5,
+     563.5,
+     157.0,
+     28.5
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     148.5,
+     15.0,
+     300.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 2768.26,
+  "crease_length_mm": 2320.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(170.0,300.0,110.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#272d32"
+ },
+ "dominant_colour": "#272d32",
+ "edge_colour": "#272d32",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/face.png",
+   "sha256": "bbb517a4f372c69bc3c0173cc8335362cb765cd7d8a3e29c75e94c7aa198bf90",
+   "px": [
+    780,
+    900
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lk-automotive-link-kit/type.svg",
+  "sha256": "8ce54c09ef852dc3a5323394204a40e9e5f6ede48b45447fef8ebe65bf313d24",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "605 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": []
+}

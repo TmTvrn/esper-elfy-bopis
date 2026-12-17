@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lk-automotive-link-kit-dl-atlas.json",
+   "commit": null,
+   "sha256": "159aa6027cee4cc658bae4169687dd2e54448c5a97c2be4b29f7126820558acc"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lk-automotive-link-kit-art.png",
+   "commit": null,
+   "sha256": "b4fb31d50ff10fd3c86c0c11f3fc17a2d71c3f7ca282cbc72b87ee0a06a06987"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "225e610adbe750c694e5b3fbd9f0bed9f6c6c4b3d7d2559f0dfc9e45314de05b",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.5441,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.544 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    390,
+    1063
+   ],
+   "size_mm": [
+    110.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.194336,
+    0.522949
+   ],
+   "uv_gl": [
+    0.003906,
+    0.477051,
+    0.194336,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    414,
+    8,
+    602,
+    1063
+   ],
+   "size_mm": [
+    170.0,
+    300.0
+   ],
+   "uv": [
+    0.202148,
+    0.003906,
+    0.496094,
+    0.522949
+   ],
+   "uv_gl": [
+    0.202148,
+    0.477051,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    390,
+    1063
+   ],
+   "size_mm": [
+    110.0,
+    300.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.694336,
+    0.522949
+   ],
+   "uv_gl": [
+    0.503906,
+    0.477051,
+    0.694336,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1438,
+    8,
+    602,
+    1063
+   ],
+   "size_mm": [
+    170.0,
+    300.0
+   ],
+   "uv": [
+    0.702148,
+    0.003906,
+    0.996094,
+    0.522949
+   ],
+   "uv_gl": [
+    0.702148,
+    0.477051,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1087,
+    602,
+    390
+   ],
+   "size_mm": [
+    170.0,
+    110.0
+   ],
+   "uv": [
+    0.003906,
+    0.530762,
+    0.297852,
+    0.721191
+   ],
+   "uv_gl": [
+    0.003906,
+    0.278809,
+    0.297852,
+    0.469238
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    626,
+    1087,
+    602,
+    390
+   ],
+   "size_mm": [
+    170.0,
+    110.0
+   ],
+   "uv": [
+    0.305664,
+    0.530762,
+    0.599609,
+    0.721191
+   ],
+   "uv_gl": [
+    0.305664,
+    0.278809,
+    0.599609,
+    0.469238
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 170.0,
+   "H": 300.0,
+   "D": 110.0,
+   "glue": 15.0,
+   "tuck": 38.5,
+   "dust": 76.5,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lk-automotive-link-kit-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lk-automotive-link-kit-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:07Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

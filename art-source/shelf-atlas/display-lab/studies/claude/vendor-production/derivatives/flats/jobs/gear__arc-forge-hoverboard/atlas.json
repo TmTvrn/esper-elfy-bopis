@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-dl-atlas.json",
+   "commit": null,
+   "sha256": "3690d7c7ca0703c0b91558cb6fc071760426c41ff07ad847df10d05546934526"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-art.png",
+   "commit": null,
+   "sha256": "2cb22d4714c9065ee77b6cdd765ad96fcbf064767b8011e10b4e59134cfec195"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "c47761060c119a1c2d102ea3397e354a0d27064a088a62d6960e693bdc902946",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.7117,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.712 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    479,
+    513
+   ],
+   "size_mm": [
+    280.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.237793,
+    0.254395
+   ],
+   "uv_gl": [
+    0.003906,
+    0.745605,
+    0.237793,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    503,
+    8,
+    1369,
+    513
+   ],
+   "size_mm": [
+    800.0,
+    300.0
+   ],
+   "uv": [
+    0.245605,
+    0.003906,
+    0.914062,
+    0.254395
+   ],
+   "uv_gl": [
+    0.245605,
+    0.745605,
+    0.914062,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    537,
+    479,
+    513
+   ],
+   "size_mm": [
+    280.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.262207,
+    0.237793,
+    0.512695
+   ],
+   "uv_gl": [
+    0.003906,
+    0.487305,
+    0.237793,
+    0.737793
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    503,
+    537,
+    1369,
+    513
+   ],
+   "size_mm": [
+    800.0,
+    300.0
+   ],
+   "uv": [
+    0.245605,
+    0.262207,
+    0.914062,
+    0.512695
+   ],
+   "uv_gl": [
+    0.245605,
+    0.487305,
+    0.914062,
+    0.737793
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1066,
+    1369,
+    479
+   ],
+   "size_mm": [
+    800.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.520508,
+    0.672363,
+    0.754395
+   ],
+   "uv_gl": [
+    0.003906,
+    0.245605,
+    0.672363,
+    0.479492
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1561,
+    1369,
+    479
+   ],
+   "size_mm": [
+    800.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.762207,
+    0.672363,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.672363,
+    0.237793
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 800.0,
+   "H": 300.0,
+   "D": 280.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 196.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:09Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 2.22 px/mm"
+}

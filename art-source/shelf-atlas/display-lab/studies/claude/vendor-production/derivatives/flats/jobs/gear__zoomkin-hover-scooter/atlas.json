@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__zoomkin-hover-scooter-dl-atlas.json",
+   "commit": null,
+   "sha256": "f35881d1a658d86bfe9402dea6b8004ea0271df1fe9ba27250cd72856b417781"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__zoomkin-hover-scooter-art.png",
+   "commit": null,
+   "sha256": "8cc3a4a4d5242a51fcdd97d8e1e2fb4377431f663986b39bd8b136fca1305175"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "071fddef9545f584a29f8d6e7ae2206c6bcf7fd533eb8f7a22f150c210dd68f6",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.4183,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.418 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    425,
+    567
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.211426,
+    0.280762
+   ],
+   "uv_gl": [
+    0.003906,
+    0.719238,
+    0.211426,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    449,
+    8,
+    1418,
+    567
+   ],
+   "size_mm": [
+    1000.0,
+    400.0
+   ],
+   "uv": [
+    0.219238,
+    0.003906,
+    0.911621,
+    0.280762
+   ],
+   "uv_gl": [
+    0.219238,
+    0.719238,
+    0.911621,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    591,
+    425,
+    567
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.288574,
+    0.211426,
+    0.56543
+   ],
+   "uv_gl": [
+    0.003906,
+    0.43457,
+    0.211426,
+    0.711426
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    449,
+    591,
+    1418,
+    567
+   ],
+   "size_mm": [
+    1000.0,
+    400.0
+   ],
+   "uv": [
+    0.219238,
+    0.288574,
+    0.911621,
+    0.56543
+   ],
+   "uv_gl": [
+    0.219238,
+    0.43457,
+    0.911621,
+    0.711426
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1174,
+    1418,
+    425
+   ],
+   "size_mm": [
+    1000.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.573242,
+    0.696289,
+    0.780762
+   ],
+   "uv_gl": [
+    0.003906,
+    0.219238,
+    0.696289,
+    0.426758
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1615,
+    1418,
+    425
+   ],
+   "size_mm": [
+    1000.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.788574,
+    0.696289,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.696289,
+    0.211426
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 1000.0,
+   "H": 400.0,
+   "D": 300.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 210.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__zoomkin-hover-scooter-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__zoomkin-hover-scooter-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:14Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__zoomkin-hover-scooter/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 1.77 px/mm"
+}

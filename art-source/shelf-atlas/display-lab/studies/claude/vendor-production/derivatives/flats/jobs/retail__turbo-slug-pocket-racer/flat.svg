@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="945.00mm" height="699.75mm" viewBox="-15.00 -15.00 945.00 699.75">
+<title>retail/turbo-slug-pocket-racer · Turbo Puff racer</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="945.00" height="699.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,593.00 164.77,452.00 166.96,467.27 108.79,548.00 13.03,548.00 12.01,441.35 -3.00,427.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,443.00 617.97,443.00 616.97,548.00 521.21,548.00 463.04,467.27 465.23,452.00 468.00,593.00 466.50,593.00 466.50,598.15 465.84,604.83 463.85,611.40 460.61,617.45 456.26,622.76 450.95,627.11 444.90,630.35 438.33,632.34 431.65,633.00 198.35,633.00 191.67,632.34 185.10,630.35 179.05,627.11 173.74,622.76 169.39,617.45 166.15,611.40 164.16,604.83 163.50,598.15 163.50,593.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4725"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="150.00" height="250.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="300.00" height="250.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="150.00" height="250.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="300.00" height="250.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="300.00" height="150.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="297.00" height="40.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="300.00" height="150.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="297.00" height="40.00"/></clipPath></defs>
+<polygon points="162.00,593.00 164.77,452.00 166.96,467.27 108.79,548.00 13.03,548.00 12.01,441.35 -3.00,427.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,443.00 617.97,443.00 616.97,548.00 521.21,548.00 463.04,467.27 465.23,452.00 468.00,593.00 466.50,593.00 466.50,598.15 465.84,604.83 463.85,611.40 460.61,617.45 456.26,622.76 450.95,627.11 444.90,630.35 438.33,632.34 431.65,633.00 198.35,633.00 191.67,632.34 185.10,630.35 179.05,627.11 173.74,622.76 169.39,617.45 166.15,611.40 164.16,604.83 163.50,598.15 163.50,593.00" fill="#1d0d0c" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(90.000 315.000) rotate(0) translate(-75.000 -125.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="150.00" height="250.00" fill="#1d0d0c" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 380" x="12.00" y="23.50" width="126.00" height="63.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__turbo-slug-pocket-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i30-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="160" text-anchor="middle" xml:space="preserve">TURBO</text>
+<text id="i30-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="340" text-anchor="middle" xml:space="preserve">PUFF</text>
+</defs>
+<rect id="i30-artboard" width="760" height="380" fill="#c8231a"/>
+
+<g id="i30-type-line-1-layers"><use xlink:href="#i30-type-line-1" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i30-type-line-1" fill="#ff8a14"/></g>
+<g id="i30-type-line-2-layers"><use xlink:href="#i30-type-line-2" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i30-type-line-2" fill="#fbe9c6"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(315.000 315.000) rotate(0) translate(-150.000 -125.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="300.00" height="250.00" fill="#1d0d0c" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/retail__turbo-slug-pocket-racer/face.png" xlink:href="../../../faces/retail__turbo-slug-pocket-racer/face.png" x="48.66" y="0.00" width="202.68" height="250.00" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(540.000 315.000) rotate(0) translate(-75.000 -125.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="150.00" height="250.00" fill="#1d0d0c" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 380" x="12.00" y="23.50" width="126.00" height="63.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__turbo-slug-pocket-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i31-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="160" text-anchor="middle" xml:space="preserve">TURBO</text>
+<text id="i31-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="340" text-anchor="middle" xml:space="preserve">PUFF</text>
+</defs>
+<rect id="i31-artboard" width="760" height="380" fill="#c8231a"/>
+
+<g id="i31-type-line-1-layers"><use xlink:href="#i31-type-line-1" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i31-type-line-1" fill="#ff8a14"/></g>
+<g id="i31-type-line-2-layers"><use xlink:href="#i31-type-line-2" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i31-type-line-2" fill="#fbe9c6"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(765.000 315.000) rotate(0) translate(-150.000 -125.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="300.00" height="250.00" fill="#1d0d0c" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 380" x="80.00" y="5.00" width="140.00" height="70.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__turbo-slug-pocket-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i32-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="160" text-anchor="middle" xml:space="preserve">TURBO</text>
+<text id="i32-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="340" text-anchor="middle" xml:space="preserve">PUFF</text>
+</defs>
+<rect id="i32-artboard" width="760" height="380" fill="#c8231a"/>
+
+<g id="i32-type-line-1-layers"><use xlink:href="#i32-type-line-1" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i32-type-line-1" fill="#ff8a14"/></g>
+<g id="i32-type-line-2-layers"><use xlink:href="#i32-type-line-2" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i32-type-line-2" fill="#fbe9c6"/></g>
+</svg><text x="150.00" y="137.50" text-anchor="middle" style="font-family:Inter;font-size:15.00px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="60.00" y="227.50" width="180.00" height="17.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i33-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i33-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i33-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i33-study-mark-line-1-layers"><use xlink:href="#i33-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i33-study-mark-line-2-layers"><use xlink:href="#i33-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(765.000 115.000) rotate(180) translate(-150.000 -75.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="300.00" height="150.00" fill="#1d0d0c" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 380" x="26.75" y="13.38" width="246.50" height="123.25" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__turbo-slug-pocket-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i34-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="160" text-anchor="middle" xml:space="preserve">TURBO</text>
+<text id="i34-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="340" text-anchor="middle" xml:space="preserve">PUFF</text>
+</defs>
+<rect id="i34-artboard" width="760" height="380" fill="#c8231a"/>
+
+<g id="i34-type-line-1-layers"><use xlink:href="#i34-type-line-1" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i34-type-line-1" fill="#ff8a14"/></g>
+<g id="i34-type-line-2-layers"><use xlink:href="#i34-type-line-2" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i34-type-line-2" fill="#fbe9c6"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(765.000 20.000) rotate(180) translate(-148.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="297.00" height="40.00" fill="#1d0d0c" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(315.000 515.000) rotate(0) translate(-150.000 -75.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="300.00" height="150.00" fill="#1d0d0c" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 380" x="26.75" y="13.38" width="246.50" height="123.25" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__turbo-slug-pocket-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i35-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="160" text-anchor="middle" xml:space="preserve">TURBO</text>
+<text id="i35-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="170" font-weight="900" font-style="italic" x="380" y="340" text-anchor="middle" xml:space="preserve">PUFF</text>
+</defs>
+<rect id="i35-artboard" width="760" height="380" fill="#c8231a"/>
+
+<g id="i35-type-line-1-layers"><use xlink:href="#i35-type-line-1" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i35-type-line-1" fill="#ff8a14"/></g>
+<g id="i35-type-line-2-layers"><use xlink:href="#i35-type-line-2" fill="#120c0c" stroke="#120c0c" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i35-type-line-2" fill="#fbe9c6"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(315.000 610.000) rotate(0) translate(-148.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="297.00" height="40.00" fill="#1d0d0c" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="170.00" y="195.00" width="290.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="470.00" y="195.00" width="140.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="620.00" y="195.00" width="290.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="620.00" y="45.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="621.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="170.00" y="445.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="171.50" y="595.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,440.00 0.00,426.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.567" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M465.00,590.00 L165.00,590.00 M615.00,40.00 L915.00,40.00 M165.00,440.00 L15.00,440.00 L15.00,190.00 L165.00,190.00 L165.00,440.00 L465.00,440.00 L465.00,190.00 L915.00,190.00 M615.00,190.00 L615.00,440.00 L465.00,440.00" style="fill:none;stroke:#00a651;stroke-width:0.945;stroke-dasharray:7.56 3.78"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,590.00 L165.00,440.00 L164.00,466.25 L107.25,545.00 L16.00,545.00 L15.00,440.00 L0.00,426.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L465.00,190.00 L466.00,85.00 L557.25,85.00 L614.00,163.75 L615.00,190.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L881.50,0.00 L887.74,0.61 L893.75,2.44 L899.28,5.39 L904.13,9.37 L908.11,14.22 L911.06,19.75 L912.89,25.76 L913.50,32.00 L913.50,40.00 L915.00,40.00 L915.00,440.00 L615.00,440.00 L614.00,545.00 L522.75,545.00 L466.00,466.25 L465.00,440.00 L465.00,590.00 L463.50,590.00 L463.50,598.00 L462.89,604.24 L461.06,610.25 L458.11,615.78 L454.13,620.63 L449.28,624.61 L443.75,627.56 L437.74,629.39 L431.50,630.00 L198.50,630.00 L192.26,629.39 L186.25,627.56 L180.72,624.61 L175.87,620.63 L171.89,615.78 L168.94,610.25 L167.11,604.24 L166.50,598.00 L166.50,590.00 L165.00,590.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.945"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="390.10,322.50 391.65,322.70 393.10,323.30 394.34,324.26 395.30,325.50 395.90,326.95 396.10,328.50 396.10,416.50 395.90,418.05 395.30,419.50 394.34,420.74 393.10,421.70 391.65,422.30 390.10,422.50 235.90,422.50 234.35,422.30 232.90,421.70 231.66,420.74 230.70,419.50 230.10,418.05 229.90,416.50 229.90,328.50 230.10,326.95 230.70,325.50 231.66,324.26 232.90,323.30 234.35,322.70 235.90,322.50" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.134" data-panel="front"/>
+  <polygon points="389.90,325.50 390.87,325.63 391.59,325.92 392.20,326.40 392.68,327.01 392.97,327.73 393.10,328.70 393.10,416.30 392.97,417.27 392.68,417.99 392.20,418.60 391.59,419.08 390.87,419.37 389.90,419.50 236.10,419.50 235.13,419.37 234.41,419.08 233.80,418.60 233.32,417.99 233.03,417.27 232.90,416.30 232.90,328.70 233.03,327.73 233.32,327.01 233.80,326.40 234.41,325.92 235.13,325.63 236.10,325.50" style="fill:none;stroke:#f7941d;stroke-width:0.4725;stroke-dasharray:1.89 1.89"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="658.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/turbo-slug-pocket-racer · Turbo Puff racer</text>
+  <text x="-11.00" y="669.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=250.0 D=150.0 glue=15.0 tuck=40.0 dust=105.0 window=64.9,132.5,166.2,100.0 hang=None · mm</text>
+  <text x="-11.00" y="680.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

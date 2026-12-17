@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-dl-atlas.json",
+   "commit": null,
+   "sha256": "5de9f61c8e5bcd016c0777df293d8ad46a4723391a4b92a2505dfd2ec06a2a9b"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-art.png",
+   "commit": null,
+   "sha256": "2e880b0d2f8300341a7e21586d46a4fef87824030409be9a5e121d8f439a4ef8"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "e2d72ef8dcb8c94faf891e74f8b4ea3c8fda22e993c6c70b0aaaeff130b711b3",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.5212,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.521 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    403,
+    756
+   ],
+   "size_mm": [
+    160.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.200684,
+    0.373047
+   ],
+   "uv_gl": [
+    0.003906,
+    0.626953,
+    0.200684,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    427,
+    8,
+    1008,
+    756
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.208496,
+    0.003906,
+    0.700684,
+    0.373047
+   ],
+   "uv_gl": [
+    0.208496,
+    0.626953,
+    0.700684,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1451,
+    8,
+    403,
+    756
+   ],
+   "size_mm": [
+    160.0,
+    300.0
+   ],
+   "uv": [
+    0.708496,
+    0.003906,
+    0.905273,
+    0.373047
+   ],
+   "uv_gl": [
+    0.708496,
+    0.626953,
+    0.905273,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    780,
+    1008,
+    756
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.380859,
+    0.496094,
+    0.75
+   ],
+   "uv_gl": [
+    0.003906,
+    0.25,
+    0.496094,
+    0.619141
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    780,
+    1008,
+    403
+   ],
+   "size_mm": [
+    400.0,
+    160.0
+   ],
+   "uv": [
+    0.503906,
+    0.380859,
+    0.996094,
+    0.577637
+   ],
+   "uv_gl": [
+    0.503906,
+    0.422363,
+    0.996094,
+    0.619141
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1552,
+    1008,
+    403
+   ],
+   "size_mm": [
+    400.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.757812,
+    0.496094,
+    0.95459
+   ],
+   "uv_gl": [
+    0.003906,
+    0.04541,
+    0.496094,
+    0.242188
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 300.0,
+   "D": 160.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 112.0,
+   "window": "168.0,57.4,196.0,131.9",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:28Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blueberry-current-sail-racer-dl-atlas.json",
+   "commit": null,
+   "sha256": "e7c45f3f3c5db7e6baf9ffaa25e90a937c3fa2b627a7df750d1ef5b7db99bc36"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blueberry-current-sail-racer-art.png",
+   "commit": null,
+   "sha256": "91243120f483a2e639770a30714bf4897372a1a2565bdf21b760ae41d7eb8d8b"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a0bd43c47e8983797c19486508a3d4ed7f2930f9c2ee80afb751ed912c72c0cc",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.0012,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.001 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    400,
+    800
+   ],
+   "size_mm": [
+    200.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.199219,
+    0.394531
+   ],
+   "uv_gl": [
+    0.003906,
+    0.605469,
+    0.199219,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    424,
+    8,
+    937,
+    800
+   ],
+   "size_mm": [
+    468.0,
+    400.0
+   ],
+   "uv": [
+    0.207031,
+    0.003906,
+    0.664551,
+    0.394531
+   ],
+   "uv_gl": [
+    0.207031,
+    0.605469,
+    0.664551,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1377,
+    8,
+    400,
+    800
+   ],
+   "size_mm": [
+    200.0,
+    400.0
+   ],
+   "uv": [
+    0.672363,
+    0.003906,
+    0.867676,
+    0.394531
+   ],
+   "uv_gl": [
+    0.672363,
+    0.605469,
+    0.867676,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    824,
+    937,
+    800
+   ],
+   "size_mm": [
+    468.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.402344,
+    0.461426,
+    0.792969
+   ],
+   "uv_gl": [
+    0.003906,
+    0.207031,
+    0.461426,
+    0.597656
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    961,
+    824,
+    937,
+    400
+   ],
+   "size_mm": [
+    468.0,
+    200.0
+   ],
+   "uv": [
+    0.469238,
+    0.402344,
+    0.926758,
+    0.597656
+   ],
+   "uv_gl": [
+    0.469238,
+    0.402344,
+    0.926758,
+    0.597656
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1640,
+    937,
+    400
+   ],
+   "size_mm": [
+    468.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.800781,
+    0.461426,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.461426,
+    0.199219
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 468.0,
+   "H": 400.0,
+   "D": 200.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 140.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blueberry-current-sail-racer-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blueberry-current-sail-racer-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:53Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blueberry-current-sail-racer/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 1.78 px/mm"
+}

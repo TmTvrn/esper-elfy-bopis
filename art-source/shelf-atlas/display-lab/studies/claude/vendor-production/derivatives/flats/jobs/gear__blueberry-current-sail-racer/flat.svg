@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1381.00mm" height="949.75mm" viewBox="-15.00 -15.00 1381.00 949.75">
+<title>gear/blueberry-current-sail-racer · Split-hull sail racer</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1381.00" height="949.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="212.00,843.00 214.83,652.00 216.97,676.01 139.53,783.00 13.02,783.00 12.01,641.34 -3.00,627.84 -3.00,252.16 12.04,238.63 13.03,203.99 90.47,97.00 216.98,97.00 217.98,237.00 680.02,237.00 681.02,97.00 807.53,97.00 884.97,203.99 882.83,228.00 880.00,36.98 881.50,36.99 881.50,31.85 882.16,25.17 884.15,18.60 887.39,12.55 891.74,7.24 897.05,2.89 903.10,-0.35 909.67,-2.34 916.35,-3.00 1317.65,-3.00 1324.33,-2.34 1330.90,-0.35 1336.95,2.89 1342.26,7.24 1346.61,12.55 1349.85,18.60 1351.84,25.17 1352.50,31.85 1352.50,37.00 1354.00,37.00 1354.00,643.00 885.98,643.00 884.98,783.00 758.47,783.00 681.03,676.01 683.17,652.00 686.00,843.00 684.50,843.00 684.50,848.15 683.84,854.83 681.85,861.40 678.61,867.45 674.26,872.76 668.95,877.11 662.90,880.35 656.33,882.34 649.65,883.00 248.35,883.00 241.67,882.34 235.10,880.35 229.05,877.11 223.74,872.76 219.39,867.45 216.15,861.40 214.16,854.83 213.50,848.15 213.50,843.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6905"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="200.00" height="400.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="468.00" height="400.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="200.00" height="400.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="468.00" height="400.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="468.00" height="200.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="465.00" height="40.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="468.00" height="200.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="465.00" height="40.00"/></clipPath></defs>
+<polygon points="212.00,843.00 214.83,652.00 216.97,676.01 139.53,783.00 13.02,783.00 12.01,641.34 -3.00,627.84 -3.00,252.16 12.04,238.63 13.03,203.99 90.47,97.00 216.98,97.00 217.98,237.00 680.02,237.00 681.02,97.00 807.53,97.00 884.97,203.99 882.83,228.00 880.00,36.98 881.50,36.99 881.50,31.85 882.16,25.17 884.15,18.60 887.39,12.55 891.74,7.24 897.05,2.89 903.10,-0.35 909.67,-2.34 916.35,-3.00 1317.65,-3.00 1324.33,-2.34 1330.90,-0.35 1336.95,2.89 1342.26,7.24 1346.61,12.55 1349.85,18.60 1351.84,25.17 1352.50,31.85 1352.50,37.00 1354.00,37.00 1354.00,643.00 885.98,643.00 884.98,783.00 758.47,783.00 681.03,676.01 683.17,652.00 686.00,843.00 684.50,843.00 684.50,848.15 683.84,854.83 681.85,861.40 678.61,867.45 674.26,872.76 668.95,877.11 662.90,880.35 656.33,882.34 649.65,883.00 248.35,883.00 241.67,882.34 235.10,880.35 229.05,877.11 223.74,872.76 219.39,867.45 216.15,861.40 214.16,854.83 213.50,848.15 213.50,843.00" fill="#eeebe3" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(115.000 440.000) rotate(0) translate(-100.000 -200.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="200.00" height="400.00" fill="#eeebe3" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" x="14.50" y="42.49" width="171.00" height="85.03" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__blueberry-current-sail-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i1-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="i1-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="i1-type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="i1-type-line-1-layers"><use xlink:href="#i1-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i1-type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i1-type-line-2-layers"><use xlink:href="#i1-type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i1-type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i1-type-line-3-layers"><use xlink:href="#i1-type-line-3" fill="#5b3fc4"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(449.000 440.000) rotate(0) translate(-234.000 -200.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="468.00" height="400.00" fill="#eeebe3" data-role="flood"/><g data-role="face" data-fit="cover"><image href="../../../faces/gear__blueberry-current-sail-racer/face.png" xlink:href="../../../faces/gear__blueberry-current-sail-racer/face.png" x="-5.42" y="0.00" width="478.85" height="400.00" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(783.000 440.000) rotate(0) translate(-100.000 -200.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="200.00" height="400.00" fill="#eeebe3" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" x="14.50" y="42.49" width="171.00" height="85.03" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__blueberry-current-sail-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i2-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="i2-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="i2-type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="i2-type-line-1-layers"><use xlink:href="#i2-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i2-type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i2-type-line-2-layers"><use xlink:href="#i2-type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i2-type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i2-type-line-3-layers"><use xlink:href="#i2-type-line-3" fill="#5b3fc4"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1117.000 440.000) rotate(0) translate(-234.000 -200.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="468.00" height="400.00" fill="#eeebe3" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" x="121.38" y="5.00" width="225.24" height="112.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__blueberry-current-sail-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i3-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="i3-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="i3-type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="i3-type-line-1-layers"><use xlink:href="#i3-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i3-type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i3-type-line-2-layers"><use xlink:href="#i3-type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i3-type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i3-type-line-3-layers"><use xlink:href="#i3-type-line-3" fill="#5b3fc4"/></g>
+</svg><text x="234.00" y="220.00" text-anchor="middle" style="font-family:Inter;font-size:24.00px;fill:#1b1b1b" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="93.60" y="367.00" width="280.80" height="28.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i4-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i4-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i4-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i4-study-mark-line-1-layers"><use xlink:href="#i4-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i4-study-mark-line-2-layers"><use xlink:href="#i4-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1117.000 140.000) rotate(180) translate(-234.000 -100.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="468.00" height="200.00" fill="#eeebe3" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" x="42.95" y="5.00" width="382.11" height="190.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__blueberry-current-sail-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i5-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="i5-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="i5-type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="i5-type-line-1-layers"><use xlink:href="#i5-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i5-type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i5-type-line-2-layers"><use xlink:href="#i5-type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i5-type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i5-type-line-3-layers"><use xlink:href="#i5-type-line-3" fill="#5b3fc4"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1117.000 20.000) rotate(180) translate(-232.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="465.00" height="40.00" fill="#eeebe3" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(449.000 740.000) rotate(0) translate(-234.000 -100.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="468.00" height="200.00" fill="#eeebe3" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 605.5 301.08" x="42.95" y="5.00" width="382.11" height="190.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__blueberry-current-sail-racer/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i6-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" letter-spacing="-1.1" x="302.75" y="110.03" text-anchor="middle" xml:space="preserve">Blueberry</text>
+<text id="i6-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="302.75" y="204.06" text-anchor="middle" xml:space="preserve">Current</text>
+<text id="i6-type-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="4.8" x="302.75" y="257.88" text-anchor="middle" xml:space="preserve">SPLIT-HULL SAIL RACER</text>
+</defs>
+
+<g id="i6-type-line-1-layers"><use xlink:href="#i6-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i6-type-line-1" fill="#2a3fbf" stroke="#2a3fbf" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i6-type-line-2-layers"><use xlink:href="#i6-type-line-2" fill="#ffffff" stroke="#ffffff" stroke-width="23" stroke-linejoin="round"/><use xlink:href="#i6-type-line-2" fill="#1a96b4" stroke="#1a96b4" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="i6-type-line-3-layers"><use xlink:href="#i6-type-line-3" fill="#5b3fc4"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(449.000 860.000) rotate(0) translate(-232.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="465.00" height="40.00" fill="#eeebe3" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="245.00" width="190.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="220.00" y="245.00" width="458.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="688.00" y="245.00" width="190.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="888.00" y="245.00" width="458.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="888.00" y="45.00" width="458.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="889.50" y="5.00" width="455.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="220.00" y="645.00" width="458.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+  <rect x="221.50" y="845.00" width="455.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.8286;stroke-dasharray:4.143 4.143"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,253.50 15.00,240.00 15.00,640.00 0.00,626.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.8286" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M683.00,840.00 L215.00,840.00 M883.00,40.00 L1351.00,40.00 M215.00,640.00 L15.00,640.00 L15.00,240.00 L215.00,240.00 L215.00,640.00 L683.00,640.00 L683.00,240.00 L1351.00,240.00 M883.00,240.00 L883.00,640.00 L683.00,640.00" style="fill:none;stroke:#00a651;stroke-width:1.381;stroke-dasharray:11.048 5.524"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M215.00,840.00 L215.00,640.00 L214.00,675.00 L138.00,780.00 L16.00,780.00 L15.00,640.00 L0.00,626.50 L0.00,253.50 L15.00,240.00 L16.00,205.00 L92.00,100.00 L214.00,100.00 L215.00,240.00 L683.00,240.00 L684.00,100.00 L806.00,100.00 L882.00,205.00 L883.00,240.00 L883.00,40.00 L884.50,40.01 L884.50,32.00 L885.11,25.76 L886.94,19.75 L889.89,14.22 L893.87,9.37 L898.72,5.39 L904.25,2.44 L910.26,0.61 L916.50,0.00 L1317.50,0.00 L1323.74,0.61 L1329.75,2.44 L1335.28,5.39 L1340.13,9.37 L1344.11,14.22 L1347.06,19.75 L1348.89,25.76 L1349.50,32.00 L1349.50,40.00 L1351.00,40.00 L1351.00,640.00 L883.00,640.00 L882.00,780.00 L760.00,780.00 L684.00,675.00 L683.00,640.00 L683.00,840.00 L681.50,840.00 L681.50,848.00 L680.89,854.24 L679.06,860.25 L676.11,865.78 L672.13,870.63 L667.28,874.61 L661.75,877.56 L655.74,879.39 L649.50,880.00 L248.50,880.00 L242.26,879.39 L236.25,877.56 L230.72,874.61 L225.87,870.63 L221.89,865.78 L218.94,860.25 L217.11,854.24 L216.50,848.00 L216.50,840.00 L215.00,840.00 M883.00,40.00 L884.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.381"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="908.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/blueberry-current-sail-racer · Split-hull sail racer</text>
+  <text x="-11.00" y="919.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=468.0 H=400.0 D=200.0 glue=15.0 tuck=40.0 dust=140.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="930.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

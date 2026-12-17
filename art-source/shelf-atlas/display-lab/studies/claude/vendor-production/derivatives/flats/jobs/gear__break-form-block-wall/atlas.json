@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__break-form-block-wall-dl-atlas.json",
+   "commit": null,
+   "sha256": "a662dd54a8433051482cbb674191e61830cea237e75950a3bb76c6114cdfe1b7"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__break-form-block-wall-art.png",
+   "commit": null,
+   "sha256": "1ad3e6974b6c41b287bf9216747ff4cfe644df1cf2981f4069ec8ab92b1adbe4"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__break-form-block-wall/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "6376c09ab5b98cab73f21d7c72f5c3e2305aae609b59ce7f96027f107c11f0c9",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.1937,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.194 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    709,
+    812
+   ],
+   "size_mm": [
+    323.0,
+    370.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.350098,
+    0.400391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.599609,
+    0.350098,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    733,
+    8,
+    709,
+    812
+   ],
+   "size_mm": [
+    323.0,
+    370.0
+   ],
+   "uv": [
+    0.35791,
+    0.003906,
+    0.704102,
+    0.400391
+   ],
+   "uv_gl": [
+    0.35791,
+    0.599609,
+    0.704102,
+    0.996094
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    836,
+    812,
+    594
+   ],
+   "size_mm": [
+    370.0,
+    271.0
+   ],
+   "uv": [
+    0.003906,
+    0.408203,
+    0.400391,
+    0.698242
+   ],
+   "uv_gl": [
+    0.003906,
+    0.301758,
+    0.400391,
+    0.591797
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    836,
+    836,
+    709,
+    594
+   ],
+   "size_mm": [
+    323.0,
+    271.0
+   ],
+   "uv": [
+    0.408203,
+    0.408203,
+    0.754395,
+    0.698242
+   ],
+   "uv_gl": [
+    0.408203,
+    0.301758,
+    0.754395,
+    0.591797
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1446,
+    812,
+    594
+   ],
+   "size_mm": [
+    370.0,
+    271.0
+   ],
+   "uv": [
+    0.003906,
+    0.706055,
+    0.400391,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.400391,
+    0.293945
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    836,
+    1446,
+    709,
+    594
+   ],
+   "size_mm": [
+    323.0,
+    271.0
+   ],
+   "uv": [
+    0.408203,
+    0.706055,
+    0.754395,
+    0.996094
+   ],
+   "uv_gl": [
+    0.408203,
+    0.003906,
+    0.754395,
+    0.293945
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 323.0,
+   "H": 271.0,
+   "D": 370.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 145.35,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__break-form-block-wall-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__break-form-block-wall-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__break-form-block-wall/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:02Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__break-form-block-wall/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

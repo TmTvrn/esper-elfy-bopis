@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-dl-atlas.json",
+   "commit": null,
+   "sha256": "3bc9bf1c5170c4a40308e7bdf9ecfec548565ed3f4d81c0368fbb56597ca32de"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-art.png",
+   "commit": null,
+   "sha256": "90fa52e507b9fd0e7da18f4e16af7d64ab8f2b174b2acff276ccf3fed81494db"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8bfc5bc2a52ce5469590c8e30253f9c2dc4c96fe1fcfede6061ec43133283598",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.078,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.078 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    462,
+    769
+   ],
+   "size_mm": [
+    150.0,
+    250.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.229492,
+    0.379395
+   ],
+   "uv_gl": [
+    0.003906,
+    0.620605,
+    0.229492,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    486,
+    8,
+    923,
+    769
+   ],
+   "size_mm": [
+    300.0,
+    250.0
+   ],
+   "uv": [
+    0.237305,
+    0.003906,
+    0.687988,
+    0.379395
+   ],
+   "uv_gl": [
+    0.237305,
+    0.620605,
+    0.687988,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1425,
+    8,
+    462,
+    769
+   ],
+   "size_mm": [
+    150.0,
+    250.0
+   ],
+   "uv": [
+    0.695801,
+    0.003906,
+    0.921387,
+    0.379395
+   ],
+   "uv_gl": [
+    0.695801,
+    0.620605,
+    0.921387,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    793,
+    923,
+    769
+   ],
+   "size_mm": [
+    300.0,
+    250.0
+   ],
+   "uv": [
+    0.003906,
+    0.387207,
+    0.45459,
+    0.762695
+   ],
+   "uv_gl": [
+    0.003906,
+    0.237305,
+    0.45459,
+    0.612793
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    947,
+    793,
+    923,
+    462
+   ],
+   "size_mm": [
+    300.0,
+    150.0
+   ],
+   "uv": [
+    0.462402,
+    0.387207,
+    0.913086,
+    0.612793
+   ],
+   "uv_gl": [
+    0.462402,
+    0.387207,
+    0.913086,
+    0.612793
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1578,
+    923,
+    462
+   ],
+   "size_mm": [
+    300.0,
+    150.0
+   ],
+   "uv": [
+    0.003906,
+    0.770508,
+    0.45459,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.45459,
+    0.229492
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 250.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": "64.9,132.5,166.2,100.0",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:13Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

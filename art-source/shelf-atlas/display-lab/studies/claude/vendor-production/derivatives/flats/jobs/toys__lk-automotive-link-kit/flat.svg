@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="605.00mm" height="666.75mm" viewBox="-15.00 -15.00 605.00 666.75">
+<title>toys/lk-automotive-link-kit · Link Kit</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="605.00" height="666.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="122.00,561.50 124.69,460.50 126.95,468.66 84.47,528.00 13.04,528.00 12.02,449.85 -3.00,436.34 -3.00,160.66 12.07,147.10 13.05,128.34 55.53,69.00 126.96,69.00 127.96,145.50 292.04,145.50 293.04,69.00 364.47,69.00 406.95,128.34 404.69,136.50 402.00,35.48 403.50,35.49 403.50,30.65 404.14,24.20 406.06,17.86 409.18,12.01 413.39,6.89 418.51,2.68 424.36,-0.44 430.70,-2.36 437.15,-3.00 542.85,-3.00 549.30,-2.36 555.64,-0.44 561.49,2.68 566.61,6.89 570.82,12.01 573.94,17.86 575.86,24.20 576.50,30.65 576.50,35.50 578.00,35.50 578.00,451.50 407.96,451.50 406.96,528.00 335.53,528.00 293.05,468.66 295.31,460.50 298.00,561.50 296.50,561.50 296.50,566.35 295.86,572.80 293.94,579.14 290.82,584.99 286.61,590.11 281.49,594.32 275.64,597.44 269.30,599.36 262.85,600.00 157.15,600.00 150.70,599.36 144.36,597.44 138.51,594.32 133.39,590.11 129.18,584.99 126.06,579.14 124.14,572.80 123.50,566.35 123.50,561.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.333375"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="110.00" height="300.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="170.00" height="300.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="110.00" height="300.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="170.00" height="300.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="170.00" height="110.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="167.00" height="38.50"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="170.00" height="110.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="167.00" height="38.50"/></clipPath></defs>
+<polygon points="122.00,561.50 124.69,460.50 126.95,468.66 84.47,528.00 13.04,528.00 12.02,449.85 -3.00,436.34 -3.00,160.66 12.07,147.10 13.05,128.34 55.53,69.00 126.96,69.00 127.96,145.50 292.04,145.50 293.04,69.00 364.47,69.00 406.95,128.34 404.69,136.50 402.00,35.48 403.50,35.49 403.50,30.65 404.14,24.20 406.06,17.86 409.18,12.01 413.39,6.89 418.51,2.68 424.36,-0.44 430.70,-2.36 437.15,-3.00 542.85,-3.00 549.30,-2.36 555.64,-0.44 561.49,2.68 566.61,6.89 570.82,12.01 573.94,17.86 575.86,24.20 576.50,30.65 576.50,35.50 578.00,35.50 578.00,451.50 407.96,451.50 406.96,528.00 335.53,528.00 293.05,468.66 295.31,460.50 298.00,561.50 296.50,561.50 296.50,566.35 295.86,572.80 293.94,579.14 290.82,584.99 286.61,590.11 281.49,594.32 275.64,597.44 269.30,599.36 262.85,600.00 157.15,600.00 150.70,599.36 144.36,597.44 138.51,594.32 133.39,590.11 129.18,584.99 126.06,579.14 124.14,572.80 123.50,566.35 123.50,561.50" fill="#272d32" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(70.000 298.500) rotate(0) translate(-55.000 -150.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="110.00" height="300.00" fill="#272d32" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" x="10.00" y="51.99" width="90.00" height="26.02" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__lk-automotive-link-kit/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i25-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="i25-type-line-1-layers"><use xlink:href="#i25-type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i25-type-line-1" fill="#c9a47a"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(210.000 298.500) rotate(0) translate(-85.000 -150.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="170.00" height="300.00" fill="#272d32" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/toys__lk-automotive-link-kit/face.png" xlink:href="../../../faces/toys__lk-automotive-link-kit/face.png" x="0.00" y="51.92" width="170.00" height="196.15" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(350.000 298.500) rotate(0) translate(-55.000 -150.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="110.00" height="300.00" fill="#272d32" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" x="10.00" y="51.99" width="90.00" height="26.02" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__lk-automotive-link-kit/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i26-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="i26-type-line-1-layers"><use xlink:href="#i26-type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i26-type-line-1" fill="#c9a47a"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(490.000 298.500) rotate(0) translate(-85.000 -150.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="170.00" height="300.00" fill="#272d32" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" x="21.00" y="28.50" width="128.00" height="37.01" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__lk-automotive-link-kit/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i27-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="i27-type-line-1-layers"><use xlink:href="#i27-type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i27-type-line-1" fill="#c9a47a"/></g>
+</svg><text x="85.00" y="165.00" text-anchor="middle" style="font-family:Inter;font-size:10.20px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="34.00" y="274.00" width="102.00" height="21.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i28-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i28-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i28-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i28-study-mark-line-1-layers"><use xlink:href="#i28-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i28-study-mark-line-2-layers"><use xlink:href="#i28-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(490.000 93.500) rotate(180) translate(-85.000 -55.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="170.00" height="110.00" fill="#272d32" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" x="17.00" y="35.34" width="136.00" height="39.32" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__lk-automotive-link-kit/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i29-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="i29-type-line-1-layers"><use xlink:href="#i29-type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i29-type-line-1" fill="#c9a47a"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(490.000 19.250) rotate(180) translate(-83.500 -19.250)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="167.00" height="38.50" fill="#272d32" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(210.000 503.500) rotate(0) translate(-85.000 -55.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="170.00" height="110.00" fill="#272d32" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 651 188.23" x="17.00" y="35.34" width="136.00" height="39.32" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__lk-automotive-link-kit/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 700, "italic": false, "file": "InterDisplay-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i30-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="700" letter-spacing="15.4" x="325.5" y="124.53" text-anchor="middle" xml:space="preserve">LINK KIT</text>
+</defs>
+
+<g id="i30-type-line-1-layers"><use xlink:href="#i30-type-line-1" fill="#1c2740" stroke="#1c2740" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i30-type-line-1" fill="#c9a47a"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(210.000 577.750) rotate(0) translate(-83.500 -19.250)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="167.00" height="38.50" fill="#272d32" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="153.50" width="100.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="130.00" y="153.50" width="160.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="300.00" y="153.50" width="100.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="410.00" y="153.50" width="160.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="410.00" y="43.50" width="160.00" height="100.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="411.50" y="5.00" width="157.00" height="28.50" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="130.00" y="453.50" width="160.00" height="100.00" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+  <rect x="131.50" y="563.50" width="157.00" height="28.50" style="fill:none;stroke:#2e3192;stroke-width:0.40005;stroke-dasharray:2.00025 2.00025"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,162.00 15.00,148.50 15.00,448.50 0.00,435.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.40005" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M295.00,558.50 L125.00,558.50 M405.00,38.50 L575.00,38.50 M125.00,448.50 L15.00,448.50 L15.00,148.50 L125.00,148.50 L125.00,448.50 L295.00,448.50 L295.00,148.50 L575.00,148.50 M405.00,148.50 L405.00,448.50 L295.00,448.50" style="fill:none;stroke:#00a651;stroke-width:0.66675;stroke-dasharray:5.334 2.667"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M125.00,558.50 L125.00,448.50 L124.00,467.62 L82.92,525.00 L16.00,525.00 L15.00,448.50 L0.00,435.00 L0.00,162.00 L15.00,148.50 L16.00,129.38 L57.08,72.00 L124.00,72.00 L125.00,148.50 L295.00,148.50 L296.00,72.00 L362.93,72.00 L404.00,129.38 L405.00,148.50 L405.00,38.50 L406.50,38.51 L406.50,30.80 L407.09,24.79 L408.84,19.01 L411.69,13.69 L415.52,9.02 L420.19,5.19 L425.51,2.34 L431.29,0.59 L437.30,0.00 L542.70,0.00 L548.71,0.59 L554.49,2.34 L559.81,5.19 L564.48,9.02 L568.31,13.69 L571.16,19.01 L572.91,24.79 L573.50,30.80 L573.50,38.50 L575.00,38.50 L575.00,448.50 L405.00,448.50 L404.00,525.00 L337.07,525.00 L296.00,467.62 L295.00,448.50 L295.00,558.50 L293.50,558.50 L293.50,566.20 L292.91,572.21 L291.16,577.99 L288.31,583.31 L284.48,587.98 L279.81,591.81 L274.49,594.66 L268.71,596.41 L262.70,597.00 L157.30,597.00 L151.29,596.41 L145.51,594.66 L140.19,591.81 L135.52,587.98 L131.69,583.31 L128.84,577.99 L127.09,572.21 L126.50,566.20 L126.50,558.50 L125.00,558.50 M405.00,38.50 L406.50,38.50" style="fill:none;stroke:#e4002b;stroke-width:0.66675"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="626.26" style="font-family:sans-serif;font-size:8.60px;fill:#333">toys/lk-automotive-link-kit · Link Kit</text>
+  <text x="-11.00" y="637.00" style="font-family:sans-serif;font-size:8.60px;fill:#333">W=170.0 H=300.0 D=110.0 glue=15.0 tuck=38.5 dust=76.5 window=None hang=None · mm</text>
+  <text x="-11.00" y="647.75" style="font-family:sans-serif;font-size:8.60px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

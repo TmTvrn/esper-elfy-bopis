@@ -1,0 +1,429 @@
+{
+ "job_id": "toys/mobile-mechanic-bench",
+ "title": "Fold-out service bay",
+ "board": "construction",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton (window)",
+ "package_format": "carton",
+ "package_mm": [
+  400.0,
+  300.0,
+  160.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 300.0,
+   "D": 160.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 112.0,
+   "window": "168.0,57.4,196.0,131.9",
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1165.0,
+   769.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     200.0,
+     160.0,
+     300.0
+    ],
+    "bleed_rect": [
+     12.0,
+     197.0,
+     166.0,
+     306.0
+    ],
+    "safe_rect": [
+     20.0,
+     205.0,
+     150.0,
+     290.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     175.0,
+     200.0,
+     400.0,
+     300.0
+    ],
+    "bleed_rect": [
+     172.0,
+     197.0,
+     406.0,
+     306.0
+    ],
+    "safe_rect": [
+     180.0,
+     205.0,
+     390.0,
+     290.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     575.0,
+     200.0,
+     160.0,
+     300.0
+    ],
+    "bleed_rect": [
+     572.0,
+     197.0,
+     166.0,
+     306.0
+    ],
+    "safe_rect": [
+     580.0,
+     205.0,
+     150.0,
+     290.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     735.0,
+     200.0,
+     400.0,
+     300.0
+    ],
+    "bleed_rect": [
+     732.0,
+     197.0,
+     406.0,
+     306.0
+    ],
+    "safe_rect": [
+     740.0,
+     205.0,
+     390.0,
+     290.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     735.0,
+     40.0,
+     400.0,
+     160.0
+    ],
+    "bleed_rect": [
+     732.0,
+     37.0,
+     406.0,
+     166.0
+    ],
+    "safe_rect": [
+     740.0,
+     45.0,
+     390.0,
+     150.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     736.5,
+     0.0,
+     397.0,
+     40.0
+    ],
+    "bleed_rect": [
+     733.5,
+     -3.0,
+     403.0,
+     46.0
+    ],
+    "safe_rect": [
+     741.5,
+     5.0,
+     387.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     175.0,
+     500.0,
+     400.0,
+     160.0
+    ],
+    "bleed_rect": [
+     172.0,
+     497.0,
+     406.0,
+     166.0
+    ],
+    "safe_rect": [
+     180.0,
+     505.0,
+     390.0,
+     150.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     176.5,
+     660.0,
+     397.0,
+     40.0
+    ],
+    "bleed_rect": [
+     173.5,
+     657.0,
+     403.0,
+     46.0
+    ],
+    "safe_rect": [
+     181.5,
+     665.0,
+     387.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "panel": "front",
+    "shape": "rrect",
+    "kind": "die-cut",
+    "bbox": [
+     343.0,
+     257.4,
+     196.0,
+     131.9
+    ],
+    "points": [
+     [
+      531.09,
+      257.4
+     ],
+     [
+      533.13,
+      257.67
+     ],
+     [
+      535.04,
+      258.46
+     ],
+     [
+      536.68,
+      259.72
+     ],
+     [
+      537.94,
+      261.36
+     ],
+     [
+      538.73,
+      263.27
+     ],
+     [
+      539.0,
+      265.31
+     ],
+     [
+      539.0,
+      381.39
+     ],
+     [
+      538.73,
+      383.43
+     ],
+     [
+      537.94,
+      385.34
+     ],
+     [
+      536.68,
+      386.98
+     ],
+     [
+      535.04,
+      388.24
+     ],
+     [
+      533.13,
+      389.03
+     ],
+     [
+      531.09,
+      389.3
+     ],
+     [
+      350.91,
+      389.3
+     ],
+     [
+      348.87,
+      389.03
+     ],
+     [
+      346.96,
+      388.24
+     ],
+     [
+      345.32,
+      386.98
+     ],
+     [
+      344.06,
+      385.34
+     ],
+     [
+      343.27,
+      383.43
+     ],
+     [
+      343.0,
+      381.39
+     ],
+     [
+      343.0,
+      265.31
+     ],
+     [
+      343.27,
+      263.27
+     ],
+     [
+      344.06,
+      261.36
+     ],
+     [
+      345.32,
+      259.72
+     ],
+     [
+      346.96,
+      258.46
+     ],
+     [
+      348.87,
+      257.67
+     ],
+     [
+      350.91,
+      257.4
+     ]
+    ]
+   }
+  ],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     200.0,
+     15.0,
+     300.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 4965.68,
+  "crease_length_mm": 3440.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(400.0,300.0,160.0, window='168.0,57.4,196.0,131.9')"
+  }
+ },
+ "window_spec": "168.0,57.4,196.0,131.9",
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#2f3439"
+ },
+ "dominant_colour": "#231e1c",
+ "edge_colour": "#2f3439",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/face.png",
+   "sha256": "e5a70fb64e7d01ff8b1851dddfcb157482ca792d9846ed73099d012af069f864",
+   "px": [
+    1407,
+    814
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/type.svg",
+  "sha256": "7eb8f40cb8a546b93cab306d39aa6523d3b7f75ce4e15eea6d577ba965510226",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1165 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": [
+  "atlas-window-filled"
+ ]
+}

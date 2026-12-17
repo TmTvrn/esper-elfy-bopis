@@ -1,0 +1,311 @@
+{
+ "job_id": "toys/night-owl-veyr-scout",
+ "title": "Veyr Scout",
+ "board": "veyr",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  600.0,
+  345.0,
+  400.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 600.0,
+   "H": 345.0,
+   "D": 400.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 270.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   2045.0,
+   1294.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     440.0,
+     400.0,
+     345.0
+    ],
+    "bleed_rect": [
+     12.0,
+     437.0,
+     406.0,
+     351.0
+    ],
+    "safe_rect": [
+     20.0,
+     445.0,
+     390.0,
+     335.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     415.0,
+     440.0,
+     600.0,
+     345.0
+    ],
+    "bleed_rect": [
+     412.0,
+     437.0,
+     606.0,
+     351.0
+    ],
+    "safe_rect": [
+     420.0,
+     445.0,
+     590.0,
+     335.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     1015.0,
+     440.0,
+     400.0,
+     345.0
+    ],
+    "bleed_rect": [
+     1012.0,
+     437.0,
+     406.0,
+     351.0
+    ],
+    "safe_rect": [
+     1020.0,
+     445.0,
+     390.0,
+     335.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     1415.0,
+     440.0,
+     600.0,
+     345.0
+    ],
+    "bleed_rect": [
+     1412.0,
+     437.0,
+     606.0,
+     351.0
+    ],
+    "safe_rect": [
+     1420.0,
+     445.0,
+     590.0,
+     335.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     1415.0,
+     40.0,
+     600.0,
+     400.0
+    ],
+    "bleed_rect": [
+     1412.0,
+     37.0,
+     606.0,
+     406.0
+    ],
+    "safe_rect": [
+     1420.0,
+     45.0,
+     590.0,
+     390.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     1416.5,
+     0.0,
+     597.0,
+     40.0
+    ],
+    "bleed_rect": [
+     1413.5,
+     -3.0,
+     603.0,
+     46.0
+    ],
+    "safe_rect": [
+     1421.5,
+     5.0,
+     587.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     415.0,
+     785.0,
+     600.0,
+     400.0
+    ],
+    "bleed_rect": [
+     412.0,
+     782.0,
+     606.0,
+     406.0
+    ],
+    "safe_rect": [
+     420.0,
+     790.0,
+     590.0,
+     390.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     416.5,
+     1185.0,
+     597.0,
+     40.0
+    ],
+    "bleed_rect": [
+     413.5,
+     1182.0,
+     603.0,
+     46.0
+    ],
+    "safe_rect": [
+     421.5,
+     1190.0,
+     587.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     440.0,
+     15.0,
+     345.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 8163.74,
+  "crease_length_mm": 5380.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(600.0,345.0,400.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "detail",
+  "flood": "#222225"
+ },
+ "dominant_colour": "#231e1c",
+ "edge_colour": "#222225",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/face.png",
+   "sha256": "7e8d83a8901900cf4c4f0e1e119ba43bc6fdc5122456cd9c3b0500173cc21a58",
+   "px": [
+    1196,
+    92
+   ],
+   "role": "front"
+  },
+  {
+   "file": "mark.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/mark.png",
+   "sha256": "e2e186cc37ed2e0aaddecd43a27d8d20119ab910eca686ec94e047df908835dc",
+   "px": [
+    1367,
+    763
+   ],
+   "role": "mark"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/type.svg",
+  "sha256": "e41ed19013c53959408a770cc93d5c9d040a57d84f23c80669f45b3cc80d61a6",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "2045 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": []
+}
