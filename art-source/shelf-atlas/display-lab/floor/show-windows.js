@@ -6,6 +6,9 @@ import { bitWindow, pixelsWindow, heroesWindow, titansWindow, adventureWindow, v
 import { fluffWindow, friendsWindow, palsWindow, gamesWindow, puzzleWindow, dressWindow, homesWindow } from './attic-windows.js'
 import { actions, sets, softVinyl, collectors } from './collector-fronts.js'
 import { skyAndWater } from './science-front.js'
+import { consoles, videoGames, handhelds } from './electro-fronts.js'
+import { modelKits, buildingSets, crafts } from './maker-fronts.js'
+import { discovery, rescue, hatchery, arcade } from './original-fronts.js'
 import { featureKit } from './feature-kit.js'
 import { anchors } from './anchors.js'
 import { trackWindow, flightWindow, brickWindow, marbleWindow, boilerWindow,
@@ -19,10 +22,20 @@ export const windows=[
   [6,'Dress Circle • Perfume bows',44,fashion],
   [7,'Little Homes • Pocket parlors',44,miniWorlds],
   [8,'Palace Charms • Pearl lockets',36,accessories],
+  [9,'Signal Club • Split controller',58,consoles],
+  [10,'Spellbound • Living bookends',75,videoGames],
+  [11,'Pocket Pixels • Charm pets',60,handhelds],
   [12,'Twin Tabletop Games',70,electronics],
+  [13,'Lift Crew • Airlift kits',34,modelKits],
+  [14,'Fold City • Clock towers',21,buildingSets],
+  [15,'Ink Parade • Paint palettes',22,crafts],
   [16,'Sky & Water • Science bench',13,skyAndWater],
   [19,'Prize Claw',30,pocketToys],
   [20,'Cabinet 13 • Court of fools',9,collectors],
+  [21,'Discovery Lab • Tide and thunder',13,discovery],
+  [22,'Build & Rescue • Robot lift',23,rescue],
+  [23,'Hatchwood • First hatch',14,hatchery],
+  [24,'Studio Arcade • Orbital game',67,arcade],
   [25,'Motor Pool • Photo finish',46,trackWindow],
   [26,'Cloud Racers • Flight school',6,flightWindow],
   [27,'Brickworks • The brick press',24,brickWindow],
@@ -51,7 +64,7 @@ export const windows=[
 export const windowTour=windows.map(([id,name,ref])=>{
   const l=anchors.findIndex(list=>list.some(([n])=>n===id))
   const [,x,z,q]=anchors[l].find(([n])=>n===id)
-  const a=q*Math.PI/2,d=id===19?3.06:3.89,u=id===19?.17:0
+  const a=q*Math.PI/2,d=({3:3.37,14:3.38,19:3.06})[id]??3.89,u=id===19?.17:0
   return ['front'+id,name,ref,l,x+d*Math.sin(a)+u*Math.cos(a),z+d*Math.cos(a)-u*Math.sin(a),x,z,1.76]
 })
 

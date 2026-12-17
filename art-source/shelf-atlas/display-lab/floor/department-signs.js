@@ -14,13 +14,13 @@ const tones={
 const designs=[
   ['rocket','burst'],['brass','steps'],['pool','towers'],['berry','sprout'],
   ['cobalt','robot'],['rose','crown'],['lagoon','towers'],['coral','gem'],
-  ['night','pixel'],['lime','pixel'],['pool','robot'],['night','signal'],
+  ['night','controller'],['lime','cartridge'],['pool','pocket'],['night','signal'],
   ['cobalt','wing'],['rocket','bricks'],['coral','burst'],['lagoon','lab'],
   ['rocket','signal'],['berry','crown'],['rose','burst'],['brass','gem'],
-  ['lagoon','lab'],['cobalt','bricks'],['orchard','sprout'],['night','pixel'],
+  ['lagoon','lab'],['cobalt','bricks'],['orchard','sprout'],['night','stick'],
   ['cobalt','finish'],['pool','wing'],['rocket','bricks'],['lagoon','steps'],
   ['fern','lab'],['lime','bounce'],['pool','bounce'],['brass','wing'],
-  ['lime','pixel'],['night','signal'],['rocket','burst'],['cobalt','robot'],
+  ['lime','dpad'],['night','signal'],['rocket','burst'],['cobalt','robot'],
   ['orchard','towers'],['berry','gem'],['lime','robot'],['rose','sprout'],
   ['coral','bounce'],['lagoon','sprout'],['berry','bounce'],['rocket','steps'],
   ['fern','bricks'],['rose','crown'],['brass','towers']
@@ -92,15 +92,55 @@ function emblem({box,base,pop,trim},form,x,y,z){
         piece(.324*i,h-.7,.087,.162,base,0,.232)
       }else piece(.324*i,h-.409,.179,.086,paper)
     }
-  }else if(form==='pixel'||form==='robot'){
+  }else if(form==='controller'){
+    piece(0,.068,.947,.398,trim)
+    for(const k of [-1,1])piece(k*.396,-.073,.309,.682,trim,k*.263)
+    piece(0,.021,.824,.272,base)
+    for(const a of [0,Math.PI/2])piece(-.278,.054,.226,.077,paper,a)
+    for(const k of [-1,1])dot(.257+k*.076,.036+k*.047,.083,k===1?pop:paper)
+    piece(0,-.166,.187,.203,trim)
+    piece(0,-.17,.066,.122,pop)
+  }else if(form==='cartridge'){
+    piece(0,0,.823,.8,trim)
+    piece(0,-.394,.703,.151,pop)
+    for(let k=-2;k<=2;k++)piece(k*.111,-.414,.055,.096,paper)
+    piece(0,.094,.606,.483,base)
+    dot(0,.113,.269,pop)
+    dot(0,.143,.124,paper)
+    for(const k of [-1,1])piece(k*.248,-.249,.155,.041,base)
+  }else if(form==='pocket'){
+    piece(0,0,.624,.914,trim)
+    piece(.024,.14,.578,.473,base)
+    piece(.024,.14,.421,.311,pop)
+    dot(-.059,.18,.109,paper)
+    for(const a of [0,Math.PI/2])piece(-.141,-.245,.192,.063,base,a)
+    for(const k of [-1,1])dot(.149+k*.056,-.247+k*.046,.086,k===1?pop:base)
+    piece(0,-.379,.173,.036,paper)
+  }else if(form==='stick'){
+    piece(0,-.259,.967,.278,trim)
+    piece(0,-.324,.808,.069,base)
+    piece(.095,.074,.122,.581,paper,-.261)
+    piece(-.282,-.063,.202,.125,pop)
+    for(const a of [0,Math.PI/4])piece(.179,.374,.404,.404,pop,a)
+    dot(.088,.456,.086,paper)
+  }else if(form==='dpad'){
+    for(const angle of [0,Math.PI/2]){
+      piece(0,0,.887,.339,trim,angle)
+      piece(0,0,.808,.26,base,angle)
+    }
+    for(const d of [-.327,.327]){
+      dot(d,0,.084,paper)
+      dot(0,d,.084,paper)
+    }
+    dot(0,0,.158,pop)
+  }else if(form==='robot'){
     piece(0,-.013,.864,.583,trim)
     piece(0,.001,.683,.342,base,0,.242)
     for(const k of [-1,1]){
       piece(k*.137,.042,.073,.137,paper,0,.26)
       piece(k*.49,-.019,.144,.305,pop)
       piece(k*.236,.397,.102,.357,pop,-k*.493)
-      if(form==='pixel')piece(k*.221,-.396,.172,.201,trim)
-      else dot(k*.328,.586,.136,paper)
+      dot(k*.328,.586,.136,paper)
     }
   }else if(form==='sprout'||form==='wing'||form==='crown'){
     for(const k of [-1,1]){

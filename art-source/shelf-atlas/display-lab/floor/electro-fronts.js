@@ -1,0 +1,167 @@
+// Small sculptures on the outside cheeks of the three electronics bays.
+// Face each one into the aisle, including its figure and raised trim.
+const {cos,sin,PI}=Math
+const sides=[-1,1],ink='#161537',cream='#fff2d0',gold='#ffbf33',brass='#a05528'
+const purple='#673eb6',lilac='#ba96ff',ice='#88f7fd',cyan='#1ccedc',rose='#ff5679'
+
+function turn(kit,x,z,angle){
+  const c=cos(angle),s=sin(angle)
+  const X=(u,v)=>x+c*u+s*v,Z=(u,v)=>z-s*u+c*v
+  const put=(kind,u,y,v,w,h,d,color,rx=0,a=0,rz=0)=>
+    kit.put(kind,X(u,v),y,Z(u,v),w,h,d,color,rx,angle+a,rz)
+  const box=(...p)=>put('box',...p)
+  const disc=(u,y,v,d,t,color)=>put('rod',u,y,v,d,t,d,color,PI/2)
+  const oval=(u,y,v,w,h,d,color,rz=0)=>put('bead',u,y,v,w,h,d,color,0,0,rz)
+  const figure=(id,u,y,v,size)=>kit.figure(id,X(u,v),y,Z(u,v),size,angle)
+  const logo=(key,u,y,v,w,h)=>kit.logo(key,X(u,v),y,Z(u,v),w,h,angle)
+  return {put,box,disc,oval,figure,logo}
+}
+
+// 09 • Signal Club. Pull apart the two button wells of the controller
+// from 147. Each side carries a figure on its own shoulder button.
+export function consoles(kit){
+  for(const s of sides){
+    const left=s<0,trim=left?cyan:rose,light=left?ice:gold
+    const {box,disc,oval,figure,logo}=turn(kit,s*2.679,.106,-s*.581)
+    for(const y of [1.27,2.048])kit.box(s*2.866,y,.054,.288,.105,.132,ink)
+    // Offset palm grip, rubber lip and thumb stick.
+    oval(.064*s,.963,-.009,.389,.978,.223,purple,s*.166)
+    oval(.093*s,.829,.031,.325,.644,.165,lilac,s*.166)
+    oval(.099*s,.81,.051,.314,.623,.168,'#482678',s*.166)
+    for(let j=0;j<3;j++)box(.115*s,.654+.052*j,.134,.13+.035*j,.019,.021,trim)
+    disc(-s*.017,1.021,.083,.307,.097,ink)
+    disc(-s*.017,1.021,.141,.218,.063,trim)
+    disc(-s*.017,1.021,.195,.237,.057,lilac)
+    disc(-s*.017,1.021,.229,.177,.025,purple)
+    disc(0,1.399,-.017,.633,.135,ink)
+    disc(0,1.399,.044,.624,.067,trim)
+    disc(0,1.399,.078,.578,.052,purple)
+    disc(0,1.399,.107,.487,.024,'#402461')
+    if(left){
+      for(const a of [0,PI/2]){
+        box(0,1.399,.135,.438,.151,.052,ink,0,0,a)
+        box(0,1.399,.173,.404,.123,.057,cream,0,0,a)
+      }
+      disc(0,1.399,.205,.077,.019,'#c6b5ce')
+    }else{
+      for(const [u,y,color] of [[0,1.55,gold],[-.151,1.399,lilac],[.151,1.399,rose],[0,1.248,cyan]]){
+        disc(u,y,.136,.171,.055,ink)
+        oval(u,y,.177,.144,.144,.112,color)
+        oval(u-.019,y+.028,.225,.05,.021,.015,cream,.35)
+      }
+    }
+    // Twin profiles of the dark socket, with a band of bright pixels.
+    disc(0,2.027,-.169,.523,.029,trim)
+    disc(0,2.027,-.145,.487,.022,ink)
+    box(0,1.698,.011,.513,.121,.309,ink)
+    box(0,1.769,.013,.525,.047,.322,light)
+    figure(left?'scoreblaze':'voltkin',0,1.793,left?.09:.056,left?.546:.49)
+    for(const j of [-2,-1,0,1,2]){
+      const h=.067+.052*(2-Math.abs(j))
+      box(j*.094,2.421+h/2,-.062,.066,h,.076,j?trim:light)
+    }
+    box(0,2.351,-.095,.119,.179,.161,purple)
+    box(0,2.418,.003,.551,.155,.09,ink)
+    logo('signal',0,2.421,.057,.554,.171)
+  }
+}
+
+// 10 • Spellbound. Two tall locked volumes fit the narrow strip beyond
+// the PC boxes. Only the pop-up leaves above the cap extend inboard.
+export function videoGames(kit){
+  for(const s of sides){
+    const mage=s<0,x=2.794*s,leather=mage?'#412363':'#882b4a'
+    const jewel=mage?'#d257fc':'#42f9ce',pages='#ffdda1'
+    kit.box(x,.053,.013,.414,.106,.62,ink)
+    // Horizontal guides, with ribbon markers hanging over the fore-edge.
+    for(let j=0;j<3;j++){
+      const a=(j-1)*.063*s,y=.19+j*.176,tint=[leather,'#146478',leather][j]
+      const {box}=turn(kit,x,.015,a)
+      box(0,y,0,.337,.129,.552,pages)
+      box(.165*s,y,0,.037,.15,.563,tint)
+      for(const k of sides)box(0,y+k*.073,0,.367,.028,.579,tint)
+      box(-s*.056,y+.029,.287,.074,.097,.023,j===1?rose:gold)
+    }
+    kit.box(x,1.294,-.013,.293,1.322,.422,pages)
+    for(const k of sides)kit.box(x+k*.161,1.294,-.006,.033,1.326,.491,leather)
+    kit.put('rod',x,1.294,.191,.362,1.325,.236,leather)
+    for(const y of [.697,.797,1.792,1.892]){
+      kit.put('rod',x,y,.191,.381,.049,.256,brass)
+      kit.put('rod',x,y,.194,.384,.021,.261,gold)
+    }
+    // A large keyhole and a cut jewel on opposite spines.
+    const seal=turn(kit,x,.291,-s*.538)
+    for(const k of sides){
+      seal.put('gem',0,1.296+.302*k,.016,.111,.188,.054,gold)
+      seal.put('gem',0,1.296+.302*k,.041,.075,.135,.041,jewel)
+    }
+    seal.box(0,1.296,.018,.256,.256,.051,brass,0,0,PI/4)
+    seal.box(0,1.296,.045,.226,.226,.028,gold,0,0,PI/4)
+    seal.disc(0,1.296,.062,.218,.032,ink)
+    if(mage){
+      seal.put('gem',0,1.296,.085,.136,.208,.095,jewel)
+      seal.put('gem',-.014,1.321,.129,.041,.078,.024,cream)
+    }else{
+      seal.disc(0,1.321,.085,.085,.021,jewel)
+      seal.put('spire',0,1.268,.084,.083,.103,.028,jewel)
+    }
+    // The book opens across the top. The spine follows the pedestal,
+    // leaving room to flare the inner pages toward the sign.
+    kit.box(x,1.98,.037,.395,.048,.534,brass)
+    kit.box(x,2.015,.037,.41,.029,.555,gold)
+    const {box,put,figure}=turn(kit,s*2.634,.118,-s*.572)
+    box(s*.159,2.062,.033,.346,.074,.26,leather)
+    for(const j of sides){
+      for(let i=0;i<3;i++){
+        const a=.124+i*.274,r=.157-i*.013
+        box(j*r*cos(a),2.102+r*sin(a),-.026,2*r,.021,.315,i===0?leather:i===1?pages:cream,0,0,j*a)
+      }
+    }
+    put('rod',0,2.122,.102,.161,.039,.164,gold)
+    figure(mage?'sporelight_drifter':'keybrat',0,2.142,.122,mage?.546:.516)
+  }
+}
+
+// 11 • Pocket Pixels. Two clip-on pet charms, each with a miniature
+// diorama inside the display. Both hang above the counter standees.
+export function handhelds(kit){
+  for(const s of sides){
+    const sea=s>0,rim=sea?'#0ca4be':'#eb4e9d',shell=sea?'#67e3c4':'#edabed'
+    const face=sea?'#124693':'#6a379b',light=sea?ice:'#ffe7a7'
+    const x=s*2.552,z=-.085
+    const {put,box,disc,oval,figure}=turn(kit,x,z,-s*.527)
+    kit.box(2.779*s,2.589,z-.044,.472,.065,.073,ink)
+    kit.box(2.937*s,2.526,z-.044,.154,.219,.142,rim)
+    // A gold clip loop, in front of the short hook.
+    disc(0,2.583,0,.19,.055,gold)
+    disc(0,2.583,.03,.128,.023,ink)
+    disc(0,2.588,.054,.062,.047,cream)
+    box(0,2.484,.018,.081,.124,.078,gold)
+    disc(0,2.044,-.017,.899,.147,rim)
+    disc(0,2.044,.063,.858,.062,light)
+    disc(0,2.044,.097,.827,.049,shell)
+    for(const j of sides){
+      if(sea){
+        oval(j*.267,2.358,.004,.188,.269,.112,rim,-j*.641)
+        oval(j*.267,2.358,.063,.127,.234,.065,shell,-j*.641)
+        oval(j*.396,1.917,.048,.156,.222,.116,gold,j*.406)
+      }else{
+        put('spire',j*.256,2.388,.013,.252,.291,.135,rim,0,0,-j*.328)
+        put('spire',j*.256,2.388,.083,.184,.183,.051,light,0,0,-j*.328)
+        oval(j*.225,1.702,.037,.204,.135,.177,rim,-j*.185)
+      }
+    }
+    box(0,2.09,.132,.593,.471,.052,face)
+    box(0,2.09,.162,.539,.43,.031,light)
+    box(0,2.09,.183,.502,.401,.021,ink)
+    put('rod',0,1.892,.299,.43,.038,.263,face)
+    put('rod',0,1.915,.299,.386,.014,.257,light)
+    figure(sea?'tidebauble':'pipkin_wisp',0,1.922,sea?.363:.297,sea?.331:.338)
+    for(const j of [-1,0,1]){
+      const u=j*.175,y=1.742+j*j*.031,d=j?.109:.144
+      disc(u,y,.125,d+.026,.043,rim)
+      oval(u,y,.164,d,d,.085,j?light:gold)
+      oval(u-.011,y+.027,.202,d*.329,.019,.019,cream,.45)
+    }
+  }
+}
