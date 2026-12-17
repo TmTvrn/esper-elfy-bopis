@@ -223,10 +223,12 @@ export function keyWindow(kit){
     }
   }
   box(0,1.228,.173,.087,.324,.081,gold)
-  put('rod',0,.235,.36,.787,.305,.486,red)
-  for(const y of [.113,.376])put('rod',0,y,.36,.846,.055,.5,gold)
-  for(let i=-3;i<=3;i++)box(i*.083,.248,.581-.008*i*i,.029,.219,.03,paper,0,0,i%2?.41:-.41)
-  figure('windup_envoy',0,.404,.341,.636,-.211)
+  // Clear the clock behind both versions of the winding key.
+  const drum=.373
+  put('rod',0,.235,drum,.787,.305,.438,red)
+  for(const y of [.113,.376])put('rod',0,y,drum,.846,.055,.458,gold)
+  for(let i=-3;i<=3;i++)box(i*.083,.248,drum+.204-.008*i*i,.029,.219,.03,paper,0,0,i%2?.41:-.41)
+  figure('windup_envoy',0,.404,drum-.007,.46,-.211)
   logo('clockshop',0,1.807,.397,1.466,.483)
 }
 

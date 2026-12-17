@@ -46,6 +46,9 @@ import { valetSineCast } from './valet-sine-cast.js'
 import { mirrorwightCast } from './mirrorwight-cast.js'
 import { huskwingCast } from './huskwing-cast.js'
 import { sidelongCast } from './sidelong-cast.js'
+import { vugCast } from './vug-cast.js'
+import { comethornCast } from './comethorn-cast.js'
+import { windupEnvoyCast } from './windup-envoy-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -296,6 +299,9 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='mirrorwight')return mirrorwightCast()
   if(toy.userData.model==='huskwing')return huskwingCast()
   if(toy.userData.model==='sidelong')return sidelongCast()
+  if(toy.userData.model==='vug')return vugCast()
+  if(toy.userData.model==='comethorn')return comethornCast()
+  if(toy.userData.model==='windup_envoy')return windupEnvoyCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
