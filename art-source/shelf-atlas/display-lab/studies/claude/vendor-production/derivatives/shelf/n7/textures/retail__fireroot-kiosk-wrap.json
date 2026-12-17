@@ -2,6 +2,7 @@
  "job_id": "retail/fireroot-kiosk",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__fireroot-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__fireroot-kiosk/atlas.png",

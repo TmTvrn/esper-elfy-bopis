@@ -2,6 +2,7 @@
  "job_id": "retail/lumnal-prismelt",
  "kind": "box",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__lumnal-prismelt.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__lumnal-prismelt/atlas.png",

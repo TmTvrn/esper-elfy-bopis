@@ -2,6 +2,7 @@
  "job_id": "retail/sporesip-nectar",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sporesip-nectar.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/atlas.png",
@@ -9,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/atlas.json",
-   "sha256": "0b8996fd7432a1a5daacc2b5ca96a52b926a21d87f336bd8f2b71ba2aa6f63bb"
+   "sha256": "908376c63d741084d80233bb37981425bc110980f017067ebf80450134e46d74"
   }
  ],
  "note": null,

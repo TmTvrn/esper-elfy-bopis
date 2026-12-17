@@ -2,6 +2,7 @@
  "job_id": "retail/solghee-sunspill",
  "kind": "decal",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__solghee-sunspill.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solghee-sunspill/atlas.png",

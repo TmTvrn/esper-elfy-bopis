@@ -2,6 +2,7 @@
  "job_id": "retail/moonmilk-night-shakes",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__moonmilk-night-shakes.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__moonmilk-night-shakes/atlas.png",

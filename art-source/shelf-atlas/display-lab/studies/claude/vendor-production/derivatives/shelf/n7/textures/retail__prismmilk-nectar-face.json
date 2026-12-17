@@ -1,0 +1,21 @@
+{
+ "job_id": "retail/prismmilk-nectar",
+ "kind": "face",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
+ "faces": {
+  "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
+  "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
+   "sha256": "222bd37c9d68d3a6eb50a05781f01a2d6be88904589e0633086a3db222905750"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
+   "sha256": "5216bbcf09ff97aed31f65e852f2ff5f81d1b881b5f808e74e86a307a30b4489"
+  }
+ ],
+ "note": "extracted faces on a proxy matching the face form (see size_basis)",
+ "reason": null
+}

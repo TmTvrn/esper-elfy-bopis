@@ -2,6 +2,7 @@
  "job_id": "retail/void-snacks-puff-pouches",
  "kind": "box",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__void-snacks-puff-pouches.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__void-snacks-puff-pouches/atlas.png",

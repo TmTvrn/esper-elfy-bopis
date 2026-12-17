@@ -2,6 +2,7 @@
  "job_id": "retail/citralore-kiosk",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__citralore-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__citralore-kiosk/atlas.png",

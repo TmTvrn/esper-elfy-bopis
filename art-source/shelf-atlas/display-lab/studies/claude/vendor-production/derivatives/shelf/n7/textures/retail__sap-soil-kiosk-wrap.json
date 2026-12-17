@@ -2,6 +2,7 @@
  "job_id": "retail/sap-soil-kiosk",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__sap-soil-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sap-soil-kiosk/atlas.png",

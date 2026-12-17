@@ -2,6 +2,7 @@
  "job_id": "retail/petalfast-kiosk",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__petalfast-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/atlas.png",
@@ -9,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/atlas.json",
-   "sha256": "c7518ea63dd1bf63f8e9ac1fca263d49b8eac79f77115f929558c383a61ac14a"
+   "sha256": "0fc6d4f5980899ef3240b5f60d7e87ab8e50d329301466e3f70cbccb17b27c6f"
   }
  ],
  "note": null,

@@ -2,6 +2,7 @@
  "job_id": "retail/wildcell-brightseed",
  "kind": "wrap",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__wildcell-brightseed.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__wildcell-brightseed/atlas.png",

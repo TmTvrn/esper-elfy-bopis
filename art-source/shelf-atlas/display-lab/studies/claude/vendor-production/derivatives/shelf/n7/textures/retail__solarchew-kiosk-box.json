@@ -2,6 +2,7 @@
  "job_id": "retail/solarchew-kiosk",
  "kind": "box",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__solarchew-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/atlas.png",
@@ -9,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/atlas.json",
-   "sha256": "b136156531af2823b4a71f0367d6aabccf4250963c87a4b8fc4b923960c31171"
+   "sha256": "b2c1e1cc9cc19013df946d06b18fcd3af787afcea8484ac2bb9bc6fcf4d3c2a2"
   }
  ],
  "note": null,

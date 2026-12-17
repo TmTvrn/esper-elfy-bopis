@@ -2,6 +2,7 @@
  "job_id": "retail/licoria-kiosk",
  "kind": "box",
  "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__licoria-kiosk.png",
+ "faces": null,
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/atlas.png",
@@ -9,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/atlas.json",
-   "sha256": "7b5a3327674c5a4c0b5ec1867d58f7b96b4502e65a7e18ce49ab848ddf8e87df"
+   "sha256": "8341b759c557b23e94b1f1f02c0809369ed0bd076728a0a21c59b949b48a5738"
   }
  ],
  "note": null,
