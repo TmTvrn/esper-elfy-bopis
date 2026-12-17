@@ -1,0 +1,236 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/expedition-end.js b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
+index 3a04833..662380f 100644
+--- a/art-source/shelf-atlas/display-lab/floor/expedition-end.js
++++ b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
+@@ -76,6 +76,8 @@ export function expeditionEnd(kit){
+   box(0,.629,.491,.768,.146,.042,pine)
+   label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
+   figure('ranger_gecko',-.155,.8,.303,.699,-.045)
++  // Longsight scouts beside Moplurk at the end of the rope bridge.
++  figure('longsight',.3,.8,.33,.3,-.3)
+ 
+   // The enamel compass on the pack's left shoulder. A pair of small
+   // binoculars pokes out of the pocket beneath it.
+@@ -130,7 +132,8 @@ export function expeditionEnd(kit){
+   cord(u-.112,1.467,u-.144,1.507,.355,.017,lagoon)
+   cord(u-.144,1.507,u-.151,1.558,.355,.014,lagoon)
+   ball(u-.151,1.56,.358,.027,gold)
+-  for(const [x,y,k] of [[-.56,.885,-1],[.376,.855,1],[.487,.979,1],[-.504,1.579,-1]]){
++  // The low right cluster moved up to the lamp to leave the bridge end to Longsight.
++  for(const [x,y,k] of [[-.56,.885,-1],[.56,1.06,1],[.487,.979,1],[-.504,1.579,-1]]){
+     for(let i=0;i<3;i++){
+       const a=k*(.235+i*.523)
+       oval(x+.073*sin(a),y+.073*cos(a),.177,.077,.189,.042,[leaf,green,lime][i],-a)
+diff --git a/art-source/shelf-atlas/display-lab/floor/goo-shelf.js b/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
+index e0507db..d2074fe 100644
+--- a/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
++++ b/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
+@@ -69,16 +69,18 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
+   logo('goo',.492,2.103,.433,2.981,1.124)
+   strip(.509,1.559,.223,3.198,.113,.273,ink)
+   strip(.509,1.551,.37,3.236,.067,.02,mint)
+-  for(const x of [-.724,.033,.96,1.704]){
++  // Five tanks share the mini lab. Swarmhusk joins from the capsule window.
++  const labTanks=[-.85,-.175,.5,1.175,1.85]
++  for(const x of labTanks){
+     tank(x,1.488,.342,.128,.173,teal)
+     tank(x,1.416,.342,.206,.045,gold)
+     droop(x,1.398,.362,.028,.058,lime)
+   }
+-  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial'].entries()){
+-    const x=[-.724,.033,.96,1.704][i]
++  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial','swarmhusk'].entries()){
++    const x=labTanks[i]
+     tank(x,.846,.35,.521,.163,i%2?berry:teal)
+     tank(x,.924,.35,.539,.037,i%2?rose:mint)
+-    figure(id,x,.943,.349,[.434,.435,.53,.469][i],i===2?-.31:.028)
++    figure(id,x,.943,.349,[.434,.435,.53,.469,.38][i],i===2?-.31:.028)
+   }
+   strip(0,.687,.328,5.925,.112,.628,ink)
+   for(let i=0;i<36;i++)disc(-2.863+.164*i,.687,.651,.073,i%2?grass:lime)
+diff --git a/art-source/shelf-atlas/display-lab/floor/plush.js b/art-source/shelf-atlas/display-lab/floor/plush.js
+index 79f16f3..933d3e7 100644
+--- a/art-source/shelf-atlas/display-lab/floor/plush.js
++++ b/art-source/shelf-atlas/display-lab/floor/plush.js
+@@ -70,7 +70,7 @@ function softIsland({box,put,solid,logo,figure}) {
+         if(side<0 && Math.abs(j)<2){
+           if(i===2)continue // The sign occupies this part of the curved shelf.
+           if(i===3){
+-            figure('orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a)
++            figure(j===0?'four_phases_3d':'orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a,'plush')
+             continue
+           }
+         }
+diff --git a/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js b/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
+index 33b9f83..462b64e 100644
+--- a/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
++++ b/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
+@@ -85,7 +85,7 @@ function palace({box,put,ball,art,label,logo,figure}){
+     box(x,1.681,.832,.512,.578,.051,ink)
+     if(i%2){
+       box(x,1.963,1.015,.044,.051,.337,gold)
+-      figure('keybrat',x,1.384,1.139,.546,i*.091)
++      figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
+     }else figure('maw_chest',x,1.349,1.18,.544,-.12*i)
+     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js b/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
+index 8572084..732af68 100644
+--- a/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
++++ b/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
+@@ -39,6 +39,8 @@ export function orchestra(kit){
+       box(x+j*.394,.133,.612,.082,.048,.018,c)
+     }
+     figure(id,x-.159*s,.169,.392,.352,.188*s)
++    // The El Dorado pack includes the Ring-Moon Hat from the locket window.
++    if(id==='el_dorado_3d')figure('el_dorado_hat_3d',x+.33,.169,.45,.15,-.2)
+     // A miniature snare and two crossed sticks under a bright cymbal.
+     const u=x+.217*s
+     post(u,.239,.406,.217,.141,c)
+diff --git a/art-source/shelf-atlas/display-lab/floor/soft-ends.js b/art-source/shelf-atlas/display-lab/floor/soft-ends.js
+index f2d2382..722c24d 100644
+--- a/art-source/shelf-atlas/display-lab/floor/soft-ends.js
++++ b/art-source/shelf-atlas/display-lab/floor/soft-ends.js
+@@ -127,6 +127,8 @@ export function nurseryEnd(kit){
+   }
+   stick(.535,1.439,.535,1.617,.252,.016,jade)
+   figure('brood_pod_3d',.535,1.282,.253,.184,-.18)
++  // Yolk hatches on the moss between the cradles, above the Enchanted Egg cartons.
++  figure('yolk',.067,.623,.3,.22,0)
+   // A silk cradle with a ring of hanging starlight around the wings.
+   const cocoon=.074
+   oval(cocoon,1.161,.061,.39,.924,.038,haze)
+diff --git a/art-source/shelf-atlas/display-lab/floor/splash-wall.js b/art-source/shelf-atlas/display-lab/floor/splash-wall.js
+index e254b24..6c09c6f 100644
+--- a/art-source/shelf-atlas/display-lab/floor/splash-wall.js
++++ b/art-source/shelf-atlas/display-lab/floor/splash-wall.js
+@@ -41,7 +41,8 @@ function play({put,box,ball,art,label,logo,figure,rotor}){
+     box(x,1.323,.785,.567,.603,.134,paper)
+     box(x,1.278,.867,.539,.461,.053,i%2?ink:navy)
+     box(x,1.06,1.188,.571,.076,.598,pool)
+-    figure(i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
++    // The last tray seats the Drowned Bather from the Sky & Water basin.
++    figure(i===5?'drowned_bather_3d':i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
+     logo('splash',x,1.555,.911,.417,.115)
+     box(x,1.084,1.486,.561,.083,.037,i%2?gold:orange)
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+index e3e6964..5d2b510 100644
+--- a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
++++ b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+@@ -36,7 +36,7 @@ const chefs=[
+   ['curdle',teal,mint,.491,-.1],
+   ['brittle',plum,peach,.536,-.18],
+   ['dinner_server',teal,butter,.534,-.117],
+-  ['010-07',red],
++  ['sommelier_3d',red,butter,.5,-.12],
+   ['pith',jam,butter,.527,-.18],
+   ['must',teal,mint,.527,-.48]
+ ]
+diff --git a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js b/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
+index b1b4348..775e3cf 100644
+--- a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
++++ b/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
+@@ -60,7 +60,7 @@ function odd(api){
+       box(v,1.406,.49,.566,.753,.073,c)
+       box(v,1.061,.939,.578,.098,.889,c)
+       for(const s of [-1,1])box(v+s*.266,1.219,.946,.042,.347,.787,berry)
+-      figure(['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
++      figure(i===2&&j===-1?'quillbreach':['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
+       logo('odd',v,1.689,.536,.537,.176)
+     }
+   }
+diff --git a/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs b/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
+index fcd27bf..b065e93 100644
+--- a/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
+@@ -64,7 +64,7 @@ test('the three lenses and light trail stay above the Loop number and below the
+ // Windows for the young colony, both paper folds and the spinning
+ // pincushion. Sample above the stocks and below the existing wordmarks.
+ for(const [display,draw,count,cast,region,limits] of [
+-  ['Expedition',expeditionEnd,4,['ranger_gecko'],
++  ['Expedition',expeditionEnd,4,['ranger_gecko','longsight'],
+     p=>p.x>.11&&p.x<.481&&p.y>1.34&&p.y<1.672&&p.z>.26,[.088,.493,1.317,1.689,.55]],
+   ['Paper Works',paperWorks,7,['cone_tusker','scrivener_3d','spore_abbot_3d','wickerwight','weeping_palm_3d'],
+     p=>p.x>1.07&&p.x<2.85&&p.y>2.125&&p.z>.1,[1.053,2.86,2.103,2.71,.65]],
+diff --git a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
+index 70818c3..a11534d 100644
+--- a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
+@@ -42,7 +42,7 @@ test('the name shared by an island and wall leads to the right fixture',()=>{
+   }
+ })
+ 
+-test('the Split Grins stage matches the cartons below and Yolk stays at First hatch',()=>{
++test('the Split Grins stage matches the cartons below and Yolk hatches at the nursery and First hatch',()=>{
+   const figures=[],logos=[]
+   const ignore=()=>{}
+   cabinetWall.build({
+@@ -61,7 +61,7 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
+     assert.equal(copies.length,2,id)
+     assert.ok(copies.some(f=>f.x===upperBox[i].x && f.y<upperBox[i].y),id)
+   }
+-  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key),['front23'])
++  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key).sort(),['front23','nursery'])
+ })
+ 
+ for(const [id,homes,front,neighbor] of [
+diff --git a/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs b/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
+index 8ea6413..dc0b029 100644
+--- a/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
+@@ -52,7 +52,7 @@ test('each Liloon phase fits one position on the curved Moon Buddies trays',()=>
+ })
+ 
+ test('the three assortments retain their stock, pilots and full-size samples',()=>{
+-  assert.deepEqual(shelves.figures,[...Array(4).fill('orbitot'),...Array(5).fill('galaxy_stirrer'),'nebulurk',...Array(4).fill('patchgrowl')])
++  assert.deepEqual(shelves.figures,['orbitot','four_phases_3d','orbitot','orbitot',...Array(5).fill('galaxy_stirrer'),'nebulurk',...Array(4).fill('patchgrowl')])
+   assert.deepEqual(gates.figures,Array(3).fill('orbitot'))
+   assert.equal(shelves.solids.filter(s=>s==='Moon Buddies').length,5)
+   assert.equal(shelves.art.length,56)
+diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+index 19d34a7..4e7cb59 100644
+--- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+@@ -98,7 +98,17 @@ const choices={
+   tolling_hollow_small_3d:['organ','The small bell is a component shared by two instrument assemblies.'],
+   copycat_marcel_3d:['tricks','The mirror act is built around the mimic.'],
+   lady_gloss_3d:['vanity','The Heart mirror keeps Lady Gloss beside her matching reflection.'],
+-  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.']
++  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.'],
++  // Shelf homes for nine former window-only figures. Each window previews its toy.
++  drowned_bather_3d:['splash','The last Pond Pals tray seats the bather. The Sky & Water basin previews it.'],
++  el_dorado_hat_3d:['orchestraKits','The El Dorado kit includes the Ring-Moon Hat. The pearl locket case previews it.'],
++  four_phases_3d:['plush','The Moon Buddies plush ring shelves The Four Phases. The starfield game previews it.'],
++  longsight:['expedition','Longsight scouts from the Adventure Club pack, above eye level. The radar game previews it.'],
++  palmseer:['puzzle','A Keepers of the Vault case holds Palmseer. The jewel-pairs window previews the game.'],
++  quillbreach:['odd','Odd Squad shelves the spined sample. The capsule machine shows it in a sample pod.'],
++  sommelier_3d:['bake','Tiny Batch boxes The Decanter beside Dinner Server. Tea for two previews it.'],
++  swarmhusk:['goo','The fifth Gloop Lab tank holds Swarmhusk. The capsule machine shows it in a sample pod.'],
++  yolk:['nursery','Hatchwood sells the Enchanted Egg and shows Yolk above it. First hatch previews the reveal.']
+ }
+ 
+ // These associations are deliberate. Department IDs alone conflate
+@@ -113,7 +123,8 @@ const related={
+   motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
+   'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31','front1'],
+   front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
+-  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
++  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34'],
++  nursery:['front23'],puzzle:['front45'],bake:['front47']
+ }
+ const special={
+   'pipkin_wisp/kiosk':'winner','scoreblaze/kiosk':'winner','voltkin/kiosk':'winner',
+@@ -122,7 +133,11 @@ const special={
+   'tolling_hollow_small_3d/orchestraKits':'instrument part',
+   'busling/island-claw':'track demonstration','garden_sentry/island-hatch':'hatchling',
+   'mendmoss/island-drums':'lookout','lustre_wane/island-drums':'gatekeeper',
+-  'cerebrax_3d/front35':'undecided window'
++  'cerebrax_3d/front35':'undecided window',
++  // Windows in another department that preview a toy sold on its own shelf.
++  'drowned_bather_3d/front16':'window preview','el_dorado_hat_3d/front8':'accessory preview',
++  'four_phases_3d/front12':'window preview','longsight/front12':'window preview',
++  'quillbreach/front4':'capsule sample','swarmhusk/front4':'capsule sample'
+ }
+ 
+ // This pilot log is separate from the proposed assignments. Check the

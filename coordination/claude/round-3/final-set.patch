@@ -1,0 +1,419 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/attic-walls.js b/art-source/shelf-atlas/display-lab/floor/attic-walls.js
+index 348816c..4dcee3c 100644
+--- a/art-source/shelf-atlas/display-lab/floor/attic-walls.js
++++ b/art-source/shelf-atlas/display-lab/floor/attic-walls.js
+@@ -281,18 +281,25 @@ function dressingRoom(api) {
+     sets.forEach((row,i)=>stock(api,row,x,.232+i*.825,2.332,.655,1.478,c))
+     wardrobe(api,x,side)
+     label(side<0?'STAR CAPES':'MOON MASKS',x,2.636,1.613,0,2.264,.348,base,ivory)
+-    // A two-tone masquerade crest floats between the turrets.
++    // A fan of folded jewel lancets after Vitreel (Gallery): upright,
++    // faceted glass in gold leading, read as glasswork rather than a face.
+     for(const k of [-1,1]) {
+-      put('gem',x+k*.563,4.853,1.235,1.231,.932,.428,c,0,0,k*.42)
+-      put('rod',x+k*.398,4.792,1.471,.53,.092,.491,gold,half)
+-      put('rod',x+k*.398,4.792,1.535,.37,.097,.314,ink,half)
+-      ball(x+k*.358,4.839,1.604,.126,pearl)
+       const tower=x+1.003*k
+       put('rod',tower,5.564,.843,.429,.612,.429,ivory)
+       put('spire',tower,6.361,.843,.624,1.047,.624,c)
+       ball(tower,6.958,.843,.169,gold)
+     }
+-    put('gem',x,4.889,1.443,.442,.97,.318,gold)
++    for(const [u,h,a,glass] of [[-.66,.7,.34,ice],[-.35,.9,.17,c],[0,1.05,0,blush],[.35,.9,-.17,c],[.66,.7,-.34,ice]]){
++      const v=4.38+h/2, z=1.27+(u?0:.04)
++      put('gem',x+u,v,z,.4,h+.1,.34,gold,0,0,a)
++      put('gem',x+u,v,z+.05,.3,h-.04,.28,glass,0,0,a)
++      put('gem',x+u-Math.sin(a)*h*.12,v+Math.cos(a)*h*.12,z+.1,.12,h*.42,.2,pearl,0,0,a)
++      // Cross leading, not a central quill, so no lancet reads as a feather.
++      for(const t of [-.2,.16]){
++        const w=.3*(1-Math.abs(t)*1.6)
++        put('rod',x+u-Math.sin(a)*h*t,v+Math.cos(a)*h*t,z+.16,.024,w,.024,gold,0,0,a+half)
++      }
++    }
+     put('spire',x,5.841,.798,2.359,1.101,1.258,base)
+     for(let j=-5;j<=5;j++) ball(x+j*.215,5.233,1.614,.082,pearl)
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/expedition-end.js b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
+index 3a04833..662380f 100644
+--- a/art-source/shelf-atlas/display-lab/floor/expedition-end.js
++++ b/art-source/shelf-atlas/display-lab/floor/expedition-end.js
+@@ -76,6 +76,8 @@ export function expeditionEnd(kit){
+   box(0,.629,.491,.768,.146,.042,pine)
+   label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
+   figure('ranger_gecko',-.155,.8,.303,.699,-.045)
++  // Longsight scouts beside Moplurk at the end of the rope bridge.
++  figure('longsight',.3,.8,.33,.3,-.3)
+ 
+   // The enamel compass on the pack's left shoulder. A pair of small
+   // binoculars pokes out of the pocket beneath it.
+@@ -130,7 +132,8 @@ export function expeditionEnd(kit){
+   cord(u-.112,1.467,u-.144,1.507,.355,.017,lagoon)
+   cord(u-.144,1.507,u-.151,1.558,.355,.014,lagoon)
+   ball(u-.151,1.56,.358,.027,gold)
+-  for(const [x,y,k] of [[-.56,.885,-1],[.376,.855,1],[.487,.979,1],[-.504,1.579,-1]]){
++  // The low right cluster moved up to the lamp to leave the bridge end to Longsight.
++  for(const [x,y,k] of [[-.56,.885,-1],[.56,1.06,1],[.487,.979,1],[-.504,1.579,-1]]){
+     for(let i=0;i<3;i++){
+       const a=k*(.235+i*.523)
+       oval(x+.073*sin(a),y+.073*cos(a),.177,.077,.189,.042,[leaf,green,lime][i],-a)
+diff --git a/art-source/shelf-atlas/display-lab/floor/goo-shelf.js b/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
+index e0507db..d2074fe 100644
+--- a/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
++++ b/art-source/shelf-atlas/display-lab/floor/goo-shelf.js
+@@ -69,16 +69,18 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
+   logo('goo',.492,2.103,.433,2.981,1.124)
+   strip(.509,1.559,.223,3.198,.113,.273,ink)
+   strip(.509,1.551,.37,3.236,.067,.02,mint)
+-  for(const x of [-.724,.033,.96,1.704]){
++  // Five tanks share the mini lab. Swarmhusk joins from the capsule window.
++  const labTanks=[-.85,-.175,.5,1.175,1.85]
++  for(const x of labTanks){
+     tank(x,1.488,.342,.128,.173,teal)
+     tank(x,1.416,.342,.206,.045,gold)
+     droop(x,1.398,.362,.028,.058,lime)
+   }
+-  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial'].entries()){
+-    const x=[-.724,.033,.96,1.704][i]
++  for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial','swarmhusk'].entries()){
++    const x=labTanks[i]
+     tank(x,.846,.35,.521,.163,i%2?berry:teal)
+     tank(x,.924,.35,.539,.037,i%2?rose:mint)
+-    figure(id,x,.943,.349,[.434,.435,.53,.469][i],i===2?-.31:.028)
++    figure(id,x,.943,.349,[.434,.435,.53,.469,.38][i],i===2?-.31:.028)
+   }
+   strip(0,.687,.328,5.925,.112,.628,ink)
+   for(let i=0;i<36;i++)disc(-2.863+.164*i,.687,.651,.073,i%2?grass:lime)
+diff --git a/art-source/shelf-atlas/display-lab/floor/lantern-car.js b/art-source/shelf-atlas/display-lab/floor/lantern-car.js
+index a2ad1ca..1595427 100644
+--- a/art-source/shelf-atlas/display-lab/floor/lantern-car.js
++++ b/art-source/shelf-atlas/display-lab/floor/lantern-car.js
+@@ -23,55 +23,56 @@ function scroll(g,c,r,...points){
+   part(g,new TubeGeometry(path,14,r,5),c,0,0,0)
+ }
+ 
+-// Wings are cloisonné plates with a separate gold rim, veins and eyespots.
+-// Both faces are finished for views on the ascent and from the balcony.
+-function luna(g){
++// Two open harp hoops after Twill, each a gold outer rail and a brass
++// inner rail bridged by three strings with pulse beads. The rails never
++// close, so the crest reads as an instrument, not wings. A single lens
++// rides the spool between them. Both faces are finished.
++const TILT=.21, SHRINK=.9
++function harp(g){
+   const crest=new Group()
+   crest.position.y=2.59
+   g.add(crest)
+-  const fore=new Shape()
+-  fore.moveTo(.035,.307)
+-  fore.bezierCurveTo(.137,.671,.527,.841,.783,.877)
+-  fore.bezierCurveTo(.677,.73,.769,.559,.548,.443)
+-  fore.bezierCurveTo(.418,.374,.132,.286,.035,.307)
+-  const hind=new Shape()
+-  hind.moveTo(.045,.304)
+-  hind.bezierCurveTo(.238,.517,.56,.415,.581,.245)
+-  hind.bezierCurveTo(.606,.092,.705,.046,.808,.031)
+-  hind.bezierCurveTo(.589,-.028,.483,.214,.384,.134)
+-  hind.bezierCurveTo(.27,.043,.137,.171,.045,.304)
+-  const wings=[new ShapeGeometry(fore,16),new ShapeGeometry(hind,16)]
++  const beads=[mint,pink,silk]
+   for(const side of sides){
+-    const wing=new Group()
+-    if(side<0)wing.rotation.y=pi
+-    crest.add(wing)
+-    for(const face of sides){
+-      const oval=(c,x,y,z,w,h,a=0)=>{part(wing,disk,c,x,y,face*z,w,h,1).rotation.z=a}
+-      for(const [i,shape] of wings.entries()){
+-        part(wing,shape,gold,0,0,.01*face)
+-        part(wing,shape,i?violet:deep,.028,i?.02:.038,.014*face,.92,.92)
+-        part(wing,shape,i?lilac:jade,.05,i?.046:.097,.018*face,.819,.81)
+-      }
+-      const vein=(a,b,c,d)=>scroll(wing,gold,.008,...[a,b,c,d].map(p=>[...p,.026*face]))
+-      vein([.045,.327],[.279,.511],[.411,.694],[.704,.812])
+-      vein([.052,.318],[.228,.408],[.408,.424],[.597,.585])
+-      vein([.09,.304],[.249,.343],[.385,.403],[.545,.241])
+-      oval(gold,.477,.557,.037,.105,.076,.55)
+-      oval(plum,.477,.557,.04,.081,.055,.55)
+-      oval(mint,.491,.57,.043,.041,.036)
+-      oval(silk,.511,.581,.045,.013,.012)
+-      oval(violet,.325,.246,.036,.088,.063)
+-      oval(gold,.328,.25,.038,.059,.042)
+-      for(let j=0;j<4;j++)oval(silk,.194+j*.068,.531+j*.056,.038,.016,.021,.33)
++    const hoop=new Group()
++    if(side<0)hoop.rotation.y=pi
++    // Lean each hoop about 12° outward from its spool end so the pair reads
++    // as two harps rather than a pair of spectacles. Stay in the old box.
++    // Pivot on the spool end of the rails at (.07,.33) and scale to fit.
++    const k=TILT?SHRINK:1,c=Math.cos(TILT),sn=Math.sin(TILT)
++    hoop.rotation.z=-TILT
++    hoop.scale.setScalar(k)
++    hoop.position.set(side*(.07-k*(.07*c+.33*sn)),.33-k*(-.07*sn+.33*c)+(TILT?.065:0),0)
++    crest.add(hoop)
++    const rail=(c,r,...pts)=>scroll(hoop,c,r,...pts.map(([x,y])=>[x,y,0]))
++    // Outer rail: up from the spool, over the top and down to an open end.
++    rail(gold,.024,[.07,.36],[.15,.79],[.6,.86],[.74,.62])
++    rail(gold,.024,[.74,.62],[.79,.44],[.77,.17],[.66,.08])
++    rail(violet,.012,[.08,.37],[.16,.77],[.59,.84],[.72,.61])
++    // Inner rail: a shallow neck that stops short of the outer end.
++    rail(brass,.018,[.09,.3],[.25,.27],[.46,.35],[.59,.24])
++    dot(hoop,gold,.66,.08,0,.038)
++    dot(hoop,lilac,.59,.24,0,.032)
++    for(const [i,[x0,y0,x1,y1]] of [[.22,.294,.25,.76],[.38,.31,.45,.82],[.53,.29,.66,.72]].entries()){
++      rail(silk,.006,[x0,y0],[x0+(x1-x0)*.33,y0+(y1-y0)*.33],[x0+(x1-x0)*.66,y0+(y1-y0)*.66],[x1,y1])
++      const t=.45+.08*i, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t
++      dot(hoop,gold,x,y,0,.036,.036,.026)
++      dot(hoop,beads[i],x,y,0,.028,.028,.034)
+     }
+-    scroll(wing,gold,.011,[.022,.474,0],[.047,.58,0],[.127,.781,0],[.226,.756,0])
+-    dot(wing,silk,.226,.756,0,.029)
+   }
++  // Spool, cap and the lens, finished on both faces.
+   dot(crest,plum,0,.307,0,.084,.214,.089)
+   part(crest,gem,gold,0,.325,0,.083,.185,.105)
+-  for(const k of sides)dot(crest,mint,0,.35,k*.084,.045,.088,.031)
+   dot(crest,gold,0,.499,0,.065)
+   dot(crest,silk,0,.105,0,.04,.08,.04)
++  for(const face of sides){
++    part(crest,ring,gold,0,.36,face*.094,.068,.068,.068)
++    const glass=(c,r,z)=>{const o=part(crest,disk,c,0,.36,face*z,r,r,1);o.rotation.y=face<0?pi:0;return o}
++    glass(deep,.064,.096)
++    glass(mint,.05,.099)
++    // An off-centre glint reads as glass, not a pupil.
++    glass(silk,.014,.102).position.set(-.024*face,.385,face*.102)
++  }
+ }
+ 
+ function cabin(frame,glass){
+@@ -119,7 +120,7 @@ function cabin(frame,glass){
+     }
+     for(let i=-4;i<=4;i++)dot(frame,i%2?gold:silk,.179*i,2.456,s*1.012,.023,.023,.007)
+   }
+-  luna(frame)
++  harp(frame)
+ }
+ 
+ // A flexible glazed gate follows a quarter-circle into each inside pocket.
+diff --git a/art-source/shelf-atlas/display-lab/floor/play.js b/art-source/shelf-atlas/display-lab/floor/play.js
+index 0785735..1b23608 100644
+--- a/art-source/shelf-atlas/display-lab/floor/play.js
++++ b/art-source/shelf-atlas/display-lab/floor/play.js
+@@ -503,6 +503,12 @@ const views = {
+   sweep:{from:[.34,STEP+1.62,30.38],to:[0,STEP+1.55,21.85]},
+   lantern:{from:[2.24,1.62,9.85],to:[6.35,2.75,7.4]},
+   balconyLift:{from:[6.35,STEP+1.62,2.31],to:[6.35,STEP+1.86,6.4]},
++  // The lift crest. The car parks on the camera's floor, so each view
++  // frames it at one height: 01 past the crane arm, 02 and 03 across the
++  // atrium from the rear rail. Add &eye=cart for cart height.
++  liftCrest:{from:[3.4,2.4,9.4],to:[6.35,3.05,7.42]},
++  liftCrestLoop:{from:[6.35,STEP+1.62,26.4],to:[6.35,STEP+3.0,7.42]},
++  liftCrestAttic:{from:[6.35,top+1.62,26.4],to:[6.35,top+3.0,7.42]},
+   moth:{from:[6.35,STEP+1.62,5.165],to:[6.35,STEP+2.56,0]},
+   atticExit:{from:[6.35,top+1.62,5.174],to:[6.35,top+2.47,0]},
+   lanternView:{from:[6.35,STEP+1.62,7.42],to:[0,STEP+1.89,20]},
+diff --git a/art-source/shelf-atlas/display-lab/floor/plush.js b/art-source/shelf-atlas/display-lab/floor/plush.js
+index 79f16f3..933d3e7 100644
+--- a/art-source/shelf-atlas/display-lab/floor/plush.js
++++ b/art-source/shelf-atlas/display-lab/floor/plush.js
+@@ -70,7 +70,7 @@ function softIsland({box,put,solid,logo,figure}) {
+         if(side<0 && Math.abs(j)<2){
+           if(i===2)continue // The sign occupies this part of the curved shelf.
+           if(i===3){
+-            figure('orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a)
++            figure(j===0?'four_phases_3d':'orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a,'plush')
+             continue
+           }
+         }
+diff --git a/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js b/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
+index 33b9f83..462b64e 100644
+--- a/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
++++ b/art-source/shelf-atlas/display-lab/floor/puzzle-wall.js
+@@ -85,7 +85,7 @@ function palace({box,put,ball,art,label,logo,figure}){
+     box(x,1.681,.832,.512,.578,.051,ink)
+     if(i%2){
+       box(x,1.963,1.015,.044,.051,.337,gold)
+-      figure('keybrat',x,1.384,1.139,.546,i*.091)
++      figure(i===1?'palmseer':'keybrat',x,1.384,1.139,.546,i*.091)
+     }else figure('maw_chest',x,1.349,1.18,.544,-.12*i)
+     box(x,1.388,1.472,.592,.104,.07,i%2?aqua:gold)
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js b/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
+index 8572084..732af68 100644
+--- a/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
++++ b/art-source/shelf-atlas/display-lab/floor/showtime-shelves.js
+@@ -39,6 +39,8 @@ export function orchestra(kit){
+       box(x+j*.394,.133,.612,.082,.048,.018,c)
+     }
+     figure(id,x-.159*s,.169,.392,.352,.188*s)
++    // The El Dorado pack includes the Ring-Moon Hat from the locket window.
++    if(id==='el_dorado_3d')figure('el_dorado_hat_3d',x+.33,.169,.45,.15,-.2)
+     // A miniature snare and two crossed sticks under a bright cymbal.
+     const u=x+.217*s
+     post(u,.239,.406,.217,.141,c)
+diff --git a/art-source/shelf-atlas/display-lab/floor/soft-ends.js b/art-source/shelf-atlas/display-lab/floor/soft-ends.js
+index f2d2382..722c24d 100644
+--- a/art-source/shelf-atlas/display-lab/floor/soft-ends.js
++++ b/art-source/shelf-atlas/display-lab/floor/soft-ends.js
+@@ -127,6 +127,8 @@ export function nurseryEnd(kit){
+   }
+   stick(.535,1.439,.535,1.617,.252,.016,jade)
+   figure('brood_pod_3d',.535,1.282,.253,.184,-.18)
++  // Yolk hatches on the moss between the cradles, above the Enchanted Egg cartons.
++  figure('yolk',.067,.623,.3,.22,0)
+   // A silk cradle with a ring of hanging starlight around the wings.
+   const cocoon=.074
+   oval(cocoon,1.161,.061,.39,.924,.038,haze)
+diff --git a/art-source/shelf-atlas/display-lab/floor/splash-wall.js b/art-source/shelf-atlas/display-lab/floor/splash-wall.js
+index e254b24..6c09c6f 100644
+--- a/art-source/shelf-atlas/display-lab/floor/splash-wall.js
++++ b/art-source/shelf-atlas/display-lab/floor/splash-wall.js
+@@ -41,7 +41,8 @@ function play({put,box,ball,art,label,logo,figure,rotor}){
+     box(x,1.323,.785,.567,.603,.134,paper)
+     box(x,1.278,.867,.539,.461,.053,i%2?ink:navy)
+     box(x,1.06,1.188,.571,.076,.598,pool)
+-    figure(i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
++    // The last tray seats the Drowned Bather from the Sky & Water basin.
++    figure(i===5?'drowned_bather_3d':i%2?'drip_harpist':'dewdrop_minnow',x,1.098,1.198,.416,i%2?.19:-.19)
+     logo('splash',x,1.555,.911,.417,.115)
+     box(x,1.084,1.486,.561,.083,.037,i%2?gold:orange)
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+index e3e6964..5d2b510 100644
+--- a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
++++ b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+@@ -36,7 +36,7 @@ const chefs=[
+   ['curdle',teal,mint,.491,-.1],
+   ['brittle',plum,peach,.536,-.18],
+   ['dinner_server',teal,butter,.534,-.117],
+-  ['010-07',red],
++  ['sommelier_3d',red,butter,.5,-.12],
+   ['pith',jam,butter,.527,-.18],
+   ['must',teal,mint,.527,-.48]
+ ]
+diff --git a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js b/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
+index b1b4348..775e3cf 100644
+--- a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
++++ b/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
+@@ -60,7 +60,7 @@ function odd(api){
+       box(v,1.406,.49,.566,.753,.073,c)
+       box(v,1.061,.939,.578,.098,.889,c)
+       for(const s of [-1,1])box(v+s*.266,1.219,.946,.042,.347,.787,berry)
+-      figure(['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
++      figure(i===2&&j===-1?'quillbreach':['thumbsquish','boggleflop','springjeer'][(i+j+1)%3],v,1.111,1.007,.483,-j*.141)
+       logo('odd',v,1.689,.536,.537,.176)
+     }
+   }
+diff --git a/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs b/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
+index fcd27bf..b065e93 100644
+--- a/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/atlas-life.test.mjs
+@@ -64,7 +64,7 @@ test('the three lenses and light trail stay above the Loop number and below the
+ // Windows for the young colony, both paper folds and the spinning
+ // pincushion. Sample above the stocks and below the existing wordmarks.
+ for(const [display,draw,count,cast,region,limits] of [
+-  ['Expedition',expeditionEnd,4,['ranger_gecko'],
++  ['Expedition',expeditionEnd,4,['ranger_gecko','longsight'],
+     p=>p.x>.11&&p.x<.481&&p.y>1.34&&p.y<1.672&&p.z>.26,[.088,.493,1.317,1.689,.55]],
+   ['Paper Works',paperWorks,7,['cone_tusker','scrivener_3d','spore_abbot_3d','wickerwight','weeping_palm_3d'],
+     p=>p.x>1.07&&p.x<2.85&&p.y>2.125&&p.z>.1,[1.053,2.86,2.103,2.71,.65]],
+diff --git a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
+index 70818c3..a11534d 100644
+--- a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
+@@ -42,7 +42,7 @@ test('the name shared by an island and wall leads to the right fixture',()=>{
+   }
+ })
+ 
+-test('the Split Grins stage matches the cartons below and Yolk stays at First hatch',()=>{
++test('the Split Grins stage matches the cartons below and Yolk hatches at the nursery and First hatch',()=>{
+   const figures=[],logos=[]
+   const ignore=()=>{}
+   cabinetWall.build({
+@@ -61,7 +61,7 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
+     assert.equal(copies.length,2,id)
+     assert.ok(copies.some(f=>f.x===upperBox[i].x && f.y<upperBox[i].y),id)
+   }
+-  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key),['front23'])
++  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key).sort(),['front23','nursery'])
+ })
+ 
+ for(const [id,homes,front,neighbor] of [
+diff --git a/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs b/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
+index 8ea6413..dc0b029 100644
+--- a/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/plush-life.test.mjs
+@@ -52,7 +52,7 @@ test('each Liloon phase fits one position on the curved Moon Buddies trays',()=>
+ })
+ 
+ test('the three assortments retain their stock, pilots and full-size samples',()=>{
+-  assert.deepEqual(shelves.figures,[...Array(4).fill('orbitot'),...Array(5).fill('galaxy_stirrer'),'nebulurk',...Array(4).fill('patchgrowl')])
++  assert.deepEqual(shelves.figures,['orbitot','four_phases_3d','orbitot','orbitot',...Array(5).fill('galaxy_stirrer'),'nebulurk',...Array(4).fill('patchgrowl')])
+   assert.deepEqual(gates.figures,Array(3).fill('orbitot'))
+   assert.equal(shelves.solids.filter(s=>s==='Moon Buddies').length,5)
+   assert.equal(shelves.art.length,56)
+diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+index 19d34a7..03cbf3b 100644
+--- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+@@ -98,7 +98,29 @@ const choices={
+   tolling_hollow_small_3d:['organ','The small bell is a component shared by two instrument assemblies.'],
+   copycat_marcel_3d:['tricks','The mirror act is built around the mimic.'],
+   lady_gloss_3d:['vanity','The Heart mirror keeps Lady Gloss beside her matching reflection.'],
+-  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.']
++  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.'],
++  // Shelf homes for nine former window-only figures. Each window previews its toy.
++  drowned_bather_3d:['splash','The last Pond Pals tray seats the bather. The Sky & Water basin previews it.'],
++  el_dorado_hat_3d:['orchestraKits','The El Dorado kit includes the Ring-Moon Hat. The pearl locket case previews it.'],
++  four_phases_3d:['plush','The Moon Buddies plush ring shelves The Four Phases. The starfield game previews it.'],
++  longsight:['expedition','Longsight scouts from the Adventure Club pack, above eye level. The radar game previews it.'],
++  palmseer:['puzzle','A Keepers of the Vault case holds Palmseer. The jewel-pairs window previews the game.'],
++  quillbreach:['odd','Odd Squad shelves the spined sample. The capsule machine shows it in a sample pod.'],
++  sommelier_3d:['bake','Tiny Batch boxes The Decanter beside Dinner Server. Tea for two previews it.'],
++  swarmhusk:['goo','The fifth Gloop Lab tank holds Swarmhusk. The capsule machine shows it in a sample pod.'],
++  yolk:['nursery','Hatchwood sells the Enchanted Egg and shows Yolk above it. First hatch previews the reveal.'],
++  // Declared window guests (see windowGuests): intentional, not sold separately.
++  drain_wyrm_3d:['front30','The giant pipe shows the Drain Wyrm hiding in its drain. The head is one part of the Splashworks drain playset.'],
++  grinning_pyrocumulus_3d:['front16','The ash cloud is the weather inside the Sky & Water storm column. The Sky Science kits are the product.'],
++  rimebellow:['front39','The frosted trumpet mouth is the bell of the Bubble trouble trumpet.'],
++  lurkgrin:['front20','The sun fool of the Cabinet 13 stage pair.'],
++  stitchmirth:['front20','The moon fool of the Cabinet 13 stage pair, opposite Lurkgrin.']
++}
++
++// Window-only on purpose. recheck can report these as guests, not gaps.
++export const windowGuests={
++  drain_wyrm_3d:'set part',grinning_pyrocumulus_3d:'demonstration',rimebellow:'demonstration',
++  lurkgrin:'stage act',stitchmirth:'stage act'
+ }
+ 
+ // These associations are deliberate. Department IDs alone conflate
+@@ -113,7 +135,8 @@ const related={
+   motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
+   'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31','front1'],
+   front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
+-  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
++  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34'],
++  nursery:['front23'],puzzle:['front45'],bake:['front47']
+ }
+ const special={
+   'pipkin_wisp/kiosk':'winner','scoreblaze/kiosk':'winner','voltkin/kiosk':'winner',
+@@ -122,7 +145,11 @@ const special={
+   'tolling_hollow_small_3d/orchestraKits':'instrument part',
+   'busling/island-claw':'track demonstration','garden_sentry/island-hatch':'hatchling',
+   'mendmoss/island-drums':'lookout','lustre_wane/island-drums':'gatekeeper',
+-  'cerebrax_3d/front35':'undecided window'
++  'cerebrax_3d/front35':'undecided window',
++  // Windows in another department that preview a toy sold on its own shelf.
++  'drowned_bather_3d/front16':'window preview','el_dorado_hat_3d/front8':'accessory preview',
++  'four_phases_3d/front12':'window preview','longsight/front12':'window preview',
++  'quillbreach/front4':'capsule sample','swarmhusk/front4':'capsule sample'
+ }
+ 
+ // This pilot log is separate from the proposed assignments. Check the
+@@ -210,7 +237,7 @@ export function toyHomes(rows=casting()){
+     crossLine:count(review),
+     retailOverlap:count(r=>r.secondary.some(s=>s.role==='retail overlap')),
+     borrowedWindow:count(r=>r.secondary.some(s=>s.role==='borrowed window'))},
+-    differences,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
++    differences,windowGuests,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
+ }
+ 
+ function print(report,arg){

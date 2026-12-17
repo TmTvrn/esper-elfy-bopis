@@ -1,0 +1,42 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/bolt.js b/art-source/shelf-atlas/display-lab/floor/bolt.js
+index 85e6e80..84e6695 100644
+--- a/art-source/shelf-atlas/display-lab/floor/bolt.js
++++ b/art-source/shelf-atlas/display-lab/floor/bolt.js
+@@ -21,6 +21,8 @@ function junction({put,label}){
+       for(let i=-1;i<=1;i++)put('bulb',x+k*.692,y+i*.108,z-.059,.048,.048,.048,brass)
+     }
+     label(side<0?'CHECKOUT':'LANTERN LIFT',x,y,z-.066,pi,1.315,.335,navy,paper)
++    // Seen from the wheel, both destinations lie nearer and to the outside.
++    label(side<0?'↙  CHECKOUT':'LANTERN LIFT  ↘',x,y,z+.066,0,1.315,.335,navy,paper)
+     // Pin the arrow on the outer end. A traveller looking into the shop
+     // sees checkout on their right (−X) and the lift on their left (+X).
+     const pin=x+side*1.015
+@@ -44,12 +46,12 @@ function junction({put,label}){
+     ]
+     for(const [u,v,a] of marks){
+       put('rod',u*side,.003,v,.674,.006,.674,brass)
+-      put('rod',u*side,.008,v,.613,.005,.613,grape)
++      put('rod',u*side,.008,v,.613,.005,.613,paper)
+       const angle=side*a
+       for(const k of [-1,1]){
+         const dx=.116*k,dz=.049
+         put('box',u*side+dx*Math.cos(angle)+dz*Math.sin(angle),.014,v-dx*Math.sin(angle)+dz*Math.cos(angle),
+-          .346,.006,.095,paper,0,angle+k*.779)
++          .346,.006,.095,grape,0,angle+k*.779)
+       }
+     }
+   }
+diff --git a/art-source/shelf-atlas/display-lab/floor/signs.js b/art-source/shelf-atlas/display-lab/floor/signs.js
+index e7dbef9..9a1e261 100644
+--- a/art-source/shelf-atlas/display-lab/floor/signs.js
++++ b/art-source/shelf-atlas/display-lab/floor/signs.js
+@@ -23,7 +23,8 @@ function routeSigns() {
+     marquee(r.i?-2.48:2.48,STEP+3.05,24.5,r.i?90:-90,2.54,.64,
+       end.text,end.color,paper,loop)
+   }
+-  marquee(0,3.47,.41,0,6,.92,'B O P I S    ✦    THE STATION',ink,gold)
++  // Inside face of the doors: the only EXIT seen from the compass and the tills.
++  marquee(0,3.47,.41,0,6,.92,'EXIT    ✦    LUNA LINE','#087b81',paper)
+   marquee(-15.5,2.97,2.82,0,3.6,.79,'STAGING   03',ink)
+   marquee(-8.86,3.58,1.09,0,6.3,.66,'✦    DRIVE UP    ✦',ink,gold)
+   marquee(13,STEP*2+2.68,30.54,180,3,.71,'RESERVE   R1',ink,gold)

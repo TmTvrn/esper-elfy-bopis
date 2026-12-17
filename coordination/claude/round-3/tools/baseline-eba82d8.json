@@ -1,0 +1,1471 @@
+{
+ "root": "shift4",
+ "sha": "eba82d8",
+ "seconds": 55,
+ "rows": [
+  {
+   "name": "route.A1.shopper",
+   "metric": 0.85,
+   "pass": true,
+   "detail": "(9.6,-1.6, L1) vs Front"
+  },
+  {
+   "name": "route.A1.cart",
+   "metric": 0.246,
+   "pass": true,
+   "detail": "(9.6,-1.6, L1) vs Front"
+  },
+  {
+   "name": "route.A1.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.A2.shopper",
+   "metric": 0.55,
+   "pass": true,
+   "detail": "(6.35,8.79, L1) vs Lantern Lift"
+  },
+  {
+   "name": "route.A2.cart",
+   "metric": 0.14,
+   "pass": true,
+   "detail": "(6.35,9.38, L1) vs Alpine Express"
+  },
+  {
+   "name": "route.A2.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.B1.shopper",
+   "metric": -0.08,
+   "pass": false,
+   "detail": "(-11.3,6.48, L1) vs Column"
+  },
+  {
+   "name": "route.B1.cart",
+   "metric": -0.13,
+   "pass": false,
+   "detail": "(-11.3,6.98, L1) vs Column"
+  },
+  {
+   "name": "route.B1.walk",
+   "metric": 1,
+   "pass": false,
+   "detail": "stalled at -11.301,6.581"
+  },
+  {
+   "name": "route.B1r.shopper",
+   "metric": -0.08,
+   "pass": false,
+   "detail": "(-11.3,5.52, L1) vs Column"
+  },
+  {
+   "name": "route.B1r.cart",
+   "metric": -0.13,
+   "pass": false,
+   "detail": "(-11.3,5.02, L1) vs Column"
+  },
+  {
+   "name": "route.B1r.walk",
+   "metric": 1,
+   "pass": false,
+   "detail": "stalled at -11.303,5.419"
+  },
+  {
+   "name": "route.B1b.shopper",
+   "metric": 0.35,
+   "pass": true,
+   "detail": "(-11.3,9.7, L1) vs Star Post Checkout"
+  },
+  {
+   "name": "route.B1b.cart",
+   "metric": 0.089,
+   "pass": true,
+   "detail": "(-11.3,11.5, L1) vs Column"
+  },
+  {
+   "name": "route.B1b.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.B2.shopper",
+   "metric": 0.35,
+   "pass": true,
+   "detail": "(-7.9,9.7, L1) vs Star Post Checkout"
+  },
+  {
+   "name": "route.B2.cart",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "(-8.85,2, L1) vs Pick up"
+  },
+  {
+   "name": "route.B2.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.B3.shopper",
+   "metric": 0.66,
+   "pass": true,
+   "detail": "(-8.85,2, L1) vs Pick up"
+  },
+  {
+   "name": "route.B3.cart",
+   "metric": 0.592,
+   "pass": true,
+   "detail": "(-8.85,2, L1) vs Pick up"
+  },
+  {
+   "name": "route.B3.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.C.shopper",
+   "metric": 0.55,
+   "pass": true,
+   "detail": "(6.35,8.79, L1) vs Lantern Lift"
+  },
+  {
+   "name": "route.C.cart",
+   "metric": 0.14,
+   "pass": true,
+   "detail": "(6.35,9.38, L1) vs Alpine Express"
+  },
+  {
+   "name": "route.C.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.S0.shopper",
+   "metric": 0.06,
+   "pass": true,
+   "detail": "(-33.36,52, L1) vs Parcel Express"
+  },
+  {
+   "name": "route.S0.jack",
+   "metric": 0.035,
+   "pass": true,
+   "detail": "(-32.4,52, L1) vs Apron wall"
+  },
+  {
+   "name": "route.S0.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.S1.shopper",
+   "metric": 1.073,
+   "pass": true,
+   "detail": "(-34.2,17.16, L1) vs Carryout"
+  },
+  {
+   "name": "route.S1.jack",
+   "metric": 0.288,
+   "pass": true,
+   "detail": "(-34.2,4.7, L1) vs Pickup room door"
+  },
+  {
+   "name": "route.S1.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.S2.shopper",
+   "metric": 0.15,
+   "pass": true,
+   "detail": "(-31.9,45.2, L1) vs Freight Lift"
+  },
+  {
+   "name": "route.S2.jack",
+   "metric": 0.231,
+   "pass": true,
+   "detail": "(-31.9,45.2, L1) vs Freight Lift"
+  },
+  {
+   "name": "route.S2.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.S3.shopper",
+   "metric": 0.15,
+   "pass": true,
+   "detail": "(-31.9,45.2, L1) vs Freight Lift"
+  },
+  {
+   "name": "route.S3.jack",
+   "metric": 0.231,
+   "pass": true,
+   "detail": "(-31.9,45.2, L1) vs Freight Lift"
+  },
+  {
+   "name": "route.S3.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.L1.shopper",
+   "metric": 0.13,
+   "pass": true,
+   "detail": "(1.85,-4, L1) vs Entrance pier"
+  },
+  {
+   "name": "route.L1.cart",
+   "metric": 0.08,
+   "pass": true,
+   "detail": "(1.85,-4.56, L1) vs Entrance pier"
+  },
+  {
+   "name": "route.L1.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "route.L3.shopper",
+   "metric": 0.13,
+   "pass": true,
+   "detail": "(-1.85,-4, L1) vs Entrance pier"
+  },
+  {
+   "name": "route.L3.cart",
+   "metric": 0.08,
+   "pass": true,
+   "detail": "(-1.85,-4.56, L1) vs Entrance pier"
+  },
+  {
+   "name": "route.L3.walk",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.6",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.5",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.3",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x-0.1",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0.1",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0.3",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w60.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,-0.42"
+  },
+  {
+   "name": "entrance.out.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,-0.42"
+  },
+  {
+   "name": "entrance.out.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,-0.42"
+  },
+  {
+   "name": "entrance.out.w180.x-0.6",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x-0.5",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x-0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x-0.3",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x-0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x-0.1",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0.1",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0.3",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.out.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,2.29"
+  },
+  {
+   "name": "entrance.out.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,2.29"
+  },
+  {
+   "name": "entrance.out.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,2.29"
+  },
+  {
+   "name": "entrance.in.w60.x-0.6",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x-0.5",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x-0.4",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x-0.3",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x-0.2",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x-0.1",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.1",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.2",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.3",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.4",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.5",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.55",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w60.x0.6",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x-0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at -0.6,-0.3"
+  },
+  {
+   "name": "entrance.in.w180.x-0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at -0.5,-0.3"
+  },
+  {
+   "name": "entrance.in.w180.x-0.4",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x-0.3",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x-0.2",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x-0.1",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.1",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.2",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.3",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.4",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.5",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.55",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "entrance.in.w180.x0.6",
+   "metric": 4.35,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.baseline",
+   "metric": 22,
+   "pass": true,
+   "detail": "services in 180 s with nobody standing"
+  },
+  {
+   "name": "yield.door.x0",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.door.x0.1",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.door.x0.3",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.door.x0.42",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.door.x1.9",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.door.x-1.9",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.counter.z1.34",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.counter.z1.5",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.counter.z1.56",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.counter.z1.6",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.counter.z1.8",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.crossing.centre",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.crossing.side",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "yield.platform",
+   "metric": 22,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x0.14",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x0.45",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,-0.42"
+  },
+  {
+   "name": "standoff.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,-0.42"
+  },
+  {
+   "name": "standoff.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,-0.42"
+  },
+  {
+   "name": "standoff.w60.x-0.45",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w60.x-0.6",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x0.14",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x0.2",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x0.4",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x0.45",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,2.29"
+  },
+  {
+   "name": "standoff.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,2.29"
+  },
+  {
+   "name": "standoff.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,2.29"
+  },
+  {
+   "name": "standoff.w180.x-0.45",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.w180.x-0.6",
+   "metric": 4.05,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.45",
+   "metric": 14.233,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.5",
+   "metric": 13.717,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.55",
+   "metric": 13.2,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.6",
+   "metric": 12.683,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.45",
+   "metric": 15.067,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.5",
+   "metric": 14.55,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.55",
+   "metric": 14.033,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.6",
+   "metric": 13.517,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.45",
+   "metric": 4.233,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.45",
+   "metric": 5.067,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,2.3"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,2.3"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,2.3"
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.45",
+   "metric": 4.533,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.68,-0.41"
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.73,-0.41"
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.78,-0.41"
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.45",
+   "metric": 5.367,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.68,2.3"
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.73,2.3"
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.78,2.3"
+  },
+  {
+   "name": "standoff.steered.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,2.29"
+  },
+  {
+   "name": "standoff.steered.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,2.29"
+  },
+  {
+   "name": "standoff.steered.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,2.29"
+  },
+  {
+   "name": "roundtrip.out0.back0",
+   "metric": 25.317,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "roundtrip.out-0.3.back-0.3",
+   "metric": 25.317,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "roundtrip.out-0.3.back0",
+   "metric": 25.483,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "roundtrip.out0.3.back0.3",
+   "metric": 25.317,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "roundtrip.out0.back-0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at -0.6,-21.56 going to -0.6,11"
+  },
+  {
+   "name": "freight.exact.right",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.exact.left",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.exact.rear",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.exact.front",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.exact.rearRight",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.exact.rearLeft",
+   "metric": 1,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "freight.press.L1.east",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 44.2"
+  },
+  {
+   "name": "freight.press.L1.west",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 44.2"
+  },
+  {
+   "name": "freight.press.L1.rear",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -31.9, 45.349"
+  },
+  {
+   "name": "freight.press.L1.rearEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 45.349"
+  },
+  {
+   "name": "freight.press.L1.rearWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 45.349"
+  },
+  {
+   "name": "freight.press.L1.frontWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 43.051"
+  },
+  {
+   "name": "freight.press.L1.frontEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 43.051"
+  },
+  {
+   "name": "freight.press.L2.east",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 44.2"
+  },
+  {
+   "name": "freight.press.L2.west",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 44.2"
+  },
+  {
+   "name": "freight.press.L2.rear",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -31.9, 45.349"
+  },
+  {
+   "name": "freight.press.L2.rearEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 45.349"
+  },
+  {
+   "name": "freight.press.L2.rearWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 45.349"
+  },
+  {
+   "name": "freight.press.L2.frontWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 43.051"
+  },
+  {
+   "name": "freight.press.L2.frontEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 43.051"
+  },
+  {
+   "name": "freight.press.L3.east",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 44.2"
+  },
+  {
+   "name": "freight.press.L3.west",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 44.2"
+  },
+  {
+   "name": "freight.press.L3.rear",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -31.9, 45.349"
+  },
+  {
+   "name": "freight.press.L3.rearEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 45.349"
+  },
+  {
+   "name": "freight.press.L3.rearWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 45.349"
+  },
+  {
+   "name": "freight.press.L3.frontWest",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -33.199, 43.051"
+  },
+  {
+   "name": "freight.press.L3.frontEast",
+   "metric": 1,
+   "pass": true,
+   "detail": "rest -30.601, 43.051"
+  },
+  {
+   "name": "family.w60.centre",
+   "metric": 23.25,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w60.centre.cartGap",
+   "metric": 0.058,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w60.pierEast",
+   "metric": 21.733,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w60.pierEast.cartGap",
+   "metric": 0.07,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w60.pierWest",
+   "metric": 20.583,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w60.pierWest.cartGap",
+   "metric": 0.115,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w60.shuttle",
+   "metric": 16.7,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w60.shuttle.cartGap",
+   "metric": 0.53,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w180.centre",
+   "metric": 22.75,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w180.centre.cartGap",
+   "metric": 0.522,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w180.pierEast",
+   "metric": 21.733,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w180.pierEast.cartGap",
+   "metric": 0.07,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w180.pierWest",
+   "metric": 20.583,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w180.pierWest.cartGap",
+   "metric": 0.117,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "family.w180.shuttle",
+   "metric": 16.7,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "family.w180.shuttle.cartGap",
+   "metric": 0.53,
+   "pass": true,
+   "detail": "closest cart box to visitor"
+  },
+  {
+   "name": "timed.order.plannerPath",
+   "metric": 223.156,
+   "pass": true,
+   "detail": "order 4472, race 44 s"
+  },
+  {
+   "name": "timed.threeStop.guidedSeconds",
+   "metric": 18.483,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "timed.shopperFlow.services180",
+   "metric": 22,
+   "pass": true,
+   "detail": "lanes 10/12"
+  },
+  {
+   "name": "stock.stopsWithoutPickable",
+   "metric": 0,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "stock.windowOnlyCount",
+   "metric": 22,
+   "pass": true,
+   "detail": "figures shown only in windows (review list)"
+  },
+  {
+   "name": "stock.windowOnly.dame_clast",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front2; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.dozer",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front42; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.drain_wyrm_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front30; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.drowned_bather_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front16; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.el_dorado_hat_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front8; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.four_phases_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front12; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.grinning_pyrocumulus_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front16; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.longsight",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front12; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.lumi_velvet",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front41; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.lurkgrin",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front20; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.midas_jinn_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front44; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.nebulurk",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front24; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.nod_corker",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front40; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.palmseer",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front45; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.quillbreach",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front4; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.rimebellow",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front39; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.sommelier_3d",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front47; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.stitchmirth",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front20; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.swarmhusk",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front4; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.tundra_belle",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front46; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.yolk",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front23; no retail display"
+  },
+  {
+   "name": "stock.windowOnly.zippermaw",
+   "metric": 1,
+   "pass": false,
+   "detail": "only at front38; no retail display"
+  },
+  {
+   "name": "lane01.reverse.w60",
+   "metric": -1,
+   "pass": false,
+   "detail": "straight stuck at -11.3,5.42 (head-on with exiting carts)"
+  },
+  {
+   "name": "lane01.reverse.w180",
+   "metric": -1,
+   "pass": false,
+   "detail": "straight stuck at -11.3,5.42 (head-on with exiting carts)"
+  },
+  {
+   "name": "lane01.standingOnExit.services",
+   "metric": 14,
+   "pass": true,
+   "detail": "informational: direct obstruction of the cart exit at -12.16,6.48 (stopping is by design)"
+  },
+  {
+   "name": "liftpass.cab.cartInline",
+   "metric": -0.031,
+   "pass": false,
+   "detail": "cab depth minus cart+pusher length; negative: pusher must stand beside"
+  },
+  {
+   "name": "liftpass.cab.cartAndLuggage",
+   "metric": 0.411,
+   "pass": true,
+   "detail": "cab width minus cart and luggage side by side"
+  },
+  {
+   "name": "liftpass.L1.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L1.landing",
+   "metric": 0.124,
+   "pass": false,
+   "detail": "landing 1.68 m deep x 9.88 m wide; side-by-side gaps passing along it"
+  },
+  {
+   "name": "liftpass.L2.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L2.landing",
+   "metric": 1.524,
+   "pass": true,
+   "detail": "landing 5.88 m deep x 38.68 m wide; side-by-side gaps passing along it"
+  },
+  {
+   "name": "liftpass.L3.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L3.landing",
+   "metric": 1.524,
+   "pass": true,
+   "detail": "landing 5.88 m deep x 38.78 m wide; side-by-side gaps passing along it"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/crest-studies.js b/art-source/shelf-atlas/display-lab/floor/crest-studies.js
+index 454698b..ff49ded 100644
+--- a/art-source/shelf-atlas/display-lab/floor/crest-studies.js
++++ b/art-source/shelf-atlas/display-lab/floor/crest-studies.js
+@@ -54,8 +54,8 @@ function houses(slab,diamond,disc){
+       slab(x+k*.362*s,top-.237*s,.976*s,.044*s,.221,c,-k*.702)
+     }
+     const v=.4+.217*s
+-    disc(x,v,.185*s,.235,brass)
+-    disc(x,v,.14*s,.252,light)
++    disc(x,v,.2*s,.235,brass)
++    disc(x,v,.17*s,.252,'#fffdf0')
+     for(const a of [0,PI/2])slab(x,v,.032,.31*s,.284+(a?.004:0),gold,a)
+   }
+   // Cantilevered lamp with a tiny diamond below the warm glass.
+@@ -150,7 +150,7 @@ function lock(slab,diamond,disc){
+   for(let i=0;i<12;i++){
+     const a=i*PI/6,dx=cos(a),dy=sin(a)
+     const u=x+.498*dx,h=v+.498*dy
+-    slab(u,h,.092,.29,.207+i*.003,copper,a)
++    slab(u,h,.092,.29,.207+i*.003,light,a)
+     slab(x+.418*dx,v+.418*dy,.045,.232,.245+i*.003,ice,a)
+     if(i%2===0)slab(x+.214*dx,v+.214*dy,.392,.069,.223+i*.002,gold,a)
+     diamond(u,h,.064,.289,light)
+diff --git a/art-source/shelf-atlas/display-lab/floor/department-signs.js b/art-source/shelf-atlas/display-lab/floor/department-signs.js
+index 110775c..66035a3 100644
+--- a/art-source/shelf-atlas/display-lab/floor/department-signs.js
++++ b/art-source/shelf-atlas/display-lab/floor/department-signs.js
+@@ -14,12 +14,12 @@ const tones={
+ // Left and right ends have distinct treatments. The high side points
+ // toward the main approach and carries the silhouette of the department.
+ const designs=[
+-  ['rocket','burst'],['brass','steps'],['pool','towers'],['berry','sprout'],
++  ['fern','burst'],['brass','steps'],['pool','towers'],['berry','sprout'],
+   ['cobalt','robot'],['rose','crown'],['lagoon','towers'],['coral','gem'],
+-  ['night','controller'],['lime','cartridge'],['pool','pocket'],['night','signal'],
+-  ['cobalt','wing'],['rocket','clock'],['coral','burst'],['lagoon','lab'],
++  ['night','controller'],['orchard','cartridge'],['pool','pocket'],['rocket','signal'],
++  ['coral','wing'],['rocket','clock'],['coral','burst'],['lagoon','lab'],
+   ['rocket','signal'],['berry','crown'],['rose','burst'],['brass','gem'],
+-  ['lagoon','waterwheel'],['cobalt','bricks'],['orchard','sprout'],['night','stick'],
++  ['brass','waterwheel'],['cobalt','bricks'],['orchard','sprout'],['night','stick'],
+   ['cobalt','finish'],['pool','wing'],['rocket','bricks'],['lagoon','steps'],
+   ['fern','lab'],['lime','bounce'],['pool','bounce'],['brass','wing'],
+   ['lime','dpad'],['night','pixel'],['rocket','shield'],['cobalt','glove'],
+@@ -215,6 +215,29 @@ function emblem({box,base,pop,trim},form,x,y,z){
+   }
+ }
+ 
++// Foamback rides a curling crest. The figure is built twice, as a front
++// plate and as a plate across the aisle, so it reads from the cart stop
++// and edge-on from down the aisle. Axis-aligned boxes only; y is the base.
++function foamback({box,pop,trim},x,y,z,lift=0){
++  const foam=paper,flame='#ffbb39'
++  // A short trim post lifts the figure clear of signs nearer the aisle.
++  if(lift>0)box(x,y,z,.08,lift,.08,trim)
++  y+=lift
++  for(const front of [true,false]){
++    const at=(u,v,w,h,t,c)=>front?box(x+u,y+v,z,w,h,t+.12,c):box(x,y+v,z+u,t,h,w,c)
++    at(0,0,1.02,.16,.1,foam)
++    at(.34,.16,.36,.12,.1,foam)
++    at(.46,.28,.16,.1,.1,foam)
++    for(const [v,w] of [[.16,.42],[.28,.58],[.4,.64],[.52,.6],[.64,.48]])at(-.06,v,w,.12,.12,pop)
++    at(-.06,.44,.92,.07,.08,trim)
++    for(const [u,h] of [[-.24,.3],[-.06,.4],[.12,.28]])at(u,.76,.09,h,.1,flame)
++    for(const u of [-.22,-.06,.1]){
++      at(u,.56,.1,.1,.15,foam)
++      at(u,.58,.05,.05,.17,ink)
++    }
++  }
++}
++
+ export function mast(b,kit,accents){
+   const {box,label,base,pop,trim}=kit
+   const [,form]=designs[+b.id-1],side=+b.id%2?1:-1
+@@ -260,6 +283,10 @@ export function mast(b,kit,accents){
+   box(num,y-.398,back,.899,.796,.169,trim)
+   label(b.title.toUpperCase(),title,y-.242,back-.079,w,.484,base,paper,Math.PI)
+   if(!custom)emblem(kit,form,side*2.165,y+.171,z)
++  // Centre the landmark over the title so both aisle approaches see it.
++  // The 0.3 m post clears the sign's own top from 16.5 m and stays under
++  // the Attic soffit (figure top 4.83 m against 4.89 m).
++  if(+b.id===1)foamback(kit,0,y+.02,z,.3)
+   if(+b.id===21){
+     canal(kit)
+     const u=-.222,v=.342,c=Math.cos(b.ry),s=Math.sin(b.ry)
+diff --git a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+index 1198eea..365a394 100644
+--- a/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
++++ b/art-source/shelf-atlas/display-lab/floor/studio-shelves.js
+@@ -109,7 +109,7 @@ export function tinyBatch(kit){
+   for(const y of [1.128,1.596,2.064,2.532])box(-.104,y,.131,2.521,.019,.021,pool)
+   box(-.104,2.374,.179,2.524,.548,.062,teal)
+   for(let i=-5;i<=5;i++)bean(-.104+i*.223,2.154,.206,.221,.154,.071,i%2?peach:butter)
+-  logo('tiny-batch',-.104,2.393,.48,2.277,.66)
++  logo('tiny-batch',-.104,2.393,.48,1.6,.464)
+   box(-.104,1.104,.342,2.513,.153,.582,teal)
+   box(-.104,1.181,.341,2.516,.034,.589,butter)
+   for(let j=-6;j<=6;j++){
