@@ -258,17 +258,17 @@ export function miniWorlds(kit){
   roofline(kit)
   // Clip the matching furniture box to the post behind the left
   // standee. Its winding mint rings mirror the cushion in the parlor.
-  const x=-2.42
+  const x=-2.42,z=1.058,angle=.49,carton=turn(kit,x,z,angle)
   kit.box(x,.821,1.01,.041,.474,.047,bronze)
-  kit.box(x,1.269,.88,.491,.456,.039,teal)
-  kit.put('rod',x,1.309,.913,.391,.026,.388,peach,pi/2)
-  for(const s of [-1,1])kit.box(x+s*.227,1.268,1.056,.035,.46,.369,teal)
-  kit.box(x,1.098,1.058,.494,.109,.416,plum)
-  kit.label('LOUNGELEV',x,1.098,1.274,0,.46,.087,plum,cream)
-  for(let j=0;j<3;j++)kit.put('rod',x,1.159+j*.013,1.098,.203+.059*j,.013,.203+.041*j,j===1?teal:mint)
-  kit.figure('loungelev',x,1.1915,1.098,.296,.221)
-  kit.box(x,1.519,1.06,.497,.054,.41,red)
-  for(let j=-2;j<=2;j++)kit.ball(x+j*.093,1.521,1.268,.037,cream)
+  carton.box(0,1.269,-.178,.491,.456,.039,teal)
+  carton.put('rod',0,1.309,-.145,.391,.026,.388,peach,pi/2)
+  for(const s of [-1,1])carton.box(s*.227,1.268,-.002,.035,.46,.369,teal)
+  carton.box(0,1.098,0,.494,.109,.416,plum)
+  kit.label('LOUNGELEV',x+.216*Math.sin(angle),1.098,z+.216*Math.cos(angle),angle,.46,.087,plum,cream)
+  for(let j=0;j<3;j++)carton.pad(0,1.159+j*.013,.04,.203+.059*j,.013,.203+.041*j,j===1?teal:mint)
+  carton.figure('loungelev',0,1.1915,.04,.296,-.081)
+  carton.box(0,1.519,.002,.497,.054,.41,red)
+  for(let j=-2;j<=2;j++)carton.ball(j*.093,1.521,.21,.037,cream)
   for(const side of [-1,1]){
     const left=side<0,wall=left?pink:mint,trim=left?red:teal,roof=left?teal:rose
     const {box,put,oval,ball,disk,strip,figure,star}=wing(kit,2.59*side,.084,-side*.42)

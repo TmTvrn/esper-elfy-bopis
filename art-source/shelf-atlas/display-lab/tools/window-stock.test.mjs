@@ -93,11 +93,13 @@ test('five window toys keep their previews, matching named stock and original pr
     assert.ok(label,name)
     const world=new T.Matrix4().makeRotationY(shelf.ry).setPosition(shelf.x,shelf.y,shelf.z)
     const local=new T.Vector3(pack.x,pack.y,pack.z).applyMatrix4(world.clone().invert())
-    assert.ok(local.y>label.y&&Math.abs(local.x-label.x)<.01&&local.z<label.z,name)
+    const c=Math.cos(label.ry),s=Math.sin(label.ry)
+    const offset=(local.x-label.x)*c-(local.z-label.z)*s
+    assert.ok(local.y>label.y&&Math.abs(offset)<.01&&local.z<label.z,name)
     for(const eye of [cartEye,1.65]){
       const from=new T.Vector3(stop.x,stop.y+eye,stop.z)
       for(const f of [-.4,0,.4]){
-        const to=new T.Vector3(label.x+f*label.w,label.y+label.h/2,label.z).applyMatrix4(world)
+        const to=new T.Vector3(label.x+f*label.w*c,label.y+label.h/2,label.z-f*label.w*s).applyMatrix4(world)
         const ray=new T.Raycaster(from,to.clone().sub(from).normalize(),0,from.distanceTo(to)-.002)
         const block=ray.intersectObjects(parts,false)[0]
         if(block)assert.fail(name+' at '+eye+' m obscured by '+block.object.position.toArray())

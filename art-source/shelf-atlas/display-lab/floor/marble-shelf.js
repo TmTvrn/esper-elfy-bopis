@@ -110,7 +110,7 @@ export function marbleGuild(kit){
     box(x,.804,.356,.471,.11,.532,c)
     box(x,.864,.356,.471,.012,.538,foil)
     label(name,x,.804,.636,0,.449,.085,c,cream)
-    figure(id,x,.87,.395,.414,yaw)
+    figure(id,x,.87,.497,.414,yaw)
     box(x,1.331,.356,.465,.036,.538,c)
     box(x,1.334,.625,.47,.017,.012,foil)
     // Each spare shooter sits in a brass cup above its player.
