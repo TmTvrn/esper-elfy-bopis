@@ -1,10 +1,12 @@
+import { picnicLane } from './picnic-lane.js'
+
 // A short dining car against the teal wall, facing the bottom of the first ramp.
 const center = 10.5, half = Math.PI/2
 const ink='#241c42', plum='#513051', red='#d52c4a', rose='#ff6372', cream='#fff2cb'
 const gold='#ffb334', honey='#e28639', teal='#087781', mint='#5dead2', blue='#1f4882'
 const frost='#c5faff', grape='#7446ad', berry='#ab1b51'
 
-export const snackStop = {name:'Snack Express', x:10.86, z:3.65, yaw:.084, pitch:.008}
+export const snackStop = {name:'Snack Express', x:center, z:4.61, yaw:0, pitch:.044}
 
 export function snacks({box,ball,put,label,solid,prop}) {
   const block=(x,...args)=>box(center+x,...args)
@@ -14,6 +16,9 @@ export function snacks({box,ball,put,label,solid,prop}) {
   const sign=(text,x,y,z,w,h,bg,fg=cream)=>label(text,center+x,y,z,0,w,h,bg,fg)
   const stock=(id,x,...args)=>prop(id,center+x,...args)
   solid(snackStop.name,center-2.09,center+2.09,.12,1.02,0,3.69)
+
+  // Align the stripe with the till, leaving more than 3 m for browsing.
+  picnicLane({box,put},center+1.51,0,2.245)
 
   // Lacquered frame and running gear. Brass rods tie the pairs of wheels together.
   block(0,1.22,.204,4.02,1.82,.15,ink)
@@ -43,6 +48,30 @@ export function snacks({box,ball,put,label,solid,prop}) {
 
   // Open-front milk-glass cooler, with a second row of stock on the lower shelves.
   const cold=-1.492
+  const flavors=[teal,berry,grape,honey]
+  // The front row repeats the diamond on the chocolate cuffs. Keep
+  // the existing SimReady back stock where the cooler has a second row.
+  function coolerPack(id,x,y,w,h,c){
+    const z=.744
+    if(id==='drink'){
+      block(x,y+h*.425,z,w,h*.85,w,c)
+      for(const k of [-1,1])block(x,y+h*.91,z+k*w*.242,w,h*.241,w*.074,c,k*1.06)
+      block(x,y+h,z,w,.014,.014,cream)
+    }else{
+      const bottle=id==='bottle'
+      const rim=(v,width,t,color)=>part('rod',x,y+v*h,z,w*width,t*h,w*width,color)
+      rim(bottle?.349:.5,1,bottle?.698:.98,c)
+      rim(.04,1.017,.045,mint)
+      if(bottle){
+        part('bead',x,y+h*.693,z,w,h*.278,w,c)
+        rim(.852,.446,.204,c)
+        rim(.962,.581,.076,cream)
+      }else rim(.957,1.03,.086,cream)
+    }
+    const v=y+h*(id==='bottle'?.358:.446)
+    block(x,v,z+w*.48,w*.715,.073,.019,ink)
+    part('gem',x,v,z+w*.56,.059,.094,.022,id==='drink'?gold:cream)
+  }
   block(cold,1.247,.319,.915,1.539,.077,blue)
   for(const k of [-1,1]) {
     const x=cold+k*.419
@@ -58,22 +87,61 @@ export function snacks({box,ball,put,label,solid,prop}) {
       block(cold,y-.027,.866,.773,.028,.016,frost)
     }
     const step=.745/count
-    for(let j=0;j<count;j++) for(const z of i===3?[.744]:[.744,.553]) {
-      stock(id,cold+(j-(count-1)/2)*step,y,z,w,h,w,(j%3-1)*.057)
+    for(let j=0;j<count;j++){
+      const x=cold+(j-(count-1)/2)*step
+      if(i!==3)stock(id,x,y,.553,w,h,w,(j%3-1)*.057)
+      coolerPack(id,x,y,w,h,flavors[(i+j)%flavors.length])
     }
   }
   block(cold,1.9,.594,.912,.165,.655,teal)
-  sign('COLD DRINKS',cold,1.902,.928,.902,.147,blue,frost)
+  sign('DRINKS  $2',cold,1.902,.928,.902,.152,ink,frost)
 
-  // Two rows of crisps, then a stepped counter of individually cuffed bars.
+  // One tray of popcorn, a train of cookie conductors and cuffed bars.
+  // The little biscuits wear the same cap as the engineer on the roof.
+  function cookie(x,y,z,scale,cap){
+    const dot=(u,v,t,w,d,c)=>disc(x+u*scale,y+v*scale,z+t*scale,w*scale,d*scale,c)
+    const brim=(u,v,t,w,h,d,c)=>block(x+u*scale,y+v*scale,z+t*scale,w*scale,h*scale,d*scale,c,0,0,.145)
+    dot(0,0,0,.327,.092,honey)
+    dot(0,0,.051,.286,.026,gold)
+    for(const k of [-1,1]) {
+      dot(k*.061,.005,.072,.048,.024,ink)
+      dot(k*.091,-.046,.075,.035,.013,rose)
+      dot(k*.061-.008,.011,.086,.018,.009,cream)
+    }
+    dot(0,-.053,.072,.067,.015,ink)
+    dot(0,-.029,.079,.071,.008,gold)
+    for(const [u,v] of [[-.105,.049],[.065,.083],[-.052,-.104]])dot(u,v,.072,.036,.018,plum)
+    part('bead',x-.04*scale,y+.143*scale,z+.068*scale,.219*scale,.119*scale,.087*scale,cap,0,0,.145)
+    brim(-.03,.102,.096,.196,.038,.043,ink)
+    brim(-.013,.085,.11,.225,.015,.034,mint)
+    dot(-.028,.105,.127,.04,.016,gold)
+  }
   const rack=-.183
   block(rack,1.226,.32,1.661,1.489,.068,teal)
   for(const y of [.941,1.398]) {
     block(rack,y-.045,.596,1.678,.09,.601,honey)
     block(rack,y-.018,.915,1.684,.055,.047,gold)
   }
-  for(const y of [.481,.941]) for(let j=-2.5;j<=2.5;j++) for(const z of [.54,.76]) {
-    stock('chips',rack+j*.263,y,z,.23,.344,.136,-j*.035)
+  // Tapered popcorn cartons, with a shooting star on each folded sleeve.
+  for(let j=0;j<6;j++){
+    const x=rack+(j-2.5)*.263, c=flavors[j%3]
+    block(x,.615,.724,.194,.268,.184,c)
+    for(const k of [-1,1]){
+      block(x+k*.104,.617,.723,.026,.268,.181,c,0,0,-.118*k)
+      block(x+k*.073,.758,.724,.047,.072,.201,cream)
+    }
+    block(x,.752,.723,.25,.039,.205,gold)
+    for(let i=-1;i<=1;i++)part('bulb',x+i*.073,.776+(i?0:.02),.728,.097,.076,.141,cream)
+    for(let i=0;i<3;i++)block(x-.035,.591+i*.035,.82,.111-i*.015,.016,.013,gold,0,0,.33)
+    part('gem',x+.038,.638,.828,.109,.149,.043,cream)
+  }
+  block(rack,1.123,.469,1.647,.363,.039,ink)
+  for(let j=-2;j<=2;j++){
+    const x=rack+j*.317,c=j%2?berry:teal
+    block(x,1.008,.711,.303,.089,.274,c)
+    block(x,1.04,.849,.303,.016,.012,gold)
+    for(const k of [-1,1])disc(x+k*.092,.985,.855,.088,.022,mint)
+    cookie(x,1.146,.739,.718,c)
   }
   block(rack,1.491,.533,1.59,.186,.247,plum)
   for(let j=-4;j<=4;j++) for(const back of [0,1]) {
@@ -84,8 +152,11 @@ export function snacks({box,ball,put,label,solid,prop}) {
     block(x,y+.164,z,.149,.027,.061,cream)
     part('gem',x,y+.086,z+.034,.059,.087,.018,ink)
   }
-  sign('CHOCOLATE',rack,1.36,.944,.712,.099,ink)
-  sign('CHIPS',rack,.904,.944,.474,.099,ink)
+  // The lowest card clips to the sill, forward of both brass trim strips.
+  for(const [text,y,z] of [['CHOCOLATE  $3',1.353,.949],['COOKIES  $3',.896,.949],['POPCORN  $2',.419,.993]]){
+    block(rack,y,z,1.171,.133,.023,ink)
+    sign(text,rack,y,z+.014,1.144,.129,ink)
+  }
 
   // A little frost chest. Wrapped ice pops in the rear bin, lidded cups
   // in the front. The point-of-sale stand has its own clear counter.
@@ -115,7 +186,7 @@ export function snacks({box,ball,put,label,solid,prop}) {
   stock('pos',till,1.0265,.681,.39,.357,.398,turn)
   label('$2.00',center+till+.191*Math.sin(turn),1.296,.681+.191*Math.cos(turn),
     turn,.232,.138,'#95ffe5',ink)
-  sign('ICE POPS',chest,.73,.988,.803,.185,teal)
+  sign('ICE POPS  $2',chest,.73,.988,.852,.174,ink)
   for(const k of [-1,1]) part('gem',chest+k*.483,.73,.989,.108,.153,.034,frost)
 
   // Tilted twin rocket pops on the cold cabinet, with candy-striped tips.
@@ -167,22 +238,7 @@ export function snacks({box,ball,put,label,solid,prop}) {
   block(-.498,3.197,.514,.584,.545,.328,teal)
   block(-.498,3.253,.681,.457,.347,.059,ink)
   block(-.498,3.474,.531,.736,.075,.47,gold)
-  disc(-.495,3.247,.735,.327,.092,honey)
-  disc(-.495,3.247,.786,.286,.026,gold)
-  for(const k of [-1,1]) {
-    disc(-.495+k*.061,3.252,.807,.048,.024,ink)
-    lamp(-.503+k*.061,3.258,.821,.018,cream)
-    disc(-.495+k*.091,3.201,.81,.035,.013,rose)
-  }
-  disc(-.495,3.194,.807,.067,.015,ink)
-  disc(-.495,3.218,.814,.071,.008,gold)
-  part('bead',-.495,3.173,.817,.036,.014,.009,rose)
-  for(const [x,y] of [[-.6,3.296],[-.43,3.33],[-.547,3.143]]) disc(x,y,.807,.036,.018,plum)
-  // A jaunty conductor's cap with a brass badge.
-  part('bead',-.535,3.39,.803,.219,.119,.087,teal,0,0,.145)
-  block(-.525,3.349,.831,.196,.038,.043,ink,0,0,.145)
-  block(-.508,3.332,.845,.225,.015,.034,mint,0,0,.145)
-  lamp(-.523,3.352,.862,.04,gold)
+  cookie(-.495,3.247,.735,1,teal)
   part('rod',.264,3.134,.535,.366,.898,.366,red,0,0,half)
   for(const x of [-.122,.415,.703]) part('rod',x,3.134,.535,.39,.056,.39,gold,0,0,half)
   part('rod',.557,3.367,.528,.143,.225,.143,ink)
@@ -196,4 +252,12 @@ export function snacks({box,ball,put,label,solid,prop}) {
     disc(x,2.934,.788,.197,.037,mint)
     disc(x,2.934,.816,.103,.031,gold)
   }
+
+  // A destination board on the train platform points to the companion car.
+  const destination=-1.52
+  for(const k of [-1,1])block(destination+k*.31,2.777,.51,.042,.343,.062,honey)
+  block(destination,3.135,.515,1.096,.656,.088,gold)
+  block(destination,3.135,.562,1.038,.597,.038,ink)
+  sign('FROG BUNS',destination,3.257,.583,1.026,.224,ink)
+  sign('PICNIC  ↑ 02',destination,3.006,.583,1.026,.208,ink,mint)
 }
