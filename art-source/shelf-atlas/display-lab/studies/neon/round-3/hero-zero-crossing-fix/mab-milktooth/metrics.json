@@ -1,0 +1,151 @@
+{
+  "asset": "mab_milktooth_r3_zerocross",
+  "model": "mab_milktooth",
+  "study": "neon-round-3",
+  "source_of_metrics": "reimported_glb_and_raw_binary_preflight",
+  "triangles": 4204,
+  "raw_gltf_vertices": 5099,
+  "reimported_blender_vertices": 5099,
+  "raw_gltf_connected_shells": 644,
+  "welded_1e5_vertices": 2298,
+  "welded_1e5_triangles": 4204,
+  "welded_1e5_connected_shells": 103,
+  "sharp_angle_threshold_deg": 60.0,
+  "sharp_edges_marked": 1714,
+  "materials": 1,
+  "material_names": [
+    "M_MabMilktooth_R3"
+  ],
+  "gltf_node_extras": [
+    {
+      "model": "mab_milktooth",
+      "study": "neon-round-3"
+    }
+  ],
+  "uv_layers": 1,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.40895,
+    -0.15307,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.40895,
+    0.15307,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.81789,
+    0.30615,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_non_manifold_edges": 0,
+  "welded_boundary_edges": 0,
+  "welded_wire_edges": 0,
+  "welded_degenerate_faces": 0,
+  "welded_loose_verts": 0,
+  "welded_inward_normal_shells": 0,
+  "normals_raw_gltf": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.824037,
+    "min_dot_corner": 0.429571,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 3,
+    "expected_assemblies": 3,
+    "breakdown": [
+      {
+        "assembly": "main_character_body",
+        "welded_shells": 95,
+        "triangles": 3732,
+        "notes": "Complete Mab Milktooth body (head, eyes, lids, brows, vertical mouth teeth, buns, repaired zero-crossing bows, neck/torso, dress, straps, woven pouch, arms/hands, legs/socks/shoes) \u2014 100% unified with 0 accidental gaps."
+      },
+      {
+        "assembly": "floating_spinner_arc_lower_left",
+        "welded_shells": 4,
+        "triangles": 236,
+        "notes": "1 pale-ivory motion-streak crescent ribbon + 3 loose forked-root molars, intentionally floating 16.4 mm vertical Z air gap above Mab's raised fingertip."
+      },
+      {
+        "assembly": "floating_spinner_arc_upper_right",
+        "welded_shells": 4,
+        "triangles": 236,
+        "notes": "1 pale-ivory motion-streak crescent ribbon + 3 loose forked-root molars, intentionally separated across the two opposing crescent motion-streak breaks (~23.9 mm gap from lower-left arc)."
+      }
+    ]
+  },
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "preflight_all_passed": true,
+  "uv_min": [
+    0.008,
+    0.008
+  ],
+  "uv_max": [
+    0.992,
+    0.992
+  ],
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "out_of_bounds_uvs": 0,
+  "uv_candidate_pairs_tested": 34956,
+  "save_sparky_proportions": {
+    "eye_radius_m": 0.04076,
+    "pupil_over_eye_ratio": 0.1803,
+    "lid_major_over_eye_ratio": 1.0,
+    "lid_tube_over_eye_ratio": 0.2213,
+    "lid_depth_scale": 0.72,
+    "eyeball_recess_over_eye_ratio": 0.34,
+    "mouth_center_half_width_over_eye_ratio": 0.3557,
+    "tooth_pitch_over_eye_ratio": 0.4344,
+    "tooth_enamel_duty_cycle": 0.68,
+    "tooth_gum_gap_ratio": 0.32,
+    "halo_outer_radius_m": 0.08393,
+    "halo_center_above_tip_m": 0.10033,
+    "halo_center_over_outer_r": 1.1954,
+    "fingertip_to_lowest_molar_air_gap_mm": 16.4
+  },
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb",
+      "  4204 triangles, 5099 positions, 5099 normals, 5099 UV0",
+      "  Mesh-local XYZ [-0.408947, 0, -0.153073] to [0.408947, 1, 0.153073], size [0.817894, 1, 0.306145]",
+      "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 7024,
+    "new_triangles": 4204,
+    "triangle_reduction_pct": 40.15,
+    "original_non_manifold_edges": 7568,
+    "new_non_manifold_edges": 0,
+    "original_uv_layers": 0,
+    "new_uv_layers": 1,
+    "original_components": 618,
+    "new_welded_components": 103
+  }
+}

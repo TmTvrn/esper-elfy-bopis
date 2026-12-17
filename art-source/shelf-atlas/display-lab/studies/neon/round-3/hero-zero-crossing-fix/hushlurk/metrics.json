@@ -1,0 +1,117 @@
+{
+  "asset": "hushlurk_r3_zerocross (seam_stalker)",
+  "model": "seam_stalker",
+  "study": "neon-round-3",
+  "root_node_name": "seam_stalker",
+  "material": "M_Hushlurk_R3",
+  "materials": 1,
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "file_size_bytes": 1848080,
+  "source_measured_from": "reimported_hushlurk_r3_zerocross.glb",
+  "triangles": 1382,
+  "raw_gltf_vertices": 2710,
+  "reimported_blender_vertices": 2710,
+  "position_welded_vertices": 761,
+  "raw_components": 677,
+  "position_welded_shells": 35,
+  "contact_assemblies": 1,
+  "max_shell_gap_mm": 0.0,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "sharp_angle_threshold_deg": 60.0,
+  "sharp_edges_marked": 643,
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.854763,
+    "min_dot_corner": 0.326564,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02,
+    0.02
+  ],
+  "uv_bounds_max": [
+    0.98,
+    0.976
+  ],
+  "bbox_min_blender_xyz": [
+    -0.43124,
+    -0.30082,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.43124,
+    0.30082,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.86248,
+    0.60164,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "preflight_all_passed": true,
+  "spec_verification": {
+    "teeth_count": 17,
+    "teeth_interval": "1/18th (k=1..17)",
+    "mouth_neutral_half_gap_ratio": 1.16,
+    "mouth_throat_depth_ratio": -4.1,
+    "mouth_tooth_base_ratio": 1.3,
+    "mouth_tooth_tip_ratio": 2.45,
+    "eye_halo_to_core_ratio": 1.6,
+    "eye_left_ru": [
+      -0.056,
+      0.056
+    ],
+    "eye_right_ru": [
+      0.056,
+      0.012
+    ],
+    "eye_vertical_stagger_u": 0.044
+  },
+  "comparison_vs_r2_normals_fixed": {
+    "r2_triangles": 1362,
+    "r2_same_shell_non_adj": 38,
+    "r2_same_shell_shared1v": 10,
+    "r3_triangles": 1382,
+    "r3_same_shell_non_adj": 0,
+    "r3_same_shell_shared1v": 0
+  }
+}

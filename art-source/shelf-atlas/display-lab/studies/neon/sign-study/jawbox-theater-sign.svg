@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Jawbox Theater — Original Sign Study (Editable Vector Composite)
+  ================================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of jawbox-theater-sign-plate.jpg; NOT upscaled)
+  Safe velvet cartouche zone: x=350..994, y=376..514 (clears hanging brass key at y<=366 & scrolls)
+
+  HOW TO EDIT TEXT:
+  1. Main headline:  edit the text inside <text id="sign-title"> below.
+  2. Subhead line:   edit the text inside <text id="sign-subtitle"> below.
+  3. Color swaps:    update stops in #titleFill (default ivory #FFF3DC) or #subFill (#EFE2A8).
+     All molded ink outlines, warm drop shadows, and gilded specular rims are applied via
+     SVG filters (#moldedTitle, #subShadow), so editing a single <text> node updates everything.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Jawbox Theater — Cabinet 13 Marquee Sign Study</title>
+  <desc id="svgDesc">Sculpted baroque toy-store marquee framed by bi-parting purple porcelain jaws revealing miniature lit stages, with editable antique-ivory carved lettering JAWBOX THEATER and subtitle CABINET 13 LIVE MINIATURE STAGE over deep-plum velvet.</desc>
+
+  <defs>
+    <!-- Antique-ivory to warm champagne-gold vertical gradient for molded main lettering -->
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="45%" stop-color="#FFF3DC"/>
+      <stop offset="82%" stop-color="#F6DFB0"/>
+      <stop offset="100%" stop-color="#E6BE72"/>
+    </linearGradient>
+
+    <!-- Crisp high-contrast warm gold-cream fill for eyebrow/subtitle -->
+    <linearGradient id="subFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6D8"/>
+      <stop offset="100%" stop-color="#EFE2A8"/>
+    </linearGradient>
+
+    <!-- Antique gold gradient for decorative divider rules & diamond ornaments -->
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#995328" stop-opacity="0.15"/>
+      <stop offset="18%" stop-color="#EFB555" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFF3DC" stop-opacity="1.0"/>
+      <stop offset="82%" stop-color="#EFB555" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#995328" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Subtle dark vignette right behind the text to seat lettering into the crushed velvet -->
+    <radialGradient id="velvetSeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#150F27" stop-opacity="0.42"/>
+      <stop offset="68%" stop-color="#150F27" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#150F27" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Molded 1990s flagship toy sign filter: blackberry ink outline + carved extrusion + soft warm glow -->
+    <filter id="moldedTitle" x="-8%" y="-25%" width="116%" height="165%" color-interpolation-filters="sRGB">
+      <!-- Deep cast shadow onto velvet -->
+      <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#0D0617" flood-opacity="0.88" result="velvetShadow"/>
+      <!-- Crisp solid extruded lower bevel in vintage brass/blackberry -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="thickAlpha"/>
+      <feOffset in="thickAlpha" dx="0" dy="3.2" result="extrudeOffset"/>
+      <feFlood flood-color="#150F27" flood-opacity="1" result="inkColor"/>
+      <feComposite in="inkColor" in2="extrudeOffset" operator="in" result="extrudeBlock"/>
+      <!-- Thin gilded rim right around the dilated ink edge -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="rimAlpha"/>
+      <feFlood flood-color="#2A1134" flood-opacity="0.95" result="rimColor"/>
+      <feComposite in="rimColor" in2="rimAlpha" operator="in" result="inkOutline"/>
+      <!-- Soft inner warm specular sheen -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blurAlpha"/>
+      <feOffset in="blurAlpha" dx="0" dy="-1.5" result="topEdge"/>
+      <feComposite in="SourceAlpha" in2="topEdge" operator="out" result="innerHighlightMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.55" result="specWhite"/>
+      <feComposite in="specWhite" in2="innerHighlightMask" operator="in" result="innerHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="velvetShadow"/>
+        <feMergeNode in="extrudeBlock"/>
+        <feMergeNode in="inkOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="innerHighlight"/>
+      </feMerge>
+    </filter>
+
+    <!-- Crisp legible shadow for subtitle -->
+    <filter id="subShadow" x="-8%" y="-35%" width="116%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#0D0617" flood-opacity="0.92"/>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Generated sculptural emblem plate (1344 x 756 native) -->
+  <image id="emblem-plate"
+         href="jawbox-theater-sign-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Gentle seating shadow & decorative gilded filigree inside the velvet cartouche -->
+  <g id="cartouche-ornaments" aria-hidden="true">
+    <ellipse cx="672" cy="439" rx="300" ry="66" fill="url(#velvetSeat)"/>
+    <!-- Delicate hairline rule between title and subtitle -->
+    <rect x="424" y="457" width="496" height="2" rx="1" fill="url(#goldTrim)" opacity="0.88"/>
+    <!-- Flanking diamond ornaments echoing Cabinet 13 / Wonder Wheel variant marks -->
+    <polygon points="410,458 416,452 422,458 416,464" fill="#EFB555" stroke="#150F27" stroke-width="1"/>
+    <polygon points="922,458 928,452 934,458 928,464" fill="#EFB555" stroke="#150F27" stroke-width="1"/>
+    <polygon points="672,452 678,458 672,464 666,458" fill="#FFF3DC" stroke="#150F27" stroke-width="1"/>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (edit text directly here!) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: keep <= 16 chars for generous velvet margin inside x=350..994 -->
+    <text id="sign-title"
+          x="672" y="438"
+          text-anchor="middle"
+          font-family="'Bitstream Charter', 'Liberation Serif', 'DejaVu Serif', Georgia, serif"
+          font-size="64"
+          font-weight="700"
+          letter-spacing="4.0"
+          fill="url(#titleFill)"
+          stroke="#150F27"
+          stroke-width="2.3"
+          paint-order="stroke fill"
+          filter="url(#moldedTitle)">JAWBOX THEATER</text>
+
+    <!-- EDITABLE SUBTITLE: high-contrast warm gold-cream over #471029 velvet (11.68:1 WCAG AAA) -->
+    <text id="sign-subtitle"
+          x="672" y="490"
+          text-anchor="middle"
+          font-family="'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif"
+          font-size="18.5"
+          font-weight="700"
+          letter-spacing="5.2"
+          fill="url(#subFill)"
+          stroke="#150F27"
+          stroke-width="1.2"
+          paint-order="stroke fill"
+          filter="url(#subShadow)">CABINET 13 &#183; LIVE MINIATURE STAGE</text>
+  </g>
+</svg>

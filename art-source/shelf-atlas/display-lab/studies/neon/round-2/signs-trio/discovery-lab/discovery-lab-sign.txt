@@ -1,0 +1,48 @@
+Discovery Lab
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Canal Lock & Turning Waterwheel · Original Flagship Department Sign Study · Wonder Wheel Pilot (Round 2)
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Round-2 Sign & Dimensional Crest Worker — Lane 3)
+
+Files in this study
+- discovery-lab-plate.jpg     — Raw unmodified sculptural emblem backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 472,569 bytes)
+- discovery-lab-sign.svg      — Master editable vector composite (live <text> node over linked emblem plate)
+- discovery-lab-preview.png   — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
+- discovery-lab-sign.txt      — This provenance, palette & accessibility record
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "discovery_lab_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- 2K / Nano Banana 3 note: Direct Nano Banana 3 native 2K API output was not available in this remote cloud VM; `generate_image` outputs native 1344 x 756 px for 16:9. Per `docs/production.html` ("distinguish native 2K from larger upscales"), `discovery-lab-plate.jpg` and `discovery-lab-preview.png` are preserved strictly at their native 1344 x 756 resolution with NO artificial upscaling. If a native 2K plate is later generated via Nano Banana 3, swap the 16:9 backdrop and update `width`/`height`/`viewBox` in `discovery-lab-sign.svg` without altering the live typography hierarchy.
+- Visual emblem description (generated backdrop): Front-facing level orthographic 1990s flagship toy-store canal-lock department plaque on flat solid neutral #808080 mid-gray. Wide blank deep canal-ink navy (#092E56 / sampled #0D2E4F) enameled lock-gate cartouche bordered by riveted brushed brass, bright spillway orange, and foam-aqua enamel trim; flanked on the left by an overshot spillway-orange and lagoon-cyan paddle waterwheel pouring stylized foam-aqua resin droplets down an orange chute, and on the right by stepped miniature canal-lock gates with two tiny glossy red-and-gold toy tugboats at staggered water levels; crowned at top center by a riveted brass sluice arch inset with a faceted royal-violet/lilac Wonder Wheel wayfinding jewel pin.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional department marquee sign crest and plaque frame, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS, NO SYMBOLS anywhere. Center features a wide clean empty deep canal-ink navy blue (#092E56) enameled lock-gate marquee plaque bordered by chunky riveted brushed-brass and spillway-orange metal beams with foam-aqua enamel trim, intentionally left completely blank and smooth dark navy in the center so editable typography can be layered on top. Flanking the left side of the plaque is a sculpted overshot bright spillway-orange and lagoon-cyan paddle waterwheel with a chunky golden brass hub pouring stylized glossy resin foam-aqua water droplets down an orange chute. Flanking the right side are stepped miniature canal-lock gates in deep navy, lagoon cyan, and orange with two tiny glossy red-and-gold toy tugboats resting at staggered water levels. Perched at the top center crown of the plaque is a sculpted brass sluice arch inset with a small faceted royal-violet and lilac wayfinding jewel pin (#7540BC / #CA9CFF). Chunky collectible designer vinyl, enameled metal, and molded ABS flagship toy store signage quality, crisp bright specular highlights, strong unmistakable silhouette readable from across a store, centered horizontally with generous neutral gray margin all around, no cast shadows on background, no watermarks."
+
+Editable text instructions
+- Open `discovery-lab-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Department title: edit `<text id="sign-title">` (currently `DISCOVERY LAB`). Safe dark-navy cartouche zone is `x=378..964` (`cx=671`, `w=586`), `y=312..504` (`cy=408`, `h=192`). Keep wording concise (<= 15 uppercase characters at 68 px) so generous enamel margin remains around the brass side clasps. Intentionally has NO tiny subtitle so the crest remains legible from 8 m down the aisle.
+- Molded canal-ink outline (`#051830`), lagoon-cyan lower bevel glint (`#0ACFC8`), cast shadow, and specular top rim are applied via SVG filter (`#carvedLockTitle`) directly onto the live `<text>` element, so text edits automatically inherit the full 3D molded treatment.
+- Re-render preview at native 1:1 resolution with:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=discovery-lab-preview.png "file://$(pwd)/discovery-lab-sign.svg"
+
+Typography & palette swatches (grounded in floor/splash-wall.js & floor/originals.js)
+- Title font stack:        'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif (700 bold, 68 px, +1.6 tracking)
+- Deep canal ink (bevel):  #051830 (floor/splash-wall.js ink: #092E56)
+- Sampled plaque (mean):   #0D2E4F (RGB 13, 46, 79)
+- Sampled plaque (p90):    #133151 (RGB 19, 49, 81)
+- Carved ivory-foam fill:  #FFFFFF -> #F4FFFE -> #DDFBFF -> #B6F4F9
+- Lagoon cyan / foam aqua: #0ACFC8 / #ABFAFF
+- Spillway orange / brass: #FF7622 / #FFCE39
+- Wonder Wheel violet pin: #7540BC / #CA9CFF
+
+WCAG 2.2 contrast & cart-height readability verification (sampled plaque pixels x=390..952, y=330..486)
+- Primary fill (#F4FFFE) vs mean plaque (#0D2E4F):       13.58:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Primary fill (#F4FFFE) vs brightest p90 (#133151):     12.98:1 (PASS AAA)
+- Lower foam fill (#DDFBFF) vs mean plaque (#0D2E4F):    12.75:1 (PASS AAA)
+- Lower foam fill (#DDFBFF) vs brightest p90 (#133151):  12.18:1 (PASS AAA)
+- Cart-height readability (0.95 m eye, 75 deg vFOV, 1080p): ~17.5 px cap height at 2 m stop (480 px wide) and ~5.8 px cap height at 8 m aisle approach (160 px wide); verified legible in both full color and Rec.709 grayscale on `../trio_readability_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

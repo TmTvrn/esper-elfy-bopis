@@ -1,0 +1,74 @@
+{
+  "asset": "hush_behind_b2 (hush_behind)",
+  "model": "hush_behind",
+  "study": "neon-batch-2",
+  "material": "M_HushBehind_B2",
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "embedded_images": 4,
+  "has_emissive_texture": true,
+  "has_occlusion_texture": true,
+  "source_measured_from": "reimported_hush_behind_b2.glb",
+  "triangles": 4740,
+  "raw_gltf_vertices": 3623,
+  "position_welded_vertices": 2422,
+  "raw_components": 111,
+  "position_welded_shells": 33,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02,
+    0.02
+  ],
+  "uv_bounds_max": [
+    0.98,
+    0.98
+  ],
+  "opposing_normal_faces": 0,
+  "opposing_any_corner_faces": 0,
+  "min_dot_mean_vn_gn": 0.8602,
+  "min_dot_corner_vn_gn": 0.66931,
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.15229,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.15229,
+    0.85178
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.30459,
+    0.85178
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "lining_eyes_count": 11,
+  "comparison_vs_original": {
+    "original_raw_triangles": 15679,
+    "original_unique_triangles": 13876,
+    "original_shells": 56,
+    "original_dimensions_xyz": [
+      1.0,
+      0.30336,
+      0.86612
+    ],
+    "triangle_reduction_pct_vs_raw": 69.8
+  }
+}

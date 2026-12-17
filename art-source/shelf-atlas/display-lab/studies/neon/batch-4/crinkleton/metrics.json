@@ -1,0 +1,110 @@
+{
+  "asset": "crinkleton_b4",
+  "model": "crinkleton",
+  "study": "neon-batch-4",
+  "source_of_metrics": "reimported_glb",
+  "root_node_name": "crinkleton",
+  "gltf_root_node_name": "crinkleton",
+  "triangles": 3116,
+  "raw_gltf_vertices": 4174,
+  "raw_gltf_connected_shells": 739,
+  "welded_1e5_vertices": 1598,
+  "welded_1e5_triangles": 3116,
+  "welded_1e5_connected_shells": 20,
+  "materials": 1,
+  "material_names": [
+    "M_Crinkleton_B4"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "gltf_node_extras": [
+    {
+      "model": "crinkleton",
+      "study": "neon-batch-4"
+    }
+  ],
+  "uv_layers": 1,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.41889,
+    -0.1886,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.41889,
+    0.1886,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.83778,
+    0.3772,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_non_manifold_edges": 0,
+  "welded_boundary_edges": 0,
+  "welded_wire_edges": 0,
+  "welded_degenerate_faces": 0,
+  "welded_loose_verts": 0,
+  "welded_inward_normal_shells": 0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "shell_contact_components": 1,
+  "max_shell_gap_m": 0.0,
+  "uv_min": [
+    0.015,
+    0.015
+  ],
+  "uv_max": [
+    0.985,
+    0.985
+  ],
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "out_of_bounds_uvs": 0,
+  "uv_candidate_pairs_tested": 32678,
+  "opposing_normal_faces": 0,
+  "opposing_any_corner_faces": 0,
+  "min_dot_mean_vn_gn": 0.92399,
+  "min_dot_corner_vn_gn": 0.66574,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/crinkleton_b4.glb",
+      "  3116 triangles, 4174 positions, 4174 normals, 4174 UV0",
+      "  Mesh-local XYZ [-0.418892, 0, -0.188598] to [0.418892, 1, 0.188598], size [0.837784, 1, 0.377196]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_source": "collectibles.glb / crinkleton_original.blend",
+    "original_triangles": 3560,
+    "new_triangles": 3116,
+    "original_strict_self_crossings": 258,
+    "new_strict_self_crossings": 0,
+    "original_welded_shells": 54,
+    "new_welded_shells": 20,
+    "original_non_manifold_edges": 278,
+    "new_non_manifold_edges": 0,
+    "original_boundary_edges": 278,
+    "new_boundary_edges": 0,
+    "original_uv_layers": 0,
+    "new_uv_layers": 1,
+    "original_bbox_size_blender_xyz": [
+      0.83633,
+      0.39355,
+      1.0
+    ],
+    "new_bbox_size_blender_xyz": [
+      0.83778,
+      0.3772,
+      1.0
+    ]
+  }
+}

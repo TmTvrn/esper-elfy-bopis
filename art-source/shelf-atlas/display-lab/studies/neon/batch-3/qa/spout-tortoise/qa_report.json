@@ -1,0 +1,706 @@
+{
+  "qa_worker": "Neon Batch-3 Independent QA Worker #3",
+  "model_id": "spout_tortoise",
+  "display_name": "Galltank",
+  "glb_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/spout-tortoise/spout_tortoise_b3.glb",
+  "technical_verdict": "PASS",
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "single_material": true,
+    "four_1024_images": true,
+    "extras_model_exact": true,
+    "max_extent_1_0": true,
+    "z_min_0_0": true,
+    "origin_0_0_0": true,
+    "nm_0": true,
+    "b_0": true,
+    "w_0": true,
+    "degenerate_faces_0": true,
+    "loose_verts_0": true,
+    "duplicate_faces_0": true,
+    "inverted_shells_0": true,
+    "no_floating_shells_gt_1_5cm": true,
+    "exact_uv_intersections_0": true,
+    "zero_area_uv_tris_0": true,
+    "oob_uvs_0": true,
+    "opposing_mean_vn_0": true,
+    "opposing_any_corner_0": true,
+    "live_pack_glass_false": true,
+    "prior_studies_live_packs_untouched": true,
+    "metrics_json_reconciled": true
+  },
+  "metrics_reconciliation_discrepancies": [],
+  "check_sculpt": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/spout-tortoise/spout_tortoise_b3.glb",
+      "  3692 triangles, 2894 positions, 2894 normals, 2894 UV0",
+      "  Mesh-local XYZ [-0.444661, 0, -0.5] to [0.444661, 0.920379, 0.5], size [0.889322, 0.920379, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "raw_glb": {
+    "glb_bytes": 1665068,
+    "meshes_count": 1,
+    "primitives_count": 1,
+    "triangles": 3692,
+    "raw_gltf_vertices": 2894,
+    "materials_count": 1,
+    "materials": [
+      {
+        "name": "M_SpoutTortoise_B3",
+        "baseColorImage": 3,
+        "metallicRoughnessImage": 2,
+        "normalImage": 1,
+        "occlusionImage": 2,
+        "emissiveImage": 0,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "doubleSided": true,
+        "alphaMode": "OPAQUE",
+        "extensions": []
+      }
+    ],
+    "embedded_images_count": 4,
+    "embedded_images": [
+      {
+        "index": 0,
+        "name": "spout_tortoise_b3_emissive",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 112732
+      },
+      {
+        "index": 1,
+        "name": "spout_tortoise_b3_normal",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 529821
+      },
+      {
+        "index": 2,
+        "name": "spout_tortoise_b3_orm",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 302462
+      },
+      {
+        "index": 3,
+        "name": "spout_tortoise_b3_albedo",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 603235
+      }
+    ],
+    "all_images_1024x1024_png": true,
+    "node_extras": [
+      {
+        "name": "spout_tortoise",
+        "mesh": 0,
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "extras": {
+          "model": "spout_tortoise",
+          "study": "neon-batch-3"
+        }
+      }
+    ],
+    "extras_model": "spout_tortoise",
+    "extras_model_matches": true
+  },
+  "reimported_blender_topology": {
+    "object_name": "spout_tortoise",
+    "materials": 1,
+    "material_names": [
+      "M_SpoutTortoise_B3"
+    ],
+    "uv_layers": 1,
+    "raw_gltf_vertices_reimport": 2894,
+    "triangles_reimport": 3692,
+    "raw_components": 91,
+    "position_welded_vertices": 1894,
+    "position_welded_triangles": 3692,
+    "position_welded_shells": 24,
+    "duplicate_faces": 0,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "inverted_shells": 0,
+    "min_shell_signed_vol": 2.169e-05,
+    "total_signed_vol": 0.226496,
+    "bvh_shell_gap_audit": {
+      "shell_count": 24,
+      "main_shell_id": 0,
+      "main_shell_tris": 504,
+      "max_nearest_other_shell_gap_m": 0.0,
+      "max_mst_gap_to_main_m": 0.0,
+      "max_shell_gap_m": 0.0,
+      "floating_shells_gt_1_5cm": 0,
+      "non_overlapping_shells": 0,
+      "per_shell_summary": [
+        {
+          "shell_id": 0,
+          "tris": 504,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.2889,
+            -0.2259,
+            0.3724
+          ],
+          "bbox_max": [
+            0.2889,
+            0.5,
+            0.867
+          ]
+        },
+        {
+          "shell_id": 1,
+          "tris": 504,
+          "overlapping_neighbor_shells": 15,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3044,
+            -0.2859,
+            0.1698
+          ],
+          "bbox_max": [
+            0.3044,
+            0.4867,
+            0.4736
+          ]
+        },
+        {
+          "shell_id": 2,
+          "tris": 208,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.1796,
+            -0.2885,
+            0.4617
+          ],
+          "bbox_max": [
+            0.1796,
+            -0.1773,
+            0.5418
+          ]
+        },
+        {
+          "shell_id": 3,
+          "tris": 476,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.1056,
+            -0.5,
+            0.2711
+          ],
+          "bbox_max": [
+            0.1056,
+            -0.1137,
+            0.9204
+          ]
+        },
+        {
+          "shell_id": 4,
+          "tris": 220,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.4447,
+            -0.3056,
+            0.0
+          ],
+          "bbox_max": [
+            -0.107,
+            0.0119,
+            0.3596
+          ]
+        },
+        {
+          "shell_id": 5,
+          "tris": 220,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.107,
+            -0.3056,
+            0.0
+          ],
+          "bbox_max": [
+            0.4447,
+            0.0119,
+            0.3596
+          ]
+        },
+        {
+          "shell_id": 6,
+          "tris": 220,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.4334,
+            0.1691,
+            0.0
+          ],
+          "bbox_max": [
+            -0.1135,
+            0.4803,
+            0.3592
+          ]
+        },
+        {
+          "shell_id": 7,
+          "tris": 220,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.1135,
+            0.1691,
+            0.0
+          ],
+          "bbox_max": [
+            0.4334,
+            0.4803,
+            0.3592
+          ]
+        },
+        {
+          "shell_id": 8,
+          "tris": 80,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3106,
+            -0.1172,
+            0.2931
+          ],
+          "bbox_max": [
+            -0.1809,
+            -0.0066,
+            0.4062
+          ]
+        },
+        {
+          "shell_id": 9,
+          "tris": 60,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.2977,
+            -0.0972,
+            0.2258
+          ],
+          "bbox_max": [
+            -0.2648,
+            -0.0687,
+            0.3219
+          ]
+        },
+        {
+          "shell_id": 10,
+          "tris": 80,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3456,
+            -0.0077,
+            0.2862
+          ],
+          "bbox_max": [
+            -0.2185,
+            0.0849,
+            0.3993
+          ]
+        },
+        {
+          "shell_id": 11,
+          "tris": 60,
+          "overlapping_neighbor_shells": 1,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3368,
+            0.0125,
+            0.2241
+          ],
+          "bbox_max": [
+            -0.3039,
+            0.041,
+            0.315
+          ]
+        },
+        {
+          "shell_id": 12,
+          "tris": 80,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3541,
+            0.0983,
+            0.2792
+          ],
+          "bbox_max": [
+            -0.226,
+            0.1816,
+            0.3924
+          ]
+        },
+        {
+          "shell_id": 13,
+          "tris": 60,
+          "overlapping_neighbor_shells": 1,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3454,
+            0.1305,
+            0.2241
+          ],
+          "bbox_max": [
+            -0.3125,
+            0.159,
+            0.3081
+          ]
+        },
+        {
+          "shell_id": 14,
+          "tris": 80,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.3339,
+            0.1937,
+            0.2723
+          ],
+          "bbox_max": [
+            -0.2045,
+            0.2951,
+            0.3854
+          ]
+        },
+        {
+          "shell_id": 15,
+          "tris": 60,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            -0.323,
+            0.2462,
+            0.2258
+          ],
+          "bbox_max": [
+            -0.2901,
+            0.2747,
+            0.3012
+          ]
+        },
+        {
+          "shell_id": 16,
+          "tris": 80,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.1809,
+            -0.1172,
+            0.2931
+          ],
+          "bbox_max": [
+            0.3106,
+            -0.0066,
+            0.4062
+          ]
+        },
+        {
+          "shell_id": 17,
+          "tris": 60,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.2648,
+            -0.0972,
+            0.2258
+          ],
+          "bbox_max": [
+            0.2977,
+            -0.0687,
+            0.3219
+          ]
+        },
+        {
+          "shell_id": 18,
+          "tris": 80,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.2185,
+            -0.0077,
+            0.2862
+          ],
+          "bbox_max": [
+            0.3456,
+            0.0849,
+            0.3993
+          ]
+        },
+        {
+          "shell_id": 19,
+          "tris": 60,
+          "overlapping_neighbor_shells": 1,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.3039,
+            0.0125,
+            0.2241
+          ],
+          "bbox_max": [
+            0.3368,
+            0.041,
+            0.315
+          ]
+        },
+        {
+          "shell_id": 20,
+          "tris": 80,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.226,
+            0.0983,
+            0.2792
+          ],
+          "bbox_max": [
+            0.3541,
+            0.1816,
+            0.3924
+          ]
+        },
+        {
+          "shell_id": 21,
+          "tris": 60,
+          "overlapping_neighbor_shells": 1,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.3125,
+            0.1305,
+            0.2241
+          ],
+          "bbox_max": [
+            0.3454,
+            0.159,
+            0.3081
+          ]
+        },
+        {
+          "shell_id": 22,
+          "tris": 80,
+          "overlapping_neighbor_shells": 3,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.2045,
+            0.1937,
+            0.2723
+          ],
+          "bbox_max": [
+            0.3339,
+            0.2951,
+            0.3854
+          ]
+        },
+        {
+          "shell_id": 23,
+          "tris": 60,
+          "overlapping_neighbor_shells": 2,
+          "nearest_other_shell_gap_m": 0.0,
+          "mst_gap_to_main_m": 0.0,
+          "bbox_min": [
+            0.2901,
+            0.2462,
+            0.2258
+          ],
+          "bbox_max": [
+            0.323,
+            0.2747,
+            0.3012
+          ]
+        }
+      ]
+    },
+    "bbox_min_blender_xyz": [
+      -0.44466,
+      -0.5,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.44466,
+      0.5,
+      0.92038
+    ],
+    "dimensions_blender_xyz": [
+      0.88932,
+      1.0,
+      0.92038
+    ],
+    "max_extent": 1.0,
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale_world": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "exact_uv_audit": {
+    "uv_tris_checked": 3692,
+    "aabb_candidate_pairs_tested": 2232,
+    "exact_uv_intersections": 0,
+    "area_threshold": 1e-10,
+    "max_overlap_area": 0.0,
+    "sample_overlaps": [],
+    "zero_area_uv_tris": 0,
+    "min_tri_uv_area": 1.3462197616220806e-05,
+    "flipped_uv_tris_gltf_v_down": 2066,
+    "oob_uvs": 0,
+    "uv_bounds_min": [
+      0.02,
+      0.02
+    ],
+    "uv_bounds_max": [
+      0.984,
+      0.98
+    ]
+  },
+  "raw_gltf_normal_audit": {
+    "triangles_checked": 3692,
+    "zero_geo_area_tris": 0,
+    "non_unit_vertex_normals": 0,
+    "opposing_mean_vn": 0,
+    "opposing_unit_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_unit_mean_vn_gn": 0.835179,
+    "min_dot_unnorm_mean_vn_gn": 0.772128,
+    "min_corner_vn_dot_gn": 0.656206,
+    "mean_dot_unit_mean_vn_gn": 0.98878,
+    "bad_samples": []
+  },
+  "original_pack_mesh": {
+    "mesh_objects": 1,
+    "object_names": [
+      "spout_tortoise"
+    ],
+    "raw_triangles": 14670,
+    "unique_triangles": 14670,
+    "welded_shells": 55,
+    "bbox_min_blender_xyz": [
+      -0.44191,
+      -0.50002,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.44191,
+      0.49998,
+      0.92355
+    ],
+    "dimensions_blender_xyz": [
+      0.88382,
+      1.0,
+      0.92355
+    ]
+  },
+  "dimension_delta_vs_original_xyz": [
+    0.0055,
+    0.0,
+    -0.00317
+  ],
+  "triangle_reduction_pct_vs_live_pack_raw": 87.42,
+  "triangle_reduction_pct_vs_orig_unique": 74.83,
+  "live_pack_check": {
+    "pack": "art-source/shelf-atlas/display-lab/scenery/station.glb",
+    "node_found": true,
+    "node_name": "spout_tortoise",
+    "live_pack_raw_triangles": 29340,
+    "node_extras": {
+      "model": "spout_tortoise",
+      "baked": true,
+      "glass": false
+    },
+    "glass": false,
+    "paired_shell_node_exists": false,
+    "paired_shell_nodes": []
+  },
+  "git_untouched_check": {
+    "modified_tracked_files": [],
+    "git_status_lines": [
+      "?? art-source/shelf-atlas/display-lab/studies/neon/batch-3/"
+    ],
+    "touched_live_packs_or_prior_studies": [],
+    "prior_studies_and_live_packs_untouched": true
+  },
+  "visual_qa": {
+    "sheets": [
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/spout-tortoise/spout_tortoise_4views_compare.png",
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/spout-tortoise/spout_tortoise_ref_closeup_cart.png"
+    ],
+    "visual_verdict": "PASS",
+    "overall_verdict": "PASS",
+    "highlights": [
+      "Eliminates 50.0% double-sided back-to-back baking (29,340 -> 3,692 tris, -87.42% vs live pack raw / -74.83% vs 14,670 unique), twisted off-center faceted lime spout, missing right-flank spigots, and muddy brown/olive vertex-color camouflage.",
+      "Cleanly centers the S-curved hollow spout with beveled rim and glowing emerald interior bore; restores symmetric 4-per-flank dripping spigots (verified in +90 deg Profile) and 4 planted chamfered legs flat on Z=0.000.",
+      "All 24 position-welded watertight shells physically interlock with 0.000000 m BVH inter-shell gap (both nearest-other-shell and MST-to-main).",
+      "At exact BOPIS cart height (cam Z=0.95 m, 75 deg vFOV, 2.0 m stop, 0.43 m mini scale), the luminous emerald bubbly dome, dark collar, arched spout, and grounded silhouette separate sharply in both Color and Rec.709 Grayscale where the original collapsed into a dark brown lump."
+    ],
+    "non_blocking_art_notes": [
+      "Front collar vent brow (shell_id 2) reads as a solid dark-brown beveled lip behind the spout base in close-up rather than the 4 clearly distinct recessed square vent alcoves visible in casting/refs/spout_tortoise.jpg.",
+      "Lower collar and spout albedo uses smooth stylized vertical banding rather than the heavily mottled rust-red/bone weathering of the gallery JPEG; dome lower-mid glow runs slightly higher luma in Rec.709 Grayscale (~215-240), which aids 0.43 m shelf readability at 2.0 m."
+    ]
+  }
+}

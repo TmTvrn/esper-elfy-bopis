@@ -1,0 +1,48 @@
+Mini Worlds
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Glowing Roofline · Original Flagship Department Sign Study · Wonder Wheel Pilot (Round 2)
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Round-2 Sign & Dimensional Crest Worker — Lane 3)
+
+Files in this study
+- mini-worlds-plate.jpg       — Raw unmodified sculptural emblem backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 441,714 bytes)
+- mini-worlds-sign.svg        — Master editable vector composite (live <text> node over linked emblem plate)
+- mini-worlds-preview.png     — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
+- mini-worlds-sign.txt        — This provenance, palette & accessibility record
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "mini_worlds_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- 2K / Nano Banana 3 note: Direct Nano Banana 3 native 2K API output was not available in this remote cloud VM; `generate_image` outputs native 1344 x 756 px for 16:9. Per `docs/production.html` ("distinguish native 2K from larger upscales"), `mini-worlds-plate.jpg` and `mini-worlds-preview.png` are preserved strictly at their native 1344 x 756 resolution with NO artificial upscaling. If a native 2K plate is later generated via Nano Banana 3, swap the 16:9 backdrop and update `width`/`height`/`viewBox` in `mini-worlds-sign.svg` without altering the live typography hierarchy.
+- Visual emblem description (generated backdrop): Front-facing level orthographic 1990s flagship toy-store miniature dollhouse fascia signboard on flat solid neutral #808080 mid-gray. Wide blank deep twilight plum-teal (#18283C / sampled #1C2C3F) enameled fascia cartouche bordered by scalloped antique-cream eaves and warm peach-gold trim; crowned by three pitched miniature dollhouse gables (taller central dollhouse coral-red gable flanked by two scalloped lagoon-teal shingle dormers) each with creamy scalloped eaves, mint-and-rose clapboard walls, and warm honey-cream glowing circular attic windows; topped at center peak by a sculpted brass weathervane finial crowned with a glowing royal-violet/lilac Wonder Wheel wayfinding star jewel; flanked left and right by two symmetrical brass-and-coral porch-light lanterns glowing with warm honey bulbs.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional department marquee sign crest and plaque frame, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS anywhere. Center features a wide clean empty deep twilight-indigo plum-teal (#18283C) enameled fascia signboard plaque bordered by scalloped antique-cream eaves, warm peach-gold trim, and miniature timber molding, intentionally left completely blank and uniformly deep dark twilight inside the signboard cartouche so editable typography can be layered on top. Crowning the top edge of the signboard are three charming pitched miniature dollhouse gables and dormer roofs—a taller central dollhouse coral-red (#D94452) gable flanked by two scalloped lagoon-teal (#1B8A8F) shingle roofs—each with creamy scalloped roof edging, tiny mint and rose clapboard walls, and a warm honey-cream glowing circular attic window with neat cross muntins. Perched at the center roof peak is a whimsical sculpted brass weathervane finial crowned with a glowing royal-violet and lilac wayfinding star jewel (#9554D9 / #CA9CFF). Dangling symmetrically from miniature scrolled brackets at the left and right corners of the signboard are two tiny sculpted brass-and-coral porch-light lanterns glowing with warm honey-cream bulbs. Chunky collectible designer vinyl, painted wood, and molded ABS flagship toy store signage quality, crisp bright highlights, unmistakable silhouette readable from across a store, centered horizontally with generous neutral gray margin all around, no cast shadows on background, no watermarks."
+
+Editable text instructions
+- Open `mini-worlds-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Department title: edit `<text id="sign-title">` (currently `MINI WORLDS`). Safe deep twilight fascia zone is `x=276..1066` (`cx=671`, `w=790`), `y=432..620` (center arch `y=396..654`, `cy=526`). Keep wording concise (<= 13 uppercase characters at 94 px) so the arched storybook gold scrollwork and stars stay generously framed. Intentionally has NO tiny subtitle so the storybook title reads cleanly at 8 m.
+- Carved twilight-ink outline (`#111926`), warm bronze lower rim (`#BD672F`), lantern bloom (`#FFF3C4`), cast shadow, and top specular edge are applied via SVG filter (`#storybookTitle`) directly onto the live `<text>` element.
+- Re-render preview at native 1:1 resolution with:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=mini-worlds-preview.png "file://$(pwd)/mini-worlds-sign.svg"
+
+Typography & palette swatches (grounded in floor/jewel-fronts.js miniWorlds & roofline)
+- Title font stack:           'Bitstream Charter', 'Liberation Serif', 'DejaVu Serif', Georgia, serif (700 bold, 94 px, +4.2 tracking)
+- Deep twilight ink (bevel):  #111926
+- Sampled fascia (mean):      #1C2C3F (RGB 28, 44, 63)
+- Sampled fascia (p90):       #1E2F43 (RGB 30, 47, 67)
+- Antique-ivory fill:         #FFFDF7 -> #FFF7E2 -> #FFE7B8 -> #EBC37E
+- Dollhouse coral / teal roof:#D94452 / #1B8A8F
+- Glowing honey windows/gold: #FFF3C4 / #FFCE39 / #BD672F
+- Wonder Wheel violet star:   #9554D9 / #CA9CFF
+
+WCAG 2.2 contrast & cart-height readability verification (sampled fascia pixels x=295..1047, y=445..605)
+- Primary fill (#FFF7E2) vs mean fascia (#1C2C3F):       13.22:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Primary fill (#FFF7E2) vs brightest p90 (#1E2F43):     12.74:1 (PASS AAA)
+- Lower ivory fill (#FFE7B8) vs mean fascia (#1C2C3F):   11.69:1 (PASS AAA)
+- Lower ivory fill (#FFE7B8) vs brightest p90 (#1E2F43): 11.26:1 (PASS AAA)
+- Cart-height readability (0.95 m eye, 75 deg vFOV, 1080p): ~24.2 px cap height at 2 m stop (480 px wide) and ~8.1 px cap height at 8 m aisle approach (160 px wide); verified legible in both full color and Rec.709 grayscale on `../trio_readability_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

@@ -1,0 +1,65 @@
+Studio Arcade
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Dimensional Arcade-Cabinet Marquee Crest (Dept 24 · Level 2 Arcade) · Original Flagship Department Sign Study · Wonder Wheel Pilot (Round 3)
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Round-3 Original Dimensional Signs Worker — Studio Arcade & Star Post)
+
+Files in this study
+- studio-arcade-plate.jpg     — Raw unmodified sculptural marquee backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 429,767 bytes, SHA-256: 6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613)
+- studio-arcade-sign.svg      — Master editable vector composite (live <text id="sign-title"> over linked emblem plate)
+- studio-arcade-preview.png   — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
+- studio-arcade-sign.txt      — This provenance, scale/angle spec, palette, local-life compliance & accessibility record
+
+Art direction & local-life compliance (Codex Astra review 07:07:38Z + Steven local-life rule 06:53Z/06:55Z)
+- Wholly original non-rectangular 1990s flagship arcade-cabinet marquee silhouette grounded in `floor/arcade.js`, `floor/loop-walls.js`, and `floor/department-signs.js` (Dept 24: `['night', 'stick']`).
+- Controls read unmistakably underneath the marquee in both full color and Rec.709 grayscale: glossy cherry-rose ball-top arcade joystick on gleaming shaft with dark octagonal dust washer (left), recessed double coin-return bezel slot with two warm glowing gold indicator lamps (center), and four glossy convex arcade push-buttons in gold, rose, cyan-aqua, and mint on a stepped navy control ledge (right).
+- Strictly ZERO Earth animals, ZERO sprites/faces/characters, ZERO generated text/letters/numbers inside the blank marquee plate.
+- Unifying Wonder Wheel wayfinding thread: faceted royal-violet and lilac jewel bolt (#7540BC / #CA9CFF) mounted in the top brushed-chrome marquee crown.
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "studio_arcade_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- Raw file integrity: SHA-256 `6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613` (byte-identical to raw `generate_image` output).
+- Zero artificial upscaling: `studio-arcade-plate.jpg` and `studio-arcade-preview.png` are preserved strictly at native 1344 x 756 resolution. If a native 2K plate is later supplied, drop it in and update `width`/`height`/`viewBox` in `studio-arcade-sign.svg` without altering the live typography hierarchy.
+- Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 127, 127, 127), zero perspective skew, zero cast shadows on the gray ground.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional arcade-cabinet marquee crest and sign frame, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS, NO SYMBOLS, NO CHARACTERS, NO FACES, NO EARTH ANIMALS anywhere. Distinctive bold stepped 1990s flagship arcade-cabinet marquee silhouette (NOT a simple rectangle or plain banner): the upper and center body features a wide, generous, smooth, uniformly dark arcade midnight-indigo (#131738) beveled backlit marquee glass cartouche intentionally left completely blank and empty inside for later typography overlay, framed by sculpted stepped satin-chrome and deep cobalt bezel trim, electric coral-magenta (#E83D78) and glowing cyan (#60EFDB) LED pip accents, and crisp stepped pixel-block corner shoulder moldings. Centered at the top crown of the marquee arch is a sculpted brushed-chrome crest cap inset with a faceted royal-violet and lilac Wonder Wheel wayfinding jewel bolt (#7540BC / #CA9CFF). Extending clearly underneath the marquee cartouche as an integrated overhanging sculpted 1990s arcade control deck sill are unmistakable chunky tactile arcade controls that read cleanly in silhouette: on the left side a glossy cherry-rose ball-top arcade joystick on a gleaming steel shaft with a dark octagonal dust washer, in the center a recessed double coin-return bezel slot with two small warm glowing arcade-gold (#FFB92E) indicator lamps (blank with zero numbers or text), and on the right side a diagonal cluster of four chunky glossy convex arcade push-buttons in arcade gold (#FFB92E), electric coral-magenta (#DF4375), glowing cyan-aqua (#60EFDB), and mint green (#36C288) mounted on a stepped navy control ledge. Chunky collectible designer toy and glossy injection-molded ABS + satin chrome flagship toy-store signage quality, crisp bright specular studio highlights, unmistakable silhouette readable from across a store aisle, centered horizontally with generous flat #808080 neutral gray margin all around, zero cast shadows on the gray background, zero watermarks."
+
+Physical mounting scale & viewing-angle spec (grounded in floor/arcade.js & 0.95 m cart-eye / 75 deg vFOV / 1080p)
+- Active crest silhouette in native plate: 1023 x 607 px (bbox x=160..1183, y=73..680).
+- Proposed physical mounting footprint: 2.40 m W x 1.42 m H (full 16:9 canvas span = 3.15 m W x 1.77 m H).
+- Mounting elevation: center Y = 3.25 m above level deck (lower control-deck sill Y = 2.54 m, clearing the 2.41 m kiosk/cabinet tops in `floor/arcade.js` and 0.95 m cart eye).
+- Downward tilt pitch: -12 deg toward aisle approach.
+- 8.0 m aisle approach (3D dist = 8.32 m, sightline elevation = +16.0 deg, face incidence = 4.0 deg):
+  - Projected 1080p size (f = 703.74 px): full plate 267 x 150 px; active crest 203 px W; title cap height = 13.5 px (8.1 px at 160 px thumbnail reference width).
+- 2.0 m bay stop (3D dist = 3.05 m, sightline elevation = +49.0 deg, face incidence = 37.0 deg):
+  - Projected 1080p size: full plate 728 x 410 px; active crest 554 px W; title cap height = 36.8 px (24.3 px at 480 px stop reference width).
+
+Editable text instructions
+- Open `studio-arcade-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Department title: edit `<text id="sign-title">` (currently `STUDIO ARCADE`). Safe inner dark midnight-indigo glass zone is `x=244..1100` (`cx=672`, `w=856`), `y=266..482` (`cy=374`, `h=216`).
+- Color swaps: edit `<linearGradient id="arcadeTitleFill">` stops or the coral-magenta bevel color (`#E83D78`) inside `<filter id="arcadeMarqueeTitle">`. All 3D stepped extrusions, ink keylines, backlit bloom, and molded top specular sheen update dynamically when the `<text>` wording changes.
+- Re-render preview at native 1:1 resolution:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=studio-arcade-preview.png "file://$(pwd)/studio-arcade-sign.svg"
+
+Typography & palette swatches (grounded in floor/arcade.js, floor/department-signs.js & prints/logos/pocket-arcade.txt)
+- Title font stack:          'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif (700 bold, 94 px, +2.2 tracking; measured rendered cap height = 68 px, word width = 801 px)
+- Sampled glass BG (mean):   #131836 (RGB 19, 24, 54)
+- Sampled glass BG (p90):    #141937 (RGB 20, 25, 55)
+- Glowing butter-gold fill:  #FFFEE8 -> #FFF6C2 -> #FFE26B -> #FFB92E
+- Electric coral-magenta:    #E83D78 (bevel + LED pips + rose joystick/button)
+- Glowing cyan-aqua:         #60EFDB (LED pips + corner brackets + push-button)
+- Arcade mint-green:         #36C288 (push-button)
+- Wonder Wheel violet jewel: #7540BC / #CA9CFF
+
+WCAG 2.2 contrast verification (sampled raw blank marquee glass x=300..1044, y=310..446)
+- Primary fill (#FFF6C2) vs mean BG (#131836):        15.91:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Primary fill (#FFF6C2) vs brightest p90 (#141937):  15.70:1 (PASS AAA)
+- Lower gold fill (#FFE26B) vs mean BG (#131836):     13.53:1 (PASS AAA)
+- Lower gold fill (#FFE26B) vs brightest p90 (#141937): 13.35:1 (PASS AAA)
+- Verified legible in both full color and Rec.709 grayscale at native 1:1, 2 m stop, and 8 m aisle approach on `../pair_contact_sheet_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, Earth-animal silhouettes, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

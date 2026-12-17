@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Discovery Lab — Canal Lock & Turning Waterwheel (Editable Sign Study)
+  =====================================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of discovery-lab-plate.jpg; NOT upscaled)
+  Safe deep-navy cartouche zone: x=378..964 (cx=671, w=586), y=312..504 (cy=408, h=192)
+
+  HOW TO EDIT TEXT:
+  1. Department title: edit the text inside <text id="sign-title"> below.
+  2. Color swaps:      update stops in #titleFill (default ivory-foam #F4FFFE -> #DDFBFF)
+                       or #channelTrim (lagoon cyan #0ACFC8 & spillway gold #FFCE39).
+     All molded ink outlines, carved bevel extrusions, and top specular glints are applied
+     via SVG filter (#carvedLockTitle), so editing a single <text> node updates everything.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Discovery Lab — Canal Lock &amp; Turning Waterwheel Department Sign</title>
+  <desc id="svgDesc">Sculpted 1990s toy-store canal-lock department marquee framed in riveted brushed brass, spillway orange, and foam aqua, flanked by an overshot paddle waterwheel and stepped canal lock gates with toy tugboats, topped by a brass sluice arch with a violet wayfinding jewel, featuring bold editable ivory-foam lettering DISCOVERY LAB over deep canal-ink navy.</desc>
+
+  <defs>
+    <!-- Crisp high-contrast ivory-to-foam-aqua vertical gradient for carved enameled lettering -->
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#F4FFFE"/>
+      <stop offset="78%" stop-color="#DDFBFF"/>
+      <stop offset="100%" stop-color="#B6F4F9"/>
+    </linearGradient>
+
+    <!-- Subtle engraved aqua-and-brass rule gradient -->
+    <linearGradient id="channelTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ACFC8" stop-opacity="0.12"/>
+      <stop offset="18%" stop-color="#0ACFC8" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#ABFAFF" stop-opacity="0.95"/>
+      <stop offset="82%" stop-color="#0ACFC8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#0ACFC8" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Gentle deep-navy recess vignette behind lettering to ground 3D extrusion -->
+    <radialGradient id="plaqueSeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#05172D" stop-opacity="0.38"/>
+      <stop offset="72%" stop-color="#05172D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#05172D" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Molded ABS / enameled metal lettering filter: deep canal-ink bevel + lagoon rim + specular top -->
+    <filter id="carvedLockTitle" x="-8%" y="-25%" width="116%" height="170%" color-interpolation-filters="sRGB">
+      <!-- Cast drop shadow onto dark navy enamel -->
+      <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#031021" flood-opacity="0.90" result="castShadow"/>
+      <!-- Solid dark canal-ink extrusion block -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="extrudeAlpha"/>
+      <feOffset in="extrudeAlpha" dx="0" dy="4.2" result="extrudeShift"/>
+      <feFlood flood-color="#051830" flood-opacity="1" result="inkFlood"/>
+      <feComposite in="inkFlood" in2="extrudeShift" operator="in" result="extrudeBlock"/>
+      <!-- Subtle lagoon-cyan bevel glint along lower rim -->
+      <feOffset in="SourceAlpha" dx="0" dy="2.2" result="cyanShift"/>
+      <feFlood flood-color="#0ACFC8" flood-opacity="0.65" result="cyanFlood"/>
+      <feComposite in="cyanFlood" in2="cyanShift" operator="in" result="cyanBevel"/>
+      <!-- Tight dark ink keyline around every glyph -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="keyAlpha"/>
+      <feFlood flood-color="#071F3B" flood-opacity="0.98" result="keyFlood"/>
+      <feComposite in="keyFlood" in2="keyAlpha" operator="in" result="inkOutline"/>
+      <!-- Bright top-edge molded gloss highlight -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.0" result="blurAlpha"/>
+      <feOffset in="blurAlpha" dx="0" dy="-1.6" result="topEdge"/>
+      <feComposite in="SourceAlpha" in2="topEdge" operator="out" result="specMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.65" result="specFlood"/>
+      <feComposite in="specFlood" in2="specMask" operator="in" result="innerHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="castShadow"/>
+        <feMergeNode in="extrudeBlock"/>
+        <feMergeNode in="cyanBevel"/>
+        <feMergeNode in="inkOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="innerHighlight"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Raw unmodified sculptural emblem plate (1344 x 756 native) -->
+  <image id="emblem-plate"
+         href="discovery-lab-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Subtle engraved canal-plate accent hairlines & brass corner studs -->
+  <g id="cartouche-ornaments" aria-hidden="true">
+    <ellipse cx="671" cy="408" rx="285" ry="78" fill="url(#plaqueSeat)"/>
+    <!-- Top and bottom engraved aqua channel hairlines framing the bold single-line title -->
+    <rect x="436" y="346" width="470" height="2.2" rx="1.1" fill="url(#channelTrim)" opacity="0.72"/>
+    <rect x="436" y="468" width="470" height="2.2" rx="1.1" fill="url(#channelTrim)" opacity="0.72"/>
+    <!-- Subtle center brass-and-violet water-gauge diamond studs -->
+    <polygon points="671,341 677,347 671,353 665,347" fill="#FFCE39" stroke="#051830" stroke-width="1.1"/>
+    <polygon points="671,463 677,469 671,475 665,469" fill="#CA9CFF" stroke="#051830" stroke-width="1.1"/>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (edit text directly here!) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: large bold carved ivory/foam lettering inside safe zone x=378..964, y=312..504 -->
+    <text id="sign-title"
+          x="671" y="432"
+          text-anchor="middle"
+          font-family="'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif"
+          font-size="68"
+          font-weight="700"
+          letter-spacing="1.6"
+          fill="url(#titleFill)"
+          stroke="#051830"
+          stroke-width="2.6"
+          paint-order="stroke fill"
+          filter="url(#carvedLockTitle)">DISCOVERY LAB</text>
+  </g>
+</svg>

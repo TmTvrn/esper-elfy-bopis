@@ -1,0 +1,2354 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_utc": "2026-12-17T14:23:48Z",
+  "generator_script": "art-source/shelf-atlas/display-lab/studies/neon/tools/build_final_manifest.py",
+  "preflight_module": "art-source/shelf-atlas/display-lab/studies/neon/tools/neon_preflight.py",
+  "branch": "neon/wonder-pilot",
+  "head_commit_short": "d279b02",
+  "head_commit_full": "d279b02772963ce6e5571171a5b49aa0aff1767f",
+  "codex_reference": {
+    "ref": "origin/codex/wonder-shift",
+    "commit_short": "31d1d92",
+    "commit_full": "31d1d92f30d1617667cfc632787c9c3d236978c5",
+    "jawbox_stage_file": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2.glb"
+  },
+  "summary": {
+    "total_character_candidates": 13,
+    "group_a_count": 8,
+    "group_b_count": 5,
+    "preflight_all_passed_count": 13,
+    "check_sculpt_passed_count": 13,
+    "committed_lfs_sha256_verified_count": 13,
+    "uncommitted_local_models": [],
+    "total_triangles_all_13": 43264,
+    "total_glb_bytes_all_13": 31579764,
+    "codex_wonder_shift_integration": {
+      "integrated_latest": 3,
+      "integrated_older_version": 6,
+      "not_yet_wired": 4
+    },
+    "non_character_deliverables_indexed": 16
+  },
+  "characters": [
+    {
+      "index": 1,
+      "group": "A",
+      "model": "hush_behind",
+      "display_name": "Hush-Behind",
+      "gallery_id": 597,
+      "department": "Afterlight",
+      "revision_label": "Batch 2 Polish (Hem-Fix)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb",
+      "file_size_bytes": 1876416,
+      "sha256_disk": "e365d00027c1b8778ac731f96281a30e11b68ece9750f78864eeeab67f3c4f1f",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "63238c5",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "e365d00027c1b8778ac731f96281a30e11b68ece9750f78864eeeab67f3c4f1f",
+        "lfs_size": 1876416,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb",
+          "  5108 triangles, 3928 positions, 3928 normals, 3928 UV0",
+          "  Mesh-local XYZ [-0.5, 0, -0.15358] to [0.5, 0.874489, 0.15358], size [1, 0.874489, 0.307161]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "hush_behind",
+        "extras": {
+          "model": "hush_behind",
+          "study": "neon-batch-2-polish"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_HushBehind_B2_HemFix"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 5108,
+        "raw_vertices": 3928,
+        "welded_topology": {
+          "welded_verts": 2606,
+          "welded_shells": 33,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.85391,
+          "min_dot_corner": 0.382026,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.5,
+          -0.15358,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.5,
+          0.15358,
+          0.874489
+        ],
+        "dims_blender": [
+          1.0,
+          0.307161,
+          0.874489
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (26/26)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/qa/hush-behind-hem-fix/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/qa/hush-behind-hem-fix/hush_behind_hemfix_qa.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/qa/hush-behind-hem-fix/panels/front34.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/qa/hush-behind-hem-fix/panels/bopis_cart_color.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/qa/hush-behind-hem-fix/panels/bopis_cart_rec709_gray.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/hush-behind-hem-fix/preview_check.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "opt_in_polish",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/hush-behind/hush_behind_b2_refmatch.glb",
+        "detail": "Older study wired under `polished` (batch-2/polish/hush-behind/hush_behind_b2_refmatch.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 2,
+      "group": "A",
+      "model": "stripe_grinner",
+      "display_name": "Skewshade",
+      "gallery_id": 10,
+      "department": "Afterlight",
+      "revision_label": "Batch 3 (Exact Node Name)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/stripe-grinner/stripe_grinner_b3.glb",
+      "file_size_bytes": 1601584,
+      "sha256_disk": "1605554c426494060918a2e223ccad34ab2e667b700ccaa6f6a3512896595479",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "63238c5",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "1605554c426494060918a2e223ccad34ab2e667b700ccaa6f6a3512896595479",
+        "lfs_size": 1601584,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/stripe-grinner/stripe_grinner_b3.glb",
+          "  2020 triangles, 1651 positions, 1651 normals, 1651 UV0",
+          "  Mesh-local XYZ [-0.326644, 0, -0.276714] to [0.326644, 1, 0.276714], size [0.653288, 1, 0.553427]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "stripe_grinner",
+        "extras": {
+          "model": "stripe_grinner",
+          "study": "neon-batch-3"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_StripeGrinner_B3"
+        ],
+        "embedded_image_count": 3,
+        "has_emissive": false,
+        "triangles": 2020,
+        "raw_vertices": 1651,
+        "welded_topology": {
+          "welded_verts": 1038,
+          "welded_shells": 14,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.835244,
+          "min_dot_corner": 0.622338,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.326644,
+          -0.276714,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.326644,
+          0.276714,
+          1.0
+        ],
+        "dims_blender": [
+          0.653288,
+          0.553427,
+          1.0
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/stripe-grinner/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/stripe-grinner/stripe_grinner_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/stripe-grinner/stripe_grinner_ref_closeup_cart.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/stripe-grinner/preview_check.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "not_yet_wired",
+        "codex_tier": null,
+        "codex_path": null,
+        "detail": "Not yet referenced in cabinet-casts.js on origin/codex/wonder-shift (31d1d92)"
+      }
+    },
+    {
+      "index": 3,
+      "group": "A",
+      "model": "cone_tusker",
+      "display_name": "Lodecone v2",
+      "gallery_id": 37,
+      "department": "Moss & Moon",
+      "revision_label": "Batch 3 v2 (Tall Bark Wedge)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb",
+      "file_size_bytes": 4515284,
+      "sha256_disk": "3218aa0bf47289686b221299d840db809816ca8c0084cd65a1e5b1dac3d00247",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "49d6aa8",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "3218aa0bf47289686b221299d840db809816ca8c0084cd65a1e5b1dac3d00247",
+        "lfs_size": 4515284,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb",
+          "  2846 triangles, 4385 positions, 4385 normals, 4385 UV0",
+          "  Mesh-local XYZ [-0.295543, 0, -0.5] to [0.295543, 0.778938, 0.5], size [0.591087, 0.778938, 1]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "cone_tusker",
+        "extras": {
+          "model": "cone_tusker",
+          "study": "neon-batch-3-v2"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_ConeTusker_B3_V2"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 2846,
+        "raw_vertices": 4385,
+        "welded_topology": {
+          "welded_verts": 1509,
+          "welded_shells": 47,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.92298,
+          "min_dot_corner": 0.599762,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.295543,
+          -0.5,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.295543,
+          0.5,
+          0.778938
+        ],
+        "dims_blender": [
+          0.591087,
+          1.0,
+          0.778938
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (13/13)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/cone-tusker-v2/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/cone-tusker-v2/cone_tusker_v2_side_3q_match.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/qa/cone-tusker-v2/cone_tusker_v2_cart_pickup.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker-v2/preview_side_3q.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "opt_in_batch3",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker/cone_tusker_b3.glb",
+        "detail": "Older study wired under `batch3` (batch-3/cone-tusker/cone_tusker_b3.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 4,
+      "group": "A",
+      "model": "ranger_gecko",
+      "display_name": "Moplurk v3",
+      "gallery_id": 38,
+      "department": "Adventure Club",
+      "revision_label": "Batch 3 Polish v3 (Half-Lidded Eyes)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb",
+      "file_size_bytes": 3195244,
+      "sha256_disk": "182ffc8d7b1452fceea4967e373f48c6142d9af0a8136092153f953ac4217478",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "e52541b",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "182ffc8d7b1452fceea4967e373f48c6142d9af0a8136092153f953ac4217478",
+        "lfs_size": 3195244,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb",
+          "  3456 triangles, 5179 positions, 5179 normals, 5179 UV0",
+          "  Mesh-local XYZ [-0.5, 0, -0.362971] to [0.5, 0.948713, 0.362971], size [1, 0.948713, 0.725943]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "ranger_gecko",
+        "extras": {
+          "model": "ranger_gecko",
+          "study": "neon-batch-3-v3"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_RangerGecko_B3_V3"
+        ],
+        "embedded_image_count": 3,
+        "has_emissive": false,
+        "triangles": 3456,
+        "raw_vertices": 5179,
+        "welded_topology": {
+          "welded_verts": 1968,
+          "welded_shells": 120,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.913858,
+          "min_dot_corner": 0.695248,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.5,
+          -0.362971,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.5,
+          0.362971,
+          0.948713
+        ],
+        "dims_blender": [
+          1.0,
+          0.725943,
+          0.948713
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (14/14)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/ranger-gecko-v3/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/ranger-gecko-v3/ranger_gecko_v3_qa.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/ranger-gecko-v3/ranger_gecko_v3_diagnostic_views.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko-v3/preview_3q_match.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "opt_in_batch3",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/ranger-gecko/ranger_gecko_b3.glb",
+        "detail": "Older study wired under `batch3` (batch-3/ranger-gecko/ranger_gecko_b3.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 5,
+      "group": "A",
+      "model": "spout_tortoise",
+      "display_name": "Galltank v2",
+      "gallery_id": 22,
+      "department": "Gloop Lab",
+      "revision_label": "Batch 3 Polish v2",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb",
+      "file_size_bytes": 2079496,
+      "sha256_disk": "fe4016d66faf148ccd001da07bcf3e21819d831d3c6beb7c4ef173c5a1d99195",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "0a9d2e8",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "fe4016d66faf148ccd001da07bcf3e21819d831d3c6beb7c4ef173c5a1d99195",
+        "lfs_size": 2079496,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb",
+          "  3824 triangles, 6587 positions, 6587 normals, 6587 UV0",
+          "  Mesh-local XYZ [-0.442383, 0, -0.5] to [0.442383, 0.906919, 0.5], size [0.884766, 0.906919, 1]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "spout_tortoise",
+        "extras": {
+          "model": "spout_tortoise",
+          "study": "neon-batch-3-polish-v2"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_SpoutTortoise_B3_V2"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 3824,
+        "raw_vertices": 6587,
+        "welded_topology": {
+          "welded_verts": 1960,
+          "welded_shells": 25,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.946193,
+          "min_dot_corner": 0.77936,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.442383,
+          -0.5,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.442383,
+          0.5,
+          0.906919
+        ],
+        "dims_blender": [
+          0.884766,
+          1.0,
+          0.906919
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (12/12)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/spout-tortoise/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/spout-tortoise/spout_tortoise_v2_qa.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/spout-tortoise/panels/v2_portrait_3q.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/qa/spout-tortoise/panels/bopis_cart_v1_vs_v2_color.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/preview_3q_match.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "opt_in_batch3",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-3/spout-tortoise/spout_tortoise_b3.glb",
+        "detail": "Older study wired under `batch3` (batch-3/spout-tortoise/spout_tortoise_b3.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 6,
+      "group": "A",
+      "model": "vitreel",
+      "display_name": "Vitreel",
+      "gallery_id": 47,
+      "department": "Prism Play",
+      "revision_label": "Batch 4 Hero (8 Assemblies, 68.30% Iris)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/vitreel/vitreel_b4.glb",
+      "file_size_bytes": 2890240,
+      "sha256_disk": "3c12695386484cd1b6adbfb98ecab057e7131f36ddef36f6db0b432ddec4bfad",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "697aad3",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "3c12695386484cd1b6adbfb98ecab057e7131f36ddef36f6db0b432ddec4bfad",
+        "lfs_size": 2890240,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/vitreel/vitreel_b4.glb",
+          "  3016 triangles, 3899 positions, 3899 normals, 3899 UV0",
+          "  Mesh-local XYZ [-0.288966, 0, -0.127891] to [0.288966, 1, 0.127891], size [0.577932, 1, 0.255782]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "vitreel",
+        "extras": {
+          "model": "vitreel",
+          "study": "neon-batch-4",
+          "expected_assemblies": 8
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_Vitreel_B4"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 3016,
+        "raw_vertices": 3899,
+        "welded_topology": {
+          "welded_verts": 1610,
+          "welded_shells": 54,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.823085,
+          "min_dot_corner": 0.71132,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 8,
+          "expected_assemblies": 8
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.288966,
+          -0.127891,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.288966,
+          0.127891,
+          1.0
+        ],
+        "dims_blender": [
+          0.577932,
+          0.255782,
+          1.0
+        ]
+      },
+      "special_audit": {
+        "total_assemblies": 8,
+        "main_assembly": {
+          "shell_count": 47,
+          "triangles": 2600
+        },
+        "floating_shard_count": 7,
+        "all_7_shards_single_shell": true,
+        "min_shard_clearance_to_main_mm": 11.991,
+        "min_shard_clearance_to_nearest_mm": 11.991,
+        "floating_shards": [
+          {
+            "shard_index": 1,
+            "welded_shell_id": 6,
+            "triangles": 64,
+            "centroid_xyz": [
+              -0.126978,
+              -0.047733,
+              0.272331
+            ],
+            "clearance_to_main_mm": 29.279,
+            "clearance_to_nearest_mm": 29.279,
+            "nearest_assembly_index": 0
+          },
+          {
+            "shard_index": 2,
+            "welded_shell_id": 12,
+            "triangles": 64,
+            "centroid_xyz": [
+              -0.073078,
+              -0.053611,
+              0.22558
+            ],
+            "clearance_to_main_mm": 12.653,
+            "clearance_to_nearest_mm": 12.653,
+            "nearest_assembly_index": 0
+          },
+          {
+            "shard_index": 3,
+            "welded_shell_id": 13,
+            "triangles": 64,
+            "centroid_xyz": [
+              -0.047403,
+              -0.04966,
+              0.100273
+            ],
+            "clearance_to_main_mm": 65.317,
+            "clearance_to_nearest_mm": 28.931,
+            "nearest_assembly_index": 6
+          },
+          {
+            "shard_index": 4,
+            "welded_shell_id": 21,
+            "triangles": 64,
+            "centroid_xyz": [
+              0.00821,
+              -0.049691,
+              0.043214
+            ],
+            "clearance_to_main_mm": 117.515,
+            "clearance_to_nearest_mm": 32.918,
+            "nearest_assembly_index": 3
+          },
+          {
+            "shard_index": 5,
+            "welded_shell_id": 27,
+            "triangles": 64,
+            "centroid_xyz": [
+              0.033783,
+              -0.055628,
+              0.164569
+            ],
+            "clearance_to_main_mm": 14.996,
+            "clearance_to_nearest_mm": 14.996,
+            "nearest_assembly_index": 0
+          },
+          {
+            "shard_index": 6,
+            "welded_shell_id": 9,
+            "triangles": 48,
+            "centroid_xyz": [
+              -0.093475,
+              -0.059237,
+              0.15555
+            ],
+            "clearance_to_main_mm": 74.689,
+            "clearance_to_nearest_mm": 26.795,
+            "nearest_assembly_index": 2
+          },
+          {
+            "shard_index": 7,
+            "welded_shell_id": 36,
+            "triangles": 48,
+            "centroid_xyz": [
+              0.076217,
+              -0.043551,
+              0.237702
+            ],
+            "clearance_to_main_mm": 11.991,
+            "clearance_to_nearest_mm": 11.991,
+            "nearest_assembly_index": 0
+          }
+        ],
+        "prism_beam_alignment": {
+          "target_z_m": 0.683,
+          "target_height_pct": 68.3,
+          "iris_verified": true,
+          "pupil_verified": true,
+          "qa_shell_ids_note": "Independent QA (bmesh shell order) labels iris=shell 35, pupil=shell 40, eye_frame=shell 34, outer_rose_ring=shell 20; numpy union-find shell IDs reported alongside exact measured coordinates.",
+          "iris": {
+            "shell_id": 39,
+            "triangles": 144,
+            "bbox_midpoint_xyz": [
+              0.0,
+              -0.104623,
+              0.683
+            ],
+            "vertex_mean_xyz": [
+              0.0,
+              -0.102847,
+              0.683
+            ],
+            "front_apex_xyz": [
+              0.0,
+              -0.12195,
+              0.683
+            ],
+            "bbox_dims_xyz": [
+              0.154124,
+              0.034655,
+              0.10036
+            ],
+            "z_center_m": 0.683,
+            "height_pct": 68.3,
+            "z_error_vs_0683_m": 0.0,
+            "x_error_vs_0_m": 0.0
+          },
+          "pupil": {
+            "shell_id": 20,
+            "triangles": 24,
+            "bbox_midpoint_xyz": [
+              0.0,
+              -0.114524,
+              0.683
+            ],
+            "vertex_mean_xyz": [
+              0.0,
+              -0.114778,
+              0.682573
+            ],
+            "front_apex_xyz": [
+              0.0,
+              -0.127891,
+              0.683
+            ],
+            "bbox_dims_xyz": [
+              0.027724,
+              0.026734,
+              0.056437
+            ],
+            "z_center_m": 0.683,
+            "height_pct": 68.3,
+            "z_error_vs_0683_m": 0.0,
+            "x_error_vs_0_m": 0.0
+          },
+          "almond_eye_frame": {
+            "shell_id": 38,
+            "triangles": 288,
+            "bbox_midpoint_xyz": [
+              0.0,
+              -0.104623,
+              0.683
+            ],
+            "vertex_mean_xyz": [
+              0.001022,
+              -0.107632,
+              0.683
+            ],
+            "front_apex_xyz": [
+              0.082171,
+              -0.12393,
+              0.683
+            ],
+            "bbox_dims_xyz": [
+              0.173709,
+              0.038615,
+              0.113113
+            ],
+            "z_center_m": 0.683,
+            "height_pct": 68.3,
+            "z_error_vs_0683_m": 0.0,
+            "x_error_vs_0_m": 0.0
+          },
+          "outer_rose_ring": {
+            "shell_id": 44,
+            "triangles": 384,
+            "bbox_midpoint_xyz": [
+              0.0,
+              -0.087296,
+              0.683
+            ],
+            "vertex_mean_xyz": [
+              0.004083,
+              -0.090926,
+              0.683
+            ],
+            "front_apex_xyz": [
+              0.139014,
+              -0.109078,
+              0.683
+            ],
+            "bbox_dims_xyz": [
+              0.289435,
+              0.043566,
+              0.289435
+            ],
+            "z_center_m": 0.683,
+            "height_pct": 68.3,
+            "z_error_vs_0683_m": 0.0,
+            "x_error_vs_0_m": 0.0
+          }
+        }
+      },
+      "independent_qa_verdict": "PASS (29/29)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/vitreel/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/vitreel/vitreel_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/vitreel/vitreel_ref_closeup_cart.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/vitreel/preview_check.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "not_yet_wired",
+        "codex_tier": null,
+        "codex_path": null,
+        "detail": "Not yet referenced in cabinet-casts.js on origin/codex/wonder-shift (31d1d92)"
+      }
+    },
+    {
+      "index": 7,
+      "group": "A",
+      "model": "crinkleton",
+      "display_name": "Crinkleton",
+      "gallery_id": 107,
+      "department": "Catch Me",
+      "revision_label": "Batch 4 Hero (260\u21920 Crossings)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/crinkleton_b4.glb",
+      "file_size_bytes": 4236920,
+      "sha256_disk": "298d8b97f659699b254713ec95d98391cf2460dfdb9c6db06ac8f72a814954c8",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "37bfa05",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "298d8b97f659699b254713ec95d98391cf2460dfdb9c6db06ac8f72a814954c8",
+        "lfs_size": 4236920,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/crinkleton_b4.glb",
+          "  3116 triangles, 4174 positions, 4174 normals, 4174 UV0",
+          "  Mesh-local XYZ [-0.418892, 0, -0.188598] to [0.418892, 1, 0.188598], size [0.837784, 1, 0.377196]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "crinkleton",
+        "extras": {
+          "model": "crinkleton",
+          "study": "neon-batch-4"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_Crinkleton_B4"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 3116,
+        "raw_vertices": 4174,
+        "welded_topology": {
+          "welded_verts": 1598,
+          "welded_shells": 20,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.923993,
+          "min_dot_corner": 0.665741,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.418892,
+          -0.188598,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.418892,
+          0.188598,
+          1.0
+        ],
+        "dims_blender": [
+          0.837784,
+          0.377196,
+          1.0
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (26/26)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/crinkleton/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/crinkleton/crinkleton_side_3q_ref.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/crinkleton/crinkleton_cart_case_pickup.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/preview_side_3q.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "not_yet_wired",
+        "codex_tier": null,
+        "codex_path": null,
+        "detail": "Not yet referenced in cabinet-casts.js on origin/codex/wonder-shift (31d1d92)"
+      }
+    },
+    {
+      "index": 8,
+      "group": "A",
+      "model": "thornwail",
+      "display_name": "Thornwail",
+      "gallery_id": 246,
+      "department": "Otherself Manor",
+      "revision_label": "Batch 4 Hero (369\u21920 Crossings)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/thornwail/thornwail_b4.glb",
+      "file_size_bytes": 2215696,
+      "sha256_disk": "f9f93fa92728cb16c24cd3ac63b275fa3ce68c2ff97812f11189d4d490a4cc8c",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "f213bf8",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "f9f93fa92728cb16c24cd3ac63b275fa3ce68c2ff97812f11189d4d490a4cc8c",
+        "lfs_size": 2215696,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/thornwail/thornwail_b4.glb",
+          "  4340 triangles, 5221 positions, 5221 normals, 5221 UV0",
+          "  Mesh-local XYZ [-0.5, 0, -0.273163] to [0.5, 0.927082, 0.273163], size [1, 0.927082, 0.546327]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "thornwail",
+        "extras": {
+          "model": "thornwail",
+          "study": "neon-batch-4"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_Thornwail_B4"
+        ],
+        "embedded_image_count": 3,
+        "has_emissive": false,
+        "triangles": 4340,
+        "raw_vertices": 5221,
+        "welded_topology": {
+          "welded_verts": 2392,
+          "welded_shells": 111,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.76411,
+          "min_dot_corner": 0.564394,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.5,
+          -0.273163,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.5,
+          0.273163,
+          0.927082
+        ],
+        "dims_blender": [
+          1.0,
+          0.546327,
+          0.927082
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (10/10)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/thornwail/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/thornwail/thornwail_side_3q_ref.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/qa/thornwail/thornwail_cart_manor_pickup.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-4/thornwail/preview_side_3q.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "not_yet_wired",
+        "codex_tier": null,
+        "codex_path": null,
+        "detail": "Not yet referenced in cabinet-casts.js on origin/codex/wonder-shift (31d1d92)"
+      }
+    },
+    {
+      "index": 9,
+      "group": "B",
+      "model": "mab_milktooth",
+      "display_name": "Mab Milktooth R3 Zero-Cross",
+      "gallery_id": 698,
+      "department": "Cabinet 13",
+      "revision_label": "Round 3 Zero-Crossing Fix (3 Assemblies)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb",
+      "file_size_bytes": 1950976,
+      "sha256_disk": "6587bf84cd684af5d380f3cd7683b19cacc5f0f5c1f0f755991a0c535ecf8363",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "d279b02",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "6587bf84cd684af5d380f3cd7683b19cacc5f0f5c1f0f755991a0c535ecf8363",
+        "lfs_size": 1950976,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb",
+          "  4204 triangles, 5099 positions, 5099 normals, 5099 UV0",
+          "  Mesh-local XYZ [-0.408947, 0, -0.153073] to [0.408947, 1, 0.153073], size [0.817894, 1, 0.306145]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "mab_milktooth",
+        "extras": {
+          "model": "mab_milktooth",
+          "study": "neon-round-3"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_MabMilktooth_R3"
+        ],
+        "embedded_image_count": 3,
+        "has_emissive": false,
+        "triangles": 4204,
+        "raw_vertices": 5099,
+        "welded_topology": {
+          "welded_verts": 2298,
+          "welded_shells": 103,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.824037,
+          "min_dot_corner": 0.429571,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 3,
+          "expected_assemblies": 3
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.408947,
+          -0.153073,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.408947,
+          0.153073,
+          1.0
+        ],
+        "dims_blender": [
+          0.817894,
+          0.306145,
+          1.0
+        ]
+      },
+      "special_audit": {
+        "total_assemblies": 3,
+        "assemblies": [
+          {
+            "assembly_index": 0,
+            "shell_count": 95,
+            "triangles": 3732,
+            "clearance_to_main_mm": 0.0,
+            "clearance_to_nearest_mm": 17.482,
+            "nearest_assembly_index": 1
+          },
+          {
+            "assembly_index": 1,
+            "shell_count": 4,
+            "triangles": 236,
+            "clearance_to_main_mm": 17.482,
+            "clearance_to_nearest_mm": 17.482,
+            "nearest_assembly_index": 0
+          },
+          {
+            "assembly_index": 2,
+            "shell_count": 4,
+            "triangles": 236,
+            "clearance_to_main_mm": 53.735,
+            "clearance_to_nearest_mm": 23.923,
+            "nearest_assembly_index": 1
+          }
+        ]
+      },
+      "independent_qa_verdict": "PASS (12/12 Preflight)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/metrics.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/preview_check.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/renders/normal_fix_macro_check.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/characters/renders/mab_r2_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/characters/renders/mab_r2_closeup_and_cart.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "live_default_neon3",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/mab_milktooth_r2_normals_fixed.glb",
+        "detail": "Older study wired under `neon3` (round-3/normal-recess-check/mab_milktooth_r2_normals_fixed.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 10,
+      "group": "B",
+      "model": "seam_stalker",
+      "display_name": "Hushlurk R3 Zero-Cross",
+      "gallery_id": 17,
+      "department": "Collectors / Midnight Cabinet",
+      "revision_label": "Round 3 Zero-Crossing Fix (48\u21920 Crossings)",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb",
+      "file_size_bytes": 1848080,
+      "sha256_disk": "c5d0919a18f1fb781fb6b9744996f71719206100b37f5de52292a22f15be18a4",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "d279b02",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "c5d0919a18f1fb781fb6b9744996f71719206100b37f5de52292a22f15be18a4",
+        "lfs_size": 1848080,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb",
+          "  1382 triangles, 2710 positions, 2710 normals, 2710 UV0",
+          "  Mesh-local XYZ [-0.431241, 0, -0.300818] to [0.431241, 1, 0.300818], size [0.862481, 1, 0.601635]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "seam_stalker",
+        "extras": {
+          "model": "seam_stalker",
+          "study": "neon-round-3"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_Hushlurk_R3"
+        ],
+        "embedded_image_count": 3,
+        "has_emissive": false,
+        "triangles": 1382,
+        "raw_vertices": 2710,
+        "welded_topology": {
+          "welded_verts": 761,
+          "welded_shells": 35,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.854763,
+          "min_dot_corner": 0.326564,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.431241,
+          -0.300818,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.431241,
+          0.300818,
+          1.0
+        ],
+        "dims_blender": [
+          0.862481,
+          0.601635,
+          1.0
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (12/12 Preflight)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/metrics.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/preview_check.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/renders/hushlurk_dark_blue_recess.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/characters/renders/hushlurk_r2_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/characters/renders/hushlurk_r2_closeup_and_cart.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_older_version",
+        "codex_tier": "live_default_neon3",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/hushlurk_r2_normals_fixed.glb",
+        "detail": "Older study wired under `neon3` (round-3/normal-recess-check/hushlurk_r2_normals_fixed.glb); ready to upgrade to latest close-out GLB"
+      }
+    },
+    {
+      "index": 11,
+      "group": "B",
+      "model": "sporelight_drifter",
+      "display_name": "Sporelight Drifter B2",
+      "gallery_id": 79,
+      "department": "Afterlight",
+      "revision_label": "Batch 2 Approved",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+      "file_size_bytes": 1483132,
+      "sha256_disk": "eb50bf485157851c7e31e95efc16eea1eba4c127d1eb964cc7538e510243092f",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "07257cb",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "eb50bf485157851c7e31e95efc16eea1eba4c127d1eb964cc7538e510243092f",
+        "lfs_size": 1483132,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+          "  2436 triangles, 1690 positions, 1690 normals, 1690 UV0",
+          "  Mesh-local XYZ [-0.298968, 0, -0.252609] to [0.298968, 1, 0.252609], size [0.597936, 1, 0.505218]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "sporelight_drifter",
+        "extras": {
+          "model": "sporelight_drifter",
+          "study": "neon-batch-2"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_SporelightDrifter_B2"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 2436,
+        "raw_vertices": 1690,
+        "welded_topology": {
+          "welded_verts": 1234,
+          "welded_shells": 8,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.907244,
+          "min_dot_corner": 0.635612,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.298968,
+          -0.252609,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.298968,
+          0.252609,
+          1.0
+        ],
+        "dims_blender": [
+          0.597936,
+          0.505218,
+          1.0
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (17/17)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/sporelight-drifter/qa_report.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/sporelight-drifter/sporelight_drifter_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/sporelight-drifter/sporelight_drifter_ref_closeup_cart.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/preview_check.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_latest",
+        "codex_tier": "live_default_approved",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+        "detail": "Exact latest GLB already wired under `approved` (live_default_approved)"
+      }
+    },
+    {
+      "index": 12,
+      "group": "B",
+      "model": "moon_harlequin",
+      "display_name": "Lullabane B2 Refmatch",
+      "gallery_id": 29,
+      "department": "Afterlight",
+      "revision_label": "Batch 2 Polish Refmatch Approved",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb",
+      "file_size_bytes": 1099620,
+      "sha256_disk": "6f5c1c5460f2310e4ce84fed4943e5dca61eff1de6bcb275366f83d0272a16da",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "9b775c1",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "6f5c1c5460f2310e4ce84fed4943e5dca61eff1de6bcb275366f83d0272a16da",
+        "lfs_size": 1099620,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb",
+          "  3992 triangles, 3169 positions, 3169 normals, 3169 UV0",
+          "  Mesh-local XYZ [-0.384263, 0, -0.25967] to [0.384263, 1, 0.25967], size [0.768527, 1, 0.51934]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "moon_harlequin",
+        "extras": {
+          "model": "moon_harlequin",
+          "study": "neon-batch-2"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_MoonHarlequin_B2"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 3992,
+        "raw_vertices": 3169,
+        "welded_topology": {
+          "welded_verts": 2058,
+          "welded_shells": 32,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.849457,
+          "min_dot_corner": 0.610932,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.384263,
+          -0.25967,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.384263,
+          0.25967,
+          1.0
+        ],
+        "dims_blender": [
+          0.768527,
+          0.51934,
+          1.0
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (Refmatch Approved)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/metrics.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/refmatch_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/moon-harlequin/moon_harlequin_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/moon-harlequin/moon_harlequin_ref_closeup_cart.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_latest",
+        "codex_tier": "live_default_approved",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb",
+        "detail": "Exact latest GLB already wired under `approved` (live_default_approved)"
+      }
+    },
+    {
+      "index": 13,
+      "group": "B",
+      "model": "bin_brawler",
+      "display_name": "Crushbin B2 Refmatch",
+      "gallery_id": 34,
+      "department": "Blockhead Bullies",
+      "revision_label": "Batch 2 Polish Refmatch Approved",
+      "glb_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb",
+      "file_size_bytes": 2587076,
+      "sha256_disk": "adc6744105e1e5e5811f3eac6958da9860da618697a32092f66ba000a3302cc4",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "9b775c1",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "adc6744105e1e5e5811f3eac6958da9860da618697a32092f66ba000a3302cc4",
+        "lfs_size": 2587076,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb",
+          "  3524 triangles, 4935 positions, 4935 normals, 4935 UV0",
+          "  Mesh-local XYZ [-0.5, 0, -0.269911] to [0.5, 0.824797, 0.269911], size [1, 0.824797, 0.539823]",
+          "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+        ]
+      },
+      "preflight": {
+        "all_passed": true,
+        "passed_count": 12,
+        "total_checks": 12,
+        "checks": {
+          "check_sculpt": true,
+          "exact_root_node_name": true,
+          "exact_extras_model": true,
+          "opaque_only": true,
+          "clean_scene_graph": true,
+          "z_min_zero": true,
+          "max_extent_one": true,
+          "normals_zero_opposing": true,
+          "watertight_manifold": true,
+          "zero_same_shell_crossings": true,
+          "expected_assembly_count": true,
+          "uv_clean": true
+        },
+        "failed_checks": [],
+        "root_node_name": "bin_brawler",
+        "extras": {
+          "model": "bin_brawler",
+          "study": "neon-batch-2"
+        },
+        "scene_counts": {
+          "scenes": 1,
+          "nodes": 1,
+          "meshes": 1,
+          "materials": 1
+        },
+        "alpha_modes": [
+          "OPAQUE"
+        ],
+        "material_names": [
+          "M_BinBrawler_B2"
+        ],
+        "embedded_image_count": 4,
+        "has_emissive": true,
+        "triangles": 3524,
+        "raw_vertices": 4935,
+        "welded_topology": {
+          "welded_verts": 1856,
+          "welded_shells": 49,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "inverted_shells": 0
+        },
+        "normals": {
+          "opposing_mean_vn": 0,
+          "opposing_any_corner": 0,
+          "min_dot_mean": 0.920956,
+          "min_dot_corner": 0.707854,
+          "degenerate_faces": 0
+        },
+        "self_intersections": {
+          "same_shell_non_adj": 0,
+          "same_shell_shared1v": 0
+        },
+        "assemblies": {
+          "contact_components": 1,
+          "expected_assemblies": 1
+        },
+        "uvs": {
+          "exact_2d_overlaps": 0,
+          "oob_uvs": 0,
+          "zero_area_uv_tris": 0
+        },
+        "bbox_min_blender": [
+          -0.5,
+          -0.269911,
+          0.0
+        ],
+        "bbox_max_blender": [
+          0.5,
+          0.269911,
+          0.824797
+        ],
+        "dims_blender": [
+          1.0,
+          0.539823,
+          0.824797
+        ]
+      },
+      "special_audit": null,
+      "independent_qa_verdict": "PASS (Refmatch Approved)",
+      "qa_report_relpath": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/metrics.json",
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/refmatch_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/bin-brawler/bin_brawler_4views_compare.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/bin-brawler/bin_brawler_ref_closeup_cart.png"
+      ],
+      "codex_wonder_shift": {
+        "status": "integrated_latest",
+        "codex_tier": "live_default_approved",
+        "codex_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb",
+        "detail": "Exact latest GLB already wired under `approved` (live_default_approved)"
+      }
+    }
+  ],
+  "non_character_deliverables": [
+    {
+      "category": "Jawbox Theater R2 (Freestanding Cabinet 13 Showcase)",
+      "name": "Jawbox Theater R2 (Animated)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2.glb",
+      "file_size_bytes": 3975712,
+      "sha256_disk": "6c70f10aa00bb800e808110910b0ef531c3c02e225b8a7fffddbfd56703e7129",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "68ede90",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "6c70f10aa00bb800e808110910b0ef531c3c02e225b8a7fffddbfd56703e7129",
+        "lfs_size": 3975712,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true
+      },
+      "integrated_on_codex_wonder_shift": true,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/jawbox/renders/jawbox_r2_4views_and_rear.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/jawbox/renders/jawbox_r2_cart_095m_75fov.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/qa/jawbox/renders/jawbox_r2_closeup_seams.png"
+      ],
+      "notes": "32,840 tris, 3 materials, 10 embedded maps (21.3 MiB VRAM w/ mips), 0 mm walkway sweep clearance; integrated in codex/wonder-shift jawbox-site.js"
+    },
+    {
+      "category": "Jawbox Theater R2 (Freestanding Cabinet 13 Showcase)",
+      "name": "Jawbox Theater R2 (Open \u2014 Reduced Motion Default)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_open.glb",
+      "file_size_bytes": 3969740,
+      "sha256_disk": "cba1bb0c0baabb141bcf962eec91fdd073f34e92deba8db92b5ab986b829b3b4",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "68ede90",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "cba1bb0c0baabb141bcf962eec91fdd073f34e92deba8db92b5ab986b829b3b4",
+        "lfs_size": 3969740,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true
+      },
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Static open-shutter stage pose for reduced-motion / static inspection"
+    },
+    {
+      "category": "Jawbox Theater R2 (Freestanding Cabinet 13 Showcase)",
+      "name": "Jawbox Theater R2 (Closed)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_closed.glb",
+      "file_size_bytes": 3969528,
+      "sha256_disk": "66693b4e31b55aaa6501cc96ef3d9c929b4e7c84ce3b0d0ff2eacdf26f13e137",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "68ede90",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "66693b4e31b55aaa6501cc96ef3d9c929b4e7c84ce3b0d0ff2eacdf26f13e137",
+        "lfs_size": 3969528,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true
+      },
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Static closed-shutter pose"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "Jawbox Theater R2 Sign (SVG + Plate + Preview)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/sign-study/jawbox-theater-sign-plate.jpg",
+      "file_size_bytes": 530364,
+      "sha256_disk": "01f06b6e2018ab0f492306fd551fbf913fb5350a092133974c8a7a90ae8b4bf2",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "68ede90",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "01f06b6e2018ab0f492306fd551fbf913fb5350a092133974c8a7a90ae8b4bf2",
+        "lfs_size": 530364,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/sign-study/jawbox-theater-sign-preview.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/sign-study/jawbox-theater-rail-plate.png"
+      ],
+      "notes": "Editable SVG master: round-2/sign-study/jawbox-theater-sign.svg; native 1344\u00d7756 plate + preview; WCAG AAA"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "Jawbox Theater R2 Rail Plate (PNG)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/sign-study/jawbox-theater-rail-plate.png",
+      "file_size_bytes": 47656,
+      "sha256_disk": "94cb6c25f3dd7887c8e73652449ea1d8c416d3cfac8c634c2e4e20da05173f0d",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "68ede90",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "94cb6c25f3dd7887c8e73652449ea1d8c416d3cfac8c634c2e4e20da05173f0d",
+        "lfs_size": 47656,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Editable SVG master: round-2/sign-study/jawbox-theater-rail-plate.svg"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R2 Trio: Discovery Lab",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/discovery-lab/discovery-lab-plate.jpg",
+      "file_size_bytes": 472569,
+      "sha256_disk": "1df21186fd21192c3e243215c6fa5e34b23fdaef942185f598b9854f599dbe87",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "298bfed",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "1df21186fd21192c3e243215c6fa5e34b23fdaef942185f598b9854f599dbe87",
+        "lfs_size": 472569,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/trio_readability_qa.png"
+      ],
+      "notes": "Editable SVG: discovery-lab-sign.svg; native 1344\u00d7756; non-Earth crest; WCAG AAA"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R2 Trio: Handhelds",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/handhelds/handhelds-plate.jpg",
+      "file_size_bytes": 432589,
+      "sha256_disk": "7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "298bfed",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc",
+        "lfs_size": 432589,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Editable SVG: handhelds-sign.svg; native 1344\u00d7756; non-Earth crest; WCAG AAA"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R2 Trio: Mini Worlds",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/signs-trio/mini-worlds/mini-worlds-plate.jpg",
+      "file_size_bytes": 441714,
+      "sha256_disk": "51b24b4d8a7ac823c8d5478eff58720bccce8b97fc41657104e3680c6aeaa86a",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "298bfed",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "51b24b4d8a7ac823c8d5478eff58720bccce8b97fc41657104e3680c6aeaa86a",
+        "lfs_size": 441714,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Editable SVG: mini-worlds-sign.svg; native 1344\u00d7756; non-Earth crest; WCAG AAA"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R3 Pair: Studio Arcade",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-pair/studio-arcade/studio-arcade-plate.jpg",
+      "file_size_bytes": 429767,
+      "sha256_disk": "6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "6d50293",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "6b5f22b83e7176b92fa03e8f21c5d210cc9d84d2b26ce726a511316b9dbf5613",
+        "lfs_size": 429767,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-pair/pair_contact_sheet_qa.png"
+      ],
+      "notes": "Editable SVG: studio-arcade-sign.svg; native 1344\u00d7756; WCAG AAA 15.91:1/15.70:1; zero Earth animals"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R3 Pair: Star Post",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-pair/star-post/star-post-plate.jpg",
+      "file_size_bytes": 453530,
+      "sha256_disk": "f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "6d50293",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5",
+        "lfs_size": 453530,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Editable SVG: star-post-sign.svg; native 1344\u00d7756; WCAG AAA 15.00:1/13.85:1; perforated postal strip + 4-pt star seal"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R3 Local-Life: Chimepuff Picnic",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/chimepuff-picnic/chimepuff-picnic-plate.jpg",
+      "file_size_bytes": 481079,
+      "sha256_disk": "803b25461e527b87a3c992e391dc44981fc941d518db0294bea0dfe10927cce6",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "16a0046",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "803b25461e527b87a3c992e391dc44981fc941d518db0294bea0dfe10927cce6",
+        "lfs_size": 481079,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/local_life_signs_qa.png"
+      ],
+      "notes": "Editable SVG: chimepuff-picnic-sign.svg; native 1344\u00d7756; WCAG AAA 14.81:1/13.64:1; Chimepuff steam-belly & whistle pipes"
+    },
+    {
+      "category": "Department & Local-Life Dimensional Signs (8 Crests + Rail Plate)",
+      "name": "R3 Local-Life: Luna Line",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/luna-line/luna-line-plate.jpg",
+      "file_size_bytes": 506157,
+      "sha256_disk": "066d9e5d18a99efbb1a784646f9e7d4121d1a3b717aede773996bc74b8065349",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_lfs",
+        "head_commit": "16a0046",
+        "is_lfs_pointer": true,
+        "lfs_oid_sha256": "066d9e5d18a99efbb1a784646f9e7d4121d1a3b717aede773996bc74b8065349",
+        "lfs_size": 506157,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Editable SVG: luna-line-sign.svg; native 1344\u00d7756; WCAG AAA 15.42:1/14.13:1; Veyro ribbed curl & pressure dial"
+    },
+    {
+      "category": "Forensic Triage, Diagnostics & Shared Verification Tooling",
+      "name": "Full 481-Mesh Forensic Triage Report",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-2/triage/triage_report.md",
+      "file_size_bytes": 16509,
+      "sha256_disk": "2af170355bfe8cd1a41a4895c5ba474002b8b05395028d8c958569cc9fc600b6",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_blob",
+        "head_commit": "f7d8f31",
+        "is_lfs_pointer": false,
+        "lfs_oid_sha256": null,
+        "lfs_size": null,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/triage/renders/triage_contact_sheet_top1_5.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-2/triage/renders/triage_contact_sheet_top6_10.png"
+      ],
+      "notes": "Full scan across station/loop/attic/collectibles (2,649,258 raw tris, 110,462 dup tris, 481/481 0 UVs); data in all_models_audit.json & candidates_ranked.json"
+    },
+    {
+      "category": "Forensic Triage, Diagnostics & Shared Verification Tooling",
+      "name": "R3 Normal-Smoothing & Recess Diagnosis Study",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/README.md",
+      "file_size_bytes": 9169,
+      "sha256_disk": "a5efede5b89f9239513f60764b0beb84133ee21dd6b1772cd46a95abf6b624d6",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_blob",
+        "head_commit": "fe43c69",
+        "is_lfs_pointer": false,
+        "lfs_oid_sha256": null,
+        "lfs_size": null,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/renders/normal_fix_macro_check.png",
+        "art-source/shelf-atlas/display-lab/studies/neon/round-3/normal-recess-check/renders/hushlurk_dark_blue_recess.png"
+      ],
+      "notes": "Exact 8/4 opposing-normal root cause & Hushlurk dark-blue recess study (r2_normals_fixed GLBs still live in codex/wonder-shift neon3)"
+    },
+    {
+      "category": "Forensic Triage, Diagnostics & Shared Verification Tooling",
+      "name": "Shared Neon GLB Preflight Validator (neon_preflight.py)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/tools/neon_preflight.py",
+      "file_size_bytes": 13732,
+      "sha256_disk": "540e6af164a7ff601811da50c0264e2263e98d066b8ea2baec465808795dee27",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_blob",
+        "head_commit": "e52541b",
+        "is_lfs_pointer": false,
+        "lfs_oid_sha256": null,
+        "lfs_size": null,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "12-gate fresh binary GLB preflight validator (check-sculpt, exact node name, OPAQUE, normals, watertight, 0 crossings, assemblies, UV overlaps)"
+    },
+    {
+      "category": "Forensic Triage, Diagnostics & Shared Verification Tooling",
+      "name": "Close-Out Manifest Rebuilder (build_final_manifest.py)",
+      "relpath": "art-source/shelf-atlas/display-lab/studies/neon/tools/build_final_manifest.py",
+      "file_size_bytes": 70347,
+      "sha256_disk": "897d4286aa3d2112c1861a7930f8dfc9db56192d4126205442d18bebd52f45cf",
+      "git_lfs": {
+        "committed_in_head": true,
+        "git_status": "committed_head_blob",
+        "head_commit": "d279b02",
+        "is_lfs_pointer": false,
+        "lfs_oid_sha256": null,
+        "lfs_size": null,
+        "lfs_sha256_matches_disk": true
+      },
+      "check_sculpt": null,
+      "integrated_on_codex_wonder_shift": false,
+      "qa_view_relpaths": [],
+      "notes": "Re-runs full 13-character preflight + Vitreel alignment/shard audit + SHA-256/LFS verification + codex/wonder-shift diff in ~5s"
+    }
+  ],
+  "outstanding_exceptions": [
+    {
+      "id": "EXC-01",
+      "severity": "non_blocking_art_note",
+      "subject": "cone_tusker (Lodecone v2)",
+      "summary": "Darker albedo value key than 2D reference (`mean luma 57.4` vs `105.9` in `casting/refs/cone_tusker.jpg`). Silhouette, tall bark wedge (`Z = 0.779 m`), glowing cyan eyes, and blue-tipped tusks remain crisp at 2.0 m cart height."
+    },
+    {
+      "id": "EXC-02",
+      "severity": "non_blocking_art_and_geometry_note",
+      "subject": "spout_tortoise (Galltank v2)",
+      "summary": "Minor inter-shell overlap where the 4th front acid drip meets the upper front thigh (`0 / 0` same-shell self-intersections, `1` unified contact assembly, `0` opposing normals, `0` UV overlaps). Claude also noted slightly conservative leg height / squat stance (non-blocking)."
+    },
+    {
+      "id": "EXC-03",
+      "severity": "non_blocking_art_note",
+      "subject": "vitreel (Vitreel, G47)",
+      "summary": "Claude's minor non-blocking note on wing splay angle. All 29/29 technical QA gates pass, including exact `68.30%` height (`Z = 0.683000`, `X = 0.000000`, `0.000000 m` error) concentric iris/pupil/eye-frame/outer-rose alignment for Color Lab's prism beam and 8 exact assemblies (1 main + 7 floating stained-glass shards, min clearance `11.991 mm`)."
+    },
+    {
+      "id": "EXC-04",
+      "severity": "pending_git_commit",
+      "subject": "mab_milktooth (R3 Zero-Cross) & seam_stalker (Hushlurk R3 Zero-Cross)",
+      "summary": "Both R3 zero-crossing flagship GLBs pass 12/12 `neon_preflight.py` checks (`0 / 0` same-shell crossings, `3` assemblies for Mab and `1` for Hushlurk) but are currently `uncommitted_local` under `round-3/hero-zero-crossing-fix/` pending commit & push to `neon/wonder-pilot`."
+    },
+    {
+      "id": "EXC-05",
+      "severity": "informational_provenance",
+      "subject": "Dimensional Signs (`generate_image` plates)",
+      "summary": "All 8 dimensional sign raw plates (`*-plate.jpg`) and 1:1 previews (`*-preview.png`) preserve native `generate_image` `1344\u00d7756` (16:9, 300 DPI) output byte-for-byte with zero artificial upscaling; live editable SVG `<text>` overlays can be re-targeted cleanly if 2K plates are later dropped in."
+    },
+    {
+      "id": "EXC-06",
+      "severity": "environment_scope_restriction",
+      "subject": "esper-elfy-save-sparky GitHub Repository Access",
+      "summary": "HTTP 403 token scope restriction prevents accessing `TmTvrn/esper-elfy-save-sparky` from this workspace (only `TmTvrn/esper-elfy-bopis` is mounted/authorized); all character references were verified exclusively against the 361 in-repo references under `art-source/shelf-atlas/display-lab/casting/refs/`."
+    },
+    {
+      "id": "EXC-07",
+      "severity": "informational_provenance",
+      "subject": "Runtime Model ID Provenance",
+      "summary": "No literal runtime LLM model ID string is exposed inside the VM environment; all provenance records report the workspace identity (`Antigravity \u00b7 Neon`) and deterministic build/audit scripts rather than guessing a literal runtime model ID."
+    },
+    {
+      "id": "EXC-08",
+      "severity": "verified_clean",
+      "subject": "Batch-2 Group B Root Node & Preflight Check (#11-#13)",
+      "summary": "Explicitly audited `sporelight_drifter_b2.glb`, `moon_harlequin_b2_refmatch.glb`, and `bin_brawler_b2_refmatch.glb`: all three ALREADY carry exact unsuffixed `nodes[0].name == <model>`, `extras.model == <model>`, `alphaMode == OPAQUE`, `0` opposing normals, `0` UV overlaps, `0` same-shell crossings, and pass 12/12 `neon_preflight.py` gates with zero edits required."
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "qa_worker": "Neon Batch-2 Independent QA Worker #2",
+  "asset": "sporelight_drifter",
+  "glb_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+  "technical_verdict": "PASS",
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "materials_eq_1": true,
+    "embedded_images_4x1024": true,
+    "node_extras_model_sporelight_drifter": true,
+    "max_extent_eq_1": true,
+    "z_min_eq_0": true,
+    "origin_eq_0_0_0": true,
+    "topology_clean_NM0_B0_W0_deg0_loose0_inv0_dup0": true,
+    "floating_shells_eq_0": true,
+    "exact_uv_overlaps_eq_0": true,
+    "zero_area_uv_tris_eq_0": true,
+    "oob_uvs_eq_0": true,
+    "raw_normal_opposing_mean_vn_eq_0": true,
+    "raw_normal_opposing_any_corner_eq_0": true,
+    "live_pack_glass_false_no_shell": true,
+    "prior_studies_and_live_packs_untouched": true,
+    "metrics_json_reconciled": true
+  },
+  "check_sculpt": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+      "  2436 triangles, 1690 positions, 1690 normals, 1690 UV0",
+      "  Mesh-local XYZ [-0.298968, 0, -0.252609] to [0.298968, 1, 0.252609], size [0.597936, 1, 0.505218]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "raw_glb_audit": {
+    "file_size_bytes": 1483132,
+    "triangles": 2436,
+    "raw_gltf_vertices": 1690,
+    "materials_count": 1,
+    "material_names": [
+      "M_SporelightDrifter_B2"
+    ],
+    "uv_layers": 1,
+    "embedded_images_count": 4,
+    "embedded_images": [
+      {
+        "index": 0,
+        "name": "sporelight_drifter_b2_emissive",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "byteLength": 170430
+      },
+      {
+        "index": 1,
+        "name": "sporelight_drifter_b2_normal",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "byteLength": 594470
+      },
+      {
+        "index": 2,
+        "name": "sporelight_drifter_b2_orm",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "byteLength": 272158
+      },
+      {
+        "index": 3,
+        "name": "sporelight_drifter_b2_albedo",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "byteLength": 375279
+      }
+    ],
+    "nodes": [
+      {
+        "index": 0,
+        "name": "sporelight_drifter",
+        "mesh": 0,
+        "extras": {
+          "model": "sporelight_drifter",
+          "study": "neon-batch-2"
+        },
+        "translation": null,
+        "rotation": null,
+        "scale": null
+      }
+    ],
+    "gltf_bbox_min": [
+      -0.298968,
+      0.0,
+      -0.252609
+    ],
+    "gltf_bbox_max": [
+      0.298968,
+      1.0,
+      0.252609
+    ],
+    "blender_bbox_min_from_raw": [
+      -0.298968,
+      -0.252609,
+      0.0
+    ],
+    "blender_bbox_max_from_raw": [
+      0.298968,
+      0.252609,
+      1.0
+    ],
+    "raw_normal_audit": {
+      "opposing_mean_vn": 0,
+      "opposing_any_corner": 0,
+      "zero_geo_area_tris": 0,
+      "min_dot_unit_mean_vn_gn": 0.907244,
+      "mean_dot_unit_mean_vn_gn": 0.991432,
+      "min_corner_vn_dot_gn": 0.635612,
+      "non_unit_normals": 0,
+      "nan_normals": 0
+    }
+  },
+  "uv_exact_audit": {
+    "total_uv_triangles": 2436,
+    "candidate_aabb_pairs_tested": 1528,
+    "exact_uv_intersections": 0,
+    "max_overlap_area": 0.0,
+    "zero_area_uv_tris": 0,
+    "min_uv_tri_area": 2.1869772535154652e-05,
+    "total_uv_area_coverage": 0.76678,
+    "oob_uvs": 0,
+    "uv_bounds_min_blender": [
+      0.02,
+      0.02
+    ],
+    "uv_bounds_max_blender": [
+      0.98,
+      0.975
+    ],
+    "uv_bounds_min_gltf": [
+      0.02,
+      0.025
+    ],
+    "uv_bounds_max_gltf": [
+      0.98,
+      0.98
+    ],
+    "sample_overlaps": []
+  },
+  "blender_reimport_audit": {
+    "object_name": "sporelight_drifter",
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "object_extras": {
+      "model": "sporelight_drifter",
+      "study": "neon-batch-2"
+    },
+    "materials_count": 1,
+    "material_names": [
+      "M_SporelightDrifter_B2"
+    ],
+    "uv_layers_count": 1,
+    "uv_layer_names": [
+      "UVMap"
+    ],
+    "raw_vertices": 1690,
+    "raw_faces": 2436,
+    "raw_triangles": 2436,
+    "raw_components": 30,
+    "position_welded_vertices": 1234,
+    "position_welded_shells": 8,
+    "duplicate_faces": 0,
+    "non_manifold_edges": 0,
+    "edges_gt2_faces": 0,
+    "edges_2faces_winding_mismatch": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "inverted_shells": 0,
+    "floating_shells_gt_1_5cm": 0,
+    "max_nearest_shell_gap_m": 0.0,
+    "bbox_min_blender_xyz": [
+      -0.298968,
+      -0.252609,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.298968,
+      0.252609,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.597936,
+      0.505218,
+      1.0
+    ],
+    "max_extent": 1.0,
+    "z_min_is_zero": true,
+    "max_extent_is_one": true,
+    "origin_is_zero": true,
+    "shells": [
+      {
+        "shell_index": 0,
+        "triangles": 1104,
+        "vertices": 554,
+        "is_closed": true,
+        "signed_volume": 0.03636256,
+        "inverted": false,
+        "bbox_min": [
+          -0.29897,
+          -0.25261,
+          0.28139
+        ],
+        "bbox_max": [
+          0.29897,
+          0.25261,
+          1.0
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.0,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 1,
+        "triangles": 384,
+        "vertices": 194,
+        "is_closed": true,
+        "signed_volume": 0.00780391,
+        "inverted": false,
+        "bbox_min": [
+          -0.26219,
+          -0.18506,
+          0.25975
+        ],
+        "bbox_max": [
+          0.26219,
+          0.2195,
+          0.3384
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.0,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 2,
+        "triangles": 324,
+        "vertices": 164,
+        "is_closed": true,
+        "signed_volume": 0.00290376,
+        "inverted": false,
+        "bbox_min": [
+          -0.08851,
+          -0.18827,
+          0.3799
+        ],
+        "bbox_max": [
+          0.08851,
+          -0.00851,
+          0.55966
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.05543,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 3,
+        "triangles": 64,
+        "vertices": 34,
+        "is_closed": true,
+        "signed_volume": 0.00014303,
+        "inverted": false,
+        "bbox_min": [
+          -0.02271,
+          -0.06655,
+          0.49657
+        ],
+        "bbox_max": [
+          0.02271,
+          0.05849,
+          0.65286
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.0,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 4,
+        "triangles": 140,
+        "vertices": 72,
+        "is_closed": true,
+        "signed_volume": 0.00091023,
+        "inverted": false,
+        "bbox_min": [
+          -0.05533,
+          -0.16155,
+          0.00028
+        ],
+        "bbox_max": [
+          0.05076,
+          -0.0447,
+          0.32078
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.212208,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 5,
+        "triangles": 140,
+        "vertices": 72,
+        "is_closed": true,
+        "signed_volume": 0.00079193,
+        "inverted": false,
+        "bbox_min": [
+          -0.21392,
+          -0.09999,
+          0.04545
+        ],
+        "bbox_max": [
+          -0.07122,
+          -0.00497,
+          0.32594
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.097475,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 6,
+        "triangles": 140,
+        "vertices": 72,
+        "is_closed": true,
+        "signed_volume": 0.00079141,
+        "inverted": false,
+        "bbox_min": [
+          0.07145,
+          -0.09429,
+          0.04526
+        ],
+        "bbox_max": [
+          0.2159,
+          -0.0029,
+          0.32624
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.095973,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      },
+      {
+        "shell_index": 7,
+        "triangles": 140,
+        "vertices": 72,
+        "is_closed": true,
+        "signed_volume": 0.00078142,
+        "inverted": false,
+        "bbox_min": [
+          -0.03857,
+          0.02967,
+          0.0
+        ],
+        "bbox_max": [
+          0.04522,
+          0.15582,
+          0.32288
+        ],
+        "nearest_other_shell_m": 0.0,
+        "dist_to_main_shell_m": 0.09596,
+        "connected_to_main_within_1_5cm": true,
+        "floating_gt_1_5cm": false
+      }
+    ]
+  },
+  "dimensions_vs_original": {
+    "original_xyz": [
+      0.5935,
+      0.51696,
+      1.0
+    ],
+    "batch2_xyz": [
+      0.597936,
+      0.505218,
+      1.0
+    ],
+    "delta_xyz": [
+      0.00444,
+      -0.01174,
+      0.0
+    ],
+    "delta_pct_xyz": [
+      0.75,
+      -2.27,
+      0.0
+    ]
+  },
+  "live_pack_and_original_audit": {
+    "live_pack_path": "art-source/shelf-atlas/display-lab/scenery/collectibles.glb",
+    "live_pack_matching_nodes": [
+      {
+        "name": "sporelight_drifter",
+        "mesh": 39,
+        "extras": {
+          "model": "sporelight_drifter",
+          "baked": true,
+          "glass": false
+        }
+      }
+    ],
+    "glass_is_false": true,
+    "no_shell_mesh_needed": true,
+    "live_pack_raw_triangles": 5329,
+    "live_pack_unique_triangles": 3486,
+    "live_pack_dup_percent": 34.58,
+    "original_blend_mesh_count": 1,
+    "original_blend_imported_triangles": 3486,
+    "original_bbox_min": [
+      -0.29675,
+      -0.25848,
+      0.0
+    ],
+    "original_bbox_max": [
+      0.29675,
+      0.25848,
+      1.0
+    ],
+    "original_dimensions_xyz": [
+      0.5935,
+      0.51696,
+      1.0
+    ]
+  },
+  "git_cleanliness": {
+    "git_status_lines": [
+      "?? art-source/shelf-atlas/display-lab/studies/neon/batch-2/"
+    ],
+    "modified_tracked_files": [],
+    "untracked_outside_batch2": [],
+    "prior_studies_and_live_packs_untouched": true
+  },
+  "metrics_reconciliation": {
+    "total_fields_checked": 33,
+    "discrepancy_count": 0,
+    "discrepancies": [],
+    "all_checks": [
+      {
+        "field": "model",
+        "worker": "sporelight_drifter",
+        "qa": "sporelight_drifter",
+        "match": true
+      },
+      {
+        "field": "triangles",
+        "worker": 2436,
+        "qa": 2436,
+        "match": true
+      },
+      {
+        "field": "triangles_blender_reimport",
+        "worker": 2436,
+        "qa": 2436,
+        "match": true
+      },
+      {
+        "field": "raw_gltf_vertices",
+        "worker": 1690,
+        "qa": 1690,
+        "match": true
+      },
+      {
+        "field": "position_welded_vertices",
+        "worker": 1234,
+        "qa": 1234,
+        "match": true
+      },
+      {
+        "field": "raw_components",
+        "worker": 30,
+        "qa": 30,
+        "match": true
+      },
+      {
+        "field": "position_welded_shells",
+        "worker": 8,
+        "qa": 8,
+        "match": true
+      },
+      {
+        "field": "floating_shells",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "materials",
+        "worker": 1,
+        "qa": 1,
+        "match": true
+      },
+      {
+        "field": "uv_layers",
+        "worker": 1,
+        "qa": 1,
+        "match": true
+      },
+      {
+        "field": "embedded_images",
+        "worker": 4,
+        "qa": 4,
+        "match": true
+      },
+      {
+        "field": "duplicate_faces",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "non_manifold_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "boundary_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "wire_edges",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "degenerate_faces",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "loose_verts",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "inverted_shells",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "exact_uv_intersections",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "zero_area_uv_tris",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "oob_uvs",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "opposing_normal_faces",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "any_single_vn_opposing_faces",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      },
+      {
+        "field": "min_dot_unit_mean_vn_gn",
+        "worker": 0.907244,
+        "qa": 0.907244,
+        "diff": 0.0,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "min_corner_vn_dot_gn",
+        "worker": 0.635612,
+        "qa": 0.635612,
+        "diff": 0.0,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "mean_dot_unit_mean_vn_gn",
+        "worker": 0.991432,
+        "qa": 0.991432,
+        "diff": 0.0,
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "bbox_min_blender_xyz",
+        "worker": [
+          -0.29897,
+          -0.25261,
+          0.0
+        ],
+        "qa": [
+          -0.298968,
+          -0.252609,
+          0.0
+        ],
+        "diffs": [
+          2e-06,
+          1e-06,
+          0.0
+        ],
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "bbox_max_blender_xyz",
+        "worker": [
+          0.29897,
+          0.25261,
+          1.0
+        ],
+        "qa": [
+          0.298968,
+          0.252609,
+          1.0
+        ],
+        "diffs": [
+          2e-06,
+          1e-06,
+          0.0
+        ],
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "dimensions_blender_xyz",
+        "worker": [
+          0.59794,
+          0.50522,
+          1.0
+        ],
+        "qa": [
+          0.597936,
+          0.505218,
+          1.0
+        ],
+        "diffs": [
+          4e-06,
+          2e-06,
+          0.0
+        ],
+        "tol": 0.0001,
+        "match": true
+      },
+      {
+        "field": "origin_world",
+        "worker": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qa": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "diffs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tol": 1e-05,
+        "match": true
+      },
+      {
+        "field": "uv_bounds_min",
+        "worker": [
+          0.02,
+          0.02
+        ],
+        "qa": [
+          0.02,
+          0.02
+        ],
+        "diffs": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.005,
+        "match": true
+      },
+      {
+        "field": "uv_bounds_max",
+        "worker": [
+          0.98,
+          0.975
+        ],
+        "qa": [
+          0.98,
+          0.975
+        ],
+        "diffs": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.005,
+        "match": true
+      },
+      {
+        "field": "check_sculpt_exit_code",
+        "worker": 0,
+        "qa": 0,
+        "match": true
+      }
+    ]
+  }
+}

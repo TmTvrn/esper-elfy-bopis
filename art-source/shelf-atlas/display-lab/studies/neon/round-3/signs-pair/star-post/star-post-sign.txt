@@ -1,0 +1,68 @@
+Star Post
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Stamped Express Parcel Crest at the Tills (Non-Earth Local-Life Traits) · Original Flagship Station Sign Study · Wonder Wheel Pilot (Round 3)
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Round-3 Original Dimensional Signs Worker — Studio Arcade & Star Post)
+
+Files in this study
+- star-post-plate.jpg         — Raw unmodified sculptural stamped parcel crest backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 453,530 bytes, SHA-256: f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5)
+- star-post-sign.svg          — Master editable vector composite (live <text id="sign-title"> over linked emblem plate)
+- star-post-preview.png       — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
+- star-post-sign.txt          — This provenance, zero-Earth-animal compliance, scale/angle spec, palette & accessibility record
+
+STRICT Zero-Earth-Animal & Local-Life Compliance (Steven 06:53Z/06:55Z + Codex Astra review 07:07:38Z)
+- ZERO Earth animals anywhere on the crest: ZERO owls, ZERO birds, ZERO wings, ZERO feathers, ZERO beaks, ZERO cats/rabbits/dogs, ZERO animal ears, paws, eyes, or faces.
+- Every local-life creature trait belongs strictly to the non-Earth Save-Sparky Star Post creatures:
+  1. A lively, sprung, accordion-curling strip of thick warm antique-ivory perforated postal paper (with crisp round sprocket holes along both edges and dotted tear-perforation lines) springing around the top and upper sides of the brass parcel frame.
+  2. A bold, chunky, glossy crimson-plum dripped wax seal (#A81E46) deeply stamped with a crisp geometric 4-point gold BOPIS star emblem anchored to the lower-right rim.
+  3. Postage-stamp scalloped brushed-brass parcel escutcheon rim, brass parcel-corner rivets, and a faceted Wonder Wheel royal-violet wheel enamel pin & ribbon stud (#7540BC / #CA9CFF) at the top crown.
+- Tactile till controls read clearly underneath the cartouche in both full color and Rec.709 grayscale (grounded in `floor/pickup-props.js` thermal receipt printer & `floor/holding.js` parcel tickets): teal-tipped brass scanner lever toggle (left), brushed-brass receipt slot with blank perforated paper stub peeking out (center), and three glowing circular mint-teal till-ready indicator pips (right).
+- Strictly ZERO generated text, letters, or numbers anywhere inside the raw plate.
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "star_post_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- Raw file integrity: SHA-256 `f45ad99172aeb47e9ce9a7e10c000af9644f0effb52f64988b054ac75fec66b5` (byte-identical to raw `generate_image` output).
+- Zero artificial upscaling: `star-post-plate.jpg` and `star-post-preview.png` are preserved strictly at native 1344 x 756 resolution. If a native 2K plate is later supplied, drop it in and update `width`/`height`/`viewBox` in `star-post-sign.svg` without altering the live typography hierarchy.
+- Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 129, 129, 129), zero perspective skew, zero cast shadows on the gray ground.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional checkout till crest shaped like a stamped express parcel and brass postal-stamp escutcheon, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS, NO OWLS, NO BIRDS, NO WINGS, NO FEATHERS, NO BEAKS, NO EYES, NO FACES, NO EARTH ANIMALS anywhere. Distinctive bespoke dimensional silhouette (NOT a plain rectangle or generic shield): center features a wide, generous, smooth, uniformly dark postal midnight-navy and deep plum (#1A1538) enameled cartouche plate intentionally left completely blank and empty inside for later typography overlay, framed by chunky sculpted brushed-brass parcel-corner L-brackets with warm gold dome rivets and crisp express-post stepped brass trim. Breaking out dynamically around the top and upper sides of the parcel crest are the signature non-Earth local Star Post creature traits: a lively, bouncy, accordion-curling sprung strip of thick warm antique-ivory perforated postal paper with crisp round sprocket tear-holes neatly punched along both edges and subtle dotted tear lines curling playfully like a ribbon spring above and beside the brass frame; anchored boldly to the lower-right rim of the crest is a chunky glossy sculpted crimson-plum (#A81E46) dripped wax seal deeply embossed with a crisp geometric 4-point star emblem in warm gold-edged relief. Centered at the very top of the brass postal-stamp handle crown is a small faceted royal-violet and lilac Wonder Wheel wayfinding enamel pin and ribbon stud (#7540BC / #CA9CFF). Mounted clearly underneath the blank cartouche is a sculpted chunky checkout till-lane control and ticket-feed sill featuring a tactile brushed-brass receipt slot lip with a tiny blank perforated paper stub peeking out, a chunky teal-and-gold parcel scanner bar toggle on the left, and three glowing circular mint-teal and gold till-ready indicator pips on the right (zero letters or numbers). Collectible handcrafted painted resin, brushed brass, glossy wax, and tactile matte paper flagship toy-store signage quality, crisp studio highlights, unmistakable silhouette readable from across a store concourse, centered horizontally with generous flat #808080 neutral gray margin all around, zero cast shadows on the gray background, zero watermarks."
+
+Physical mounting scale & viewing-angle spec (grounded in floor/plan.js & floor/pickup-props.js + 0.95 m cart-eye / 75 deg vFOV / 1080p)
+- Active crest silhouette in native plate: 921 x 571 px (bbox x=211..1132, y=97..668).
+- Proposed physical mounting footprint: 1.85 m W x 1.15 m H (full 16:9 canvas span = 2.70 m W x 1.52 m H).
+- Mounting elevation: center Y = 2.65 m above concourse floor (lower till-control sill Y = 2.08 m, framed directly above the 1.204 m pickup/checkout counter in `floor/plan.js`).
+- Downward tilt pitch: -10 deg toward the exit concourse / till queue approach.
+- 8.0 m concourse approach (3D dist = 8.18 m, sightline elevation = +12.0 deg, face incidence = 2.0 deg):
+  - Projected 1080p size (f = 703.74 px): full plate 232 x 131 px; active crest 159 px W; title cap height = 11.9 px (8.2 px at 160 px thumbnail reference width).
+- 2.0 m till stop (3D dist = 2.62 m, sightline elevation = +40.4 deg, face incidence = 30.4 deg):
+  - Projected 1080p size: full plate 724 x 407 px; active crest 496 px W; title cap height = 37.2 px (24.6 px at 480 px stop reference width).
+
+Editable text instructions
+- Open `star-post-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Station title: edit `<text id="sign-title">` (currently `STAR POST`). Safe inner dark postal-navy/plum enameled zone is `x=348..994` (`cx=671`, `w=646`), `y=266..456` (`cy=361`, `h=190`), safely clearing the top Wonder Wheel violet ribbon, curling perforated paper strips, and lower-right crimson wax seal.
+- Color swaps: edit `<linearGradient id="ivoryParcelFill">` stops or the antique-brass bevel (`#B98033`) inside `<filter id="carvedPostalTitle">`. All carved extrusions, brass bevel steps, deep postal-ink outlines, and top ivory highlights update dynamically when the `<text>` wording changes.
+- Re-render preview at native 1:1 resolution:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=star-post-preview.png "file://$(pwd)/star-post-sign.svg"
+
+Typography & palette swatches (grounded in floor/pickup-props.js, floor/holding.js & floor/arrival.js)
+- Title font stack:          'Bitstream Charter', 'Liberation Serif', 'DejaVu Serif', Georgia, serif (700 bold, 102 px, +3.2 tracking; measured rendered cap height = 69 px, word width = 575 px)
+- Sampled enamel BG (mean):  #201D39 (RGB 32, 29, 57)
+- Sampled enamel BG (p90):   #27243D (RGB 39, 36, 61)
+- Carved antique-ivory fill: #FFFDF2 -> #FFF6DC -> #F5E2B2 -> #E6C682
+- Brushed-brass bevel/trim:  #B98033 / #E5BA68
+- Crimson-plum wax seal:     #A81E46
+- Till mint-teal pips:       #7AF2CD
+- Wonder Wheel violet pin:   #7540BC / #CA9CFF
+
+WCAG 2.2 contrast verification (sampled raw blank postal-navy enamel x=420..900, y=315..445)
+- Primary fill (#FFF6DC) vs mean BG (#201D39):        15.00:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Primary fill (#FFF6DC) vs brightest p90 (#27243D):  13.85:1 (PASS AAA)
+- Lower ivory fill (#F5E2B2) vs mean BG (#201D39):    12.64:1 (PASS AAA)
+- Lower ivory fill (#F5E2B2) vs brightest p90 (#27243D): 11.67:1 (PASS AAA)
+- Verified legible in both full color and Rec.709 grayscale at native 1:1, 2 m till stop, and 8 m concourse approach on `../pair_contact_sheet_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, Earth-animal silhouettes, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

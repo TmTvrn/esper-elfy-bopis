@@ -1,0 +1,83 @@
+{
+  "asset": "spout_tortoise_b3 (Galltank)",
+  "model": "spout_tortoise",
+  "study": "neon-batch-3",
+  "material": "M_SpoutTortoise_B3",
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "embedded_images": 4,
+  "source_measured_from": "reimported_spout_tortoise_b3.glb",
+  "triangles": 3692,
+  "raw_gltf_vertices": 2894,
+  "position_welded_vertices": 1894,
+  "raw_components": 91,
+  "position_welded_shells": 24,
+  "floating_shells": 0,
+  "duplicate_faces": 0,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02,
+    0.02
+  ],
+  "uv_bounds_max": [
+    0.984,
+    0.98
+  ],
+  "opposing_normal_faces": 0,
+  "opposing_any_corner_faces": 0,
+  "min_dot_unit_mean_vn_gn": 0.835179,
+  "min_corner_vn_dot_gn": 0.656206,
+  "mean_dot_unit_mean_vn_gn": 0.98878,
+  "bbox_min_blender_xyz": [
+    -0.44466,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.44466,
+    0.5,
+    0.92038
+  ],
+  "dimensions_blender_xyz": [
+    0.88932,
+    1.0,
+    0.92038
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/spout-tortoise/spout_tortoise_b3.glb",
+    "  3692 triangles, 2894 positions, 2894 normals, 2894 UV0",
+    "  Mesh-local XYZ [-0.444661, 0, -0.5] to [0.444661, 0.920379, 0.5], size [0.889322, 0.920379, 1]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ],
+  "comparison_vs_original": {
+    "original_raw_triangles": 29340,
+    "original_unique_triangles": 14670,
+    "original_dup_percent": 50.0,
+    "original_shells": 55,
+    "original_dimensions_xyz": [
+      0.88382,
+      1.0,
+      0.92355
+    ],
+    "triangle_reduction_vs_raw_pct": 87.4,
+    "triangle_reduction_vs_unique_pct": 74.8
+  }
+}

@@ -1,0 +1,50 @@
+Jawbox Theater
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Cabinet 13 · Original Flagship Display Sign Study · Wonder Wheel Pilot
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Display Concept & Sign Study Worker)
+
+Files in this study
+- jawbox-theater-sign-plate.jpg     — Generated sculptural emblem backdrop (1344 x 756 native 16:9 JPEG, 300 DPI)
+- jawbox-theater-sign.svg           — Master editable vector composite (live <text> nodes over linked emblem plate)
+- jawbox-theater-sign-preview.png   — Rendered 1344 x 756 PNG composite via headless Chrome (zero upscaling)
+- jawbox-theater-sign.txt           — This provenance & accessibility record
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (staged prior to worker handoff by the Neon Orchestrator).
+- Native resolution: 1344 x 756 px (16:9).
+- 2K / Nano Banana 3 note: Direct Nano Banana 3 native 2K API output was not available in this remote cloud VM. Per `docs/production.html` ("distinguish native 2K from larger upscales"), `jawbox-theater-sign-plate.jpg` and `jawbox-theater-sign-preview.png` are preserved strictly at their native 1344 x 756 resolution with NO artificial upscaling. If a native 2K plate is later generated via Nano Banana 3, drop it in as a 16:9 replacement and update `width`/`height`/`viewBox` in `jawbox-theater-sign.svg` without changing the live text hierarchy.
+- Visual emblem description (generated backdrop): Front-facing 1990s flagship toy-store baroque marquee frame on a flat neutral #808080 studio ground. Sculpted antique-ivory and brushed-gold frame enclosing a blank deep-plum crushed-velvet central cartouche, topped by a lilac and mint-green baroque crown with a small brass skeleton key hanging over the upper-right rim, and flanked left and right by open purple sculptural jaws lined with glossy porcelain milk teeth revealing miniature crimson-curtained stages lit by warm amber-gold footlight bulbs.
+- Verbatim generation prompt (exact string passed to `generate_image` with `AspectRatio: "16:9"`, `ImageName: "jawbox_theater_sign_emblem"`):
+  "1990s flagship toy store sculpted dimensional marquee sign crest and plaque frame, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS anywhere. Center features a wide clean empty antique deep-plum velvet banner plaque bordered by chunky carved antique ivory enamel trim and vintage brushed gold filigree, intentionally left blank in the center so editable typography can be layered on top. Flanking the left and right ends of the plaque are sculpted lacquered dark blackberry-purple haunted dollhouse theater cabinet shutters shaped like playful parting porcelain jaws with neat square antique-ivory milk-teeth lining the inner scalloped edges and tiny warm amber-gold footlights glowing behind parted velvet curtains. Perched at the top center crest is a tiny playful stylized theatrical proscenium crown with lilac resin bevels, wicked acid-chartreuse and mint accents, and a small vintage gold theater key dangling from the right corner. Chunky collectible designer vinyl and molded ABS toy store signage quality, crisp bright highlights, clear silhouette readable from across a store, no cast shadows on background, no watermarks."
+
+Editable text instructions
+- Open `jawbox-theater-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Main headline: edit `<text id="sign-title">` (currently `JAWBOX THEATER`). Keep <= 16 characters to preserve generous velvet margins inside safe zone x=350..994, y=376..514 (which clears the hanging brass key ending at y=366 and the baroque scrolls).
+- Subtitle: edit `<text id="sign-subtitle">` (currently `CABINET 13 · LIVE MINIATURE STAGE`).
+- Molded blackberry outline (`#150F27`), carved drop shadow, and top specular rim are applied via SVG filters (`#moldedTitle`, `#subShadow`) directly onto the live `<text>` elements, so text edits automatically inherit the full 3D bevel treatment.
+- Re-render preview at native 1:1 resolution with:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=jawbox-theater-sign-preview.png "file://$(pwd)/jawbox-theater-sign.svg"
+
+Typography & palette swatches (matched to floor/cabinet-wall.js & docs/art.html)
+- Main title font stack: 'Bitstream Charter', 'Liberation Serif', 'DejaVu Serif', Georgia, serif (700 bold, 64 px, +4.0 tracking)
+- Subtitle font stack:   'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif (700 bold, 18.5 px, +5.2 tracking)
+- Deep blackberry ink (outline/shadow): #150F27
+- Sampled velvet cartouche (mean):      #471029 (RGB 72, 16, 42)
+- Sampled velvet cartouche (p90 high):  #571736 (RGB 87, 23, 54)
+- Antique ivory enamel (main title):    #FFF3DC (gradient #FFFDF7 -> #FFF3DC -> #F6DFB0 -> #E6BE72)
+- Warm gold-cream (subtitle):           #EFE2A8 (gradient #FFF6D8 -> #EFE2A8)
+- Brushed antique gold (rule/diamonds): #EFB555
+- Vintage brass accent:                 #995328
+
+WCAG 2.2 contrast verification (computed from sampled cartouche pixels x=360..980, y=370..500)
+- Main title Ivory (#FFF3DC) vs mean velvet (#471029):             13.85:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Main title Ivory (#FFF3DC) vs brightest p90 velvet (#571736):    12.08:1 (PASS AAA)
+- Subtitle Warm Gold (#EFE2A8) vs mean velvet (#471029):           11.68:1 (PASS AAA >= 7:1, AA normal >= 4.5:1)
+- Subtitle Warm Gold (#EFE2A8) vs brightest p90 velvet (#571736):  10.19:1 (PASS AAA)
+- Plus #150F27 molded stroke around every glyph guarantees crisp figure-ground edge separation in grayscale and under compressed display lighting.
+
+License & rights
+- Original study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, or Earth brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

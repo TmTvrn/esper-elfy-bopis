@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Jawbox Theater — Round 2 Sign Study (Editable Vector Composite)
+  ===============================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of jawbox-theater-sign-plate.jpg; NOT upscaled)
+  Safe velvet cartouche zone: x=344..1000, y=372..508 (clears hanging brass key at y<=368 & scrolls)
+
+  ROUND 2 TYPOGRAPHY REVISIONS (per cart-eye 0.95m / 75deg vFOV / 1080p legibility audit):
+  - Removed the small embedded subtitle from the top velvet cartouche (moved to the eye-height
+    stage apron rail nameplate in `jawbox-theater-rail-plate.svg`).
+  - Substantially enlarged `JAWBOX THEATER` (94 px bold display serif, ~67 px cap height) to fill
+    the crushed-velvet cartouche with commanding 8 m aisle and 2 m cabinet-stop legibility.
+
+  HOW TO EDIT TEXT:
+  1. Main headline: edit the text inside <text id="sign-title"> below.
+  2. Color swaps:   update stops in #titleFill (default antique ivory #FFF3DC).
+     All molded blackberry outlines, carved extrusion, and specular rims are applied via
+     SVG filter #moldedTitle, so editing a single <text> node updates everything.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Jawbox Theater — Round 2 Marquee Sign Study</title>
+  <desc id="svgDesc">Sculpted baroque toy-store marquee framed by bi-parting purple porcelain jaws revealing miniature lit stages, with enlarged editable antique-ivory carved lettering JAWBOX THEATER over deep-plum velvet (subtitle relocated to eye-height rail plate).</desc>
+
+  <defs>
+    <!-- Antique-ivory to warm champagne-gold vertical gradient for molded main lettering -->
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="42%" stop-color="#FFF3DC"/>
+      <stop offset="80%" stop-color="#F6DFB0"/>
+      <stop offset="100%" stop-color="#E6BE72"/>
+    </linearGradient>
+
+    <!-- Antique gold gradient for subtle framing diamond accents -->
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#995328" stop-opacity="0.15"/>
+      <stop offset="22%" stop-color="#EFB555" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#FFF3DC" stop-opacity="1.0"/>
+      <stop offset="78%" stop-color="#EFB555" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#995328" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Subtle dark seating vignette right behind the lettering -->
+    <radialGradient id="velvetSeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#150F27" stop-opacity="0.46"/>
+      <stop offset="72%" stop-color="#150F27" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#150F27" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Molded 1990s flagship toy sign filter: blackberry ink outline + carved bevel + soft top highlight -->
+    <filter id="moldedTitle" x="-8%" y="-25%" width="116%" height="165%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="5.0" flood-color="#0D0617" flood-opacity="0.90" result="velvetShadow"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="thickAlpha"/>
+      <feOffset in="thickAlpha" dx="0" dy="3.8" result="extrudeOffset"/>
+      <feFlood flood-color="#150F27" flood-opacity="1" result="inkColor"/>
+      <feComposite in="inkColor" in2="extrudeOffset" operator="in" result="extrudeBlock"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="rimAlpha"/>
+      <feFlood flood-color="#2A1134" flood-opacity="0.96" result="rimColor"/>
+      <feComposite in="rimColor" in2="rimAlpha" operator="in" result="inkOutline"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blurAlpha"/>
+      <feOffset in="blurAlpha" dx="0" dy="-1.6" result="topEdge"/>
+      <feComposite in="SourceAlpha" in2="topEdge" operator="out" result="innerHighlightMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.58" result="specWhite"/>
+      <feComposite in="specWhite" in2="innerHighlightMask" operator="in" result="innerHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="velvetShadow"/>
+        <feMergeNode in="extrudeBlock"/>
+        <feMergeNode in="inkOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="innerHighlight"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Preserved native 1344 x 756 sculptural emblem plate (unmodified, zero upscaling) -->
+  <image id="emblem-plate"
+         href="jawbox-theater-sign-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Gentle seating shadow & clean lower gilded hairline accent inside velvet cartouche -->
+  <g id="cartouche-ornaments" aria-hidden="true">
+    <ellipse cx="672" cy="442" rx="318" ry="68" fill="url(#velvetSeat)"/>
+    <rect x="472" y="492" width="400" height="2.2" rx="1.1" fill="url(#goldTrim)" opacity="0.85"/>
+    <polygon points="458,493 464,487 470,493 464,499" fill="#EFB555" stroke="#150F27" stroke-width="1"/>
+    <polygon points="874,493 880,487 886,493 880,499" fill="#EFB555" stroke="#150F27" stroke-width="1"/>
+    <polygon points="672,487 678,493 672,499 666,493" fill="#FFF3DC" stroke="#150F27" stroke-width="1"/>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (Enlarged 94 px headline, subtitle moved to eye-height rail) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: enlarged bold display serif filling the velvet cartouche cleanly -->
+    <text id="sign-title"
+          x="0" y="0"
+          transform="translate(672, 469) scale(0.75, 1.0)"
+          text-anchor="middle"
+          font-family="'Liberation Serif', 'FreeSerif', 'Bitstream Charter', Georgia, serif"
+          font-size="96"
+          font-weight="700"
+          letter-spacing="1.2"
+          fill="url(#titleFill)"
+          stroke="#150F27"
+          stroke-width="2.8"
+          paint-order="stroke fill"
+          filter="url(#moldedTitle)">JAWBOX THEATER</text>
+  </g>
+</svg>

@@ -1,0 +1,2047 @@
+{
+  "qa_script": "art-source/shelf-atlas/display-lab/studies/neon/qa/run_qa.py",
+  "blender_version": "5.3.1",
+  "originals_reverified": {
+    "mab_milktooth": {
+      "exists": true,
+      "file": "/tmp/mab_milktooth_original.blend",
+      "objects": [
+        "mab_milktooth"
+      ],
+      "triangles": 7024,
+      "polygons": 7024,
+      "vertices_raw": 7766,
+      "vertices_welded": 3673,
+      "non_manifold_edges_raw": 7568,
+      "boundary_edges_raw": 7568,
+      "non_manifold_edges_welded": 14,
+      "boundary_edges_welded": 14,
+      "connected_shells_raw": 618,
+      "connected_shells_welded": 83,
+      "dimensions_blender_xyz": [
+        0.82229,
+        0.30189,
+        1.0
+      ],
+      "bbox_min_blender_xyz": [
+        -0.41115,
+        -0.15094,
+        0.0
+      ],
+      "bbox_max_blender_xyz": [
+        0.41115,
+        0.15094,
+        1.0
+      ]
+    },
+    "seam_stalker": {
+      "exists": true,
+      "file": "/tmp/seam_stalker_original.blend",
+      "objects": [
+        "seam_stalker"
+      ],
+      "triangles": 815,
+      "polygons": 815,
+      "vertices_raw": 1522,
+      "vertices_welded": 579,
+      "non_manifold_edges_raw": 1637,
+      "boundary_edges_raw": 1637,
+      "non_manifold_edges_welded": 203,
+      "boundary_edges_welded": 203,
+      "connected_shells_raw": 314,
+      "connected_shells_welded": 50,
+      "dimensions_blender_xyz": [
+        0.87045,
+        0.61006,
+        1.0
+      ],
+      "bbox_min_blender_xyz": [
+        -0.43522,
+        -0.30503,
+        0.0
+      ],
+      "bbox_max_blender_xyz": [
+        0.43522,
+        0.30503,
+        1.0
+      ]
+    }
+  },
+  "scale_deltas_vs_originals": {
+    "mab_milktooth_study": {
+      "original_key": "mab_milktooth",
+      "original_dims_xyz": [
+        0.82229,
+        0.30189,
+        1.0
+      ],
+      "study_dims_xyz": [
+        0.82668,
+        0.30193,
+        1.0
+      ],
+      "delta_m_xyz": [
+        0.00439,
+        4e-05,
+        0.0
+      ],
+      "delta_pct_xyz": [
+        0.53,
+        0.01,
+        0.0
+      ],
+      "max_abs_delta_m": 0.00439
+    },
+    "hushlurk_study": {
+      "original_key": "seam_stalker",
+      "original_dims_xyz": [
+        0.87045,
+        0.61006,
+        1.0
+      ],
+      "study_dims_xyz": [
+        0.8735,
+        0.60524,
+        1.0
+      ],
+      "delta_m_xyz": [
+        0.00305,
+        -0.00482,
+        0.0
+      ],
+      "delta_pct_xyz": [
+        0.35,
+        -0.79,
+        0.0
+      ],
+      "max_abs_delta_m": 0.00482
+    }
+  },
+  "glb_audits": {
+    "mab_milktooth_study": {
+      "file": "art-source/shelf-atlas/display-lab/studies/neon/mab-milktooth/mab_milktooth_study.glb",
+      "check_sculpt_exit_code": 0,
+      "check_sculpt_pass": true,
+      "check_sculpt_stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/mab-milktooth/mab_milktooth_study.glb\n  3978 triangles, 3772 positions, 3772 normals, 3772 UV0\n  Mesh-local XYZ [-0.41334, 0, -0.150964] to [0.41334, 1, 0.150964], size [0.826679, 1, 0.301927]\n  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024",
+      "check_sculpt_stderr": "",
+      "glb_metadata": {
+        "file_size_bytes": 1936068,
+        "file_size_mb": 1.846,
+        "meshes_count": 1,
+        "nodes_count": 1,
+        "materials_count": 1,
+        "material_names": [
+          "M_MabMilktooth"
+        ],
+        "images_count": 3,
+        "images": [
+          {
+            "index": 0,
+            "name": "mab_milktooth_normal",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 561918
+          },
+          {
+            "index": 1,
+            "name": "mab_milktooth_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 349746
+          },
+          {
+            "index": 2,
+            "name": "mab_milktooth_albedo",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 878047
+          }
+        ],
+        "animations": []
+      },
+      "blender_materials_count": 1,
+      "blender_materials": [
+        "M_MabMilktooth"
+      ],
+      "blender_images_count": 3,
+      "root_origins": {
+        "mab_milktooth": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_root_origin_err_m": 0.0,
+      "topology": {
+        "mesh_objects": 1,
+        "triangles": 3978,
+        "polygons": 3978,
+        "vertices_raw_gltf": 3772,
+        "vertices_welded": 2167,
+        "raw_gltf_seam_split_edges": 2890,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "non_watertight_objects": {},
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "connected_shells": 95,
+        "closed_shells": 95,
+        "open_shells": 0,
+        "inverted_closed_shells": 0,
+        "bbox_min_blender_xyz": [
+          -0.41334,
+          -0.15096,
+          0.0
+        ],
+        "bbox_max_blender_xyz": [
+          0.41334,
+          0.15096,
+          1.0
+        ],
+        "dimensions_blender_xyz": [
+          0.82668,
+          0.30193,
+          1.0
+        ],
+        "gltf_bbox_min_xyz": [
+          -0.41334,
+          0.0,
+          -0.15096
+        ],
+        "gltf_bbox_max_xyz": [
+          0.41334,
+          1.0,
+          0.15096
+        ],
+        "gltf_dimensions_whd": [
+          0.82668,
+          1.0,
+          0.30193
+        ],
+        "ground_z_error_m": 0.0,
+        "ground_resting_pass": true,
+        "overlapping_shell_pairs": 116,
+        "floating_shells_gt_3mm": [],
+        "floating_shells_count": 0
+      },
+      "uv": {
+        "missing_uv_objects": [],
+        "uv_min": [
+          0.008,
+          0.008
+        ],
+        "uv_max": [
+          0.992,
+          0.992
+        ],
+        "out_of_bounds_uv_loops": 0,
+        "total_uv_tris": 3978,
+        "zero_area_uv_tris": 0,
+        "zero_area_uv_by_object": {},
+        "per_material_512": {
+          "M_MabMilktooth": {
+            "uv_tris": 3978,
+            "covered_texels_512": 191247,
+            "overlapped_texels_512": 0,
+            "uv_utilization_pct": 72.95,
+            "uv_overlap_pct_of_covered": 0.0,
+            "uv_overlap_pct_of_atlas": 0.0,
+            "max_stack_depth": 1
+          }
+        }
+      }
+    },
+    "hushlurk_study": {
+      "file": "art-source/shelf-atlas/display-lab/studies/neon/hushlurk/hushlurk_study.glb",
+      "check_sculpt_exit_code": 0,
+      "check_sculpt_pass": true,
+      "check_sculpt_stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/hushlurk/hushlurk_study.glb\n  1522 triangles, 2611 positions, 2611 normals, 2611 UV0\n  Mesh-local XYZ [-0.436748, 0, -0.302618] to [0.436748, 1, 0.302618], size [0.873496, 1, 0.605236]\n  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024",
+      "check_sculpt_stderr": "",
+      "glb_metadata": {
+        "file_size_bytes": 1831252,
+        "file_size_mb": 1.746,
+        "meshes_count": 1,
+        "nodes_count": 1,
+        "materials_count": 1,
+        "material_names": [
+          "M_Hushlurk"
+        ],
+        "images_count": 3,
+        "images": [
+          {
+            "index": 0,
+            "name": "hushlurk_normal",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 703878
+          },
+          {
+            "index": 1,
+            "name": "hushlurk_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 279176
+          },
+          {
+            "index": 2,
+            "name": "hushlurk_albedo",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 753758
+          }
+        ],
+        "animations": []
+      },
+      "blender_materials_count": 1,
+      "blender_materials": [
+        "M_Hushlurk"
+      ],
+      "blender_images_count": 3,
+      "root_origins": {
+        "seam_stalker": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_root_origin_err_m": 0.0,
+      "topology": {
+        "mesh_objects": 1,
+        "triangles": 1522,
+        "polygons": 1522,
+        "vertices_raw_gltf": 2611,
+        "vertices_welded": 819,
+        "raw_gltf_seam_split_edges": 2428,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "non_watertight_objects": {},
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "connected_shells": 24,
+        "closed_shells": 24,
+        "open_shells": 0,
+        "inverted_closed_shells": 0,
+        "bbox_min_blender_xyz": [
+          -0.43675,
+          -0.30262,
+          0.0
+        ],
+        "bbox_max_blender_xyz": [
+          0.43675,
+          0.30262,
+          1.0
+        ],
+        "dimensions_blender_xyz": [
+          0.8735,
+          0.60524,
+          1.0
+        ],
+        "gltf_bbox_min_xyz": [
+          -0.43675,
+          0.0,
+          -0.30262
+        ],
+        "gltf_bbox_max_xyz": [
+          0.43675,
+          1.0,
+          0.30262
+        ],
+        "gltf_dimensions_whd": [
+          0.8735,
+          1.0,
+          0.60524
+        ],
+        "ground_z_error_m": 0.0,
+        "ground_resting_pass": true,
+        "overlapping_shell_pairs": 26,
+        "floating_shells_gt_3mm": [],
+        "floating_shells_count": 0
+      },
+      "uv": {
+        "missing_uv_objects": [],
+        "uv_min": [
+          0.02,
+          0.02
+        ],
+        "uv_max": [
+          0.98,
+          0.975
+        ],
+        "out_of_bounds_uv_loops": 0,
+        "total_uv_tris": 1522,
+        "zero_area_uv_tris": 0,
+        "zero_area_uv_by_object": {},
+        "per_material_512": {
+          "M_Hushlurk": {
+            "uv_tris": 1522,
+            "covered_texels_512": 166571,
+            "overlapped_texels_512": 0,
+            "uv_utilization_pct": 63.54,
+            "uv_overlap_pct_of_covered": 0.0,
+            "uv_overlap_pct_of_atlas": 0.0,
+            "max_stack_depth": 1
+          }
+        }
+      }
+    },
+    "jawbox_theater": {
+      "file": "art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater.glb",
+      "check_sculpt_exit_code": 0,
+      "check_sculpt_pass": true,
+      "check_sculpt_stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater.glb\n  29470 triangles, 56450 positions, 56450 normals, 56450 UV0\n  Mesh-local XYZ [-1.9, -0.001, -0.295] to [1.9, 4.547089, 1.48], size [3.8, 4.548089, 1.775]\n  28 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, baseColor \u2192 #4 image/png 1024\u00d71024, metallicRoughness \u2192 #5 image/png 1024\u00d71024, normal \u2192 #3 image/png 1024\u00d71024, baseColor \u2192 #7 image/png 1024\u00d71024, metallicRoughness \u2192 #8 image/png 1024\u00d71024, normal \u2192 #6 image/png 1024\u00d71024, baseColor \u2192 #10 image/png 1024\u00d71024, metallicRoughness \u2192 #11 image/png 1024\u00d71024, normal \u2192 #9 image/png 1024\u00d71024, baseColor \u2192 #13 image/png 1024\u00d71024, metallicRoughness \u2192 #14 image/png 1024\u00d71024, normal \u2192 #12 image/png 1024\u00d71024, baseColor \u2192 #16 image/png 1024\u00d71024, metallicRoughness \u2192 #17 image/png 1024\u00d71024, normal \u2192 #15 image/png 1024\u00d71024, baseColor \u2192 #19 image/png 1024\u00d71024, metallicRoughness \u2192 #20 image/png 1024\u00d71024, normal \u2192 #18 image/png 1024\u00d71024, baseColor \u2192 #22 image/png 1024\u00d71024, metallicRoughness \u2192 #23 image/png 1024\u00d71024, normal \u2192 #21 image/png 1024\u00d71024, baseColor \u2192 #26 image/png 1024\u00d71024, metallicRoughness \u2192 #27 image/png 1024\u00d71024, normal \u2192 #25 image/png 1024\u00d71024, emissive \u2192 #24 image/png 1024\u00d71024",
+      "check_sculpt_stderr": "",
+      "glb_metadata": {
+        "file_size_bytes": 9401832,
+        "file_size_mb": 8.966,
+        "meshes_count": 38,
+        "nodes_count": 42,
+        "materials_count": 9,
+        "material_names": [
+          "Mat_Brass_Gold",
+          "Mat_Lilac_Trim",
+          "Mat_Cabinet_Plum",
+          "Mat_Marquee_Sign",
+          "Mat_Cabinet_Blackberry",
+          "Mat_Porcelain_Teeth",
+          "Mat_Velvet_Crimson",
+          "Mat_Stock_Boxes",
+          "Mat_Theater_Emissive"
+        ],
+        "images_count": 28,
+        "images": [
+          {
+            "index": 0,
+            "name": "Brass_Gold_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 289590
+          },
+          {
+            "index": 1,
+            "name": "Brass_Gold_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 326210
+          },
+          {
+            "index": 2,
+            "name": "Brass_Gold_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 151726
+          },
+          {
+            "index": 3,
+            "name": "Lilac_Trim_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 136068
+          },
+          {
+            "index": 4,
+            "name": "Lilac_Trim_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 210207
+          },
+          {
+            "index": 5,
+            "name": "Lilac_Trim_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 187217
+          },
+          {
+            "index": 6,
+            "name": "Cabinet_Plum_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 338624
+          },
+          {
+            "index": 7,
+            "name": "Cabinet_Plum_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 153499
+          },
+          {
+            "index": 8,
+            "name": "Cabinet_Plum_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 198147
+          },
+          {
+            "index": 9,
+            "name": "Marquee_Sign_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1029632
+          },
+          {
+            "index": 10,
+            "name": "Marquee_Sign_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1038724
+          },
+          {
+            "index": 11,
+            "name": "Marquee_Sign_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 304640
+          },
+          {
+            "index": 12,
+            "name": "Cabinet_Blackberry_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 300961
+          },
+          {
+            "index": 13,
+            "name": "Cabinet_Blackberry_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 157183
+          },
+          {
+            "index": 14,
+            "name": "Cabinet_Blackberry_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 193195
+          },
+          {
+            "index": 15,
+            "name": "Porcelain_Teeth_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 86476
+          },
+          {
+            "index": 16,
+            "name": "Porcelain_Teeth_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 100938
+          },
+          {
+            "index": 17,
+            "name": "Porcelain_Teeth_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 169738
+          },
+          {
+            "index": 18,
+            "name": "Velvet_Crimson_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 864130
+          },
+          {
+            "index": 19,
+            "name": "Velvet_Crimson_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 598494
+          },
+          {
+            "index": 20,
+            "name": "Velvet_Crimson_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 376897
+          },
+          {
+            "index": 21,
+            "name": "Stock_Boxes_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 19447
+          },
+          {
+            "index": 22,
+            "name": "Stock_Boxes_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 10256
+          },
+          {
+            "index": 23,
+            "name": "Stock_Boxes_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4574
+          },
+          {
+            "index": 24,
+            "name": "Theater_Emissive_emi",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 40296
+          },
+          {
+            "index": 25,
+            "name": "Theater_Emissive_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 73595
+          },
+          {
+            "index": 26,
+            "name": "Theater_Emissive_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 12177
+          },
+          {
+            "index": 27,
+            "name": "Theater_Emissive_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4545
+          }
+        ],
+        "animations": [
+          {
+            "name": "JawShutters_Cycle",
+            "channels": 3,
+            "samplers": 3
+          }
+        ]
+      },
+      "blender_materials_count": 9,
+      "blender_materials": [
+        "Mat_Brass_Gold",
+        "Mat_Cabinet_Blackberry",
+        "Mat_Cabinet_Plum",
+        "Mat_Lilac_Trim",
+        "Mat_Marquee_Sign",
+        "Mat_Porcelain_Teeth",
+        "Mat_Stock_Boxes",
+        "Mat_Theater_Emissive",
+        "Mat_Velvet_Crimson"
+      ],
+      "blender_images_count": 28,
+      "root_origins": {
+        "JawboxTheater_Root": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_root_origin_err_m": 0.0,
+      "topology": {
+        "mesh_objects": 38,
+        "triangles": 29470,
+        "polygons": 29470,
+        "vertices_raw_gltf": 56450,
+        "vertices_welded": 15331,
+        "raw_gltf_seam_split_edges": 58398,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "non_watertight_objects": {},
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "connected_shells": 298,
+        "closed_shells": 298,
+        "open_shells": 0,
+        "inverted_closed_shells": 0,
+        "bbox_min_blender_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "bbox_max_blender_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "dimensions_blender_xyz": [
+          3.8,
+          1.48,
+          4.54709
+        ],
+        "gltf_bbox_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_bbox_max_xyz": [
+          1.9,
+          4.54709,
+          1.48
+        ],
+        "gltf_dimensions_whd": [
+          3.8,
+          4.54709,
+          1.48
+        ],
+        "ground_z_error_m": 0.0,
+        "ground_resting_pass": true,
+        "overlapping_shell_pairs": 0,
+        "floating_shells_gt_3mm": [],
+        "floating_shells_count": 0
+      },
+      "uv": {
+        "missing_uv_objects": [],
+        "uv_min": [
+          0.0,
+          0.0
+        ],
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "out_of_bounds_uv_loops": 0,
+        "total_uv_tris": 29470,
+        "zero_area_uv_tris": 0,
+        "zero_area_uv_by_object": {},
+        "per_material_512": {
+          "Mat_Brass_Gold": {
+            "uv_tris": 10100,
+            "covered_texels_512": 254143,
+            "overlapped_texels_512": 247909,
+            "uv_utilization_pct": 96.95,
+            "uv_overlap_pct_of_covered": 97.547,
+            "uv_overlap_pct_of_atlas": 94.57,
+            "max_stack_depth": 4302
+          },
+          "Mat_Lilac_Trim": {
+            "uv_tris": 4552,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 2504
+          },
+          "Mat_Cabinet_Plum": {
+            "uv_tris": 998,
+            "covered_texels_512": 255297,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 97.39,
+            "uv_overlap_pct_of_covered": 94.817,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 349
+          },
+          "Mat_Marquee_Sign": {
+            "uv_tris": 12,
+            "covered_texels_512": 262144,
+            "overlapped_texels_512": 324,
+            "uv_utilization_pct": 100.0,
+            "uv_overlap_pct_of_covered": 0.124,
+            "uv_overlap_pct_of_atlas": 0.124,
+            "max_stack_depth": 6
+          },
+          "Mat_Cabinet_Blackberry": {
+            "uv_tris": 356,
+            "covered_texels_512": 253761,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 96.8,
+            "uv_overlap_pct_of_covered": 95.391,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 67
+          },
+          "Mat_Porcelain_Teeth": {
+            "uv_tris": 7740,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 4300
+          },
+          "Mat_Velvet_Crimson": {
+            "uv_tris": 3408,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 1638
+          },
+          "Mat_Stock_Boxes": {
+            "uv_tris": 720,
+            "covered_texels_512": 244932,
+            "overlapped_texels_512": 244932,
+            "uv_utilization_pct": 93.43,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 93.434,
+            "max_stack_depth": 208
+          },
+          "Mat_Theater_Emissive": {
+            "uv_tris": 1584,
+            "covered_texels_512": 179784,
+            "overlapped_texels_512": 179784,
+            "uv_utilization_pct": 68.58,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 68.582,
+            "max_stack_depth": 864
+          }
+        }
+      }
+    },
+    "jawbox_theater_closed": {
+      "file": "art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater_closed.glb",
+      "check_sculpt_exit_code": 0,
+      "check_sculpt_pass": true,
+      "check_sculpt_stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater_closed.glb\n  29470 triangles, 56450 positions, 56450 normals, 56450 UV0\n  Mesh-local XYZ [-1.9, -0.001, -0.295] to [1.9, 4.547089, 1.48], size [3.8, 4.548089, 1.775]\n  28 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, baseColor \u2192 #4 image/png 1024\u00d71024, metallicRoughness \u2192 #5 image/png 1024\u00d71024, normal \u2192 #3 image/png 1024\u00d71024, baseColor \u2192 #7 image/png 1024\u00d71024, metallicRoughness \u2192 #8 image/png 1024\u00d71024, normal \u2192 #6 image/png 1024\u00d71024, baseColor \u2192 #10 image/png 1024\u00d71024, metallicRoughness \u2192 #11 image/png 1024\u00d71024, normal \u2192 #9 image/png 1024\u00d71024, baseColor \u2192 #13 image/png 1024\u00d71024, metallicRoughness \u2192 #14 image/png 1024\u00d71024, normal \u2192 #12 image/png 1024\u00d71024, baseColor \u2192 #16 image/png 1024\u00d71024, metallicRoughness \u2192 #17 image/png 1024\u00d71024, normal \u2192 #15 image/png 1024\u00d71024, baseColor \u2192 #19 image/png 1024\u00d71024, metallicRoughness \u2192 #20 image/png 1024\u00d71024, normal \u2192 #18 image/png 1024\u00d71024, baseColor \u2192 #22 image/png 1024\u00d71024, metallicRoughness \u2192 #23 image/png 1024\u00d71024, normal \u2192 #21 image/png 1024\u00d71024, baseColor \u2192 #26 image/png 1024\u00d71024, metallicRoughness \u2192 #27 image/png 1024\u00d71024, normal \u2192 #25 image/png 1024\u00d71024, emissive \u2192 #24 image/png 1024\u00d71024",
+      "check_sculpt_stderr": "",
+      "glb_metadata": {
+        "file_size_bytes": 9395648,
+        "file_size_mb": 8.96,
+        "meshes_count": 38,
+        "nodes_count": 42,
+        "materials_count": 9,
+        "material_names": [
+          "Mat_Brass_Gold",
+          "Mat_Lilac_Trim",
+          "Mat_Cabinet_Plum",
+          "Mat_Marquee_Sign",
+          "Mat_Cabinet_Blackberry",
+          "Mat_Porcelain_Teeth",
+          "Mat_Velvet_Crimson",
+          "Mat_Stock_Boxes",
+          "Mat_Theater_Emissive"
+        ],
+        "images_count": 28,
+        "images": [
+          {
+            "index": 0,
+            "name": "Brass_Gold_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 289590
+          },
+          {
+            "index": 1,
+            "name": "Brass_Gold_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 326210
+          },
+          {
+            "index": 2,
+            "name": "Brass_Gold_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 151726
+          },
+          {
+            "index": 3,
+            "name": "Lilac_Trim_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 136068
+          },
+          {
+            "index": 4,
+            "name": "Lilac_Trim_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 210207
+          },
+          {
+            "index": 5,
+            "name": "Lilac_Trim_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 187217
+          },
+          {
+            "index": 6,
+            "name": "Cabinet_Plum_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 338624
+          },
+          {
+            "index": 7,
+            "name": "Cabinet_Plum_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 153499
+          },
+          {
+            "index": 8,
+            "name": "Cabinet_Plum_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 198147
+          },
+          {
+            "index": 9,
+            "name": "Marquee_Sign_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1029632
+          },
+          {
+            "index": 10,
+            "name": "Marquee_Sign_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1038724
+          },
+          {
+            "index": 11,
+            "name": "Marquee_Sign_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 304640
+          },
+          {
+            "index": 12,
+            "name": "Cabinet_Blackberry_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 300961
+          },
+          {
+            "index": 13,
+            "name": "Cabinet_Blackberry_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 157183
+          },
+          {
+            "index": 14,
+            "name": "Cabinet_Blackberry_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 193195
+          },
+          {
+            "index": 15,
+            "name": "Porcelain_Teeth_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 86476
+          },
+          {
+            "index": 16,
+            "name": "Porcelain_Teeth_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 100938
+          },
+          {
+            "index": 17,
+            "name": "Porcelain_Teeth_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 169738
+          },
+          {
+            "index": 18,
+            "name": "Velvet_Crimson_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 864130
+          },
+          {
+            "index": 19,
+            "name": "Velvet_Crimson_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 598494
+          },
+          {
+            "index": 20,
+            "name": "Velvet_Crimson_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 376897
+          },
+          {
+            "index": 21,
+            "name": "Stock_Boxes_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 19447
+          },
+          {
+            "index": 22,
+            "name": "Stock_Boxes_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 10256
+          },
+          {
+            "index": 23,
+            "name": "Stock_Boxes_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4574
+          },
+          {
+            "index": 24,
+            "name": "Theater_Emissive_emi",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 40296
+          },
+          {
+            "index": 25,
+            "name": "Theater_Emissive_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 73595
+          },
+          {
+            "index": 26,
+            "name": "Theater_Emissive_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 12177
+          },
+          {
+            "index": 27,
+            "name": "Theater_Emissive_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4545
+          }
+        ],
+        "animations": []
+      },
+      "blender_materials_count": 9,
+      "blender_materials": [
+        "Mat_Brass_Gold",
+        "Mat_Cabinet_Blackberry",
+        "Mat_Cabinet_Plum",
+        "Mat_Lilac_Trim",
+        "Mat_Marquee_Sign",
+        "Mat_Porcelain_Teeth",
+        "Mat_Stock_Boxes",
+        "Mat_Theater_Emissive",
+        "Mat_Velvet_Crimson"
+      ],
+      "blender_images_count": 28,
+      "root_origins": {
+        "JawboxTheater_Root": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_root_origin_err_m": 0.0,
+      "topology": {
+        "mesh_objects": 38,
+        "triangles": 29470,
+        "polygons": 29470,
+        "vertices_raw_gltf": 56450,
+        "vertices_welded": 15331,
+        "raw_gltf_seam_split_edges": 58398,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "non_watertight_objects": {},
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "connected_shells": 298,
+        "closed_shells": 298,
+        "open_shells": 0,
+        "inverted_closed_shells": 0,
+        "bbox_min_blender_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "bbox_max_blender_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "dimensions_blender_xyz": [
+          3.8,
+          1.48,
+          4.54709
+        ],
+        "gltf_bbox_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_bbox_max_xyz": [
+          1.9,
+          4.54709,
+          1.48
+        ],
+        "gltf_dimensions_whd": [
+          3.8,
+          4.54709,
+          1.48
+        ],
+        "ground_z_error_m": 0.0,
+        "ground_resting_pass": true,
+        "overlapping_shell_pairs": 0,
+        "floating_shells_gt_3mm": [],
+        "floating_shells_count": 0
+      },
+      "uv": {
+        "missing_uv_objects": [],
+        "uv_min": [
+          0.0,
+          0.0
+        ],
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "out_of_bounds_uv_loops": 0,
+        "total_uv_tris": 29470,
+        "zero_area_uv_tris": 0,
+        "zero_area_uv_by_object": {},
+        "per_material_512": {
+          "Mat_Brass_Gold": {
+            "uv_tris": 10100,
+            "covered_texels_512": 254143,
+            "overlapped_texels_512": 247909,
+            "uv_utilization_pct": 96.95,
+            "uv_overlap_pct_of_covered": 97.547,
+            "uv_overlap_pct_of_atlas": 94.57,
+            "max_stack_depth": 4302
+          },
+          "Mat_Lilac_Trim": {
+            "uv_tris": 4552,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 2504
+          },
+          "Mat_Cabinet_Plum": {
+            "uv_tris": 998,
+            "covered_texels_512": 255297,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 97.39,
+            "uv_overlap_pct_of_covered": 94.817,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 349
+          },
+          "Mat_Marquee_Sign": {
+            "uv_tris": 12,
+            "covered_texels_512": 262144,
+            "overlapped_texels_512": 324,
+            "uv_utilization_pct": 100.0,
+            "uv_overlap_pct_of_covered": 0.124,
+            "uv_overlap_pct_of_atlas": 0.124,
+            "max_stack_depth": 6
+          },
+          "Mat_Cabinet_Blackberry": {
+            "uv_tris": 356,
+            "covered_texels_512": 253761,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 96.8,
+            "uv_overlap_pct_of_covered": 95.391,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 67
+          },
+          "Mat_Porcelain_Teeth": {
+            "uv_tris": 7740,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 4300
+          },
+          "Mat_Velvet_Crimson": {
+            "uv_tris": 3408,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 1638
+          },
+          "Mat_Stock_Boxes": {
+            "uv_tris": 720,
+            "covered_texels_512": 244932,
+            "overlapped_texels_512": 244932,
+            "uv_utilization_pct": 93.43,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 93.434,
+            "max_stack_depth": 208
+          },
+          "Mat_Theater_Emissive": {
+            "uv_tris": 1584,
+            "covered_texels_512": 179784,
+            "overlapped_texels_512": 179784,
+            "uv_utilization_pct": 68.58,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 68.582,
+            "max_stack_depth": 864
+          }
+        }
+      }
+    },
+    "jawbox_theater_open": {
+      "file": "art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater_open.glb",
+      "check_sculpt_exit_code": 0,
+      "check_sculpt_pass": true,
+      "check_sculpt_stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/jawbox-theater/jawbox_theater_open.glb\n  29470 triangles, 56450 positions, 56450 normals, 56450 UV0\n  Mesh-local XYZ [-1.9, -0.001, -0.295] to [1.9, 4.547089, 1.48], size [3.8, 4.548089, 1.775]\n  28 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, baseColor \u2192 #4 image/png 1024\u00d71024, metallicRoughness \u2192 #5 image/png 1024\u00d71024, normal \u2192 #3 image/png 1024\u00d71024, baseColor \u2192 #7 image/png 1024\u00d71024, metallicRoughness \u2192 #8 image/png 1024\u00d71024, normal \u2192 #6 image/png 1024\u00d71024, baseColor \u2192 #10 image/png 1024\u00d71024, metallicRoughness \u2192 #11 image/png 1024\u00d71024, normal \u2192 #9 image/png 1024\u00d71024, baseColor \u2192 #13 image/png 1024\u00d71024, metallicRoughness \u2192 #14 image/png 1024\u00d71024, normal \u2192 #12 image/png 1024\u00d71024, baseColor \u2192 #16 image/png 1024\u00d71024, metallicRoughness \u2192 #17 image/png 1024\u00d71024, normal \u2192 #15 image/png 1024\u00d71024, baseColor \u2192 #19 image/png 1024\u00d71024, metallicRoughness \u2192 #20 image/png 1024\u00d71024, normal \u2192 #18 image/png 1024\u00d71024, baseColor \u2192 #22 image/png 1024\u00d71024, metallicRoughness \u2192 #23 image/png 1024\u00d71024, normal \u2192 #21 image/png 1024\u00d71024, baseColor \u2192 #26 image/png 1024\u00d71024, metallicRoughness \u2192 #27 image/png 1024\u00d71024, normal \u2192 #25 image/png 1024\u00d71024, emissive \u2192 #24 image/png 1024\u00d71024",
+      "check_sculpt_stderr": "",
+      "glb_metadata": {
+        "file_size_bytes": 9395796,
+        "file_size_mb": 8.961,
+        "meshes_count": 38,
+        "nodes_count": 42,
+        "materials_count": 9,
+        "material_names": [
+          "Mat_Brass_Gold",
+          "Mat_Lilac_Trim",
+          "Mat_Cabinet_Plum",
+          "Mat_Marquee_Sign",
+          "Mat_Cabinet_Blackberry",
+          "Mat_Porcelain_Teeth",
+          "Mat_Velvet_Crimson",
+          "Mat_Stock_Boxes",
+          "Mat_Theater_Emissive"
+        ],
+        "images_count": 28,
+        "images": [
+          {
+            "index": 0,
+            "name": "Brass_Gold_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 289590
+          },
+          {
+            "index": 1,
+            "name": "Brass_Gold_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 326210
+          },
+          {
+            "index": 2,
+            "name": "Brass_Gold_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 151726
+          },
+          {
+            "index": 3,
+            "name": "Lilac_Trim_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 136068
+          },
+          {
+            "index": 4,
+            "name": "Lilac_Trim_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 210207
+          },
+          {
+            "index": 5,
+            "name": "Lilac_Trim_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 187217
+          },
+          {
+            "index": 6,
+            "name": "Cabinet_Plum_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 338624
+          },
+          {
+            "index": 7,
+            "name": "Cabinet_Plum_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 153499
+          },
+          {
+            "index": 8,
+            "name": "Cabinet_Plum_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 198147
+          },
+          {
+            "index": 9,
+            "name": "Marquee_Sign_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1029632
+          },
+          {
+            "index": 10,
+            "name": "Marquee_Sign_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 1038724
+          },
+          {
+            "index": 11,
+            "name": "Marquee_Sign_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 304640
+          },
+          {
+            "index": 12,
+            "name": "Cabinet_Blackberry_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 300961
+          },
+          {
+            "index": 13,
+            "name": "Cabinet_Blackberry_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 157183
+          },
+          {
+            "index": 14,
+            "name": "Cabinet_Blackberry_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 193195
+          },
+          {
+            "index": 15,
+            "name": "Porcelain_Teeth_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 86476
+          },
+          {
+            "index": 16,
+            "name": "Porcelain_Teeth_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 100938
+          },
+          {
+            "index": 17,
+            "name": "Porcelain_Teeth_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 169738
+          },
+          {
+            "index": 18,
+            "name": "Velvet_Crimson_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 864130
+          },
+          {
+            "index": 19,
+            "name": "Velvet_Crimson_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 598494
+          },
+          {
+            "index": 20,
+            "name": "Velvet_Crimson_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 376897
+          },
+          {
+            "index": 21,
+            "name": "Stock_Boxes_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 19447
+          },
+          {
+            "index": 22,
+            "name": "Stock_Boxes_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 10256
+          },
+          {
+            "index": 23,
+            "name": "Stock_Boxes_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4574
+          },
+          {
+            "index": 24,
+            "name": "Theater_Emissive_emi",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 40296
+          },
+          {
+            "index": 25,
+            "name": "Theater_Emissive_nrm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 73595
+          },
+          {
+            "index": 26,
+            "name": "Theater_Emissive_base",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 12177
+          },
+          {
+            "index": 27,
+            "name": "Theater_Emissive_orm",
+            "mimeType": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "bytes": 4545
+          }
+        ],
+        "animations": []
+      },
+      "blender_materials_count": 9,
+      "blender_materials": [
+        "Mat_Brass_Gold",
+        "Mat_Cabinet_Blackberry",
+        "Mat_Cabinet_Plum",
+        "Mat_Lilac_Trim",
+        "Mat_Marquee_Sign",
+        "Mat_Porcelain_Teeth",
+        "Mat_Stock_Boxes",
+        "Mat_Theater_Emissive",
+        "Mat_Velvet_Crimson"
+      ],
+      "blender_images_count": 28,
+      "root_origins": {
+        "JawboxTheater_Root": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_root_origin_err_m": 0.0,
+      "topology": {
+        "mesh_objects": 38,
+        "triangles": 29470,
+        "polygons": 29470,
+        "vertices_raw_gltf": 56450,
+        "vertices_welded": 15331,
+        "raw_gltf_seam_split_edges": 58398,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "non_watertight_objects": {},
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "connected_shells": 298,
+        "closed_shells": 298,
+        "open_shells": 0,
+        "inverted_closed_shells": 0,
+        "bbox_min_blender_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "bbox_max_blender_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "dimensions_blender_xyz": [
+          3.8,
+          1.48,
+          4.54709
+        ],
+        "gltf_bbox_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_bbox_max_xyz": [
+          1.9,
+          4.54709,
+          1.48
+        ],
+        "gltf_dimensions_whd": [
+          3.8,
+          4.54709,
+          1.48
+        ],
+        "ground_z_error_m": 0.0,
+        "ground_resting_pass": true,
+        "overlapping_shell_pairs": 0,
+        "floating_shells_gt_3mm": [],
+        "floating_shells_count": 0
+      },
+      "uv": {
+        "missing_uv_objects": [],
+        "uv_min": [
+          0.0,
+          0.0
+        ],
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "out_of_bounds_uv_loops": 0,
+        "total_uv_tris": 29470,
+        "zero_area_uv_tris": 0,
+        "zero_area_uv_by_object": {},
+        "per_material_512": {
+          "Mat_Brass_Gold": {
+            "uv_tris": 10100,
+            "covered_texels_512": 254143,
+            "overlapped_texels_512": 247909,
+            "uv_utilization_pct": 96.95,
+            "uv_overlap_pct_of_covered": 97.547,
+            "uv_overlap_pct_of_atlas": 94.57,
+            "max_stack_depth": 4302
+          },
+          "Mat_Lilac_Trim": {
+            "uv_tris": 4552,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 2504
+          },
+          "Mat_Cabinet_Plum": {
+            "uv_tris": 998,
+            "covered_texels_512": 255297,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 97.39,
+            "uv_overlap_pct_of_covered": 94.817,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 349
+          },
+          "Mat_Marquee_Sign": {
+            "uv_tris": 12,
+            "covered_texels_512": 262144,
+            "overlapped_texels_512": 324,
+            "uv_utilization_pct": 100.0,
+            "uv_overlap_pct_of_covered": 0.124,
+            "uv_overlap_pct_of_atlas": 0.124,
+            "max_stack_depth": 6
+          },
+          "Mat_Cabinet_Blackberry": {
+            "uv_tris": 356,
+            "covered_texels_512": 253761,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 96.8,
+            "uv_overlap_pct_of_covered": 95.391,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 67
+          },
+          "Mat_Porcelain_Teeth": {
+            "uv_tris": 7740,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 4300
+          },
+          "Mat_Velvet_Crimson": {
+            "uv_tris": 3408,
+            "covered_texels_512": 242064,
+            "overlapped_texels_512": 242064,
+            "uv_utilization_pct": 92.34,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 92.34,
+            "max_stack_depth": 1638
+          },
+          "Mat_Stock_Boxes": {
+            "uv_tris": 720,
+            "covered_texels_512": 244932,
+            "overlapped_texels_512": 244932,
+            "uv_utilization_pct": 93.43,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 93.434,
+            "max_stack_depth": 208
+          },
+          "Mat_Theater_Emissive": {
+            "uv_tris": 1584,
+            "covered_texels_512": 179784,
+            "overlapped_texels_512": 179784,
+            "uv_utilization_pct": 68.58,
+            "uv_overlap_pct_of_covered": 100.0,
+            "uv_overlap_pct_of_atlas": 68.582,
+            "max_stack_depth": 864
+          }
+        }
+      }
+    }
+  },
+  "jawbox_animation_sweep": {
+    "actions_imported": [
+      "JawShutters_Cycle"
+    ],
+    "shutter_objects_found": [
+      "Shutter_Left_Body",
+      "Shutter_Left_BrassTrim",
+      "Shutter_Left_GumTrim",
+      "Shutter_Left_LilacInlay",
+      "Shutter_Left_Teeth",
+      "Shutter_Right_Body",
+      "Shutter_Right_BrassTrim",
+      "Shutter_Right_GumTrim",
+      "Shutter_Right_LilacInlay",
+      "Shutter_Right_Teeth"
+    ],
+    "turntable_objects_found": [
+      "Stage_Turntable",
+      "Turntable_GoldRim",
+      "Turntable_VelvetDisc"
+    ],
+    "frames_tested": [
+      1,
+      20,
+      35,
+      50,
+      65,
+      80,
+      95,
+      110,
+      120
+    ],
+    "worst_all_depth_gltf_z_m": 1.48,
+    "worst_shutter_front_gltf_z_m": 1.1142,
+    "worst_shutter_abs_x_m": 1.77,
+    "wall_bay_limit_m": 1.52,
+    "clearance_margin_m": 0.04,
+    "walkway_intrusion_m": 0.0,
+    "shutters_animated": true,
+    "turntable_animated": true,
+    "pass_depth_le_1_48": true,
+    "pass_margin_ge_0_04": true,
+    "pass_pocket_bounds_1_83": true,
+    "all_frames_pass": true,
+    "per_frame": [
+      {
+        "frame": 1,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.02,
+        "shutter_max_x_m": 1.02,
+        "shutter_front_gltf_z_m": 1.1142,
+        "shutter_back_gltf_z_m": 0.955,
+        "turntable_rot_z_deg": 0.0,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 20,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.02,
+        "shutter_max_x_m": 1.02,
+        "shutter_front_gltf_z_m": 1.1142,
+        "shutter_back_gltf_z_m": 0.955,
+        "turntable_rot_z_deg": 57.48,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 35,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.395,
+        "shutter_max_x_m": 1.395,
+        "shutter_front_gltf_z_m": 1.0992,
+        "shutter_back_gltf_z_m": 0.94,
+        "turntable_rot_z_deg": 102.86,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 50,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.77,
+        "shutter_max_x_m": 1.77,
+        "shutter_front_gltf_z_m": 1.0842,
+        "shutter_back_gltf_z_m": 0.925,
+        "turntable_rot_z_deg": 148.24,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 65,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.77,
+        "shutter_max_x_m": 1.77,
+        "shutter_front_gltf_z_m": 1.0842,
+        "shutter_back_gltf_z_m": 0.925,
+        "turntable_rot_z_deg": -166.39,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 80,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.77,
+        "shutter_max_x_m": 1.77,
+        "shutter_front_gltf_z_m": 1.0842,
+        "shutter_back_gltf_z_m": 0.925,
+        "turntable_rot_z_deg": -121.01,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 95,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.395,
+        "shutter_max_x_m": 1.395,
+        "shutter_front_gltf_z_m": 1.0992,
+        "shutter_back_gltf_z_m": 0.94,
+        "turntable_rot_z_deg": -75.63,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 110,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.02,
+        "shutter_max_x_m": 1.02,
+        "shutter_front_gltf_z_m": 1.1142,
+        "shutter_back_gltf_z_m": 0.955,
+        "turntable_rot_z_deg": -30.25,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      },
+      {
+        "frame": 120,
+        "all_blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "all_blender_max_xyz": [
+          1.9,
+          0.0,
+          4.54709
+        ],
+        "all_max_depth_gltf_z_m": 1.48,
+        "shutter_min_x_m": -1.02,
+        "shutter_max_x_m": 1.02,
+        "shutter_front_gltf_z_m": 1.1142,
+        "shutter_back_gltf_z_m": 0.955,
+        "turntable_rot_z_deg": 0.0,
+        "depth_pass_le_1_48": true,
+        "pocket_x_pass_le_1_83": true
+      }
+    ]
+  },
+  "jawbox_static_variants": {
+    "jawbox_theater_closed": {
+      "shutter_min_x_m": -1.02,
+      "shutter_max_x_m": 1.02,
+      "shutter_front_gltf_z_m": 1.1142,
+      "shutter_span_x_m": 2.04,
+      "actions_count": 0
+    },
+    "jawbox_theater_open": {
+      "shutter_min_x_m": -1.77,
+      "shutter_max_x_m": 1.77,
+      "shutter_front_gltf_z_m": 1.0842,
+      "shutter_span_x_m": 3.54,
+      "actions_count": 0
+    },
+    "closed_and_open_distinct": true
+  },
+  "jawbox_marquee_visibility": {
+    "checked": true,
+    "plaque_z_range_m": [
+      3.855,
+      4.5145
+    ],
+    "plaque_front_y_m": -1.3838,
+    "carcass_top_z_m": 3.84,
+    "carcass_front_y_m": -1.32,
+    "recess_behind_cornice_m": -0.0638,
+    "direct_z_buried_in_carcass_m": 0.0,
+    "direct_buried_pct": 0.0,
+    "cart_height_2m_occluded_pct": 0.0,
+    "pass_unobstructed": true
+  },
+  "sign_study": {
+    "pass": true,
+    "svg_valid_xml": true,
+    "xml_error": null,
+    "svg_dims": [
+      "1344",
+      "756",
+      "0 0 1344 756"
+    ],
+    "linked_href": "jawbox-theater-sign-plate.jpg",
+    "sign_title_text": "JAWBOX THEATER",
+    "sign_subtitle_text": "CABINET 13 \u00b7 LIVE MINIATURE STAGE",
+    "plate_dimensions": [
+      1344,
+      756
+    ],
+    "plate_mode": "RGB",
+    "preview_dimensions": [
+      1344,
+      756
+    ],
+    "preview_mode": "RGB",
+    "dimensions_match_1344x756": true,
+    "wcag_independent": {
+      "sampled_velvet_mean_rgb": [
+        71.5,
+        16.1,
+        41.8
+      ],
+      "sampled_velvet_p90_rgb": [
+        87.0,
+        23.0,
+        54.0
+      ],
+      "title_ivory_vs_mean": 13.85,
+      "title_ivory_vs_p90": 12.08,
+      "subtitle_gold_vs_mean": 11.68,
+      "subtitle_gold_vs_p90": 10.19,
+      "passes_wcag_aaa": true
+    },
+    "has_verbatim_prompt": true,
+    "placeholder_markers_found": []
+  },
+  "git_and_lfs": {
+    "current_branch": "neon/wonder-pilot",
+    "head_commit": "7cace75905960da86f3cfb81f85f696b8e7e7312",
+    "expected_base_commit": "7cace75905960da86f3cfb81f85f696b8e7e7312",
+    "diff_files_outside_neon": [],
+    "status_entries_outside_neon": [],
+    "originals_untouched": true,
+    "repo_clean_outside_neon": true,
+    "lfs_files_checked": 32,
+    "lfs_failures": [],
+    "lfs_pass": true
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Brass_Gold",
+      "issue": "Shared/tileable UV overlap 97.547% (max stack 4302; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Lilac_Trim",
+      "issue": "Shared/tileable UV overlap 100.0% (max stack 2504; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Cabinet_Plum",
+      "issue": "Shared/tileable UV overlap 94.817% (max stack 349; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Cabinet_Blackberry",
+      "issue": "Shared/tileable UV overlap 95.391% (max stack 67; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Porcelain_Teeth",
+      "issue": "Shared/tileable UV overlap 100.0% (max stack 4300; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Velvet_Crimson",
+      "issue": "Shared/tileable UV overlap 100.0% (max stack 1638; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Stock_Boxes",
+      "issue": "Shared/tileable UV overlap 100.0% (max stack 208; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "INFO",
+      "asset": "jawbox_theater:Mat_Theater_Emissive",
+      "issue": "Shared/tileable UV overlap 100.0% (max stack 864; expected for tiled architectural PBR, precludes single-UV baked AO)"
+    },
+    {
+      "severity": "WARN",
+      "asset": "jawbox_theater",
+      "issue": "Material/texture budget heavy for runtime (9 materials, 28 embedded 1024px images, 8.966 MB) \u2014 recommend trim-sheet atlas consolidation before M2 integration"
+    }
+  ]
+}

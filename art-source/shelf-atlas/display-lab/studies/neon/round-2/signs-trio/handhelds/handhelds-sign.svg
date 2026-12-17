@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Handhelds — Pocket Pet Console (Editable Sign Study · Non-Earth Save-Sparky Silhouette)
+  =======================================================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of handhelds-plate.jpg; NOT upscaled)
+  Safe inner dark-indigo LCD glass zone: x=462..884 (cx=673, w=422), y=310..540 (cy=425, h=230)
+
+  HOW TO EDIT TEXT:
+  1. Department title: edit the text inside <text id="sign-title"> below.
+  2. Color swaps:      update stops in #titleFill (default glowing cream/lemon-yellow #FFF8C2 -> #FFE97A)
+                       or adjust the electric magenta-pink pixel bevel (#EB4E9D) in #pixelConsoleTitle.
+     All stepped pixel bevels, magenta edge highlights, and backlit LCD glow are applied via SVG
+     filter (#pixelConsoleTitle), so editing a single <text> node updates the full 3D treatment.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Handhelds — Pocket Pet Console Department Sign</title>
+  <desc id="svgDesc">Sculpted 1990s glossy mint-aqua and electric magenta-pink non-Earth pocket-pet handheld console marquee with twin curled pearl-tipped crystal antennae, geometric crystal star-fin side bumpers, dangling faceted lilac and butter-gold gem charms, chunky lagoon-teal D-pad, diagonal berry-pink/gold/lilac select buttons, and a brushed-gold keychain clip loop with violet wayfinding jewel, featuring bold editable backlit cream-yellow lettering HANDHELDS inside the deep indigo LCD screen.</desc>
+
+  <defs>
+    <!-- Glowing backlit cream-to-lemon-yellow gradient for arcade molded lettering -->
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFEE8"/>
+      <stop offset="35%" stop-color="#FFF8C2"/>
+      <stop offset="76%" stop-color="#FFE97A"/>
+      <stop offset="100%" stop-color="#FFCE39"/>
+    </linearGradient>
+
+    <!-- Subtle backlit LCD screen vignette -->
+    <radialGradient id="lcdGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#293170" stop-opacity="0.26"/>
+      <stop offset="68%" stop-color="#141838" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0C0E24" stop-opacity="0.30"/>
+    </radialGradient>
+
+    <!-- Ultra-subtle mint-aqua retro LCD micro-scanlines (decorative only, low opacity) -->
+    <pattern id="lcdScanlines" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="2" fill="#67E3C4" fill-opacity="0.045"/>
+    </pattern>
+
+    <!-- Stepped 1990s Pocket Pixels beveled arcade filter: dark ink + electric magenta-pink step + warm glow -->
+    <filter id="pixelConsoleTitle" x="-10%" y="-25%" width="120%" height="175%" color-interpolation-filters="sRGB">
+      <!-- Soft lemon-gold screen backlight bloom -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6.0" result="bloomBlur"/>
+      <feFlood flood-color="#FFE7A7" flood-opacity="0.22" result="bloomColor"/>
+      <feComposite in="bloomColor" in2="bloomBlur" operator="in" result="softBloom"/>
+
+      <!-- Deep console-ink drop shadow -->
+      <feDropShadow dx="0" dy="7" stdDeviation="4.2" flood-color="#070819" flood-opacity="0.92" result="deepShadow"/>
+
+      <!-- Stepped 3D lower-right extrusion in deep indigo-violet -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="thickAlpha"/>
+      <feOffset in="thickAlpha" dx="2.4" dy="5.2" result="indigoShift"/>
+      <feFlood flood-color="#0D0F2B" flood-opacity="1" result="indigoFlood"/>
+      <feComposite in="indigoFlood" in2="indigoShift" operator="in" result="indigoBlock"/>
+
+      <!-- Electric magenta-pink stepped bevel echoing Pocket Pixels logo DNA -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.8" result="magAlpha"/>
+      <feOffset in="magAlpha" dx="1.6" dy="3.0" result="magShift"/>
+      <feFlood flood-color="#EB4E9D" flood-opacity="0.95" result="magFlood"/>
+      <feComposite in="magFlood" in2="magShift" operator="in" result="magentaBevel"/>
+
+      <!-- Crisp dark console-ink outline around every letter -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="keyAlpha"/>
+      <feFlood flood-color="#101233" flood-opacity="1" result="keyFlood"/>
+      <feComposite in="keyFlood" in2="keyAlpha" operator="in" result="inkOutline"/>
+
+      <!-- Glossy molded top-edge specular sheen -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="blurTop"/>
+      <feOffset in="blurTop" dx="0" dy="-1.6" result="topShift"/>
+      <feComposite in="SourceAlpha" in2="topShift" operator="out" result="specMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.72" result="specFlood"/>
+      <feComposite in="specFlood" in2="specMask" operator="in" result="innerHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="softBloom"/>
+        <feMergeNode in="deepShadow"/>
+        <feMergeNode in="indigoBlock"/>
+        <feMergeNode in="magentaBevel"/>
+        <feMergeNode in="inkOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="innerHighlight"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Raw unmodified sculptural emblem plate (1344 x 756 native) -->
+  <image id="emblem-plate"
+         href="handhelds-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Subtle retro LCD screen bezel corners & pixel-pip framing (strictly inside glass x=462..884, y=310..540) -->
+  <g id="screen-ornaments" aria-hidden="true">
+    <rect x="462" y="310" width="422" height="230" rx="12" fill="url(#lcdGlow)"/>
+    <rect x="462" y="310" width="422" height="230" rx="12" fill="url(#lcdScanlines)"/>
+    <!-- Crisp pixel-corner viewfinders in mint-aqua -->
+    <g fill="none" stroke="#67E3C4" stroke-width="2.6" stroke-linecap="square" opacity="0.62">
+      <path d="M 480 344 L 480 328 L 496 328"/>
+      <path d="M 866 344 L 866 328 L 850 328"/>
+      <path d="M 480 506 L 480 522 L 496 522"/>
+      <path d="M 866 506 L 866 522 L 850 522"/>
+    </g>
+    <!-- Tiny decorative pixel diamond pips centered top & bottom -->
+    <rect x="669" y="328" width="8" height="8" rx="1" fill="#67E3C4" opacity="0.78"/>
+    <rect x="654" y="330" width="5" height="5" rx="1" fill="#EB4E9D" opacity="0.78"/>
+    <rect x="687" y="330" width="5" height="5" rx="1" fill="#CA9CFF" opacity="0.82"/>
+    <rect x="669" y="514" width="8" height="8" rx="1" fill="#67E3C4" opacity="0.78"/>
+    <rect x="654" y="516" width="5" height="5" rx="1" fill="#CA9CFF" opacity="0.82"/>
+    <rect x="687" y="516" width="5" height="5" rx="1" fill="#EB4E9D" opacity="0.78"/>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (edit text directly here!) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: bold backlit cream/lemon-yellow pixel-beveled lettering inside x=462..884 -->
+    <text id="sign-title"
+          x="673" y="448"
+          text-anchor="middle"
+          font-family="'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif"
+          font-size="63"
+          font-weight="700"
+          letter-spacing="1.6"
+          fill="url(#titleFill)"
+          stroke="#101233"
+          stroke-width="2.5"
+          paint-order="stroke fill"
+          filter="url(#pixelConsoleTitle)">HANDHELDS</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+Handhelds
+Antigravity generate_image (built-in image model) + Editable SVG Typography Overlay
+Pocket Pet Console (Non-Earth Save-Sparky Silhouette) · Original Flagship Department Sign Study · Wonder Wheel Pilot (Round 2)
+
+Date: 2026-12-17
+Branch: neon/wonder-pilot
+Author role: Antigravity · Neon (Round-2 Sign & Dimensional Crest Worker — Lane 3)
+
+Files in this study
+- handhelds-plate.jpg         — Raw unmodified sculptural emblem backdrop (1344 x 756 native 16:9 JPEG, 300 DPI, 432,589 bytes, SHA-256: 7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc)
+- handhelds-sign.svg          — Master editable vector composite (live <text> node over linked emblem plate)
+- handhelds-preview.png       — Rendered 1344 x 756 PNG composite via headless Chrome (1:1 native, zero upscaling)
+- handhelds-sign.txt          — This provenance, art-direction compliance, palette & accessibility record
+
+Art direction compliance (GitHub Issue #1 — 2026-12-17 owner update)
+- Strictly non-Earth Save-Sparky local-life silhouette: ZERO cat ears, animal ears, animal paws, or Earth-animal silhouettes anywhere on the crest. Replaced earlier v1 cat-like shell ears with twin curled translucent pearl-tipped mint/lilac crystal antennae, geometric crystal star-fin side bumpers, and dangling faceted lilac & butter-gold gem bobble charms.
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "handhelds_plate_v2"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- Raw file integrity: SHA-256 `7217bcac750df9d7b01560cc21c7296ede6db32ea2b6bd116ceacca80c672bcc` (byte-identical to raw `generate_image` output).
+- 2K / Nano Banana 3 note: Direct Nano Banana 3 native 2K API output was not available in this remote cloud VM; `generate_image` outputs native 1344 x 756 px for 16:9. Per `docs/production.html` ("distinguish native 2K from larger upscales"), `handhelds-plate.jpg` and `handhelds-preview.png` are preserved strictly at their native 1344 x 756 resolution with NO artificial upscaling. If a native 2K plate is later generated via Nano Banana 3, swap the 16:9 backdrop and update `width`/`height`/`viewBox` in `handhelds-sign.svg` without altering the live typography hierarchy.
+- Visual emblem description (generated backdrop): Front-facing level orthographic 1990s flagship toy-store non-Earth pocket-pet handheld console marquee on flat solid neutral #808080 mid-gray. Wide blank dark console-indigo (#181C44 / sampled #1E2347) beveled LCD screen framed by a chunky glossy mint-aqua (#67E3C4) and electric magenta-pink (#EB4E9D) injection-molded shell; flanked on the left grip by a chunky tactile lagoon-teal gamepad D-pad and on the right grip by a diagonal cascade of glossy berry-pink, butter-gold, and lilac dome select buttons; accented symmetrically by twin curled translucent pastel-mint and lilac pearl-tipped crystal antennae, geometric crystal star-fin side bumpers, and dangling faceted lilac & butter-gold gem bobble charms; topped at center crest by a sculpted brushed-gold carabiner keychain clip loop inset with a faceted royal-violet/lilac Wonder Wheel wayfinding jewel clasp.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional department marquee sign crest and plaque frame, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS, NO SPRITES, NO ICONS, NO CAT EARS, NO ANIMAL EARS, NO ANIMAL PAWS, NO EARTH-ANIMAL SILHOUETTES anywhere. Center features a wide clean empty dark console-indigo (#181C44) beveled LCD marquee screen framed by a chunky glossy mint-aqua (#67E3C4) and electric magenta-pink (#EB4E9D) molded 1990s pocket-pet handheld console housing, intentionally left completely blank, smooth, and uniformly dark midnight-indigo inside the screen cartouche so editable typography can be layered on top. Flanking the left grip of the console frame is a chunky sculpted tactile lagoon-teal gamepad D-pad with molded glossy bevels; flanking the right grip is a playful diagonal cascade of three chunky glossy berry-pink, butter-gold, and lilac dome select buttons. Breaking out symmetrically from the upper corners and outer shoulders of the console shell are whimsical non-Earth cosmic toy-creature details: twin curled translucent pastel-mint and lilac crystal-bulb antennae with tiny glowing pearl tips, geometric sculpted star-fin side bumpers, and faceted lilac and butter-gold pixel-gem bobble charms—strictly futuristic/alien toy geometry with zero animal ears or real-world creature features. Centered at the very top crest is a chunky sculpted brushed-gold keychain clip loop with a small faceted royal-violet and lilac wayfinding jewel pin (#7540BC / #CA9CFF) at its clasp. Chunky collectible designer vinyl and glossy injection-molded ABS toy store signage quality, crisp bright specular highlights, iconic unmistakable silhouette readable from across a store, centered horizontally with generous neutral gray margin all around, no cast shadows on background, no watermarks."
+
+Editable text instructions
+- Open `handhelds-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Department title: edit `<text id="sign-title">` (currently `HANDHELDS`). Safe inner dark-indigo LCD glass zone is `x=462..884` (`cx=673`, `w=422`), `y=310..540` (`cy=425`, `h=230`). Keep wording concise (<= 10 uppercase characters at 63 px, or reduce `font-size` for longer titles) so the retro pixel corner brackets remain clear. Intentionally has NO tiny subtitle so the title stays bold at 8 m approach.
+- Stepped electric magenta-pink pixel bevel (`#EB4E9D`), deep indigo extrusion (`#0D0F2B`), dark console-ink keyline (`#101233`), soft lemon-gold backlight bloom, and molded top specular sheen are applied via SVG filter (`#pixelConsoleTitle`) directly onto the live `<text>` element.
+- Re-render preview at native 1:1 resolution with:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=handhelds-preview.png "file://$(pwd)/handhelds-sign.svg"
+
+Typography & palette swatches (grounded in floor/electro-fronts.js handhelds & prints/logos/pocket-pixels.txt)
+- Title font stack:         'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif (700 bold, 63 px, +1.6 tracking)
+- Console ink (outline):    #101233 (floor/electro-fronts.js ink: #161537, face: #124693)
+- Sampled LCD screen (mean):#1E2347 (RGB 30, 35, 71)
+- Sampled LCD screen (p90): #292F4F (RGB 41, 47, 79)
+- Glowing cream/lemon fill: #FFFEE8 -> #FFF8C2 -> #FFE97A -> #FFCE39
+- Electric magenta bevel:   #EB4E9D
+- Mint-aqua console shell:  #67E3C4
+- Wonder Wheel violet clasp:#7540BC / #CA9CFF
+
+WCAG 2.2 contrast & cart-height readability verification (sampled inner LCD glass pixels x=468..878, y=316..534)
+- Primary fill (#FFF8C2) vs mean LCD (#1E2347):          14.02:1 (PASS AAA >= 7:1, AA large >= 3:1)
+- Primary fill (#FFF8C2) vs brightest p90 (#292F4F):     12.06:1 (PASS AAA)
+- Lower lemon fill (#FFE97A) vs mean LCD (#1E2347):      12.39:1 (PASS AAA)
+- Lower lemon fill (#FFE97A) vs brightest p90 (#292F4F): 10.65:1 (PASS AAA)
+- Cart-height readability (0.95 m eye, 75 deg vFOV, 1080p): ~16.2 px cap height at 2 m stop (480 px wide) and ~5.4 px cap height at 8 m aisle approach (160 px wide); verified legible in both full color and Rec.709 grayscale on `../trio_readability_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, Earth-animal silhouettes, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

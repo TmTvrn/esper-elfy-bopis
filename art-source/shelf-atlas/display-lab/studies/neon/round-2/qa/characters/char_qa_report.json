@@ -1,0 +1,529 @@
+{
+  "qa_suite": "Neon Round-2 Independent QA \u2014 Characters (Checkpoint 1)",
+  "uv_clipper_self_test_pass": true,
+  "assets": {
+    "mab_milktooth_r2": {
+      "status": "PASS",
+      "check_sculpt_mjs": {
+        "exit_code": 0,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/mab_milktooth_r2.glb",
+          "  4204 triangles, 4061 positions, 4061 normals, 4061 UV0",
+          "  Mesh-local XYZ [-0.408947, 0, -0.153073] to [0.408947, 1, 0.153073], size [0.817894, 1, 0.306145]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ],
+        "stderr": [],
+        "pass": true
+      },
+      "independent_measurements": {
+        "raw_gltf_vertices": 4061,
+        "triangles": 4204,
+        "position_welded_vertices": 2298,
+        "position_welded_triangles": 4204,
+        "position_welded_shells": 103,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "inverted_shells": 0,
+        "bbox_min": [
+          -0.40895,
+          -0.15307,
+          0.0
+        ],
+        "bbox_max": [
+          0.40895,
+          0.15307,
+          1.0
+        ],
+        "dimensions": [
+          0.81789,
+          0.30615,
+          1.0
+        ],
+        "z_min_is_zero": true,
+        "materials": 1,
+        "material_names": [
+          "M_MabMilktooth_R2"
+        ],
+        "embedded_images_count": 3,
+        "embedded_images": [
+          {
+            "index": 0,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 558558,
+            "name": "mab_milktooth_r2_normal"
+          },
+          {
+            "index": 1,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 350441,
+            "name": "mab_milktooth_r2_orm"
+          },
+          {
+            "index": 2,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 851695,
+            "name": "mab_milktooth_r2_albedo"
+          }
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gltf_node_extras_raw": [
+          {
+            "name": "mab_milktooth",
+            "extras": {
+              "model": "mab_milktooth",
+              "study": "neon-round-2"
+            }
+          }
+        ],
+        "blender_imported_extras": [
+          {
+            "model": "mab_milktooth",
+            "study": "neon-round-2"
+          }
+        ],
+        "model_id_present_and_matches": true,
+        "expected_model_id": "mab_milktooth"
+      },
+      "independent_uv_audit": {
+        "total_uv_triangles": 4204,
+        "valid_uv_triangles": 4204,
+        "zero_area_uv_tris": 0,
+        "oob_uvs": 0,
+        "uv_min": [
+          0.008,
+          0.008
+        ],
+        "uv_max": [
+          0.992,
+          0.992
+        ],
+        "candidate_pairs_tested": 2096,
+        "exact_uv_intersections": 0,
+        "sample_intersections": []
+      },
+      "worker_metrics_discrepancies": [],
+      "save_sparky_proportion_checks": {
+        "spinning_molar_count": 6,
+        "fingertip_to_lowest_molar_z_gap_mm": 16.4,
+        "fingertip_to_lowest_molar_3d_min_dist_mm": 18.63,
+        "air_gap_gt_5mm_pass": true,
+        "eyelid_rims": [
+          {
+            "side": "screen_left_char_right",
+            "faces": 160,
+            "closed_manifold": true,
+            "euler_characteristic": 0,
+            "is_continuous_torus": true,
+            "center": [
+              -0.07461,
+              -0.11543,
+              0.76795
+            ],
+            "size_xyz": [
+              0.08734,
+              0.05093,
+              0.09834
+            ],
+            "front_most_y": -0.14089,
+            "pink_coverage_pct": 100.0
+          },
+          {
+            "side": "screen_right_char_left",
+            "faces": 160,
+            "closed_manifold": true,
+            "euler_characteristic": 0,
+            "is_continuous_torus": true,
+            "center": [
+              0.08183,
+              -0.12773,
+              0.73886
+            ],
+            "size_xyz": [
+              0.0944,
+              0.04049,
+              0.09629
+            ],
+            "front_most_y": -0.14798,
+            "pink_coverage_pct": 100.0
+          }
+        ],
+        "eyelid_rims_100pct_continuous_pink_pass": true,
+        "eyeballs_and_pupils": [
+          {
+            "side": "screen_left_char_right",
+            "center": [
+              -0.0703,
+              -0.11272,
+              0.76847
+            ],
+            "front_most_y": -0.14107,
+            "eyeball_diam_m": 0.07513,
+            "pupil_core_diam_m": 0.01181,
+            "pupil_full_diam_m": 0.01281,
+            "pupil_core_to_eye_ratio": 0.1572,
+            "pupil_full_to_eye_ratio": 0.1705
+          },
+          {
+            "side": "screen_right_char_left",
+            "center": [
+              0.0784,
+              -0.12442,
+              0.7408
+            ],
+            "front_most_y": -0.15307,
+            "eyeball_diam_m": 0.07555,
+            "pupil_core_diam_m": 0.01228,
+            "pupil_full_diam_m": 0.01291,
+            "pupil_core_to_eye_ratio": 0.1626,
+            "pupil_full_to_eye_ratio": 0.1709
+          }
+        ],
+        "pupil_ratio_approx_18pct_pass": true,
+        "pose_r2": {
+          "legs": [
+            {
+              "label": "char_right_leg_screen_left",
+              "center_x": -0.0733,
+              "width_x": 0.0831,
+              "depth_y": 0.082,
+              "knee_bend_offset_mm": 27.18,
+              "knee_offset_xy_mm": [
+                15.95,
+                -22.01
+              ]
+            },
+            {
+              "label": "char_left_leg_screen_right",
+              "center_x": 0.0205,
+              "width_x": 0.0542,
+              "depth_y": 0.0605,
+              "knee_bend_offset_mm": 9.48,
+              "knee_offset_xy_mm": [
+                0.52,
+                -9.47
+              ]
+            }
+          ],
+          "feet_mid_x": -0.0318,
+          "head_center_x": 0.0139,
+          "head_lateral_lean_vs_feet_mm": 45.72
+        },
+        "pose_r1": {
+          "legs": [
+            {
+              "label": "char_right_leg_screen_left",
+              "center_x": -0.0583,
+              "width_x": 0.0672,
+              "depth_y": 0.069,
+              "knee_bend_offset_mm": 12.36,
+              "knee_offset_xy_mm": [
+                7.98,
+                -9.44
+              ]
+            },
+            {
+              "label": "char_left_leg_screen_right",
+              "center_x": 0.0403,
+              "width_x": 0.0515,
+              "depth_y": 0.0628,
+              "knee_bend_offset_mm": 9.96,
+              "knee_offset_xy_mm": [
+                -0.98,
+                -9.92
+              ]
+            }
+          ],
+          "feet_mid_x": -0.0142,
+          "head_center_x": 0.0344,
+          "head_lateral_lean_vs_feet_mm": 48.64
+        },
+        "right_leg_bent_and_leaning_pass": true
+      },
+      "gates": {
+        "topology_and_gltf_pass": true,
+        "proportions_pass": true,
+        "metrics_json_match_pass": true
+      }
+    },
+    "hushlurk_r2": {
+      "status": "PASS",
+      "check_sculpt_mjs": {
+        "exit_code": 0,
+        "stdout": [
+          "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/hushlurk_r2.glb",
+          "  1362 triangles, 2531 positions, 2531 normals, 2531 UV0",
+          "  Mesh-local XYZ [-0.431241, 0, -0.300882] to [0.431241, 1, 0.300882], size [0.862481, 1, 0.601764]",
+          "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+        ],
+        "stderr": [],
+        "pass": true
+      },
+      "independent_measurements": {
+        "raw_gltf_vertices": 2531,
+        "triangles": 1362,
+        "position_welded_vertices": 751,
+        "position_welded_triangles": 1362,
+        "position_welded_shells": 35,
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "degenerate_faces": 0,
+        "loose_verts": 0,
+        "inverted_shells": 0,
+        "bbox_min": [
+          -0.43124,
+          -0.30088,
+          0.0
+        ],
+        "bbox_max": [
+          0.43124,
+          0.30088,
+          1.0
+        ],
+        "dimensions": [
+          0.86248,
+          0.60176,
+          1.0
+        ],
+        "z_min_is_zero": true,
+        "materials": 1,
+        "material_names": [
+          "M_Hushlurk_R2"
+        ],
+        "embedded_images_count": 3,
+        "embedded_images": [
+          {
+            "index": 0,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 704431,
+            "name": "hushlurk_r2_normal"
+          },
+          {
+            "index": 1,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 275552,
+            "name": "hushlurk_r2_orm"
+          },
+          {
+            "index": 2,
+            "mimeType": "image/png",
+            "size": [
+              1024,
+              1024
+            ],
+            "bytes": 771264,
+            "name": "hushlurk_r2_albedo"
+          }
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gltf_node_extras_raw": [
+          {
+            "name": "seam_stalker",
+            "extras": {
+              "model": "seam_stalker",
+              "study": "neon-round-2"
+            }
+          }
+        ],
+        "blender_imported_extras": [
+          {
+            "model": "seam_stalker",
+            "study": "neon-round-2"
+          }
+        ],
+        "model_id_present_and_matches": true,
+        "expected_model_id": "seam_stalker"
+      },
+      "independent_uv_audit": {
+        "total_uv_triangles": 1362,
+        "valid_uv_triangles": 1362,
+        "zero_area_uv_tris": 0,
+        "oob_uvs": 0,
+        "uv_min": [
+          0.02,
+          0.02
+        ],
+        "uv_max": [
+          0.98,
+          0.976
+        ],
+        "candidate_pairs_tested": 799,
+        "exact_uv_intersections": 0,
+        "sample_intersections": []
+      },
+      "worker_metrics_discrepancies": [],
+      "save_sparky_proportion_checks": {
+        "tooth_shell_count": 17,
+        "teeth_z_strictly_monotonic": true,
+        "teeth_count_17_pass": true,
+        "tooth_centers_sample_first5": [
+          [
+            0.2566,
+            -0.1148,
+            0.9421
+          ],
+          [
+            0.2709,
+            -0.1059,
+            0.9278
+          ],
+          [
+            0.2628,
+            -0.109,
+            0.9044
+          ],
+          [
+            0.282,
+            -0.0982,
+            0.8878
+          ],
+          [
+            0.2695,
+            -0.1021,
+            0.8654
+          ]
+        ],
+        "anatomy_r2": {
+          "teeth_count": 17,
+          "mantle_z_min": 0.2948,
+          "mantle_center_z": 0.662,
+          "torso_z_min": 0.1441,
+          "torso_z_max": 0.5599,
+          "torso_center_z": 0.409,
+          "front_claw_shell_count": 8,
+          "left_paw_claws": {
+            "shell_count": 4,
+            "span_x_m": 0.221,
+            "span_y_m": 0.1957,
+            "footprint_area_xy_cm2": 432.45,
+            "diag_xy_m": 0.2952
+          },
+          "right_paw_claws": {
+            "shell_count": 4,
+            "span_x_m": 0.2156,
+            "span_y_m": 0.1533,
+            "footprint_area_xy_cm2": 330.45,
+            "diag_xy_m": 0.2645
+          }
+        },
+        "anatomy_r1": {
+          "teeth_count": 16,
+          "mantle_z_min": 0.3694,
+          "mantle_center_z": 0.6751,
+          "torso_z_min": 0.2069,
+          "torso_z_max": 0.6471,
+          "torso_center_z": 0.4875,
+          "front_claw_shell_count": 2,
+          "left_paw_claws": {
+            "shell_count": 1,
+            "span_x_m": 0.1939,
+            "span_y_m": 0.1858,
+            "footprint_area_xy_cm2": 360.33,
+            "diag_xy_m": 0.2686
+          },
+          "right_paw_claws": {
+            "shell_count": 1,
+            "span_x_m": 0.1883,
+            "span_y_m": 0.1323,
+            "footprint_area_xy_cm2": 249.07,
+            "diag_xy_m": 0.2301
+          }
+        },
+        "crouch_drop_torso_center_mm": 78.5,
+        "crouch_drop_mantle_bottom_mm": 74.6,
+        "left_paw_footprint_area_change_pct": 20.0,
+        "right_paw_footprint_area_change_pct": 32.7,
+        "deeper_crouch_and_broader_claws_pass": true,
+        "pinhole_eye_clusters": [
+          {
+            "samples": 484,
+            "center": [
+              0.24,
+              -0.1267,
+              0.826
+            ],
+            "size_xyz": [
+              0.0181,
+              0.0097,
+              0.0206
+            ]
+          },
+          {
+            "samples": 492,
+            "center": [
+              0.3442,
+              -0.0681,
+              0.8133
+            ],
+            "size_xyz": [
+              0.0183,
+              0.0097,
+              0.0208
+            ]
+          }
+        ],
+        "eye_vertical_stagger_dz_mm": 12.7,
+        "staggered_pinhole_eyes_pass": true
+      },
+      "gates": {
+        "topology_and_gltf_pass": true,
+        "proportions_pass": true,
+        "metrics_json_match_pass": true
+      }
+    }
+  },
+  "repo_and_lfs_safety": {
+    "round1_git_diff_vs_1359258": [],
+    "round1_git_status_porcelain": [],
+    "round1_unmodified_pass": true,
+    "round2_binary_count": 12,
+    "round2_lfs_attributes": {
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/mab_milktooth_r2.glb": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/mab_milktooth_r2.blend": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/preview_check.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/textures/mab_milktooth_r2_albedo.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/textures/mab_milktooth_r2_normal.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/mab-milktooth/textures/mab_milktooth_r2_orm.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/hushlurk_r2.glb": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/hushlurk_r2.blend": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/preview_check.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/textures/hushlurk_r2_albedo.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/textures/hushlurk_r2_normal.png": "lfs",
+      "art-source/shelf-atlas/display-lab/studies/neon/round-2/hushlurk/textures/hushlurk_r2_orm.png": "lfs"
+    },
+    "round2_non_lfs_files": [],
+    "round2_all_lfs_pass": true
+  },
+  "overall_technical_verdict": "PASS"
+}
