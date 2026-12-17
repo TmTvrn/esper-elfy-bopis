@@ -41,7 +41,7 @@ export function gooSteps({box,put,label}){
         put('rod',u,plinth+h/2,wellZ,d,h,d,c)
     }else{
       box(u,plinth+.006,wellZ,.387,.012,.454,pink)
-      box(u,plinth+.014,wellZ,.367,.006,.434,dark)
+      box(u,plinth+.0135,wellZ,.367,.003,.434,dark)
       // A raised trail under the lifting carton points into the wet well.
       for(let i=0;i<3;i++)for(const side of [-1,1])
         box(u-.103+.107*i,plinth+.016,wellZ+side*.027,.021,.002,.081,i===0?lime:pink,0,side*.73)
