@@ -13,8 +13,11 @@ function misses(eye,start,end,near,far,low,high){
 
 export function hiddenByBuilding(p,{min:a,max:b}){
   if(inside(p.x,p.z) && inside(a.x,a.z) && inside(b.x,b.z)){
-    for(let i=1;i<=2;i++){
-      const plane=i*STEP-.22
+    // The balcony occupies 0.0025 to 0.4775 m below each floor.
+    // Either inside face can hide a whole box near the atrium rim.
+    for(let i=1;i<=2;i++)for(let j=0;j<2;j++){
+      const plane=i*STEP-(j?.45:.03)
+      if(Math.abs(p.y-plane)<.32)continue
       if(!((p.y<plane && a.y>plane)||(p.y>plane && b.y<plane))) continue
       const r=(plane-p.y)/(a.y-p.y), s=(plane-p.y)/(b.y-p.y)
       if(misses(p.x,a.x,b.x,r,s,-10.88,10.88) || misses(p.z,a.z,b.z,r,s,5.92,26.08)) return true
@@ -45,10 +48,9 @@ export function shelfScreens(extras){
   function prepare(eye){
     active.length=0
     for(const b of boards){
-      if(eye.y<b.bottom || eye.y>b.top)continue
       const d=b.plane-(b.across?eye.x:eye.z)
       const lateral=b.center-(b.across?eye.z:eye.x)
-      if(Math.abs(d)<.32||Math.abs(d)>24||Math.abs(lateral)>24)continue
+      if(Math.abs(d)<.32)continue
       b.d=d
       b.left=lateral-b.half
       b.right=lateral+b.half
@@ -59,6 +61,9 @@ export function shelfScreens(extras){
     for(const b of active){
       // Project both the near and far faces onto the board. Since a
       // board is convex, containing all eight corners covers every ray.
+      // The board can be on a different level across the atrium. If
+      // either end of a ray misses its height on the same side, skip it.
+      if((eye.y<=b.bottom&&min.y<=b.bottom)||(eye.y>=b.top&&max.y>=b.top))continue
       const along=b.across?eye.x:eye.z
       const a=(b.across?min.x:min.z)-along,e=(b.across?max.x:max.z)-along
       if(b.d>0 ? a<=b.d : e>=b.d)continue

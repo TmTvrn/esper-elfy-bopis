@@ -133,3 +133,26 @@ test('a gondola only hides stock when the whole box projects strictly onto the s
     }
   }
 })
+
+test('across the atrium, only the part inside the far spine can disappear',()=>{
+  const screen=shelfScreens([{x:0,y:5.4,z:26,ry:0,prims:[
+    {kind:'box',x:0,y:.12,z:0,w:6.09,h:2.68,d:.08}
+  ]}])
+  const camera=point(0,1.62,0)
+  screen.prepare(camera)
+  assert.ok(screen.hides(camera,bounds(point(-1,8,36),point(1,9,38))))
+  assert.ok(!screen.hides(camera,bounds(point(-1,7,36),point(1,9,38))),'bottom exposed')
+  assert.ok(!screen.hides(camera,bounds(point(-1,8,36),point(1,11,38))),'top exposed')
+  assert.ok(!screen.hides(camera,bounds(point(-1,7,22),point(1,8,24))),'in front of spine')
+  assert.ok(!screen.hides(camera,bounds(point(-1,7,24),point(1,9,29))),'through spine')
+})
+
+test('the underside of the balcony screens a grazing ray that clears the top edge',()=>{
+  const shopper=point(14.8,1.62,16)
+  // At the underside it crosses x≈11.1, just inside the balcony.
+  // At the upper surface it would pass through the open atrium.
+  const target=point(8.6,7.12,16)
+  assert.equal(hidden(shopper,target),true)
+  assert.equal(hidden(target,shopper),true)
+  assert.equal(hidden(shopper,point(7.52,7.12,16)),false)
+})
