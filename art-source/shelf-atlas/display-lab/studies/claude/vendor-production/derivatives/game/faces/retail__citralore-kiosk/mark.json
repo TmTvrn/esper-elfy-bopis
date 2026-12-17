@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Citralore",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/mark.png",
+    "commit": null,
+    "sha256": "d1f484515e257fa3cba2a990d939016fdff96fef56bbbbd8b99fec388e575933",
+    "bytes": 174457,
+    "width": 284,
+    "height": 292,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:52:03Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 176872,
+      "sha256": "08d18483e967792835e13f55b7617f8fa03a389abffd48a56b34d44696f3732b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        14,
+        0,
+        996,
+        1024
+      ],
+      "uv": [
+        0.013672,
+        0.0,
+        0.986328,
+        1.0
+      ],
+      "aspect_h_over_w": 1.028112
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1102277,
+      "sha256": "c866ed879b1bf34b071bcae1c1df2621364091b40542411a6fc9656512868e57",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        14,
+        0,
+        996,
+        1024
+      ],
+      "uv": [
+        0.013672,
+        0.0,
+        0.986328,
+        1.0
+      ],
+      "aspect_h_over_w": 1.028112
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 76454,
+      "sha256": "6c677b357c183428d132fb081764d456ab3a49c1bc99e071624cad65420937fc",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        7,
+        0,
+        498,
+        512
+      ],
+      "uv": [
+        0.013672,
+        0.0,
+        0.986328,
+        1.0
+      ],
+      "aspect_h_over_w": 1.028112
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    284,
+    292
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

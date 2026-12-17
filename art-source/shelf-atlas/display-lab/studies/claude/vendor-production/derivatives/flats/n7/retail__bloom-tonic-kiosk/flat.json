@@ -1,0 +1,50 @@
+{
+  "job_id": "retail/bloom-tonic-kiosk",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "label",
+  "template": "label --w 201 --h 83 --dia 64",
+  "provisional_size": "Provisional size: bottle 64 mm across, label 83 mm tall (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "master_sha256": "6c9d66d1c555ba4b1773e9d4ced0aad7eb7d0a24f0d680436953e5bc09c5a5de",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/face.png",
+      "sha256": "e2cdd1644e5d7ada98e4451c9b27a2e50eaa83634e4dd8fca5c9488787b0d02c",
+      "px": [
+        266,
+        322
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/type-outlined.svg",
+  "colours": {
+    "paper": "#f4d8de",
+    "ink": "#5a2342"
+  },
+  "copy": {
+    "blurb": "Blossom soda from the tasting counter. Watch the petal curls rise, then pour slowly.",
+    "words": 14,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "front art spans 124 deg of the wrap (68.6 mm) centred on FRONT"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

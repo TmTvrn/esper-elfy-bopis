@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 251.0,
+  "H": 46.0,
+  "dia": 80.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  289.0,
+  100.06
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    31.38,
+    46.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    37.38,
+    52.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    21.38,
+    36.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    31.38,
+    0,
+    62.75,
+    46.0
+   ],
+   "bleed_rect": [
+    28.38,
+    -3.0,
+    68.75,
+    52.0
+   ],
+   "safe_rect": [
+    36.38,
+    5.0,
+    52.75,
+    36.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    94.12,
+    0,
+    62.75,
+    46.0
+   ],
+   "bleed_rect": [
+    91.12,
+    -3.0,
+    68.75,
+    52.0
+   ],
+   "safe_rect": [
+    99.12,
+    5.0,
+    52.75,
+    36.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    156.88,
+    0,
+    62.75,
+    46.0
+   ],
+   "bleed_rect": [
+    153.88,
+    -3.0,
+    68.75,
+    52.0
+   ],
+   "safe_rect": [
+    161.88,
+    5.0,
+    52.75,
+    36.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    219.62,
+    0,
+    31.38,
+    46.0
+   ],
+   "bleed_rect": [
+    216.62,
+    -3.0,
+    37.38,
+    52.0
+   ],
+   "safe_rect": [
+    224.62,
+    5.0,
+    21.38,
+    36.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    251.0,
+    0,
+    8.0,
+    46.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    31.38,
+    0,
+    0.0,
+    46.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    94.12,
+    0,
+    0.0,
+    46.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    156.88,
+    0,
+    0.0,
+    46.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    219.62,
+    0,
+    0.0,
+    46.0
+   ]
+  }
+ ],
+ "cut_length_mm": 610.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "251",
+   "--h",
+   "46",
+   "--dia",
+   "80",
+   "--title",
+   "Bluebellion flakes \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/dieline.svg"
+  ]
+ }
+}

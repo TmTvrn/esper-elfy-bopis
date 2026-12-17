@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Bluebellion flakes",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bluebellion-kiosk/mark.png",
+    "commit": null,
+    "sha256": "02d3b0f2e3d8a65b7cc4fa23c21658ae8ee9a2b61a319d7398c4c3bd89be22bf",
+    "bytes": 72061,
+    "width": 235,
+    "height": 152,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:52:28Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 212702,
+      "sha256": "aff2a80a16f82906b9e5b27db12f2e362f955f9f4ee1f5bad1e455675c57869c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        181,
+        1024,
+        662
+      ],
+      "uv": [
+        0.0,
+        0.176758,
+        1.0,
+        0.823242
+      ],
+      "aspect_h_over_w": 0.646484
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 624987,
+      "sha256": "4174cd3f2fbe4e193bf18b48c8459eed370acbc1018bc425b38a90831d121f9c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        181,
+        1024,
+        662
+      ],
+      "uv": [
+        0.0,
+        0.176758,
+        1.0,
+        0.823242
+      ],
+      "aspect_h_over_w": 0.646484
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 85612,
+      "sha256": "748b9dc234023966ba2d404356385d913953d5e2c63740163582106846ea9630",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        90,
+        512,
+        331
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.646484
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    235,
+    152
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

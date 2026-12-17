@@ -1,0 +1,39 @@
+{
+  "job_id": "retail/bloom-tonic-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bloom-tonic-kiosk/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "6c9d66d1c555ba4b1773e9d4ced0aad7eb7d0a24f0d680436953e5bc09c5a5de",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    266,
+    322
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t)",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Bloom Tonic"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "wrap label, unwrapped (lotus mark, Bloom Tonic, painted blossoms)",
+  "unwrap": {
+    "cx": 432,
+    "R": 123,
+    "b": 6,
+    "deg": 62,
+    "band": [
+      624,
+      946
+    ]
+  }
+}

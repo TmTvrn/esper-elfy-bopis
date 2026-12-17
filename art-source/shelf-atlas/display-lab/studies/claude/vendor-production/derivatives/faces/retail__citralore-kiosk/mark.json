@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/citralore-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__citralore-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "8330bf004217adc110dd116428075bc864a9b1184c881fb9878f489c123777be",
+  "master_size": [
+    1448,
+    1086
+  ],
+  "output_size": [
+    284,
+    292
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      576,
+      382
+    ],
+    [
+      860,
+      382
+    ],
+    [
+      860,
+      674
+    ],
+    [
+      576,
+      674
+    ]
+  ],
+  "method": "axis-aligned crop",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Citralore"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "turquoise spiral wheel with the amber peel ribbon"
+}
