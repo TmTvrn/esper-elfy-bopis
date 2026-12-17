@@ -79,3 +79,9 @@ Look for the stars at the points of Comethorn's hat and the light through the ke
 ![Comethorn and Windup Envoy from the front, side and back](clockwork-casts.webp)
 
 ![The five toys at full size and at the size of a shelf ticket](treasures-and-clockwork-stamps.webp)
+
+### A compass, a gate and a lantern
+
+Meridian Ask holds a gold compass at arm’s length. The stone uprights on Gatemaw form one long smile. A line of six flames runs between Papier’s fans, with the wick attached to the first flame. Shortening the display pin above Papier clears both hats by 10 mm.
+
+![Meridian Ask, Gatemaw and Papier beside the square paintings and the packed models](journey-casts.webp)

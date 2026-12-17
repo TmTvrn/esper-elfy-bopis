@@ -52,6 +52,9 @@ import { comethornCast } from './comethorn-cast.js'
 import { windupEnvoyCast } from './windup-envoy-cast.js'
 import { luckySevenfoldCast } from './lucky-sevenfold-cast.js'
 import { amberSpileCast } from './amber-spile-cast.js'
+import { meridianAskCast } from './meridian-ask-cast.js'
+import { gatemawCast } from './gatemaw-cast.js'
+import { papierCast } from './papier-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -308,6 +311,9 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='windup_envoy')return windupEnvoyCast()
   if(toy.userData.model==='lucky_sevenfold')return luckySevenfoldCast()
   if(toy.userData.model==='amber_spile')return amberSpileCast()
+  if(toy.userData.model==='meridian_ask')return meridianAskCast()
+  if(toy.userData.model==='gatemaw')return gatemawCast()
+  if(toy.userData.model==='papier')return papierCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

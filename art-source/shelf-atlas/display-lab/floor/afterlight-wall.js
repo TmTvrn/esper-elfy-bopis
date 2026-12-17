@@ -220,8 +220,9 @@ function build({put,box,ball,logo,figure,label,art}){
   }
   for(const s of [-1,1])oval(lamp+s*.596,3.35,.872,.066,1.381,.063,gold)
   glow(lamp,3.329,.386,1.21,1.462,milk)
+  oval(lamp,2.762,1.015,.47,.032,.47,honey)
   figure('papier',lamp,2.778,1.015,1.082,facing.papier)
-  band(3.919,.029,.164,.029,gold)
+  band(3.94,.029,.14,.029,gold)
   put('gem',lamp,2.505,.934,.19,.212,.157,honey)
 
   // Comethorn appears in a trail of bubbles above the sleeping moon.
