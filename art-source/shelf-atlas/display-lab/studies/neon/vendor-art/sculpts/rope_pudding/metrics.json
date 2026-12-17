@@ -1,0 +1,321 @@
+{
+  "asset": "rope_pudding",
+  "display_name": "Swellcap",
+  "gallery_source": 36,
+  "department": "Stitches",
+  "model": "rope_pudding",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "rope_pudding",
+  "expected_assemblies": 1,
+  "triangles": 1660,
+  "raw_gltf_vertices": 1841,
+  "welded_1e5_vertices": 858,
+  "welded_1e5_connected_shells": 15,
+  "materials": 1,
+  "material_names": [
+    "M_RopePudding"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_bleed_px": 6,
+  "gltf_node_extras": {
+    "model": "rope_pudding",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.404445,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.404445,
+    0.91737
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.80889,
+    0.91737
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 858,
+    "welded_shells": 15,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.812962,
+    "min_dot_corner": 0.60762,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1071124,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rope_pudding/rope_pudding.glb",
+      "  1660 triangles, 1841 positions, 1841 normals, 1841 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.404445] to [0.5, 0.91737, 0.404445], size [1, 0.91737, 0.80889]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS rope_pudding 1660 triangles 15 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "attic.glb",
+    "original_raw_triangles": 2114,
+    "new_triangles": 1660,
+    "raw_triangle_reduction_pct": 21.48,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.7962,
+      0.9304
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.80889,
+      0.91737
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "pudding_body",
+      "role": "pudding_body",
+      "verts": 394,
+      "tris": 784,
+      "vol": 0.2637039,
+      "rect": [
+        0.01,
+        0.44,
+        0.66,
+        0.99
+      ]
+    },
+    {
+      "name": "rope_belt",
+      "role": "hemp_rope",
+      "verts": 120,
+      "tris": 240,
+      "vol": 0.0029886,
+      "rect": [
+        0.01,
+        0.22,
+        0.46,
+        0.42
+      ]
+    },
+    {
+      "name": "rope_knot",
+      "role": "hemp_rope",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0002273,
+      "rect": [
+        0.01,
+        0.01,
+        0.145,
+        0.2
+      ]
+    },
+    {
+      "name": "rope_tail_l",
+      "role": "hemp_rope",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001076,
+      "rect": [
+        0.165,
+        0.01,
+        0.305,
+        0.2
+      ]
+    },
+    {
+      "name": "rope_tail_r",
+      "role": "hemp_rope",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001316,
+      "rect": [
+        0.325,
+        0.01,
+        0.46,
+        0.2
+      ]
+    },
+    {
+      "name": "shroom_stem",
+      "role": "shroom_stem",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000662,
+      "rect": [
+        0.68,
+        0.44,
+        0.99,
+        0.66
+      ]
+    },
+    {
+      "name": "shroom_cap",
+      "role": "shroom_cap",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0020672,
+      "rect": [
+        0.68,
+        0.68,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "arm_l",
+      "role": "pudding_arm",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0016329,
+      "rect": [
+        0.48,
+        0.22,
+        0.74,
+        0.42
+      ]
+    },
+    {
+      "name": "finger_l0",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.18e-05,
+      "rect": [
+        0.76,
+        0.01,
+        0.865,
+        0.13
+      ]
+    },
+    {
+      "name": "finger_l1",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.68e-05,
+      "rect": [
+        0.88,
+        0.01,
+        0.985,
+        0.13
+      ]
+    },
+    {
+      "name": "finger_l2",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.24e-05,
+      "rect": [
+        0.76,
+        0.15,
+        0.865,
+        0.27
+      ]
+    },
+    {
+      "name": "arm_r",
+      "role": "pudding_arm",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0016329,
+      "rect": [
+        0.48,
+        0.01,
+        0.74,
+        0.2
+      ]
+    },
+    {
+      "name": "finger_r0",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.18e-05,
+      "rect": [
+        0.88,
+        0.15,
+        0.985,
+        0.27
+      ]
+    },
+    {
+      "name": "finger_r1",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.68e-05,
+      "rect": [
+        0.76,
+        0.29,
+        0.865,
+        0.41
+      ]
+    },
+    {
+      "name": "finger_r2",
+      "role": "cream_finger",
+      "verts": 17,
+      "tris": 30,
+      "vol": 3.24e-05,
+      "rect": [
+        0.88,
+        0.29,
+        0.985,
+        0.41
+      ]
+    }
+  ]
+}
