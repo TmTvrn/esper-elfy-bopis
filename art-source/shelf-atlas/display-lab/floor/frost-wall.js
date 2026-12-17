@@ -66,6 +66,8 @@ function expedition({box,put,ball,art,figure,logo,label}){
     if(i%2)ball(x,y,.572,.079,white)
   }
   for(let i=0;i<13;i++)snow(.096+.228*i,1.939+.048*Math.sin(i*1.74),1.279,.378)
+  // Low disc of blue ice reaches the boots behind the bank of snow.
+  put('rod',.987,1.94475,.974,1,.0365,.64,lake)
   figure(cloud,.987,1.963,.974,1.574,.049)
   figure(skater,2.208,1.928,1.202,1.294,-.101)
   for(const [x,y] of [[.274,3.114],[1.816,3.446],[2.622,2.983],[2.698,2.484]]){

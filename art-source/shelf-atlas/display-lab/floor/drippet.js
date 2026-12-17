@@ -31,6 +31,9 @@ import { potbloomCast } from './potbloom-cast.js'
 import { seedsageCast } from './seedsage-cast.js'
 import { mendmossCast } from './mendmoss-cast.js'
 import { countessCarbuncleCast } from './countess-carbuncle-cast.js'
+import { thunderbudCast } from './thunderbud-cast.js'
+import { overchargeCast } from './overcharge-cast.js'
+import { buslingCast } from './busling-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -266,6 +269,9 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='seedsage')return seedsageCast()
   if(toy.userData.model==='mendmoss')return mendmossCast()
   if(toy.userData.model==='countess_carbuncle')return countessCarbuncleCast()
+  if(toy.userData.model==='thunderbud')return thunderbudCast()
+  if(toy.userData.model==='overcharge')return overchargeCast()
+  if(toy.userData.model==='busling')return buslingCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
