@@ -90,7 +90,7 @@ export function treasureGame(kit){
     for(let i=0;i<5;i++)box(x,1.02+.196*i,.203,.193,.185,.212,i%2?amethyst:violet)
     box(x,1.89,.223,.239,.086,.252,gold)
   }
-  figure('gatemaw',gate,1.313,.385,1.121,-.027)
+  figure('gatemaw',gate,1.3185,.433,1.09,-.027)
   for(let i=0;i<3;i++){
     const z=.635-.057*i
     box(gate,1.018+.121*i,z/2+.037,1.249-.15*i,.117,z-.074,violet)
@@ -156,13 +156,20 @@ export function treasureGame(kit){
   const chest=1.276
   box(chest,.788,.485,.43,.197,.272,'#a83837')
   box(chest,.896,.484,.45,.032,.287,gold)
-  box(chest,1.004,.41,.439,.208,.075,'#aa4933',-.298)
+  box(chest,1.004,.361,.439,.208,.075,'#aa4933',-.298)
   for(const s of [-1,1]){
     box(chest+s*.156,.789,.489,.045,.195,.28,gold)
-    box(chest+s*.156,1.007,.412,.045,.214,.091,gold,-.298)
-    put('gem',chest+s*.078,.94,.533,.133,.181,.105,s>0?teal:ruby)
+    box(chest+s*.156,1.007,.363,.045,.214,.091,gold,-.298)
+    put('gem',chest+s*.18,.982,.569,.058,.101,.054,s>0?teal:ruby)
   }
-  box(chest,.868,.643,.087,.1,.023,lemon)
+  // The pop-up piece from Roll for a Wish comes packed in a little
+  // hinged chest. Its three colored rings match the winning tile.
+  coin(chest,.925,.515,.336,.026,ink)
+  coin(chest,.947,.515,.304,.018,gold)
+  coin(chest,.965,.515,.274,.018,'#e14282')
+  figure('midas_jinn_3d',chest,.974,.53,.373,.211)
+  box(chest,.811,.633,.493,.135,.026,gold)
+  label('THE GILT WRAITH',chest,.811,.65,0,.472,.104,wine,ivory)
 }
 
 export function retroShow(kit){

@@ -8,6 +8,12 @@ import {casting,totals} from './casting.mjs'
 // Start with the one-home review, then account for changed displays,
 // compound toys and secondary appearances that do not offer separate stock.
 const choices={
+  neon_box:['bit','The handheld counter pairs the Buzzglow model with its pixel sprite. The complete kit is at Bit Parade.'],
+  stringfellow:['marionettes','Stringfellow operates the trapeze puppets in the Shadow Show window.'],
+  redline_lurker:['glitch','One end of the game shelf shows Redline Lurker from the boss battle at this same bay.'],
+  keening_slab:['glitch','The speaker tower from the boss battle marks the opposite end of the same games.'],
+  galaxy_stirrer:['starline','The Starline plush rack previews Eddy Spiral in a zipped pocket.'],
+  festival_herald:['prize-acts','The jumping sun advertises the matching act in the Prize Claw.'],
   stumbleshanks:['circus','The hat act demonstrates the Pocket Circus figure and its matching carton.'],
   stock_still:['optics','The weather apparatus previews the optical range at Prism Play.'],
   ash_cartographer_3d:['forge','The survey crew previews the Sky Forge building set.'],
@@ -69,7 +75,7 @@ const choices={
   meridian_ask:['rally','Rail Rally sells the cartographer beside the Adventure Club lantern.'],
   deepvein_kol:['minerals','The miner belongs with the specimens. Crystal couriers is the Deep Glow window.'],
   sillage:['island-compact','The diamond stopper echoes the perfume atomizers on the Dress Circle compact. The bow display shows the same scent.'],
-  plumb_deepwell:['front28','The orbiting ball explains the marble lift.'],
+  plumb_deepwell:['guild','The orbiting ball in Marble Guild explains the matching window lift.'],
   lustre_wane:['oddle','Oddle stocks the moon pair. The new crescent pennant echoes the gatekeeper’s fleece mitt.'],
   knuckle_vesper:['titans','The final champion carton holds the fighter in the Power Punch window.'],
   dame_clast:['geode','The crystal courier sits beside the Shardling prototype in Deep Glow.'],
@@ -77,7 +83,7 @@ const choices={
   silt_mender:['front27','The brick press needs its mortar worker.'],
   gloaming_daub:['island-crayons','The palette window previews the printing press.'],
   lumi_velvet:['patchwork','The drum float previews the winged Lumi Velvet mini at Soft Studio.'],
-  tundra_belle:['front46','The carousel is built around the snowflake motif.'],
+  tundra_belle:['runway','The carousel clockwork repeats the snowflakes of the last doll on the runway.'],
   dewdrop_minnow:['splash','The fish belongs to the canal race and Splashworks stock.'],
   blot:['island-crayons','The paint palette previews the same Ink Parade line.'],
   cinderling:['island-hatch','The ember in the Fire and Foam window hatches from the gold egg in Orchard Dragons.'],
@@ -92,20 +98,21 @@ const choices={
   tolling_hollow_small_3d:['organ','The small bell is a component shared by two instrument assemblies.'],
   copycat_marcel_3d:['tricks','The mirror act is built around the mimic.'],
   lady_gloss_3d:['vanity','The Heart mirror keeps Lady Gloss beside her matching reflection.'],
-  midas_jinn_3d:['front44','The wish-granting jinn explains Roll for a wish.']
+  midas_jinn_3d:['vaultgame','The prize pawn at Vault Quest grants the wish in Roll for a Wish.']
 }
 
 // These associations are deliberate. Department IDs alone conflate
 // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
 const related={
+  marionettes:['front18'],glitch:['front10'],'prize-acts':['front19'],guild:['front28'],vaultgame:['front44'],
   'island-compact':['front6'],
-  titans:['front36'],vinyl:['front38'],starline:['front24'],rally:['front37'],geode:['front2'],
+  titans:['front36'],vinyl:['front38'],starline:['front24','front43'],rally:['front37'],geode:['front2'],
   oddle:['front40'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35','front26'],
   'island-hatch':['front1'],
   motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
-  'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],
-  front8:['island-harp','charms'],bit:['front33'],circus:['tricks'],runway:['front6'],robotShop:['front5'],
+  'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31'],
+  front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
   'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15']
 }
 const special={

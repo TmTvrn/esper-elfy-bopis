@@ -33,7 +33,7 @@ const ring=display('ring'),tricks=display('tricks')
 test('the champion pair and the circus boxes contain the advertised performers',()=>{
   const rows=casting()
   const sites=id=>rows.find(r=>r.id===id).sites.map(s=>s.key)
-  assert.deepEqual(sites('midas_jinn_3d'),['front44'])
+  assert.deepEqual(sites('midas_jinn_3d').sort(),['front44','vaultgame'])
   assert.deepEqual(sites('zippermaw').sort(),['front38','vinyl'])
   assert.ok(sites('stumbleshanks').includes('circus'))
   for(const [show,performers] of [[ring,['gorm_the_guzzler','lord_gullet']],

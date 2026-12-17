@@ -77,16 +77,29 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
       box(x+.025*s,.653+h/2,z+.037,.022,h,.022,pale)
       band(x,1.695+.101*i,x-.353*s,2.048+.101*i,z,.067,.051,i===1?blue:gold)
     }
-    // Two little black paper swallows hang above the players.
-    const x=1.023*s,y=1.732+s*.069
-    box(x,(2.174+y)/2,.18,.009,2.174-y,.012,blue)
-    put('bead',x,y,.193,.174,.071,.036,ink,0,0,-s*.16)
-    ball(x-.071*s,y+.034,.194,.056,ink)
-    put('spire',x-.118*s,y+.035,.195,.032,.078,.026,ink,0,0,s*pi/2)
-    for(const k of [-1,1]){
-      put('spire',x+.019*s,y+.063,.195,.068,.162,.032,ink,0,0,k*.724*s)
-      put('spire',x+.113*s,y-.026+k*.032,.196,.042,.139,.027,ink,0,0,-s*pi/2+k*.277)
+    // Lumen, Gallery 728, rendered in cut paper. The bronze loop is
+    // open to the blue sky. Pinhole stars light the pointed veil.
+    const x=1.019*s,y=1.689+s*.071,z=.193
+    const tip=x+.071*s
+    box(tip,(2.174+y+.145)/2,.18,.009,2.174-y-.145,.012,blue)
+    for(let k=0;k<9;k++){
+      const a=k*2*pi/9,b=(k+1)*2*pi/9
+      band(tip+.031*Math.cos(a),y+.131+.038*Math.sin(a),
+        tip+.031*Math.cos(b),y+.131+.038*Math.sin(b),.193,.013,.021,bronze)
     }
+    // Sloped hood and flared skirt with a bright folded edge.
+    put('spire',x+.019*s,y+.055,z,.135,.164,.05,ink,0,0,-s*.568)
+    put('bead',x,y+.003,z,.151,.129,.055,ink)
+    put('spire',x,y-.111,z,.206,.189,.063,ink)
+    put('bead',x,y-.199,z,.209,.051,.066,ink)
+    band(x-.087,y-.194,x,y-.212,z+.029,.013,.012,pale)
+    band(x+.087,y-.194,x,y-.212,z+.029,.013,.012,gold)
+    for(const [u,v,d] of [[-.029,.017,.016],[.021,.064,.011],[.018,.009,.022],[-.02,-.094,.016],[.046,-.172,.013]]){
+      put('gem',x+s*u,y+v,.221,d,1.56*d,.011,milk)
+    }
+    band(x-.019*s,y-.065,x-.096*s,y-.105,z,.016,.021,ink)
+    band(x-.096*s,y-.105,x-.131*s,y-.054,z,.017,.021,ink)
+    sparkle(x-.137*s,y-.015,z,.06)
   }
   // Inlaid boards and the stepped stand beneath the puppeteer's toes.
   for(let i=-6;i<=6;i++)box(.209*i,.67,.342,.204,.024,.545,i%2?gold:bronze)

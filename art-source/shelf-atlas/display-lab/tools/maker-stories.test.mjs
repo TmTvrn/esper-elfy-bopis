@@ -68,11 +68,11 @@ test('the working sets fit within their shelf footprints, including both wings',
   }
 })
 
-test('the Buzzglow sprite repeats the two coils and waveform without another pickable copy',()=>{
+test('the waveform sprite and the model display two views of the same Buzzglow',()=>{
   const pixels=geometry(bay(11),buildWindow).filter(p=>p.type==='box')
   assert.ok(pixels.filter(p=>p.color==='#88f7fd').length>=16)
   assert.ok(pixels.filter(p=>p.color==='#ff3ca1').length>=10)
-  assert.deepEqual(at('front11').filter(a=>a.model).map(a=>a.model),['pipkin_wisp'])
+  assert.deepEqual(at('front11').filter(a=>a.model).map(a=>a.model),['neon_box'])
 })
 
 test('the paper pinwheel sweeps clear of the tram, rooftops and front lip',()=>{

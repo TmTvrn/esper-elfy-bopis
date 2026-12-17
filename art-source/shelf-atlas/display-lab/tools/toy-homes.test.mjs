@@ -53,6 +53,21 @@ test('a shared department cannot hide a second game, and a missing code does not
   assert.equal(byId.get('mab_milktooth').secondary.length,0)
 })
 
+test('every figure for sale stays in one product line and previews match their displays',()=>{
+  assert.deepEqual(ledger.filter(r=>r.review==='cross-line review').map(r=>r.id),[])
+  for(const [id,home,front] of [
+    ['redline_lurker','glitch','front10'],['keening_slab','glitch','front10'],
+    ['neon_box','bit','front11'],['stringfellow','marionettes','front18'],
+    ['festival_herald','prize-acts','front19'],['orbitot','moonport','front43'],
+    ['galaxy_stirrer','starline','front43'],['cinderling','island-hatch','front1'],
+    ['sillage','island-compact','front6'],['plumb_deepwell','guild','front28'],
+    ['midas_jinn_3d','vaultgame','front44'],['tundra_belle','runway','front46']
+  ]){
+    assert.equal(byId.get(id).home.key,home,id)
+    assert.equal(use(id,front).role,'preview',id)
+  }
+})
+
 test('the podium, pawn, fitted parts and crane load stay separate from retail stock',()=>{
   for(const id of ['voltkin','pipkin_wisp','scoreblaze'])assert.equal(use(id,'kiosk').role,'winner')
   for(const id of ['globbo_prime','springjeer'])assert.equal(use(id,'games').role,'pawn')

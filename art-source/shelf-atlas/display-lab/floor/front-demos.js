@@ -210,7 +210,7 @@ export function pocketToys(kit){
   box(x,2.198,-.264,.76,.059,.517,blue)
   box(x,2.188,.002,.753,.022,.019,cherry)
   for(let i=0;i<7;i++)ball(x+(i-3)*.109,2.21,.014,.032,i%2?paper:gold)
-  figure('dispensary_kiosk',x,2.228,-.224,.454,.603)
+  figure('festival_herald',x,2.228,-.224,.454,.603)
   crane(kit)
   tickets(kit)
 }

@@ -128,8 +128,10 @@ export function videoGames(kit){
         box(j*r*cos(a),2.102+r*sin(a),-.026,2*r,.021,.315,i===0?leather:i===1?pages:cream,0,0,j*a)
       }
     }
-    put('rod',0,2.122,.102,.161,.039,.164,gold)
-    figure(mage?'sporelight_drifter':'keybrat',0,2.142,.122,mage?.546:.516)
+    // The raised seal keeps both bosses above the turned pages.
+    put('rod',0,2.166,.129,.238,.128,.196,gold)
+    put('rod',0,2.237,.129,.276,.03,.223,leather)
+    figure(mage?'keening_slab':'redline_lurker',0,2.253,.129,mage?.465:.419)
   }
 }
 
@@ -199,7 +201,7 @@ export function handhelds(kit){
     }else{
       put('rod',0,1.892,.299,.43,.038,.263,face)
       put('rod',0,1.915,.299,.386,.014,.257,light)
-      figure('pipkin_wisp',0,1.922,.297,.338)
+      figure('neon_box',0,1.923,.297,.338)
     }
     for(const j of [-1,0,1]){
       const u=j*.175,y=1.742+j*j*.031,d=j?.109:.144

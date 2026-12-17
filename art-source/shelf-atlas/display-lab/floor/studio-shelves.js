@@ -172,6 +172,7 @@ const models=[
   ['perfumoan',purple,milk,.524,.132],
   ['jelly_diva',wine,blush,.542,.05],
   ['viper_diva',jade,mint,.544,-.19],
+  ['tundra_belle',wine,'#8becfc',.542,.211],
   ['prisma_donna',purple,blush,.536,-.124],
   ['ring_matron',jade,mint,.541,-.222],
   ['dame_thornveil',plum,lilac,.54,-.11]
@@ -193,24 +194,24 @@ export function dressCircle(kit){
   // Each window box has a scalloped top, a pair of pearl clasps and
   // a colored medallion that matches the jewel in the front lip.
   for(const [i,[id,paper,tint,size,yaw]] of models.entries()){
-    const x=(i-2.5)*.944,z=.594-.033*(i%2)
-    box(x,.512,z-.493,.928,.782,.055,paper)
+    const x=(i-3)*.807,z=.594-.033*(i%2)
+    box(x,.512,z-.493,.791,.782,.055,paper)
     disk(x,.553,z-.456,.679,i===3?velvet:tint)
     for(const k of [-1,1]){
-      const edge=x+.436*k
+      const edge=x+.367*k
       box(edge,.488,z-.369,.041,.73,.266,paper)
       box(edge,.479,z-.236,.021,.671,.022,gold)
       ball(edge,.722,z-.219,.048,milk)
-      bean(x+k*.382,.822,z-.217,.134,.105,.416,paper,.308*k)
-      jewel(x+.398*k,.174,z+.009,.062,tint)
-      sparkle(x+k*.344,.597,z-.428,.107)
+      bean(x+k*.313,.822,z-.217,.134,.105,.416,paper,.308*k)
+      jewel(x+.347*k,.174,z+.009,.062,tint)
+      sparkle(x+k*.302,.597,z-.428,.093)
       for(const h of [.361,.407,.453])ball(edge,h,z-.219,.027,tint)
     }
-    box(x,.169,z-.235,.928,.101,.465,paper)
-    box(x,.853,z-.229,.88,.109,.454,paper)
-    oval(x,.229,z-.209,.746,.027,.436,gold)
+    box(x,.169,z-.235,.791,.101,.465,paper)
+    box(x,.853,z-.229,.747,.109,.454,paper)
+    oval(x,.2305,z-.209,.669,.027,.436,gold)
     logo('dress-circle',x,.845,z+.009,.583,.151)
-    label(nameplate(id),x,.17,z+.025,0,.695,.098,paper,milk)
+    label(nameplate(id),x,.17,z+.025,0,.606,.098,paper,milk)
     figure(id,x,.244,z-.218,size,yaw)
   }
 
@@ -254,7 +255,7 @@ export function dressCircle(kit){
   }
 
   // The high sweep of the curtain frames a mirrored jade fan. The
-  // two leading pairs stand in the same order as their window boxes.
+  // five leading dolls stand in the same order as their window boxes.
   box(0,1.86,.047,3.989,1.685,.026,plum)
   for(let i=-6;i<=6;i++){
     const a=i*.183
@@ -303,10 +304,18 @@ export function dressCircle(kit){
     }
     figure(id,x,y+.005,z,d,yaw)
   }
-  riser(1,-1.416,1.169,.88,1.041,.378)
-  riser(2,-.472,1.259,.876,.816,.407)
-  riser(3,.472,1.259,.876,.771,.391)
-  riser(4,1.416,1.169,.884,.986,.366)
+  riser(1,-1.614,1.169,.722,.841,.378)
+  riser(2,-.807,1.259,.723,.793,.407)
+  riser(3,0,1.317,.733,.707,.409)
+  riser(4,.807,1.259,.723,.761,.391)
+  riser(5,1.614,1.169,.722,.823,.407)
+  // A trail of ice crystals repeats the peppermint carousel's wand and
+  // the three cut facets in Tundra Belle's original gallery portrait.
+  for(let i=0;i<3;i++){
+    const x=.235+i*.048,y=1.74+i*.095
+    put('gem',x,y,.307,.05+.017*i,.062+.021*i,.036,'#8becfc',0,0,-.42)
+    ball(x-.012,y+.009,.326,.019,sugar)
+  }
   for(const k of [-1,1])for(let i=0;i<5;i++)
     ball(k*(1.118+.153*i),1.08,.616,.045,sugar)
   label('JEWEL  RUNWAY',0,.974,.653,0,1.744,.095,velvet,milk)

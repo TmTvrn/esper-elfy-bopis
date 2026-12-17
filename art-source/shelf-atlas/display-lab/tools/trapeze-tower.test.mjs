@@ -25,7 +25,7 @@ test('the two lights and floating chair each keep one home and each scene keeps 
   const sites=id=>rows.find(r=>r.id===id).sites
   for(const [toy,home] of [['moon_harlequin','afterlight'],['nightgrin','afterlight'],['loungelev','front7']])
     assert.deepEqual(sites(toy).map(s=>s.key),[home],toy)
-  assert.deepEqual(act.figures,['clown_stack'])
+  assert.deepEqual(act.figures,['stringfellow'])
   assert.deepEqual(city.figures,['smoulderjaw','zippermaw'])
   assert.deepEqual(room.figures,['coma'])
   for(const [show,key] of [[act,'front18'],[city,'front38'],[room,'dreams']])

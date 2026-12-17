@@ -58,7 +58,7 @@ export function flightWindow(kit){
 }
 
 export function brickWindow(kit){
-  const {box,put,logo,figure}=kit
+  const {box,put,logo,figure,label}=kit
   joinery(kit,jade,gold)
   function brick(x,y,n,c){
     const w=.152*n-.009
@@ -66,11 +66,20 @@ export function brickWindow(kit){
     box(x,y+.112,.517,w-.028,.015,.012,paper)
     for(let j=0;j<n;j++)put('rod',x+.152*(j-(n-1)/2),y+.139,.381,.091,.03,.091,c)
   }
-  for(let j=0;j<3;j++)brick(.503,.084+.134*j,3,[blue,gold,red][j])
-  brick(.579,.485,2,blue)
+  // The casing is a three-stud block. A smaller, boxed Silt Mender
+  // sits in the open front while the press delivers the next course.
+  const x=.488
+  box(x,.331,.112,.449,.487,.047,blue)
+  put('rod',x,.351,.149,.375,.024,.375,sky,PI/2)
+  for(const s of [-1,1])box(x+s*.211,.333,.322,.026,.467,.454,blue)
+  box(x,.144,.334,.449,.124,.477,navy)
+  label('SILT MENDER',x,.144,.58,0,.414,.096,navy,paper)
+  box(x,.211,.338,.444,.01,.483,gold)
+  figure('silt_mender',x,.216,.347,.362,-.061)
+  brick(x,.511,3,blue)
   brick(-.184,.084,6,red)
   brick(-.183,.218,6,gold)
-  figure('silt_mender',-.172,.375,.346,.845,.045)
+  figure('silt_mender',-.204,.375,.346,.824,.045)
   // Safety-yellow press at the right freezes with a brick on the plunger.
   box(.463,1.135,.143,.135,.432,.139,gold)
   box(.463,.793,.143,.064,.29,.062,paper)

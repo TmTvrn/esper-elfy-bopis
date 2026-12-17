@@ -42,7 +42,7 @@ test('the compass, mineral crew and marble lift keep their inspectable copies',(
   const rows=casting()
   for(const [id,home] of [
     ['meridian_ask',{rally:1,front37:1}],['deepvein_kol',{minerals:1,front2:1}],
-    ['plumb_deepwell',{front28:1}],['lantern_jackal',{rally:2}],
+    ['plumb_deepwell',{front28:1,guild:1}],['lantern_jackal',{rally:2}],
     ['ouroboros_engine_3d',{rally:2}],['lode_bristle',{relay:2}]
   ]){
     const {sites}=rows.find(r=>r.id===id)

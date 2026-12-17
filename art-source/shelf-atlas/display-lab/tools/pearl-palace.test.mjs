@@ -27,7 +27,7 @@ const leftToRight=(a,b)=>a.x-b.x
 
 test('the pearl trio and Nacrelle have counter stock, while the departing guests keep their homes',()=>{
   const sites=new Map(casting().map(r=>[r.id,r.sites]))
-  for(const [id,stops] of [['selene',['afterlight']],['dame_clast',['front2','geode']],['lumi_velvet',['front41','patchwork']],['tundra_belle',['front46']]])
+  for(const [id,stops] of [['selene',['afterlight']],['dame_clast',['front2','geode']],['lumi_velvet',['front41','patchwork']],['tundra_belle',['front46','runway']]])
     assert.deepEqual(sites.get(id).map(s=>s.key).sort(),stops,id)
   for(const model of ['nacre','blush','nova_twinkle']){
     const pair=palace.toys.filter(p=>p.model===model)
@@ -40,10 +40,10 @@ test('the pearl trio and Nacrelle have counter stock, while the departing guests
   assert.ok(sites.get('nacrelle').some(s=>s.key==='front8'&&+s.department===charmsWall.dept))
 })
 
-test('six Dress Circle models stand above their own named boxes',()=>{
+test('seven Dress Circle models stand above their own named boxes',()=>{
   const boxes=runway.toys.filter(p=>p.y<1).sort(leftToRight)
   const samples=runway.toys.filter(p=>p.y>1).sort(leftToRight)
-  assert.equal(new Set(boxes.map(p=>p.model)).size,6)
+  assert.equal(new Set(boxes.map(p=>p.model)).size,7)
   assert.deepEqual(boxes.map(p=>p.model),samples.map(p=>p.model))
   for(const [i,p] of boxes.entries()){
     assert.ok(!palace.toys.some(q=>q.model===p.model))

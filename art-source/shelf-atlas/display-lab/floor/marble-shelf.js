@@ -90,7 +90,8 @@ export function marbleGuild(kit){
   deck(-2.186,1.18,1.387,red)
   figure('phial',-1.98,1.18,.378,1.019,.355)
 
-  // The collector counts the finished marbles over two take-home figures.
+  // Three window boxes sit under the collector. An orbiting glass drop
+  // matches the marble that Plumb raises in the department 28 lift.
   disk(2.161,2.14,.031,1.081,sea)
   disk(2.161,2.14,.04,1.009,jade)
   for(const [x,y,d] of [[1.589,2.49,.059],[1.489,2.32,.032],[2.733,2.53,.056],[2.626,1.964,.068],[1.562,1.886,.047]]){
@@ -98,17 +99,24 @@ export function marbleGuild(kit){
   }
   deck(2.155,1.665,1.472,gold)
   figure('tithe_magnate',2.174,1.665,.359,.997,-.15)
-  for(const [x,id,name,c,foil] of [
-    [1.792,'brother_null','BROTHER NULL',jade,aqua],
-    [2.53,'roe','ROE',plum,red]
+  for(const [x,id,name,c,foil,yaw] of [
+    [1.669,'brother_null','BROTHER NULL',jade,aqua,.15],
+    [2.154,'plumb_deepwell','PLUMB DEEPWELL',ink,violet,.087],
+    [2.639,'roe','ROE',plum,red,0]
   ]){
-    box(x,1.155,.089,.705,.803,.067,c)
-    disk(x,1.19,.13,.608,foil)
-    for(const k of [-1,1])box(x+k*.34,1.155,.349,.019,.803,.54,c)
-    box(x,.804,.356,.706,.11,.532,c)
-    box(x,.864,.356,.703,.012,.538,foil)
-    label(name,x,.804,.636,0,.617,.088,c,cream)
-    figure(id,x,.87,.395,.659,id==='roe'?0:.15)
+    box(x,1.155,.089,.471,.803,.067,c)
+    disk(x,1.109,.131,.434,foil)
+    for(const k of [-1,1])box(x+k*.227,1.155,.349,.017,.803,.54,c)
+    box(x,.804,.356,.471,.11,.532,c)
+    box(x,.864,.356,.471,.012,.538,foil)
+    label(name,x,.804,.636,0,.449,.085,c,cream)
+    figure(id,x,.87,.395,.414,yaw)
+    box(x,1.331,.356,.465,.036,.538,c)
+    box(x,1.334,.625,.47,.017,.012,foil)
+    // Each spare shooter sits in a brass cup above its player.
+    post(x,1.37,.379,.183,.042,gold)
+    marble(x,1.474,.379,.176,id==='roe'?1:id==='brother_null'?0:3)
+    for(const k of [-1,1])gem(x+k*.149,1.462,.538,.043,.104,cream)
   }
 
   // Ink screen behind the kinetic toy. The eclipses and swashes read

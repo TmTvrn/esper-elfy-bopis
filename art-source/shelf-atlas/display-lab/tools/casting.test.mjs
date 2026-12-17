@@ -66,15 +66,15 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
 
 for(const [id,homes,front,neighbor] of [
   ['scrivenfang',{fold:1,front14:1},'island-crayons','blot'],
-  ['silt_mender',{front27:1},'island-fort','kintsuga'],
+  ['silt_mender',{front27:2},'island-fort','kintsuga'],
   ['knuckle_vesper',{titans:1,front36:1},'island-gamepad','cram_yearn'],
   ['vertex_bruiser',{'island-gamepad':2},'replay','grin_sack'],
   ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','scrivenfang'],
-  ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
+  ['tidebauble',{tide:6,front31:1},'front11','neon_box'],
   ['slate_porter',{quarry:1},'lift','dream_physician'],
   ['quakewright_3d',{quarry:1,front22:1},'lift','hazard_ogre'],
   ['globbo_prime',{titans:10,games:1},'caps','dispensary_kiosk'],
-  ['snickerling',{circus:5,tricks:2,front43:1},'caps','dispensary_kiosk']
+  ['snickerling',{circus:5,tricks:2},'caps','dispensary_kiosk']
 ]){
   test(`${id} keeps its home displays and ${neighbor} stays at ${front}`,()=>{
     const sites=model=>rows.find(r=>r.id===model).sites

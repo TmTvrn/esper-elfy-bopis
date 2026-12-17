@@ -20,7 +20,7 @@ test('the bedtime toys stay with their ranges and the bubble harp still has a pl
   assert.deepEqual(sites('dozer').sort(),['front42','patchwork'])
   assert.deepEqual(sites('nebulurk'),['front24','starline'])
   assert.deepEqual(sites('drip_harpist'),['splash'])
-  assert.deepEqual(sites('orbitot'),['moonport','plush'])
+  assert.deepEqual(sites('orbitot'),['front43','moonport','plush'])
   assert.ok(sites('tidebauble').includes('front31'))
   assert.deepEqual(sites('nod_corker'),['front40','oddle'])
   const stock=extras.find(e=>e.title==='Oddle')

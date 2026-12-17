@@ -140,7 +140,7 @@ export function plushTheater(kit){
       ball(s*.234,1.54,.044,.023,butter)
     }
     if(night)moonAct(kit)
-    else figure('clown_stack',0,1.6735,.008,.482,-.231)
+    else figure('stringfellow',0,1.674,.019,.412,-.067)
 
     // A rosette above each rope pair, with a star and a sun where the
     // bows are tied. Warm bulbs stop short of the original centre title.

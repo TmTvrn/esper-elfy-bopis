@@ -32,7 +32,7 @@ test('the updated toy windows keep a local sample and the featured toys keep the
 test('the nursery rocker echoes the three mint rings of Loungelev and the crystal mobile',()=>{
   const details=[],accents=[]
   const bay=bays.find(b=>+b.id===7)
-  buildWindow({details,accents,fixture:()=>({fixture:{}})},bay)
+  buildWindow({details,accents,fixture:()=>({fixture:{},label(){}})},bay)
   const rings=[],leaves=[]
   for(const build of details)build({put(type,x,y,z,w,h,d,tint){
     const side=(x-bay.x)*Math.cos(bay.ry)-(z-bay.z)*Math.sin(bay.ry)
@@ -43,7 +43,7 @@ test('the nursery rocker echoes the three mint rings of Loungelev and the crysta
   assert.equal(rings.length,3)
   assert.ok(rings[0]<rings[1]&&rings[1]<rings[2])
   assert.equal(new Set(leaves).size,5)
-  assert.deepEqual(accents.filter(a=>a.model).map(a=>a.model),['loungelev'])
+  assert.deepEqual(accents.filter(a=>a.model).map(a=>a.model),['loungelev','loungelev'])
 })
 
 test('each new window prop fills its mount without overhanging or hitting stock',()=>{
@@ -52,7 +52,7 @@ test('each new window prop fills its mount without overhanging or hitting stock'
     const details=[]
     const colors=new Set()
     const target=new Vector3((bay.opening?.x??0)+u,(bay.opening?.y??0)+y,bay.opening?v-.19:v)
-    buildWindow({details,accents:[],fixture:()=>({fixture:{}})},bay)
+    buildWindow({details,accents:[],fixture:()=>({fixture:{},label(){}})},bay)
     const obstacles=world.solids.filter(s=>s.area===bay.title && s.minY===bay.y)
     const c=Math.cos(bay.ry),s=Math.sin(bay.ry)
     const covered=(u,v)=>{

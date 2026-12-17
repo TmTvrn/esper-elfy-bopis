@@ -85,14 +85,14 @@ export function friendsWindow(kit){
 }
 
 // 043 • Peekaboo pockets. Each colourway has its own zipper with a
-// dangling brass pull. Leave the ears and wisp clear of the cuffs.
+// dangling brass pull. Keep the dome and galaxy clear of the cuffs.
 export function palsWindow(kit){
   const {box,put,figure,ball}=kit
   const berry='#d62f76',melon='#ff8443',denim='#313061'
   const {cap,face,join}=windowKit(kit,'pals',1.403,.444,denim,'#a31d58',mint)
   for(const s of [-1,1]){
     const x=.413*s,y=s<0?.419:.485,c=s<0?melon:berry,trim=s<0?'#ffcd71':'#ff83b1'
-    face(x,y+.331,.089,.761,.049,s<0?'#743867':'#055378')
+    face(x,y+.324,.079,.722,.034,s<0?'#743867':'#055378')
     cap(x,y-.138,.316,.771,.389,.495,c)
     box(x,(y+.02)/2,.312,.706,y-.144,.388,c)
     box(x,y-.22,.534,.566,.154,.053,c)
@@ -113,7 +113,11 @@ export function palsWindow(kit){
       put('gem',u*s,v,.135,.074,.12,.069,sun)
     }
     ball(.788*s,.708,.122,.061,ivory)
-    figure(s<0?'pipkin_wisp':'snickerling',x,y-.076,.315,s<0?.808:.736,s<0?.211:-.235)
+    // Rest the two Moon Buddies on the top seam. The cuff comes up
+    // in front of the bases, with space behind for Orbitot’s dome.
+    put('rod',x,y+.047,.326,.547,.04,.364,trim)
+    box(x,y+.027,.527,.708,.099,.045,c)
+    figure(s<0?'orbitot':'galaxy_stirrer',x,y+.068,.334,s<0?.633:.582,s<0?.211:-.235)
   }
 }
 
