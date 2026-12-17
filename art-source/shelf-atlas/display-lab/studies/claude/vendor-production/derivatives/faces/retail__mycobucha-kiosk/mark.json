@@ -1,0 +1,34 @@
+{
+ "job_id": "retail/mycobucha-kiosk",
+ "title": "Cap Fizz",
+ "brand": "Cap Fizz",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "22451f648754d0c2ffd7e07e3bccfa74db0b524290d23ec84a0cdf4c3f34aef8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/mark.png",
+ "output_size": [
+  274,
+  373
+ ],
+ "output_sha256": "6b674d90acd8ff70e352a15ef6824ba31f14763b5200cbba2c6042a9c9800add",
+ "kind": "mark",
+ "face": "stippled woodcut floating cap, bubbles and the stacked Cap Fizz wordmark (umber ink only)",
+ "method": "ink alpha relative to a 41 px dilated background on the unwrapped label, ramp 70..170, recoloured umber #3e2416"
+}

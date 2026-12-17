@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="415.0mm" height="138.94mm" viewBox="-15.0 -15.0 415.0 138.94">
+<title>Fireroot pickles · flat · provisional size · game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.0" y="-15.0" width="415.0" height="138.94" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <rect x="-3.00" y="-3.00" width="53.12" height="83.00" fill="#c9a67c"/>
+  <rect x="44.12" y="-3.00" width="100.25" height="83.00" fill="#c9a67c"/>
+  <rect x="138.38" y="-3.00" width="100.25" height="83.00" fill="#c9a67c"/>
+  <rect x="232.62" y="-3.00" width="100.25" height="83.00" fill="#c9a67c"/>
+  <rect x="326.88" y="-3.00" width="53.12" height="83.00" fill="#c9a67c"/>
+  <image id="face" x="128.48" y="0.00" width="120.04" height="77.00" preserveAspectRatio="none" href="../../../faces/retail__fireroot-kiosk/face.png"/>
+  <image id="type" x="50.12" y="25.98" width="76.36" height="25.04" href="../../../faces/retail__fireroot-kiosk/type-outlined.svg"/>
+  <text id="copy" x="288.70" y="13.00" font-family="Inter, sans-serif" font-size="5.00" fill="#1d1d1d" text-anchor="middle"><tspan x="288.70" dy="0.00">Crunchy pickled ribbons</tspan><tspan x="288.70" dy="6.25">from the savory counter.</tspan><tspan x="288.70" dy="6.25">Count the little red buds</tspan><tspan x="288.70" dy="6.25">for the heat.</tspan></text>
+  <text id="size" x="288.70" y="68.00" font-family="Inter, sans-serif" font-size="3.00" fill="#1d1d1d" text-anchor="middle">Provisional size: tub 120 mm across, sleeve 77 mm tall (game mm)</text>
+</g>
+<g id="dieline-layers">
+
+
+
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="388.00,80.00 -3.00,80.00 -3.00,-3.00 388.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="37.12" height="67.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="52.12" y="5.00" width="84.25" height="67.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="146.38" y="5.00" width="84.25" height="67.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="240.62" y="5.00" width="84.25" height="67.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="334.88" y="5.00" width="37.12" height="67.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="377.00,0.00 385.00,0.00 385.00,77.00 377.00,77.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M385.00,77.00 L0.00,77.00 L0.00,0.00 L385.00,0.00 L385.00,77.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="47.12,0.00 47.12,77.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="141.38,0.00 141.38,77.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="235.62,0.00 235.62,77.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="329.88,0.00 329.88,77.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="105.74" style="font-family:sans-serif;font-size:5.68px;fill:#333">Fireroot pickles · provisional</text>
+  <text x="-11.00" y="112.84" style="font-family:sans-serif;font-size:5.68px;fill:#333">circumference=377.0 H=77.0 dia=120.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="119.94" style="font-family:sans-serif;font-size:5.68px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</g>
+</svg>

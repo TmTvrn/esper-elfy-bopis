@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "Fireroot pickles",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/face.png",
+    "commit": null,
+    "sha256": "6b749883716d001dd22920c1a9e7f6f160e8f99aab2f6691439a619ef295ce66",
+    "bytes": 290314,
+    "width": 502,
+    "height": 322,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:41Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 105988,
+      "sha256": "e529541ab9fd852136ae4292221cdd4e2ebee43bca1d6ee0cb88e4bdb3eaee7f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        183,
+        1024,
+        657
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.821289
+      ],
+      "aspect_h_over_w": 0.641602
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 807056,
+      "sha256": "ce1bf7e2969c7c2b2114e22a24bbf47415aa8fd54568727d17a0ba4ffd233a9b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        183,
+        1024,
+        657
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.821289
+      ],
+      "aspect_h_over_w": 0.641602
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 48824,
+      "sha256": "136326969306794d62e29eb5776ea0f6fd0e94395dc2815f8c708e02f080e5e7",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        92,
+        512,
+        328
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.820312
+      ],
+      "aspect_h_over_w": 0.640625
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

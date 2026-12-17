@@ -1,0 +1,108 @@
+{
+  "name": "face-3",
+  "title": "Puffs by shape",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__void-snacks-puff-pouches/face-3.png",
+    "commit": null,
+    "sha256": "bbf79b22022becf4005f0251cb06ae3271e30b9875ca6ef3448034eb29598ea1",
+    "bytes": 614313,
+    "width": 529,
+    "height": 699,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:58Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-3.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 166570,
+      "sha256": "bae875849ec344ecf8e1bc1ca2575f13cc1ebda229d4131fa078d80c711c61ee",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        124,
+        0,
+        775,
+        1024
+      ],
+      "uv": [
+        0.121094,
+        0.0,
+        0.87793,
+        1.0
+      ],
+      "aspect_h_over_w": 1.32129
+    },
+    {
+      "file": "face-3.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 956441,
+      "sha256": "adc156e237244388cb5665f389e31f932002da11b6c72fabd37d8171ffa1b2bc",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        124,
+        0,
+        775,
+        1024
+      ],
+      "uv": [
+        0.121094,
+        0.0,
+        0.87793,
+        1.0
+      ],
+      "aspect_h_over_w": 1.32129
+    },
+    {
+      "file": "face-3-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 70658,
+      "sha256": "8930d79e08228ddd4cfc862a1feb84078b5d2b73381be044afa4cc741e627202",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        62,
+        0,
+        387,
+        512
+      ],
+      "uv": [
+        0.121094,
+        0.0,
+        0.876953,
+        1.0
+      ],
+      "aspect_h_over_w": 1.322997
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

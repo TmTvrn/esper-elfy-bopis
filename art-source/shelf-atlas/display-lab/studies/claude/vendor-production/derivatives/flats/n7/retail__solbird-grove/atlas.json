@@ -1,0 +1,108 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/dieline.json",
+      "commit": null,
+      "sha256": "aed3b3c7ac0a5a1e3da4005516995294eb96a112e48033c7f7f8d8b9e440acae"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/flat.svg",
+      "commit": null,
+      "sha256": "c59f229b516f9e62cee394641bd62e19f855726f0d5376373a63c026675ad8e0",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "1295b1e16ff344c679307a653d7d5b78d1c6d7b2f45762179d01f5cebc7931dc",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 33.6167,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 33.617 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "front": {
+      "rect_px": [
+        8,
+        8,
+        2017,
+        1008
+      ],
+      "size_mm": [
+        60.0,
+        30.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.98877,
+        0.496094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.503906,
+        0.98877,
+        0.996094
+      ],
+      "box_group": 4,
+      "has_alpha_hole": false
+    },
+    "back": {
+      "rect_px": [
+        8,
+        1032,
+        2017,
+        1008
+      ],
+      "size_mm": [
+        60.0,
+        30.0
+      ],
+      "uv": [
+        0.003906,
+        0.503906,
+        0.98877,
+        0.996094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.003906,
+        0.98877,
+        0.496094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "tag",
+    "params": {
+      "W": 60.0,
+      "H": 30.0,
+      "gap": 8.0
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/flat.svg",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.png",
+      "--max",
+      "2048",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T22:55:58Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
+  }
+}

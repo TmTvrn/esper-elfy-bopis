@@ -1,0 +1,85 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/type.svg",
+  "output_size": [
+    670.9,
+    183.36
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 500,
+      "italic": false,
+      "file": "InterDisplay-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "HOUSE SPICE",
+    "SEASONING TIN"
+  ],
+  "spec": {
+    "name": "house-seasoning",
+    "lines": [
+      {
+        "text": "House Spice",
+        "size": 100,
+        "weight": 700,
+        "tracking": 0.02,
+        "case": "upper",
+        "fill": "#f1e2c4",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Seasoning tin",
+        "font": "Inter Display",
+        "weight": 500,
+        "size": 34,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#e0b25a"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Working name only (House seasoning tin). The master prints a brand name that may collide with a real food brand; it is not re-set here. Awaiting a vendor name from Astra.",
+      "job": "studies/red-mill-counter-tin",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "food"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#2a2a1f",
+      "stroke": "#a5331f",
+      "stroke_width": 3,
+      "rx": 6
+    }
+  },
+  "spec_sha256": "632d66341715311c1fe77654bde7e13aa20d00d285d539e5b21c30a44f1e84c6",
+  "sources": [],
+  "proposed_use": null,
+  "board": "food",
+  "prompt": null,
+  "notes": "Working name only (House seasoning tin). The master prints a brand name that may collide with a real food brand; it is not re-set here. Awaiting a vendor name from Astra.",
+  "job_id": "studies/red-mill-counter-tin",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a"
+}

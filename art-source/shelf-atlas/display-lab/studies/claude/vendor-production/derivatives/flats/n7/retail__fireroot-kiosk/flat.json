@@ -1,0 +1,50 @@
+{
+  "job_id": "retail/fireroot-kiosk",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "label",
+  "template": "label --w 377 --h 77 --dia 120",
+  "provisional_size": "Provisional size: tub 120 mm across, sleeve 77 mm tall (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+  "master_sha256": "4a4d9887ad939763d88aee745f63ad4def0d430576288f9824f945852d925e55",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/face.png",
+      "sha256": "6b749883716d001dd22920c1a9e7f6f160e8f99aab2f6691439a619ef295ce66",
+      "px": [
+        502,
+        322
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/type-outlined.svg",
+  "colours": {
+    "paper": "#c9a67c",
+    "ink": "#1d1d1d"
+  },
+  "copy": {
+    "blurb": "Crunchy pickled ribbons from the savory counter. Count the little red buds for the heat.",
+    "words": 15,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "front art spans 116 deg of the wrap (120.0 mm) centred on FRONT"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

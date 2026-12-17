@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Embercup · everyday tin",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/mark.png",
+    "commit": null,
+    "sha256": "68f63133aaed82cc9eef6c8bbdf49364251ed98846db41f0aec9aa3b384761b6",
+    "bytes": 74918,
+    "width": 385,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "made": "2026-12-17T22:55:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 131412,
+      "sha256": "d037d6508b804d2ebf4ae12aaa140bd0cbe60e56a565727c40925cd5d279c5de",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        123,
+        1024,
+        266
+      ],
+      "uv": [
+        0.0,
+        0.240234,
+        1.0,
+        0.759766
+      ],
+      "aspect_h_over_w": 0.259766
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 321977,
+      "sha256": "b6120e1defcdc4b29526b1c85281f12c6d76e354df84c3acb2fd5a9a80301d48",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        123,
+        1024,
+        266
+      ],
+      "uv": [
+        0.0,
+        0.240234,
+        1.0,
+        0.759766
+      ],
+      "aspect_h_over_w": 0.259766
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 50306,
+      "sha256": "01df5bce1817ef59f7266c3e5f6ae02ffaa49ce73f286bcb7a302f5febc49c63",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        61,
+        512,
+        133
+      ],
+      "uv": [
+        0.0,
+        0.242188,
+        1.0,
+        0.761719
+      ],
+      "aspect_h_over_w": 0.259766
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    385,
+    100
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

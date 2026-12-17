@@ -2,8 +2,8 @@
  "job_id": "retail/petalfast-kiosk",
  "title": "Petalwhip",
  "brand": "Petalwhip",
- "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
- "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_branch": "codex/vendor-production",
  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
  "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
  "master_size": [

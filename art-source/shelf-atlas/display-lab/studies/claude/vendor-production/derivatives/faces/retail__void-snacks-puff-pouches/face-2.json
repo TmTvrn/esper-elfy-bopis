@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/void-snacks-puff-pouches",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__void-snacks-puff-pouches/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/void-snacks-puff-pouches.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "be47dc193083bd7d0e6ef3d8a00961b788a96ab663da68d9879537851cd138e0",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    520,
+    215
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      622,
+      18
+    ],
+    [
+      1150,
+      18
+    ],
+    [
+      1150,
+      728
+    ],
+    [
+      622,
+      728
+    ]
+  ],
+  "method": "axis-aligned crop; alpha keyed (bg, {'col': (20, 8, 35), 't0': 55, 't1': 95, 'min_area': 20000, 'fill': True}); kept the largest component after a 9 px opening (drops thin rods, rings, strings)",
+  "placement": {
+    "board": "food",
+    "note": "Rings, wedges and crescents on six sculpted bags and a guide strip.",
+    "title": "Puffs by shape"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/void-snacks-puff-pouches.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "WEDGES pouch (violet), straight-on"
+}

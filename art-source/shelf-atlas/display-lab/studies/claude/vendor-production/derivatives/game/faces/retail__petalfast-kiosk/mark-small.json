@@ -5,7 +5,7 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/mark-small.png",
-    "commit": null,
+    "commit": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
     "sha256": "e3372d41b7e45ff13075f612bc2852ccea6788ad601d5a539871a560282d7903",
     "bytes": 43255,
     "width": 613,
@@ -14,8 +14,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "b50c83094277c5023ab8b097cf69dfb20855e61a",
-    "made": "2026-12-17T22:54:20Z",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:10Z",
     "params": {
       "kind": "logo",
       "sizes": [

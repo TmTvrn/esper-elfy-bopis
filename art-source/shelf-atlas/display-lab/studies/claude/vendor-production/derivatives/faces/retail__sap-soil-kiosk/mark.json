@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/sap-soil-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sap-soil-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "30bfbe8a17b50ec2dfa2ebba4c1b72ebf9f89d48525d536568ba6edfdba2f7b6",
+  "master_size": [
+    1448,
+    1086
+  ],
+  "output_size": [
+    151,
+    146
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      792,
+      330
+    ],
+    [
+      943,
+      330
+    ],
+    [
+      943,
+      476
+    ],
+    [
+      792,
+      476
+    ]
+  ],
+  "method": "axis-aligned crop",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Sapstone broth"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "amber relief rings around a bronze seed"
+}

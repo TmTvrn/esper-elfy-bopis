@@ -1,0 +1,106 @@
+{
+  "name": "face",
+  "title": "Cap Fizz",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/face.png",
+    "commit": null,
+    "sha256": "6f3b208faad2fa631041a291c1a2f59874ea69b012b733642806f9a1080c56d2",
+    "bytes": 404237,
+    "width": 413,
+    "height": 444,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:59Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 194412,
+      "sha256": "08fadde05027f4e60d26ecb4053b83d026a90bcc884086efde7aa5497b3134bb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1234277,
+      "sha256": "99213aae3de3bfc38b679e06e405462343f7e0b1cd38b1491f6c6ecaf8e4d0eb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 84894,
+      "sha256": "067dbde01294efe7b6baefb37b0610feb515becc84ae8ea21ee7f8f5d360b7d7",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        18,
+        0,
+        476,
+        512
+      ],
+      "uv": [
+        0.035156,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.07563
+    }
+  ]
+}

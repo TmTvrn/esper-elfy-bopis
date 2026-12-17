@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "Rootkind dip",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rootkind-kiosk/face.png",
+    "commit": null,
+    "sha256": "edda24284434264262c46087728f9aaeaf335546f55719811f5fc7843cda6798",
+    "bytes": 723345,
+    "width": 782,
+    "height": 464,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:48Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 159894,
+      "sha256": "b2e9ca5838113039c5d906aa7f3f761ea1022d0bd370826ee7aebe0e4474d900",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        208,
+        1024,
+        608
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.796875
+      ],
+      "aspect_h_over_w": 0.59375
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1006653,
+      "sha256": "0f665bd1d2fafbe43e186ef968fd7541afdfa7e4b0dcbeb5a407df241a70bdc9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        208,
+        1024,
+        608
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.796875
+      ],
+      "aspect_h_over_w": 0.59375
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62648,
+      "sha256": "6e87a14106b236b9889712ae020a1a67f358054f83f5b56a5d355ef40ec888c0",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        104,
+        512,
+        304
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.796875
+      ],
+      "aspect_h_over_w": 0.59375
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

@@ -1,0 +1,79 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sap-soil-kiosk/type.svg",
+  "output_size": [
+    466.3,
+    211.17
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "Sapstone",
+    "SIPPING BROTH"
+  ],
+  "spec": {
+    "name": "sapstone",
+    "lines": [
+      {
+        "text": "Sapstone",
+        "size": 110,
+        "weight": 400,
+        "fill": "#1f241b",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Sipping broth",
+        "size": 34,
+        "weight": 400,
+        "tracking": 0.2,
+        "case": "upper",
+        "fill": "#a5642a",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Carved serif in moss black as on the label; product line from the queue title.",
+      "job": "retail/sap-soil-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "tasting"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#ece0c6",
+      "stroke": "#a5642a",
+      "stroke_width": 3,
+      "rx": 8
+    }
+  },
+  "spec_sha256": "7b266eab01a2cd441d7df2d4b522a35267fb70b81dcb65565689b095297a38be",
+  "sources": [],
+  "proposed_use": null,
+  "board": "tasting",
+  "prompt": null,
+  "notes": "Carved serif in moss black as on the label; product line from the queue title.",
+  "job_id": "retail/sap-soil-kiosk",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "30bfbe8a17b50ec2dfa2ebba4c1b72ebf9f89d48525d536568ba6edfdba2f7b6"
+}

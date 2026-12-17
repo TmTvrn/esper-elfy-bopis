@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="158.0mm" height="60.0mm" viewBox="-15.0 -15.0 158.0 60.0">
+<title>Solweft · throw · flat · provisional size · game mm</title>
+<rect x="-15.0" y="-15.0" width="158.0" height="60.0" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <rect x="-3.00" y="-3.00" width="66.00" height="36.00" fill="#8a3a22"/>
+  <rect x="65.00" y="-3.00" width="66.00" height="36.00" fill="#8a3a22"/>
+  <image id="face" x="0.00" y="4.61" width="60.00" height="20.78" preserveAspectRatio="none" href="../../../faces/retail__solbird-grove/face-2.png"/>
+  <image id="type" x="80.84" y="3.00" width="38.31" height="10.80" href="../../../faces/retail__solbird-grove/type-outlined.svg"/>
+  <text id="copy" x="100.00" y="15.56" font-family="Inter, sans-serif" font-size="2.96" fill="#f0e2c8" text-anchor="middle"><tspan x="100.00" dy="0.00">Fired clay knit with six</tspan><tspan x="100.00" dy="3.71">cream cords. Fold over a</tspan><tspan x="100.00" dy="3.71">rail, or spread wide.</tspan></text>
+  <text id="size" x="100.00" y="27.20" font-family="Inter, sans-serif" font-size="1.78" fill="#f0e2c8" text-anchor="middle">Provisional size: tag 60 x 30 mm (game mm)</text>
+</g>
+<g id="dieline-layers">
+
+
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><rect x="0.0" y="0" width="60.0" height="30.0" rx="3" style="fill:none;stroke:#e4002b;stroke-width:0.5"/><rect x="68.0" y="0" width="60.0" height="30.0" rx="3" style="fill:none;stroke:#e4002b;stroke-width:0.5"/></g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang"><circle cx="6.0" cy="15.0" r="2.0" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6"/><circle cx="74.0" cy="15.0" r="2.0" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6"/></g>
+</g>
+</svg>

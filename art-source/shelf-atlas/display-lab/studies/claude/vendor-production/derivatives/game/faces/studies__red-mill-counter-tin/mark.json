@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "House seasoning tin",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
+    "commit": null,
+    "sha256": "0246bb3e16a9d86bc30bb39b9cdb7da308012a495c1025f8883bbf141f63a3df",
+    "bytes": 142591,
+    "width": 290,
+    "height": 205,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:07Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 132172,
+      "sha256": "c33a1221340967613f68e59b1c2329b5f24761423f7a148d459be6162e7c07e6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        150,
+        1024,
+        724
+      ],
+      "uv": [
+        0.0,
+        0.146484,
+        1.0,
+        0.853516
+      ],
+      "aspect_h_over_w": 0.707031
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1069539,
+      "sha256": "9fb117fbaf9bc43c52f067b1ba0bccd10f2c70d5ddacf891b92eb99edf84c144",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        150,
+        1024,
+        724
+      ],
+      "uv": [
+        0.0,
+        0.146484,
+        1.0,
+        0.853516
+      ],
+      "aspect_h_over_w": 0.707031
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62832,
+      "sha256": "c488cc95b3e414270959dc0d46330bc910365acf59c728355fc6d90bb71c64d2",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        75,
+        512,
+        362
+      ],
+      "uv": [
+        0.0,
+        0.146484,
+        1.0,
+        0.853516
+      ],
+      "aspect_h_over_w": 0.707031
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    290,
+    205
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

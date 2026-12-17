@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Fireroot pickles",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/mark.png",
+    "commit": null,
+    "sha256": "028119350c03a843258619fba84cacd2ef27e30b1b32bfbd17fbfd027941425a",
+    "bytes": 149921,
+    "width": 256,
+    "height": 273,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:43Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 294040,
+      "sha256": "4387879a3231d84ba1e1962ebc48fa25603867adca7d3fdc948aceb950758506",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        32,
+        0,
+        960,
+        1024
+      ],
+      "uv": [
+        0.03125,
+        0.0,
+        0.96875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.066667
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 773732,
+      "sha256": "0d808e1234b0d2b7d368833179e5cc6f195d0f300185f7519d187003f0fcf378",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        32,
+        0,
+        960,
+        1024
+      ],
+      "uv": [
+        0.03125,
+        0.0,
+        0.96875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.066667
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 114902,
+      "sha256": "8d4ac4ec513bad8e9c1b634ee252d5d33cf3ffe8ef6ef50ae80503edb729b308",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        16,
+        0,
+        480,
+        512
+      ],
+      "uv": [
+        0.03125,
+        0.0,
+        0.96875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.066667
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    256,
+    273
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

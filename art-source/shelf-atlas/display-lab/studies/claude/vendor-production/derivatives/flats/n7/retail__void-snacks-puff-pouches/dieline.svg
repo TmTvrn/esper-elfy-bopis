@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="160.00mm" height="450.00mm" viewBox="-15.00 -15.00 160.00 450.00">
+<title>Puffs by shape · provisional</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="450.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="-2.88,401.37 -3.00,400.15 -3.00,388.70 -1.83,388.00 -3.00,387.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 116.15,-3.00 117.37,-2.88 118.68,-2.48 119.90,-1.83 120.96,-0.96 121.83,0.10 122.48,1.32 122.88,2.63 123.00,3.85 123.00,15.30 121.83,16.00 123.00,16.70 123.00,387.30 121.83,388.00 123.00,388.70 123.00,400.15 122.88,401.37 122.48,402.68 121.83,403.90 120.96,404.96 119.90,405.83 118.68,406.48 117.37,406.88 116.15,407.00 3.85,407.00 2.63,406.88 1.32,406.48 0.10,405.83 -0.96,404.96 -1.83,403.90 -2.48,402.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-front"><rect x="0.00" y="0.00" width="120.00" height="162.00" style="fill:#f3ead7;stroke:none"/><text x="60.00" y="81.00" transform="rotate(0 60.00 81.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.40px;fill:#6b5a43">FRONT</text><text x="60.00" y="93.96" transform="rotate(0 60.00 81.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.76px;fill:#8c7a60">120.0 × 162.0</text></g>
+  <g id="art-bottom"><rect x="0.00" y="162.00" width="120.00" height="80.00" style="fill:#f3ead7;stroke:none"/><text x="60.00" y="202.00" transform="rotate(0 60.00 202.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:9.60px;fill:#6b5a43">BOTTOM</text><text x="60.00" y="210.64" transform="rotate(0 60.00 202.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.84px;fill:#8c7a60">120.0 × 80.0</text></g>
+  <g id="art-back"><rect x="0.00" y="242.00" width="120.00" height="162.00" style="fill:#f3ead7;stroke:none"/><text x="60.00" y="323.00" transform="rotate(180 60.00 323.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:14.40px;fill:#6b5a43">BACK</text><text x="60.00" y="335.96" transform="rotate(180 60.00 323.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:5.76px;fill:#8c7a60">120.0 × 162.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="110.00" height="152.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="167.00" width="110.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="247.00" width="110.00" height="152.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,0.00 120.00,0.00 120.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,394.00 120.00,394.00 120.00,404.00 0.00,404.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
+  <polygon points="0.00,10.00 8.00,10.00 8.00,162.00 0.00,162.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left"/>
+  <polygon points="112.00,10.00 120.00,10.00 120.00,162.00 112.00,162.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right"/>
+  <polygon points="0.00,242.00 8.00,242.00 8.00,394.00 0.00,394.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left_back"/>
+  <polygon points="112.00,242.00 120.00,242.00 120.00,394.00 112.00,394.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right_back"/>
+  <polygon points="0.00,138.00 8.00,138.00 36.00,202.00 8.00,266.00 0.00,266.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+  <polygon points="120.00,138.00 112.00,138.00 84.00,202.00 112.00,266.00 120.00,266.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M0.00,202.00 L120.00,202.00 M120.00,242.00 L0.00,242.00 M120.00,162.00 L0.00,162.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M0.08,400.78 L0.00,400.00 L0.00,390.40 L4.00,388.00 L0.00,385.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L116.00,0.00 L116.78,0.08 L117.53,0.30 L118.22,0.67 L118.83,1.17 L119.33,1.78 L119.70,2.47 L119.92,3.22 L120.00,4.00 L120.00,13.60 L116.00,16.00 L120.00,18.40 L120.00,385.60 L116.00,388.00 L120.00,390.40 L120.00,400.00 L119.92,400.78 L119.70,401.53 L119.33,402.22 L118.83,402.83 L118.22,403.33 L117.53,403.70 L116.78,403.92 L116.00,404.00 L4.00,404.00 L3.22,403.92 L2.47,403.70 L1.78,403.33 L1.17,402.83 L0.67,402.22 L0.30,401.53 L0.08,400.78" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="4.00,16.00 116.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <text x="48.00" y="14.50" style="font-family:sans-serif;font-size:3px;fill:#4b2c69">tear line</text>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="425.70" style="font-family:sans-serif;font-size:2.12px;fill:#333">Puffs by shape · provisional</text>
+  <text x="-11.00" y="428.35" style="font-family:sans-serif;font-size:2.12px;fill:#333">W=120.0 H=162.0 gusset=40.0 seal=8.0 top_seal=10.0 loop=False · mm</text>
+  <text x="-11.00" y="431.00" style="font-family:sans-serif;font-size:2.12px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

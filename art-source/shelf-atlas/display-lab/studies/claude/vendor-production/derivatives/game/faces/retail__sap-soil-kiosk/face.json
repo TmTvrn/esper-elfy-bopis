@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "Sapstone broth",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sap-soil-kiosk/face.png",
+    "commit": null,
+    "sha256": "e40733bc1361fdab57818bf4f65af2f812ec6b412b8d0b10b89572d48664d5eb",
+    "bytes": 372009,
+    "width": 479,
+    "height": 343,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "made": "2026-12-17T22:55:06Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 169818,
+      "sha256": "45037f375ba682f37955a194decea92ac724577e9ffb01b1aebafc872ef02fbb",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        145,
+        1024,
+        733
+      ],
+      "uv": [
+        0.0,
+        0.142578,
+        1.0,
+        0.858398
+      ],
+      "aspect_h_over_w": 0.71582
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1105005,
+      "sha256": "eed8634c05a9884f6e2dac5869eaf55ea38c1b4ffe070f2175f7a4d5535a41ef",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        145,
+        1024,
+        733
+      ],
+      "uv": [
+        0.0,
+        0.142578,
+        1.0,
+        0.858398
+      ],
+      "aspect_h_over_w": 0.71582
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 76438,
+      "sha256": "6df39cbbf033f78433787fd582575d7260f033d487342202f5829d853add99e9",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        72,
+        512,
+        367
+      ],
+      "uv": [
+        0.0,
+        0.142578,
+        1.0,
+        0.859375
+      ],
+      "aspect_h_over_w": 0.716797
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

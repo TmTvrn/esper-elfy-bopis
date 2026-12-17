@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/solbird-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "ba49972121bb3ba5d55bec61057d73052b4948ba0d2cdcd8ca3c557c9a522048",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    851,
+    653
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      205,
+      68
+    ],
+    [
+      1057,
+      68
+    ],
+    [
+      1052,
+      722
+    ],
+    [
+      203,
+      720
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "grove",
+    "note": "Framed throw above folded stock. Keep six cords on future production versions.",
+    "title": "Solweft · throw"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "display throw: cream cord fan on rust knit (tassels below the hem not included)"
+}

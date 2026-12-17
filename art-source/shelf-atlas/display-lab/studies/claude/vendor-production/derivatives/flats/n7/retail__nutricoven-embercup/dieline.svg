@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="336.00mm" height="144.00mm" viewBox="-15.00 -15.00 336.00 144.00">
+<title>Embercup · everyday tin · provisional</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="336.00" height="144.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="309.00,90.00 -3.00,90.00 -3.00,-3.00 309.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-back_a"><rect x="0.00" y="0.00" width="37.25" height="87.00" style="fill:#f3ead7;stroke:none"/><text x="18.62" y="43.50" transform="rotate(0 18.62 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:4.47px;fill:#6b5a43">BACK</text><text x="18.62" y="47.52" transform="rotate(0 18.62 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.79px;fill:#8c7a60">37.2 × 87.0</text></g>
+  <g id="art-left"><rect x="37.25" y="0.00" width="74.50" height="87.00" style="fill:#f3ead7;stroke:none"/><text x="74.50" y="43.50" transform="rotate(0 74.50 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:8.94px;fill:#6b5a43">LEFT</text><text x="74.50" y="51.55" transform="rotate(0 74.50 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.58px;fill:#8c7a60">74.5 × 87.0</text></g>
+  <g id="art-front"><rect x="111.75" y="0.00" width="74.50" height="87.00" style="fill:#f3ead7;stroke:none"/><text x="149.00" y="43.50" transform="rotate(0 149.00 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:8.94px;fill:#6b5a43">FRONT</text><text x="149.00" y="51.55" transform="rotate(0 149.00 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.58px;fill:#8c7a60">74.5 × 87.0</text></g>
+  <g id="art-right"><rect x="186.25" y="0.00" width="74.50" height="87.00" style="fill:#f3ead7;stroke:none"/><text x="223.50" y="43.50" transform="rotate(0 223.50 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:8.94px;fill:#6b5a43">RIGHT</text><text x="223.50" y="51.55" transform="rotate(0 223.50 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:3.58px;fill:#8c7a60">74.5 × 87.0</text></g>
+  <g id="art-back_b"><rect x="260.75" y="0.00" width="37.25" height="87.00" style="fill:#f3ead7;stroke:none"/><text x="279.38" y="43.50" transform="rotate(0 279.38 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:4.47px;fill:#6b5a43">BACK</text><text x="279.38" y="47.52" transform="rotate(0 279.38 43.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.79px;fill:#8c7a60">37.2 × 87.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="27.25" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="42.25" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="116.75" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="191.25" y="5.00" width="64.50" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="265.75" y="5.00" width="27.25" height="77.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="298.00,0.00 306.00,0.00 306.00,87.00 298.00,87.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M306.00,87.00 L0.00,87.00 L0.00,0.00 L306.00,0.00 L306.00,87.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="37.25,0.00 37.25,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="111.75,0.00 111.75,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="186.25,0.00 186.25,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="260.75,0.00 260.75,87.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="113.56" style="font-family:sans-serif;font-size:4.58px;fill:#333">Embercup · everyday tin · provisional</text>
+  <text x="-11.00" y="119.28" style="font-family:sans-serif;font-size:4.58px;fill:#333">circumference=298.0 H=87.0 dia=95.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="125.00" style="font-family:sans-serif;font-size:4.58px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

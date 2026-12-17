@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 298.0,
+  "H": 87.0,
+  "dia": 95.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  336.0,
+  144.0
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    37.25,
+    87.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    43.25,
+    93.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    27.25,
+    77.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    37.25,
+    0,
+    74.5,
+    87.0
+   ],
+   "bleed_rect": [
+    34.25,
+    -3.0,
+    80.5,
+    93.0
+   ],
+   "safe_rect": [
+    42.25,
+    5.0,
+    64.5,
+    77.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    111.75,
+    0,
+    74.5,
+    87.0
+   ],
+   "bleed_rect": [
+    108.75,
+    -3.0,
+    80.5,
+    93.0
+   ],
+   "safe_rect": [
+    116.75,
+    5.0,
+    64.5,
+    77.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    186.25,
+    0,
+    74.5,
+    87.0
+   ],
+   "bleed_rect": [
+    183.25,
+    -3.0,
+    80.5,
+    93.0
+   ],
+   "safe_rect": [
+    191.25,
+    5.0,
+    64.5,
+    77.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    260.75,
+    0,
+    37.25,
+    87.0
+   ],
+   "bleed_rect": [
+    257.75,
+    -3.0,
+    43.25,
+    93.0
+   ],
+   "safe_rect": [
+    265.75,
+    5.0,
+    27.25,
+    77.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    298.0,
+    0,
+    8.0,
+    87.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    37.25,
+    0,
+    0.0,
+    87.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    111.75,
+    0,
+    0.0,
+    87.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    186.25,
+    0,
+    0.0,
+    87.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    260.75,
+    0,
+    0.0,
+    87.0
+   ]
+  }
+ ],
+ "cut_length_mm": 786.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "298",
+   "--h",
+   "87",
+   "--dia",
+   "95",
+   "--title",
+   "Embercup \u00b7 everyday tin \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/dieline.svg"
+  ]
+ }
+}

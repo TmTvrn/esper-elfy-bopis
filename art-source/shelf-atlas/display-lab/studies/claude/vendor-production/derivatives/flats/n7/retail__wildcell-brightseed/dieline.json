@@ -1,0 +1,214 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 163.0,
+  "H": 56.0,
+  "dia": 52.0,
+  "overlap": 8.0,
+  "shape": "rect"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  201.0,
+  104.56
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    20.38,
+    56.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    26.38,
+    62.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    10.38,
+    46.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    20.38,
+    0,
+    40.75,
+    56.0
+   ],
+   "bleed_rect": [
+    17.38,
+    -3.0,
+    46.75,
+    62.0
+   ],
+   "safe_rect": [
+    25.38,
+    5.0,
+    30.75,
+    46.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    61.12,
+    0,
+    40.75,
+    56.0
+   ],
+   "bleed_rect": [
+    58.12,
+    -3.0,
+    46.75,
+    62.0
+   ],
+   "safe_rect": [
+    66.12,
+    5.0,
+    30.75,
+    46.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    101.88,
+    0,
+    40.75,
+    56.0
+   ],
+   "bleed_rect": [
+    98.88,
+    -3.0,
+    46.75,
+    62.0
+   ],
+   "safe_rect": [
+    106.88,
+    5.0,
+    30.75,
+    46.0
+   ]
+  },
+  {
+   "name": "back_b",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    142.62,
+    0,
+    20.38,
+    56.0
+   ],
+   "bleed_rect": [
+    139.62,
+    -3.0,
+    26.38,
+    62.0
+   ],
+   "safe_rect": [
+    147.62,
+    5.0,
+    10.38,
+    46.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "overlap",
+   "bbox": [
+    163.0,
+    0,
+    8.0,
+    56.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    20.38,
+    0,
+    0.0,
+    56.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    61.12,
+    0,
+    0.0,
+    56.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    101.88,
+    0,
+    0.0,
+    56.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    142.62,
+    0,
+    0.0,
+    56.0
+   ]
+  }
+ ],
+ "cut_length_mm": 454.0,
+ "crease_length_mm": 0,
+ "notes": [
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "label",
+   "--w",
+   "163",
+   "--h",
+   "56",
+   "--dia",
+   "52",
+   "--title",
+   "Brightseed \u00b7 tart mixer \u00b7 provisional",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__wildcell-brightseed/dieline.svg"
+  ]
+ }
+}

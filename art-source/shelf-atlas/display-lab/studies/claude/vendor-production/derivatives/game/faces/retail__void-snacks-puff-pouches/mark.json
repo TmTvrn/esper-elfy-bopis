@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Puffs by shape",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__void-snacks-puff-pouches/mark.png",
+    "commit": null,
+    "sha256": "8daf9d290a413f5736c9a3051840061edff7a010ef86743e213cbe5e4fad38cc",
+    "bytes": 318187,
+    "width": 425,
+    "height": 348,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:01Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 375074,
+      "sha256": "786ed4b036ff783ac24aeb59d4a20e9d39a855b78d86a0fa1e65bedc87b407e3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        93,
+        1024,
+        838
+      ],
+      "uv": [
+        0.0,
+        0.09082,
+        1.0,
+        0.90918
+      ],
+      "aspect_h_over_w": 0.818359
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1342735,
+      "sha256": "51761f62ff08454cb7f09825f38409cc5c371c1c5086cd1e6cd5b2d4b7d1760f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        93,
+        1024,
+        838
+      ],
+      "uv": [
+        0.0,
+        0.09082,
+        1.0,
+        0.90918
+      ],
+      "aspect_h_over_w": 0.818359
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 140596,
+      "sha256": "911798d7fb05415c514ae62b27dc3e5c2e813d8229ef42a6edc7d645e89b97a0",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        46,
+        512,
+        419
+      ],
+      "uv": [
+        0.0,
+        0.091797,
+        1.0,
+        0.910156
+      ],
+      "aspect_h_over_w": 0.818359
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    425,
+    348
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

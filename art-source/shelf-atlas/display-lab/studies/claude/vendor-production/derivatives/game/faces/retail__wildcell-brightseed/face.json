@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "Brightseed · tart mixer",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/face.png",
+    "commit": null,
+    "sha256": "eb3ff408404c96c09810978cfb14d37ed35ad1753d917cc37819a59f3cbda824",
+    "bytes": 458477,
+    "width": 449,
+    "height": 482,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:19Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 212068,
+      "sha256": "5742f68e07464c1a3698241a801def2466e5cdcd992c0184756915313f6a4bf3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        954,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.96582,
+        1.0
+      ],
+      "aspect_h_over_w": 1.073375
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1361256,
+      "sha256": "99faad00b8b340b0b059419ca4d4e859feff7878014180595ac73dfac7fa2a7a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        954,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.96582,
+        1.0
+      ],
+      "aspect_h_over_w": 1.073375
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 92718,
+      "sha256": "be90df33a8123da9967a5b73034d3ad3d9bf9b6f30b5dbad28862baf85571561",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        17,
+        0,
+        477,
+        512
+      ],
+      "uv": [
+        0.033203,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.073375
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

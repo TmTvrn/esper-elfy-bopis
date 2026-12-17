@@ -1,0 +1,50 @@
+{
+  "job_id": "retail/solbird-grove",
+  "kind": "flat packaging (carrier)",
+  "status": "ready",
+  "worker": "N7-D",
+  "form": "tag",
+  "template": "tag --w 60 --h 30",
+  "provisional_size": "Provisional size: tag 60 x 30 mm (game mm)",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+  "master_sha256": "ba49972121bb3ba5d55bec61057d73052b4948ba0d2cdcd8ca3c557c9a522048",
+  "faces": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/face-2.png",
+      "sha256": "0d59958c156433bd134571d0a0bc088431ce0090a454ec72c3311b451a350713",
+      "px": [
+        153,
+        53
+      ],
+      "panel": "front"
+    }
+  ],
+  "lettering": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/type-outlined.svg",
+  "colours": {
+    "paper": "#8a3a22",
+    "ink": "#f0e2c8"
+  },
+  "copy": {
+    "blurb": "Fired clay knit with six cream cords. Fold over a rail, or spread wide.",
+    "words": 14,
+    "source": "paraphrased from the master prompt; no claims"
+  },
+  "outputs": {
+    "flat.svg": "editable layered art, relative links to the face PNG, type SVG and dieline.svg",
+    "flat.png": "3 px/mm preview with the dieline",
+    "atlas.png": "tools/flat_to_texture.py from the art layer at 6 px/mm, max 2048",
+    "dieline.svg/json": "tools/dieline.py (its layers are also inlined in flat.svg, minus the placeholder art)"
+  },
+  "notes": [
+    "hang tag: front = face art (fitted), back = lettering + copy; hole at the left end"
+  ],
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/flatbuild.py",
+    "uses": [
+      "tools/dieline.py",
+      "tools/flat_to_texture.py"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "font": "Caladea",
+ "weight": 400,
+ "case": "as-is",
+ "fill": "#d9a650",
+ "background": "#3d1d26",
+ "tracking": 0.04,
+ "lines": [
+  {
+   "text": "Veinlight",
+   "size": 130
+  }
+ ],
+ "name": "type",
+ "source": {
+  "board": "treats",
+  "proposed_use": "Veinlight",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+  "notes": "Tall delicate gold serif on aubergine; Caladea Regular stands in for the branching serif. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png."
+ }
+}

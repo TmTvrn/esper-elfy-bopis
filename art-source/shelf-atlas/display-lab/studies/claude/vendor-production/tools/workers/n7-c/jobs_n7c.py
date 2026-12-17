@@ -126,8 +126,86 @@ def solarchew(job):
     finish(job, 'stand-up pouch (sealed + opened faces)', 'Two pouch faces (sealed, opened). Marks: wordmark (mark) and sleepy sun (mark-2). '
            'Background shelf holds small alien toys, outside both crops.', extra_faces=('face-2.png',))
 
+# ------------------------------------------------------------------ Cap Fizz (bottle label)
+def cap_fizz(job):
+    top = (562, 628, 163, -14); bot = (562, 1090, 166, 10)
+    face, geo = K.frustum_unwrap(job.src, top, bot, theta=72)
+    rgb = face[..., :3]
+    sm = cv2.GaussianBlur(rgb, (0, 0), 2.5).astype(int)
+    cream = (sm[..., 1] > 135) & (sm[..., 2] > 70)
+    cream = cv2.morphologyEx(cream.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cream)
+    lbl = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
+    inv = (1 - lbl).astype(np.uint8); n2, lab2 = cv2.connectedComponents(inv)
+    border = set(np.unique(np.concatenate([lab2[0], lab2[-1], lab2[:, 0], lab2[:, -1]]))) - {0}
+    holes = (inv > 0) & ~np.isin(lab2, list(border))
+    A = ((lbl > 0) | holes).astype(np.float32); A = cv2.GaussianBlur(A, (0, 0), 0.8)
+    face[..., 3] = (A * 255).astype(np.uint8); face = K.trim(face, 2)
+    job.save('face.png', face, {'kind': 'face', 'face': 'scalloped cotton label, 144 degrees of the bottle unwrapped, die-cut',
+                               'method': 'cylinder unwrap between the label top and bottom ellipses, alpha = largest cream component with enclosed print filled',
+                               'geometry': geo, 'alpha': {'present': True}})
+    m = K.ink(face[..., :3], 'darklocal', 70, 170, colour=(62, 36, 22)); m[..., 3] = (m[..., 3] * (face[..., 3] > 200)).astype(np.uint8)
+    m = K.trim(K.specks(m, 0.0004))
+    job.save('mark.png', m, {'kind': 'mark', 'face': 'stippled woodcut floating cap, bubbles and the stacked Cap Fizz wordmark (umber ink only)',
+                             'method': 'ink alpha relative to a 41 px dilated background on the unwrapped label, ramp 70..170, recoloured umber #3e2416'})
+    tp = K.lettering(job, {'font': 'Caladea', 'weight': 700, 'case': 'as-is', 'fill': '#3e2416', 'background': '#efe3c8', 'tracking': -0.01,
+                           'lines': [{'text': 'Cap', 'size': 130}, {'text': 'Fizz', 'size': 130, 'gap': 4}],
+                           'notes': 'Chunky hand-inked 1970s storybook letters in dark umber; Caladea Bold stands in for the custom face.'})
+    K.proof(job, tp)
+    K.flat(job, dict(template='label', form='scalloped bottle label wrap',
+        dims={'circ': 510, 'h': 190}, real={'bottle diameter': 65, 'label height': 76, 'circumference': 204},
+        front='face.png', front_mm=204, flood='#efe3c8', ink='#3e2416',
+        copy='Bottled at the underground soda garden, where the cap floats free. Serve chilled.',
+        panels={'right': [('copy', lambda uw, uh, s: uh * 0.3, 9.5, (0.38, 0.96)), ('study', (0.38, 0.96))],
+                'left': [('mark', lambda uw, uh, s: (s, uh * 0.15, uw * 0.6, uh * 0.7))]},
+        note='The label face is die-cut with scalloped top and bottom edges; the rectangular wrap is the print area. The face spans 144 degrees, '
+             'centred on FRONT. Background organisms in the master look like Earth toadstools (the prompt excluded them); none are in this crop.'))
+    finish(job, 'bottle label wrap', 'Scalloped label unwrapped with die-cut alpha; condensation drops are baked into the print. '
+           'Earth note: the floating tea organisms read as toadstools, outside the crop.')
+
+# ------------------------------------------------------------------ Veinlight (book box)
+def veinlight(job):
+    q1 = [(38, 209), (703, 147), (775, 848), (112, 937)]
+    f1 = K.quad_warp(job.src, np.ones(job.src.shape[:2], np.float32), q1)
+    job.save('face.png', f1, {'kind': 'face', 'face': 'inside left cover: aubergine board, blind-pressed contours, gold Veinlight with four raised veins',
+                             'method': 'perspective warp of the four cover corners', 'crop_quad_tl_tr_br_bl': q1, 'alpha': {'present': False}})
+    q2 = [(722, 150), (1395, 58), (1500, 762), (800, 850)]
+    f2 = K.quad_warp(job.src, np.ones(job.src.shape[:2], np.float32), q2)
+    job.save('face-2.png', f2, {'kind': 'face', 'face': 'right-hand velvet insert with four veined chocolate shells, 2 by 2',
+                               'method': 'perspective warp of the insert corners', 'crop_quad_tl_tr_br_bl': q2})
+    h, w = f1.shape[:2]
+    x0, y0, x1, y1 = int(w * 0.22), int(h * 0.30), int(w * 0.78), int(h * 0.60)
+    crop = f1[y0:y1, x0:x1, :3]
+    m = K.ink(crop, 'chan:g', 70, 112); m = K.trim(K.specks(m, 0.0005))
+    job.save('mark.png', m, {'kind': 'mark', 'face': 'gold branching-serif Veinlight wordmark with the start of the veins',
+                             'crop_rect_xyxy_on_face': [x0, y0, x1, y1], 'method': 'ink alpha from the green channel (gold high, aubergine low), ramp 70..112'})
+    tp = K.lettering(job, {'font': 'Caladea', 'weight': 400, 'case': 'as-is', 'fill': '#d9a650', 'background': '#3d1d26', 'tracking': 0.04,
+                           'lines': [{'text': 'Veinlight', 'size': 130}],
+                           'notes': 'Tall delicate gold serif on aubergine; Caladea Regular stands in for the branching serif.'})
+    import io, cairosvg
+    ms = np.array(Image.open(io.BytesIO(cairosvg.svg2png(url=job.out + 'type-outlined.svg', output_height=200))).convert('RGBA'))
+    job.save('mark-small.png', ms, {'kind': 'mark-small', 'face': 'small-label lockup: gold Veinlight on an aubergine plate, from type-outlined.svg',
+                                    'method': 'cairosvg render of type-outlined.svg at 200 px high; the printed gold wordmark is too low-contrast at one facing (96 px)'})
+    K.proof(job, tp)
+    K.flat(job, dict(template='carton', form='hinged book box (carton stand-in)',
+        dims={'w': 400, 'h': 440, 'd': 100}, real={'box width': 160, 'box height': 176, 'box depth (closed)': 40},
+        flood='#3d1d26', ink='#e6c48a',
+        copy='Four shells, four gold veins. Open the book and follow the light.',
+        panels={'front': [('image', 'face.png', 'cover')],
+                'back': [('image', 'face-2.png', 'contain', lambda uw, uh, s: (s, s, uw - 2 * s, uh * 0.55)),
+                         ('copy', lambda uw, uh, s: uh * 0.68, 16), ('study',)],
+                'left': [('type', lambda uw, uh, s: (s, uh * 0.3, uw - 2 * s, uh * 0.4))],
+                'right': [('type', lambda uw, uh, s: (s, uh * 0.3, uw - 2 * s, uh * 0.4))],
+                'top': [('image', 'mark-small.png', 'contain', lambda uw, uh, s: (s, s, uw - 2 * s, uh - 2 * s))]},
+        note='The master shows the box open, so the outer cover is unknown. FRONT carries the inside-cover art as the provisional shelf face, and '
+             'BACK shows the insert. A hinged book box is not a tuck carton; the carton dieline stands in for the runtime box until Astra picks the structure.',
+        flags=['structure-stand-in: hinged book box shown as a tuck carton']))
+    finish(job, 'book box (carton stand-in)', 'Inside cover (face) and insert (face-2) warped flat. '
+           'Printed gold wordmark is weak at 96 px, so mark-small.png is a lockup plate from type.svg. Earth note: the V carries a small twig-like branch above it.', extra_faces=('face-2.png',))
+
 JOBS = {'retail/ghost-cream-kiosk': (ghost_cream, 'Ghost Cream'), 'retail/petalfast-kiosk': (petalwhip, 'Petalwhip'),
-        'retail/solarchew-kiosk': (solarchew, 'Solarchew')}
+        'retail/solarchew-kiosk': (solarchew, 'Solarchew'),
+        'retail/mycobucha-kiosk': (cap_fizz, 'Cap Fizz'), 'retail/sweet-mycelia-kiosk': (veinlight, 'Veinlight')}
 
 if __name__ == '__main__':
     for j in sys.argv[1:]:

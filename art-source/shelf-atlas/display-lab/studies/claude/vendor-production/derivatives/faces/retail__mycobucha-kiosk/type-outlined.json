@@ -1,0 +1,60 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/type-outlined.svg",
+ "output_size": [
+  325.2,
+  292.02
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": false,
+   "file": "Caladea-Bold.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "Cap",
+  "Fizz"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/type.spec.json",
+ "spec_sha256": "9bddff4d9ba92c5762d71ee30e933fedae598fb7d7b46667031430b577923e93",
+ "sources": [],
+ "proposed_use": "Cap Fizz",
+ "board": "treats",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.txt",
+ "notes": "Chunky hand-inked 1970s storybook letters in dark umber; Caladea Bold stands in for the custom face. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png.",
+ "job_id": "retail/mycobucha-kiosk",
+ "title": "Cap Fizz",
+ "brand": "Cap Fizz",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "22451f648754d0c2ffd7e07e3bccfa74db0b524290d23ec84a0cdf4c3f34aef8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "worker": "N7-C",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "type",
+ "spec_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mycobucha-kiosk/type.spec.json",
+  "branch": "claude/vendor-production"
+ }
+}
