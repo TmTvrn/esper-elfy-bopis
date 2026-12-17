@@ -1,5 +1,6 @@
 import { casting } from './casting.mjs'
 import { inspectionTarget, nearestExhibit } from '../floor/inspect.js'
+import { cartEye } from '../floor/shot-framing.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
@@ -150,15 +151,19 @@ test('packed geometry, registered against the live store layout',async t=>{
   assert.ok(models.size>390)
   // For every deployed design, at least one walk-in link must give
   // the visitor an inspectable copy, including behind the two islands.
-  const displays=[...bays,...extras],eye=1.65
+  const displays=[...bays,...extras],roster=casting()
   const stops=new Map(tour.map(t=>[t.key,t]))
-  const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
-  const unreachable=[]
-  for(const r of casting())for(const s of r.sites){
-    if(!aim.focus(stops.get(s.key),r.id,eye,visible))unreachable.push([r.id,s.key])
+  // A high, distant figure can fall just outside the reach of the lower
+  // eye. Check each location at both heights, even for a multi-stop toy.
+  for(const eye of [cartEye,1.65]){
+    const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
+    const unreachable=[]
+    for(const r of roster)for(const s of r.sites){
+      if(!aim.focus(stops.get(s.key),r.id,eye,visible))unreachable.push([r.id,s.key])
+    }
+    // This one copy moves with the lift. Its standing twin is at Rampart.
+    assert.deepEqual(unreachable,[['hazard_ogre','lift']],'eye at '+eye+' m')
   }
-  // This one copy moves with the lift. Its standing twin is at Rampart.
-  assert.deepEqual(unreachable,[['hazard_ogre','lift']])
   const misses=[]
   const matches=samples.filter(({p,pose})=>{
     const result=aim.hit(pose,1.62)

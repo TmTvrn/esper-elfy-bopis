@@ -299,11 +299,18 @@ function rooftops({box,disk,figure,ball}){
       disk(u,y+h-t*t*.053,-.585-.006*t*t,w,.064,H,sky,half)
       disk(u,y+h-t*t*.053,-.543-.006*t*t,w-.028,.022,H-.036,paper,half)
     }
-    disk(x,y+.023,-.153,.405,.046,.415,gold)
-    disk(x,y+.054,-.153,.361,.018,.356,blue)
-    if(kite)disk(x,y+.117,-.153,.025,.115,.025,sky)
-    figure(id,x,y+(kite ? .173 : .063),-.153,size,a)
-    for(const s of [-1,1])ball(x+s*.152,y+.044,.024,.054,paper)
+    // A projecting balcony puts the first pilot within a cart rider's
+    // reach. Tuck its braces between the windows and behind the windsock.
+    const balcony=id==='lady_nimbus_3d',z=balcony?-.034:-.153
+    if(balcony){
+      box(x,y-.035,.13,.326,.069,.098,jade)
+      for(const s of [-1,1])box(x+s*.042,y-.111,.113,.024,.139,.024,gold,.691)
+    }
+    disk(x,y+.023,z,.405,.046,.415,gold)
+    disk(x,y+.054,z,.361,.018,.356,blue)
+    if(kite)disk(x,y+.117,z,.025,.115,.025,sky)
+    figure(id,x,y+(kite ? .173 : .063),z,size,a)
+    for(const s of [-1,1])ball(x+s*.152,y+.044,z+.177,.054,paper)
   }
   // Small windsocks at the two ends of the runway.
   for(const x of [-.964,1.431]){

@@ -82,7 +82,7 @@ function show(row,changes){
     }
     detail.append(links)
   }
-  if(Object.hasOwn(batch2,id)||['gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
+  if(Object.hasOwn(batch2,id)||['settee_snarl','wave_sprite','gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }
