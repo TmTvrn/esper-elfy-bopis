@@ -83,7 +83,11 @@ export function shopView({player,cameras,bus,controls}){
   }
   window.addEventListener('resize',()=>{if(receipt||cart.size)draw()})
   window.addEventListener('keydown',e=>{
-    if((e.code==='PageUp'||e.code==='PageDown')&&active()&&(receipt||cart.size)&&pages>1){
+    if((e.code==='PageUp'||e.code==='PageDown')&&active()&&(receipt||cart.size)){
+      // The first key event can land before the resize callback on rotation.
+      const bill=receipt||cart.ticket()
+      pages=ticketPage(bill.lines,page,window.innerWidth,window.innerHeight).pages
+      if(pages<2)return
       e.preventDefault()
       return draw((page+pages+(e.code==='PageUp'?-1:1))%pages)
     }

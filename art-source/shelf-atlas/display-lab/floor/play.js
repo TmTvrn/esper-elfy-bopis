@@ -1,5 +1,5 @@
 import {shopView} from './shop-view.js'
-import {cashier} from './shop.js'
+import {cashier,atRegister} from './shop.js'
 import {shelfStudy} from './post-stock.js'
 import {rally} from './rally-route.js'
 import {features} from './features.js'
@@ -538,7 +538,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(e.code==='KeyQ'){
         const atCounter=player.y<.25&&Math.hypot(player.x-places.checkout.x,player.z-places.checkout.z)<4
         shop.dismiss()
-        return jump(shop.count?cashier:atCounter?places.chill:places.checkout)
+        const byShelf=Math.hypot(player.x-places.chill.x,player.z-places.chill.z)<.18
+        if(shop.count)return jump(atRegister(player)?places.chill:cashier)
+        return jump(atCounter&&!byShelf?places.chill:places.checkout)
       }
       if(e.code==='KeyX') return jump(places.snacks)
       if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])

@@ -30,4 +30,4 @@ for(const item of assortment){
   }
 }
 export const starPost={...cooler,reach:2.12,front:.25,slots}
-export const shelfStudy={from:[-9.694,1.132,12.448],to:[-10.28,1.025,12.305]}
+export const shelfStudy={from:[-9.694,1.132,cooler.z-.152],to:[-10.28,1.025,cooler.z-.295]}
