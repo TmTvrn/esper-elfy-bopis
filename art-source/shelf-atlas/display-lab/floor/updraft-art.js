@@ -1,8 +1,9 @@
 // The print on the cards, the enamel badges on the toys and the two
 // shelf lips share one sheet. Source rectangles omit the mip bleed.
 import {
-  BufferGeometry,CanvasTexture,Float32BufferAttribute,MeshBasicMaterial,SRGBColorSpace
+  CanvasTexture,MeshBasicMaterial,SRGBColorSpace
 } from 'three'
+import {batch} from './toy-workshop.js'
 import {base,centers,controls,deck,kits} from './updraft-feature.js'
 
 const W=1536,H=768
@@ -127,43 +128,24 @@ export function printRun(embedded,onReady){
   return art
 }
 
-function batch(){
-  const positions=[],uv=[],index=[]
-  function put([a,b,w,h],x,y,z,width,height=width*h/w){
-    const n=positions.length/3
-    for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
-      positions.push(x+(u-.5)*width,y+(v-.5)*height,z)
-      uv.push((a+w*u)/W,1-(b+h*(1-v))/H)
-    }
-    index.push(n,n+1,n+2,n,n+2,n+3)
-  }
-  function finish(){
-    const g=new BufferGeometry()
-    g.setIndex(index)
-    g.setAttribute('position',new Float32BufferAttribute(positions,3))
-    g.setAttribute('uv',new Float32BufferAttribute(uv,2))
-    return g
-  }
-  return {put,finish}
-}
 export function cartonPrint(i){
-  const g=batch()
+  const g=batch(W,H)
   g.put(covers[i],0,165,0,254,326)
   return g.finish()
 }
 export function pairPrint(){
-  const g=batch(),[a,b,w,h]=script
+  const g=batch(W,H),[a,b,w,h]=script
   for(const [i,s] of [-1,1].entries())
     g.put([a+i*w/2,b,w/2,h],s*123.5,220,1,241,111)
   return g.finish()
 }
 export function badge(i,x,y,z,w){
-  const g=batch()
+  const g=batch(W,H)
   g.put(marks[i],x,y,z,w)
   return g.finish()
 }
 export function labels(){
-  const g=batch()
+  const g=batch(W,H)
   for(const [i,x] of centers.entries())g.put(strip(i,true),x,base-61,1641,603,94)
   for(const [i,{u}] of controls.entries())g.put(cue(i),u*1000,deck-55,1641,i<2?242:398,74)
   return g.finish()

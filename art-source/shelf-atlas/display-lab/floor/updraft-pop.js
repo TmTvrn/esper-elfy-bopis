@@ -10,7 +10,7 @@ import {centers} from './updraft-feature.js'
 import {
   ball,box,chrome,coal,cyl,gold,group,ink,lime,mold,orange,pin,
   pipe,put,red,relief,smooth,star,steel
-} from './updraft-parts.js'
+} from './toy-workshop.js'
 
 const radius=70,cx=centers[2],cz=1414
 const arc=u=>[-590+482*u,115+276*(1-u)**2]

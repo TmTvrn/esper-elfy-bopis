@@ -9,7 +9,7 @@ import {badge} from './updraft-art.js'
 import {centers} from './updraft-feature.js'
 import {
   ball,box,chrome,cream,cyl,group,ink,lime,mold,orange,pin,pip,pipe,put,smooth,steel,tau
-} from './updraft-parts.js'
+} from './toy-workshop.js'
 
 const colors=[0xff3430,0x37bdff,0xb6fb13],names=['red','blue','lime']
 const navy=0x1b283e

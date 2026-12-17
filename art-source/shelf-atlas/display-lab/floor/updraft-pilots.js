@@ -7,7 +7,7 @@ import {centers} from './updraft-feature.js'
 import {
   ball,blue,box,chrome,coal,cream,cyl,gold,group,ink,mold,orange,pin,pipe,
   pip,put,red,relief,smooth,steel,tau
-} from './updraft-parts.js'
+} from './toy-workshop.js'
 
 const ivory=0xf5d8a5,copper=0xb55918,suit=0x111426
 const sight=new TorusGeometry(16,2.5,5,16)

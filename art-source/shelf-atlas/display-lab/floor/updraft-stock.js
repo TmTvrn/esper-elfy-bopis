@@ -6,7 +6,7 @@ import {
 import {bake,part} from './wonder.js'
 import {cartonPrint,pairPrint} from './updraft-art.js'
 import {base,kits} from './updraft-feature.js'
-import {blue,box,chrome,cream,ink,mold,orange,relief} from './updraft-parts.js'
+import {blue,box,chrome,cream,ink,mold,orange,relief,rounded} from './toy-workshop.js'
 
 export const pegY=base+297.35
 const cardX=149
@@ -25,20 +25,6 @@ function packet(p){
     part(g,box,p.trim,0,329.5,-125+s*87,234,1,12)
   }
   return bake(g).geometry
-}
-
-function rounded(x,y,w,h,r){
-  const s=new Shape(),l=x-w/2,t=y+h/2,b=t-h,d=l+w
-  s.moveTo(l+r,t)
-  s.lineTo(d-r,t)
-  s.quadraticCurveTo(d,t,d,t-r)
-  s.lineTo(d,b+r)
-  s.quadraticCurveTo(d,b,d-r,b)
-  s.lineTo(l+r,b)
-  s.quadraticCurveTo(l,b,l,b+r)
-  s.lineTo(l,t-r)
-  s.quadraticCurveTo(l,t,l+r,t)
-  return s
 }
 
 function paired(){

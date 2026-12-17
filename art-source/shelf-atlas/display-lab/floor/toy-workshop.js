@@ -1,6 +1,7 @@
 // Workshop parts in millimetres. Front is +Z, the demonstration deck is Y=0.
 import {
-  BoxGeometry,CatmullRomCurve3,CylinderGeometry,ExtrudeGeometry,Group,
+  BoxGeometry,BufferGeometry,CatmullRomCurve3,CylinderGeometry,ExtrudeGeometry,
+  Float32BufferAttribute,Group,
   Mesh,Shape,SphereGeometry,TubeGeometry,Vector3
 } from 'three'
 import {bake} from './wonder.js'
@@ -53,4 +54,39 @@ export function star(r){
   }
   s.closePath()
   return s
+}
+
+export function rounded(x,y,w,h,r){
+  const s=new Shape(),l=x-w/2,t=y+h/2,b=t-h,d=l+w
+  s.moveTo(l+r,t)
+  s.lineTo(d-r,t)
+  s.quadraticCurveTo(d,t,d,t-r)
+  s.lineTo(d,b+r)
+  s.quadraticCurveTo(d,b,d-r,b)
+  s.lineTo(l+r,b)
+  s.quadraticCurveTo(l,b,l,b+r)
+  s.lineTo(l,t-r)
+  s.quadraticCurveTo(l,t,l+r,t)
+  return s
+}
+
+// Build one mesh for all marks and price strips on the same print sheet.
+export function batch(W,H){
+  const positions=[],uv=[],index=[]
+  function put([a,b,w,h],x,y,z,width,height=width*h/w){
+    const n=positions.length/3
+    for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
+      positions.push(x+(u-.5)*width,y+(v-.5)*height,z)
+      uv.push((a+w*u)/W,1-(b+h*(1-v))/H)
+    }
+    index.push(n,n+1,n+2,n,n+2,n+3)
+  }
+  function finish(){
+    const g=new BufferGeometry()
+    g.setIndex(index)
+    g.setAttribute('position',new Float32BufferAttribute(positions,3))
+    g.setAttribute('uv',new Float32BufferAttribute(uv,2))
+    return g
+  }
+  return {put,finish}
 }
