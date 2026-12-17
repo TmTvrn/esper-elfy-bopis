@@ -1,0 +1,24 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "job_id": "retail/jelly-milk-queue-board",
+  "slug": "jelly-milk-queue-board",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/jelly-milk-queue-board.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-cup.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jelly-milk/jelly-milk-scene-menu.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 627273,
+  "sha256": "55d5cef3615dbd1c7572ac4ac4945272a166ca599614b31114f227666980d6a0",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on 1 regeneration (v1 retained a leafy strawberry; v2 cleanly replaced both fruits with a hollow ruby coil and leafless coral pod with three gold seeds). Full-bleed straight-on deep plum face with exact jeweled pink/amber/violet/pink/turquoise 'Jelly' and warm ivory 'milk', tilted cold domed cup with level blush-pink milk, coral jelly cubes, gold stars, lavender straw, teal band, crisp condensation crescent, ivory splash, and rising apricot arc. Zero prices, extra text, Earth fruit, animals, or A-frame fixtures.",
+  "prompt": "Create a single portrait 2:3 print face for a sandwich board beside a burger counter queue. Supply the graphic straight on, full bleed to four edges, with the physical A-frame, floor, customers and restaurant outside the image. Keep all essential art within the inner 85 percent of the page.\n\nA shopper should recognize the drink from the back of the line. Use a deep plum background. In the upper third use the standalone “Jellymilk” logo once. Keep the rounded letter shapes, tall double l, curled y descender and original spacing. Give the five letters of “Jelly” the clear jeweled colors of the reference in order, pink, amber, violet, pink and turquoise. Keep “milk” opaque and warm ivory. Preserve the cream and blush splash, golden star and pink hearts. Replace the cherry with a hollow ruby coil and the strawberry with a coral pod containing three floating gold seeds. These are local fruits, placed at the same scale and positions as the originals.\n\nBelow it, fill most of the space with a single cold, clear, gently tapered cup of blush-pink milk flecked with translucent coral cubes and a few golden jelly stars. Give it a fitted clear dome, thick lavender straw, a narrow teal band and a sharp crescent of condensation. Tilt it just enough to feel lively while the milk surface stays level. A thick ivory splash sweeps behind the base against a rising apricot arc. Use convincing refraction through the cubes, lively specular highlights and a broad matte field around the straw. The cup should look delicious up close and stay distinct from the splash at a glance. No other text, pricing, Earth fruit, toy charms, promotional stickers, buttons or menus."
+}

@@ -1,0 +1,22 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "root-rising-grove",
+  "job_id": "retail/root-rising-grove",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/root-rising-grove.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/root-rising/root-rising-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 723895,
+  "sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Warm oak boutique alcove featuring the dimensional cutaway semicircle wall relief (muted olive crown above negative-space roots in terracotta) and crisp 'ROOT & RISING' lettering. Reversible woven play rug on terrazzo floor traces continuous branching roots into matching olive leaves; upholstered adult reading chair sits cleanly at the back-right corner, and rolled stock fills the bench cubbies underneath. Zero yoga/meditation sub-copy, zero stray text, zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Hold onto the cutaway semicircle, muted olive crown and negative-space roots in terra cotta. A reversible woven rug doubles as a path game. Follow a branching root to its matching leaf. Display an adult reading chair on one corner and rolls under the bench. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “ROOT & RISING”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

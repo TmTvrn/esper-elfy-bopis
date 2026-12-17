@@ -1,0 +1,23 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "plume-shard-makers",
+  "job_id": "retail/plume-shard-makers",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/plume-shard-makers.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plume-shard/plume-shard-open.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plume-shard/plume-shard-pack.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 677137,
+  "sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Dramatic sculptural shoulder clasp draped over a matte charcoal wool cloak on a tailor's display bust atop a dark stone plinth. Fine silver double-triangle frame locks around a faceted rose-pink turnable jewel clasp, unfurling deep teal iridescent alien vanes across the shoulders with the warm copper-gold sheen center blade echoing the black study. Crisp silver 'PLUME SHARD' plaque; all source gibberish removed; zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Compare the condensed silhouette on the paired card with the fully open teal fan. Keep the fine silver triangle and pink jewel. Turn the gem and a row of iridescent alien vanes unfurls across a cloak shoulder. Give the center vane the warm sheen of the single tall blade on the black study. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “PLUME SHARD”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}
