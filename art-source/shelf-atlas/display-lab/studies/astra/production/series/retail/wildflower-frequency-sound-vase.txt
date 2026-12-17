@@ -1,0 +1,16 @@
+ChatGPT Images · original generation
+Job · retail/wildflower-frequency-sound-vase
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/wildflower-frequency/wildflower-frequency-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/wildflower-frequency/wildflower-frequency-scene.png
+
+Prompt
+Square 1:1 full-bleed box-front art for a pluckable musical instrument toy. Sumptuous studio still life and bold, tactile 1970s screenprinted graphics. Use image one for the lettering and waveform, image two only for the fluted blue vase, clay tabletop and evergreen paper palette. Replace flowers with an original alien design.
+
+Top quarter: reproduce the first logo’s warm rolling deep green letters “Wildflower” rimmed in thick cream, with the o formed from three small folded ribbon loops. Nest “FREQUENCY” on one slim mustard lozenge below. Frame that name with restrained flowing fine gold contour lines, like the source's waves of sound. No conventional flowers or leaves.
+
+Below it, fully visible against dark green textured paper on a warm fired-clay tabletop, a tactile glossy sapphire blue toy vase with wavy vertical fluting, broad rounded foot and a pair of open loop handles. A cream cap with three raised sockets holds three separate detachable resonant stems. Reveal the brass bayonet collar at the front socket and a fine casting line on one handle. Each stem is a springy colored ribbon that loops back into a single hollow arch, winding delicately like blown sugar. Short lilac loop low to the left, medium vermilion loop in front and tallest golden yellow loop leaning right. Each loop has one taut flexible cream strip across its opening for plucking. Catch the middle strip just as it springs back in a bowed curve with two fine, drawn gold motion lines following that curve. Side lighting throws three distinct loop shadows to the right on the paper.
+
+Across a narrow dark green band at the very bottom, draw one thin continuous gold waveform linking exactly four miniature loop pictograms in this order: lilac, red, yellow, lilac. A tiny tune to imitate. No other words, symbols, website elements, people, earthly botanicals or packaging mockup. Output a single square print design to the edges.
+
+Original master · 1254 × 1254 px · native, no upscaling
