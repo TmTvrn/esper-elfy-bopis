@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-red-lacquer
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/melt-house/melt-house-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-red-lacquer.png
+
+Prompt
+Photograph a thick dimensional sign clipped to the top edge of a small ice cream menu at the counter. The camera is very close, just to the right, so the entire plaque reads clearly and we can see its thickness, enameled metal lip and short folded brass feet sitting astride the menu. Let the bottom edge of the picture crop the menu itself down to a narrow printed strip of turquoise, cocoa, warm red and one mustard swoop as in image one. Deeply out of focus behind, a half-lit stack of pale aqua cups and a pale lavender twist of soft serve. The scalloped topper fills most of this nearly square photograph.
+Make the scalloped topper match the FIRST reference's central Melt House emblem in exact silhouette, looping letter spacing, small red accent flanked by aqua sprinkles, thin powder-blue and golden keylines, warm ivory face and red cartouche with cream slab capitals "ICE CREAM". Preserve the meticulously linked lettering "Melt" over "House" of the second reference. Keep “Melt” in chocolate. Change just the word "House" to a continuous wet-look vermilion lacquer stroke raised in low relief off the ivory, as though a sign painter had piped one unbroken cord through all the letters. Preserve the H sweep, curved underline and single little melt drip. Run one slender white reflected highlight from the round o, through its join into the u, unbroken as it rounds the curve. Borrow the material behavior and vermilion only from the very last sample. Rich diffused side light and a thin warm reflected rim to show the rounded edge, slight pooling at the baseline, short shadow of the dimensional script. Hand-finished 1950s signmaking in an off-world ice cream shop. No other lettering, menu text, designer initials, human figures, web controls or standalone logo overlay.
+
+Original master · 1254 × 1254 px · native, no upscaling

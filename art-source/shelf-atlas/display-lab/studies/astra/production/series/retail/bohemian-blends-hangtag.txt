@@ -1,0 +1,11 @@
+ChatGPT Images · original generation
+Job · retail/bohemian-blends-hangtag
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg
+
+Prompt
+One exceptionally tactile luxury knitwear editorial photo, upright 4:5, full bleed. Photograph the EXACT physical tag from the source, now genuinely attached to a deep damson knit wrap, filling three quarters of the picture height. The entire tag is square-on in focus from top edge to foot, an almost imperceptible tip toward raking warm studio light. It sinks into heavy slanting folds of hand knit wool, with a close short shadow beneath the lower edge and the slight compression of wool around card corners. Let plum seed stitches roll away into rich near-black shadow around it. Two oblique, differently sized oval listening-loop apertures with fine tangerine overcasting are knitted into the garment at the side, a turned cuff at lower right reveals a glimpse of brilliant magenta lining. 
+
+Reproduce the source hangtag with painstaking graphic fidelity. Heavy paper, finely toothed matte finish, two diagonal clipped upper corners, gently rounded lower corners and a slight beveled edge, tangerine shoulders flowing through vermilion to deep magenta at foot. One polished brass eyelet. Doubled ochre braided cord goes through it, knots directly above the edge, then goes taut through a sewn wool loop. Center the large broad circular spiral mark, coil spacing even, preserve its detached dot at upper left and curling end at lower right. Reproduce the reference's two lines of lettering exactly, “BOHEMIAN” above “BLENDS”, tall soft psychedelic serif capitals with an inward coiling O, heavy flared stems, a family of round hooked terminals. Spiral and words are a single precisely stamped foil impression, optically shifting violet through muted bronze to luminous yellow gold on the lowest letters. Capture the hairline highlights of depressed foil against the diffuse tooth of the card. No embellishment competing with the brand. Absolutely no other copy, duplicate logos, hands, model, illustration, hanger, pricing or web page.
+
+Original master · 1122 × 1402 px · native, no upscaling

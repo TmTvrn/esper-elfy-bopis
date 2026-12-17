@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-glow-fangs
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/02-mab-coral-enamel/02-mab-coral-enamel_master.png
+art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
+art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-glow-fangs.png
+
+Prompt
+Dark cabinet after closing time. One close horizontal photograph of a physical, three-dimensional Split Grins shelf sign in a little pool of light, viewed from just to the right of center. Match the supplied first enamel badge and second logo for spelling, thick wobbly lettering, outer contour, and spacing: “SPLIT” on the left and “GRINS” on the right, with a protruding little eyeless plum imp as the separator. The plaque runs the breadth of the frame and you can read every letter. Keep the coral glass enamel domed on each letter, narrow gold edging, and little warm cream glints; a blackened brass bracket grips the edge of a smoked glass shelf just below. Let everything behind it fall to a rich unlit violet-black. 
+The central glossy egg-shaped imp with two inward-curling plum tips and two little curled feet is just as wide and a little taller than one letter. No eyes, nose, limbs or ears. Its single feature is a fine vertical grin from crown to floor. Make that grin an actual little zipper with alternating interlocked chunky square teeth in two close rows, a blackened metal runner with a tiny dangling oval pull below. Take from the third image only the spacing and irregular pearly edge of a vertical seam of teeth. Do not depict the doll or any other figures. The zipper teeth alone are made from milky opal phosphorescent enamel with a delicious pale lime internal glow borrowed from the very last sample. Benign glow kisses the immediately adjacent purple edges and runner, fading quickly. Each tooth has a tangible base, beveled end and luminous translucent edge. Give a soft grazing key from the left and one very fine rim along the tips. Restrained highlights, photographic, subtle tool marks. No additional words, faces, packaging, initials, signage, sample lettering or web graphics.
+
+Original master · 2172 × 724 px · native, no upscaling

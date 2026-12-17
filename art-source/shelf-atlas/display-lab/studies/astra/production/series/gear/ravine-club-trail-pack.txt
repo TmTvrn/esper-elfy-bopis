@@ -1,0 +1,12 @@
+ChatGPT Images · original generation
+Job · gear/ravine-club-trail-pack
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ravine-club/ravine-club-scene.png
+
+Prompt
+Vertical 4:5 full-bleed print advertisement for a daypack, for the hiking department of a toy emporium on another world. Make ONE extremely tactile outdoor gear photograph. Dark midnight blue woven field with low padded, curvilinear topographic contour lines like a quilted map. Above the photographed pack create the reference logo as a raised couture patch. Carefully preserve “Ravine” in undulating striated orange sandstone and “CLUB” in layered olive capitals below, bright blue river springing from inside the R, meandering down and right below the letters, then tumbling out of the final e, like the first image. Use miniature hollow rock spires at the crests, no pine trees. The second reference contributes only navy, raised contour lines and woven textures. No web graphics, sales copy or photographs from that page.
+
+The front of the product has become the same canyon. One fully visible orange hiking daypack standing slightly turned on a deep blue floor seamless with the backdrop. Camera looks slightly down from front-left, revealing its depth, padded harness with clipped chest strap and expandable olive side pocket. Rounded overlapping panels of rust-red, russet and sunlit tangerine rugged canvas curve in steps to form the riverbanks. Between them a single meandering bright blue waterproof zipper with generous curves runs diagonally from high left to low right across the face of the pack into the broad front pocket. End on a brushed metal slider with a knotted short cream cord. Repeat the river motif in a small olive and turquoise embroidered patch above the reinforced dark olive base. Stout top loop, precise double stitching, orange bar tacks. Low side light like first sun shows flecked weave, convincing shadows between the layers. Clear large product with an elegant margin. “Ravine CLUB” once is the ONLY lettering visible anywhere. No humans, plants or animals, mountainscape, UI or poster frame.
+
+Original master · 1122 × 1402 px · native, no upscaling

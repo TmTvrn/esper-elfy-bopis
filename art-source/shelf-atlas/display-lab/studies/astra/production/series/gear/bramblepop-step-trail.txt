@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · gear/bramblepop-step-trail
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bramblepop/bramblepop-scene.png
+
+Prompt
+Design one flat, fully finished 3:2 landscape toy package front for “Bramblepop”. A magical physical still life of a balance game with a playful cut-paper frame. Fill to the edges. Keep the reference's sumptuous deep moss-green surround around a single big cream-edged, softly scalloped photographic opening. Let the multicolored brand word hover at top center, crafted from hand-pinched foam letters like the reference, springy and off-kilter but clearly spelling “Bramblepop” once, the B a two-holed moss-green glyph covered with raised contour lines. Carry a few delicate matching contour lines over the border. No other characters or text.
+
+The photograph shows a low winding trail of round, chunky, squishable stepping domes on a smooth sea-green play mat. Emboss generously sized raised concentric tactile paths on top of each, easy for a child to trace with a foot. Four pairs in total: two cobalt domes with three nested simple circles, two coral domes with loose concentric ripples, two golden yellow domes with nested rounded triangles and two violet domes with nested four-petal loops. Seven domes form a loose receding S curve in alternating colors, one violet kept in its case. Show real air between stones. Gently rake amber light across the little sponge holes in the rubbery foam and the changing ridges, tactile highlights with tiny shadows inside every pore.
+
+Foreground right: turn the moss green B into a substantial molded B-shaped carry case lying flat and tipped up toward camera, hinged along the long straight side. Two deep circular wells where the counters of the B would be. The lower well is snugly filled by the eighth, violet stepping dome, the upper well empty with the matching tactile four-lobed pattern pressed into the base. A little latch on the waist. Make the case the most visible object, distinct from the logo above. The background is a pure abstract play space. No Earth plants, animals, children, shoes, hands, buttons, navigation, slogans, signs or UI.
+
+Original master · 1536 × 1024 px · native, no upscaling

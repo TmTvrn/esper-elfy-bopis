@@ -1,0 +1,17 @@
+ChatGPT Images · original generation
+Job · retail/sipzip-bottle-lineup
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene-bottles.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene.png
+
+Prompt
+Create one wide 2:1 shelf header for a family of reusable drinking bottles. Use the supplied SipZip logo intact in silhouette, case and order. The cyan S has a loop cap, the two dotted i forms are filled tubes, and the hot pink p, orange Z and violet p are wound with translucent bands. Keep the entire mark isolated and legible in the left half against saturated aubergine.
+
+Light the right side like a product studio. A broad ivory shape with a wavy edge holds three standing bottles with discernible waterlines, cast shadows and luminous colored edges. At the back left, a tall clear cobalt flask with a ribbed screw cap and bent drinking straw echoes the first everyday scene. In front, a round-ended fuchsia bottle has a short bent spout and a wide frosted grip band that wraps diagonally like the band on the logo. At the right, a shorter lime version has the same band and a closed loop cap. Keep each silhouette readable. Use the second bottle scene for how the bright plastic picks up light through its thickness. One cropped orange tube at the far right echoes the Z.
+
+Supply flat, edge-to-edge sign artwork with restrained studio reflections. The only lettering is “SipZip”. Exclude people, unsupported feature claims, price tags, cans, page navigation and retail fixtures.
+
+Prioritize exact preservation of the first attached graphic on left, consistent material and visual identity across the different bottle sizes, true photorealistic transparent liquids, and the full silhouette of the blue, pink and lime bottle within frame. Fine spiral ridges in the matte clear band on each of the little bottles let water slip away from a wet palm. Strong, simple organization and luminous color for an in-game graphic a visitor can read from across the Wonder Wheel. True ultra wide 2:1.
+
+Original master · 1774 × 887 px · native, no upscaling

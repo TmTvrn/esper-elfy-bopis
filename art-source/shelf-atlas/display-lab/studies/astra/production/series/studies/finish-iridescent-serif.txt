@@ -1,0 +1,12 @@
+ChatGPT Images · original generation
+Job · studies/finish-iridescent-serif
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-iridescent-serif.png
+
+Prompt
+One intimate 4:5 fashion still life, a small jeweler-made spiral clasp in operation beside its matching Bohemian Blends hangtag. Recreate the first photograph closely. Shift the entire attached tag a little to the left to leave a clear space on the right for the clasp. Tag edges just tilted over the coarse deep-plum knit. Double ochre cord in a little knot through a brass eyelet at the top, diagonally clipped shoulders, fine tooth of card with the same tangerine-to-magenta dye transition, soft rounded corners. Preserve both lines of hand-drawn letterforms exactly from image two: "BOHEMIAN" above "BLENDS". Keep the spiral O, the tucked-in tongues of the Bs, flared stems and terminal curls. Keep the printed double spiral with a single detached dot and the violet-to-gold foil as on the reference. No other lettering.
+On the right, fasten a turned-back lip of plum knit to a buttonhole with a SMALL tangible metal clasp sculpted as a physical version of that same spiral. A short hook threaded through the orange blanket stitch holds it in place. Its diameter is approximately the width of the printed spiral. The metal coil has a detached round stud at ten o'clock. There is visible yarn through the open spaces. Its polished bevel is the star: a rippling iridescent band goes from deep electric violet through one narrow flash of cyan to a warm honey-gold edge turning that final hook. Borrow only the prismatic surface and razor-fine golden lip from the last image. Rake a broad, soft light across the paper, a thin white reflection along the bevel. Show the tiny cast shadow where the clasp pinches the knit, bloom of fibers against metal, glint on ochre silk. No sample monogram or designer name, watermark, hand, pricing, sale tags or interface.
+
+Original master · 1122 × 1402 px · native, no upscaling
