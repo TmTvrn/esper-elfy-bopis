@@ -85,3 +85,49 @@ route-sweep now reads both lane centres from `checkout.js` (`const E=lanes[0].x,
 | G3, cabin corner posts | **Fixed.** The bronze strips sit at local z ±1.438, inside the end walls (`freight-car.js`: "recessed into the two end walls"). |
 | G5, `gate()` posts without collision | **Fixed.** Each post now has a 0.29 m solid (0.30 for crew-entry posts) against a 0.26 m visual, plus a `Crew lintel` solid from 2.84 m (`staff.js:43-54`). |
 | Moon Palace trim on 03 (−33.6…−32.3, z 37.34) | Still about 0.1 m proud of the wall at 1.6–3.0 m. Minor. |
+
+## Regression at 45480f9 (shift6, port 5206)
+
+Only the differences from c0caff1 and eba82d8 are listed (V).
+
+| Check | 45480f9 |
+|---|---|
+| route-sweep `--root shift6` | Identical to eba82d8, line for line |
+| `entrance-walk.mjs shift6` | 56/56 pass |
+| Yield sweep (door, pickup counter, crossing, platform) | 22/22 at every position |
+| Standoff walk | **Improved.** x 0.5 and 0.6 now reach the door in 4.07–4.10 s; they stopped by design at eba82d8. Cause: e49e42f's `passCorner` slides the player past the inner corner of a waiting cart. |
+| Outdoor round trip | x 0 and ±0.3 pass. Returning at x −0.6 is still stuck head-on in the outbound lane at (−0.6, −21.56), as at eba82d8 (by design). |
+| Freight boarding (exact contact and wall presses) | All aboard, 0 failures |
+| Full lab suite | 317 pass / 1 fail. The failure is `originals` 177, the same missing-media test as before (numbering shifted by the new tests). |
+
+**Luna Line family cart station (8a269e3).** The new solids are static and sit on the deck's side pockets:
+- **Cart station:** `Luna carts`, x 3.45…5.84, z −33.675…−31.24, 2.94 m tall.
+- **Wayfinder:** `Luna wayfinder`, x −5.83…−3.24, z −33.53…−31.72.
+
+The bell cabs, with Rill and the other drivers, are the existing parked `Motor` solids (16), now dressed by `motorKit`. **They don't move**, so there is no new collision or yield case. The station is 4.5 m from the parked row at z −26.72 and 1.7 m or more from the toy-cart turnaround at z −33.5.
+
+Static sweep (route-sweep with temporary routes L1–L3):
+- A family cart rolling out of the station clears it by 0.15 m. The shopper clears it by 0.60 m.
+- The pier-side lanes at x ±1.85: shopper 0.13 m, cart 0.08 m against the existing entrance piers (unchanged by 8a269e3).
+- The centre gap: 1.85 m.
+
+Live walk with toy-cart traffic warmed for 60 s and 180 s (`r2lf/family.mjs`). All routes complete, and the closest cart-box-to-player gap is 0.06 m, never an overlap:
+
+| Route | Time |
+|---|---|
+| Station → centre gap → door → back | 22.8–23.3 s |
+| Station → pier lane x 1.85 → door at x 1.8 → back | 21.7 s |
+| Wayfinder → pier lane x −1.85 → door at x −1.8 → back | 20.6 s |
+| Shuttle stop (0, −25) → crossing → door → back | 16.7 s |
+
+**Tight point:** the east doorway jamb (x 2.15) and the inbound stream's swept edge (x 1.73) leave a 0.42 m strip. A walker at x 1.6 is inside the inbound lane and stalls head-on, which is by design.
+
+**Proposal:** the yield rule only knows the player's square. If families are ever given a pushed cart, it needs its own footprint in `roomFor`.
+
+**Patches on 45480f9:** `git apply --check` is clean (`play.js` hunks offset by one line). The new receipt crest in `checkout.js` is drawn relative to `x = till.x`, so it follows the till.
+
+In a scratch copy of 45480f9 with the patch applied:
+- route-sweep gives the same improvements as on eba82d8: B1 shopper 0.32 m / cart 0.20 m, the walk completes, and the Lantern Lift landing is 2.68 m deep.
+- Checkout, shopper-route, shopper-service, curve, lift-access, front-doors and arrival-links tests: 41/41 pass.
+- shopperFlow: 22 services (10/12).
+- Order 4472 planner path: 223.16 m. Three-stop pickup: 18.48 s.
