@@ -202,7 +202,7 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
   figure('gloaming_daub',.932,3.728,.153,1.281,-.17)
 }
 
-function tread({rack,box,disk,hero,logo,figure,ball}){
+function tread({rack,box,disk,hero,logo,figure,ball,label}){
   const ids=inventory(23,1,2,3,4,5)
   rack(0,-.644,3.55,.846,3,.576,ids,ink,gold,5)
   const h=rack(-1.108,.52,1.33,1.47,4,.45,ids,blue,gold,2)
@@ -238,10 +238,24 @@ function tread({rack,box,disk,hero,logo,figure,ball}){
     box(lift+k*.375,top-.064,1.064,.076,.032,.017,paper)
   }
   figure('busling',lift+.049,top+.001,.609,.89,-.918)
-  // The next driver waits in the clear triangle below the upper rungs.
-  disk(-.051,deck+.03,.785,.733,.059,.679,cherry)
-  disk(-.051,deck+.067,.785,.668,.017,.642,paper)
-  figure('rollergeist',-.051,deck+.076,.785,.682,.33)
+  // A bus stop tucked under the high end of the ramp. The punched
+  // ticket and the three raised stops read uphill from right to left.
+  disk(-.065,deck+.047,.796,.529,.094,.427,plum)
+  disk(-.065,deck+.253,.796,.077,.466,.077,gold)
+  box(-.065,deck+.48,.806,.589,.33,.119,plum)
+  box(-.065,deck+.48,.869,.549,.281,.017,paper)
+  label('BUS',-.065,deck+.48,.884,0,.409,.207,plum,paper)
+  for(const side of [-1,1])disk(-.065+side*.269,deck+.48,.882,.069,.022,.069,ink,half)
+  box(.58,1.234,1.117,2.48,.041,.02,paper,0,0,-.55)
+  const digits=[['010','110','010','010','111'],['111','001','111','100','111'],['111','001','111','001','111']]
+  digits.forEach((rows,i)=>{
+    const x=1.36-.78*i,y=1.234-(x-.58)*Math.tan(.55)
+    disk(x,y,1.142,.317,.055,.317,plum,half)
+    disk(x,y,1.177,.264,.026,.264,gold,half)
+    rows.forEach((row,j)=>{
+      for(let k=0;k<3;k++)if(row[k]==='1')box(x+(k-1)*.037,y+(2-j)*.037,1.203,.038,.038,.026,ink)
+    })
+  })
   for(let j=0;j<3;j++){
     const u=.564+j*.48
     box(u,2.188,-.52,.425,.37,.44,gold)
@@ -310,11 +324,26 @@ function pillow({rack,hero,box,bead,disk,ball,logo,figure}){
   }
   figure('mendmoss',.526,2.574,.147,.558,-.077)
   figure('lustre_wane',.419,h+.119,.403,.578,.416)
-  for(let k=0;k<4;k++){
-    const x=-.204+k*.48
-    bead(x,h+.115,.867,.534,.216,.341,[sky,pink,gold,mint][k])
-    box(x,h+.058,.896,.476,.087,.294,berry)
+  // From a flat pad to a folded corner to a freestanding cushion arch.
+  // Leave a gap in front of the gatekeeper, including its tiny moon.
+  function cushion(x,y,w,angle,color){
+    bead(x,y,.856,w,.188,.283,color,0,0,angle)
+    bead(x,y,.856,w+.013,.036,.304,paper,0,0,angle)
   }
+  cushion(-.176,h+.091,.501,0,sky)
+  cushion(.81,h+.08,.384,0,pink)
+  cushion(.884,h+.227,.345,.65,mint)
+  for(const side of [-1,1])cushion(1.374+side*.195,h+.212,.518,-side*1.106,mint)
+  cushion(1.374,h+.435,.402,0,plum)
+  // A sewn crescent pennant and a matching patch on the arch.
+  disk(1.125,(h+3.133)/2,.169,.041,3.133-h,.041,gold)
+  ball(1.125,3.153,.169,.095,gold)
+  box(1.38,2.889,.169,.517,.377,.049,plum)
+  for(const [y,z,d] of [[2.889,.204,.273],[h+.435,1.013,.154]]){
+    disk(1.368,y,z,d,.028,d,gold,half)
+    disk(1.417,y+.027,z+.019,d*.775,.019,d*.775,plum,half)
+  }
+  for(let i=0;i<6;i++)box(1.187+i*.074,2.737,.201,.037,.014,.015,paper)
 }
 
 function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
@@ -806,7 +835,7 @@ function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
   }
 }
 
-function orchard({rack,hero,logo,put,disk,bead,ball,box,figure}){
+function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
   const ids=inventory(14,1,2,3,4,5,6,7)
   const h=rack(-.727,-.141,2.025,1.993,2,.482,ids,'#402349',gold,4)
   hero(-.726,h,-.064,2.541,.217)
@@ -826,6 +855,9 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure}){
     }
   }
   const shelf=rack(1.047,.978,1.391,1.115,1,.563,ids,berry,gold,2)
+  // The parent Hatchwood crest stays above the collection name.
+  box(1.047,shelf-.018,1.556,1.437,.231,.087,gold)
+  label('ORCHARD DRAGONS',1.047,shelf-.018,1.608,0,1.394,.193,'#402349',paper)
   for(let i=0;i<3;i++){
     const u=1.047+(i-1)*.474
     disk(u,shelf+.059,1.022,.427,.117,.427,wood)
@@ -843,6 +875,17 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure}){
     }else{
       bead(u,shelf+.342,1.022,.354,.584,.395,i?gold:mint)
       ball(u-.059,shelf+.46,1.162,.055,paper)
+    }
+    // Wing feathers on the mint egg, overlapping scales on its siblings.
+    if(i===0){
+      for(const side of [-1,1])for(let j=0;j<3;j++){
+        bead(u+side*(.083-.013*j),shelf+.378-.052*j,1.201,.178-.031*j,.059,.056,gold,0,0,side*.549)
+      }
+    }else{
+      for(let j=-1;j<=1;j++){
+        const y=shelf+(i===1?.183:.31)+Math.abs(j)*.047
+        put('gem',u+j*.088,y,1.224-.021*Math.abs(j),.116,.135,.054,j?jade:mint)
+      }
     }
   }
   logo('hatch',1.042,3.215,.403,1.776,.534)

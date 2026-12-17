@@ -383,6 +383,8 @@ const views = {
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},
   skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
+  signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
+  tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   till:{from:[-7.1,1.53,10.89],to:[-9.38,1.39,8.77]},
   dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
   coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
@@ -406,6 +408,16 @@ for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
 for(const b of bays) {
   const { x,y,z }=viewPoint(b)
   views['bay'+b.id]={from:[x,y+1.53,z],to:[b.x,y+1.98,b.z]}
+}
+// Translate both points together to keep the adult framing angle. The
+// cart comparison applies to named shots only. Explore keeps its C toggle.
+if(query.has('shot') && query.get('eye')==='cart'){
+  for(const {from,to} of Object.values(views)){
+    const floor=levelOf({y:from[1]})*STEP
+    const drop=from[1]-floor-.95
+    from[1]-=drop
+    to[1]-=drop
+  }
 }
 async function play(){
   if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
