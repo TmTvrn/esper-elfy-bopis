@@ -1,54 +1,80 @@
-// A bathysphere port at the end of the deep-sea aisle. The little pink
-// bells behind the glass repeat the jelly tower beside the boxed toys.
+// Twill's woven star chart. The port is a shallow, layered relief with
+// open harps around a bright amber spindle, like the visitor overhead.
 import { STEP } from './curve.js'
+import { twillRelief } from './twill-relief.js'
 
 const {sin,cos,PI}=Math
 const ink='#101943',brass='#bb6925',gold='#ffc34a',milk='#fff4ca'
 const aqua='#41edf1',mint='#91fff3',pink='#ff75ad',lilac='#bb90fa'
+
 export function abyssWindow({put,box,ball}){
-  const x=-42.4, y=STEP+2.32, z=41.45
-  function jewel(u,h,w,d,c,offset=.14){
-    put('gem',x+offset,y+h,z+u,.046,d,w,c)
+  const x=-42.4,y=STEP+2.32,z=41.45
+  for(const [r,c,offset] of [[1.931,ink,.016],[1.872,brass,.033],[1.831,gold,.048],
+    [1.769,ink,.06],[1.577,aqua,.073],[1.533,'#154275',.085],[1.482,ink,.098]]){
+    put('rod',x+offset,y,z,2*r,.015,2*r,c,0,0,PI/2)
   }
-  for(const [r,c,offset] of [[1.87,ink,.025],[1.82,brass,.05],[1.764,gold,.067],[1.69,ink,.083],
-    [1.555,aqua,.092],[1.497,'#073864',.106]]){
-    put('rod',x+offset,y,z,2*r,.022,2*r,c,0,0,PI/2)
+  function stamp(type,u,h,layer,w,d,c,a=0){
+    put(type,x+.113+.0093*layer,y+h,z-u,.012,d,w,c,-a)
+  }
+  function trace(u,h,v,k,layer,w,c){
+    stamp('box',(u+v)/2,(h+k)/2,layer,w,Math.hypot(u-v,h-k)+w*.4,c,Math.atan2(v-u,k-h))
   }
   for(let i=0;i<24;i++){
-    const a=i*PI/12
-    ball(x+.106,y+1.62*cos(a),z+1.62*sin(a),i%3?.074:.132,i%3?gold:milk)
+    const a=i*PI/12,u=sin(a),h=cos(a)
+    stamp('gem',1.66*u,1.66*h,0,i%3?.104:.173,i%3?.135:.27,i%3?mint:gold,a)
+    if(!(i%3))stamp('bulb',1.66*u,1.66*h,1,.092,.092,milk)
+    if(i%3===1)stamp('gem',1.44*u,1.44*h,0,.048,.173,aqua,a)
   }
-  // Three jellyfish and the curled tendrils under their skirts.
-  for(const [u,h,s,c] of [[-.77,.14,.58,lilac],[-.05,.55,1,pink],[.79,-.08,.55,mint]]){
-    put('bead',x+.136,y+h,z+u,.057,.65*s,.945*s,c)
-    put('bead',x+.171,y+h-.166*s,z+u,.037,.2*s,1.075*s,ink)
-    for(let i=-2;i<=2;i++){
-      const v=u+i*.205*s
-      put('bead',x+.189,y+h-.17*s,z+v,.047,.2*s,.2*s,i%2?c:milk)
-      const len=(.72+.26*sin(i*1.6+1.8))*s
-      for(let k=0;k<4;k++){
-        const a=.068*sin(k*PI/2)*s,b=.068*sin((k+1)*PI/2)*s
-        put('bead',x+.171,y+h-.23*s-len*(k+.5)/4,z+v+(a+b)/2,
-          .041,1.38*Math.hypot(len/4,b-a),.067*s,c,-Math.atan2(b-a,len/4))
+
+  // Two tracks of small inlaid lights cross behind the catcher. A large
+  // star at either side feeds the strings through the brass casing.
+  for(const s of [-1,1]){
+    for(let i=0;i<24;i++){
+      const a=(i+.5)*PI/24
+      stamp('gem',s*1.377*sin(a),1.377*cos(a),0,.032,.074,i%4?lilac:gold,a*s)
+    }
+    for(const [u,v,r] of [[.05,1.063,.098],[.644,-.838,.142],[.982,-.233,.067],
+      [.435,-1.166,.06],[.243,.668,.054],[.74,.353,.038],[1.138,.548,.065]]){
+      stamp('gem',s*u,v,0,r*.58,r*1.82,milk)
+      stamp('gem',s*u,v,0,r*1.52,r*.46,pink)
+    }
+    const lane=t=>[s*(1.873+t*1.917),.41*sin(PI*t*1.5)]
+    for(let i=0;i<10;i++){
+      const [u,h]=lane(i/10),[v,k]=lane((i+1)/10)
+      trace(u,h,v,k,0,.035,aqua)
+      trace(u,-h,v,-k,0,.031,lilac)
+      if(i===7||i===9)stamp('gem',u,0,1,.074,.207,gold)
+    }
+    for(const [u,h,r] of [[2.48,0,.62],[3.21,1.024,.24],[2.87,-1.007,.18]]){
+      stamp('gem',u*s,h,1,r*.51,r*1.77,brass)
+      stamp('gem',u*s,h,2,r*1.24,r*.54,gold)
+      stamp('gem',u*s,h,3,r*.34,r*1.43,milk)
+      stamp('bulb',u*s,h,4,r*.34,r*.34,mint)
+    }
+  }
+  twillRelief(stamp)
+  // The same double strand travels out of the port and through each
+  // row of lights. Keep a quiet lane between them for the moving figure.
+  for(const depth of [39.17,44.41]){
+    for(const side of [-1,1]){
+      for(let i=0;i<40;i++){
+        const a=i*PI/8,b=(i+1)*PI/8
+        const u=-41.45+1.31*i/8
+        const z=depth+.401*side*sin(a),dz=.401*side*(sin(b)-sin(a))
+        box(u+1.31/16,STEP+4.926,z+dz/2,Math.hypot(1.31/8,dz)+.012,.041,.037,
+          side<0?'#754c91':'#117892',0,-Math.atan2(dz,1.31/8))
       }
-      jewel(v,h-.238*s-len,.113*s,.218*s,milk,.163)
     }
-    for(const sign of [-1,1]){
-      put('bead',x+.177,y+h+.014*s,z+u+sign*.168*s,.044,.108*s,.108*s,ink)
-      put('bead',x+.2,y+h+.037*s,z+u+sign*.168*s+.012*s,.024,.053*s,.053*s,milk)
+    for(let i=0;i<5;i++){
+      put('gem',-41.45+1.31*(i+.5),STEP+4.914,depth,.161,.117,.368,i%2?gold:aqua)
     }
-  }
-  for(let i=0;i<24;i++){
-    const a=i*2.399,r=1.21+.174*cos(i*.7)
-    jewel(sin(a)*r,cos(a)*r,.045,.11,i%3?aqua:mint)
   }
   for(let j=0;j<6;j++){
-    const x=-41.45+1.31*j
-    // Shallow ribs below the ceiling leave the full clearance for the fins.
-    box(x,STEP+4.98,41.51,.078,.12,8.54,j%2?'#105481':'#0c6d8b')
-    for(const z of [39.17,44.41]){
-      put('rod',x,STEP+4.89,z,.225,.13,.225,brass)
-      ball(x,STEP+4.79,z,.211,mint)
+    const u=-41.45+1.31*j
+    box(u,STEP+4.98,41.51,.078,.12,8.54,j%2?'#105481':'#0c6d8b')
+    for(const depth of [39.17,44.41]){
+      put('rod',u,STEP+4.89,depth,.225,.13,.225,brass)
+      ball(u,STEP+4.79,depth,.211,mint)
     }
   }
 }

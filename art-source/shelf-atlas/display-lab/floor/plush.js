@@ -1,3 +1,5 @@
+import { liloon } from './liloon.js'
+
 // Attic islands. Atlas 124 sets the rounded footprint and colour bands.
 // Atlas 134 supplies the Moon Buddies, rover showcase and rocket cartons.
 const pi=Math.PI, tau=pi*2, {sin,cos}=Math
@@ -12,22 +14,32 @@ function toy(put,x,y,z,a=0,s=1) {
       width*s,height*s,depth*s,color,rx,a,rz)
 }
 
-function buddy(put,x,y,z,a,s,c,kind) {
-  const p=toy(put,x,y,z,a,s)
-  // Floppy tassels, bunched feet, a sewn-in bib and two button eyes.
-  p('bead',0,.31,0,.74,.65,.66,c)
-  p('bead',0,.692,.024,.95,.68,.71,c,0,.058*sin(z*8))
-  p('bulb',0,.316,.27,.417,.375,.16,milk)
-  for(const k of [-1,1]) {
-    p('gem',k*.29,.123,.215,.37,.258,.44,c)
-    p('rod',k*.199,.727,.329,.161,.11,.193,ink,pi/2)
-    p('bulb',k*.199-.022,.751,.387,.056,.058,.025,milk)
-    if(kind===0) p('gem',k*.417,.736,.015,.268,.479,.312,c,0,-k*1.14)
-    if(kind===1) p('gem',k*.275,.961,-.002,.228,.424,.223,c,0,-k*.52)
+// A Soft Studio pincushion in its first spin. A curled strand of fleece
+// climbs out of the top, long before it grows into the loop on the wall.
+function spindle(p,c,phase) {
+  const tilt=(phase-1)*.255,teal='#0f7170',plum='#562254'
+  const thread=[rose,teal,gold][phase]
+  p('bead',0,.345,0,.886,.611,.587,c,0,tilt)
+  for(const k of [-1,1]){
+    p('rod',0,.34+k*.284,0,.747,.112,.529,plum)
+    p('rod',0,.34+k*.266,0,.769,.064,.558,thread)
+    for(const a of [-.746,.746])p('box',k*.335,.339+k*.024,.194,.124,.032,.027,milk,0,a)
   }
-  if(kind===2) {
-    p('rod',0,1.058,0,.035,.23,.035,gold)
-    p('bulb',0,1.186,0,.196,.196,.196,mint)
+  p('rod',0,.346,.246,.501,.128,.501,plum,pi/2)
+  p('rod',0,.346,.312,.411,.066,.411,gold,pi/2)
+  p('rod',0,.346,.338,.336,.052,.336,ink,pi/2)
+  p('gem',0,.346,.381,.223,.306,.066,mint,0,-.36)
+  for(const k of [-1,1])p('bulb',k*.018,.346+k*.051,.403,.076,.079,.057,ink)
+  p('box',0,.346,.433,.023,.11,.023,gold,0,-.34)
+  p('bulb',-.053,.414,.418,.052,.042,.022,milk)
+  // Three loose pins and a tuft of spun yarn silhouette against the air.
+  for(let i=0;i<3;i++){
+    const x=-.032-i*.128,y=.916-i*.086
+    p('rod',x*.77,y-.113,0,.035,.273,.035,plum,0,.26*i)
+    p('bulb',x,y,0,.15,.15,.15,[gold,rose,teal][i])
+  }
+  for(let i=0;i<3;i++){
+    p('bulb',.117+i*.106,.786-.057*Math.abs(i-1),.037,.226,.236,.233,milk)
   }
 }
 
@@ -46,7 +58,7 @@ function softIsland({box,put,solid,logo,figure}) {
   tray(1.19,.77,2.08,ink)
   const colors=['#ad1e54','#ed3873',rose,sky]
   for(const [i,c] of colors.entries()) {
-    const bottom=.29+i*.61, y=floor+bottom+.024
+    const bottom=.29+i*.61, y=floor+bottom
     tray(bottom-.041,1.42,.115,milk)
     tray(bottom-.031,1.425,.06,gold)
     tray(bottom-.037,1.43,.023,i%2?mint:rose)
@@ -57,20 +69,26 @@ function softIsland({box,put,solid,logo,figure}) {
         if(side<0 && Math.abs(j)<2){
           if(i===2)continue // The sign occupies this part of the curved shelf.
           if(i===3){
-            figure('orbitot',x+r*sin(a),y,center+r*cos(a),.526,a)
+            figure('orbitot',x+r*sin(a),y+.024,center+r*cos(a),.526,a)
             continue
           }
         }
-        buddy(put,x+r*sin(a),y,center+r*cos(a),a+.086*sin(j*i),.46,c,[2,1,1,0][i])
+        liloon(toy(put,x+r*sin(a),y+.0175,center+r*cos(a),a+.086*sin(j*i),.46),c,[2,1,1,0][i])
       }
       for(let j=0;j<4;j++) {
         const z=front+.24+j*.5
-        buddy(put,x+side*1.114,y,z,side*pi/2+.08*cos(j),.455,c,i%3)
+        liloon(toy(put,x+side*1.114,y+.0165,z,side*pi/2+.08*cos(j),.455),c,i%3)
       }
     }
   }
   tray(2.151,.773,.068,ocean)
-  buddy(put,x,floor+2.186,front,pi,1.02,lime,2)
+  // The little pilots stand in front of the sample. A spring of launch
+  // vapour lifts the big crescent clear of their domes.
+  for(let j=0;j<4;j++){
+    const w=.778-j*.104
+    put('bead',x,floor+2.296+j*.149,front-j*.095,w,.255,w,j%2?mint:milk)
+  }
+  liloon(toy(put,x,floor+2.851,front-.285,pi,1.058),lime,2,true)
   // Carry packs on a short two-sided raised rack inside the ring of plush.
   for(const k of [-1,1]) {
     for(let j=0;j<4;j++) {
@@ -116,7 +134,7 @@ function mobile(put,x,y,z) {
     craft('spire',-.672,.237,0,.47,.926,.23,c,0,.51)
     craft('rod',-.82,-.139,0,.428,.363,.428,gold,0,pi/2)
     craft('gem',-1.045,-.139,0,.484,.237,.237,mint)
-    buddy(put,x+dx,y+.632,z+dz,a+.65,.508,[sky,rose,lime][i],i)
+    liloon(toy(put,x+dx,y+.682,z+dz,a+.65,.508),[sky,rose,lime][i],i)
   }
 }
 
@@ -262,7 +280,7 @@ function starline({put,box,solid,ball,label,art,figure,logo}) {
   // From the approach these hang either side of the globe. The slogan
   // rides toward the aisle so it cannot disappear behind the craters.
   globe('rod',-1.744,1.501,.455,.018,3.504,.018,gold)
-  buddy(put,x-1.744,floor+3.625,z+.455,pi+.28,.804,milk,2)
+  liloon(toy(put,x-1.744,floor+3.625,z+.455,pi+.28,.804),milk,2,true)
   const a=pi+1.02, u=x+1.54, v=z-1.4
   put('rod',u,floor+6.19,v,.015,2.968,.015,gold)
   box(u,floor+4.29,v,.861,.861,.861,cherry,0,a)
@@ -317,7 +335,7 @@ function softStudio({put,box,ball,solid,label,art,logo,figure}) {
           figure('patchgrowl',x+sign*.754,h,zz,.481,a+.136)
           continue
         }
-        buddy(put,x+sign*.754,h,zz,a+.078*sin(j),i?.432:.469,c,(j+i)%3)
+        spindle(toy(put,x+sign*.754,h,zz,a+.078*sin(j),i?.432:.469),c,(j+i)%3)
       }
     }
     // Side pegs carry the workshop's own packets of thread and trims.

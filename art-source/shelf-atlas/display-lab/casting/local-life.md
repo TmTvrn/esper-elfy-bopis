@@ -13,6 +13,14 @@ Start with a place and a need. Sketch a silhouette someone could recognize from 
 | Lumae | Their faces hang inside a hollow crystal chime. The little passenger is growing a first prism. | [Sporelight Drifter](refs/sporelight_drifter.jpg) and [Shardling](refs/amethyst_crawler.jpg) |
 | Folds | Each grows from a well of ink. A strip of paper unfolds to read a parcel and compresses to leave a seal. Look for the unprinted tail behind each face. | [Windup Envoy](refs/windup_envoy.jpg) and [Springjeer](refs/springjeer.jpg) |
 
+## Finding light
+
+[Twill](../floor/?shot=glider) gathers light in six open harps. Watch the strings glow in turn, then look at the spool between them. The [porthole](../floor/?shot=porthole) shows the full spread. The youngest ones on the wall still hold their strings together.
+
+At [Moon Buddies](../floor/?shot=plush-head), each Liloon steers by shifting the weight of a moon along the inside of its cradle. Compare the crescent that [Selene](refs/selene.jpg) carries with the face of [Nebula](refs/nebula.jpg). Try following the curve from the soft shelf toys to the passenger overhead.
+
+[Sapwells](../floor/?shot=forest) collect sap in a lantern with a single turning wick. The arch comes from [Lampstalker](refs/lampstalker.jpg), the amber from [Resin](refs/resin.jpg) and the overlapping mantle from [Fadefrond](refs/fadefrond.jpg). Look for the little ones under the bough. The streak of light inside a Sapwell marble takes its name from that wick.
+
 ## Steam and paper
 
 A Chimepuff pulls rising steam through pleats in its belly and sounds a chord through three pipes. Follow the shapes from the young over the [restroom door](../floor/?visit=guest) to the locomotive whistle at Snack Express and the buns at [Chimepuff Picnic](../floor/?visit=terrace). The three lenses outside the Lantern Lift belong to a different creature. Look for its smaller relative beside Moplurk. Look for the folded undersides of the ink gliders above Paper Works.

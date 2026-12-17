@@ -1,3 +1,5 @@
+import { liloon } from './liloon.js'
+
 // Attic rear wall. Coordinates run left to right along the customer's view.
 // 134 supplies the launch windows and travel posters, 025 the sewing kits.
 const pi=Math.PI,half=pi/2,{sin,cos}=Math
@@ -68,18 +70,12 @@ function moonport(api){
   disc(x,y,1.93,1.087,gold)
   disc(x,y,1.971,.94,navy)
   for(let j=0;j<12;j++)ball(x+.585*cos(j*pi/6),y+.585*sin(j*pi/6),1.929,.054,cream)
-  function passenger(x,y,z,s,c){
-    oval(x,y,z,.82*s,.638*s,.283*s,c)
-    for(const k of [-1,1]){
-      oval(x+k*.391*s,y+.083*s,z,.19*s,.33*s,.127*s,c,0,0,-k*.644)
-      oval(x+k*.167*s,y+.025*s,z+.131*s,.187*s,.237*s,.063*s,ink)
-      ball(x+(k*.167-.018)*s,y+.072*s,z+.166*s,.053*s,cream)
-    }
-    oval(x,y-.107*s,z+.146*s,.09*s,.056*s,.045*s,teal)
-    put('rod',x,y+.323*s,z,.036*s,.196*s,.036*s,gold)
-    ball(x,y+.435*s,z,.123*s,mint)
+  function passenger(x,y,z,s,c,phase){
+    const draw=(shape,u,v,t,w,h,d,tint,rx,rz)=>
+      put(shape,x+s*u,y+s*v,z+t*s*.32,w*s,h*s,d*s*.32,tint,rx,0,rz)
+    liloon(draw,c,phase,true)
   }
-  passenger(x,y-.073,2.045,.908,'#c7f258')
+  passenger(x,y-.421,2.119,.822,'#c7f258',1)
   row(-3.26,.258,1.322,5.565,.597,[1,1,1,1,1,1,1,1])
   row(-3.26,.986,1.278,5.565,.597,[6,6,6,6,6,6,6,6,6,6,6,6])
   box(-3.26,1.736,.726,5.652,.242,1.393,teal)
@@ -108,8 +104,7 @@ function moonport(api){
   for(const [i,c] of flight.entries()){
     const u=.661+i*2.154
     for(const [d,z,tint] of [[2.078,.56,coral],[1.968,.612,cream],[1.772,.672,ink]])disc(u,3.155,z,d,tint,.131)
-    passenger(u,2.993,.821,1.485,c)
-    for(const k of [-1,1])oval(u+k*.43,2.416,1.019,.425,.316,.463,c)
+    passenger(u,2.39,.893,1.515,c,i)
     row(u,.272,1.351,2.113,.663,[3,3,3])
     row(u,1.067,1.285,2.113,.656,[4,5,4])
     box(u,1.977,.797,2.144,.446,1.369,cream)

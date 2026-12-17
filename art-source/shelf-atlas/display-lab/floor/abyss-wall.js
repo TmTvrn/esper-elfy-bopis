@@ -1,7 +1,8 @@
+import { twillRelief } from './twill-relief.js'
 import { nameplate } from './nameplate.js'
 
-// Atlas 001. The aquarium runs behind the stock, from a tower of luminous
-// jellies to a walk-in-scale version of the boxed exploration submarine.
+// Atlas 001. The aquarium runs behind the stock, from a tower of little
+// light weavers to a walk-in-scale version of the boxed exploration submarine.
 const ink='#0a1941',deep='#082e61',blue='#125196',sea='#1082ad',aqua='#18d6d1'
 const ice='#a2fff7',paper='#fff6de',gold='#ffc23c',brass='#c2742c',red='#ef4650'
 const pink='#ff8dba',lilac='#bd8eff',half=Math.PI/2
@@ -82,20 +83,18 @@ function reef(api){
   box(0,4.696,.825,11.84,.033,.029,ice)
   logo('abyss',-1.765,4.038,1.174,4.747,1.462)
 
-  // Two little bells drift behind the ballerina, with thin luminous
-  // filaments dipping toward the refill boxes.
-  function jelly(x,y,v,d,c){
-    put('bead',x,y,v,d,.631*d,.729*d,c)
-    put('rod',x,y-.135*d,v,d,.088*d,.741*d,ice)
-    for(let j=-2;j<=2;j++){
-      const h=d*(.78+.29*Math.cos(j*2.49+x))
-      put('bead',x+j*.131*d,y-.13*d-h/2,v+.066*j,.064*d,h,.068*d,j%2?c:ice,0,0,.104*j)
-    }
-    ball(x-.186*d,y+.124*d,v+.284*d,.102*d,paper)
-  }
+  // Two young weavers above the dancer, their harps still folded.
+  // Suspended medallions pick up the star chart at the far end of the aisle.
   ballet(api,-4.952)
-  jelly(-5.36,4.116,.686,.627,pink)
-  jelly(-4.493,3.906,.718,.482,lilac)
+  for(const [x,y,k,c] of [[-5.508,4.078,.282,coral],[-4.43,4.101,.249,lilac]]){
+    put('rod',x,4.333,1.159,.024,.206,.024,gold)
+    for(const [z,r,tint] of [[1.153,2.17,gold],[1.177,2.05,c],[1.201,1.94,ink]]){
+      put('rod',x,y,z,k*r,.026,k*r,tint,half)
+    }
+    twillRelief((kind,u,v,z,w,h,tint,a=0)=>{
+      put(kind,x+u*k,y+(v-.092)*k,1.223+.009*z,k*w,k*h,.014,tint,0,0,-a)
+    },true)
+  }
   for(const [x,y,d] of [[-4.007,3.021,.098],[-3.941,3.202,.148],[-2.612,2.957,.207],
     [.278,3.175,.127],[.543,3.358,.197],[.785,3.234,.096],[4.697,4.306,.144],[4.814,4.478,.083]]){
     disc(x,y,.392,d,ice)

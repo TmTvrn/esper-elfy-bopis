@@ -117,7 +117,7 @@ export function addMarbles({box,ball,label,put,solid,art,logo}) {
     }
     box(a-.354,.498,b,.056,.504,.537,blue)
     label('MARBLES',a-.39,.569,b,-pi/2,.489,.164,blue,white)
-    label(s>0?'SWIRL':'CAT EYE',a-.39,.383,b,-pi/2,.473,.154,blue,honey)
+    label(s>0?'SWIRL':'SAPWELL',a-.39,.383,b,-pi/2,.473,.154,blue,honey)
     for(let ring=0;ring<3;ring++) {
       const count=[11,6,1][ring],r=[.292,.158,0][ring]
       for(let i=0;i<count;i++) {

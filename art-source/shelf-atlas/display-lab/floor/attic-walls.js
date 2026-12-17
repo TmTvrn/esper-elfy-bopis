@@ -351,7 +351,10 @@ function forest(api) {
   put('gem',.293,6.255,.614,.184,.554,.241,pearl)
   put('gem',.293,6.255,.614,.531,.174,.194,gold)
   for(const [x,k] of [[-5.644,1],[-1.141,-1],[1.421,1],[5.615,-1]]) {
-    branch(x,1.622,x+k*.384,4.946,.922,.549,.653,bark)
+    // Put the lower trunk behind the curved stock rail. Only step
+    // forward to meet the bough above the row of young Sapwells.
+    branch(x,1.622,x+.166*k,3.045,.357,.534,.412,bark)
+    branch(x+.15*k,2.858,x+.384*k,4.946,.868,.549,.743,bark)
     branch(x+.4*k,4.755,x,6.321,.922,.387,.582,bark)
     branch(x+.197*k,3.837,x+1.552*k,5.67,.925,.32,.565,bark)
     for(let i=-2;i<=2;i++) {
@@ -360,30 +363,82 @@ function forest(api) {
       put('gem',xx,y+.465,1.232,.354,.666,.326,i%2?sea:lime,0,0,-.42*i)
     }
   }
-  // A cuff of colourful tassels, with low floppy paws resting on the lip.
-  function plush(x,y,z,size,c,n,giant=false) {
-    const p=(type,u,v,w,a,b,d,color,rz=0)=>put(type,x+u*size,y+v*size,z+w*size,a*size,b*size,d*size,color,0,0,rz)
-    p('bead',0,.409,0,.866,.75,.725,c)
-    p('bead',0,.815,.087,1.031,.79,.748,c)
-    p('bulb',0,.612,.375,.694,.398,.159,ivory)
-    p('gem',0,.699,.473,.124,.075,.062,aubergine)
-    for(const s of [-1,1]) {
-      p('gem',s*.369,1.088,.012,.271,.59,.268,n%2?ice:blush,-s*(n%3?.59:.966))
-      p('bead',s*.288,.154,.208,.333,.317,.378,c)
-      p('bead',s*.22,.865,.425,.166,.205,.097,ink)
-      p('bulb',s*.22-.022,.892,.477,.04,.047,.02,pearl)
-      if(giant) {
-        p('bead',s*.343,.724,.373,.147,.073,.024,blush)
-        p('bead',s*.596,.587,.198,.547,.63,.433,sea,-s*.833)
-        p('gem',s*.684,.768,.355,.23,.521,.124,ice,-s*.823)
-        p('gem',s*.438,.952,.274,.124,.309,.105,lime,-s*.97)
-        p('bead',s*.291,.167,.395,.211,.105,.053,ivory)
+  // Sapwells gather sap in a warm lantern on the bough. One wick turns
+  // back on itself to watch the light ripen below. The bend comes from
+  // Lampstalker (Gallery 317), the amber from Resin (735) and the shingled
+  // mantle from Fadefrond (380). The young have a shorter, lower arch.
+  function sapwell(x,y,z,size,c,n,giant=false) {
+    const reach=giant?1:.783, rise=giant?1:.746+.035*cos(n*4.6)
+    const part=(type,u,v,t,w,h,d,color,a=0)=>
+      put(type,x+u*size*reach,y+v*size*rise,z+t*size,w*size*reach,h*size*rise,d*size*reach,color,0,0,a)
+    const puff=(...args)=>part('bulb',...args)
+    const facet=(...args)=>part('gem',...args)
+    // A ring of grippers fits the curve of the branch. The gold inside
+    // the well shines through its split and runs down the middle root.
+    part('bead',-.087,.361,0,.952,.638,.658,ink)
+    part('bead',-.079,.356,.033,.867,.592,.662,c)
+    for(const k of [-1,0,1]){
+      const u=-.074+k*.344,v=Math.abs(k)
+      puff(u,.128+.033*v,.153-.106*v,.295,.254,.384,c,k*.649)
+      if(giant)facet(u-.043*k,.148+.038*v,.343-.113*v,.136,.257,.062,teal,k*.639)
+    }
+    puff(-.074,.371,.281,.506,.474,.211,aubergine)
+    part('bead',-.074,.373,.313,.46,.435,.213,'#ff7037')
+    facet(-.074,.345,.423,.293,.395,.108,gold)
+    facet(-.079,.347,.472,.133,.23,.059,pearl,.045)
+    if(giant){
+      for(let j=0;j<7;j++){
+        const u=-.42+j*.119
+        facet(u,.623-.014*(j-3)**2,.269,.211,.27,.118,j%2?sea:teal,-.237*(j-3))
+      }
+      for(const k of [-1,1]){
+        // Bright streaks in the polished amber and a dark framing edge.
+        facet(-.074+k*.185,.362,.407,.049,.133,.025,ivory,.261*k)
+        facet(-.074+k*.331,.223,.346,.201,.421,.129,teal,-k*.525)
+        facet(-.074+k*.331,.236,.409,.063,.246,.032,ice,-k*.525)
+        puff(-.071+k*.306,.339,.315,.059,.059,.047,ivory)
+        puff(-.073+k*.257,.254,.331,.044,.044,.041,ivory)
+      }
+      puff(-.073,.119,.365,.093,.099,.059,gold)
+    }
+    // An open arch, visibly hollow between the rising stem and the lens.
+    const vine=[[-.345,.504],[-.582,.746],[-.62,1.121],[-.455,1.401],
+      [-.179,1.501],[.09,1.429],[.171,1.275]]
+    for(let i=1;i<vine.length;i++){
+      const [x,y]=vine[i-1],[u,v]=vine[i]
+      const a=Math.atan2(y-v,x-u)
+      const ribbon=(z,w,d,tint)=>part('box',(x+u)/2,(y+v)/2,z,Math.hypot(x-u,y-v)+w*.424,w,d,tint,a)
+      ribbon(-.016,.164,.215,ink)
+      ribbon(.061,.112,.119,c)
+      if(giant)ribbon(.131,.032,.033,sea)
+      if(giant&&i%2===1){
+        puff(u,v,.059,.176,.178,.172,teal)
+        puff(u,v,.144,.075,.078,.054,gold)
+        facet(u-.114,v+.034,.054,.157,.359,.148,sea,1.141)
+        facet(u-.123,v+.037,.128,.055,.245,.057,ice,1.141)
       }
     }
-    if(giant) {
-      for(const i of [-1,0,1]) p('gem',i*.134,1.207-.04*Math.abs(i),.093,.155,.391,.138,gold,-i*.368)
-      p('gem',0,.355,.386,.187,.237,.088,gold)
-      for(let k=-4;k<=4;k++) p('box',k*.057,.562+.024*k*k*.21,.456,.028,.013,.014,bark,.147*k)
+    // The gaze follows the seed. A dark shade and the bright opening
+    // inside it are visible from the shelf and from below the bough.
+    const dx=.13+.036*sin(4.6*n)
+    part('bead',dx,.997,.127,.676,.667,.523,ink,.172)
+    part('bead',dx-.027,.966,.201,.56,.518,.462,gold,.172)
+    puff(dx-.049,.959,.357,.453,.416,.252,ivory)
+    puff(dx-.079,.935,.431,.275,.287,.162,ink)
+    facet(dx-.101,.914,.504,.103,.218,.05,ice,-.229)
+    if(giant){
+      // Seven facets under the lit shade focus the lens on the reservoir.
+      for(let i=-3;i<=3;i++){
+        const a=i*.413
+        facet(dx-.034+.267*sin(a),.971-.25*cos(a),.323,.076,.121,.047,
+          i%2?sea:gold,a)
+      }
+    }
+    puff(dx-.029,1.005,.499,.066,.066,.04,pearl)
+    part('bead',dx+.022,1.223,.09,.813,.317,.647,c,.151)
+    for(let k=-1;k<=1;k++){
+      facet(dx+.251*k,1.227+.028*k,.379-.045*Math.abs(k),.305,.265,.153,c,.047-.268*k)
+      if(giant)facet(dx+.251*k,1.234+.028*k,.452-.045*Math.abs(k),.107,.141,.042,ice,-.268*k)
     }
   }
 
@@ -413,7 +468,9 @@ function forest(api) {
   }
   for(let i=-9;i<=9;i++) {
     const x=i*.63
-    plush(x,1.727,front(x)-.222,.498+.056*cos(i*7.67),[lime,sea,sky,grape,rose,blush][Math.floor((i+9)/3)%6],i)
+    // A moss bolster lifts even the shortest roots above the wavy lip.
+    put('bead',x,1.804,front(x)-.229,.561,.299,.491,i%2?moss:teal)
+    sapwell(x,1.945,front(x)-.222,.498+.056*cos(i*7.67),[lime,sea,sky,grape,rose,blush][Math.floor((i+9)/3)%6],i)
   }
 
   // A shelf-sized creature peeks over a broad bough, its smaller siblings
@@ -425,7 +482,7 @@ function forest(api) {
     put('bead',x,y,1.779,.664,.435,.78,j%2?moss:leaf)
     put('gem',x+.074,y-.262,2.071,.215,.361,.129,j%2?lime:sea,0,0,j*.13)
   }
-  plush(-3.263,3.451,1.862,2.338,lime,1,true)
+  sapwell(-3.263,3.451,1.862,2.338,lime,1,true)
   for(const [i,x] of [-5.297,-4.365,-2.623,-1.607].entries()) {
     const y=3.453+.079*(x+3.21)**2
     box(x,y-.333,1.732,.025,.704,.025,gold)
@@ -462,15 +519,16 @@ function forest(api) {
   for(const [y,x0,x1,houses] of village) {
     branch(x0,y,x1,y,1.428,.158,1.394,bark)
     branch(x0,y+.065,x1,y+.065,2.11,.061,.146,lime)
-    branch(x0,y-.716,x0+.904,y,1.502,.155,.201,bark)
+    // Brace the low level from the rear so the props can be seen.
+    branch(x0,y-.716,x0+.904,y,y<3?.597:1.502,.155,.337,bark)
     for(const [x,w,c,cap] of houses) cottage(x,y+.081,1.544,w,c,cap)
     for(let x=x0+.118;x<x1;x+=.419) {
       put('gem',x,y-.111,2.119,.227,.288,.115,sea,0,0,.534*sin(13*x))
       ball(x+.111,y-.068,2.188,.077,pearl)
     }
   }
-  plush(3.433,2.886,1.749,.871,sky,2)
-  plush(2.744,4.249,1.716,.868,rose,3)
+  sapwell(3.433,2.886,1.749,.871,sky,2)
+  sapwell(2.744,4.249,1.716,.868,rose,3)
   box(.145,3.916,2.497,3.212,.723,.218,bark)
   box(.145,3.916,2.612,3.074,.598,.046,glass)
   api.logo('village',.145,3.966,2.694,3.735,1.186)
