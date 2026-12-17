@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/solthread-sunbraid",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    480,
+    660
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      212.0,
+      318.0
+    ],
+    [
+      640.0,
+      316.0
+    ],
+    [
+      683.0,
+      1002.0
+    ],
+    [
+      249.0,
+      1048.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); kraft bag front (stitched half sun, braided horizon, SUNBRAID / Toasted twists, crescent window), perspective-corrected to the plan proportion 240 x 330; handles and eyelet tops above the bag edge excluded; the crescent window shows the twists through the film as photographed",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Sunbraid · toasted twists"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

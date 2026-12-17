@@ -1,0 +1,24 @@
+[
+ {
+  "job": "retail/solthread-sunbraid",
+  "template": "pouch",
+  "W": 240,
+  "H": 330,
+  "D": 110,
+  "name": "Sunbraid",
+  "loop": true,
+  "windows": [
+   [
+    0.1,
+    0.74,
+    0.9,
+    0.94,
+    "crescent"
+   ]
+  ],
+  "format": "pouch",
+  "notes": "Stand-up kraft bag with a braided carry loop through two eyelets; clear crescent window low on the front follows the window printed on the face.",
+  "copy": "A braided horizon runs through two eyelets to make the handle; the crescent window shows the golden twists.",
+  "copy_src": "solthread-sunbraid_master.txt (codex/vendor-production@3fc7db0): braided horizon through two eyelets becomes a short carrying handle; clear crescent window shows a golden twisted snack"
+ }
+]

@@ -1,0 +1,115 @@
+{
+  "name": "mark",
+  "title": "Sunbraid · toasted twists",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/mark.png",
+    "commit": null,
+    "sha256": "a709ece1794d060a07e8ac4e6ef2c5226246a225168550c62db1bef023399df8",
+    "bytes": 279842,
+    "width": 458,
+    "height": 275,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "made": "2026-12-17T22:55:06Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 270064,
+      "sha256": "15414d47e2df46e4583e4ee434f081be1d112b1ccdbe6789fd1895614e05511a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        204,
+        1024,
+        615
+      ],
+      "uv": [
+        0.0,
+        0.200195,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.600586
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 862673,
+      "sha256": "031b00d60787a18104dbe448d60af5837c7166e627298115e1df082c38238d87",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        204,
+        1024,
+        615
+      ],
+      "uv": [
+        0.0,
+        0.200195,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.600586
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 105068,
+      "sha256": "b3f2a5608233aac3ffcd0c9e76b0730125f4694fb1b7bf1da3fdb1cdaef29151",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        102,
+        512,
+        307
+      ],
+      "uv": [
+        0.0,
+        0.201172,
+        1.0,
+        0.800781
+      ],
+      "aspect_h_over_w": 0.599609
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    458,
+    275
+  ],
+  "wired": false
+}

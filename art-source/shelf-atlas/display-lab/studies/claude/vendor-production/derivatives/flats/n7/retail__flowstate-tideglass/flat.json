@@ -1,0 +1,68 @@
+{
+ "job_id": "retail/flowstate-tideglass",
+ "status": "ready",
+ "worker": "N7-B",
+ "carrier": "bottle wrap label",
+ "carrier_reason": "A clear bottle with a frosted wrap label; the printed face (132° unwrap) sits on the front, the wave band continues as vector round the back so three bottles in a row form one wave.",
+ "bottle_mm": {
+  "dia": 120.0,
+  "h": 300
+ },
+ "label_mm": {
+  "length": 384.99,
+  "circumference": 376.99,
+  "height": 119.06,
+  "overlap": 8.0
+ },
+ "wave_datum_mm_from_top": 39.1,
+ "provisional_size": true,
+ "flood_colour": "#a9b9bc",
+ "back_copy": {
+  "text": "Three bottles side by side make one wave: the frosted bands meet at the same height on every label.",
+  "words": 19,
+  "source": "flowstate-tideglass_master.txt (codex/vendor-production@3fc7db0): frosted bands meet at identical heights to form one continuous wave across all three",
+  "claims": "none"
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "2a6d6d74a5d83b7e9f5c6b4b6542098aeb117e71e1b80b2139a0bba4f1d36ec4"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "83b6727380561cdf8113fd89710c63864a8fa71ae2f8fffd724c85f5a6288af8"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "uncommitted (working tree on claude/vendor-production)",
+   "sha256": "17c274e798a61255940c07b5dd389c2debbd049d1361e597137839927c867331"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7carrier.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "branch": "claude/vendor-production",
+  "renderer": "cairosvg"
+ },
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ]
+}

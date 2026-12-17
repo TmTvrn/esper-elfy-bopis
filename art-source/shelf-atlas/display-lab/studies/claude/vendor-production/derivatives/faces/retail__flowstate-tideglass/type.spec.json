@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  400,
+  236
+ ],
+ "font": "Inter",
+ "weight": 500,
+ "lines": [
+  {
+   "text": "TIDEGLASS",
+   "x": 200,
+   "y": 190,
+   "size": 46.76753782668501,
+   "fill": "#1b2a3c",
+   "tracking": 0.12,
+   "fit": 300
+  },
+  {
+   "text": "SPARKLING WATER",
+   "x": 200,
+   "y": 222,
+   "size": 23.383768913342504,
+   "fill": "#1b2a3c",
+   "tracking": 0.14,
+   "fit": 260
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/flowstate-tideglass",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17"
+ }
+}

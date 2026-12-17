@@ -1,0 +1,46 @@
+{
+  "job_id": "retail/flowstate-tideglass",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__flowstate-tideglass/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17",
+  "master_size": [
+    1344,
+    756
+  ],
+  "output_size": [
+    749,
+    236
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      298.0,
+      377.0
+    ],
+    [
+      1047.0,
+      377.0
+    ],
+    [
+      1047.0,
+      613.0
+    ],
+    [
+      298.0,
+      613.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); the shelf row: three labels whose frosted bands meet at the same height to make one continuous wave across the three bottles (cooler wire and glass between them left in as photographed); use for a three-facing sign or shelf strip",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Tideglass · sparkling water"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}

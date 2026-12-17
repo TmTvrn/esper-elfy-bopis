@@ -1,0 +1,134 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/dieline.json",
+   "commit": null,
+   "sha256": "96d0d3d767da27586d2cfe23525442131c4c4806a03a0e80f195d30e9e50c915"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/flat.svg",
+   "sha256": "51e23e59352ccd10370261dd25ecdd73b9f1243cd955b2412f9b41a3ffe4aca6",
+   "commit": null,
+   "note": "art layer of flat.svg rendered at the atlas source px/mm (cut, crease and guide layers removed); regenerate with tools/workers/n7-B/flatbuild.py"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "fd43f2a4fdfa943bf9f35559fd0e155776ca5fee49584813e5ec664ae34fe06d",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.2021,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.202 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1387
+   ],
+   "size_mm": [
+    240,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.681152
+   ],
+   "uv_gl": [
+    0.003906,
+    0.318848,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1387
+   ],
+   "size_mm": [
+    240,
+    330
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.681152
+   ],
+   "uv_gl": [
+    0.503906,
+    0.318848,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1411,
+    1008,
+    462
+   ],
+   "size_mm": [
+    240,
+    110.0
+   ],
+   "uv": [
+    0.003906,
+    0.688965,
+    0.496094,
+    0.914551
+   ],
+   "uv_gl": [
+    0.003906,
+    0.085449,
+    0.496094,
+    0.311035
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 240,
+   "H": 330,
+   "gusset": 55.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": true
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/flat.svg (art layer render)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solthread-sunbraid/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:55:27Z"
+ }
+}

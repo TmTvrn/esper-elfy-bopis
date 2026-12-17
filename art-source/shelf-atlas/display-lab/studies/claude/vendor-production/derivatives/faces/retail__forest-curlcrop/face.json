@@ -1,0 +1,41 @@
+{
+  "job_id": "retail/forest-curlcrop",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__forest-curlcrop/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    800,
+    332
+  ],
+  "alpha": true,
+  "method": "cylinder unwrap of the moss-green jar band: centre x 437.5, radius 318.5 px, ±72° of arc (144° of the 360° band), top edge y = 527.0 + 74.0·cos φ, bottom edge y = 846.0 + 68.0·cos φ (the view is slightly from above); the die-cut window (source x 322-545, open at the band top, foot at y 797) is alpha 0; the bottom 8 rows (glass below the band edge) are trimmed",
+  "unwrap": {
+    "centre_x": 437.5,
+    "radius_px": 318.5,
+    "arc_deg": 144,
+    "top_edge": [
+      527.0,
+      74.0
+    ],
+    "bottom_edge": [
+      846.0,
+      68.0
+    ]
+  },
+  "face": "jar band, front 144°",
+  "placement": {
+    "board": "market",
+    "note": null,
+    "title": "Curlcrop · spiral crisps"
+  },
+  "status": "ready",
+  "worker": "N7-B",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-B/n7lib.py"
+}
