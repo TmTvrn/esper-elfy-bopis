@@ -1,0 +1,625 @@
+{
+  "asset": "star_gloom",
+  "display_name": "Smudgehex (Star Gloom)",
+  "gallery_source": "#26",
+  "department": "Witching",
+  "model": "star_gloom",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "star_gloom",
+  "expected_assemblies": 1,
+  "triangles": 2492,
+  "raw_gltf_vertices": 4246,
+  "welded_1e5_vertices": 1322,
+  "welded_1e5_connected_shells": 39,
+  "materials": 1,
+  "material_names": [
+    "M_StarGloom"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "star_gloom",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.464141,
+    -0.208209,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.464141,
+    0.208209,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.928282,
+    0.416419,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1322,
+    "welded_shells": 39,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.900111,
+    "min_dot_corner": 0.631411,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1406740,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/star_gloom/star_gloom.glb",
+      "  2492 triangles, 4246 positions, 4246 normals, 4246 UV0",
+      "  Mesh-local XYZ [-0.464141, 0, -0.208209] to [0.464141, 1, 0.208209], size [0.928282, 1, 0.416419]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_loop_glb": {
+    "original_triangles": 19374,
+    "new_triangles": 2492,
+    "triangle_reduction_pct": 87.14,
+    "original_dims_blender_xyz": [
+      0.8762,
+      0.573,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.928282,
+      0.416419,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "head_body",
+      "role": "smudge_face",
+      "verts": 222,
+      "tris": 440,
+      "vol": 0.0361143,
+      "rect": [
+        0.012,
+        0.62,
+        0.455,
+        0.988
+      ]
+    },
+    {
+      "name": "curl_top",
+      "role": "ink_curl",
+      "verts": 65,
+      "tris": 126,
+      "vol": 0.0008002,
+      "rect": [
+        0.016,
+        0.461,
+        0.1673,
+        0.599
+      ]
+    },
+    {
+      "name": "curl_ul",
+      "role": "ink_curl",
+      "verts": 65,
+      "tris": 126,
+      "vol": 0.0007193,
+      "rect": [
+        0.1793,
+        0.461,
+        0.3307,
+        0.599
+      ]
+    },
+    {
+      "name": "curl_fl",
+      "role": "ink_curl",
+      "verts": 65,
+      "tris": 126,
+      "vol": 0.0008063,
+      "rect": [
+        0.3427,
+        0.461,
+        0.494,
+        0.599
+      ]
+    },
+    {
+      "name": "curl_ll",
+      "role": "ink_curl",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0002086,
+      "rect": [
+        0.506,
+        0.461,
+        0.6573,
+        0.599
+      ]
+    },
+    {
+      "name": "curl_ur",
+      "role": "ink_curl",
+      "verts": 65,
+      "tris": 126,
+      "vol": 0.0004931,
+      "rect": [
+        0.6693,
+        0.461,
+        0.8207,
+        0.599
+      ]
+    },
+    {
+      "name": "curl_fr",
+      "role": "ink_curl",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001923,
+      "rect": [
+        0.8327,
+        0.461,
+        0.984,
+        0.599
+      ]
+    },
+    {
+      "name": "torso_star",
+      "role": "star_torso",
+      "verts": 160,
+      "tris": 320,
+      "vol": 0.0109048,
+      "rect": [
+        0.47,
+        0.62,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "neck_bridge",
+      "role": "ink_drip",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0011025,
+      "rect": [
+        0.698,
+        0.125,
+        0.7605,
+        0.222
+      ]
+    },
+    {
+      "name": "drip_hem_0",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.97e-05,
+      "rect": [
+        0.7725,
+        0.125,
+        0.835,
+        0.222
+      ]
+    },
+    {
+      "name": "drip_hem_1",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.06e-05,
+      "rect": [
+        0.847,
+        0.125,
+        0.9095,
+        0.222
+      ]
+    },
+    {
+      "name": "drip_hem_2",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.8e-05,
+      "rect": [
+        0.9215,
+        0.125,
+        0.984,
+        0.222
+      ]
+    },
+    {
+      "name": "drip_hem_3",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.66e-05,
+      "rect": [
+        0.698,
+        0.016,
+        0.7605,
+        0.113
+      ]
+    },
+    {
+      "name": "drip_arm_0",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.26e-05,
+      "rect": [
+        0.7725,
+        0.016,
+        0.835,
+        0.113
+      ]
+    },
+    {
+      "name": "drip_arm_1",
+      "role": "ink_drip",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.46e-05,
+      "rect": [
+        0.847,
+        0.016,
+        0.9095,
+        0.113
+      ]
+    },
+    {
+      "name": "l_upper_arm",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0009491,
+      "rect": [
+        0.016,
+        0.347,
+        0.1673,
+        0.436
+      ]
+    },
+    {
+      "name": "l_forearm",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0017749,
+      "rect": [
+        0.1793,
+        0.347,
+        0.3307,
+        0.436
+      ]
+    },
+    {
+      "name": "l_palm",
+      "role": "ink_swirl",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0016696,
+      "rect": [
+        0.3427,
+        0.347,
+        0.494,
+        0.436
+      ]
+    },
+    {
+      "name": "l_claw_thumb",
+      "role": "crimson_claw",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.000433,
+      "rect": [
+        0.016,
+        0.125,
+        0.0997,
+        0.222
+      ]
+    },
+    {
+      "name": "l_claw_upper",
+      "role": "crimson_claw",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0006564,
+      "rect": [
+        0.1117,
+        0.125,
+        0.1954,
+        0.222
+      ]
+    },
+    {
+      "name": "l_claw_outer",
+      "role": "crimson_claw",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0005261,
+      "rect": [
+        0.2074,
+        0.125,
+        0.2911,
+        0.222
+      ]
+    },
+    {
+      "name": "r_upper_arm",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0008683,
+      "rect": [
+        0.506,
+        0.347,
+        0.6573,
+        0.436
+      ]
+    },
+    {
+      "name": "r_forearm",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0010344,
+      "rect": [
+        0.6693,
+        0.347,
+        0.8207,
+        0.436
+      ]
+    },
+    {
+      "name": "r_palm",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0007446,
+      "rect": [
+        0.8327,
+        0.347,
+        0.984,
+        0.436
+      ]
+    },
+    {
+      "name": "r_claw_0",
+      "role": "crimson_claw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001942,
+      "rect": [
+        0.3031,
+        0.125,
+        0.3869,
+        0.222
+      ]
+    },
+    {
+      "name": "r_claw_1",
+      "role": "crimson_claw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.000186,
+      "rect": [
+        0.3989,
+        0.125,
+        0.4826,
+        0.222
+      ]
+    },
+    {
+      "name": "r_claw_2",
+      "role": "crimson_claw",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001381,
+      "rect": [
+        0.4946,
+        0.125,
+        0.5783,
+        0.222
+      ]
+    },
+    {
+      "name": "r_thigh",
+      "role": "knee_spiral",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0013676,
+      "rect": [
+        0.016,
+        0.246,
+        0.1673,
+        0.335
+      ]
+    },
+    {
+      "name": "r_shin",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0016913,
+      "rect": [
+        0.1793,
+        0.246,
+        0.3307,
+        0.335
+      ]
+    },
+    {
+      "name": "r_foot",
+      "role": "ink_swirl",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0041177,
+      "rect": [
+        0.3427,
+        0.246,
+        0.494,
+        0.335
+      ]
+    },
+    {
+      "name": "r_foot_claw_0",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002369,
+      "rect": [
+        0.5903,
+        0.125,
+        0.674,
+        0.222
+      ]
+    },
+    {
+      "name": "r_foot_claw_1",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002805,
+      "rect": [
+        0.016,
+        0.016,
+        0.0997,
+        0.113
+      ]
+    },
+    {
+      "name": "r_foot_claw_2",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001937,
+      "rect": [
+        0.1117,
+        0.016,
+        0.1954,
+        0.113
+      ]
+    },
+    {
+      "name": "l_thigh",
+      "role": "knee_spiral",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0015642,
+      "rect": [
+        0.506,
+        0.246,
+        0.6573,
+        0.335
+      ]
+    },
+    {
+      "name": "l_shin",
+      "role": "ink_swirl",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0015343,
+      "rect": [
+        0.6693,
+        0.246,
+        0.8207,
+        0.335
+      ]
+    },
+    {
+      "name": "l_foot",
+      "role": "ink_swirl",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0037956,
+      "rect": [
+        0.8327,
+        0.246,
+        0.984,
+        0.335
+      ]
+    },
+    {
+      "name": "l_foot_claw_0",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001823,
+      "rect": [
+        0.2074,
+        0.016,
+        0.2911,
+        0.113
+      ]
+    },
+    {
+      "name": "l_foot_claw_1",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002501,
+      "rect": [
+        0.3031,
+        0.016,
+        0.3869,
+        0.113
+      ]
+    },
+    {
+      "name": "l_foot_claw_2",
+      "role": "crimson_claw",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002176,
+      "rect": [
+        0.3989,
+        0.016,
+        0.4826,
+        0.113
+      ]
+    }
+  ]
+}
