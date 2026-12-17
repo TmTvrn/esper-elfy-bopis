@@ -1,0 +1,888 @@
+{
+  "asset": "horned_hulk",
+  "display_name": "Brood and Bairn",
+  "gallery_source": 43,
+  "shelf_zone": "Heroes / scenery/loop.glb",
+  "model": "horned_hulk",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "horned_hulk",
+  "expected_assemblies": 1,
+  "uv_gutter_dilation_px": 6,
+  "triangles": 3200,
+  "raw_gltf_vertices": 2991,
+  "welded_1e5_vertices": 1712,
+  "welded_1e5_connected_shells": 59,
+  "materials": 1,
+  "material_names": [
+    "M_HornedHulk"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "horned_hulk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.304245,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.304245,
+    0.934233
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.60849,
+    0.934233
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1712,
+    "welded_shells": 59,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.777482,
+    "min_dot_corner": 0.427553,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2226736,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/horned_hulk/horned_hulk.glb",
+      "  3200 triangles, 2991 positions, 2991 normals, 2991 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.304245] to [0.5, 0.934233, 0.304245], size [1, 0.934233, 0.60849]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_gallery_raw_triangles": 10426,
+    "original_loop_glb_triangles": 10096,
+    "new_triangles": 3200,
+    "triangle_reduction_vs_raw_pct": 69.31,
+    "triangle_reduction_vs_loop_pct": 68.3,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.5644,
+      0.9553
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.60849,
+      0.934233
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "brood_torso",
+      "role": "brood_fur_torso",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0553192,
+      "rect": [
+        0.014,
+        0.28,
+        0.24,
+        0.522
+      ]
+    },
+    {
+      "name": "brood_head",
+      "role": "brood_face",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.0070105,
+      "rect": [
+        0.014,
+        0.72,
+        0.274,
+        0.986
+      ]
+    },
+    {
+      "name": "tusk_left",
+      "role": "ivory_horn",
+      "verts": 32,
+      "tris": 60,
+      "vol": 8.69e-05,
+      "rect": [
+        0.292,
+        0.724,
+        0.358,
+        0.849
+      ]
+    },
+    {
+      "name": "tusk_right",
+      "role": "ivory_horn",
+      "verts": 32,
+      "tris": 60,
+      "vol": 8.72e-05,
+      "rect": [
+        0.366,
+        0.724,
+        0.432,
+        0.849
+      ]
+    },
+    {
+      "name": "horn_left",
+      "role": "ivory_horn",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0018672,
+      "rect": [
+        0.292,
+        0.857,
+        0.358,
+        0.982
+      ]
+    },
+    {
+      "name": "horn_right",
+      "role": "ivory_horn",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0015712,
+      "rect": [
+        0.366,
+        0.857,
+        0.432,
+        0.982
+      ]
+    },
+    {
+      "name": "harness_left",
+      "role": "leather_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002148,
+      "rect": [
+        0.018,
+        0.1847,
+        0.123,
+        0.26
+      ]
+    },
+    {
+      "name": "harness_right",
+      "role": "leather_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0002087,
+      "rect": [
+        0.131,
+        0.1847,
+        0.236,
+        0.26
+      ]
+    },
+    {
+      "name": "chest_ring_top",
+      "role": "forged_iron",
+      "verts": 40,
+      "tris": 80,
+      "vol": 5.97e-05,
+      "rect": [
+        0.462,
+        0.549,
+        0.574,
+        0.744
+      ]
+    },
+    {
+      "name": "chest_ring_bot",
+      "role": "forged_iron",
+      "verts": 40,
+      "tris": 80,
+      "vol": 3.05e-05,
+      "rect": [
+        0.582,
+        0.549,
+        0.694,
+        0.744
+      ]
+    },
+    {
+      "name": "waist_belt",
+      "role": "leather_strap",
+      "verts": 60,
+      "tris": 120,
+      "vol": 0.0005777,
+      "rect": [
+        0.018,
+        0.1013,
+        0.123,
+        0.1767
+      ]
+    },
+    {
+      "name": "trophy_fang_0",
+      "role": "ivory_fang",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.1e-06,
+      "rect": [
+        0.018,
+        0.549,
+        0.0944,
+        0.7
+      ]
+    },
+    {
+      "name": "trophy_fang_1",
+      "role": "ivory_fang",
+      "verts": 5,
+      "tris": 6,
+      "vol": 7.8e-06,
+      "rect": [
+        0.1024,
+        0.549,
+        0.1788,
+        0.7
+      ]
+    },
+    {
+      "name": "trophy_fang_2",
+      "role": "ivory_fang",
+      "verts": 5,
+      "tris": 6,
+      "vol": 9.6e-06,
+      "rect": [
+        0.1868,
+        0.549,
+        0.2632,
+        0.7
+      ]
+    },
+    {
+      "name": "trophy_fang_3",
+      "role": "ivory_fang",
+      "verts": 5,
+      "tris": 6,
+      "vol": 7.8e-06,
+      "rect": [
+        0.2712,
+        0.549,
+        0.3476,
+        0.7
+      ]
+    },
+    {
+      "name": "trophy_fang_4",
+      "role": "ivory_fang",
+      "verts": 5,
+      "tris": 6,
+      "vol": 6.1e-06,
+      "rect": [
+        0.3556,
+        0.549,
+        0.432,
+        0.7
+      ]
+    },
+    {
+      "name": "front_arm_l",
+      "role": "brood_fur",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0124167,
+      "rect": [
+        0.256,
+        0.3567,
+        0.3395,
+        0.518
+      ]
+    },
+    {
+      "name": "bracer_l",
+      "role": "leather_strap",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0022937,
+      "rect": [
+        0.131,
+        0.1013,
+        0.236,
+        0.1767
+      ]
+    },
+    {
+      "name": "front_hand_l",
+      "role": "brood_fur",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0020168,
+      "rect": [
+        0.3475,
+        0.3567,
+        0.431,
+        0.518
+      ]
+    },
+    {
+      "name": "front_claw_l_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.38e-05,
+      "rect": [
+        0.641,
+        0.398,
+        0.7046,
+        0.519
+      ]
+    },
+    {
+      "name": "front_claw_l_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.39e-05,
+      "rect": [
+        0.7106,
+        0.398,
+        0.7742,
+        0.519
+      ]
+    },
+    {
+      "name": "front_claw_l_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.39e-05,
+      "rect": [
+        0.7802,
+        0.398,
+        0.8438,
+        0.519
+      ]
+    },
+    {
+      "name": "front_claw_l_3",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.38e-05,
+      "rect": [
+        0.8498,
+        0.398,
+        0.9134,
+        0.519
+      ]
+    },
+    {
+      "name": "front_arm_r",
+      "role": "brood_fur",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0124163,
+      "rect": [
+        0.439,
+        0.3567,
+        0.5225,
+        0.518
+      ]
+    },
+    {
+      "name": "bracer_r",
+      "role": "leather_strap",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0022937,
+      "rect": [
+        0.018,
+        0.018,
+        0.123,
+        0.0933
+      ]
+    },
+    {
+      "name": "front_hand_r",
+      "role": "brood_fur",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0020168,
+      "rect": [
+        0.5305,
+        0.3567,
+        0.614,
+        0.518
+      ]
+    },
+    {
+      "name": "front_claw_r_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.37e-05,
+      "rect": [
+        0.9194,
+        0.398,
+        0.983,
+        0.519
+      ]
+    },
+    {
+      "name": "front_claw_r_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.38e-05,
+      "rect": [
+        0.641,
+        0.271,
+        0.7046,
+        0.392
+      ]
+    },
+    {
+      "name": "front_claw_r_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.39e-05,
+      "rect": [
+        0.7106,
+        0.271,
+        0.7742,
+        0.392
+      ]
+    },
+    {
+      "name": "front_claw_r_3",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 4.39e-05,
+      "rect": [
+        0.7802,
+        0.271,
+        0.8438,
+        0.392
+      ]
+    },
+    {
+      "name": "upper_arm_l",
+      "role": "brood_fur",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.004145,
+      "rect": [
+        0.256,
+        0.1873,
+        0.3395,
+        0.3487
+      ]
+    },
+    {
+      "name": "upper_hand_l",
+      "role": "brood_fur",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004894,
+      "rect": [
+        0.3475,
+        0.1873,
+        0.431,
+        0.3487
+      ]
+    },
+    {
+      "name": "up_claw_l_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 2.14e-05,
+      "rect": [
+        0.8498,
+        0.271,
+        0.9134,
+        0.392
+      ]
+    },
+    {
+      "name": "up_claw_l_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 2.14e-05,
+      "rect": [
+        0.9194,
+        0.271,
+        0.983,
+        0.392
+      ]
+    },
+    {
+      "name": "up_claw_l_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 2.14e-05,
+      "rect": [
+        0.641,
+        0.144,
+        0.7046,
+        0.265
+      ]
+    },
+    {
+      "name": "upper_arm_r",
+      "role": "brood_fur",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0041371,
+      "rect": [
+        0.439,
+        0.1873,
+        0.5225,
+        0.3487
+      ]
+    },
+    {
+      "name": "upper_hand_r",
+      "role": "brood_fur",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004894,
+      "rect": [
+        0.5305,
+        0.1873,
+        0.614,
+        0.3487
+      ]
+    },
+    {
+      "name": "up_claw_r_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.94e-05,
+      "rect": [
+        0.7106,
+        0.144,
+        0.7742,
+        0.265
+      ]
+    },
+    {
+      "name": "up_claw_r_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.94e-05,
+      "rect": [
+        0.7802,
+        0.144,
+        0.8438,
+        0.265
+      ]
+    },
+    {
+      "name": "up_claw_r_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.94e-05,
+      "rect": [
+        0.8498,
+        0.144,
+        0.9134,
+        0.265
+      ]
+    },
+    {
+      "name": "hind_leg_l",
+      "role": "brood_fur",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0044651,
+      "rect": [
+        0.256,
+        0.018,
+        0.3395,
+        0.1793
+      ]
+    },
+    {
+      "name": "hind_foot_l",
+      "role": "brood_fur",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0011844,
+      "rect": [
+        0.3475,
+        0.018,
+        0.431,
+        0.1793
+      ]
+    },
+    {
+      "name": "hind_claw_l_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.7e-05,
+      "rect": [
+        0.9194,
+        0.144,
+        0.983,
+        0.265
+      ]
+    },
+    {
+      "name": "hind_claw_l_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.7e-05,
+      "rect": [
+        0.641,
+        0.017,
+        0.7046,
+        0.138
+      ]
+    },
+    {
+      "name": "hind_claw_l_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.69e-05,
+      "rect": [
+        0.7106,
+        0.017,
+        0.7742,
+        0.138
+      ]
+    },
+    {
+      "name": "hind_leg_r",
+      "role": "brood_fur",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0044651,
+      "rect": [
+        0.439,
+        0.018,
+        0.5225,
+        0.1793
+      ]
+    },
+    {
+      "name": "hind_foot_r",
+      "role": "brood_fur",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0011844,
+      "rect": [
+        0.5305,
+        0.018,
+        0.614,
+        0.1793
+      ]
+    },
+    {
+      "name": "hind_claw_r_0",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.68e-05,
+      "rect": [
+        0.7802,
+        0.017,
+        0.8438,
+        0.138
+      ]
+    },
+    {
+      "name": "hind_claw_r_1",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.7e-05,
+      "rect": [
+        0.8498,
+        0.017,
+        0.9134,
+        0.138
+      ]
+    },
+    {
+      "name": "hind_claw_r_2",
+      "role": "dark_claw",
+      "verts": 9,
+      "tris": 14,
+      "vol": 1.7e-05,
+      "rect": [
+        0.9194,
+        0.017,
+        0.983,
+        0.138
+      ]
+    },
+    {
+      "name": "bairn_head",
+      "role": "bairn_teal",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0023456,
+      "rect": [
+        0.718,
+        0.8798,
+        0.846,
+        0.982
+      ]
+    },
+    {
+      "name": "bairn_eye",
+      "role": "bairn_eye",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0004476,
+      "rect": [
+        0.458,
+        0.764,
+        0.698,
+        0.986
+      ]
+    },
+    {
+      "name": "bairn_fin_crest",
+      "role": "bairn_teal",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0002098,
+      "rect": [
+        0.854,
+        0.8798,
+        0.982,
+        0.982
+      ]
+    },
+    {
+      "name": "bairn_body",
+      "role": "bairn_teal",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0012087,
+      "rect": [
+        0.718,
+        0.7695,
+        0.846,
+        0.8718
+      ]
+    },
+    {
+      "name": "bairn_point_arm",
+      "role": "bairn_teal",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0002124,
+      "rect": [
+        0.854,
+        0.7695,
+        0.982,
+        0.8718
+      ]
+    },
+    {
+      "name": "bairn_tent_front",
+      "role": "bairn_teal",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000238,
+      "rect": [
+        0.718,
+        0.6593,
+        0.846,
+        0.7615
+      ]
+    },
+    {
+      "name": "bairn_tent_side",
+      "role": "bairn_teal",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001391,
+      "rect": [
+        0.854,
+        0.6593,
+        0.982,
+        0.7615
+      ]
+    },
+    {
+      "name": "bairn_tent_back",
+      "role": "bairn_teal",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001462,
+      "rect": [
+        0.718,
+        0.549,
+        0.846,
+        0.6512
+      ]
+    },
+    {
+      "name": "bairn_saddle_strap",
+      "role": "leather_strap",
+      "verts": 27,
+      "tris": 50,
+      "vol": 6.5e-05,
+      "rect": [
+        0.131,
+        0.018,
+        0.236,
+        0.0933
+      ]
+    }
+  ]
+}
