@@ -13,12 +13,12 @@
   "board": "early",
   "note": "Pair of cuffs above the squeeze blocks and a row of boxed drawers."
  },
- "status": "partial",
+ "status": "ready",
  "worker": "W9",
  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__oddsock-club-letter-drawer/mark.png",
  "output_size": [
-  457,
-  577
+  462,
+  581
  ],
  "kind": "mark",
  "mark": "sock cuff pair (U)",
@@ -156,9 +156,236 @@
   490,
   610
  ],
- "method": "polygon mask",
+ "method": "cv2.grabCut seeded from a hand-traced polygon (GC_INIT_WITH_MASK: outside dilated polygon = bg, inside eroded polygon = sure fg, 6 px band probable), 1 px choke, 0.7 px feather",
  "cutout_report": null,
  "cutout_params": null,
  "tool": "scratchpad w9/facekit.py",
- "notes": "Polygon traced by eye; cream stripes defeat colour keys. Needs a hand mask before seal use."
+ "notes": "Polygon traced by eye; cream stripes defeat colour keys. Needs a hand mask before seal use.",
+ "seed_poly": [
+  [
+   1000,
+   310
+  ],
+  [
+   1030,
+   280
+  ],
+  [
+   1065,
+   272
+  ],
+  [
+   1100,
+   285
+  ],
+  [
+   1122,
+   315
+  ],
+  [
+   1125,
+   345
+  ],
+  [
+   1112,
+   375
+  ],
+  [
+   1095,
+   450
+  ],
+  [
+   1077,
+   510
+  ],
+  [
+   1067,
+   560
+  ],
+  [
+   1069,
+   600
+  ],
+  [
+   1065,
+   645
+  ],
+  [
+   1105,
+   665
+  ],
+  [
+   1140,
+   665
+  ],
+  [
+   1175,
+   650
+  ],
+  [
+   1180,
+   635
+  ],
+  [
+   1160,
+   600
+  ],
+  [
+   1165,
+   565
+  ],
+  [
+   1190,
+   540
+  ],
+  [
+   1192,
+   500
+  ],
+  [
+   1202,
+   440
+  ],
+  [
+   1212,
+   350
+  ],
+  [
+   1230,
+   310
+  ],
+  [
+   1265,
+   292
+  ],
+  [
+   1310,
+   297
+  ],
+  [
+   1340,
+   325
+  ],
+  [
+   1347,
+   375
+  ],
+  [
+   1335,
+   450
+  ],
+  [
+   1322,
+   530
+  ],
+  [
+   1332,
+   600
+  ],
+  [
+   1325,
+   640
+  ],
+  [
+   1300,
+   690
+  ],
+  [
+   1285,
+   690
+  ],
+  [
+   1275,
+   730
+  ],
+  [
+   1250,
+   780
+  ],
+  [
+   1200,
+   820
+  ],
+  [
+   1140,
+   832
+  ],
+  [
+   1070,
+   825
+  ],
+  [
+   1005,
+   805
+  ],
+  [
+   955,
+   765
+  ],
+  [
+   920,
+   715
+  ],
+  [
+   912,
+   665
+  ],
+  [
+   905,
+   640
+  ],
+  [
+   907,
+   590
+  ],
+  [
+   920,
+   570
+  ],
+  [
+   932,
+   562
+  ],
+  [
+   935,
+   550
+  ],
+  [
+   950,
+   475
+  ],
+  [
+   970,
+   400
+  ],
+  [
+   987,
+   345
+  ]
+ ],
+ "seed_band_px": 6,
+ "seed_holes": null,
+ "force_fg": null,
+ "force_bg": null,
+ "crop_box_xywh": [
+  894,
+  266,
+  462,
+  581
+ ],
+ "cleanup": {
+  "worker": "W14",
+  "tool": "scratchpad w14/fix.py",
+  "note": "Hand-traced U with sure-foreground interior so the cream stripes and dots stay; grabCut only refines the 6 px band against the cream tray.",
+  "previous": {
+   "method": "polygon mask",
+   "status": "partial",
+   "source_rect_xywh": [
+    880,
+    250,
+    490,
+    610
+   ]
+  }
+ }
 }

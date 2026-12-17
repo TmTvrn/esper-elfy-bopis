@@ -1,28 +1,29 @@
 {
-  "job_id": "toys/recycling-ron-scrap-snap",
-  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/proof.jpg",
-  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
-  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
-  "master_sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
-  "master_size": [
-    1448,
-    1086
-  ],
-  "output_size": [
-    1730,
-    798
-  ],
-  "alpha": false,
-  "placement": {
-    "board": "salvage",
-    "note": "Working press with a new illustrated Astra carton. Keep the real-store background study off the shelf.",
-    "title": "Scrap Snap"
-  },
-  "status": "ready",
-  "method": "tools/face_proof.py",
-  "neighbors": [
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png"
-  ]
+ "job_id": "toys/recycling-ron-scrap-snap",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/proof.jpg",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
+ "master_size": [
+  1448,
+  1086
+ ],
+ "output_size": [
+  1730,
+  798
+ ],
+ "alpha": false,
+ "placement": {
+  "board": "salvage",
+  "note": "Working press with a new illustrated Astra carton. Keep the real-store background study off the shelf.",
+  "title": "Scrap Snap"
+ },
+ "status": "ready",
+ "method": "tools/face_proof.py",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png"
+ ],
+ "regenerated_by": "W14 mark cleanup"
 }

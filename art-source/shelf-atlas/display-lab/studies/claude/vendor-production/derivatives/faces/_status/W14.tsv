@@ -1,0 +1,9 @@
+job	file	fixed	note
+studies/snugbug-nook	mark.png	fixed	Sleepy cushion retraced in full; polygon-seeded grabCut (5 px band, sure-fg interior), 1 px choke. Top hump restored, quilt fleck gone. 529x236. Status partial -> ready.
+toys/oddsock-club-letter-drawer	mark.png	fixed	Sock-U retraced at 2x; sure-fg interior keeps the cream stripes and dots, grabCut refines a 6 px band against the cream tray, 1 px choke. 462x581. Status partial -> ready.
+toys/spartan-pod-guard	mark.png	fixed	Figure retraced to its feet: slate between the legs and under the tray edge removed, spring-arm curl restored. 300x291.
+toys/noahs-ark-terrace	mark.png	fixed	Bowl rim and fence edge retraced: green wall and fence slivers gone; loop interiors carved (probable fg), bowl forced fg. Bowl bottom-left stays cut where the fence occludes it in the master. 343x378.
+toys/juanitos-furrow	mark.png	fixed	Tiller retraced below the carton edge: carton scrap above the handle gone; blade hollows carved, red body forced fg. 483x491.
+gear/bloblight-lamp-pair	mark.png	fixed	Lamp retraced with bronze base and full glowing inner rim; only the open centre punched (ellipse). 334x376.
+toys/recycling-ron-scrap-snap	mark.png	fixed	Local grabCut in two boxes on the existing mark: sky wedge beside the gears removed (blue outline bump restored from master), second sky wedge beside the W and sky strip over the right hazard band removed. Rest unchanged. 735x230.
+toys/noco-salvage-truck	mark.png	fixed	Local grabCut along the outline's lower edge: navy/teal fleck lower left and teal strip under the bottom edge removed. Rest unchanged. 590x197.
