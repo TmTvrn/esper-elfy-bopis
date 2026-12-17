@@ -20,11 +20,45 @@ function wing(kit,x,z,yaw){
   return {put,box,figure,oval,ball,disk,strip,star}
 }
 
+// Cast a locket's central jewel as a long pendant under a pearl lamp.
+// Each sconce fits the exposed strip of backboard beside the octagon.
+function sconce(kit,side,edge,accent){
+  const {box,put,disk,strip,ball,star}=wing(kit,side*2.316,-1.814,0)
+  const y=1.387
+  box(0,y,.012,1.038,2.091,.037,wine)
+  for(const k of [-1,1]){
+    box(k*.481,y,.038,.023,2.027,.022,bronze)
+    for(const t of [-1,1]){
+      strip(0,y+t*1.197,k*.487,y+t*.852,.055,.036,.038,gold)
+      strip(0,y+t*1.082,k*.394,y+t*.808,.057,.027,.034,accent)
+    }
+  }
+  disk(0,y+.211,.047,.394,.048,bronze)
+  disk(0,y+.211,.078,.348,.027,edge)
+  disk(0,y+.211,.098,.289,.026,plum)
+  // Brass bracket in profile. A fluted skirt cradles the pearl.
+  put('rod',0,y-.065,.267,.089,.418,.089,bronze,pi/2)
+  put('spire',0,y-.023,.417,.364,.187,.312,gold,pi)
+  put('rod',0,y+.063,.417,.406,.041,.352,peach)
+  put('bulb',0,y+.226,.417,.348,.399,.348,cream)
+  put('rod',0,y+.409,.417,.196,.055,.19,gold)
+  ball(0,y+.47,.417,.096,accent)
+  star(-.26,y+.44,.361,.153)
+  for(const k of [-1,1]){
+    strip(0,y-.095,k*.156,y-.453,.414,.034,.032,gold)
+    strip(0,y-.788,k*.156,y-.453,.414,.034,.032,gold)
+  }
+  put('gem',0,y-.452,.415,.238,.522,.194,accent)
+  ball(-.043,y-.361,.47,.036,cream)
+  ball(0,y-.82,.414,.077,gold)
+}
+
 // 08 · Palace Charms, pearl lockets. References 036 and 044.
 // The cases swing out on their own hinges above the two trade posters.
 export function accessories(kit){
   for(const side of [-1,1]){
     const shell=side<0,accent=shell?mint:pink,edge=shell?teal:berry
+    sconce(kit,side,edge,accent)
     const x=1.806*side,y=2.173,hinge=2.168*side,z=-.156
     const body=wing(kit,x,z,0)
     const {put,ball,disk,figure,box}=body
@@ -33,7 +67,7 @@ export function accessories(kit){
     kit.box(2.332*side,2.678,z+.032,1.396,.019,.017,gold)
     for(let j=-2;j<=2;j++){
       const u=j*.068
-      ball(u,2.564+u*u*4,z+.055,.078,j?cream:gold)
+      ball(u,2.564+u*u*4,.055,.078,j?cream:gold)
     }
     disk(0,2.502,.035,.081,.062,gold)
     disk(0,2.502,.072,.048,.032,edge)
@@ -68,16 +102,75 @@ export function accessories(kit){
       figure('el_dorado_hat_3d',0,2.112,.401,.469,-.205)
     }
   }
+  // A narrow bracelet follows the five visible sides of the plinth.
+  const apothem=1.314,w=2*apothem*Math.tan(pi/8)
+  for(let i=-2;i<=2;i++){
+    const a=i*pi/4
+    const {box,put}=turn(kit,apothem*Math.sin(a),-.5+apothem*Math.cos(a),a)
+    box(0,.124,0,w,.117,.009,wine)
+    for(const h of [.081,.167])box(0,h,.006,w,.014,.009,gold)
+    for(const k of [-1,0,1])put('gem',.284*k,.124,.01,.109,.094,.022,k?gold:i%2?mint:pink)
+  }
+}
+
+// The runner lies on the shop's 2 cm deck. Its hem stops short of
+// both brass poster feet. The labels stay on the original plinth above.
+function runway({box}){
+  box(0,.024,.162,2.304,.008,2.424,wine)
+  box(0,.029,.16,2.18,.006,2.323,berry)
+  for(const s of [-1,1]){
+    box(s*1.112,.032,.158,.026,.006,2.374,gold)
+    box(s*1.034,.033,.155,.019,.006,2.342,pink)
+    for(let i=0;i<6;i++)box(s*.969,.035,.135+i*.186,.049,.008,.092,peach)
+    // A darker diamond inside each pale satin patch leaves a fine seam.
+    for(const v of [.272,.775]){
+      box(.533*s,.034,v,.121,.008,.121,pink,0,pi/4)
+      box(.533*s,.04,v,.078,.006,.078,red,0,pi/4)
+    }
+  }
+  box(0,.033,1.248,2.217,.006,.024,gold)
+  for(let i=-2;i<=2;i++)box(i*.16,.035,1.115,.082,.007,.082,i?peach:mint,0,pi/4)
 }
 
 // 06 · Dress Circle, perfume bows. Two champagne-gold stepped trays,
 // with the different squeeze bulbs and faceted glass from vanity 142.
 export function fashion(kit){
+  runway(kit)
+  const skirt=wing(kit,0,-.059,0)
+  const rise=j=>.315-.03*j*(4-j)
+  skirt.box(0,.202,0,1.854,.281,.031,wine)
+  skirt.box(0,.209,.018,1.823,.234,.018,berry)
+  skirt.box(0,.073,.019,1.854,.026,.021,gold)
   for(const side of [-1,1]){
     const left=side<0,base=left?berry:iris,glaze=left?rose:lilac
+    // Folded ribbon swags start at the corners and meet in a jade bow.
+    for(const i of [0,1,2,3]){
+      skirt.strip(side*.222*i,rise(i),side*.222*(i+1),rise(i+1),.039,.05,.027,pink)
+    }
+    skirt.oval(side*.105,.266,.071,.221,.13,.067,teal,.31*side)
+    skirt.oval(side*.126,.272,.096,.132,.056,.034,mint,.31*side)
+    skirt.strip(side*.026,.266,side*.121,.117,.054,.058,.029,teal)
+    // A satin hem above the six original name strips. The loops stop
+    // outside the title and the smaller line of type beneath it.
+    kit.box(side*1.719,2.505,-1.955,1.225,.053,.064,base)
+    for(let j=0;j<3;j++){
+      const u=side*(1.326+j*.39)
+      kit.put('bead',u,2.632,-1.963,.413,.187,.047,glaze)
+      kit.put('bead',u,2.661,-1.931,.385,.166,.035,base)
+      kit.ball(u,2.551,-1.925,.043,cream)
+    }
     const {box,put,oval,disk,strip,ball,figure,star}=wing(kit,2.527*side,.021,-side*.365)
     // Fix the cantilever to the side return well above the two posters.
     kit.box(side*2.865,1.513,.142,.307,.074,.234,wine)
+    // Two velvet streamers with a split end under each scent tray.
+    for(const k of [-1,1]){
+      const u=k*.148,bottom=1.053+.081*k*side
+      strip(.042*k,1.471,u,1.228,.008,.111,.04,base)
+      strip(u,1.239,u-.049*k,bottom,.008,.107,.042,base)
+      strip(.043*k,1.46,u,1.231,.031,.032,.021,glaze)
+      put('gem',u-.048*k,bottom,.027,.103,.132,.065,gold)
+    }
+    ball(0,1.432,.045,.112,peach)
     box(0,1.497,0,.852,.087,.481,base)
     box(0,1.529,.243,.85,.021,.024,gold)
     box(0,1.932,-.199,.779,.808,.076,base)
@@ -111,17 +204,58 @@ export function fashion(kit){
       ball(x-.021,b+.122,.183,.02,cream)
     }
   }
+  skirt.ball(0,.254,.111,.098,gold)
+}
+
+// Three dormers line up with the headings on the stepped display.
+// The scallops project from the roof edge, above the printed captions.
+function roofline(kit){
+  const {box,strip,oval,disk,ball}=wing(kit,0,-1.589,0)
+  box(0,2.683,-.04,5.676,.048,.157,teal)
+  box(0,2.673,.053,5.665,.022,.041,peach)
+  for(let i=-1;i<=1;i++){
+    const x=i*1.75,top=i?3.089:3.183
+    const roof=i?teal:red,wall=i?mint:pink
+    // Stepped timber behind the roof leaves its pitched profile clear.
+    for(let j=0;j<5;j++){
+      const h=(top-2.707)/5
+      box(x,2.707+h*(j+.5),-.044,1.513-.346*j,h+.002,.118,wall)
+    }
+    for(const s of [-1,1]){
+      const u=x+s*.867,tilt=Math.atan2(top-2.72,.867)
+      for(let j=1;j<4;j++){
+        const f=j*.261-.018
+        oval(x+s*f*.867,top-(top-2.72)*f-.064,.031,.307,.19,.05,cream,-s*tilt)
+      }
+      strip(x,top,u,2.72,.018,.109,.195,roof)
+      strip(x,top,u,2.72,.12,.029,.025,peach)
+    }
+    const y=2.836
+    disk(x,y,.088,.137,.059,roof)
+    disk(x,y,.121,.099,.028,gold)
+    for(const a of [0,pi/2])box(x,y,.143,.189,.02,.026,cream,0,0,a)
+    ball(x,top,.108,.092,gold)
+  }
 }
 
 // 07 · Little Homes, pocket parlors. Two cutaway rooms behind the deck
 // standees and above the playset steps. The top tier stays visible.
 export function miniWorlds(kit){
+  roofline(kit)
   for(const side of [-1,1]){
     const left=side<0,wall=left?pink:mint,trim=left?red:teal,roof=left?teal:rose
     const {box,put,oval,ball,disk,strip,figure}=wing(kit,2.59*side,.084,-side*.42)
     kit.box(2.928*side,1.485,.169,.19,.073,.207,teal)
     box(0,1.494,0,.747,.086,.482,trim)
     box(0,1.511,.245,.743,.032,.018,peach)
+    // A little porch-light pendant hangs from each cutaway room.
+    put('rod',0,1.403,.063,.036,.119,.036,bronze)
+    put('spire',0,1.331,.063,.209,.087,.187,roof)
+    put('rod',0,1.287,.063,.216,.026,.192,gold)
+    put('bulb',0,1.214,.063,.132,.173,.129,cream)
+    put('rod',0,1.131,.063,.102,.032,.102,gold)
+    ball(0,1.098,.063,.061,wall)
+    for(const s of [-1,1])strip(s*.263,1.455,s*.096,1.314,.067,.033,.036,peach)
     box(0,1.896,-.19,.702,.725,.058,wall)
     for(let j=-3;j<=3;j++)box(j*.097,1.894,-.153,.029,.708,.012,cream)
     // Framed opening and pitched roof with a round attic window.

@@ -6,11 +6,36 @@ const {PI,cos,sin}=Math
 const navy='#161836',ivory='#fff2cc',gold='#ffbc3b',brass='#b7622b',scarlet='#e32940'
 const blue='#1755a6',ice='#a2f7ff',aqua='#1dd4dc',lilac='#cb9bff',rose='#ff64a4'
 
-// 01 • Hero Hall. The old side cards reach all the way to the header.
-// A slim burst of sparks and a plume of foam rise over the floor posters.
+// 01 • Hero Hall. A two-page comic spread sits behind the original pegs.
+// The deepest card backs reach z -.546. The liner stops at -.576.
 export function actions(kit){
+  const rail=turn(kit,0,0,0)
+  rail.box(0,.2,-.006,4.756,.196,.035,navy)
+  rail.box(0,.195,.017,.126,.126,.018,gold,0,0,PI/4)
+  rail.box(0,.195,.029,.081,.081,.012,navy,0,0,PI/4)
+  rail.box(0,.195,.038,.048,.048,.012,ivory,0,0,PI/4)
   for(const side of [-1,1]){
     const flame=side<0,base=flame?'#962036':blue,rim=flame?gold:ice,lit=flame?'#ff6328':aqua
+    const page=flame?'#572144':'#183674',ray=flame?'#ac2948':'#196aae'
+    rail.box(side*1.198,1.333,-.599,2.391,1.916,.014,page)
+    const angle=-side*35*PI/180
+    rail.box(side*2.684-.058*sin(angle),1.334,-.422-.058*cos(angle),.61,1.916,.011,page,0,angle)
+    for(const [u,h,w] of [[.24,1.781,.189],[.656,1.784,.394],[1.24,1.792,.479],
+      [2.099,1.791,.659],[2.145,1.016,.477],[2.203,.48,.217]]){
+      kit.put('gem',side*(.101+u/2),.459+h/2,-.587,w,Math.hypot(u,h),.022,ray,
+        0,0,-side*Math.atan2(u,h))
+    }
+    // The upper streaks flank the original small department sign.
+    for(let i=0;i<3;i++){
+      rail.box(side*(1.736-i*.098),2.69+i*.063,-.594,1.132-i*.198,.048,.062,i===1?lit:rim)
+      rail.box(side*(2.042-i*.106),.197,.019,.061,.127,.02,i===1?ivory:rim,0,0,side*.491)
+    }
+    for(const s of [-1,1]){
+      rail.line(side*.138,.195,side*.241,.195+s*.066,.022,.022,.026,rim)
+      rail.line(side*.239,.195+s*.066,side*1.835,.195+s*.066,.022,.022,.026,lit)
+    }
+    rail.box(side*2.231,.195,.018,.11,.11,.021,lit,0,0,PI/4)
+    rail.box(side*2.231,.195,.035,.063,.063,.016,ivory,0,0,PI/4)
     const {box,put,bead,pad,ball,disc,figure,logo}=turn(kit,side*2.815,.248,-side*.642)
     kit.box(side*2.962,1.792,.198,.15,.102,.094,base)
     box(0,1.812,0,.355,.199,.192,navy)
@@ -22,14 +47,20 @@ export function actions(kit){
       box(.159*s,2.214,-.071,.037,.578,.055,base)
       box(.159*s,2.214,-.041,.019,.578,.012,rim)
     }
-    disc(0,2.473,-.073,.362,.061,rim)
-    disc(0,2.473,-.038,.316,.03,navy)
+    // Long asymmetric rays carry the insignia beyond the silhouette of
+    // the case. Keep the lower half narrow for the original side cards.
+    for(let i=-2;i<=2;i++){
+      const a=i*.325,reach=i%2?.268:.342
+      put('gem',.179*sin(a),2.538+.179*cos(a),-.079,.094,reach,.045,i%2?rim:lit,0,0,-a)
+    }
+    disc(0,2.537,-.073,.362,.061,rim)
+    disc(0,2.537,-.038,.316,.03,navy)
     if(flame){
       // Three tongues of fire above the little ash dancer.
       for(const s of [-1,0,1]){
-        put('gem',s*.06,2.476-.025*Math.abs(s),-.007,.092,s?.158:.242,.05,s?lit:gold,0,0,-s*.294)
+        put('gem',s*.06,2.54-.025*Math.abs(s),-.007,.092,s?.158:.242,.05,s?lit:gold,0,0,-s*.294)
       }
-      ball(0,2.432,.021,.073,ivory)
+      ball(0,2.496,.021,.073,ivory)
       for(const s of [-1,1]){
         put('gem',s*.156,1.998,.075,.075,.229,.061,lit,0,0,-s*.18)
         ball(s*.16,2.152,.081,.035,ivory)
@@ -40,7 +71,7 @@ export function actions(kit){
       // A hooked crest on the shield and a bubbling fountain at its foot.
       for(let j=0;j<7;j++){
         const a=j*.601
-        ball(-.012+.098*cos(a),2.462+.098*sin(a),-.006,.089-j*.006,j%2?ice:aqua)
+        ball(-.012+.098*cos(a),2.526+.098*sin(a),-.006,.089-j*.006,j%2?ice:aqua)
       }
       for(const s of [-1,1]){
         for(let j=0;j<4;j++){
@@ -57,22 +88,53 @@ export function actions(kit){
 // 02 • Deep Glow. Two ore carts emerge from cut geode tunnels.
 // Keep the rails above the two posters and beyond the boxed set wings.
 export function sets(kit){
+  // A cutaway vein of amethyst above the multipack placard. Each half
+  // rises from the same low brass track as its little delivery wagon.
+  const mine=turn(kit,0,0,0), rock='#312458'
+  mine.box(0,2.701,-.752,2.973,.091,.137,rock)
+  mine.box(0,2.684,-.671,2.974,.019,.032,gold)
+  mine.put('gem',0,2.84,-.717,.195,.308,.113,lilac)
+  mine.put('gem',-.019,2.864,-.666,.071,.196,.032,ivory)
   for(const side of [-1,1]){
     const pink=side<0,vein=pink?rose:'#8c64f7',cut=pink?'#ffd4dc':ice
+    const glow=pink?'#fa347e':'#36b5fe'
+    for(const [u,h,w] of [[.118,.264,.142],[.247,.173,.115],[1.145,.169,.103],[1.29,.226,.136],[1.401,.139,.117]]){
+      mine.put('gem',u*side,2.71+h*.424,-.729,w,h,.146,u===1.29||u===.118?vein:cut,0,0,-side*.319)
+    }
+    mine.line(side*.331,2.754,side*1.077,2.754,-.728,.04,.049,glow)
+    for(let i=0;i<5;i++)mine.ball(side*(.397+i*.15),2.712,-.672,.041,i%2?ivory:cut)
+    // Copper edges beside the stepped shelves, set just beyond the tickets.
+    mine.box(side*1.45,1.443,-.306,.05,2.506,.066,rock)
+    mine.box(side*1.45,1.443,-.266,.022,2.486,.021,vein)
+    for(const y of [.505,1.295,2.257]){
+      mine.box(side*1.45,y,-.297,.083,.079,.084,brass)
+      mine.put('gem',side*1.45,y,-.245,.066,.098,.036,cut)
+    }
+    mine.box(side*1.45,2.579,-.53,.054,.143,.433,rock)
     const {box,put,ball,disc,figure,logo,line}=turn(kit,2.505*side,.028,-side*.475)
     kit.box(side*2.866,1.752,.073,.311,.067,.159,brass)
     box(0,1.747,0,.809,.066,.454,navy)
     box(0,1.768,.228,.808,.022,.021,gold)
+    for(let j=-3;j<=3;j++)ball(j*.109,1.736,.232,.033,j%2?cut:gold)
     // A ring of rough stone and two-tone facets. The two halves of the
     // tunnel are cut at different angles, with a tall centre crystal.
-    box(0,2.042,-.237,.695,.555,.075,'#312458')
-    disc(0,2.299,-.229,.726,.077,'#312458')
-    disc(0,2.299,-.175,.624,.042,'#13132e')
+    box(0,2.042,-.237,.695,.555,.075,rock)
+    disc(0,2.299,-.229,.726,.077,rock)
+    disc(0,2.299,-.188,.624,.036,glow)
+    disc(0,2.299,-.168,.544,.023,pink?'#421943':'#18215f')
+    // A crest of long spear-shaped crystals catches stray light. Mount
+    // it behind the arch so the outstretched hands remain unobstructed.
+    for(let i=-2;i<=2;i++){
+      const a=.313*i-side*.111,h=i%2?.265:i?.34:.451
+      put('gem',.409*sin(a),2.297+.409*cos(a),-.202,.146,h,.124,i%2?glow:vein,0,0,-a)
+      if(!(i%2))put('gem',.469*sin(a)-.014,2.297+.469*cos(a),-.141,.052,h*.531,.053,cut,0,0,-a)
+    }
     for(let i=-4;i<=4;i++){
       const a=.373*i,x=.33*sin(a),y=2.287+.329*cos(a)
       const t=i===0?.164:i%2?.148:.183
       put('gem',x,y,-.139,.152,t,.129,i%2?vein:'#644398',0,0,-a)
       if(i%2===0)put('gem',x-.015,y+.014,-.084,.051,t*.57,.043,cut,0,0,-a)
+      else ball(x*.877,2.287+.284*cos(a),-.079,.037,ivory)
     }
     for(const s of [-1,1]){
       for(let i=0;i<3;i++){
@@ -95,8 +157,34 @@ export function sets(kit){
 // 04 • Vinyl Vault. Match the capsule machines with zigzag chutes, a
 // coin dial and an open sample pod at each end.
 export function softVinyl(kit){
+  const vault=turn(kit,0,0,0)
+  // A string of two-colour capsules hops from one lid to the other.
+  // The lowest part at the centre clears the header and leaflets.
+  const arc=x=>2.808-.08*x*x
+  for(let i=-6;i<=6;i++){
+    const u=i*.354,h=arc(u),d=i===0?.269:i%2?.137:.191
+    const tint=[gold,rose,aqua,'#abf144',lilac,'#ff5049',gold][Math.abs(i)]
+    if(i<6)vault.line(u,h,u+.354,arc(u+.354),-.396,.039,.044,i<0?'#f757a8':aqua)
+    // The bands stay parallel to the track, even on the steeper ends.
+    vault.ball(u,h,-.358,d,tint)
+    if(!(i%2)){
+      vault.box(u,h,-.358,d*1.054,d*.138,d*.93,ivory,0,0,-u*.16)
+      vault.ball(u-d*.129,h+d*.244,-.358+d*.393,d*.127,ivory)
+    }
+  }
+  vault.box(0,.063,.304,2.384,.106,.025,navy)
   for(const side of [-1,1]){
     const left=side<0,base=left?'#9f174c':'#006275',rim=left?'#ff5b82':aqua
+    // A glossy two-tone rim on the central peg rack, outside the cards.
+    const u=side*1.238
+    vault.box(u,1.761,-.141,.069,1.821,.073,base)
+    vault.box(u,1.761,-.096,.031,1.815,.019,rim)
+    vault.box(u,.477,.289,.069,.769,.067,base)
+    vault.box(u,.477,.329,.031,.765,.019,rim)
+    vault.box(u,.877,.083,.071,.058,.478,rim)
+    vault.box(u,2.651,-.273,.071,.061,.316,rim)
+    vault.box(side*.596,.063,.321,1.165,.024,.015,rim)
+    for(const y of [.899,2.642])vault.ball(u,y,-.079,.088,gold)
     const {box,put,pad,bead,ball,disc,figure,logo,line}=turn(kit,side*(left?2.739:2.791),.156,-side*.579)
     // Two short brackets in the blank outer return. Nothing crosses
     // the catalogue sign on the left or the capsule prices on the right.
@@ -104,6 +192,11 @@ export function softVinyl(kit){
     pad(0,.764,0,.423,.129,.338,base)
     pad(0,.842,0,.44,.037,.354,gold)
     pad(0,.944,0,.403,.176,.325,base)
+    for(const s of [-1,1]){
+      for(const h of [1.081,1.31,1.54])ball(.171*s,h,.106,.037,ivory)
+      disc(.14*s,.937,.117,.061,.042,gold)
+      ball(.14*s,.937,.144,.041,rim)
+    }
     disc(0,.935,.163,.161,.052,navy)
     disc(0,.935,.192,.132,.025,gold)
     box(0,.935,.216,.122,.035,.032,ivory,0,0,.506*side)
@@ -119,17 +212,25 @@ export function softVinyl(kit){
     }
     pad(0,1.696,0,.442,.172,.341,base)
     logo('vinyl',0,1.698,.193,.405,.133)
-    bead(0,1.847,.018,.421,.219,.366,rim)
+    bead(0,1.829,.018,.421,.174,.366,rim)
     pad(0,1.89,.018,.467,.047,.389,ivory)
     pad(0,1.918,.018,.41,.018,.343,base)
     // The lid is hinged upright behind the sample, like a bright halo.
-    const hinge=-.074*side
-    box(hinge,1.941,-.141,.126,.047,.105,base)
-    disc(hinge,2.139,-.168,.437,.049,rim)
-    disc(hinge,2.139,-.139,.385,.023,left?'#165968':'#f7a022')
-    for(let i=-2;i<=2;i++){
-      const a=i*.483
-      put('gem',hinge+.177*sin(a),2.14+.177*cos(a),-.114,.037,.059,.034,ivory,0,0,-a)
+    const hinge=-.139*side
+    box(hinge,1.941,-.166,.126,.047,.152,base)
+    // Echo the two monsters' feelers in the antennae on their toy pods.
+    // Keep the round tips above their silhouettes and the free catalogs.
+    for(const s of [-1,1]){
+      line(hinge+.091*s,2.408,hinge+.178*s,2.629,-.22,.033,.046,gold)
+      ball(hinge+.178*s,2.629,-.22,.101,rim)
+      ball(hinge+.178*s-.012,2.652,-.175,.025,ivory)
+    }
+    pad(hinge,2.206,-.216,.533,.055,.589,rim,PI/2)
+    pad(hinge,2.206,-.188,.469,.026,.525,navy,PI/2)
+    pad(hinge,2.206,-.167,.413,.023,.469,left?'#2ebbbd':'#ffab2b',PI/2)
+    for(let i=-3;i<=3;i++){
+      const a=i*.36
+      ball(hinge+.224*sin(a),2.206+.252*cos(a),-.159,.037,i%2?ivory:gold)
     }
     figure(left?'quillbreach':'swarmhusk',0,1.927,.094,left?.442:.466,left?.112:-.212)
   }
