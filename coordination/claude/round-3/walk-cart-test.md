@@ -1,0 +1,69 @@
+# Round 3 · Walk and cart test for the difficult areas (reviewer 3)
+
+Script: `coordination/claude/round-3/tools/route-sweep.mjs`. Run it from the repo root as `node coordination/claude/round-3/tools/route-sweep.mjs`, which takes about 30 s and needs no browser.
+
+| Option | Effect |
+|---|---|
+| `--root <worktree>` | Run against another checkout |
+| `--only <id>` | Run one route |
+| `--json` | Raw output |
+
+The script imports `buildFloor()`, the game's `MovementSystem`/`CollisionWorld` and the real `liftRide`. It does two things on the same polylines:
+
+- **Walk:** it drives a shopper through the movement and collision code and the real lift rides, and reports any stall.
+- **Sweep:** it moves each rigid footprint along each polyline, pivoting at every vertex, and computes the exact gap to every solid in the band 0.05–1.8 m above that floor.
+
+Clearance is the shortest gap between footprint and solid. Negative means the footprint overlaps the solid (BLOCKED); TIGHT is below 0.10 m.
+
+**Bases:** 69fef82 (`claude/wonder-review-2`) and 6572cbc (`codex/wonder-shift`, `--root .../scratchpad/shift`). The output is identical line for line. The wonder-shift terrace and snack changes do not touch these routes, and its Lily Pad table (z ≤ 1.18) is 3.4 m from the 02 balcony route.
+
+## Footprints (all assumed, P)
+
+| Vehicle | Footprint | Pivot |
+|---|---|---|
+| Shopper | Square with half-width 0.25 (`PLAYER.halfWidth`). This is exactly what the collision code uses. | none |
+| Cart | Full-size store cart, 0.60 W × 0.95 L, plus a pusher disc of r 0.25 placed 0.30 m behind the cart. Total length 1.45 m. | Fixed rear axle, 0.15 m from the back of the cart |
+| Jack | GMA pallet, 1219 × 1016 mm, with forks entering the 1016 face. Hand jack 1.60 m long, 1.15 m forks, 0.68 m chassis. Operator disc of r 0.30, 0.45 m behind the tiller. Total length 2.42 m. | Load rollers, 0.10 m behind the fork tips. "Push" means forks lead; "pull" means the operator leads. |
+
+Pivoting on the polyline vertex is the tightest real turn (cart caster swing, jack at 90° steer). A real driver who swings wider needs more room, so treat these clearances as upper bounds on the available margin.
+
+## Routes (L1 = 01 The Station, L2 = 02 The Loop, L3 = 03 The Attic)
+
+| ID | Route (polyline in x, z) | Shopper walk | Shopper min | Cart / jack min |
+|---|---|---|---|---|
+| A1 | Accessible-stall transfer aisle (9.6, −8) → sidewalk (9.6, −1.6) → entrance (0, −1.6 → 2.2) → Snack Express (10.86, 2.2 → 3.0) | ok | 0.85 | cart 0.25 |
+| A2 | Snack → central aisle x 0 → (0, 9.38) → Lantern 01 rear door → ride → 02 balcony (6.35, 4.6) → terrace aisle (−0.2, 4.6) | ok, ride ok | 0.55 | **cart 0.14** |
+| B1 | Entrance → (0, 11) → lane 01 on its drawn line x −11.3 → front cross aisle z 3.2 → doors | **STALL at (−11.30, 6.58)** | **−0.08** | **cart −0.13** |
+| B1b | As B1, with a jog to x −11.75 at z 7.6→7.0 → pickup counter (−8.85, 2.0) | ok | 0.35 | cart 0.13 |
+| B2 | Entrance → (0, 11) → lane 02 x −7.9 → pickup counter (−8.85, 2.0) | ok | 0.35 | cart 0.10 |
+| B3 | Entrance → pickup counter, bypassing the lanes | ok | 0.66 | cart 0.59 |
+| C | Entrance → Lantern 01 → 02 balcony and back into the car → 03 balcony | ok, both rides ok | 0.55 | **cart 0.14** |
+| S0 | Van tail lift (−33.38, 52) pull → apron wall pocket (−32.4, 52) → north to z 48.75 → west → dock door x −41.25 → shipping band z 40.7 → receiving lane x −34.2 | ok | 0.04 (starts at the van face) | **jack 0.04** |
+| S1 | Receiving (−34.2, 33) push → STOCK + FREIGHT gate z 23.8 → crew hall → staff door to the store (x −30, z 3.0–6.4) → (−27, 4.7) | ok | 1.07 | jack 0.29 |
+| S2 | Receiving → (−34.2, 41.5) → (−31.9, 41.5) → freight car (P at z 45.2) → ride → pull out on 02 → Abyss gallery (−39.5) and sales floor (−26) | ok, ride ok | 0.15 (in the car) | jack 0.23 (in the car), 0.35 outside |
+| S3 | The same to 03 → Palace Charms (−39.5, 40.0) and sales floor | ok, ride ok | 0.15 (in the car) | jack 0.23 (in the car), 0.39 outside |
+
+## Tight points and proposed fixes
+
+| # | Where (x, z, level) | Vehicle · clearance | What pinches | Proposed fix |
+|---|---|---|---|---|
+| T1 | (−11.30, 6.5–7.0, L1) | Shopper **−0.08**, cart **−0.13**. The walk stalls at (−11.30, 6.58). | Express lane 01 is drawn at `till.x − 1.7` = −11.3 (`floor/checkout.js:8-11`). The column at x −11.13…−10.47, z 5.67–6.33 (`plan.js:128-129`) sits on the lane's exit line, 0.6 m from the till. | Move lane 01 out to `side*2.1` (x −11.7). Alternatively, end the lane's floor graphics and queue cue at z ≥ 7.0 and paint a jog west. B1b proves the jog works, with 0.32 m between the cart and the column. |
+| T2 | (6.35, 9.38, L1) | Cart **0.14** (shopper 0.55) | The cart swings 90° into the Lantern's rear door inside the 1.68 m landing. The Alpine Express support starts at z 10.22 (`islands.js:17`), and its shopping face looks at the door. | Move Alpine Express ≥ 1.0 m north (z ≥ 12.35) or rotate it to face ±x. Either gives ≥ 1.1 m. |
+| T3 | (−32.4, 52, L1) | Jack **0.04** | The tail-lift platform edge is at x −31.78 and the apron wall at −30.115 (`staff.js:403-405,475`). A pulled jack plus operator needs 2.25 m beyond the pivot. | Park the van 1.0 m further west, or open the apron wall into a 3 m bay. The comment says the tail lift is scenery, but this is where loads would come off. |
+| T4 | (−11.3, 7.6, L1) and (−11.3, 11, L1) | Cart 0.13 against the till, 0.19–0.24 against Cozy Construct (−12.34, 11.32) | Entering and leaving lane 01 with a cart | This gets better if T1 moves the lane to −11.7. Also round off the Cozy Construct corner or move it 0.3 m west. |
+| T5 | (−8.85, 2.0, L1) | Cart 0.10 | Turning from lane 02 straight onto the pickup counter (z ≤ 1.09). The bypass approach (B3) leaves 0.59. | Run the lane 02 exit cue east to x ≥ −7 before the counter. Or make the counter front a 2 m cart pocket (counter z ≤ 0.6). |
+| T6 | (−31.9, 41.5, L2) | Jack 0.35 | Pulling out of the freight car on 02, the operator swings toward Abyss Club at z 38.90 | Make the Abyss footprint 0.3 m shallower, or hatch the floor at z 38.9–42.6 and treat it as a no-browse zone (round 2 fix 3). |
+| T7 | (−34.2, 4.7, L1) | Jack 0.29 | Turning east into the staff door. The tail swings toward the Pickup room door post (−36.94…−35.67, z 6.77–7.27). | Pivot at z ≤ 4.4, or move the west door post 0.3 m east. The staff door itself is 3.4 m wide with 4.8 m headroom, which is ample. |
+| T8 | (−41.25, 48.75, L1) | Jack 0.38 against the van, 0.41 against the crew wall | The 3.58 m apron strip between the dock wall and the van | Acceptable. If the van moves (T3), keep it ≥ 3.6 m from z 46.09. |
+| T9 | (−31.9, 45.2, L1–3) | Jack 0.23 (load to rear wall), shopper 0.15 | Inside the 3.1 × 2.8 m car. The operator's back stops at z 42.95, 0.15 m inside the sill. | Fits. Keep the car's 2.8 m depth; the 2.42 m loaded jack plus operator leaves 0.38 m. |
+| T10 | (−34.2, 40.7, L1) | Jack 0.84 against the parked jack | The parked jack (−31.93…−30.88, 36.35–38.61) sits on the freight door axis | Move it to about (−36.8, 38.0), alongside rack C (round 2 fix 4). |
+| T11 | (9.6, −1.6, L1) | Cart 0.25 | The cart turns from the transfer aisle onto the sidewalk next to the facade | Fine. The flush 3.2 m transfer aisle and 1.5 m sidewalk work. |
+
+## Not covered
+
+- **Moving obstacles:** no other people, carts or queues. Queue posts and tills are scenery, so only the till block collides.
+- **Ramps:** the curved ramps are not driven; the lifts are used instead.
+- **Headroom:** checked statically, not swept. The figures are Lantern Lift 2.39 m, freight car 2.60 m, gallery and rear-opening header 3.2 m, staff door 4.8 m and Alpine trestle 2.33 m.
+- **Lift doors:** the freight and Lantern doors are taken as open; the lift-ride tests cover the gates.
+- **Low obstacles:** the 0.05 m floor of the clearance band ignores floor inlays.
+- **Footprint dimensions:** assumed (P). Edit `VEHICLES` in the script to test a different cart or jack.

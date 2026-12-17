@@ -95,3 +95,26 @@ Stock (V, from diff 68b2293): both displays moved at full width, Abyss 11.98 m a
 7. **Optional:** add a 0.9–1.1 m frosted band to the Lantern glass (G8).
 
 Captures (run through `flock`): `/tmp/claude-0/s/188646723268/scratchpad/r2/lift-lantern01.png` (`?shot=lanternLift&eye=cart`, taken from the edge of the Alpine plinth 1.3 m from the gates) and `/tmp/claude-0/s/188646723268/scratchpad/r2/lift-receivingGate.png`. Next to shoot: `?visit=cargo&eye=cart&look=gray` for G1–G3.
+
+## Recheck at 6572cbc (codex/wonder-shift)
+
+**G1 is fixed (V).** `inFreightCar` now accepts |dx| ≤ 1.55 − hw and 42.8 + hw ≤ z ≤ 45.6 − hw (`floor/freight.js:7-8`). The rerun of the walk test used the worktree's own MovementSystem and CollisionWorld (`r2lf/corner2.mjs`, `corner3.mjs`, run with `--root` on the shift worktree). The player was pressed into each wall and corner on 01, 02 and 03:
+
+| Position | Rest point | Aboard |
+|---|---|---|
+| Side walls | x −33.199 / −30.601 | Yes, on 01, 02 and 03 |
+| Rear wall | z 45.349 | Yes |
+| Both rear corners | x ±1.299, z 45.349 | Yes |
+| Both front corners, behind the jamb returns | z 43.051 | Yes |
+
+The collision skin stops the player 1 mm short of each bound. That gives 1.0e-3 of slack against the `<=` comparisons, so the result is not decided by floating-point error. If the skin ever drops to 0, the comparison becomes an exact tie at the bound; add an epsilon of about 1e-4 (P).
+
+The only position that is not aboard is the 0.25 m strip across the sill (z 42.80–43.05), which is intended. Codex's new test in `tools/freight-ride.test.mjs` covers both the rear corners and the sill.
+
+The Lantern Lift is unchanged and still passes. `inCar` holds against all four walls on 01 and 02. The one exception is a rider leaving through the open 02 front gate, which is intended.
+
+The rest of the 69fef82→6572cbc diff does not touch the geometry on my gap list:
+- `lift*.js`, `lantern-car.js`, `freight-car.js`, `site.js`, `staff.js` and `plan.js` are unchanged.
+- The Alpine Express footprint in `islands.js` is unchanged, so the 1.68 m Lantern landing on 01 still applies.
+- On 02, `terrace.js` adds a third Lily Pad Picnic solid at x −1.36…0.96, z 0.24…1.18. It is 4.6 m west of the Lantern mouth, so the 02 landing is still 6.30 m deep and passes.
+- G2–G9 still apply.
