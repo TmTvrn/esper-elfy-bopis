@@ -1,0 +1,102 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-blister-card.json",
+   "commit": "c16863515f9ad3de320df0aa73f98f1e2455837f",
+   "sha256": "d63523813848a4219ae13859bf1c8bae896a8d80cd89ec8944db28482a34bfce"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/blister-card/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "0df944ae4afbe20b6988b744a3a04f08b84f413046db51f0ae7f57a9a95b3066",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5311,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.531 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.003906,
+    0.446777,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.503906,
+    0.446777,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": true
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "bubble_depth": 279.65,
+   "flange": 10.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-blister-card.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/fits/tmp-tallowgob-blister-card.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/blister-card/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:34:45Z"
+ },
+ "art_note": "Art = #65195f board + six-figure lettering placement (tallowgob-placement.json; blister front from tallowgob-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
+}

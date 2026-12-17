@@ -1,0 +1,90 @@
+{
+ "status": "ready",
+ "figure": "Mab Milktooth",
+ "kind": "blister-card placement revision (F1 fit pass)",
+ "supersedes": "derivatives/lettering/split-grins/mab/mab-placement.json \u2192 packaging.blister-card (front items only)",
+ "reason": "The existing 561 mm Cabinet 13 plinth stands in front of the card bottom and hid the front name plate. The plinth is a fixture, not part of our insert, so the name moves to the header band beside the grins mark.",
+ "header_band_mm_from_card_top": [
+  33.5,
+  80.0
+ ],
+ "bubble_top_mm_from_card_top": 92.0,
+ "in_plane_gap_header_to_bubble_mm": 12.0,
+ "coords": "box = [x, y, w, h] in the panel's own frame (origin top-left of the panel rect, y down); sheet_box = the same in the dieline SVG user units",
+ "items": [
+  {
+   "element": "split-grins mark (Astra, referenced)",
+   "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+   "panel": "front",
+   "box": [
+    82.00083333333332,
+    33.5,
+    165.33333333333334,
+    46.5
+   ],
+   "sheet_box": [
+    82.00083333333332,
+    33.5,
+    165.33333333333334,
+    46.5
+   ]
+  },
+  {
+   "element": "front name plate",
+   "file": "mab/mab-name-outlined.svg",
+   "panel": "front",
+   "box": [
+    349.335,
+    36.5,
+    269.335,
+    40.5
+   ],
+   "sheet_box": [
+    349.335,
+    36.5,
+    269.335,
+    40.5
+   ]
+  },
+  {
+   "element": "side line (header strip on the back, blister cards have no side panel)",
+   "file": "mab/mab-side-outlined.svg",
+   "panel": "back",
+   "box": [
+    163.83,
+    33.5,
+    331.01,
+    46
+   ],
+   "sheet_box": [
+    921.54,
+    33.5,
+    331.01,
+    46
+   ]
+  },
+  {
+   "element": "back panel: name + {{BLURB}}",
+   "file": "mab/mab-back-live.svg",
+   "panel": "back",
+   "box": [
+    40.0,
+    137.4,
+    578.67,
+    142.21
+   ],
+   "blurb_area": [
+    50,
+    343.5,
+    558.67,
+    351.5
+   ],
+   "sheet_box": [
+    797.71,
+    137.4,
+    578.67,
+    142.21
+   ]
+  }
+ ]
+}

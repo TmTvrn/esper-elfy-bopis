@@ -1,0 +1,209 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
+   "commit": "c16863515f9ad3de320df0aa73f98f1e2455837f",
+   "sha256": "4782632787112f31f6dc4a95a8b0c03249d26da610a65fbc57c7dd07e392f1da"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/hushlurk/window-carton/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "aa122560308b69b29a2c87c3279e96cb44c0f2d3f634e0ff6a87e6548a35203d",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.1242,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.124 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    348,
+    826
+   ],
+   "size_mm": [
+    310,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.173828,
+    0.407227
+   ],
+   "uv_gl": [
+    0.003906,
+    0.592773,
+    0.173828,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    372,
+    8,
+    740,
+    826
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.181641,
+    0.003906,
+    0.542969,
+    0.407227
+   ],
+   "uv_gl": [
+    0.181641,
+    0.592773,
+    0.542969,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1128,
+    8,
+    348,
+    826
+   ],
+   "size_mm": [
+    310,
+    735.0
+   ],
+   "uv": [
+    0.550781,
+    0.003906,
+    0.720703,
+    0.407227
+   ],
+   "uv_gl": [
+    0.550781,
+    0.592773,
+    0.720703,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    850,
+    740,
+    826
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.415039,
+    0.365234,
+    0.818359
+   ],
+   "uv_gl": [
+    0.003906,
+    0.181641,
+    0.365234,
+    0.584961
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    764,
+    850,
+    740,
+    348
+   ],
+   "size_mm": [
+    658.67,
+    310
+   ],
+   "uv": [
+    0.373047,
+    0.415039,
+    0.734375,
+    0.584961
+   ],
+   "uv_gl": [
+    0.373047,
+    0.415039,
+    0.734375,
+    0.584961
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1692,
+    740,
+    348
+   ],
+   "size_mm": [
+    658.67,
+    310
+   ],
+   "uv": [
+    0.003906,
+    0.826172,
+    0.365234,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.365234,
+    0.173828
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "D": 310,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 217.0,
+   "window": "rect",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/fits/tmp-hushlurk-window-carton.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/hushlurk/window-carton/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:34:39Z"
+ },
+ "art_note": "Art = #65195f board + six-figure lettering placement (hushlurk-placement.json; blister front from hushlurk-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
+}
