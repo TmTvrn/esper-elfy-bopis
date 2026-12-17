@@ -1,0 +1,60 @@
+Title
+- Chimepuff Picnic — Terrace Dining Crest (Non-Earth Local-Life Sign Study · Round 3)
+
+Location & scope
+- Branch: `neon/wonder-pilot`
+- Path: `art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/chimepuff-picnic/`
+- Non-runtime art, local-life emblem, typography & cart-eye readability study (zero edits to live signs, runtime code, or other studies).
+
+Save-Sparky local-life grounding & zero-Earth-animal compliance
+- Grounded in `origin/codex/wonder-shift:art-source/shelf-atlas/display-lab/casting/local-life.md` ("A Chimepuff pulls rising steam through pleats in its belly and sounds a chord through three pipes. Follow the shapes from the young over the restroom door to the locomotive whistle at Snack Express and the buns at Chimepuff Picnic.") and `floor/chimepuff.js` / `floor/terrace.js`.
+- STRICT ZERO-EARTH-ANIMAL AUDIT: Visually inspected on both `chimepuff-picnic-plate.jpg` and `chimepuff-picnic-preview.png` — ZERO birds, owls, cats, rabbits, dogs, bears, fish, ears, paws, wings, beaks, feathers, eyes, or faces anywhere. Every sculpted creature trait is pure Save-Sparky non-Earth Chimepuff mechanics:
+  - Glossy cream-porcelain and mint-jade horizontal accordion-pleated steam-belly chamber crowning the top center of the crest.
+  - Three staggered brushed-brass musical organ/whistle steam pipes (tallest center bore flanked by two shorter angled pipes) releasing stylized curling warm cream-and-mint ceramic steam puffs and steam rings.
+  - Warm bakery-brass moldings, scalloped cream-porcelain pleated trim with dome rivets, flanking glowing frosted-amber glass picnic-lantern globes in brass scroll brackets, and a unifying spoked royal-violet Wonder Wheel pin (`#7540BC` / `#CA9CFF`) anchored at lower center.
+- Strictly ZERO generated text, letters, numbers, or words anywhere inside the raw plate.
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "chimepuff_picnic_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- Raw file integrity: SHA-256 `803b25461e527b87a3c992e391dc44981fc941d518db0294bea0dfe10927cce6` (byte-identical unmodified raw `generate_image` output).
+- Zero artificial upscaling: `chimepuff-picnic-plate.jpg` and `chimepuff-picnic-preview.png` are preserved strictly at native 1344 x 756 resolution (0x upscale).
+- Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 127.1, 127.2, 127.1), zero perspective skew, zero cast shadows on the gray ground.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional terrace dining crest, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS, NO FACES, NO EYES, NO BIRDS, NO OWLS, NO CATS, NO RABBITS, NO DOGS, NO BEARS, NO FISH, NO EARS, NO PAWS, NO WINGS, NO BEAKS, NO FEATHERS, NO EARTH ANIMALS anywhere. Distinctive bespoke horizontal dimensional silhouette (NOT a plain rectangle): center features an extra-wide, generous, smooth, uniformly dark warm-berry espresso plum (#28142E) enameled horizontal banner cartouche plate intentionally left completely blank, smooth, and empty inside for later typography overlay, framed by chunky sculpted warm bakery-brass moldings and softly scalloped cream-porcelain accordion-pleated trim with brass dome rivets. Crowning the top center of the crest is a playful non-Earth local-life Chimepuff emblem: a sculpted bulbous glossy cream-porcelain and warm mint-jade accordion-pleated steam-belly chamber with crisp layered horizontal bellows pleats (pure geometric pleated ceramic vessel with NO eyes and NO face) topped by three staggered brushed-brass musical organ whistle steam pipes (tallest center pipe flanked by two shorter angled pipes with open fluted brass rims) releasing graceful curling stylized sculpted warm cream-and-mint ceramic steam puffs and tiny steam rings drifting upward. Flanking the left and right edges of the cartouche are two warm glowing frosted-amber glass picnic-lantern globes held in curved brass scroll brackets. Centered cleanly on the lower brass bezel ribbon beneath the cartouche is a small faceted royal-violet and lilac Wonder Wheel enamel pin (#7540BC / #CA9CFF) flanked by scalloped cream-porcelain bunting pleats. Collectible handcrafted painted resin, glazed porcelain, frosted amber glass, and brushed bakery-brass flagship toy-store signage quality, crisp studio highlights, unmistakable silhouette readable from across a store terrace, centered horizontally with generous flat #808080 neutral gray margin all around, zero cast shadows on the gray background, zero watermarks."
+
+Physical mounting scale & viewing-angle spec (grounded in floor/terrace.js + 0.95 m cart-eye / 75 deg vFOV / 1080p)
+- Active crest silhouette in native plate: 1098 x 624 px (bbox x=123..1220, y=57..680).
+- Proposed physical mounting footprint: 2.60 m W x 1.48 m H active crest (full 16:9 canvas span = 3.18 m W x 1.79 m H; grounded in `floor/terrace.js` 2.19 m fascia + Chimepuff crown + flanking terrace lanterns).
+- Mounting elevation: center Y = 2.95 m above terrace deck (lower Wonder Wheel pin sill Y = 2.21 m, clearing terrace dining aisle & tray return).
+- Downward tilt pitch: -10 deg toward the terrace dining approach.
+- 8.0 m terrace approach (3D dist = 8.25 m, sightline elevation = +14.0 deg, face incidence = 4.0 deg):
+  - Projected 1080p size (f = 703.74 px): full plate 272 x 153 px; active crest 222 px W; title cap height = 9.5 px (5.6 px at 160 px reference width).
+- 2.0 m dining stop (3D dist = 2.83 m, sightline elevation = +45.0 deg, face incidence = 35.0 deg):
+  - Projected 1080p size: full plate 792 x 445 px; active crest 647 px W; title cap height = 27.7 px (16.8 px at 480x270 stop reference).
+
+Editable text instructions
+- Open `chimepuff-picnic-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Station title: edit `<text id="sign-title">` (currently `CHIMEPUFF PICNIC`). Safe inner dark warm-berry/espresso enameled zone is `x=304..1040` (`cx=672`, `w=736`), `y=406..536` at center (`cy=471`, `h=130`), safely clearing the Chimepuff brass base cap above and the curved brass ribbon below.
+- Color swaps: edit `<linearGradient id="creamButterFill">` stops or the bakery-brass bevel (`#B97E34`) inside `<filter id="carvedDiningTitle">`. All carved extrusions, bakery-brass bevel steps, deep berry-espresso ink outlines, and top cream highlights update dynamically when `<text>` wording changes.
+- Re-render preview at native 1:1 resolution:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=chimepuff-picnic-preview.png "file://$(pwd)/chimepuff-picnic-sign.svg"
+
+Typography & palette swatches (grounded in floor/chimepuff.js & floor/terrace.js)
+- Title font stack:           'Liberation Serif', 'Bitstream Charter', 'DejaVu Serif', Georgia, serif (700 bold, 69 px, +0.5 tracking; measured rendered cap height = 47 px, word width = 677 px, bbox x=332..1008, y=445..491)
+- Sampled enamel BG (mean):   #2E1A2D (RGB 46, 26, 45)
+- Sampled enamel BG (p90):    #342132 (RGB 52, 33, 50)
+- Carved cream-butter fill:   #FFFDF2 -> #FFF5D1 -> #F5DA9A -> #E5BD6E
+- Warm bakery-brass bevel:    #B97E34 / #E0B462
+- Chimepuff steam-mint:       #AFF6DF
+- Wonder Wheel violet pin:    #7540BC / #CA9CFF
+
+WCAG 2.2 contrast verification (sampled raw blank warm-berry enamel x=325..1019, y=420..526)
+- Primary fill (#FFF5D1) vs mean BG (#2E1A2D):        14.81:1 (PASS AAA >= 7:1; exceeds >= 12:1 target)
+- Primary fill (#FFF5D1) vs brightest p90 (#342132):  13.64:1 (PASS AAA >= 7:1; exceeds >= 12:1 target)
+- Lower butter fill (#F5DA9A) vs mean BG (#2E1A2D):   11.84:1 (PASS AAA)
+- Lower butter fill (#F5DA9A) vs brightest p90:       10.91:1 (PASS AAA)
+- Verified legible in both full color and Rec.709 grayscale at native 1:1, 2 m stop (480x270), and 8 m approach on `../local_life_signs_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, Earth-animal silhouettes, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).
