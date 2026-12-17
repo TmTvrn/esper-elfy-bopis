@@ -20,7 +20,25 @@ function check(relativeFile,id,primary){
   const bytes=readFileSync(file)
   assert(!bytes.subarray(0,40).toString().includes('git-lfs.github.com'), 'Pull LFS for '+relativeFile)
   const namedMark=relativeFile.endsWith('/mark-small.png')
-  if(/\/mark-small-(?:live|outlined)\.svg$/.test(relativeFile)||(namedMark&&record.spec)){
+  // The food studio writes an editable SVG and the raster under one
+  // stem. Both inherit the source illustration and the palette record.
+  const lockup=typeof record.spec==='string'&&record.spec.endsWith('/mark-small.spec.json')
+  if(lockup){
+    const folder=base+id.replace('/','__')+'/'
+    assert.equal(record.job_id,id,relativeFile)
+    assert.equal(record.spec,folder+'mark-small.spec.json',relativeFile)
+    const spec=JSON.parse(readFileSync(resolve(root,record.spec),'utf8'))
+    assert(spec.lines?.length&&record.master_sha256&&record.sha256,relativeFile)
+    assert(record.colour_sources?.length,relativeFile)
+    for(const {path:file,sha256} of record.colour_sources){
+      assert(file.startsWith(base)&&relative(resolve(root,base),resolve(root,file)).split('/')[0]!=='..',file)
+      assert.equal(digest(readFileSync(resolve(root,file))),sha256,file)
+    }
+    if(relativeFile.endsWith('/mark-small.svg')){
+      assert.equal(record.output,folder+'mark-small.png',relativeFile)
+      assert.match(bytes.toString(),/<text[\s>]/,relativeFile)
+    }else assert.equal(digest(bytes),record.sha256,relativeFile)
+  }else if(/\/mark-small-(?:live|outlined)\.svg$/.test(relativeFile)||(namedMark&&record.spec)){
     // The live and outlined variants inherit the job from the matching
     // raster record. Verify both references instead of trusting a folder.
     const folder=id.replace('/','__')+'/'
@@ -43,7 +61,7 @@ function check(relativeFile,id,primary){
   // for vector and raster. One metadata file identifies the pair.
   const same=record.output===base+relativeFile
   if(!same){
-    assert.match(relativeFile,/\/(?:header|pollinator|textile-emblem)\.(png|svg)$/)
+    if(!lockup)assert.match(relativeFile,/\/(?:header|pollinator|textile-emblem)\.(png|svg)$/)
     const sibling=relativeFile.replace(/\.(png|svg)$/,(all,ext)=>ext==='png'?'.svg':'.png')
     assert.equal(record.output,base+sibling,relativeFile)
     assert(readFileSync(path(sibling)).length)
