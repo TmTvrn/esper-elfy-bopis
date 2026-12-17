@@ -1,3 +1,4 @@
+import { visitorHelp } from './visitor-help.js'
 import { starPostTraffic } from './shopper-parade.js'
 import { lunaLine } from './luna-line.js'
 import { skyRay } from './sky-ray.js'
@@ -193,9 +194,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  O Lift  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  0 Shoppers  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
-  browse.innerHTML='<strong></strong><span></span>'
-  browse.lastChild.textContent=shortcuts
+  const shortcuts=visitorHelp(browse,bus,cameras)
   document.body.append(browse)
   let exploring=false, current=0, spot='', time=0, lastX=Infinity, lastY=Infinity, lastZ=Infinity
   const lanternRide=liftRide(player,reduced)
@@ -273,10 +272,12 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       // A tour stop can be just inside another department's pickup zone.
       const view=showcases[display]
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
+      const [gallery,...details]=(caption||'').split(' • ')
+      const local=address.endsWith('   '+gallery)||address===gallery?details.join(' • '):caption
       const badge=walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
       const text=riding?liftName+'   →   '+levels[ride.target].name
         : aboard?(cargo?address:address+'   /   '+liftName)
-        :r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(caption?'   /   '+caption:'')
+        :r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(local?'   /   '+local:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
