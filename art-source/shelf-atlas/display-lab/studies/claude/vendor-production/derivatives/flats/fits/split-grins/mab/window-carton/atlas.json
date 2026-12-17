@@ -1,0 +1,209 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.json",
+   "commit": "c16863515f9ad3de320df0aa73f98f1e2455837f",
+   "sha256": "641641381875ee8e2670a3cb37c649c317aeff343bf8ea8d5c4ced77017709c1"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/mab/window-carton/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "319a703f23f1bff0839b7807e88a1e04dea1e8c5c397acf1d6bedef700cdccf1",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.2048,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.205 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    229,
+    885
+   ],
+   "size_mm": [
+    190,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.115723,
+    0.436035
+   ],
+   "uv_gl": [
+    0.003906,
+    0.563965,
+    0.115723,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    253,
+    8,
+    794,
+    885
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.123535,
+    0.003906,
+    0.51123,
+    0.436035
+   ],
+   "uv_gl": [
+    0.123535,
+    0.563965,
+    0.51123,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "right": {
+   "rect_px": [
+    1063,
+    8,
+    229,
+    885
+   ],
+   "size_mm": [
+    190,
+    735.0
+   ],
+   "uv": [
+    0.519043,
+    0.003906,
+    0.630859,
+    0.436035
+   ],
+   "uv_gl": [
+    0.519043,
+    0.563965,
+    0.630859,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    909,
+    794,
+    885
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.443848,
+    0.391602,
+    0.875977
+   ],
+   "uv_gl": [
+    0.003906,
+    0.124023,
+    0.391602,
+    0.556152
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    818,
+    909,
+    794,
+    229
+   ],
+   "size_mm": [
+    658.67,
+    190
+   ],
+   "uv": [
+    0.399414,
+    0.443848,
+    0.787109,
+    0.555664
+   ],
+   "uv_gl": [
+    0.399414,
+    0.444336,
+    0.787109,
+    0.556152
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1810,
+    794,
+    229
+   ],
+   "size_mm": [
+    658.67,
+    190
+   ],
+   "uv": [
+    0.003906,
+    0.883789,
+    0.391602,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.391602,
+    0.116211
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "D": 190,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 133.0,
+   "window": "rect",
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/fits/tmp-mab-window-carton.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/mab/window-carton/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:34:35Z"
+ },
+ "art_note": "Art = #65195f board + six-figure lettering placement (mab-placement.json; blister front from mab-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
+}

@@ -1,0 +1,633 @@
+{
+ "product": "Split Grins (Cabinet 13 upper row)",
+ "units": "game mm; package frame origin = bottom centre of the FRONT face, x right, y up, z toward shoppers",
+ "fail_rule": "any clearance under 5 mm",
+ "renderer": {
+  "engine": "three.js r0.187.0",
+  "browser": "headless Chromium (Playwright 1.63), --use-gl=angle --use-angle=swiftshader",
+  "size_px": [
+   1400,
+   1050
+  ],
+  "views": {
+   "front_eye_1620": "eye 1.62 m, 1.4 m from the pack face",
+   "front_cart_950": "eye 0.95 m, 1.4 m",
+   "three_quarter": "3/4 from front right",
+   "top_cutaway": "orthographic straight down, lid and PET hidden"
+  },
+  "shelf_y_m": 0.959,
+  "shelf_note": "cabinet-wall.js upper-row carton bottom"
+ },
+ "sources": {
+  "measure": {
+   "script": "art-source/shelf-atlas/display-lab/studies/astra-kit/measure.mjs",
+   "run_at_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  },
+  "figures_glb": {
+   "path": "art-source/shelf-atlas/display-lab/scenery/loop.glb",
+   "sha256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  },
+  "dielines": "derivatives/flats/split-grins/*.json (unchanged)",
+  "lettering": "derivatives/lettering/split-grins/<fig>/<fig>-placement.json",
+  "grins_mark": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg @ 3fc7db0",
+  "repo_head": "86745ca8493df8e51db716dd2c00c3226c2d2ee6"
+ },
+ "figures": {
+  "Mab Milktooth": {
+   "model_id": "mab_milktooth",
+   "window-carton": {
+    "atlas": "window-carton/atlas.png",
+    "dressed_svg": "window-carton/dressed.svg",
+    "renders": [
+     "window-carton/renders/front_eye_1620.png",
+     "window-carton/renders/front_eye_1620-gray.png",
+     "window-carton/renders/front_cart_950.png",
+     "window-carton/renders/front_cart_950-gray.png",
+     "window-carton/renders/three_quarter.png",
+     "window-carton/renders/three_quarter-gray.png",
+     "window-carton/renders/top_cutaway.png",
+     "window-carton/renders/top_cutaway-gray.png",
+     "window-carton/renders/sheet.jpg",
+     "window-carton/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      -173.17
+     ],
+     "max": [
+      211.43,
+      633,
+      -16.83
+     ],
+     "size": [
+      418.94,
+      510,
+      156.34
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 121.82,
+     "wall_right": 117.91,
+     "wall_top": 102,
+     "wall_front": 16.83,
+     "wall_back": 16.83,
+     "window_left": 15.92,
+     "window_right": 12,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 12
+    },
+    "pass": true,
+    "raw": {
+     "id": "mab_milktooth",
+     "min": [
+      -207.52,
+      123,
+      -173.17
+     ],
+     "max": [
+      211.43,
+      633,
+      -16.83
+     ],
+     "size": [
+      418.94,
+      510,
+      156.34
+     ],
+     "vertices": 7766,
+     "walls": {
+      "left": 121.82,
+      "right": 117.91,
+      "top": 102,
+      "bottom": 123,
+      "front": 16.83,
+      "back": 16.83
+     },
+     "window": {
+      "left": 15.92,
+      "right": 12,
+      "top": 12,
+      "sill_below_lowest_point": 28,
+      "window_mm_package_frame": [
+       -223.43,
+       95,
+       223.43,
+       645
+      ],
+      "visible_fraction_of_window_width": 0.94
+     }
+    }
+   },
+   "blister-card": {
+    "atlas": "blister-card/atlas.png",
+    "dressed_svg": "blister-card/dressed.svg",
+    "renders": [
+     "blister-card/renders/front_eye_1620.png",
+     "blister-card/renders/front_eye_1620-gray.png",
+     "blister-card/renders/front_cart_950.png",
+     "blister-card/renders/front_cart_950-gray.png",
+     "blister-card/renders/three_quarter.png",
+     "blister-card/renders/three_quarter-gray.png",
+     "blister-card/renders/top_cutaway.png",
+     "blister-card/renders/top_cutaway-gray.png",
+     "blister-card/renders/sheet.jpg",
+     "blister-card/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      10
+     ],
+     "max": [
+      211.43,
+      633,
+      166.34
+     ],
+     "size": [
+      418.94,
+      510,
+      156.34
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 121.82,
+     "card_right": 117.91,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "raw": {
+     "id": "mab_milktooth",
+     "min": [
+      -207.52,
+      123,
+      10
+     ],
+     "max": [
+      211.43,
+      633,
+      166.34
+     ],
+     "size": [
+      418.94,
+      510,
+      156.34
+     ],
+     "vertices": 7766,
+     "bubble": {
+      "plan_min": 9.99,
+      "hull_points_outside": 0,
+      "front": 10,
+      "back_to_card": 10
+     },
+     "card": {
+      "left": 121.82,
+      "right": 117.91,
+      "top": 102
+     }
+    },
+    "name_plate_fix": {
+     "was": {
+      "name_plate_mm_above_card_bottom": [
+       10.0,
+       95.0
+      ],
+      "plinth_height": 123,
+      "hidden_fraction": 1.0,
+      "note": "The existing 561 mm plinth stands in front of the card bottom, so the blister front name plate is hidden behind it from every front view."
+     },
+     "now": "Name plate moved to the card header band, right of the grins mark (euro slot centred between them)",
+     "placement": "derivatives/flats/split-grins/mab-blister-placement-v2.json",
+     "header_band_mm_from_card_top": [
+      33.5,
+      80.0
+     ],
+     "in_plane_gap_header_to_bubble_mm": 12.0,
+     "logo_box": [
+      82.00083333333332,
+      33.5,
+      165.33333333333334,
+      46.5
+     ],
+     "plinth": "a Cabinet 13 fixture (dieline guide \"existing plinth\"), not part of our insert, so it carries no print"
+    },
+    "cart_view_parallax": {
+     "crown_projects_to_mm_above_card_bottom_at_0.95m": 737.0,
+     "card_height": 735,
+     "crown_shrink_possible": false,
+     "why": "The figure's side hull reaches the bubble top at the front, so any chamfer of the crown cuts the 10 mm bubble clearance (zero feasible chamfer). From 0.95 m the clear crown therefore always overlaps the whole header. The logo and name read through clear PET, as the cart render shows."
+    }
+   }
+  },
+  "Hushlurk": {
+   "model_id": "seam_stalker",
+   "window-carton": {
+    "atlas": "window-carton/atlas.png",
+    "dressed_svg": "window-carton/dressed.svg",
+    "renders": [
+     "window-carton/renders/front_eye_1620.png",
+     "window-carton/renders/front_eye_1620-gray.png",
+     "window-carton/renders/front_cart_950.png",
+     "window-carton/renders/front_cart_950-gray.png",
+     "window-carton/renders/three_quarter.png",
+     "window-carton/renders/three_quarter-gray.png",
+     "window-carton/renders/top_cutaway.png",
+     "window-carton/renders/top_cutaway-gray.png",
+     "window-carton/renders/sheet.jpg",
+     "window-carton/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      -293.84
+     ],
+     "max": [
+      236.96,
+      633,
+      -16.16
+     ],
+     "size": [
+      435.62,
+      475,
+      277.68
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 130.67,
+     "wall_right": 92.38,
+     "wall_top": 102,
+     "wall_front": 16.16,
+     "wall_back": 16.16,
+     "window_left": 50.3,
+     "window_right": 12,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 12
+    },
+    "pass": true,
+    "raw": {
+     "id": "seam_stalker",
+     "min": [
+      -198.66,
+      158,
+      -293.84
+     ],
+     "max": [
+      236.96,
+      633,
+      -16.16
+     ],
+     "size": [
+      435.62,
+      475,
+      277.68
+     ],
+     "vertices": 1522,
+     "walls": {
+      "left": 130.67,
+      "right": 92.38,
+      "top": 102,
+      "bottom": 158,
+      "front": 16.16,
+      "back": 16.16
+     },
+     "window": {
+      "left": 50.3,
+      "right": 12,
+      "top": 12,
+      "sill_below_lowest_point": 35,
+      "window_mm_package_frame": [
+       -248.96,
+       123,
+       248.96,
+       645
+      ],
+      "visible_fraction_of_window_width": 0.87
+     }
+    }
+   },
+   "blister-card": {
+    "atlas": "blister-card/atlas.png",
+    "dressed_svg": "blister-card/dressed.svg",
+    "renders": [
+     "blister-card/renders/front_eye_1620.png",
+     "blister-card/renders/front_eye_1620-gray.png",
+     "blister-card/renders/front_cart_950.png",
+     "blister-card/renders/front_cart_950-gray.png",
+     "blister-card/renders/three_quarter.png",
+     "blister-card/renders/three_quarter-gray.png",
+     "blister-card/renders/top_cutaway.png",
+     "blister-card/renders/top_cutaway-gray.png",
+     "blister-card/renders/sheet.jpg",
+     "blister-card/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      10
+     ],
+     "max": [
+      236.96,
+      633,
+      287.68
+     ],
+     "size": [
+      435.62,
+      475,
+      277.68
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 130.67,
+     "card_right": 92.38,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "raw": {
+     "id": "seam_stalker",
+     "min": [
+      -198.66,
+      158,
+      10
+     ],
+     "max": [
+      236.96,
+      633,
+      287.68
+     ],
+     "size": [
+      435.62,
+      475,
+      277.68
+     ],
+     "vertices": 1522,
+     "bubble": {
+      "plan_min": 9.99,
+      "hull_points_outside": 0,
+      "front": 10,
+      "back_to_card": 10
+     },
+     "card": {
+      "left": 130.67,
+      "right": 92.38,
+      "top": 102
+     }
+    },
+    "name_plate_fix": {
+     "was": {
+      "name_plate_mm_above_card_bottom": [
+       10.0,
+       130.0
+      ],
+      "plinth_height": 158,
+      "hidden_fraction": 1.0,
+      "note": "The existing 561 mm plinth stands in front of the card bottom, so the blister front name plate is hidden behind it from every front view."
+     },
+     "now": "Name plate moved to the card header band, right of the grins mark (euro slot centred between them)",
+     "placement": "derivatives/flats/split-grins/hushlurk-blister-placement-v2.json",
+     "header_band_mm_from_card_top": [
+      33.5,
+      80.0
+     ],
+     "in_plane_gap_header_to_bubble_mm": 12.0,
+     "logo_box": [
+      82.00083333333332,
+      33.5,
+      165.33333333333334,
+      46.5
+     ],
+     "plinth": "a Cabinet 13 fixture (dieline guide \"existing plinth\"), not part of our insert, so it carries no print"
+    },
+    "cart_view_parallax": {
+     "crown_projects_to_mm_above_card_bottom_at_0.95m": 819.1,
+     "card_height": 735,
+     "crown_shrink_possible": false,
+     "why": "The figure's side hull reaches the bubble top at the front, so any chamfer of the crown cuts the 10 mm bubble clearance (zero feasible chamfer). From 0.95 m the clear crown therefore always overlaps the whole header. The logo and name read through clear PET, as the cart render shows."
+    }
+   }
+  },
+  "Tallowgob": {
+   "model_id": "apron_ghoul",
+   "window-carton": {
+    "atlas": "window-carton/atlas.png",
+    "dressed_svg": "window-carton/dressed.svg",
+    "renders": [
+     "window-carton/renders/front_eye_1620.png",
+     "window-carton/renders/front_eye_1620-gray.png",
+     "window-carton/renders/front_cart_950.png",
+     "window-carton/renders/front_cart_950-gray.png",
+     "window-carton/renders/three_quarter.png",
+     "window-carton/renders/three_quarter-gray.png",
+     "window-carton/renders/top_cutaway.png",
+     "window-carton/renders/top_cutaway-gray.png",
+     "window-carton/renders/sheet.jpg",
+     "window-carton/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      -274.82
+     ],
+     "max": [
+      172.97,
+      633,
+      -15.18
+     ],
+     "size": [
+      377.35,
+      475,
+      259.65
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 124.95,
+     "wall_right": 156.36,
+     "wall_top": 102,
+     "wall_front": 15.18,
+     "wall_back": 15.18,
+     "window_left": 12,
+     "window_right": 43.4,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_left",
+     "mm": 12
+    },
+    "pass": true,
+    "raw": {
+     "id": "apron_ghoul",
+     "min": [
+      -204.38,
+      158,
+      -274.82
+     ],
+     "max": [
+      172.97,
+      633,
+      -15.18
+     ],
+     "size": [
+      377.35,
+      475,
+      259.65
+     ],
+     "vertices": 5932,
+     "walls": {
+      "left": 124.95,
+      "right": 156.36,
+      "top": 102,
+      "bottom": 158,
+      "front": 15.18,
+      "back": 15.18
+     },
+     "window": {
+      "left": 12,
+      "right": 43.4,
+      "top": 12,
+      "sill_below_lowest_point": 35,
+      "window_mm_package_frame": [
+       -216.38,
+       123,
+       216.38,
+       645
+      ],
+      "visible_fraction_of_window_width": 0.87
+     }
+    }
+   },
+   "blister-card": {
+    "atlas": "blister-card/atlas.png",
+    "dressed_svg": "blister-card/dressed.svg",
+    "renders": [
+     "blister-card/renders/front_eye_1620.png",
+     "blister-card/renders/front_eye_1620-gray.png",
+     "blister-card/renders/front_cart_950.png",
+     "blister-card/renders/front_cart_950-gray.png",
+     "blister-card/renders/three_quarter.png",
+     "blister-card/renders/three_quarter-gray.png",
+     "blister-card/renders/top_cutaway.png",
+     "blister-card/renders/top_cutaway-gray.png",
+     "blister-card/renders/sheet.jpg",
+     "blister-card/renders/sheet-gray.jpg"
+    ],
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      10
+     ],
+     "max": [
+      172.97,
+      633,
+      269.65
+     ],
+     "size": [
+      377.35,
+      475,
+      259.65
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 124.95,
+     "card_right": 156.36,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "raw": {
+     "id": "apron_ghoul",
+     "min": [
+      -204.38,
+      158,
+      10
+     ],
+     "max": [
+      172.97,
+      633,
+      269.65
+     ],
+     "size": [
+      377.35,
+      475,
+      259.65
+     ],
+     "vertices": 5932,
+     "bubble": {
+      "plan_min": 9.99,
+      "hull_points_outside": 0,
+      "front": 10,
+      "back_to_card": 10
+     },
+     "card": {
+      "left": 124.95,
+      "right": 156.36,
+      "top": 102
+     }
+    },
+    "name_plate_fix": {
+     "was": {
+      "name_plate_mm_above_card_bottom": [
+       10.0,
+       130.0
+      ],
+      "plinth_height": 158,
+      "hidden_fraction": 1.0,
+      "note": "The existing 561 mm plinth stands in front of the card bottom, so the blister front name plate is hidden behind it from every front view."
+     },
+     "now": "Name plate moved to the card header band, right of the grins mark (euro slot centred between them)",
+     "placement": "derivatives/flats/split-grins/tallowgob-blister-placement-v2.json",
+     "header_band_mm_from_card_top": [
+      33.5,
+      80.0
+     ],
+     "in_plane_gap_header_to_bubble_mm": 12.0,
+     "logo_box": [
+      82.00083333333332,
+      33.5,
+      165.33333333333334,
+      46.5
+     ],
+     "plinth": "a Cabinet 13 fixture (dieline guide \"existing plinth\"), not part of our insert, so it carries no print"
+    },
+    "cart_view_parallax": {
+     "crown_projects_to_mm_above_card_bottom_at_0.95m": 805.7,
+     "card_height": 735,
+     "crown_shrink_possible": false,
+     "why": "The figure's side hull reaches the bubble top at the front, so any chamfer of the crown cuts the 10 mm bubble clearance (zero feasible chamfer). From 0.95 m the clear crown therefore always overlaps the whole header. The logo and name read through clear PET, as the cart render shows."
+    }
+   }
+  }
+ },
+ "revision": "Blister name plates and grins mark re-laid in the header band; three blisters re-rendered."
+}
