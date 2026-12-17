@@ -1,0 +1,85 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "book-box cover wrap",
+ "form": "plum cloth book-box cover (back | spine | front), vector",
+ "direction": "Astra, issue #1 2026-12-17 23:02 UTC",
+ "dims_game_mm": {
+  "board_w": 400.0,
+  "board_h": 440.0,
+  "spine": 100.0,
+  "turn_in": 30.0
+ },
+ "real_mm": {
+  "board_w": 160,
+  "board_h": 176,
+  "spine": 40,
+  "turn_in": 12
+ },
+ "scale": "2.5 game mm per real mm (provisional)",
+ "colours": {
+  "plum": "#4b1f38",
+  "gold": "#c9973f"
+ },
+ "pores": [
+  [
+   680.0,
+   168.0
+  ],
+  [
+   830.0,
+   202.0
+  ],
+  [
+   680.0,
+   355.0
+  ],
+  [
+   830.0,
+   415.0
+  ]
+ ],
+ "thumb_deboss": {
+  "cx": 904.0,
+  "cy": 250.0,
+  "rx": 13,
+  "ry": 30
+ },
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/type.svg",
+  "sha256": "779b554a34a888a0b648590abf004f5382e3ab37b9f54afb78ce8c0ef9222293",
+  "embedded": "inline live SVG, artboard removed, gold gradient fill"
+ },
+ "outputs": {
+  "cover.svg": "editable layers art/bleed/board/crease/cut/info",
+  "cover.png": "3 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ],
+  "cover-dieline.json": "panel rects (spine = left face)"
+ },
+ "interior": "unchanged: ../flat.svg, ../atlas.png (inside cover and insert)",
+ "regenerate": "VP_MASTERS=<codex/vendor-production@3fc7db0 checkout> python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/cover_veinlight.py"
+}

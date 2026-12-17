@@ -1,0 +1,65 @@
+{
+ "template": "book-box cover wrap",
+ "units": "mm",
+ "coords": "SVG user units = mm, y down",
+ "viewBox": [
+  -9.0,
+  -9.0,
+  978.0,
+  518.0
+ ],
+ "bleed": 3.0,
+ "safe": 5,
+ "params": {
+  "W": 400.0,
+  "H": 440.0,
+  "spine": 100.0,
+  "turn_in": 30.0
+ },
+ "panels": [
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    30.0,
+    30.0,
+    400.0,
+    440.0
+   ]
+  },
+  {
+   "name": "spine",
+   "label": "SPINE",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    430.0,
+    30.0,
+    100.0,
+    440.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    530.0,
+    30.0,
+    400.0,
+    440.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [],
+ "hang": [],
+ "guides": [],
+ "notes": [
+  "Spine maps to the BoxGeometry left face (-x): the book opens on the right, where the thumb deboss sits.",
+  "Turn-ins wrap the board edges and are not textured."
+ ]
+}

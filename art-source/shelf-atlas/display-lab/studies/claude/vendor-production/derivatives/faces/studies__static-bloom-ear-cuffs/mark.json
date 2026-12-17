@@ -1,0 +1,41 @@
+{
+  "job_id": "studies/static-bloom-ear-cuffs",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/mark.png",
+  "master": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "branch": "codex/vendor-production",
+    "commit": "de2c979f",
+    "ref": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.png",
+    "sha256": "dacc55e9b8e7e21b4c774a385a5f3252f8c9c942558baedc0f459b587c432cd9",
+    "size": [
+      1122,
+      1402
+    ],
+    "prompt": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.txt",
+    "record": "codex/vendor-production@de2c979f:art-source/shelf-atlas/display-lab/studies/astra/production/static-bloom/comet.json"
+  },
+  "edition": "Comet (approved; replaces the four-petal edition, archived at art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/_archive/studies__static-bloom-ear-cuffs__four-petal/)",
+  "status": "ready",
+  "worker": "static-bloom-comet",
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py",
+    "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/static-bloom-comet/comet.py"
+  },
+  "output_size": [
+    1015,
+    544
+  ],
+  "alpha": true,
+  "mark": "Comet symbol (coral bead with three lime trails) plus the STATIC / Bloom wordmark",
+  "crop_in_face": [
+    47,
+    34,
+    1015,
+    544
+  ],
+  "checks": {
+    "hollow_Os": "counters left transparent (holes over 350 px are never filled)",
+    "lime_traces": 3
+  },
+  "method": "from face.png: inset 40 px from the neon rim, keep bright or saturated pixels (V>105, or S>110 and V>75), drop the blue plate glow (hue 88-140, S>55), open 4, close 5, keep components over 600 px, fill holes under 350 px; trimmed"
+}

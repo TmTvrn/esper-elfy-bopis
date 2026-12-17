@@ -65,5 +65,6 @@
   ],
   "dieline.json": "panel rects in mm"
  },
- "flags": []
+ "flags": [],
+ "usage": "game art only (rectangular wrap on tapered mesh); a physical sheet needs an arc sector"
 }

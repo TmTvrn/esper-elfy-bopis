@@ -1,0 +1,20 @@
+Static Bloom · Comet
+BOPIS game derivative · Transparent background · Logo · Ready
+
+From art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/mark.png (1015×544, sha256 01ea2ece181c).
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · studies/static-bloom-ear-cuffs
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png
+
+Prompt
+Make an entirely new finished Static Bloom product advertisement from my own original image. Portrait 4:5, straight-on, edge-to-edge, like a passionate early-2000s toy-store catalogue photographer working on a $2 million fashion campaign for a premium light-up youth accessory in a very different world. Retain the brand's vivid hot red, polished white chrome, chartreuse and deep ink velvet, the energetic speed type, the open spring cuffs on two velour ear fins, the exquisite milled wheel and the electric youth of the original.
+
+Change the industrial design profoundly. Erase every flower glyph everywhere, including in the type and the product. Our new hero symbol is THE COMET. It is a single round hot coral glowing ceramic bead with THREE short, parallel, staggered lime-green curved trails sweeping left from it like a very fast meteor. A strikingly simple pictogram legible small, like a three-bar rising signal being pulled off towards one side. Nothing radial or flower-like. No stars, luxury monograms, brand patterns, petals, crosses, repetitive designer symbols or diamonds. The clean round Os in the word Bloom have plain dark open round counters and no interior decoration. Have fun with the concept of a kinetic light. Each earring is a delicate white-chrome brushed 5 mm wide spring clip with an open padded bite at the rear, a clever off-center flared, asymmetric swept teardrop display at the front. From the outer edge turn a tiny fluted thumbwheel: the three distinct, curved, bright chartreuse fibre-optic fins fan open inside a raised smoke-violet crystal canopy and stream towards the single orange-red bead at the narrow tip. A red enamel bolt on the strap. Show one cuff shut and one with the fin assembly open. They are tiny alien ear cuffs that clip to the auditory fins, no human ears, no watch parts or numbers. Opposite-handed, matching pair like mirror images, in sharp focus. No hands, people, environment, or distractions. Breathtakingly precise metalwork, pin glints, a vivid caustic kiss of red and lime on blue suede. Deep purple-blue flocked fin-shaped miniature display and a low plinth. Clear separation between cuffs. Distinct silhouettes of both products, no clipping at the edges.
+
+Give the title the top 38 percent of the art, a separate wide patch suspended on a plain deep navy studio cyclorama. The two words are exactly "STATIC" (top, italic fast silver blade type crossed by a horizontal red neon line) and "Bloom" (below, saturated chartreuse bubble script, both Os hollow and circular). A little original three-trail comet sweeps out of the upper right of the badge, same hero symbol used on the product. Everything fully inside the frame, four percent clear margin all around. Lettering complete and readable at thumbnail size with spaces round the badge for us to cut it out. Do not put anything on top of the lettering. A little clear dark gap below the lettering. The cuffs and their miniature display fill the lower 56 percent of the picture. No other lettering, no film grain, no watermark or pricing, no fake corner stamps, no starburst filler.
+
+Original master · 1122 × 1402 px · native, no upscaling

@@ -1,0 +1,132 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/cover-dieline.json",
+   "sha256": "509f1f13651a9c24eca0b470a6291ff0078de3184430670b4075bcd21e6a85ae",
+   "branch": "claude/vendor-production"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/cover.svg",
+   "sha256": "b6d1a6ef8322c25767f13f54083daa56aeac1c4f247a7d33e1ba4f8d83dde213",
+   "branch": "claude/vendor-production",
+   "note": "art layer only (no dieline marks) rendered at 4 px/mm"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "25c4d85f1bb8f1f142f3683bf3116bf1944cc07cf2006d0f7fda802e8c5ececa",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.292,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.292 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    917,
+    1008
+   ],
+   "size_mm": [
+    400.0,
+    440.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.45166,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.45166,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    941,
+    8,
+    229,
+    1008
+   ],
+   "size_mm": [
+    100.0,
+    440.0
+   ],
+   "uv": [
+    0.459473,
+    0.003906,
+    0.571289,
+    0.496094
+   ],
+   "uv_gl": [
+    0.459473,
+    0.503906,
+    0.571289,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    917,
+    1008
+   ],
+   "size_mm": [
+    400.0,
+    440.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.45166,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.45166,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "book-box cover wrap",
+  "params": {
+   "W": 400.0,
+   "H": 440.0,
+   "spine": 100.0,
+   "turn_in": 30.0
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/cover-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/cover.svg",
+   "--px-per-mm",
+   "4",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/cover/atlas.png"
+  ],
+  "note": "the run renders the art layer of cover.svg without marks; regenerate with tools/workers/n7-c/cover_veinlight.py"
+ }
+}
