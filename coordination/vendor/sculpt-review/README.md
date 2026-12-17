@@ -1,8 +1,8 @@
 # Save Sparky sculpt review · first thirteen
 
-The [next five](batch-five.md) bring the full installation to sixteen new sculpts across eighteen reviewed characters.
+The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) uses all thirteen of these figures and [the next five](batch-five.md) when the GLBs are present. [Crinkleton and Moplurk](gallery-finish.md) joined the regular floor after a second pass on their faces and silhouettes.
 
-The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) uses eleven of these thirteen figures when their GLBs are present. Six replace packed figures, two replace earlier Cabinet studies and three keep their previous Neon editions. Moplurk and Crinkleton stay in their packed form.
+The original review below accepted eleven of thirteen. Six replaced packed figures, two replaced earlier Cabinet studies and three kept their previous Neon editions.
 
 ## Visual decisions
 
@@ -19,8 +19,8 @@ The first column is the square Save Sparky Gallery JPEG. The other columns use t
 ![Lodecone, Moplurk, Crinkleton and Thornwail compared with the Gallery and the original models](gallery-b.webp)
 
 * **Lodecone** gains a tall bark wedge and blue-tipped tusks. **Thornwail** gains a readable stitched mask, tear streaks and a cage. A later refinement could thin the thorn fan and shift it toward one shoulder.
-* **Moplurk** remains a comparison. Close the wide gape to a sly smirk with two corner fangs, taper the muzzle and lower the brow. Keep the curled tail, lime tuft and travel pack.
-* **Crinkleton** remains a comparison. The metal goes almost black in hand. Bring back the single bright foil shape, short crumpled legs, delighted eyes and silver-lined grin. Check the result in the lab lighting and in both prize displays. See [Claude’s reference review](../../claude/round-3/neon-closeout.md).
+* **Moplurk** had a wide gape in this study. The [finished face](gallery-faces.webp) has a tapered muzzle and two long corner fangs. The curled tail, lime tuft and travel pack keep their source shapes.
+* **Crinkleton** went almost black in hand. The [finished toy](gallery-finish.md) has a single bright foil silhouette, short crumpled legs, wide green eyes and a silver-lined grin. See [Claude’s reference review](../../claude/round-3/neon-closeout.md).
 
 ![Lullabane, Crushbin and Sporelight Drifter compared with the Gallery and the original models](afterlight-and-pit.webp)
 

@@ -66,17 +66,12 @@ export const batch5={
 }
 
 // Only these exact files have passed shelf, pickup and likeness review.
-// Moplurk's grin and Crinkleton's foil still need work in the Gallery.
+// Preserve the raw Gallery and Batch 5 inputs for opt-in comparisons.
 const singles={
   moon_harlequin:polished.moon_harlequin,
   bin_brawler:polished.bin_brawler,
   sporelight_drifter:polished.sporelight_drifter,
-  hush_behind:gallery.hush_behind,
-  stripe_grinner:gallery.stripe_grinner,
-  vitreel:gallery.vitreel,
-  spout_tortoise:gallery.spout_tortoise,
-  cone_tusker:gallery.cone_tusker,
-  thornwail:gallery.thornwail,
+  ...gallery,
   ...batch5
 }
 export const approved={...singles,...cabinetCasts.zero}

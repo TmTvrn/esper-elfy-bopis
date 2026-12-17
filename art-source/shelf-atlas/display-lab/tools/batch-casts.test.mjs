@@ -21,6 +21,7 @@ const hook=registerHooks({resolve(id,ctx,next){
 const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
 const {finishSculpt}=await import('../floor/batch-five.js')
+const {finishGallery}=await import('../floor/gallery-finish.js')
 hook.deregister()
 
 const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery],['fifth group',batch5],['installed',approved]]
@@ -154,10 +155,11 @@ for(const [i,[name,edition]] of editions.entries()){
       {emissive:!['ranger_gecko','stripe_grinner','thornwail','mab_milktooth','seam_stalker'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
-    if(edition===approved&&edition[id]===batch5[id]){
+    const finish=edition[id]===batch5[id]?finishSculpt:edition[id]===gallery[id]?finishGallery:null
+    if(edition===approved&&finish){
       geometry.setAttribute('normal',new T.Float32BufferAttribute(model.normals.flat(),3))
       geometry.setAttribute('uv',new T.Float32BufferAttribute(model.uv.flat(),2))
-      finishSculpt(id,geometry,new T.MeshStandardMaterial())
+      finish(id,geometry,new T.MeshStandardMaterial())
       const vectors=a=>Array.from({length:a.count},(_,i)=>new T.Vector3().fromBufferAttribute(a,i).toArray())
       model.pos=vectors(geometry.attributes.position)
       model.normals=vectors(geometry.attributes.normal)
@@ -178,8 +180,9 @@ for(const [i,[name,edition]] of editions.entries()){
     const size=sizes(geometry),old=sizes(source)
     assert.ok(Math.abs(Math.max(...size)-1)<.001)
     const fifth=edition[id]===batch5[id]
-    const target=fifth?(edition===approved&&id==='roe'?[.888,1,.442]:fifthBounds[id]):portrait&&portraitBounds[id]
-    if(fifth&&edition===approved){
+    const adjusted=edition===approved&&({crinkleton:[.838,1,.449],roe:[.888,1,.442]})[id]
+    const target=adjusted||(fifth?fifthBounds[id]:portrait&&portraitBounds[id])
+    if(edition===approved&&(fifth||id==='crinkleton'||id==='ranger_gecko')){
       const {groups,crossings}=castContacts(model)
       assert.deepEqual(crossings,[])
       assert.equal(groups.length,({orbit_raver:2,roe:8,tundra_belle:5})[id]??1)
@@ -212,8 +215,7 @@ for(const [i,[name,edition]] of editions.entries()){
 
   test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
     const roster=casting()
-    // On the default floor, include the two holdouts in their packed form.
-    for(const id of edition===approved?ids:Object.keys(edition)){
+    for(const id of Object.keys(edition)){
       const {sites}=roster.find(r=>r.id===id)
       assert.ok(sites.length,id)
       for(const {key} of sites){

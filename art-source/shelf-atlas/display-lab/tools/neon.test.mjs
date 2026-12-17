@@ -14,7 +14,7 @@ test('the reviewed editions match the thirteen GLBs in Neon’s close-out',()=>{
   const {characters}=JSON.parse(readFileSync(new URL('../studies/neon/FINAL_MANIFEST.json',import.meta.url)))
   assert.equal(characters.length,13)
   for(const {model,glb_relpath,git_lfs} of characters){
-    const file=approved[model]??gallery[model]
+    const file=approved[model]
     assert.equal(glb_relpath,'art-source/shelf-atlas/display-lab/studies/neon/'+file)
     const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
     assert.equal(createHash('sha256').update(bytes).digest('hex'),git_lfs.lfs_oid_sha256,model)
@@ -54,11 +54,11 @@ test('each approved single follows its own LFS availability and only the repaire
   for(const id of ['moon_harlequin','bin_brawler','sporelight_drifter']){
     assert.deepEqual(cabinetPair(null,false,[id]),{[id]:polished[id]})
   }
-  for(const id of ['hush_behind','stripe_grinner','vitreel','spout_tortoise','cone_tusker','thornwail']){
+  for(const id of Object.keys(gallery)){
     assert.deepEqual(cabinetPair(null,false,[id]),{[id]:gallery[id]})
   }
   assert.notEqual(approved.hush_behind,polished.hush_behind)
-  assert.equal(cabinetPair(null,false,['crinkleton','ranger_gecko','__proto__']),null)
+  assert.equal(cabinetPair(null,false,['unknown','constructor','__proto__']),null)
   assert.equal(cabinetPair('original',true,all),null)
   assert.deepEqual(cabinetPair('polish',true,all),{...cabinetCasts.neon3,...polished})
   assert.equal(cabinetPair('polish',false),polished)

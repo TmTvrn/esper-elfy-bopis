@@ -6,8 +6,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
-import { batch5, cabinetCasts, cabinetPair } from './cabinet-casts.js'
+import { batch5, cabinetCasts, cabinetPair, gallery } from './cabinet-casts.js'
 import { finishSculpt } from './batch-five.js'
+import { finishGallery } from './gallery-finish.js'
 import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
@@ -23,6 +24,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       const study=scene.getObjectByName(model)
       if(!study?.isMesh)throw Error('No matching mesh in '+file)
       if(file===batch5[model]&&cast!=='batch5')finishSculpt(model,study.geometry,study.material)
+      if(file===gallery[model]&&cast!=='gallery')finishGallery(model,study.geometry,study.material)
       return study
     }catch(error){
       // A selective checkout can change after the server listed the files.
