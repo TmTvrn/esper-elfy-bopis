@@ -50,3 +50,28 @@ The tusks, eyes and legs are fine. This is not yet a literal Earth animal, but i
 ## Notes
 - The Neon QA sheets claim "STRICT ZERO-EARTH-ANIMAL AUDIT PASS" for both signs. That check looks for birds, cats, ears, paws, wings and faces, so it cannot catch a shell or other invertebrate read. Suggest adding shells, tentacled sea life and insect segments to Neon's checklist.
 - Batch-2 also has `polish/*/refmatch_compare.png`; I reviewed the QA sheets the brief named, not the polish passes.
+
+## Neon v2 and Vitreel · neon/wonder-pilot 697aad3
+Sources: the QA sheets under `batch-3/polish/qa/` and `batch-4/qa/vitreel/` (LFS pulled for those PNGs only), compared with `casting/refs/<id>.jpg`. Read-only. **[V]** seen, **[J]** judgement.
+
+| Model | Rule | Codex's asks | Drift from the plate |
+|---|---|---|---|
+| **Moplurk v2** (ranger_gecko) | **Fail [J]: sense organs and snout** | grin and teeth ✔, pale lower jaw ✔, splayed clawed fingers ✔, no toe pads ✔; **"little black eye slits" ✘** | see below |
+| **Galltank v2** (spout_tortoise) | **Pass** | faceted tank ✔ (glassy gall, with bark only at the base), scalloped brass lip ✔, angular split feet ✔, headless spout ✔ | legs and bark tone (below) |
+| **Vitreel B4** (vitreel, G47) | **Pass** | iris at 68.3 % ✔, jewel wings ✔, 7 shards ✔ | minor (below) |
+
+- **Moplurk v2 [V images, J reading]:**
+  - **What changed:** the plate's face is a flat, squinting grump. It has heavy lids, small sour yellow eyes under the cap brim, a short muzzle and a frill of cheek spikes. v2 replaces it with a **long rounded snout with nostrils** and **large round bright-yellow eyes with vertical black slit pupils**, and drops the lids and cheek frill. In the close-up and ¾ panels the head reads as a **crocodile or monitor-lizard head** wearing a cap. At cart height the v1 and v2 silhouettes are nearly the same, so the problem shows only at inspection distance.
+  - **Restore:**
+    - shorten and flatten the muzzle to the plate's depth;
+    - narrow the eyes into half-lidded squints, with the slits small inside a dull yellow almond;
+    - add the brow ridge under the cap brim and the cheek spike frill;
+    - keep the new grin, jaw and hands.
+- **Galltank v2 [V]:** No head, five drip nozzles and the open tube mouth, so it does not read as a tortoise. Two drifts from the plate:
+  - **Legs:** they are now long, thin pale-tan stilts. The plate has short, rooty, reddish-bark legs splayed low, so v2 stands much taller.
+  - **Bark:** the rooty red bark and the pore nodules under the rim became smooth striped tan.
+  Restore the low stance and the bark grain on the base and legs. The dome's red-vein network is lighter than on the plate but present.
+- **Vitreel B4 [V]:** It is a stained-glass rocket form with a rose-window eye; the iris sits at about 68 % of height on the front view, and there are 7 shards, red, yellow and blue. Minor drift: the wings are shorter and splay less than on the plate, and the eye fills less of the rose. It stays a thin slab in side view, as the original was. No Earth-animal read.
+- **Note:** Neon's QA sheets again report passes without an Earth-animal criterion. The Moplurk snout and eye drift is exactly the kind of change a "no toe pads" check alone misses. Add eye shape and snout length to the Moplurk checklist.
+
+**Lead's note on Moplurk v2:** I compared `ranger_gecko_v2_qa.png` with `casting/refs/ranger_gecko.jpg` myself. The plate is itself lizard-like, and Codex has ruled that the Gallery takes precedence over silhouette checklists. So I classify this as **fidelity drift, not a rule fail**. The drift: v2 has large round, bulging yellow eyes with big vertical slits, and a rounder, longer snout. The plate has half-lidded, squinting eyes under the cap brim and a shorter, flatter muzzle. Keep v2's grin, jaw and hands.
