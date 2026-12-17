@@ -1,0 +1,982 @@
+{
+  "asset": "wickerwight",
+  "display_name": "Wickerwight",
+  "gallery_source": 87,
+  "collection": "Paper",
+  "source_scenery": "scenery/station.glb",
+  "model": "wickerwight",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "wickerwight",
+  "expected_assemblies": 1,
+  "triangles": 3152,
+  "raw_gltf_vertices": 7856,
+  "welded_1e5_vertices": 1666,
+  "welded_1e5_connected_shells": 66,
+  "materials": 1,
+  "material_names": [
+    "M_Wickerwight"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "wickerwight",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.380142,
+    -0.227265,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.380142,
+    0.227265,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.760283,
+    0.45453,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1666,
+    "welded_shells": 66,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1661924,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wickerwight/wickerwight.glb",
+      "  3152 triangles, 7856 positions, 7856 normals, 7856 UV0",
+      "  Mesh-local XYZ [-0.380142, 0, -0.227265] to [0.380142, 1, 0.227265], size [0.760283, 1, 0.45453]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_station_glb": {
+    "original_packed_triangles": 4389,
+    "new_triangles": 3152,
+    "triangle_reduction_pct": 28.18,
+    "original_dims_blender_xyz": [
+      0.7025,
+      0.5111,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.760283,
+      0.45453,
+      1.0
+    ],
+    "dims_abs_delta": [
+      0.0578,
+      0.0566,
+      0.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "face_core",
+      "role": "void",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0047859,
+      "rect": [
+        0.6995,
+        0.453,
+        0.8309,
+        0.547
+      ]
+    },
+    {
+      "name": "head_hood",
+      "role": "wicker",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0097833,
+      "rect": [
+        0.446,
+        0.007,
+        0.8781,
+        0.2888
+      ]
+    },
+    {
+      "name": "head_chin",
+      "role": "wicker",
+      "verts": 66,
+      "tris": 128,
+      "vol": 0.0036636,
+      "rect": [
+        0.007,
+        0.3333,
+        0.439,
+        0.446
+      ]
+    },
+    {
+      "name": "eye_L",
+      "role": "eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.14e-05,
+      "rect": [
+        0.8379,
+        0.453,
+        0.9694,
+        0.547
+      ]
+    },
+    {
+      "name": "eye_R",
+      "role": "eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.14e-05,
+      "rect": [
+        0.007,
+        0.5634,
+        0.1385,
+        0.6573
+      ]
+    },
+    {
+      "name": "topknot_rope_bot",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.000141,
+      "rect": [
+        0.007,
+        0.8135,
+        0.115,
+        0.8661
+      ]
+    },
+    {
+      "name": "topknot_straw_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.55e-05,
+      "rect": [
+        0.1455,
+        0.5634,
+        0.2281,
+        0.631
+      ]
+    },
+    {
+      "name": "topknot_straw_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.49e-05,
+      "rect": [
+        0.2351,
+        0.5634,
+        0.3178,
+        0.631
+      ]
+    },
+    {
+      "name": "topknot_straw_2",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.76e-05,
+      "rect": [
+        0.3248,
+        0.5634,
+        0.4074,
+        0.631
+      ]
+    },
+    {
+      "name": "topknot_straw_3",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.95e-05,
+      "rect": [
+        0.4144,
+        0.5634,
+        0.4971,
+        0.631
+      ]
+    },
+    {
+      "name": "topknot_straw_4",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.4e-05,
+      "rect": [
+        0.5041,
+        0.5634,
+        0.5867,
+        0.631
+      ]
+    },
+    {
+      "name": "topknot_straw_5",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.55e-05,
+      "rect": [
+        0.5937,
+        0.5634,
+        0.6764,
+        0.631
+      ]
+    },
+    {
+      "name": "torso_basket",
+      "role": "wicker",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0088171,
+      "rect": [
+        0.007,
+        0.007,
+        0.439,
+        0.3263
+      ]
+    },
+    {
+      "name": "rope_waist_top",
+      "role": "rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002065,
+      "rect": [
+        0.122,
+        0.8135,
+        0.23,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_waist_bot",
+      "role": "rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002158,
+      "rect": [
+        0.237,
+        0.8135,
+        0.345,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_chest_diag_a",
+      "role": "rope",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0002968,
+      "rect": [
+        0.352,
+        0.8135,
+        0.46,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_chest_diag_b",
+      "role": "rope",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0002605,
+      "rect": [
+        0.467,
+        0.8135,
+        0.575,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_hip_x_a",
+      "role": "rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002081,
+      "rect": [
+        0.582,
+        0.8135,
+        0.6901,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_hip_x_b",
+      "role": "rope",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0002053,
+      "rect": [
+        0.6971,
+        0.8135,
+        0.8051,
+        0.8661
+      ]
+    },
+    {
+      "name": "rope_shoulder_L",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.000112,
+      "rect": [
+        0.8121,
+        0.8135,
+        0.9201,
+        0.8661
+      ]
+    },
+    {
+      "name": "shoulder_straw_L_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8.89e-05,
+      "rect": [
+        0.6834,
+        0.5634,
+        0.766,
+        0.631
+      ]
+    },
+    {
+      "name": "shoulder_straw_L_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.96e-05,
+      "rect": [
+        0.773,
+        0.5634,
+        0.8557,
+        0.631
+      ]
+    },
+    {
+      "name": "shoulder_straw_L_2",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001002,
+      "rect": [
+        0.8627,
+        0.5634,
+        0.9453,
+        0.631
+      ]
+    },
+    {
+      "name": "shoulder_straw_L_3",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.88e-05,
+      "rect": [
+        0.007,
+        0.6643,
+        0.0897,
+        0.7319
+      ]
+    },
+    {
+      "name": "shoulder_straw_L_4",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.96e-05,
+      "rect": [
+        0.0967,
+        0.6643,
+        0.1793,
+        0.7319
+      ]
+    },
+    {
+      "name": "upper_arm_L",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004556,
+      "rect": [
+        0.446,
+        0.3333,
+        0.5775,
+        0.4366
+      ]
+    },
+    {
+      "name": "rope_elbow_L",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 8.01e-05,
+      "rect": [
+        0.007,
+        0.8731,
+        0.115,
+        0.9257
+      ]
+    },
+    {
+      "name": "forearm_a_L",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000247,
+      "rect": [
+        0.5845,
+        0.3333,
+        0.716,
+        0.4366
+      ]
+    },
+    {
+      "name": "forearm_b_L",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000247,
+      "rect": [
+        0.723,
+        0.3333,
+        0.8545,
+        0.4366
+      ]
+    },
+    {
+      "name": "rope_wrist_top_L",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001247,
+      "rect": [
+        0.122,
+        0.8731,
+        0.23,
+        0.9257
+      ]
+    },
+    {
+      "name": "rope_wrist_bot_L",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001153,
+      "rect": [
+        0.237,
+        0.8731,
+        0.345,
+        0.9257
+      ]
+    },
+    {
+      "name": "hand_straw_out_L_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001859,
+      "rect": [
+        0.1863,
+        0.6643,
+        0.269,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_out_L_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002146,
+      "rect": [
+        0.276,
+        0.6643,
+        0.3586,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_out_L_2",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.000204,
+      "rect": [
+        0.3656,
+        0.6643,
+        0.4483,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_out_L_3",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002058,
+      "rect": [
+        0.4553,
+        0.6643,
+        0.5379,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_out_L_4",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.000216,
+      "rect": [
+        0.5449,
+        0.6643,
+        0.6276,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_in_L_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002599,
+      "rect": [
+        0.6346,
+        0.6643,
+        0.7172,
+        0.7319
+      ]
+    },
+    {
+      "name": "hand_straw_in_L_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.000292,
+      "rect": [
+        0.7242,
+        0.6643,
+        0.8069,
+        0.7319
+      ]
+    },
+    {
+      "name": "rope_shoulder_R",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.000112,
+      "rect": [
+        0.352,
+        0.8731,
+        0.46,
+        0.9257
+      ]
+    },
+    {
+      "name": "shoulder_straw_R_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 8.89e-05,
+      "rect": [
+        0.8139,
+        0.6643,
+        0.8965,
+        0.7319
+      ]
+    },
+    {
+      "name": "shoulder_straw_R_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 9.96e-05,
+      "rect": [
+        0.9035,
+        0.6643,
+        0.9862,
+        0.7319
+      ]
+    },
+    {
+      "name": "shoulder_straw_R_2",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001002,
+      "rect": [
+        0.007,
+        0.7389,
+        0.0897,
+        0.8065
+      ]
+    },
+    {
+      "name": "shoulder_straw_R_3",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.88e-05,
+      "rect": [
+        0.0967,
+        0.7389,
+        0.1793,
+        0.8065
+      ]
+    },
+    {
+      "name": "shoulder_straw_R_4",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.96e-05,
+      "rect": [
+        0.1863,
+        0.7389,
+        0.269,
+        0.8065
+      ]
+    },
+    {
+      "name": "upper_arm_R",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0004556,
+      "rect": [
+        0.8615,
+        0.3333,
+        0.993,
+        0.4366
+      ]
+    },
+    {
+      "name": "rope_elbow_R",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 8.01e-05,
+      "rect": [
+        0.467,
+        0.8731,
+        0.575,
+        0.9257
+      ]
+    },
+    {
+      "name": "forearm_a_R",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000247,
+      "rect": [
+        0.007,
+        0.453,
+        0.1385,
+        0.5564
+      ]
+    },
+    {
+      "name": "forearm_b_R",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000247,
+      "rect": [
+        0.1455,
+        0.453,
+        0.277,
+        0.5564
+      ]
+    },
+    {
+      "name": "rope_wrist_top_R",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001247,
+      "rect": [
+        0.582,
+        0.8731,
+        0.6901,
+        0.9257
+      ]
+    },
+    {
+      "name": "rope_wrist_bot_R",
+      "role": "rope",
+      "verts": 32,
+      "tris": 64,
+      "vol": 0.0001153,
+      "rect": [
+        0.6971,
+        0.8731,
+        0.8051,
+        0.9257
+      ]
+    },
+    {
+      "name": "hand_straw_out_R_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0001859,
+      "rect": [
+        0.276,
+        0.7389,
+        0.3586,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_out_R_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002156,
+      "rect": [
+        0.3656,
+        0.7389,
+        0.4483,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_out_R_2",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002047,
+      "rect": [
+        0.4553,
+        0.7389,
+        0.5379,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_out_R_3",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002052,
+      "rect": [
+        0.5449,
+        0.7389,
+        0.6276,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_out_R_4",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.000215,
+      "rect": [
+        0.6346,
+        0.7389,
+        0.7172,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_in_R_0",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002621,
+      "rect": [
+        0.7242,
+        0.7389,
+        0.8069,
+        0.8065
+      ]
+    },
+    {
+      "name": "hand_straw_in_R_1",
+      "role": "straw",
+      "verts": 10,
+      "tris": 16,
+      "vol": 0.0002898,
+      "rect": [
+        0.8139,
+        0.7389,
+        0.8965,
+        0.8065
+      ]
+    },
+    {
+      "name": "leg_front",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008619,
+      "rect": [
+        0.284,
+        0.453,
+        0.4155,
+        0.5564
+      ]
+    },
+    {
+      "name": "rope_leg_knee_front",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.8121,
+        0.8731,
+        0.9201,
+        0.9257
+      ]
+    },
+    {
+      "name": "rope_leg_ankle_front",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.007,
+        0.9327,
+        0.115,
+        0.9853
+      ]
+    },
+    {
+      "name": "leg_back_L",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008808,
+      "rect": [
+        0.4225,
+        0.453,
+        0.554,
+        0.5564
+      ]
+    },
+    {
+      "name": "rope_leg_knee_back_L",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.122,
+        0.9327,
+        0.23,
+        0.9853
+      ]
+    },
+    {
+      "name": "rope_leg_ankle_back_L",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.237,
+        0.9327,
+        0.345,
+        0.9853
+      ]
+    },
+    {
+      "name": "leg_back_R",
+      "role": "bamboo",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008808,
+      "rect": [
+        0.561,
+        0.453,
+        0.6925,
+        0.5564
+      ]
+    },
+    {
+      "name": "rope_leg_knee_back_R",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.352,
+        0.9327,
+        0.46,
+        0.9853
+      ]
+    },
+    {
+      "name": "rope_leg_ankle_back_R",
+      "role": "rope",
+      "verts": 28,
+      "tris": 56,
+      "vol": 5.37e-05,
+      "rect": [
+        0.467,
+        0.9327,
+        0.575,
+        0.9853
+      ]
+    }
+  ]
+}
