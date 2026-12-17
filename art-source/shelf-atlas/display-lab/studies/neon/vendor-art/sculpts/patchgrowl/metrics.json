@@ -1,0 +1,535 @@
+{
+  "asset": "patchgrowl",
+  "display_name": "Patchgrowl",
+  "gallery_source_id": 48,
+  "department": "Soft Studio",
+  "model": "patchgrowl",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "patchgrowl",
+  "expected_assemblies": 1,
+  "triangles": 3320,
+  "raw_gltf_vertices": 2689,
+  "welded_1e5_vertices": 1718,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_Patchgrowl"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "patchgrowl",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.4787,
+    -0.326892,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.4787,
+    0.326892,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.957399,
+    0.653783,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1718,
+    "welded_shells": 32,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.877394,
+    "min_dot_corner": 0.592148,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3602776,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/patchgrowl/patchgrowl.glb",
+      "  3320 triangles, 2689 positions, 2689 normals, 2689 UV0",
+      "  Mesh-local XYZ [-0.4787, 0, -0.326892] to [0.4787, 1, 0.326892], size [0.957399, 1, 0.653783]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_collectibles_glb_raw_triangles": 3807,
+    "original_collectibles_glb_note": "Original collectibles.glb patchgrowl was vertex-color-only with 0 UVs, 1,371 welded non-manifold/boundary edges, 10.2% inward normals, and 15 disconnected components.",
+    "new_triangles": 3320,
+    "raw_reduction_pct": 12.79,
+    "original_dims_blender_xyz": [
+      0.95578,
+      0.62012,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.957399,
+      0.653783,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "plush_body",
+      "role": "patchwork_body",
+      "verts": 340,
+      "tris": 676,
+      "vol": 0.1964553,
+      "rect": [
+        0.01,
+        0.46,
+        0.68,
+        0.99
+      ]
+    },
+    {
+      "name": "ear_l",
+      "role": "ear",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0092517,
+      "rect": [
+        0.695,
+        0.82,
+        0.838,
+        0.99
+      ]
+    },
+    {
+      "name": "ear_r",
+      "role": "ear",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.009187,
+      "rect": [
+        0.848,
+        0.82,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "role": "leg_fl",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0097436,
+      "rect": [
+        0.695,
+        0.64,
+        0.838,
+        0.808
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "role": "leg_fr",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0101079,
+      "rect": [
+        0.848,
+        0.64,
+        0.99,
+        0.808
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "role": "leg_bl",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0090351,
+      "rect": [
+        0.695,
+        0.46,
+        0.838,
+        0.628
+      ]
+    },
+    {
+      "name": "leg_br",
+      "role": "leg_br",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.009386,
+      "rect": [
+        0.848,
+        0.46,
+        0.99,
+        0.628
+      ]
+    },
+    {
+      "name": "button_rim",
+      "role": "button_red",
+      "verts": 112,
+      "tris": 224,
+      "vol": 0.0008189,
+      "rect": [
+        0.01,
+        0.24,
+        0.2,
+        0.445
+      ]
+    },
+    {
+      "name": "button_dish",
+      "role": "button_dish",
+      "verts": 72,
+      "tris": 140,
+      "vol": 0.0006382,
+      "rect": [
+        0.21,
+        0.24,
+        0.39,
+        0.445
+      ]
+    },
+    {
+      "name": "button_thread_1",
+      "role": "yarn_cream",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.44e-05,
+      "rect": [
+        0.01,
+        0.13,
+        0.12,
+        0.228
+      ]
+    },
+    {
+      "name": "button_thread_2",
+      "role": "yarn_cream",
+      "verts": 32,
+      "tris": 60,
+      "vol": 4.51e-05,
+      "rect": [
+        0.13,
+        0.13,
+        0.24,
+        0.228
+      ]
+    },
+    {
+      "name": "xeye_bar_1",
+      "role": "yarn_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 9.77e-05,
+      "rect": [
+        0.01,
+        0.01,
+        0.12,
+        0.118
+      ]
+    },
+    {
+      "name": "xeye_bar_2",
+      "role": "yarn_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 9.99e-05,
+      "rect": [
+        0.13,
+        0.01,
+        0.24,
+        0.118
+      ]
+    },
+    {
+      "name": "mouth_cavern",
+      "role": "mouth_felt",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0071992,
+      "rect": [
+        0.402,
+        0.01,
+        0.56,
+        0.11
+      ]
+    },
+    {
+      "name": "tooth_up_0",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.75e-05,
+      "rect": [
+        0.573,
+        0.1205,
+        0.6208,
+        0.222
+      ]
+    },
+    {
+      "name": "tooth_up_1",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.11e-05,
+      "rect": [
+        0.6268,
+        0.1205,
+        0.6745,
+        0.222
+      ]
+    },
+    {
+      "name": "tooth_up_2",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.11e-05,
+      "rect": [
+        0.6805,
+        0.1205,
+        0.7282,
+        0.222
+      ]
+    },
+    {
+      "name": "tooth_up_3",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.75e-05,
+      "rect": [
+        0.7342,
+        0.1205,
+        0.782,
+        0.222
+      ]
+    },
+    {
+      "name": "tooth_lo_0",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.96e-05,
+      "rect": [
+        0.573,
+        0.013,
+        0.6208,
+        0.1145
+      ]
+    },
+    {
+      "name": "tooth_lo_1",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.17e-05,
+      "rect": [
+        0.6268,
+        0.013,
+        0.6745,
+        0.1145
+      ]
+    },
+    {
+      "name": "tooth_lo_2",
+      "role": "felt_tooth",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.96e-05,
+      "rect": [
+        0.6805,
+        0.013,
+        0.7282,
+        0.1145
+      ]
+    },
+    {
+      "name": "zip_rail_top",
+      "role": "zipper_teeth",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0004717,
+      "rect": [
+        0.402,
+        0.345,
+        0.72,
+        0.445
+      ]
+    },
+    {
+      "name": "zip_rail_bot",
+      "role": "zipper_teeth",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0004896,
+      "rect": [
+        0.402,
+        0.235,
+        0.72,
+        0.335
+      ]
+    },
+    {
+      "name": "zip_slider",
+      "role": "zipper_brass",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003066,
+      "rect": [
+        0.252,
+        0.125,
+        0.39,
+        0.228
+      ]
+    },
+    {
+      "name": "zip_collar",
+      "role": "zipper_brass",
+      "verts": 50,
+      "tris": 100,
+      "vol": 2.04e-05,
+      "rect": [
+        0.252,
+        0.01,
+        0.39,
+        0.115
+      ]
+    },
+    {
+      "name": "zip_pull_tab",
+      "role": "zipper_brass",
+      "verts": 84,
+      "tris": 168,
+      "vol": 0.0001119,
+      "rect": [
+        0.402,
+        0.12,
+        0.56,
+        0.225
+      ]
+    },
+    {
+      "name": "cotton_puff_0",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0010278,
+      "rect": [
+        0.799,
+        0.304,
+        0.8885,
+        0.441
+      ]
+    },
+    {
+      "name": "cotton_puff_1",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0005372,
+      "rect": [
+        0.8965,
+        0.304,
+        0.986,
+        0.441
+      ]
+    },
+    {
+      "name": "cotton_puff_2",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004421,
+      "rect": [
+        0.799,
+        0.159,
+        0.8885,
+        0.296
+      ]
+    },
+    {
+      "name": "cotton_puff_3",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004407,
+      "rect": [
+        0.8965,
+        0.159,
+        0.986,
+        0.296
+      ]
+    },
+    {
+      "name": "cotton_puff_4",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0004115,
+      "rect": [
+        0.799,
+        0.014,
+        0.8885,
+        0.151
+      ]
+    },
+    {
+      "name": "cotton_puff_5",
+      "role": "cotton",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0003164,
+      "rect": [
+        0.8965,
+        0.014,
+        0.986,
+        0.151
+      ]
+    }
+  ]
+}

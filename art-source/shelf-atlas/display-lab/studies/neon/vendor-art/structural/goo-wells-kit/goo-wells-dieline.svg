@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="520mm" height="500mm" viewBox="0 0 520 500" role="img" aria-label="Sludge Wink Goo Kit Separated Wet and Dry Wells Dieline">
+<title>Sludge Wink · Goo Kit (Separated Wet &amp; Dry Wells) · Master Dieline</title>
+<desc>Real-world millimeter structural dieline (1 unit = 1 mm) for Outer Display Collar with Fold-Over Ooze Header Crown, Inner Twin-Well Moisture-Barrier Insert (10 mm rigid divider), Dry Well PE/Foil Liner with Pour Spout, and exact 32x96 mm Sludge Wink tear-seal alignment (16.8 mm lid-joint perforation).</desc>
+<defs>
+
+  <linearGradient id="acid" x2=".1" y2="1"><stop stop-color="#ecff32"/><stop offset=".47" stop-color="#b6fb06"/><stop offset="1" stop-color="#86dd03"/></linearGradient>
+  <linearGradient id="fruit" x2=".23" y2="1"><stop stop-color="#ffafed"/><stop offset=".38" stop-color="#ff48a6"/><stop offset=".83" stop-color="#f70a77"/><stop offset="1" stop-color="#b80365"/></linearGradient>
+  <linearGradient id="syrup" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 37)scale(1 326)">
+    <stop stop-color="#ffaae1"/><stop offset=".39" stop-color="#ff499e"/><stop offset=".68" stop-color="#ff75b5"/><stop offset="1" stop-color="#f31a81"/>
+  </linearGradient>
+  <linearGradient id="plush" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 384)scale(1 231)">
+    <stop stop-color="#fffdf0"/><stop offset=".5" stop-color="#fff2d4"/><stop offset=".84" stop-color="#ffe8c5"/><stop offset="1" stop-color="#ebb7ba"/>
+  </linearGradient>
+  <linearGradient id="plum" x2=".45" y2="1"><stop stop-color="#641171"/><stop offset=".58" stop-color="#341640"/><stop offset="1" stop-color="#20122c"/></linearGradient>
+  <linearGradient id="iris" x2=".23" y2="1"><stop stop-color="#ed93ff"/><stop offset=".43" stop-color="#d23bf1"/><stop offset="1" stop-color="#7c2ae6"/></linearGradient>
+  <linearGradient id="lavender" x2=".24" y2="1"><stop stop-color="#fcdaff"/><stop offset=".42" stop-color="#d990ff"/><stop offset="1" stop-color="#8650c7"/></linearGradient>
+  <path id="spark" fill="currentColor" d="M0-26Q2-3 21 0Q2 3 0 26Q-3 3-21 0Q-3-3 0-26Z"/>
+  <path id="top" d="M208 127C166 63 42 102 81 171C105 213 224 182 215 257C208 321 100 339 74 274
+    M309 84C330 133 281 222 300 299
+    M392 162C358 316 430 338 481 256M484 171Q467 251 485 289
+    M649 83Q622 178 637 294M635 196C589 147 539 203 556 265C571 324 624 301 635 234
+    M794 184C758 130 688 188 703 247C715 298 781 264 799 214M803 160C785 230 845 355 750 360Q710 362 714 328
+    M883 237C939 252 985 200 949 165C913 132 858 212 878 271Q899 335 959 290"/>
+  <path id="bottom" d="M488 484Q475 526 489 570M488 399L488 402
+    M580 465Q588 517 576 568M584 512C604 435 681 419 680 496L678 537Q678 574 705 567
+    M791 441Q773 499 786 571M797 518L895 441M827 492Q874 574 916 566"/>
+  <path id="fold" d="M43 469C20 414 89 369 141 403C166 419 174 447 179 472Q184 493 202 460L225 424Q241 397 268 400C305 401 310 434 315 453L324 482Q331 504 337 480L351 430Q363 390 402 398Q445 404 432 454L399 551C380 614 322 627 286 566L259 517Q217 630 140 596Q107 583 99 519Q93 473 82 482Q57 498 43 469Z"/>
+  <g id="gum" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#top" stroke="#230f2e" stroke-width="82"/>
+    <use xlink:href="#top" stroke="#bc005e" stroke-width="66" transform="translate(0 2)"/>
+    <use xlink:href="#top" stroke="url(#syrup)" stroke-width="58" transform="translate(0 -2)"/>
+  </g>
+  <g id="wool" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#bottom" stroke="#261032" stroke-width="98"/>
+    <use xlink:href="#bottom" stroke="#c38a96" stroke-width="80" transform="translate(0 3)"/>
+    <use xlink:href="#bottom" stroke="url(#plush)" stroke-width="73" transform="translate(0 -2)"/>
+  </g>
+
+
+<g id="Sludge-Wink" aria-label="Sludge Wink" stroke-linejoin="round" stroke-linecap="round">
+  <g id="squeeze">
+    <path fill="url(#acid)" stroke="#23112e" stroke-width="9" d="M21 212C3 174 33 56 117 53C216 47 211 100 253 43C299-16 371 6 377 75C381 124 422 132 461 112C523 78 536 173 574 76C604-22 705 2 709 66C709 153 755 71 795 88Q828 102 854 111C914 139 951 75 980 153C995 198 1024 231 1005 273C986 315 1007 347 993 365C978 386 972 356 960 359C926 367 991 413 953 470C937 501 984 529 971 568Q962 627 877 626C834 625 841 654 803 645Q762 632 760 659C756 697 718 692 717 659Q713 618 680 635C625 658 613 612 563 627C513 648 489 621 456 632Q426 643 417 665C395 700 369 648 338 650Q285 652 255 634C204 612 116 678 76 559C67 540 46 562 46 585C46 618 17 617 16 590C14 552 48 549 21 493C-8 435 43 414 35 369C32 335-5 313 10 264Q28 232 21 212Z"/>
+    <path fill="url(#plum)" d="M53 211C-3 102 142 12 225 102Q248 122 263 80C281 10 349 24 361 99Q365 145 410 131Q429 127 463 123C506 106 491 150 534 147C591 148 579 75 614 51Q671 14 693 86Q703 146 751 119Q788 90 839 130C873 165 962 65 988 179C1000 239 952 214 992 266C1017 312 923 351 922 380C921 412 974 430 936 473C890 523 970 526 968 565Q965 629 892 608Q850 594 824 610Q769 642 736 611Q710 595 672 615Q625 638 583 607Q565 604 515 621Q477 638 437 608Q416 596 385 614C313 647 296 578 238 608C160 647 95 610 89 538Q85 515 50 506C0 483 27 414 80 390C110 374 62 347 40 334C-3 286 62 245 53 211Z"/>
+    <path fill="url(#acid)" d="M210 350Q225 326 246 327Q270 328 277 353Q246 342 240 374Q239 403 227 399Q217 397 220 374Q224 360 210 350ZM530 352Q561 330 599 352Q625 367 649 348C647 386 612 382 598 409Q585 437 579 403Q573 363 530 352Z"/>
+    <path fill="none" stroke="#f9ff9b" stroke-width="7" d="M249 56Q284 6 326 19M607 38Q647 7 686 44M24 451Q20 461 28 481M155 624Q178 632 201 625M388 658Q395 669 403 664M746 661Q745 672 738 673"/>
+  </g>
+  <g id="Sludge">
+    <use xlink:href="#gum"/>
+    <path fill="url(#fruit)" stroke="#2a102e" stroke-width="7" d="M272 312Q280 324 279 357C279 385 310 386 306 358Q302 341 317 329M607 304Q617 328 609 349C599 383 640 385 634 354Q627 339 646 325M875 303Q895 317 894 364C894 396 924 392 922 368Q919 336 939 333Q967 328 963 351C959 374 985 371 981 349Q977 324 989 307"/>
+    <path fill="url(#acid)" stroke="#261231" stroke-width="6" d="M750 141Q776 118 786 121Q804 118 815 129Q851 129 844 153C843 168 826 162 824 159Q815 155 816 183C817 206 795 206 796 183Q798 151 780 154C759 159 741 155 750 141Z"/>
+    <path fill="none" stroke="white" stroke-width="9" d="M95 110Q132 78 180 93M124 204Q186 204 200 224M90 278Q103 287 113 288M293 75Q307 57 320 72M381 167Q382 147 396 145M469 160Q473 149 483 151M562 208Q580 172 606 186M635 78Q642 59 658 69M706 215Q716 190 738 181M733 357Q762 366 781 336M883 194Q904 146 944 175M924 300Q945 296 956 281"/>
+    <path fill="none" stroke="#ffe7fc" stroke-width="5.5" d="M287 346V359M616 352V361M902 349V367M968 341V350M320 98V108M201 245V250M799 241V252M767 138 781 135M807 165 807 174"/>
+    <g id="patch" transform="translate(434 200) rotate(-42)">
+      <rect x="-54" y="-19" width="108" height="41" rx="16" fill="#7a3187"/>
+      <rect x="-54" y="-21" width="108" height="39" rx="14" fill="url(#lavender)" stroke="#511859" stroke-width="3"/>
+      <path d="M-22-19V16M22-19V16" stroke="#9752aa" stroke-width="3"/>
+      <path stroke="#6d3b9e" stroke-dasharray=".1 10" stroke-width="4" d="M-40-7H-24M-40 4H-24M30-7H46M30 4H46"/>
+      <path stroke="#fff1ff" stroke-width="4" d="M-35-14H29"/>
+    </g>
+  </g>
+  <g id="Wink">
+    <use xlink:href="#wool"/>
+    <g id="foldling">
+      <use xlink:href="#fold" fill="#c982a3" stroke="#261032" stroke-width="20"/>
+      <use xlink:href="#fold" fill="url(#plush)" transform="translate(0 -6)"/>
+      <path fill="#e6a7b2" d="M104 542Q156 454 240 459Q265 459 278 433Q279 484 238 526Q216 551 154 576Z"/>
+      <path fill="url(#plum)" stroke="#4c224b" stroke-width="5" d="M107 558Q148 481 198 478Q249 473 276 446Q245 516 210 531Q171 534 107 558Z"/>
+      <g id="single-eye" transform="translate(194 504) rotate(-26)">
+        <path fill="url(#iris)" stroke="#230e33" stroke-width="5" d="M-51 0Q-6-55 51 0Q-6 55-51 0Z"/>
+        <path fill="#e0ff29" d="M-26 0Q0-33 26 0Q0 33-26 0Z"/>
+        <path fill="#251030" d="M-8 0 0-17 8 0 0 17Z"/>
+        <circle cx="10" cy="-9" r="5.8" fill="white"/>
+      </g>
+      <path d="M73 431Q101 405 129 437M210 467Q236 398 278 421M368 442Q369 411 398 414M280 518Q299 569 332 576M153 569Q193 581 221 550" fill="none" stroke="#fffdf5" stroke-width="13"/>
+      <path d="M309 431Q334 400 353 352Q356 389 373 410Q404 446 368 470Q323 485 309 431Z" transform="translate(3 -13)" fill="url(#fruit)" stroke="#311133" stroke-width="8"/>
+      <path d="M330 419 342 400" stroke="#fff" stroke-width="9"/>
+      <path fill="#ffe7ce" d="M187 476 207 442 202 464 226 443 213 467ZM70 423 83 392 81 416 107 388 98 417ZM231 426 240 389 246 410 261 390 263 405ZM376 412 394 390 398 406 418 396 413 416ZM125 576 154 603 143 582 174 597 168 574Z"/>
+    </g>
+    <path fill="none" stroke="#fffef1" stroke-width="12" d="M473 392Q476 383 489 382M468 491 470 480M564 467Q566 447 582 449M617 457Q664 421 687 466M778 444Q778 426 793 426M838 472 884 437"/>
+    <path fill="#fff4d9" d="M460 384 469 352 480 374 494 355 492 381ZM595 450 618 418 614 439 638 413 635 440ZM853 449 877 415 875 432 894 404 894 445Z"/>
+    <path fill="#f2cbba" d="M453 565 473 593 472 578 494 610 491 595 509 603 503 585ZM552 582 575 609 575 592 603 606 590 577ZM663 566 671 599 681 589 698 606 697 586 716 600 701 580Z"/>
+    <g id="heart">
+      <circle cx="910" cy="564" r="16" fill="#241032" stroke="#a55b87" stroke-width="4"/>
+      <path id="hook" d="M910 563Q949 568 930 620Q926 627 916 626" fill="none" stroke="#27122c" stroke-width="18"/>
+      <path d="M910 563Q949 568 930 620Q926 627 916 626" fill="none" stroke="url(#lavender)" stroke-width="8"/>
+      <path d="M919 628C953 596 989 638 919 679C848 641 885 596 919 628Z" fill="url(#fruit)" stroke="#28102c" stroke-width="10"/>
+      <path d="M893 634Q896 625 905 629" stroke="#ffe9ff" stroke-width="6" fill="none"/>
+    </g>
+  </g>
+</g>
+  <path id="oz" d="M-88 722C-113 722-115 790-88 790C-61 790-64 722-88 722Z M-29 722C-54 722-56 790-29 790C-2 790-5 722-29 722Z M10 723H49L10 788H50 M109 723H74V788H109M74 754H100"/>
+  <path id="kit" d="M-92 840V929M-37 840-89 883-35 929M-2 840V929M38 840H106M72 840V929"/>
+  <g id="seal" stroke-linejoin="round">
+    <path d="M0 40A160 160 0 0 1 160 200C160 338 84 331 84 423V605C84 642 148 639 148 722V910Q148 1000 58 1000H-58Q-148 1000-148 910V722C-148 639-84 642-84 605V423C-84 331-160 338-160 200A160 160 0 0 1 0 40Z" fill="#31113f" stroke="#31113f" stroke-width="60"/>
+    <circle cy="200" r="141" fill="currentColor"/>
+    <circle cy="200" r="128" fill="#361750"/>
+    <use xlink:href="#Sludge-Wink" transform="translate(-129 112) scale(.255)"/>
+    <path fill="currentColor" d="M-64 321Q0 349 64 321Q45 354 51 400C55 430 26 433 31 394C35 373 6 369 13 421C19 464-20 470-18 429Q-9 365-31 385C-59 423-33 346-64 321Z"/>
+    <path stroke="white" d="M-6 396Q-14 427-5 435" fill="none" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-62 489-32 510-62 531ZM62 489 32 510 62 531Z" fill="currentColor"/>
+    <circle cx="0" cy="510" r="12" fill="currentColor"/>
+    <use xlink:href="#spark" y="605"/>
+    <circle cx="-36" cy="584" r="9" fill="url(#fruit)"/>
+    <circle cx="39" cy="617" r="13" fill="url(#acid)"/>
+    <rect x="-128" y="688" width="256" height="282" rx="52" fill="url(#plum)" stroke="currentColor" stroke-width="8"/>
+    <g fill="none" stroke-linecap="round">
+      <use xlink:href="#oz" stroke="#200b2b" stroke-width="31"/>
+      <use xlink:href="#oz" stroke="url(#fruit)" stroke-width="21"/>
+      <use xlink:href="#kit" stroke="#200b2b" stroke-width="35"/>
+      <use xlink:href="#kit" stroke="#fff3cc" stroke-width="24"/>
+      <path d="M-100 740Q-99 731-93 728M-41 740Q-40 731-34 728M8 719H19M70 727V734" stroke="#fff" stroke-width="4"/>
+    </g>
+  </g>
+
+  <clipPath id="clip-part-a"><path d="M 18 132 L 34 128 L 34 92 L 64 128 L 74 128 L 104 158 L 114 158 L 181 158 Q 186 158 186 153 L 186 128 L 187 116 L 195 116 L 196 128 L 196 153 Q 196 158 201 158 L 256 158 L 266 158 L 296 128 L 306 128 L 336 92 L 336 128 L 336 96 C 339 88, 348 85, 357 88 C 365 91, 369 79, 378 78 C 369 77, 365 65, 357 68 C 348 71, 339 68, 336 60 L 336 28 L 478 28 L 478 60 C 475 68, 466 71, 457 68 C 449 65, 445 77, 436 78 C 445 79, 449 91, 457 88 C 466 85, 475 88, 478 96 L 478 128 L 478 182 L 476 198 Q 475 200 471 200 L 343 200 Q 339 200 338 198 L 336 182 L 334 214 Q 332 218 326 218 L 266 218 Q 260 218 258 214 L 256 182 L 256 262 L 254 270 Q 253 274 247 274 L 123 274 Q 117 274 116 270 L 114 262 L 114 182 L 112 214 Q 110 218 104 218 L 44 218 Q 38 218 36 214 L 34 182 L 18 178 Z"/></clipPath>
+  <clipPath id="clip-part-b"><path d="M 76 290 H 216 V 344 L 220 330 H 264 L 270 344 V 422 L 264 436 H 220 L 216 422 V 476 H 76 V 422 L 72 436 H 28 L 22 422 V 344 L 28 330 H 72 L 76 344 Z"/></clipPath>
+  <clipPath id="clip-liner"><path d="M 334 312 H 382 V 354 L 385 344 H 421 L 424 354 V 414 L 421 424 H 385 L 382 414 V 456 H 334 V 414 L 331 424 H 295 L 292 414 V 354 L 295 344 H 331 L 334 354 Z"/></clipPath>
+  <pattern id="moisture-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="3" stroke="#00adef" stroke-width="0.45" opacity="0.45"/>
+  </pattern>
+  <pattern id="dry-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.65" fill="#ff62ba" opacity="0.28"/>
+    <circle cx="4.0" cy="3.8" r="0.5" fill="#c7f81a" opacity="0.25"/>
+  </pattern>
+</defs>
+
+<rect width="520" height="500" fill="#ffffff"/>
+
+<!-- ===================================================================== -->
+<!-- LAYER 01 · INK / ARTWORK                                              -->
+<!-- ===================================================================== -->
+<g id="layer-01-ink" inkscape:groupmode="layer" inkscape:label="01 · Ink / Artwork">
+
+  <!-- Sheet header title bar -->
+  <rect x="10" y="6" width="500" height="12" rx="2" fill="#230f2e"/>
+  <text x="16" y="13.8" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="4.4" fill="#ecff32" letter-spacing="0.4">SLUDGE WINK · GOO KIT (SEPARATED WET &amp; DRY WELLS) — MASTER STRUCTURAL DIELINE</text>
+  <text x="504" y="13.6" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="3.4" fill="#ffb8e1" text-anchor="end">SCALE 1:1 (mm) · SHEET 520 × 500 mm · 3 mm BLEED · 350 gsm SBS + PE BARRIER</text>
+
+  <!-- PART A: 3 mm External Bleed Backing -->
+  <path d="M 18 132 L 34 128 L 34 92 L 64 128 L 74 128 L 104 158 L 114 158 L 181 158 Q 186 158 186 153 L 186 128 L 187 116 L 195 116 L 196 128 L 196 153 Q 196 158 201 158 L 256 158 L 266 158 L 296 128 L 306 128 L 336 92 L 336 128 L 336 96 C 339 88, 348 85, 357 88 C 365 91, 369 79, 378 78 C 369 77, 365 65, 357 68 C 348 71, 339 68, 336 60 L 336 28 L 478 28 L 478 60 C 475 68, 466 71, 457 68 C 449 65, 445 77, 436 78 C 445 79, 449 91, 457 88 C 466 85, 475 88, 478 96 L 478 128 L 478 182 L 476 198 Q 475 200 471 200 L 343 200 Q 339 200 338 198 L 336 182 L 334 214 Q 332 218 326 218 L 266 218 Q 260 218 258 214 L 256 182 L 256 262 L 254 270 Q 253 274 247 274 L 123 274 Q 117 274 116 270 L 114 262 L 114 182 L 112 214 Q 110 218 104 218 L 44 218 Q 38 218 36 214 L 34 182 L 18 178 Z" fill="#2b113f" stroke="#2b113f" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- PART A: Clipped Panel Artwork -->
+  <g clip-path="url(#clip-part-a)">
+    <rect x="14" y="24" width="468" height="254" fill="url(#plum)"/>
+
+    <!-- Glue Tab -->
+    <rect x="18" y="128" width="16" height="54" fill="#f4edf7"/>
+    <text x="26" y="155" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.8" fill="#6b4280" text-anchor="middle" transform="rotate(-90 26 155)">GLUE TAB · 16 mm</text>
+
+    <!-- Left Side Panel -->
+    <g transform="translate(34 128)">
+      <rect x="0" y="-36" width="80" height="90" fill="url(#plum)"/>
+      <path d="M 0 0 L 40 0 L 70 30 L 80 30 L 80 36 Q 68 37 60 32 L 36 8 Q 22 14 14 7 Q 6 12 0 7 Z" fill="url(#acid)"/>
+      <rect x="7" y="18" width="44" height="24" rx="4" fill="#230f2e" stroke="#c7f81a" stroke-width="0.7"/>
+      <text x="29" y="26.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="4.4" fill="#ecff32" text-anchor="middle">WET WELL</text>
+      <text x="29" y="32.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.9" fill="#ffffff" text-anchor="middle">Ø64 × 42 mm · 110 mL</text>
+      <text x="29" y="37.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.7" fill="#d9ff66" text-anchor="middle">LEAK-LOCKED OOZE</text>
+      <rect x="0" y="45.5" width="80" height="8.5" fill="#1a0926"/>
+      <line x1="0" y1="45.5" x2="80" y2="45.5" stroke="#c7f81a" stroke-width="0.9"/>
+    </g>
+
+    <!-- Front Panel -->
+    <g transform="translate(114 128)">
+      
+    <g id="front-collar-art">
+      <path d="M 0 0 L 8 0 L 8 25 Q 8 30 13 30 L 67 30 Q 72 30 72 25 L 72 0 L 82 0 L 82 25 Q 82 30 87 30 L 129 30 Q 134 30 134 25 L 134 0 L 142 0 L 142 54 L 0 54 Z" fill="url(#plum)"/>
+      <!-- Lime ooze drip wave under wet window -->
+      <path d="M 0 31.5 Q 10 35 18 32 Q 25 30 30 37 Q 34 41 37 35 Q 41 30 50 33 Q 60 36 69 31.5 L 72 31.5 L 72 30 L 8 30 L 8 25 L 8 0 L 5.8 0 L 5.8 29.5 L 0 29.5 Z" fill="url(#acid)"/>
+      <!-- Pink drip wave under dry window -->
+      <path d="M 82 31.5 Q 92 36 101 32 Q 108 30 112 36 Q 116 40 119 34 Q 123 30 134 32 L 142 31.5 L 142 29.5 L 136.2 29.5 L 136.2 0 L 134 0 L 134 25 Q 134 30 129 30 L 82 30 Z" fill="url(#fruit)"/>
+      <!-- Center 10mm Rigid Divider Pillar graphics (clean unobstructed vertical label!) -->
+      <rect x="72.6" y="0.6" width="8.8" height="32.4" rx="1.4" fill="#230f2e" stroke="#ce9dff" stroke-width="0.65"/>
+      <line x1="74.0" y1="2.4" x2="74.0" y2="31.2" stroke="#c7f81a" stroke-width="0.45" opacity="0.85"/>
+      <line x1="80.0" y1="2.4" x2="80.0" y2="31.2" stroke="#ff62ba" stroke-width="0.45" opacity="0.85"/>
+      <text x="77.9" y="16.8" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="2.6" fill="#ffffff" text-anchor="middle" transform="rotate(-90 77.9 16.8)" letter-spacing="0.45">WET | DRY WALL</text>
+      <!-- Lower Shelf-Lip Apron strip -->
+      <rect x="0" y="45.5" width="72" height="8.5" fill="#1a0926"/>
+      <rect x="72" y="45.5" width="10" height="8.5" fill="#3b1659"/>
+      <rect x="82" y="45.5" width="60" height="8.5" fill="#1a0926"/>
+      <line x1="0" y1="45.5" x2="72" y2="45.5" stroke="#c7f81a" stroke-width="0.9"/>
+      <line x1="82" y1="45.5" x2="142" y2="45.5" stroke="#ff62ba" stroke-width="0.9"/>
+      <text x="36" y="51.1" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="3.0" fill="#d9ff66" text-anchor="middle" letter-spacing="0.3">110 mL SEALED OOZE</text>
+      <text x="112" y="51.1" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="3.0" fill="#ff9ed4" text-anchor="middle" letter-spacing="0.3">75g MIX-IN POUR WELL</text>
+      <text x="40" y="42.8" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.9" fill="#ffffff" text-anchor="middle" opacity="0.94">PEEL LIME SEAL</text>
+      <text x="108" y="42.8" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.9" fill="#ffffff" text-anchor="middle" opacity="0.94">PEEL &amp; POUR DRY</text>
+    </g>
+    
+      <rect x="72" y="-12" width="10" height="12" fill="#3a1655"/>
+    </g>
+
+    <!-- Right Side Panel -->
+    <g transform="translate(256 128)">
+      <rect x="0" y="-36" width="80" height="90" fill="url(#plum)"/>
+      <path d="M 0 30 L 10 30 L 40 0 L 80 0 L 80 7 Q 72 13 64 7 Q 54 14 44 8 L 20 32 Q 11 37 0 36 Z" fill="url(#fruit)"/>
+      <rect x="29" y="18" width="44" height="24" rx="4" fill="#230f2e" stroke="#ff62ba" stroke-width="0.7"/>
+      <text x="51" y="26.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="4.4" fill="#ff9ed4" text-anchor="middle">DRY WELL</text>
+      <text x="51" y="32.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.9" fill="#ffffff" text-anchor="middle">52 × 64 × 42 mm · 75g</text>
+      <text x="51" y="37.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.7" fill="#ffb8e1" text-anchor="middle">FOLD-BACK POUR SPOUT</text>
+      <rect x="0" y="45.5" width="80" height="8.5" fill="#1a0926"/>
+      <line x1="0" y1="45.5" x2="80" y2="45.5" stroke="#ff62ba" stroke-width="0.9"/>
+    </g>
+
+    <!-- Back Panel -->
+    <g transform="translate(336 128)">
+      <rect x="0" y="0" width="142" height="54" fill="url(#plum)"/>
+      <rect x="7" y="5" width="88" height="37" rx="4" fill="#1c0a2a" stroke="#ce9dff" stroke-width="0.6"/>
+      <text x="12" y="12" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.6" fill="#ecff32" letter-spacing="0.4">HOW TO MIX · ZERO MESS</text>
+      <text x="12" y="18.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.8" fill="#ffffff">1. Break lime &amp; pink Sludge Wink seals at 16.8 mm perf.</text>
+      <text x="12" y="24.0" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.8" fill="#ffffff">2. Pop Wet Well lid (110 mL sealed base ooze).</text>
+      <text x="12" y="29.8" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.8" fill="#ffffff">3. Fold Dry Well triangular spout &amp; pour mix-ins!</text>
+      <text x="12" y="36.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.5" fill="#ce9dff">10 mm double-wall moisture barrier keeps dry mix crisp.</text>
+      <rect x="101" y="5" width="34" height="37" rx="3" fill="#ffffff"/>
+      <text x="118" y="11" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.6" fill="#230f2e" text-anchor="middle">SLUDGE WINK</text>
+      <g fill="#111111" transform="translate(105 14)">
+        <rect x="0" y="0" width="1.2" height="17"/><rect x="2.2" y="0" width="0.7" height="17"/>
+        <rect x="4.0" y="0" width="1.8" height="17"/><rect x="7.0" y="0" width="0.8" height="17"/>
+        <rect x="9.0" y="0" width="1.4" height="17"/><rect x="11.5" y="0" width="0.6" height="17"/>
+        <rect x="13.2" y="0" width="2.0" height="17"/><rect x="16.4" y="0" width="0.9" height="17"/>
+        <rect x="18.3" y="0" width="1.3" height="17"/><rect x="20.8" y="0" width="0.7" height="17"/>
+        <rect x="22.6" y="0" width="1.6" height="17"/><rect x="25.0" y="0" width="1.0" height="17"/>
+      </g>
+      <text x="118" y="36" font-family="Liberation Mono, DejaVu Sans Mono, monospace" font-size="2.3" fill="#230f2e" text-anchor="middle">SW-GOO-2W-01</text>
+      <text x="118" y="40" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.1" fill="#555555" text-anchor="middle">AGES 6+ · NON-TOXIC</text>
+      <rect x="0" y="45.5" width="142" height="8.5" fill="#1a0926"/>
+      <line x1="0" y1="45.5" x2="142" y2="45.5" stroke="#ce9dff" stroke-width="0.9"/>
+    </g>
+
+    <!-- Rear Header Backer (x=336..478, y=78..128) -->
+    <g transform="translate(336 78)">
+      <path d="M 0 50 L 0 18 C 3 10, 12 7, 21 10 C 29 13, 33 1, 42 0 L 100 0 C 109 1, 113 13, 121 10 C 130 7, 139 10, 142 18 L 142 50 Z" fill="url(#acid)"/>
+      <path d="M 2.6 50 L 2.6 19.5 C 5.5 12.8, 13 10, 21 12.8 C 29 15.5, 34 4.2, 42.5 2.8 L 99.5 2.8 C 108 4.2, 113 15.5, 121 12.8 C 129 10, 136.5 12.8, 139.4 19.5 L 139.4 50 Z" fill="url(#plum)"/>
+      <g transform="translate(51 9) scale(0.038)"><use xlink:href="#Sludge-Wink"/></g>
+      <text x="71" y="42.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="3.1" fill="#ce9dff" text-anchor="middle" letter-spacing="0.4">REAR HEADER BACKER · FOLDS 180° BEHIND FRONT CROWN</text>
+    </g>
+
+    <!-- Front-Facing Header Crown (x=336..478, y=28..78, ROTATED 180°) -->
+    <g transform="translate(478 78) rotate(180)">
+      
+    <g id="crown-front-art">
+      <path d="M 0 50 L 0 18 C 3 10, 12 7, 21 10 C 29 13, 33 1, 42 0 L 100 0 C 109 1, 113 13, 121 10 C 130 7, 139 10, 142 18 L 142 50 Z" fill="url(#acid)" stroke="#230f2e" stroke-width="1.0" stroke-linejoin="round"/>
+      <path d="M 2.6 50 L 2.6 19.5 C 5.5 12.8, 13 10, 21 12.8 C 29 15.5, 34 4.2, 42.5 2.8 L 99.5 2.8 C 108 4.2, 113 15.5, 121 12.8 C 129 10, 136.5 12.8, 139.4 19.5 L 139.4 50 Z" fill="url(#plum)"/>
+      <!-- Organic ooze accent drips on inner flanks -->
+      <path d="M 10 15 Q 15 20 13.5 25.5 Q 12 28.5 10 25.5 Q 9 20 10 15 Z
+               M 129 15 Q 133.5 20 132 25.5 Q 130.5 28.5 129 25.5 Q 127.5 20 129 15 Z" fill="url(#acid)" opacity="0.88"/>
+      <!-- Sparkle accents -->
+      <g color="#ecff32" transform="translate(18 30) scale(0.11)"><use xlink:href="#spark"/></g>
+      <g color="#ff62ba" transform="translate(124 30) scale(0.11)"><use xlink:href="#spark"/></g>
+      <circle cx="24" cy="23" r="1.2" fill="#ff62ba"/>
+      <circle cx="118" cy="23" r="1.3" fill="#ce9dff"/>
+      <!-- Astra Sludge Wink full vector mark (1040x720 @ scale 0.050 = 52 x 36 mm centered cleanly!) -->
+      <g transform="translate(45 4.2) scale(0.050)">
+        <use xlink:href="#Sludge-Wink"/>
+      </g>
+      <!-- Left flanking badge: GOO KIT -->
+      <g transform="translate(7.5 34.2)">
+        <rect x="0" y="0" width="32" height="6.2" rx="3.1" fill="#3a1655" stroke="#c7f81a" stroke-width="0.6"/>
+        <text x="16" y="4.3" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="3.5" fill="#ecff32" text-anchor="middle" letter-spacing="0.4">GOO KIT</text>
+      </g>
+      <!-- Right flanking badge: TWIN WELL -->
+      <g transform="translate(102.5 34.2)">
+        <rect x="0" y="0" width="32" height="6.2" rx="3.1" fill="#3a1655" stroke="#ff62ba" stroke-width="0.6"/>
+        <text x="16" y="4.3" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="3.4" fill="#ffb8e1" text-anchor="middle" letter-spacing="0.3">TWIN WELL</text>
+      </g>
+      <!-- Bottom Twin-Well Callout Banner (y=42.2..48.8, directly above both separated wells!) -->
+      <rect x="4" y="42.2" width="64" height="6.6" rx="3.3" fill="#c7f81a" stroke="#230f2e" stroke-width="0.6"/>
+      <path d="M 11.5 43.7 C 11.5 43.7 13.3 45.7 13.3 46.7 A 1.8 1.8 0 1 1 9.7 46.7 C 9.7 45.7 11.5 43.7 11.5 43.7 Z" fill="#230f2e"/>
+      <text x="39" y="46.7" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.6" fill="#230f2e" text-anchor="middle" letter-spacing="0.35">WET · OOZE WELL</text>
+
+      <!-- Center 10mm Barrier divider tick -->
+      <rect x="70.5" y="42.4" width="11" height="6.2" rx="1.6" fill="#1d0b29" stroke="#ce9dff" stroke-width="0.5"/>
+      <text x="76" y="46.4" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.7" fill="#ce9dff" text-anchor="middle">10mm</text>
+
+      <rect x="84" y="42.2" width="54" height="6.6" rx="3.3" fill="#ff62ba" stroke="#230f2e" stroke-width="0.6"/>
+      <circle cx="90.2" cy="45.0" r="1.0" fill="#230f2e"/>
+      <circle cx="92.3" cy="46.5" r="0.85" fill="#230f2e"/>
+      <circle cx="89.5" cy="46.8" r="0.7" fill="#230f2e"/>
+      <text x="114.5" y="46.7" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.5" fill="#230f2e" text-anchor="middle" letter-spacing="0.3">DRY · MIX-IN</text>
+    </g>
+    
+    </g>
+
+    <!-- Bottom Floor Panel (x=114..256, y=182..262) -->
+    <g transform="translate(114 182)">
+      <rect x="0" y="0" width="142" height="80" fill="#1c0a2a"/>
+      <circle cx="40" cy="40" r="24" fill="none" stroke="#c7f81a" stroke-width="0.8" stroke-dasharray="2 1.5" opacity="0.6"/>
+      <rect x="82" y="16" width="52" height="48" rx="4" fill="none" stroke="#ff62ba" stroke-width="0.8" stroke-dasharray="2 1.5" opacity="0.6"/>
+      <text x="71" y="38" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="3.8" fill="#ce9dff" text-anchor="middle">BOTTOM FLOOR · 142 × 80 mm</text>
+      <text x="71" y="44" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="600" font-size="2.8" fill="#a884c4" text-anchor="middle">SEPARATED WET + DRY WELL KIT</text>
+    </g>
+  </g>
+
+  <!-- PART B: Inner Twin-Well Moisture-Barrier Insert Tray (140 x 78 x 54 mm) -->
+  <path d="M 76 290 H 216 V 344 L 220 330 H 264 L 270 344 V 422 L 264 436 H 220 L 216 422 V 476 H 76 V 422 L 72 436 H 28 L 22 422 V 344 L 28 330 H 72 L 76 344 Z" fill="#2b113f" stroke="#2b113f" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#clip-part-b)">
+    <rect x="18" y="286" width="256" height="194" fill="#2d1344"/>
+    <rect x="76" y="344" width="140" height="78" fill="#3b1b59"/>
+    <circle cx="115" cy="383" r="34.5" fill="none" stroke="#c7f81a" stroke-width="1.2"/>
+    <circle cx="115" cy="383" r="32" fill="#243a0a" opacity="0.55"/>
+    <text x="115" y="375" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.8" fill="#ecff32" text-anchor="middle">WET WELL</text>
+    <text x="115" y="380.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.7" fill="#ffffff" text-anchor="middle">Ø64 mm CUP RECESS</text>
+    <text x="115" y="385.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.5" fill="#d9ff66" text-anchor="middle">(42 mm DEEP · 110 mL)</text>
+
+    <rect x="147" y="351" width="10" height="64" fill="#1a0926"/>
+    <rect x="148.5" y="351" width="7" height="64" fill="url(#moisture-hatch)"/>
+    <text x="152" y="383" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.5" fill="#7be0ff" text-anchor="middle" transform="rotate(-90 152 383)">10 mm BARRIER CHANNEL</text>
+
+    <rect x="157" y="351" width="52" height="64" fill="#461d52"/>
+    <rect x="157" y="363" width="52" height="52" fill="url(#dry-dots)" stroke="#ff62ba" stroke-width="0.9"/>
+    <polygon points="181,415 209,415 209,387" fill="#ff62ba" opacity="0.28"/>
+    <text x="183" y="374" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.6" fill="#ff9ed4" text-anchor="middle">DRY WELL</text>
+    <text x="183" y="379.2" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.6" fill="#ffffff" text-anchor="middle">52 × 64 mm · 42 DEEP</text>
+    <text x="197" y="407" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.3" fill="#ffe0f2" text-anchor="middle" transform="rotate(-45 197 407)">POUR SPOUT</text>
+    <text x="183" y="358.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.2" fill="#ce9dff" text-anchor="middle">12 mm REAR HINGE</text>
+
+    <!-- Front Tray Skirt (x=76..216, y=422..476) -->
+    <rect x="76" y="422" width="140" height="54" fill="#230f2e"/>
+    <text x="146" y="429.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.5" fill="#ce9dff" text-anchor="middle">FRONT SKIRT (54 mm) · SEAL TAIL LANDING ZONES</text>
+    <text x="146" y="318" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="3.0" fill="#a884c4" text-anchor="middle">INNER TRAY REAR WALL · 140 × 54 mm (PE-COATED BARRIER BOARD)</text>
+  </g>
+
+  <!-- PART C: Dry Well PE/Foil Moisture-Barrier Liner Box -->
+  <g clip-path="url(#clip-liner)">
+    <rect x="288" y="308" width="140" height="152" fill="#f7eef8"/>
+    <rect x="334" y="354" width="48" height="60" fill="#efe2f5"/>
+    <rect x="292" y="354" width="42" height="60" fill="url(#dry-dots)"/>
+    <rect x="382" y="354" width="42" height="60" fill="url(#dry-dots)"/>
+    <polygon points="382,414 410,414 410,386" fill="#ff62ba" opacity="0.22"/>
+    <text x="358" y="378" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.4" fill="#31113f" text-anchor="middle">DRY WELL LINER</text>
+    <text x="358" y="384" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.6" fill="#6b2d80" text-anchor="middle">48 × 60 × 42 mm</text>
+    <text x="358" y="389.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.4" fill="#6b2d80" text-anchor="middle">121 mL · PE/FOIL</text>
+    <text x="358" y="395" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.3" fill="#a03377" text-anchor="middle">MOISTURE BARRIER</text>
+    <text x="358" y="335" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.4" fill="#6b2d80" text-anchor="middle">BACK (42 mm)</text>
+    <text x="358" y="437" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.4" fill="#6b2d80" text-anchor="middle">FRONT (42 mm)</text>
+  </g>
+
+  <!-- 1:1 Scale Astra wink-seals.svg Reference Pair -->
+  <g id="reference-seals-1to1">
+    <rect x="430" y="308" width="80" height="154" rx="4" fill="#faf7fc" stroke="#d9c6e6" stroke-width="0.6"/>
+    <text x="470" y="316" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="900" font-size="3.1" fill="#31113f" text-anchor="middle">ASTRA WINK-SEALS</text>
+    <text x="470" y="321.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.3" fill="#6b2d80" text-anchor="middle">32 × 96 mm (1:1 · INCL. BLEED)</text>
+    <g transform="translate(450 326) scale(0.1)" color="#c7f81a"><use xlink:href="#seal"/></g>
+    <g transform="translate(488 326) scale(0.1)" color="#ff62ba"><use xlink:href="#seal"/></g>
+    <text x="450" y="435" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.5" fill="#4f7a00" text-anchor="middle">WET SEAL</text>
+    <text x="488" y="435" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.5" fill="#b80365" text-anchor="middle">DRY SEAL</text>
+    <text x="470" y="443" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.2" fill="#31113f" text-anchor="middle">CAP CTR → PERF: 31.0 mm</text>
+    <text x="470" y="448.5" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.2" fill="#31113f" text-anchor="middle">PERF WIDTH: 16.8 mm</text>
+    <text x="470" y="454" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="2.2" fill="#31113f" text-anchor="middle">TAIL LENGTH: 49.0 mm</text>
+  </g>
+</g>
+
+<!-- ===================================================================== -->
+<!-- LAYER 02 · TOOLING — NONPRINTING (HIDE BEFORE INK OUTPUT)             -->
+<!-- ===================================================================== -->
+<g id="layer-02-tooling" inkscape:groupmode="layer" inkscape:label="02 · Tooling — Nonprinting (Cut / Score / Perforate / Seal Guides)">
+
+  <g id="tooling-cut" fill="none" stroke="#FF00FF" stroke-width="0.4" stroke-linejoin="round">
+    <path d="M 18 132 L 34 128 L 34 92 L 64 128 L 74 128 L 104 158 L 114 158 L 181 158 Q 186 158 186 153 L 186 128 L 187 116 L 195 116 L 196 128 L 196 153 Q 196 158 201 158 L 256 158 L 266 158 L 296 128 L 306 128 L 336 92 L 336 128 L 336 96 C 339 88, 348 85, 357 88 C 365 91, 369 79, 378 78 C 369 77, 365 65, 357 68 C 348 71, 339 68, 336 60 L 336 28 L 478 28 L 478 60 C 475 68, 466 71, 457 68 C 449 65, 445 77, 436 78 C 445 79, 449 91, 457 88 C 466 85, 475 88, 478 96 L 478 128 L 478 182 L 476 198 Q 475 200 471 200 L 343 200 Q 339 200 338 198 L 336 182 L 334 214 Q 332 218 326 218 L 266 218 Q 260 218 258 214 L 256 182 L 256 262 L 254 270 Q 253 274 247 274 L 123 274 Q 117 274 116 270 L 114 262 L 114 182 L 112 214 Q 110 218 104 218 L 44 218 Q 38 218 36 214 L 34 182 L 18 178 Z"/>
+    <path d="M 76 290 H 216 V 344 L 220 330 H 264 L 270 344 V 422 L 264 436 H 220 L 216 422 V 476 H 76 V 422 L 72 436 H 28 L 22 422 V 344 L 28 330 H 72 L 76 344 Z"/>
+    <path d="M 115 351 A 32 32 0 1 0 115 415 A 32 32 0 1 0 115 351 Z"/>
+    <path d="M 148.5 351 H 155.5 M 148.5 415 H 155.5 M 152 351 V 415"/>
+    <path d="M 157 363 V 415 H 209 V 363"/>
+    <path d="M 334 312 H 382 V 354 L 385 344 H 421 L 424 354 V 414 L 421 424 H 385 L 382 414 V 456 H 334 V 414 L 331 424 H 295 L 292 414 V 354 L 295 344 H 331 L 334 354 Z"/>
+    <path d="M0 40A160 160 0 0 1 160 200C160 338 84 331 84 423V605C84 642 148 639 148 722V910Q148 1000 58 1000H-58Q-148 1000-148 910V722C-148 639-84 642-84 605V423C-84 331-160 338-160 200A160 160 0 0 1 0 40Z" transform="translate(450 326) scale(0.1)"/>
+    <path d="M0 40A160 160 0 0 1 160 200C160 338 84 331 84 423V605C84 642 148 639 148 722V910Q148 1000 58 1000H-58Q-148 1000-148 910V722C-148 639-84 642-84 605V423C-84 331-160 338-160 200A160 160 0 0 1 0 40Z" transform="translate(488 326) scale(0.1)"/>
+  </g>
+
+  <g id="tooling-score" fill="none" stroke="#00AEEF" stroke-width="0.4" stroke-dasharray="2.6 1.5">
+    <path d="M 34 128 V 182 M 114 158 V 182 M 256 158 V 182 M 336 128 V 182 M 34 182 H 478 M 114 262 H 256 M 186 128 H 196 M 378 78 H 436"/>
+    <path d="M 76 344 H 216 V 422 H 76 Z M 22 344 H 76 M 22 422 H 76 M 216 344 H 270 M 216 422 H 270 M 148.5 351 V 415 M 155.5 351 V 415 M 157 363 H 209 M 181 415 L 209 387 M 195 415 L 209 401"/>
+    <path d="M 334 354 H 382 V 414 H 334 Z M 292 354 H 334 M 292 414 H 334 M 382 354 H 424 M 382 414 H 424 M 382 414 L 410 386"/>
+  </g>
+
+  <g id="tooling-perforate" fill="none" stroke="#FF8800" stroke-width="0.55" stroke-dasharray="0.9 1.1" stroke-linecap="round">
+    <path d="M 106.6 414 H 123.4 M 174.6 420 H 191.4 M 181 415 H 209 V 387 M 441.6 377 H 458.4 M 479.6 377 H 496.4"/>
+  </g>
+
+  <g id="tooling-seal-guides">
+    <!-- Wet Well Seal Landing Guide (cap center 115,383) -->
+    <g transform="translate(115 363) scale(0.1)">
+      <path d="M0 40A160 160 0 0 1 160 200C160 338 84 331 84 423V605C84 642 148 639 148 722V910Q148 1000 58 1000H-58Q-148 1000-148 910V722C-148 639-84 642-84 605V423C-84 331-160 338-160 200A160 160 0 0 1 0 40Z" fill="#c7f81a" fill-opacity="0.14" stroke="#00c853" stroke-width="5" stroke-dasharray="18 10"/>
+    </g>
+    <circle cx="115" cy="383" r="26" fill="none" stroke="#00c853" stroke-width="0.35" stroke-dasharray="1.8 1.4"/>
+    <path d="M 111 383 H 119 M 115 379 V 387" stroke="#00c853" stroke-width="0.4"/>
+
+    <!-- Dry Well Seal Landing Guide (cap center 183,389) -->
+    <g transform="translate(183 369) scale(0.1)">
+      <path d="M0 40A160 160 0 0 1 160 200C160 338 84 331 84 423V605C84 642 148 639 148 722V910Q148 1000 58 1000H-58Q-148 1000-148 910V722C-148 639-84 642-84 605V423C-84 331-160 338-160 200A160 160 0 0 1 0 40Z" fill="#ff62ba" fill-opacity="0.14" stroke="#ff4081" stroke-width="5" stroke-dasharray="18 10"/>
+    </g>
+    <path d="M 179 389 H 187 M 183 385 V 393" stroke="#ff4081" stroke-width="0.4"/>
+
+    <!-- Alignment datum line across 1:1 reference seals with crisp pill -->
+    <line x1="432" y1="377" x2="508" y2="377" stroke="#FF8800" stroke-width="0.35" stroke-dasharray="1.5 1.2"/>
+    <rect x="459" y="372.5" width="22" height="3.8" rx="1.2" fill="#ffffff" stroke="#ff8800" stroke-width="0.3"/>
+    <text x="470" y="375.3" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="2.1" fill="#d86800" text-anchor="middle">16.8 mm PERF</text>
+  </g>
+
+  <g id="tooling-annotations" font-family="Liberation Sans, DejaVu Sans, sans-serif">
+    <text x="18" y="36" font-weight="900" font-size="4.6" fill="#31113f">PART A · OUTER DISPLAY COLLAR / ANGLED-WINDOW SLEEVE</text>
+    <text x="18" y="42" font-weight="700" font-size="3.1" fill="#5e3a73">Assembled: 142 × 80 × 54 mm Collar + 50 mm Double-Ply Fold-Over Ooze Header Crown (104 mm Total H)</text>
+    <text x="18" y="47.5" font-weight="700" font-size="2.9" fill="#0080b3">Single-sided print: Crown folds 180° at y=78 mm so front-facing Sludge Wink art sits upright &amp; double-ply above shelf lip.</text>
+
+    <!-- Leader pointing to 180° fold-over crown cleanly from left -->
+    <text x="322" y="54" font-weight="800" font-size="2.8" fill="#0077a8" text-anchor="end">180° FOLD-OVER FRONT CROWN</text>
+    <text x="322" y="58.5" font-weight="700" font-size="2.6" fill="#0077a8" text-anchor="end">142 × 50 mm (FOLD AT y=78)</text>
+    <line x1="324" y1="55.5" x2="334" y2="55.5" stroke="#0077a8" stroke-width="0.4"/>
+
+    <g font-size="2.9" font-weight="700" fill="#0077a8" text-anchor="middle">
+      <text x="26" y="123">16</text>
+      <text x="74" y="110">LEFT SIDE · 80</text>
+      <text x="185" y="111">FRONT · 142 (10 mm CENTER PILLAR)</text>
+      <text x="296" y="110">RIGHT SIDE · 80</text>
+    </g>
+
+    <text x="18" y="282" font-weight="900" font-size="4.3" fill="#31113f">PART B · INNER TWIN-WELL MOISTURE-BARRIER INSERT (140 × 78 × 54 mm)</text>
+    <text x="292" y="299" font-weight="900" font-size="3.8" fill="#31113f">PART C · DRY WELL BARRIER LINER</text>
+    <text x="292" y="304.5" font-weight="700" font-size="2.8" fill="#5e3a73">48 × 60 × 42 mm Inner Cavity (PE/Foil)</text>
+
+    <!-- Cleanly separated seal landing callouts below Part B skirt (zero overlap!) -->
+    <text x="115" y="482.5" font-weight="800" font-size="2.5" fill="#008c3a" text-anchor="middle">LIME SEAL (32×96 · PERF @ z=49)</text>
+    <text x="183" y="482.5" font-weight="800" font-size="2.5" fill="#c2185b" text-anchor="middle">PINK SEAL (32×96 · PERF @ z=49)</text>
+
+    <!-- Legend Bar at Bottom (y=486..496) -->
+    <rect x="10" y="486" width="500" height="10.5" rx="2" fill="#f5f0f9" stroke="#d3bfe0" stroke-width="0.5"/>
+    <line x1="18" y1="491.3" x2="34" y2="491.3" stroke="#FF00FF" stroke-width="0.8"/>
+    <text x="37" y="492.5" font-weight="800" font-size="2.9" fill="#31113f">CUT (#FF00FF)</text>
+
+    <line x1="82" y1="491.3" x2="98" y2="491.3" stroke="#00AEEF" stroke-width="0.8" stroke-dasharray="2.6 1.5"/>
+    <text x="101" y="492.5" font-weight="800" font-size="2.9" fill="#31113f">SCORE (#00AEEF)</text>
+
+    <line x1="154" y1="491.3" x2="170" y2="491.3" stroke="#FF8800" stroke-width="0.9" stroke-dasharray="0.9 1.1" stroke-linecap="round"/>
+    <text x="173" y="492.5" font-weight="800" font-size="2.9" fill="#31113f">PERFORATE (#FF8800 · 16.8 mm LID JOINT)</text>
+
+    <line x1="278" y1="491.3" x2="294" y2="491.3" stroke="#00c853" stroke-width="0.8" stroke-dasharray="2.2 1.2"/>
+    <text x="297" y="492.5" font-weight="800" font-size="2.9" fill="#31113f">32×96 mm SEAL LANDING GUIDE</text>
+
+    <text x="504" y="492.5" font-weight="700" font-size="2.8" fill="#6b2d80" text-anchor="end">HIDE LAYER 02 BEFORE INK PRESS PASS</text>
+  </g>
+</g>
+</svg>
