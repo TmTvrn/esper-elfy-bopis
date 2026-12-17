@@ -53,3 +53,7 @@ Across the nine distinct models, the count falls from 57,599 to 26,338 triangles
 Run `node --test tools/{vendor-sculpt-3-finish,batch-casts,cast-contacts}.test.mjs` in Bash from `art-source/shelf-atlas/display-lab`. The tests cover source fingerprints, the three mesh repairs, pose changes, shelf support, carton fit and aiming at every stop from 1.65 m and 0.95 m eye heights.
 
 The browser installation check covered 114 placements for 41 characters. Full installation and `vendor3` each fetched 41 GLBs once. Partial metadata for Driftbell, Isolde and half the Cabinet pair fetched four, including the previous matched pair. Empty metadata and `original` fetched zero. These five passes had no failed requests. The packed models for Driftbell and Pluvia each have an opaque body and a transparent shell. The replacement suppresses both parts. If either file disappears before loading, both packed parts return for that figure.
+
+![Groundkeep and Countess Driftbell under the Abyss Club sign](abyss.webp)
+
+A full-floor pass opened, turned and closed the figures at all fourteen static stops. The front and quarter-turn captures matched all 28 expected 640 px PNGs byte for byte. One unrelated Plume Shard sign returned 404 during the run. The same URL returned 200 after the server refreshed its asset list.
