@@ -11,4 +11,4 @@ export const prints=[
   ...vendorPrints,...listeningPrints,...solweftPrints,
   ...gooPrints,...patchbayPrints,...salvagePrints,...featurePrints
 ]
-export const printIds=['post-stock',...new Set(prints.map(p=>p.vendor))]
+export const printIds=['post-stock','rain-sign',...new Set(prints.map(p=>p.vendor))]

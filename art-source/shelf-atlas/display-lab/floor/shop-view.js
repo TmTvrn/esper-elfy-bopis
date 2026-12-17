@@ -65,12 +65,14 @@ export function shopView({player,cameras,bus,controls}){
     if(lane)return {label:'Pay $'+cart.ticket().total+' at register '+lane,type:'pay',lane}
     const slot=shopTarget(banks,player,cameras.eyes.position.y)
     if(!slot)return
+    if(slot.demo)return {type:'demo',label:slot.label,demo:slot.demo}
     const {id}=slot,product=catalog.get(id)
     const label=cart.available(id)?'Take '+product.name+'  ·  $'+product.price:product.name+'  ·  Sold out'
     return {label,type:'pick',id}
   }
   function scan(hit){
     if(hit.type==='finish')return finish()
+    if(hit.type==='demo')return hit.demo()
     if(hit.type==='pay'){
       const bill=cart.pay()
       if(!bill)return

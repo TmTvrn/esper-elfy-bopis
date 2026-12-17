@@ -9,10 +9,13 @@ const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const study=file=>lab+'studies/neon/'+file
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
-for(const series of [batch2,batch3,batch5,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
+for(const series of [batch2,batch3,batch5,gallery,polished,approved])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
 const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
 const vendorFiles=new Set(printIds.map(vendorPrint))
+const rainfilm=lab+'prints/motion/sipzip.webm'
+vendorFiles.add(rainfilm)
+vendorFiles.add(study('vendor-art/structural/crystal-cradle/crystal-cradle-front.webp'))
 const allow = [
   /^art-source\/shelf-atlas\/display-lab\/rally\/(?:index\.html|rally\.(?:css|js)|cards\.js|cards\/[a-z]+-[123]\.webp)$/,
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
@@ -49,6 +52,7 @@ function floorPage(html) {
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
+    ${installed(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
     <meta name="lab-toys" content="${toys.join(',')}">
     <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
@@ -106,6 +110,30 @@ http.createServer(async (req, res) => {
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
   res.setHeader('X-Content-Type-Options', 'nosniff')
+  if(rel===rainfilm){
+    const {size}=fs.statSync(file)
+    const range=req.headers.range
+    let start=0,end=size-1
+    res.setHeader('accept-ranges','bytes')
+    if(range){
+      const match=/^bytes=(\d*)-(\d*)$/.exec(range)
+      if(match){
+        start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2]))
+        if(match[1]&&match[2])end=Math.min(end,Number(match[2]))
+      }
+      if(!match||start>end){
+        res.writeHead(416,{'content-range':'bytes */'+size})
+        return res.end()
+      }
+      res.setHeader('content-range','bytes '+start+'-'+end+'/'+size)
+    }
+    res.writeHead(range?206:200,{'content-type':'video/webm','content-length':end-start+1,'cache-control':'private, max-age=300'})
+    if(req.method==='HEAD')return res.end()
+    const stream=fs.createReadStream(file,{start,end})
+    stream.on('error',()=>res.destroy())
+    res.on('close',()=>stream.destroy())
+    return stream.pipe(res)
+  }
   // Cast packs get rebuilt between reviews. Validate the file on refresh
   // and stream large meshes directly, including their exact byte length.
   if (rel.endsWith('.glb')) {

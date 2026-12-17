@@ -39,52 +39,52 @@ export function buildPlayTables(ctx){
   }
 }
 
-// 027. A red hand crank lifts the lock gate. Water pours from the
-// pipe-builder pieces into a shallow boat course with two different levels.
-function canal({box,put,ball,figure,label}){
-  const blue='#1177c3',green='#00c9c8',foam='#affaff',orange='#ff7529',deep='#0b4777'
+// 027. The three water surfaces, sliding gates, skiffs and push controls
+// live in canal-live. The cast and the stocked cartons stay on the table.
+function canal({box,put,figure,label}){
+  const blue='#1177c3',mint='#94fff3',orange='#ff7529',deep='#0b4777',ink='#0c2755'
   const pipe=(x,y,z,d,h,c)=>put('rod',x,y,z,d,h,d,c)
-  box(0,.818,0,3.226,.066,1.253,ivory)
-  box(0,.856,0,3.076,.037,1.083,green)
-  box(-.872,.899,0,1.332,.106,1.08,blue)
-  box(-.872,.966,0,1.332,.034,1.079,green)
-  for(const k of [-1,1]){
-    box(0,.907,k*.557,3.274,.137,.057,blue)
-    box(-.874,1.003,k*.556,1.374,.083,.064,orange)
-    box(1.555*k,.916,0,.077,.195,1.158,blue)
-    for(const x of [-1.478,-.212,.579,1.464]){
-      pipe(x,.986,k*.543,.112,.182,amber)
-      pipe(x,1.068,k*.543,.135,.059,orange)
+  box(0,.807,0,3.226,.044,1.253,ivory)
+  box(0,.827,0,3.076,.01,1.083,blue)
+  for(const s of [-1,1]){
+    // The open front of the lock exposes its changing level to a child.
+    for(const [x,w,h] of [[-1.165,.761,1.027],[-.423,.72,.873],[.74,1.596,.886]]){
+      box(x,(h+.832)/2,s*.531,w,h-.832,.058,blue)
+      box(x,h,s*.532,w,.022,.072,x<-.8?orange:mint)
+    }
+    const top=s<0?1.039:.906
+    box(1.56*s,(top+.82)/2,0,.076,top-.82,1.146,blue)
+    box(1.56*s,top,0,.087,.032,1.152,orange)
+    for(const x of [-1.492,1.476]){
+      pipe(x,.937,s*.54,.101,.216,amber)
+      pipe(x,1.043,s*.54,.123,.049,orange)
+    }
+    for(const x of [-.783,-.063]){
+      box(x,1.009,.461*s,.094,.307,.095,deep)
+      box(x,1.159,.461*s,.112,.042,.11,amber)
+      box(x,1.19,.461*s,.061,.022,.061,mint)
+      for(let i=0;i<4;i++)box(x,.904+.059*i,.513*s,.045,.016,.012,ivory)
     }
   }
-  // A chunky, crooked pipe, including its round valve and resin jet.
-  pipe(-1.264,1.222,-.296,.176,.533,blue)
-  for(const y of [1.045,1.361])pipe(-1.264,y,-.296,.224,.097,orange)
-  put('rod',-1.022,1.471,-.296,.169,.477,.169,amber,0,0,half)
-  for(const x of [-1.264,-.788])put('bead',x,1.469,-.296,.202,.199,.192,blue)
-  pipe(-.788,1.363,-.296,.219,.137,orange)
-  pipe(-.788,1.144,-.296,.119,.328,foam)
-  for(let i=-2;i<=2;i++)ball(-.788+i*.092,1.001,-.268+.047*Math.cos(i*3),.121,foam)
-  for(const s of [-1,1])box(-.222,1.078,s*.421,.114,.473,.093,deep)
-  for(let i=0;i<4;i++)box(-.224,1.112+i*.045,0,.097,.041,.792,i%2?amber:orange)
-  put('rod',-.224,1.295,.029,.064,1.13,.064,deep,half)
-  put('rod',-.224,1.291,.562,.327,.052,.327,cherry,half)
-  put('rod',-.144,1.365,.621,.073,.113,.073,ivory,half)
-  // Two magnetic skiffs, one waiting at the gate and one outside it.
-  for(const [x,y,z,c] of [[-.938,.996,.208,amber],[.342,.899,-.168,cherry]]){
-    put('bead',x,y,z,.689,.143,.319,c)
-    box(x-.06,y+.119,z,.297,.134,.209,ivory)
-    pipe(x-.127,y+.227,z,.104,.104,blue)
-    for(const s of [-1,1])box(x-.033,y+.133,z+s*.107,.184,.052,.014,deep)
-  }
+  // The supply pipe stands on the back bank, clear of the passing skiffs.
+  pipe(-1.387,1.224,-.432,.133,.505,blue)
+  for(const y of [1.063,1.359])pipe(-1.387,y,-.432,.172,.078,orange)
+  put('rod',-1.188,1.461,-.432,.135,.398,.135,amber,0,0,half)
+  for(const x of [-1.387,-.989])put('bead',x,1.461,-.432,.171,.171,.171,blue)
+  pipe(-.989,1.369,-.432,.167,.116,orange)
+  pipe(-.989,1.308,-.432,.136,.02,deep)
+  // The old turntable keeps its location, height and original figure aim.
   pipe(1.082,.918,.062,.628,.105,orange)
   pipe(1.082,.972,.062,.541,.038,amber)
   figure('dewdrop_minnow',1.082,.994,.062,.515,.895)
   label('CANAL RACES',.657,.711,.684,0,1.219,.117,deep,ivory)
-  for(let j=0;j<3;j++){
-    const x=.662+j*.242
-    pipe(x,.998,.521,.188,.069,deep)
-    pipe(x,1.054,.521,.141,.063,[cherry,amber,foam][j])
+  label('PULL TO RACE',-.748,.711,.684,0,.936,.117,ink,mint)
+  box(.704,.902,.531,1.027,.12,.242,ink)
+  box(.704,.963,.531,1.04,.025,.246,blue)
+  for(const [j,word] of ['CHERRY','GOLD','TIE'].entries()){
+    const x=.402+j*.302
+    pipe(x,.983,.531,.227,.03,deep)
+    label(word,x,.899,.659,0,.271,.074,ink,j===1?amber:ivory)
   }
 }
 
