@@ -3,6 +3,8 @@
 // Each publisher prints its own front and spine on one shared game sheet.
 export const gameSheet='display-lab/prints/48.webp'
 const gamePreview='display-lab/prints/49.webp'
+export const counterSheet='display-lab/prints/50.webp'
+const counterPreview='display-lab/prints/51.webp'
 export const gameSheetSize=2048
 export const publishers={
   spell:{name:'Spellbound',ink:'#241436',foil:'#ffda79'},
@@ -35,14 +37,18 @@ export const games=editions.map(([key,,title,imprint,character,w,h,d,color],i)=>
   return {key,title,imprint,publisher:publishers[imprint].name,character,color,cover,spine}
 })
 
-// The original 23 numbered sheets occupy 8 columns by 3 rows, leaving
-// one free cell. Attach this miniature at run time without moving a single
-// archived photo or changing the shared 00.webp file.
+// Fill two gaps at runtime. The first is the last cell on the third
+// shelf row. The second sits beside the final photo in the last two
+// rows. No archive UV or pixel on the shared 00.webp moves.
 export function addGamePreview(tiles){
-  const x=1792,y=512,w=256
-  for(const [img,[u,v,d]] of tiles)
-    if(img!==gameSheet&&u<x+w&&u+d>x&&v<y+w&&v+d>y)throw Error('Game miniature collides with '+img)
-  tiles.set(gameSheet,[x,y,w,gamePreview])
+  for(const [key,x,y,w,preview] of [
+    [gameSheet,1792,512,256,gamePreview],
+    [counterSheet,1520,1888,160,counterPreview],
+  ]){
+    for(const [img,[u,v,d]] of tiles)
+      if(img!==key&&u<x+w&&u+d>x&&v<y+w&&v+d>y)throw Error('Game miniature collides with '+img)
+    tiles.set(key,[x,y,w,preview])
+  }
 }
 
 const byKey=new Map(games.map(g=>[g.key,g]))

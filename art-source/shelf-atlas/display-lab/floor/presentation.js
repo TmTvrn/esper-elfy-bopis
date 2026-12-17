@@ -4,6 +4,7 @@ import { plushStage, prizeCounter } from './plush-playbills.js'
 import { shelfAddress } from './department-signs.js'
 import { collectorDisplay, families, wallPrint } from './visitor-prints.js'
 import { gameShelf } from './game-shelf.js'
+import { counterDisplay } from './counter-cards.js'
 
 // A product in a stack is indexed by its crop ID. The separately painted
 // boxes can share that ID, so keep those by their own image path instead.
@@ -175,5 +176,8 @@ export function presentStock(archive){
     })
     return {...e,prims}
   })
-  return {...archive,bays,extras}
+  // Resolve printed jackets after the fixtures have placed their stock.
+  // A return rack and a shaped island inset can share a source but need
+  // different editions for their individual departments.
+  return {...archive,bays:bays.map(counterDisplay),extras:extras.map(counterDisplay)}
 }

@@ -13,12 +13,12 @@ const acts={
 const bands={
   '014-01':['ORCHARD','#b4364b'],'014-02':['DUSK','#462173'],
   '014-03':['NEST','#a94c24'],'014-04':['VIOLET','#65449c'],
-  '014-05':['LIME','#106857'],'014-06':['CORAL','#c13b28'],
+  '014-05':['LIME','#106857'],'014-06':['EMBER','#c13b28'],
   '014-08':['TEAL','#08607a'],
 }
 const words={
   'Teddy Ruxpin':'Dusk Dragon','Hatchimals':'Violet egg','Furby':'Lime hatchling',
-  'Tickle Me Elmo':'Coral hatchling','Super Softies 19 in.':'Orchard & nest',
+  'Tickle Me Elmo':'Ember hatchling','Super Softies 19 in.':'Orchard & nest',
   'Huggy Bear':'Teal wings',
 }
 function playbill(p){

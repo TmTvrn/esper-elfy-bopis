@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {assetUrl,BAY,canTurn} from '../lab/api.js'
 import {describePrint,inspectionTarget} from '../floor/inspect.js'
-import {games,gameSheet,gameSheetSize,publishers,addGamePreview} from '../floor/game-shelf.js'
+import {games,gameSheet,gameSheetSize,publishers,addGamePreview,counterSheet} from '../floor/game-shelf.js'
 import {miniatures} from '../floor/miniatures.js'
 import {buildFloor} from '../floor/plan.js'
 import {presentStock} from '../floor/presentation.js'
@@ -93,10 +93,12 @@ test('the live game preview takes a free tile without moving archival prints',()
   const tiles=miniatures(archive.bays),old=new Map(tiles)
   assert.equal(tiles.has(gameSheet),false)
   addGamePreview(tiles)
-  assert.equal(tiles.size,old.size+1)
+  assert.equal(tiles.size,old.size+2)
   for(const [key,tile] of old)assert.deepEqual(tiles.get(key),tile)
   const [x,y,w,preview]=tiles.get(gameSheet)
   assert.deepEqual([x,y,w],[1792,512,256])
+  assert.deepEqual(tiles.get(counterSheet).slice(0,3),[1520,1888,160])
+  assert.throws(()=>addGamePreview(new Map([['other',[1600,1968,80]]])),/collides/)
   assert.throws(()=>addGamePreview(new Map([['other',[x,y,w]]])),/collides/)
   for(const [key,size] of [[gameSheet,gameSheetSize],[preview,w-2]]){
     const bytes=readFileSync(assetUrl(key))

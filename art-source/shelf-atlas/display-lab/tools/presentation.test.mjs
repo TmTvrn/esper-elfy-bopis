@@ -4,6 +4,7 @@ import {STOCK} from '../catalog/catalog.js'
 import {ORIGINAL_ITEMS} from '../floor/originals.js'
 import {miniatures} from '../floor/miniatures.js'
 import {addGamePreview,gameSheet} from '../floor/game-shelf.js'
+import {counterCards} from '../floor/counter-cards.js'
 import {buildFloor} from '../floor/plan.js'
 import {presentStock} from '../floor/presentation.js'
 import {inspectionTarget} from '../floor/inspect.js'
@@ -25,7 +26,7 @@ test('the archive retains every price, facing and tile while live play uses the 
   assert.deepEqual([archive.bays,archive.extras],source)
   assert.deepEqual([...prints.keys()].sort(),[...indexed.keys()].sort())
   assert.deepEqual(changed.map(b=>b.id).sort(),[
-    '01','02','04','05','06','07','08','09','10','17','18','19','20','22','23',
+    '01','02','04','05','06','07','08','09','10','11','15','17','18','19','20','22','23',
     '25','26','27','28','29','30','31','32','33','34','35','36','37','38','39',
     '40','41','42','43','44','45','46','47',
   ])
@@ -62,7 +63,10 @@ test('the archive retains every price, facing and tile while live play uses the 
   }
   // Dropping even one collector image from the source sheet shifts the
   // sorted indices of every later photo, including other departments.
-  assert.ok(plates.size>miniatures(store.bays).size)
+  // The live thumbnails occupy unused cells, including one below the
+  // regular shelf grid. Never repack the sheets from the live list.
+  const inUse=new Set(store.bays.flatMap(b=>b.prims.filter(p=>p.img).map(p=>p.img)))
+  assert.ok(plates.size>inUse.size)
   for(const b of [...store.bays,...store.extras])for(const p of b.prims)if(p.img)
     assert.ok(plates.has(p.img),p.img)
 })
@@ -72,6 +76,13 @@ test('each live facing points to the right crop or a separately painted package'
   const original=new Set(archive.bays.flatMap(b=>b.prims))
   for(const p of [...changed.flatMap(b=>b.prims),...refills]){
     if(!p.img)continue
+    if(p.edition){
+      assert.equal(p.edition,counterCards.get(p.edition.key))
+      assert.equal(p.title,p.edition.title)
+      assert.deepEqual(p.crop,p.edition.crop)
+      assert.deepEqual(p.uv,p.edition.uv)
+      continue
+    }
     if(p.game){
       assert.equal(p.img,gameSheet)
       assert.equal(p.title,p.game.title)
@@ -300,14 +311,14 @@ test('Try Me holds the whole Orbit League, with supported stacks and legible pri
 })
 
 test('the collector stands keep their cards on the hooks and packs on their supports',()=>{
-  const ids=['01','02','04','05','06','08','09','17','20','22','23']
+  const ids=['01','02','04','05','06','08','09','11','15','17','20','22','23']
   for(const b of changed.filter(b=>ids.includes(b.id))){
     const old=archive.bays.find(o=>o.id===b.id)
     assert.equal(b.prims.length,old.prims.length)
     for(const [i,p] of b.prims.entries()){
       const src=old.prims[i]
       if(!src.img||p===src)continue
-      assert.ok(p.source||p.text==='ORBIT LEAGUE   •   STARTING SIX')
+      assert.ok(p.source||p.edition||p.text==='ORBIT LEAGUE   •   STARTING SIX')
       assert.equal(p.x,src.x)
       assert.ok(p.w<=src.w+1e-6&&p.h<=src.h+1e-6&&(p.d||0)<=(src.d||0)+1e-6)
       if(b.id==='01')assert.ok(Math.abs(p.y+p.h-src.y-src.h)<1e-6)
