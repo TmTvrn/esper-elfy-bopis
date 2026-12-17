@@ -1,5 +1,6 @@
 import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
+import { firstChord,tastingPlate } from './picnic-family.js'
 import { STEP } from './levels.js'
 
 export const terraceStop={name:'Chimepuff Picnic',x:-.2,y:STEP,z:5.43,yaw:0,pitch:.044}
@@ -97,6 +98,8 @@ export function terrace(api){
     rod(drink+s*.032,1.066,1.565,.014,.051,.014,sun)
     box(drink+s*.032,1.089,1.565,.052,.014,.017,sun)
     for(const k of sides)box(drink+s*.032+k*.019,1.12,1.565,.014,.065,.017,sun)
+    if(s<0)firstChord(put,x)
+    else tastingPlate(put,x)
   }
 
   // Two 86 cm lanes end at the counter. Keep them between the cart
