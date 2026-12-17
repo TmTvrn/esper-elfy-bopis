@@ -1,0 +1,20 @@
+{
+  "job_id": "studies/finish-bloblight",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651",
+  "face_in_proof": "face.png",
+  "neighbors": [
+    "gear__abes-habitat-tiles/face.png",
+    "gear__arc-forge-hoverboard/face.png",
+    "gear__arrowhead-ranch-trail-shelter/face.png",
+    "gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W11"
+}

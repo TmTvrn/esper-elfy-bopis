@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "VIRELIGHT BROOCH",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/mark.png",
+    "commit": null,
+    "sha256": "d20a91149b31d034c767351976fb15e05a529d7127142f4124136452923c2976",
+    "bytes": 121657,
+    "width": 276,
+    "height": 270,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:01:02Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 111630,
+      "sha256": "f6bc6c17c5e52ac9323714e65f6ebaec265fe806bdebc802f7ee96ceef866da2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        11,
+        1024,
+        1002
+      ],
+      "uv": [
+        0.0,
+        0.010742,
+        1.0,
+        0.989258
+      ],
+      "aspect_h_over_w": 0.978516
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 780159,
+      "sha256": "6fa4e14cfcf610fef402289168c769af12ae3df9e76c5c2227a674476c25b6e0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        11,
+        1024,
+        1002
+      ],
+      "uv": [
+        0.0,
+        0.010742,
+        1.0,
+        0.989258
+      ],
+      "aspect_h_over_w": 0.978516
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51612,
+      "sha256": "afd89fa1a2b365c8c956a5ee4e05dfcb5025623d6d7cc0f5823bb7a74fe516cd",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        5,
+        512,
+        501
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.990234
+      ],
+      "aspect_h_over_w": 0.978516
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    276,
+    270
+  ],
+  "job_id": "retail/virelight-grove",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Virelight · brooch"
+  }
+}

@@ -1,0 +1,14 @@
+shelf_id	status	outputs	faces	note
+pocket-games-rack	ready	pocket-games-rack-elevation.png pocket-games-rack-2m.png	9	conflicts 4 -> 0, min pair score 0.69 -> 0.88
+game-night-shelf	ready	game-night-shelf-elevation.png game-night-shelf-2m.png	8	conflicts 1 -> 0, min pair score 0.37 -> 0.79
+goo-shelf	ready	goo-shelf-elevation.png goo-shelf-2m.png	5	conflicts 2 -> 0, min pair score 0.35 -> 0.92
+vehicle-shelf	ready	vehicle-shelf-elevation.png vehicle-shelf-2m.png	8	conflicts 2 -> 0, min pair score 0.35 -> 0.85
+plant-toy-shelf	ready	plant-toy-shelf-elevation.png plant-toy-shelf-2m.png	8	conflicts 2 -> 0, min pair score 0.47 -> 0.88
+garden-wall-shelf	ready	garden-wall-shelf-elevation.png garden-wall-shelf-2m.png	7	conflicts 3 -> 0, min pair score 0.62 -> 0.89
+scents-shelf	ready	scents-shelf-elevation.png scents-shelf-2m.png	6	conflicts 0 -> 0, min pair score 0.91 -> 0.97
+charms-peg-wall	ready	charms-peg-wall-elevation.png charms-peg-wall-2m.png	8	conflicts 2 -> 0, min pair score 0.50 -> 0.96
+build-salvage-shelf	ready	build-salvage-shelf-elevation.png build-salvage-shelf-2m.png	10	conflicts 8 -> 3, min pair score 0.14 -> 0.28
+music-makers-shelf	ready	music-makers-shelf-elevation.png music-makers-shelf-2m.png	8	conflicts 2 -> 0, min pair score 0.32 -> 0.77
+water-bath-shelf	ready	water-bath-shelf-elevation.png water-bath-shelf-2m.png	5	conflicts 1 -> 0, min pair score 0.72 -> 0.91
+early-soft-shelf	ready	early-soft-shelf-elevation.png early-soft-shelf-2m.png	9	conflicts 2 -> 0, min pair score 0.28 -> 0.91
+README	ready	README.md mixed-rows.json	-	shelf list, scores, recommended orders

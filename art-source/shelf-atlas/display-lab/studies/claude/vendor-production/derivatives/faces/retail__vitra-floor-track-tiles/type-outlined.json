@@ -1,0 +1,57 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/type-outlined.svg",
+  "output_size": [
+    514.69,
+    255.36
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 700,
+      "italic": false,
+      "file": "InterDisplay-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "VF",
+    "COPPER TURN TILE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/type-spec.json",
+  "spec_sha256": "cf13b02ba1e0c45296a04f0ca428f52e4face653e1f30bbcf2281691ed0ce1b3",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "7bedd21e82300663d39eec918ff5ca560335d6ca10c050a7dc7e7866ce3f4f98",
+      "pixels": [
+        1344,
+        756
+      ]
+    }
+  ],
+  "proposed_use": "Copper turn tile",
+  "board": "ride",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/vitra-floor-track-tiles.txt",
+  "notes": "VF monogram only on the floor; the line is the queue title.",
+  "job_id": "retail/vitra-floor-track-tiles",
+  "placement": {
+    "board": "ride",
+    "title": "Copper turn tile",
+    "note": null
+  }
+}

@@ -1,0 +1,34 @@
+Four small discoveries
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Four small discoveries (toys/swamp-club-local-life), cut from the approved master None at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Slug: swamp-club-local-life
+Job ID: toys/swamp-club-local-life
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/swamp-club-local-life.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png
+Aspect Ratio: 4:3
+Dimensions: 1152x864
+Format: PNG (RGBA)
+Bytes: 2170977
+SHA-256: eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3
+Would Benefit From 2K: true
+
+Input References (3 of 4 listed; omitted swamp-club-scene.png web mockup to stay within 3-ref cap and prioritize logo + casting physics refs):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/swamp-club/swamp-club-logo.png
+- art-source/shelf-atlas/display-lab/casting/refs/drip_harpist.jpg
+- art-source/shelf-atlas/display-lab/casting/refs/plasmo.jpg
+
+QA Status: approved
+QA Note: Passed first-pass visual QA on true RGBA transparent PNG. Strictly zero Earth animals (snail, dragonfly, frog, and salamander completely removed and replaced). Preserves exact stacked "SWAMP CLUB" knotted wood, wet moss, drips, mud base, dark olive halo, and botanicals. All four local marsh inhabitants read clearly at tiny scale: amber nested-arch concertina squeezing moss on S, floating cobalt water-bead loop above W, pleated green cup with three asymmetrical lens eyes on orange suction rim atop P, and grinning tangerine five-scoop mud raker left of CLUB. Marked would_benefit_from_2k=true because fine sculpted relief on the four tiny marsh creatures would gain extra micro-detail at 2K.
+
+Verbatim Prompt:
+Edit the supplied “SWAMP CLUB” logo as one complete, front-facing 3:2 mark, preserving its overall scale, stacked lettering, distinctive knotted wood, wet green moss, glistening drips, mud base and dark olive halo. Change only the four little Earth animals and their immediate contact shadows. Use the last two references for the physics of water beads and branching translucent membranes. Invent four new marsh inhabitants. Each must have a readable action at the original tiny scale.
+
+On the S, replace the snail with a low amber concertina of three nested arches, one pinhole eye under the lowest fold, squeezing water from the moss. Above the W, replace the dragonfly with a floating cobalt double loop that traps a bright droplet between the loops. On the P, replace the frog with an upright green cup of soft pleats balanced on a continuous orange suction rim. Three asymmetrical lens eyes look out from inside the cup as it catches mist. Left of CLUB, replace the salamander with a wide tangerine fan of five linked scoops raking a ripple through the mud, its grin visible in the center hinge.
+
+Match the small inhabitants to the existing light and sculpted relief. Keep the openings in the letters clear. No leftover shell, spiral, wings, legs, tail, frog toes, recognizable Earth animal, animal hybrid, humanoid alien or extra text. Preserve the full outer silhouette inside the canvas.

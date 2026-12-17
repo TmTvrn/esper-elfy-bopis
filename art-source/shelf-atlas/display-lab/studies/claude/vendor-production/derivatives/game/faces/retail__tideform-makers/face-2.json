@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "TIDEFORM",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.png",
+    "commit": null,
+    "sha256": "1bf5dec72e85fe8edea05d7b24fcf65b5f87f25f9517d1ff70cd326761c569b2",
+    "bytes": 181084,
+    "width": 323,
+    "height": 248,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:36Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 111074,
+      "sha256": "6c5f470b2b84633941a36c231e8e97fb48610c2d492341792be63f4a7bd6d68a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        119,
+        1024,
+        786
+      ],
+      "uv": [
+        0.0,
+        0.116211,
+        1.0,
+        0.883789
+      ],
+      "aspect_h_over_w": 0.767578
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 943382,
+      "sha256": "b089057ab7e90b012ef4a54757c0387c3e0c2f8c9d626d359fff5b059ec1cf63",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        119,
+        1024,
+        786
+      ],
+      "uv": [
+        0.0,
+        0.116211,
+        1.0,
+        0.883789
+      ],
+      "aspect_h_over_w": 0.767578
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51402,
+      "sha256": "a0abf9755c906728e6c058f1d8f2f23b2a82866f4656dc5f74bbd47f0cf1dc18",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        59,
+        512,
+        393
+      ],
+      "uv": [
+        0.0,
+        0.117188,
+        1.0,
+        0.884766
+      ],
+      "aspect_h_over_w": 0.767578
+    }
+  ],
+  "job_id": "retail/tideform-makers",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Tideform · rune wheel"
+  }
+}

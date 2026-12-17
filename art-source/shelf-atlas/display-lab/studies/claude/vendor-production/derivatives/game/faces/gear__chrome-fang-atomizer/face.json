@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "CHROME FANG",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/face.png",
+    "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+    "sha256": "0b95f493b109123b541df6e8161e83f8a9a0dfb5f3ddbb52edc92c6746ffeb97",
+    "bytes": 2002734,
+    "width": 1032,
+    "height": 1344,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:39Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 148466,
+      "sha256": "aa44db2f45dbfa1b04e2b44ed62cd4c1d7bfc1631945ec0e7d6081a7b3d565e3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        119,
+        0,
+        786,
+        1024
+      ],
+      "uv": [
+        0.116211,
+        0.0,
+        0.883789,
+        1.0
+      ],
+      "aspect_h_over_w": 1.302799
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 895689,
+      "sha256": "8890bc4f8d5aa0e75a9799c6ae349d461508e62e336affdf0a757d7c0f8e10ce",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        119,
+        0,
+        786,
+        1024
+      ],
+      "uv": [
+        0.116211,
+        0.0,
+        0.883789,
+        1.0
+      ],
+      "aspect_h_over_w": 1.302799
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51722,
+      "sha256": "f8a91aa044a4c8f4323e67186cd50ff1837f50d5a9e1123064eb802c0728991f",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        59,
+        0,
+        393,
+        512
+      ],
+      "uv": [
+        0.115234,
+        0.0,
+        0.882812,
+        1.0
+      ],
+      "aspect_h_over_w": 1.302799
+    }
+  ],
+  "job_id": "gear/chrome-fang-atomizer",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Twist atomizer"
+  }
+}

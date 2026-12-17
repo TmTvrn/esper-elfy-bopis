@@ -1,0 +1,33 @@
+BLUE BASIN TIDE PUZZLE
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for BLUE BASIN TIDE PUZZLE (gear/blue-basin-tide-puzzle), cut from the approved master art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+Slug: blue-basin-tide-puzzle
+Job ID: gear/blue-basin-tide-puzzle
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/blue-basin-tide-puzzle.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg
+Aspect Ratio: 4:3
+Dimensions: 1152x864
+Format: JPEG
+Bytes: 633170
+SHA-256: 87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979
+Would Benefit From 2K: true
+
+Input References (2):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blue-basin/blue-basin-logo.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blue-basin/blue-basin-scene.png
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero people, animals, pool service copy, scenery, duplicate play pieces, or website elements. Exact stepped-shoulder pool silhouette with ivory rim, fine navy inset line, coral square accents, clear sealed cover highlight, staggered submerged steps, crisp refracted water caustics, single floating coral diamond with trailing wake, and matching diamond landing pocket on the right. Navy carton has matching scalloped window cutout, subtle rightward tilt, crisp corner tilt-diagram with curved arrow, and razor-sharp "BLUE BASIN" serif capitals with coral diamond between rules over "TIDE PUZZLE". Marked would_benefit_from_2k=true because fine water caustics and delicate corner diagram linework would shine at 2K.
+
+Verbatim Prompt:
+Create a single 3:2 landscape product photograph of a boxed, sealed water maze. Use the first reference’s precise top-down pool silhouette for the toy. Two half-round ends meet a long rectangular center with small stepped shoulders. Give the ivory rim a fine navy inset line, coral square details and a clear cover. Inside, stagger the pale submerged steps to form a winding channel just wide enough for a single floating coral diamond. Leave a matching diamond-shaped landing pocket at the opposite end. Show the float partway through the maze, with a tiny wake trailing behind it. Refracted light travels across the blue floor of the chamber.
+
+Fit the toy inside a navy carton. Cut the window to the same scalloped outline used for the second reference’s landscape view. Keep the entire route visible and let a narrow highlight show the sealed cover. Tip the whole box slightly to the right while the waterline stays level. Put one spare, printed outline of a tilted maze beside a curved arrow at the corner to suggest how to play. Keep the backdrop clean and softly lit.
+
+Set “BLUE BASIN” in large ivory serif capitals across the lower edge. Center the small coral diamond between two rules above “TIDE PUZZLE”. No people, animals, pool service copy, scenery, extra lettering, duplicate play pieces or website elements.

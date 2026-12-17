@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "UPDRAFT SKY SEEDS",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "ed4aea3fda041271223911cfb23642891d66db7bb82e6acafe6cc30dfb71d417",
+    "bytes": 1136000,
+    "width": 762,
+    "height": 996,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:11Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 128426,
+      "sha256": "ffbee4677e8afb2ad6674344c962666fa6a9fa378301b4fc0a3f9b24b25941ce",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        120,
+        0,
+        783,
+        1024
+      ],
+      "uv": [
+        0.117188,
+        0.0,
+        0.881836,
+        1.0
+      ],
+      "aspect_h_over_w": 1.307791
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 847528,
+      "sha256": "4727f2f7dd51c4ab85ded29e8357aac54d0d603d2319023e52a087883a426361",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        120,
+        0,
+        783,
+        1024
+      ],
+      "uv": [
+        0.117188,
+        0.0,
+        0.881836,
+        1.0
+      ],
+      "aspect_h_over_w": 1.307791
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 47168,
+      "sha256": "b34ced2de7e0180e4f9089690bd4ee4f00263e3fce2a9ff320819b024e6290fe",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        60,
+        0,
+        392,
+        512
+      ],
+      "uv": [
+        0.117188,
+        0.0,
+        0.882812,
+        1.0
+      ],
+      "aspect_h_over_w": 1.306122
+    }
+  ],
+  "job_id": "studies/jireh-updraft",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-updraft/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+    "master_px": [
+      864,
+      1152
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Updraft · Sky Seeds",
+    "note": null
+  }
+}

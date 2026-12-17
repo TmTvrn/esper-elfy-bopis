@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "BOHEMIAN BLENDS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
+    "commit": null,
+    "sha256": "a837846827ffd48f73bafa2c1f94c22e8a6eafee785e34f19832699ebd4bf63c",
+    "bytes": 213884,
+    "width": 330,
+    "height": 350,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:37Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 112900,
+      "sha256": "736b5ed1d8e9da93d1273486d206a6b5ff1aa93b61531099635677b46cb87a14",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        29,
+        0,
+        965,
+        1024
+      ],
+      "uv": [
+        0.02832,
+        0.0,
+        0.970703,
+        1.0
+      ],
+      "aspect_h_over_w": 1.06114
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1070457,
+      "sha256": "a3208508c20198c439dc0b06580165178e72adfdc18cba9ee12577b941bbe141",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        29,
+        0,
+        965,
+        1024
+      ],
+      "uv": [
+        0.02832,
+        0.0,
+        0.970703,
+        1.0
+      ],
+      "aspect_h_over_w": 1.06114
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51742,
+      "sha256": "b83c0a496a89ed0a8414ea713e76693c6cf59fd6b106b41bb0dcacb4bed04a59",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        14,
+        0,
+        483,
+        512
+      ],
+      "uv": [
+        0.027344,
+        0.0,
+        0.970703,
+        1.0
+      ],
+      "aspect_h_over_w": 1.060041
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    330,
+    350
+  ],
+  "job_id": "retail/bohemian-blends-hangtag",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "4d9226f5d5c29457adbad5a83d65cdf34cabf10fe36fc45febc5123d95015c59",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

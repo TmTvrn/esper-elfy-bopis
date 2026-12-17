@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "THRUM Nectar",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.png",
+    "commit": null,
+    "sha256": "9439380a853d9351c91186349e12ca38810c9fdccc632d088b055b3421f8c178",
+    "bytes": 3388657,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:48Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 409102,
+      "sha256": "b41a1a96cf48c1473f6d6e642187af82690bab405c832b0b4957da4429dd9478",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2054159,
+      "sha256": "cbf3a99e672e2c09cfad90883f871f92eb57c0b2a851a17703e2aaa0d4ca5b99",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 95698,
+      "sha256": "3736c0917c524982fe9853fce6ceed4b0c4c2baf7628790fffc29fd606d0e32b",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "job_id": "retail/thrum-nectar",
+  "family": "kiosk",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f10cc11e9643d22a7cd1577673410a8ee0af9c8baa30b3a60b5d3fa20cc0f3b3",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "nectar",
+    "note": "Three-loop nectar organ, illustrated jars and a framed label. Lid seal to follow.",
+    "title": "Thrum · nectar"
+  }
+}

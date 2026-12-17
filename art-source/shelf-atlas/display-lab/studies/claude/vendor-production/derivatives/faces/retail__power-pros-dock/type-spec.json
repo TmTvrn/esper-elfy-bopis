@@ -1,0 +1,39 @@
+{
+  "name": "power-pros",
+  "source": {
+    "board": "ride",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/power-pros-dock.txt",
+    "proposed_use": "Charging cradle",
+    "notes": "The medallion carries only the PP monogram; this sets the name from the prompt with the queue title as the line below."
+  },
+  "lines": [
+    {
+      "text": "Power Pro’s",
+      "size": 100,
+      "fill": "#f6c400",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#0d2a6b",
+        "width": 8
+      }
+    },
+    {
+      "text": "CHARGING CRADLE",
+      "size": 36,
+      "fill": "#e9eef7",
+      "font": "Inter Display",
+      "weight": 700,
+      "case": "upper",
+      "tracking": 0.2
+    }
+  ],
+  "badge": {
+    "shape": "pill",
+    "fill": "#1c1e22",
+    "stroke": "#1f6fe0",
+    "stroke_width": 5
+  }
+}

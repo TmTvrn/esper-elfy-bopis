@@ -1,0 +1,35 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/type.svg",
+  "output_size": [
+    736.16,
+    346.48
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "from": "tools/lettering.py write()"
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "QUANTUM",
+    "COOKIES"
+  ],
+  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-retail__quantum-cookies-pack.json",
+  "spec_sha256": "d759c7387ede1069dca971ca8a08273c6f067162964efa29e78f0dac68f3c318",
+  "sources": [],
+  "proposed_use": "Quantum Cookies · complete the portal",
+  "board": "treats",
+  "prompt": null,
+  "notes": null,
+  "job_id": "retail/quantum-cookies-pack"
+}

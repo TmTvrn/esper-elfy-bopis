@@ -1,0 +1,33 @@
+{
+  "job_id": "studies/finish-liquid-chrome",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "22b568610fd10de310a5aa67b4b5355a9c3afad1dac9bbe3f0a507e3bb9aa05e",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.txt",
+  "output_px": [
+    647,
+    527
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "Black Lagoon",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    304,
+    142,
+    647,
+    527
+  ],
+  "method": "OpenCV GrabCut inside rect [257, 107, 954, 665], feather 1 px. Drippy BLACK LAGOON lettering and sun on the lid."
+}

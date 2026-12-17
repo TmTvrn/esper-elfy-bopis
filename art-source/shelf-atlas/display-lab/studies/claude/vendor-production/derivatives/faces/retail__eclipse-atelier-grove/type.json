@@ -1,0 +1,94 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/type.svg",
+  "output_size": [
+    580.32,
+    189.69
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "ECLIPSE",
+    "ATELIER",
+    "CLOAK"
+  ],
+  "spec": {
+    "name": "eclipse-atelier",
+    "lines": [
+      {
+        "text": "Eclipse",
+        "size": 80,
+        "tracking": 0.5,
+        "case": "upper",
+        "fill": "#b8925a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Atelier",
+        "size": 34,
+        "tracking": 0.5,
+        "case": "upper",
+        "fill": "#a3865a",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Cloak",
+        "size": 24,
+        "tracking": 0.4,
+        "case": "upper",
+        "fill": "#e8e0d0",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Very widely spaced bronze serif capitals as on the plinth; product line from the queue title.",
+      "job": "retail/eclipse-atelier-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#1a1716",
+      "stroke": "#6b5638",
+      "stroke_width": 2,
+      "rx": 2
+    }
+  },
+  "spec_sha256": "657a35debe7100ae4656338b0e59a1f36710228275458b6a9d2f91d86581a99d",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Very widely spaced bronze serif capitals as on the plinth; product line from the queue title.",
+  "job_id": "retail/eclipse-atelier-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa"
+}

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "STILLGROVE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "6eb242b7b97abfcc05a14994f1c1e878c02637d4d9a3dc398a71e3e268bbe7ac",
+    "bytes": 186546,
+    "width": 318,
+    "height": 272,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:25Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 139102,
+      "sha256": "32fc95b751439d18eb4d928359ed60b81bcb7e0a121cf936b05be47c98acf90a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        74,
+        1024,
+        876
+      ],
+      "uv": [
+        0.0,
+        0.072266,
+        1.0,
+        0.927734
+      ],
+      "aspect_h_over_w": 0.855469
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 847869,
+      "sha256": "473ce7ee54fca4fc1a5e4b8ad530be64841ee69b06761397d4a6799ff3cd9ce2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        74,
+        1024,
+        876
+      ],
+      "uv": [
+        0.0,
+        0.072266,
+        1.0,
+        0.927734
+      ],
+      "aspect_h_over_w": 0.855469
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65082,
+      "sha256": "477d3fc65ee50bd3f6559819a5acb8de0e29f5ec6523893976d6f89abe447916",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        37,
+        512,
+        438
+      ],
+      "uv": [
+        0.0,
+        0.072266,
+        1.0,
+        0.927734
+      ],
+      "aspect_h_over_w": 0.855469
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    318,
+    272
+  ],
+  "job_id": "gear/tom-neff-tile-mist-alcove",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__tom-neff-tile-mist-alcove/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8804d1d987ee100dd668318b1cfb916587a02ff6d6611c055ee60ed869432e2b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Misting alcove"
+  }
+}

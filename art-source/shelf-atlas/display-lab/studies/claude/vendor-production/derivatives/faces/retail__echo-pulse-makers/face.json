@@ -1,0 +1,43 @@
+{
+  "job_id": "retail/echo-pulse-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    644,
+    644
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      266.0,
+      98.0
+    ],
+    [
+      910.0,
+      98.0
+    ],
+    [
+      910.0,
+      752.0
+    ],
+    [
+      266.0,
+      752.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); ellipse alpha; round drum head viewed nearly face-on; bounding quad of the head ellipse warped to a square, circular alpha; hanging tag and lower stand edge stay in front as photographed",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Echo Pulse · wave drum"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

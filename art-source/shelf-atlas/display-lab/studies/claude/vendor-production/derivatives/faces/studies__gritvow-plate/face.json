@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/gritvow-plate",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8",
+  "master_px": [
+    1224,
+    1285
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.txt",
+  "output_px": [
+    477,
+    134
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "facilities",
+    "title": "SV maker’s plate",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "crop_quad": [
+    [
+      230,
+      228
+    ],
+    [
+      703,
+      237
+    ],
+    [
+      693,
+      373
+    ],
+    [
+      213,
+      359
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on four visible corners; aspect from measured edge lengths. Riveted black maker plate on the scrubber side panel."
+}

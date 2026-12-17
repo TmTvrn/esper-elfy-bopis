@@ -1,0 +1,37 @@
+{
+  "name": "slime-division",
+  "source": {
+    "board": "materials",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-double-slime.txt",
+    "proposed_use": "Slime Division",
+    "notes": "Drippy lime SLIME over gray DIVISION; jar label holds a figure, so no mark was cut here (toys/slime-division-tubs covers the label)."
+  },
+  "lines": [
+    {
+      "text": "SLIME",
+      "size": 120,
+      "fill": "#a6e81e",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#1a1a1a",
+        "width": 8
+      },
+      "round": 4
+    },
+    {
+      "text": "DIVISION",
+      "size": 70,
+      "fill": "#c9ccd1",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "tracking": 0.04,
+      "outline": {
+        "color": "#1a1a1a",
+        "width": 6
+      }
+    }
+  ]
+}

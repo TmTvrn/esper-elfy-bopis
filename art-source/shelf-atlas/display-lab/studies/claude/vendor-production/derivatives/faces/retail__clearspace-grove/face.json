@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/clearspace-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    726,
+    96
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      70,
+      898
+    ],
+    [
+      796,
+      898
+    ],
+    [
+      796,
+      994
+    ],
+    [
+      70,
+      994
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Halo Stack · color mobile"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "plinth front band: HALO STACK (knob at right is hardware)"
+}

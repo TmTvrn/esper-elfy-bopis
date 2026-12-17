@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BOLT CREW SALVAGE TRUCK",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "8a74c6361aaee79f07a8793a9ba7cb45c3c0a6c8d4d852a2de5964bfb86f5386",
+    "bytes": 1099949,
+    "width": 919,
+    "height": 694,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:50Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 162594,
+      "sha256": "7a1cddb2288da60d693daf4ba83df5261cfb705a589c2ffb767997a5fafb4855",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        125,
+        1024,
+        773
+      ],
+      "uv": [
+        0.0,
+        0.123047,
+        1.0,
+        0.87793
+      ],
+      "aspect_h_over_w": 0.754883
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1168415,
+      "sha256": "a98064b0c7d44770b895012736fbedb87f5cbad242ba8f8282c187eb73ba7321",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        125,
+        1024,
+        773
+      ],
+      "uv": [
+        0.0,
+        0.123047,
+        1.0,
+        0.87793
+      ],
+      "aspect_h_over_w": 0.754883
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59364,
+      "sha256": "69f04b595d3baebe73186baec8c005a66cb8eec04bd254b67462fe6ffcae2f52",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        62,
+        512,
+        387
+      ],
+      "uv": [
+        0.0,
+        0.123047,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.755859
+    }
+  ],
+  "job_id": "toys/noco-salvage-truck",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noco-salvage-truck/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": "Two truck covers on each side beneath the moving load.",
+    "title": "Bolt Crew · Salvage Truck"
+  }
+}

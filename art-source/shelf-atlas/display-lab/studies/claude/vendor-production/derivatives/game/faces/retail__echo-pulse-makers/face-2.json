@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "ECHO PULSE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.png",
+    "commit": null,
+    "sha256": "70acb8a869b4f292cbd7932b259babe13bc9260d4f1f1ad3bfd98e33dd8f346f",
+    "bytes": 29071,
+    "width": 102,
+    "height": 156,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:45Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 38098,
+      "sha256": "63296383c93f687e914b9e68d1d1f30a41d71fd3682c3c62dc8d2640c169a35c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        177,
+        0,
+        670,
+        1024
+      ],
+      "uv": [
+        0.172852,
+        0.0,
+        0.827148,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 401853,
+      "sha256": "9d155eef1ff7bd40743a025f25b94c5e20dba46f38d7931a6517411dbe89a621",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        177,
+        0,
+        670,
+        1024
+      ],
+      "uv": [
+        0.172852,
+        0.0,
+        0.827148,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 18222,
+      "sha256": "2a8bfbd1248d10468eeec2071ebfa978fcac47495a7461623bcf3ad0c6f2e872",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        88,
+        0,
+        335,
+        512
+      ],
+      "uv": [
+        0.171875,
+        0.0,
+        0.826172,
+        1.0
+      ],
+      "aspect_h_over_w": 1.528358
+    }
+  ],
+  "job_id": "retail/echo-pulse-makers",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Echo Pulse · wave drum"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "retail/plume-shard-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+  "master_size": [
+    864,
+    1152
+  ],
+  "tool": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png"
+  ],
+  "status": "ready",
+  "worker": "W10"
+}

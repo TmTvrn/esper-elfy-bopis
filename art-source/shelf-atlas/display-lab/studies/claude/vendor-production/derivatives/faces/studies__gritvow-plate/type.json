@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/type.svg",
+  "output_size": [
+    769.06,
+    250.78
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "SV SweepVolt",
+    "SV-42"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/type-spec.json",
+  "spec_sha256": "bbba21a95762675d0f5edcc08c7bc9bccc7e4e6a3cc6c4d0531f19addf3bc359",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8",
+      "pixels": [
+        1224,
+        1285
+      ]
+    }
+  ],
+  "proposed_use": "SV maker’s plate",
+  "board": "facilities",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/gritvow-plate.txt",
+  "notes": "Miniature SV then SweepVolt in one heavy italic line (Sweep silver, Volt yellow); model SV-42 in black on a yellow inlay.",
+  "job_id": "studies/gritvow-plate",
+  "placement": {
+    "board": "facilities",
+    "title": "SV maker’s plate",
+    "note": null
+  }
+}

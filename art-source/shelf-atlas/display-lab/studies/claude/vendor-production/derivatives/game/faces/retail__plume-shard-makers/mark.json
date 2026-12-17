@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "PLUME SHARD SHOULDER CLASP",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/mark.png",
+    "commit": null,
+    "sha256": "0ef9231d2e287b466a413cbff6bd739d37e59844e7a710984435f9d120982b39",
+    "bytes": 391638,
+    "width": 669,
+    "height": 506,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:11Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 164136,
+      "sha256": "ff9318b22a3101e50a9eb4f002147346ff0425b5cfee79c56f5806c45b2c3852",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        124,
+        1024,
+        775
+      ],
+      "uv": [
+        0.0,
+        0.12207,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.756836
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 824719,
+      "sha256": "0642d884c4640f031706beb3b39074375f702570a8eba31c691e9ddbee196e10",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        124,
+        1024,
+        775
+      ],
+      "uv": [
+        0.0,
+        0.12207,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.756836
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61102,
+      "sha256": "bcde74c654dde2dd6fd7584941a939133dd963416a28f3771a056d8abf0a9bdf",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        62,
+        512,
+        387
+      ],
+      "uv": [
+        0.0,
+        0.123047,
+        1.0,
+        0.878906
+      ],
+      "aspect_h_over_w": 0.755859
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    669,
+    506
+  ],
+  "job_id": "retail/plume-shard-makers",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Plume Shard · shoulder clasp"
+  }
+}

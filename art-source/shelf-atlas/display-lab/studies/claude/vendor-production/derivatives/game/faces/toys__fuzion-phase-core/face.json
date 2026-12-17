@@ -1,0 +1,143 @@
+{
+  "name": "face",
+  "title": "PHASE CORE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "1e71afd7443f77374eb04c7003bd7e0dd2652df3ce7d2026ccd0d8e29e301c48",
+    "bytes": 2719015,
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:50Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 183018,
+      "sha256": "513c6a087a51019b737fa652d1313d558340045c72ca707658db736935c8f414",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1138489,
+      "sha256": "7cc530933599a58fc1e5e3b9ed18055f20b2d07da9b205c7e0728a40c1c6d0f4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        170,
+        1024,
+        683
+      ],
+      "uv": [
+        0.0,
+        0.166992,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666992
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56024,
+      "sha256": "00cf7c1dd4e4ec7e0cbc3ee9bbe69416cc626a8893aa37b2666dd6d1760acca1",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        85,
+        512,
+        341
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.833984
+      ],
+      "aspect_h_over_w": 0.666016
+    }
+  ],
+  "job_id": "toys/fuzion-phase-core",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7",
+    "master_px": [
+      1536,
+      1024
+    ],
+    "quad": [
+      [
+        0,
+        0
+      ],
+      [
+        1536,
+        0
+      ],
+      [
+        1536,
+        1024
+      ],
+      [
+        0,
+        1024
+      ]
+    ]
+  },
+  "placement": {
+    "board": "veyr",
+    "note": null,
+    "stage": "master"
+  }
+}

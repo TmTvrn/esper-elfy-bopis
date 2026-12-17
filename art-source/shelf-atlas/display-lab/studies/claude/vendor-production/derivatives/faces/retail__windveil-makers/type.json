@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/type.svg",
+  "output_size": [
+    512.81,
+    169.76
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "WINDVEIL",
+    "FOLDING FAN"
+  ],
+  "spec": {
+    "name": "windveil",
+    "lines": [
+      {
+        "text": "Windveil",
+        "size": 88,
+        "tracking": 0.08,
+        "case": "upper",
+        "fill": "#4a4d52",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Folding fan",
+        "size": 32,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#2fa7c8",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Engraved serif capitals as on the plaque; product line from the queue title.",
+      "job": "retail/windveil-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "makers"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#d9dade",
+      "stroke": "#9a9ca2",
+      "stroke_width": 3,
+      "rx": 4
+    }
+  },
+  "spec_sha256": "b16fe659d5213219d5c3029b91f02367ba73fcd97fe60b64521233ebf6a0e21d",
+  "sources": [],
+  "proposed_use": null,
+  "board": "makers",
+  "prompt": null,
+  "notes": "Engraved serif capitals as on the plaque; product line from the queue title.",
+  "job_id": "retail/windveil-makers",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+}

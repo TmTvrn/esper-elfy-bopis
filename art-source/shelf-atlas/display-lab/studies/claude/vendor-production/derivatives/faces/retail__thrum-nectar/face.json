@@ -1,0 +1,42 @@
+{
+  "job_id": "retail/thrum-nectar",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f10cc11e9643d22a7cd1577673410a8ee0af9c8baa30b3a60b5d3fa20cc0f3b3",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "nectar",
+    "note": "Three-loop nectar organ, illustrated jars and a framed label. Lid seal to follow.",
+    "title": "Thrum · nectar"
+  },
+  "status": "ready",
+  "crop_quad_TL_TR_BR_BL": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "method": "flat full-bleed label art, copied without warp",
+  "face": "jar label"
+}

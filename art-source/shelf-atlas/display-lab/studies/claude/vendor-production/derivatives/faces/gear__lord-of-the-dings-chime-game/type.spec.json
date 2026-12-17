@@ -1,0 +1,43 @@
+{
+ "canvas": [
+  1254,
+  1254
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "CROWN",
+   "x": 637,
+   "y": 897,
+   "size": 169.6969696969697,
+   "fill": "#e2b23c",
+   "outline": {
+    "color": "#6b4a0c",
+    "width": 3
+   },
+   "fit": 620,
+   "tracking": 0.01
+  },
+  {
+   "text": "CHIMES",
+   "x": 622,
+   "y": 1008,
+   "size": 157.57575757575756,
+   "fill": "#e4e6ea",
+   "outline": {
+    "color": "#4b4f57",
+    "width": 3
+   },
+   "fit": 660,
+   "tracking": 0.0
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/lord-of-the-dings-chime-game",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90"
+ }
+}

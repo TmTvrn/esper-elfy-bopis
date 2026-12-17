@@ -1,0 +1,39 @@
+{
+  "job_id": "gear/coat-field-folding-room",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/type.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "COAT",
+    "/",
+    "FIELD"
+  ],
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Folding paint room"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

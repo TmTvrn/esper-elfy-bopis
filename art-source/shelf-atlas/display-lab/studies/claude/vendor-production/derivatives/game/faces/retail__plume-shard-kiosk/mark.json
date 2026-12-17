@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "PLUME ◆ SHARD",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/mark.png",
+    "commit": null,
+    "sha256": "89fa127e8445ac695e8361b2f04f75a032a55b2c01a89d8a3b24e017843baeab",
+    "bytes": 562928,
+    "width": 736,
+    "height": 696,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:09Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 199644,
+      "sha256": "7eb9f6386f398edc3fa8d458503d3513924642a11446b680a7e30a8c4873077a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        28,
+        1024,
+        968
+      ],
+      "uv": [
+        0.0,
+        0.027344,
+        1.0,
+        0.972656
+      ],
+      "aspect_h_over_w": 0.945312
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1022713,
+      "sha256": "56438f1b25191ec11324c5f1642f404d4d0d2c924bf977707a993b01a8207480",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        28,
+        1024,
+        968
+      ],
+      "uv": [
+        0.0,
+        0.027344,
+        1.0,
+        0.972656
+      ],
+      "aspect_h_over_w": 0.945312
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 82622,
+      "sha256": "d4f60bda4f9e3faf8fc94884742014b1b0d210d8b04698ff79c5ab50ec8f97b3",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        14,
+        512,
+        484
+      ],
+      "uv": [
+        0.0,
+        0.027344,
+        1.0,
+        0.972656
+      ],
+      "aspect_h_over_w": 0.945312
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    736,
+    696
+  ],
+  "job_id": "retail/plume-shard-kiosk",
+  "family": "gifts",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "vendors",
+    "note": "Pairing for the finished cord on the clasp side.",
+    "title": "Plume Shard"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "BOLT CREW CUT & GRADE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/mark.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "bf3cd4e7973424db3b16980021dfbbbd563272857a09de665abacc01c5af57c2",
+    "bytes": 520382,
+    "width": 925,
+    "height": 300,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:09Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 88338,
+      "sha256": "bdd15031ae19c79fced302b8625c19c4f99decdc4cd7215113bc436951138847",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        90,
+        1024,
+        332
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 488014,
+      "sha256": "0699be496036ade102ac6576d017777c2b245d45b509f79037f5a876d6f30560",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        90,
+        1024,
+        332
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 37674,
+      "sha256": "1747f3829621b6d02aa98073253ed883ad39320f7563d465e1e4abfa8256855f",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        45,
+        512,
+        166
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    925,
+    300
+  ],
+  "job_id": "toys/romeos-cut-grade",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "salvage",
+    "note": "Excavator and digging tray with a cutout cover.",
+    "title": "Cut & Grade"
+  }
+}

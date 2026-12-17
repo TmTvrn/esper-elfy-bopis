@@ -1,0 +1,44 @@
+{
+  "job_id": "retail/ember-glass-grove",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    172,
+    184
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      604,
+      213
+    ],
+    [
+      776,
+      190
+    ],
+    [
+      777,
+      380
+    ],
+    [
+      606,
+      391
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the four visible corners",
+  "placement": {
+    "board": "grove",
+    "note": null,
+    "title": "Ember Glass · lantern"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "hanging blade sign: flame-in-egg emblem and EMBER GLASS"
+}

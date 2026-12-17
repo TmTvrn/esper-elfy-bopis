@@ -1,0 +1,122 @@
+{
+  "name": "face-2",
+  "title": "Nibbin ROCK & ROLL",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "690871f7bd0846ead8c5e4d461950a2fd90a7b04e1a3ecb2f18b2153e9fee2d3",
+    "bytes": 194848,
+    "width": 916,
+    "height": 162,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:31Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 23530,
+      "sha256": "0abf1fee919d6b469a62a8bce50a6d45db070dcb48dc78447c60b3abe9651b1c",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        37,
+        1024,
+        181
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.855469
+      ],
+      "aspect_h_over_w": 0.176758
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 226006,
+      "sha256": "7a05a3c3c0bf8097ba81647cdf0334ccfc17299e18b9cc263da87f1dfd58fe0a",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        37,
+        1024,
+        181
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.855469
+      ],
+      "aspect_h_over_w": 0.176758
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 8604,
+      "sha256": "14c4959d018fe3152802a58634e92c4db253a30f09f4f7db7101ab5a96885787",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        18,
+        512,
+        91
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.859375
+      ],
+      "aspect_h_over_w": 0.177734
+    }
+  ],
+  "job_id": "toys/nibbin-letter-board",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__nibbin-letter-board/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "early",
+    "note": null
+  }
+}

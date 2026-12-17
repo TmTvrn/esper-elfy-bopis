@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "BLUE BASIN TIDE PUZZLE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/mark.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "2a68b5fa3316107c1cb9b015d192d88e7a5e4f33ff7f14a0d7e2c2cf267bc1de",
+    "bytes": 70611,
+    "width": 363,
+    "height": 103,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:58:14Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 119938,
+      "sha256": "d891b89119d9d3f127619e30e066462b0ace44cecd9fc3c7cee411c2be98992f",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        110,
+        1024,
+        291
+      ],
+      "uv": [
+        0.0,
+        0.216797,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.28418
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 300426,
+      "sha256": "bc0a0b83bde3d02ca37fc1dbccdd87ca78f6061ff58d3073a853945998d56ee6",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        110,
+        1024,
+        291
+      ],
+      "uv": [
+        0.0,
+        0.216797,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.28418
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 43934,
+      "sha256": "69e0f8f73dacd18e0a1c7c0b0cf12bf60577ac723934a01e4351ae65d1272221",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        55,
+        512,
+        145
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.785156
+      ],
+      "aspect_h_over_w": 0.283203
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    363,
+    103
+  ],
+  "job_id": "gear/blue-basin-tide-puzzle",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+    "master_px": [
+      1152,
+      864
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

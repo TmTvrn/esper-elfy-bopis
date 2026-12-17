@@ -1,0 +1,25 @@
+{
+  "job_id": "retail/think-drip-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png"
+  ],
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Think Drip · ink maze"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

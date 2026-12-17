@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2048 256" width="2048" height="256">
+<!-- Chromabyte shelf-edge header, 8:1. Edit the word in #word. The square bite is the inner square of #bite-square (a clip path), placed for Inter Display Black Italic; move it if the font changes. -->
+<defs><clipPath id="bite" clipPathUnits="userSpaceOnUse"><path id="bite-square" clip-rule="evenodd" d="M0 0H2048V256H0Z M1320.5 39.7h46.1v46.1h-46.1Z"/></clipPath><g id="word"><text x="261.1" y="204.8" font-family="Inter Display, Inter, sans-serif" font-weight="900" font-style="italic" font-size="211.1">CHROMABYTE</text></g></defs>
+<use xlink:href="#word" href="#word" transform="translate(6.9,6.9)" fill="#ee7a1c" clip-path="url(#bite)"/>
+<use xlink:href="#word" href="#word" fill="#fbefd6" clip-path="url(#bite)"/>
+</svg>

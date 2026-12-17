@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "ARROWHEAD RANCH",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/mark.png",
+    "commit": null,
+    "sha256": "dbc510e6f77fc620b5afe4222f123edf249d3aa7ea22bac8333b7e0b76f16aa8",
+    "bytes": 48117,
+    "width": 175,
+    "height": 201,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "made": "2026-12-17T19:57:57Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 131958,
+      "sha256": "7ca1a8da51bca648d3cc26a0c9551d11c65f8c09f47934b0ee2c64866e7cf919",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        67,
+        0,
+        890,
+        1024
+      ],
+      "uv": [
+        0.06543,
+        0.0,
+        0.93457,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 717303,
+      "sha256": "5df885f0c03a7e0f5916518d78b96100684a2827f5663ee1fc2b5b1bdea0ed03",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        67,
+        0,
+        890,
+        1024
+      ],
+      "uv": [
+        0.06543,
+        0.0,
+        0.93457,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59826,
+      "sha256": "e9769ec7cb6caed63a046f966c6ac6d88ac792ee17a6c4b4c7a1f62c46348835",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        33,
+        0,
+        445,
+        512
+      ],
+      "uv": [
+        0.064453,
+        0.0,
+        0.933594,
+        1.0
+      ],
+      "aspect_h_over_w": 1.150562
+    }
+  ],
+  "trim_box_px": [
+    4,
+    5,
+    166,
+    191
+  ],
+  "job_id": "gear/arrowhead-ranch-trail-shelter",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Fold-out shelter"
+  }
+}

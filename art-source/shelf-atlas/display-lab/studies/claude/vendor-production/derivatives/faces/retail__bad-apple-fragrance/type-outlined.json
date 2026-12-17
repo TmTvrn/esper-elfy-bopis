@@ -1,0 +1,86 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/type-outlined.svg",
+  "output_size": [
+    711.16,
+    282.65
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Bad Apple",
+    "RESEARCH LAB"
+  ],
+  "spec": {
+    "name": "bad-apple",
+    "lines": [
+      {
+        "text": "Bad Apple",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 120,
+        "tracking": 0.0,
+        "case": "as-is",
+        "fill": "#e0141e",
+        "round": 10,
+        "outline": {
+          "color": "#5c0006",
+          "width": 10
+        }
+      },
+      {
+        "text": "Research Lab",
+        "font": "Inter Display",
+        "weight": 800,
+        "size": 46,
+        "tracking": 0.06,
+        "case": "upper",
+        "fill": "#1a1a1a"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Glossy red title over the lab plate, as in the logo.",
+      "job": "retail/bad-apple-fragrance",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "scent"
+    },
+    "badge": {
+      "shape": "pill",
+      "fill": "#e8e8e4",
+      "stroke": "#f2c21b",
+      "stroke_width": 5
+    }
+  },
+  "spec_sha256": "7416c50c58d30efe8142252580b88b29c20fc7549d1c2d67e230a04ba8a93e8c",
+  "sources": [],
+  "proposed_use": null,
+  "board": "scent",
+  "prompt": null,
+  "notes": "Glossy red title over the lab plate, as in the logo.",
+  "job_id": "retail/bad-apple-fragrance",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d"
+}

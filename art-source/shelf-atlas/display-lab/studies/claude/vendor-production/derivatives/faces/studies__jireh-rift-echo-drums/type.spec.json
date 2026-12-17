@@ -1,0 +1,41 @@
+{
+ "canvas": [
+  1152,
+  864
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "lines": [
+  {
+   "text": "RIFT",
+   "x": 575,
+   "y": 575,
+   "size": 343.878954607978,
+   "fill": "#c9ccd1",
+   "outline": {
+    "color": "#8fe02a",
+    "width": 6
+   },
+   "fit": 820,
+   "tracking": 0.02
+  },
+  {
+   "text": "ECHO DRUMS",
+   "x": 570,
+   "y": 702,
+   "size": 110.04126547455296,
+   "fill": "#c8f03a",
+   "italic": true,
+   "weight": 800,
+   "fit": 600,
+   "tracking": 0.0
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "studies/jireh-rift-echo-drums",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e"
+ }
+}

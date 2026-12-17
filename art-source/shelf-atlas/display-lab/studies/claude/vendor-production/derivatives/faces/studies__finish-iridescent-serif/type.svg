@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 698.69 251.26" width="698.69" height="251.26">
+<!-- bohemian-blends · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "bohemian-blends", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="bohemian-blends-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="96" font-weight="700" x="416.24" y="101.63" text-anchor="middle" xml:space="preserve">BOHEMIAN</text>
+<text id="bohemian-blends-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="96" font-weight="700" x="416.24" y="202.14" text-anchor="middle" xml:space="preserve">BLENDS</text>
+</defs>
+<path id="badge" d="M106.17,4H675.23Q694.69,4 694.69,23.46V227.8Q694.69,247.26 675.23,247.26H106.17L4,125.63ZM98.87,125.63A21.89,21.89 0 1 0 55.09,125.63A21.89,21.89 0 1 0 98.87,125.63Z" fill="#f2602a" fill-rule="evenodd"/>
+<g id="bohemian-blends-line-1-layers"><use xlink:href="#bohemian-blends-line-1" fill="#e6b34a"/></g>
+<g id="bohemian-blends-line-2-layers"><use xlink:href="#bohemian-blends-line-2" fill="#e6b34a"/></g>
+</svg>

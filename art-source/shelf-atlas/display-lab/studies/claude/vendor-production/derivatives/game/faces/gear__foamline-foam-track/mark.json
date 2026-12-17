@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "FOAM LINE ROLL TRACK",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "b52ed9b453de750d94a72cae44218a87c9e2e9a29390f66f53d159eb2da7b2b8",
+    "bytes": 83458,
+    "width": 200,
+    "height": 216,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:45Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 113836,
+      "sha256": "7750612bcd6ed4360b44cb4e4cd467aacd364b39083cff90149a96ac2f2c0972",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        38,
+        0,
+        948,
+        1024
+      ],
+      "uv": [
+        0.037109,
+        0.0,
+        0.962891,
+        1.0
+      ],
+      "aspect_h_over_w": 1.080169
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 742969,
+      "sha256": "cd8d356c3ff5b9afb7d4425b0b31a617fe7b27c1a2cece8572bc6c10b6d28766",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        38,
+        0,
+        948,
+        1024
+      ],
+      "uv": [
+        0.037109,
+        0.0,
+        0.962891,
+        1.0
+      ],
+      "aspect_h_over_w": 1.080169
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 50098,
+      "sha256": "1205927bacd056cb70677f3a08813aa095bc0e5e378f74c79f387fee9ef6dc78",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        19,
+        0,
+        474,
+        512
+      ],
+      "uv": [
+        0.037109,
+        0.0,
+        0.962891,
+        1.0
+      ],
+      "aspect_h_over_w": 1.080169
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    200,
+    216
+  ],
+  "job_id": "gear/foamline-foam-track",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "note": null
+  }
+}

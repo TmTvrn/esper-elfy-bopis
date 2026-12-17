@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "LOOPWOOD BIKE WORKS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.png",
+    "commit": "a982b30767fbfa9ff13fc2d1342922384970762c",
+    "sha256": "bbed92ca9c9f3940e6e79b8cd380570fba0ef14db9543442267e531e30ee78bb",
+    "bytes": 320156,
+    "width": 492,
+    "height": 603,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:13Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 347188,
+      "sha256": "8c57446ffff15dda9a6e155c5c56b11fdf80b93c421c1c0042c0fcb081812741",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        94,
+        0,
+        836,
+        1024
+      ],
+      "uv": [
+        0.091797,
+        0.0,
+        0.908203,
+        1.0
+      ],
+      "aspect_h_over_w": 1.22488
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1041333,
+      "sha256": "e946fd99ccd188d171be7765971edb0a78d1effe84f476e7cdd3c1d831cd893e",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        94,
+        0,
+        836,
+        1024
+      ],
+      "uv": [
+        0.091797,
+        0.0,
+        0.908203,
+        1.0
+      ],
+      "aspect_h_over_w": 1.22488
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 130612,
+      "sha256": "a97b1b1ce577cc881a214aa009effcec5d5d0a3d1a304650b3f0d8596ce9a7ef",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        47,
+        0,
+        418,
+        512
+      ],
+      "uv": [
+        0.091797,
+        0.0,
+        0.908203,
+        1.0
+      ],
+      "aspect_h_over_w": 1.22488
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    492,
+    603
+  ],
+  "job_id": "gear/ponderosa-trail-ride",
+  "family": "ride",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "ride",
+    "note": null
+  }
+}

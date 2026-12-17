@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "Renewal TURN GATE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/face.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "b8c06a31ebd961599fbf3bffde77e13ac9a02139d15bba7ca460c43de3f1d311",
+    "bytes": 2646898,
+    "width": 1102,
+    "height": 1194,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:06Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 327840,
+      "sha256": "09bf845550a672b3a723b758ec07137c86bd568caf4c0ae67a2d0578b109508a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        39,
+        0,
+        945,
+        1024
+      ],
+      "uv": [
+        0.038086,
+        0.0,
+        0.960938,
+        1.0
+      ],
+      "aspect_h_over_w": 1.083598
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1804858,
+      "sha256": "71a69dfb6bacd338477be2a811b21ac5dacaa191090e239c6eb4e3148cab945a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        39,
+        0,
+        945,
+        1024
+      ],
+      "uv": [
+        0.038086,
+        0.0,
+        0.960938,
+        1.0
+      ],
+      "aspect_h_over_w": 1.083598
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 87672,
+      "sha256": "00b09ed0811adf4f5d6e66d7e328e9fa282ee0687a0f87724f5aa56ebcf0cdad",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        19,
+        0,
+        473,
+        512
+      ],
+      "uv": [
+        0.037109,
+        0.0,
+        0.960938,
+        1.0
+      ],
+      "aspect_h_over_w": 1.082452
+    }
+  ],
+  "job_id": "toys/renewal-portal",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "Turn Gate",
+    "note": null
+  }
+}

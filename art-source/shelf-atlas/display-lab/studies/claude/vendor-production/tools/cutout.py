@@ -6,6 +6,7 @@ Usage:
               [--pad PX] [--report out.json] [--rect X,Y,W,H]
               [--holes auto|punch|keep] [--tol N] [--min-speck PX]
               [--shadow auto|drop|keep] [--choke PX]
+              [--poly X1,Y1,X2,Y2,...] [--fg-poly ...] [--bg-poly ...]
 
 Built for Neon's Nano Banana masters (one subject on a plain, gray or softly
 graded backdrop) and practised on Astra's archival references. Classical
@@ -29,6 +30,12 @@ Steps:
        grabcut noise > 14, or --rect given. OpenCV GrabCut seeded with the
                border ring as definite background (and --rect as the
                subject box), run at <= 1024 px, then upscaled.
+       poly    --poly given. GrabCut seeded from a hand polygon (source px): inside
+               is probable subject, outside is definite backdrop. --fg-poly
+               (repeatable) marks definite subject, --bg-poly (repeatable)
+               definite backdrop, e.g. a loop opening that shows the wall. No
+               backdrop-model refill, so real openings stay open. Use it when
+               --rect GrabCut grabs the wrong thing on a busy scene.
      --shadow: cast shadows (backdrop chroma, darker) are dropped in grabcut
      and kept in flat/chroma by default, where a gray frame or the shaded
      side of a white pack would be eaten along with the shadow.
@@ -72,6 +79,8 @@ import numpy as np
 from PIL import Image
 
 FLAT_NOISE = 14.0
+SEED_NOISE_CAP = 100.0      # above this the backdrop model can't seed GrabCut (see matte_grabcut)
+SEED_NOISE_FALLBACK = 20.0  # noise value used for the re-seed in that case
 
 
 def sha256(path):
@@ -224,23 +233,66 @@ def matte_grabcut(img, rect, noise, B, shadow="keep"):
         bgish |= shadow_like(small, Bs)
     # Only backdrop-like pixels reachable from the border start as probable
     # backdrop; gray print inside a pack stays probable subject.
-    mask[flood_from_border(bgish)] = cv2.GC_PR_BGD
+    flood = flood_from_border(bgish)
     r = max(3, min(sh, sw) // 64)
+    inner = None
     if rect:
         x, y, rw, rh = [int(round(v * s)) for v in rect]
-        outside = np.ones((sh, sw), bool)
-        outside[max(0, y):y + rh, max(0, x):x + rw] = False
-        mask[outside] = cv2.GC_BGD
         inner = np.zeros((sh, sw), bool)
         mx, my = rw // 4, rh // 4
         inner[y + my:y + rh - my, x + mx:x + rw - mx] = True
-        mask[inner & (d > 3 * max(10, noise))] = cv2.GC_PR_FGD
+    if rect and noise > SEED_NOISE_CAP:
+        # Degenerate backdrop model. On a full-bleed or multicolour ring
+        # (noise ~170 on Bloom TURBO) the thresholds 2*noise and 3*noise exceed
+        # most or all RGB distances, so the flood marked the whole frame as
+        # probable backdrop and no pixel in the box could be seeded as
+        # subject. GrabCut then dropped saturated lettering (hot pink went
+        # transparent and read as white on checker). Re-seed with the noise
+        # capped; this only applies when noise exceeds SEED_NOISE_CAP, so
+        # studio-sweep and practice results are unchanged.
+        nc = SEED_NOISE_FALLBACK
+        flood = flood_from_border(d < max(10, 2 * nc)) & ~inner
+    mask[flood] = cv2.GC_PR_BGD
+    if rect:
+        outside = np.ones((sh, sw), bool)
+        outside[max(0, y):y + rh, max(0, x):x + rw] = False
+        mask[outside] = cv2.GC_BGD
+        seed_t = 3 * max(10, SEED_NOISE_FALLBACK if noise > SEED_NOISE_CAP else noise)
+        mask[inner & (d > seed_t)] = cv2.GC_PR_FGD
     mask[ring_mask(sh, sw, r)] = cv2.GC_BGD
     bgm, fgm = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
     cv2.grabCut(small.astype(np.uint8), mask, None, bgm, fgm, 6, cv2.GC_INIT_WITH_MASK)
     fg = ((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD)).astype(np.float32)
     fg = cv2.resize(fg, (w, h), interpolation=cv2.INTER_LINEAR)
     return (fg > 0.5).astype(np.float32)
+
+
+def matte_poly(img, poly, fg_polys=(), bg_polys=()):
+    """GrabCut seeded from a hand polygon: inside = probable subject, outside =
+    definite backdrop; fg/bg polygons are definite. Runs at <= 1024 px."""
+    h, w, _ = img.shape
+    s = min(1.0, 1024.0 / max(h, w))
+    small = cv2.resize(img, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_AREA)
+    sh, sw = small.shape[:2]
+    sc = lambda pts: np.int32(np.round(np.asarray(pts, np.float64).reshape(-1, 2) * s))
+    mask = np.full((sh, sw), cv2.GC_BGD, np.uint8)
+    cv2.fillPoly(mask, [sc(poly)], cv2.GC_PR_FGD)
+    for q in fg_polys:
+        cv2.fillPoly(mask, [sc(q)], cv2.GC_FGD)
+    for q in bg_polys:
+        cv2.fillPoly(mask, [sc(q)], cv2.GC_BGD)
+    bgm, fgm = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(small.astype(np.uint8), mask, None, bgm, fgm, 6, cv2.GC_INIT_WITH_MASK)
+    fg = ((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD)).astype(np.float32)
+    fg = cv2.resize(fg, (w, h), interpolation=cv2.INTER_LINEAR)
+    return (fg > 0.5).astype(np.float32)
+
+
+def parse_poly(text):
+    v = [float(t) for t in text.replace(";", ",").split(",") if t.strip()]
+    if len(v) < 6 or len(v) % 2:
+        raise SystemExit(f"cutout: polygon needs >= 3 x,y pairs: {text!r}")
+    return [[v[i], v[i + 1]] for i in range(0, len(v), 2)]
 
 
 def refine_edges(img, alpha, band_px):
@@ -277,7 +329,7 @@ def decontaminate(img, alpha, F, Bn):
 
 
 def cutout(path, mode="auto", feather=0.7, pad=16, rect=None, holes="auto", tol=0.0, min_speck=None,
-           shadow="auto", choke=0):
+           shadow="auto", choke=0, poly=None, fg_polys=(), bg_polys=()):
     pil = Image.open(path)
     src_alpha = None
     if pil.mode in ("RGBA", "LA") or "transparency" in pil.info:
@@ -291,7 +343,11 @@ def cutout(path, mode="auto", feather=0.7, pad=16, rect=None, holes="auto", tol=
     bg_colour = [int(v) for v in np.median(B[ring_mask(h, w, r)], axis=0)]
 
     used = mode
-    if mode == "auto":
+    if poly is not None and mode in ("auto", "grabcut", "poly"):
+        used = "poly"
+    elif mode == "poly":
+        raise SystemExit("cutout: --mode poly needs --poly")
+    elif mode == "auto":
         used = "grabcut" if rect else ("flat" if noise <= FLAT_NOISE else "grabcut")
     if shadow == "auto":
         shadow = "drop" if used == "grabcut" else "keep"
@@ -308,6 +364,8 @@ def cutout(path, mode="auto", feather=0.7, pad=16, rect=None, holes="auto", tol=
             box = np.zeros((h, w), bool)
             box[max(0, y):y + rh, max(0, x):x + rw] = True
             alpha = np.where(box, alpha, 0.0).astype(np.float32)
+    elif used == "poly":
+        alpha = matte_poly(img, poly, fg_polys, bg_polys)
     else:
         alpha = matte_grabcut(img, rect, noise, B, shadow)
 
@@ -371,7 +429,7 @@ def cutout(path, mode="auto", feather=0.7, pad=16, rect=None, holes="auto", tol=
     conf = 1.0
     if used in ("flat", "chroma"):
         conf -= min(0.35, noise / 40.0)
-    elif used == "grabcut":
+    elif used in ("grabcut", "poly"):
         conf -= 0.2 + min(0.2, noise / 400.0)
     if not 1.0 <= coverage <= 92.0:
         conf -= 0.3
@@ -392,7 +450,8 @@ def cutout(path, mode="auto", feather=0.7, pad=16, rect=None, holes="auto", tol=
         "mode": used,
         "mode_requested": mode,
         "params": {"feather": feather, "pad": pad, "rect": rect, "holes": holes, "tol": tol,
-                   "min_speck": min_speck, "shadow": shadow, "choke": choke},
+                   "min_speck": min_speck, "shadow": shadow, "choke": choke,
+                   "poly": poly, "fg_polys": list(fg_polys) or None, "bg_polys": list(bg_polys) or None},
         "alpha_coverage_pct": round(coverage, 2),
         "fringe_score": round(fringe, 2),
         "halo_ratio": round(halo, 3),
@@ -451,7 +510,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("input")
     p.add_argument("output")
-    p.add_argument("--mode", default="auto", choices=["auto", "flat", "chroma", "grabcut"])
+    p.add_argument("--mode", default="auto", choices=["auto", "flat", "chroma", "grabcut", "poly"])
     p.add_argument("--feather", type=float, default=0.7)
     p.add_argument("--pad", type=int, default=16)
     p.add_argument("--report")
@@ -464,9 +523,17 @@ def main(argv=None):
     p.add_argument("--shadow", default="auto", choices=["auto", "drop", "keep"],
                    help="treat cast shadows (backdrop colour, darker) as backdrop")
     p.add_argument("--choke", type=float, default=0.0, help="erode alpha by PX to shave a baked-in rim")
+    p.add_argument("--poly", help="subject polygon X1,Y1,X2,Y2,... in source px: polygon-seeded GrabCut "
+                   "(inside probable subject, outside definite backdrop)")
+    p.add_argument("--fg-poly", action="append", default=[], help="definite-subject polygon (repeatable)")
+    p.add_argument("--bg-poly", action="append", default=[], help="definite-backdrop polygon (repeatable)")
     a = p.parse_args(argv)
     rect = [int(v) for v in a.rect.split(",")] if a.rect else None
-    img, rep = cutout(a.input, a.mode, a.feather, a.pad, rect, a.holes, a.tol, a.min_speck, a.shadow, a.choke)
+    poly = parse_poly(a.poly) if a.poly else None
+    if (a.fg_poly or a.bg_poly) and poly is None:
+        p.error("--fg-poly/--bg-poly need --poly")
+    img, rep = cutout(a.input, a.mode, a.feather, a.pad, rect, a.holes, a.tol, a.min_speck, a.shadow, a.choke,
+                      poly, [parse_poly(q) for q in a.fg_poly], [parse_poly(q) for q in a.bg_poly])
     img.save(a.output, optimize=True)
     rep["output"]["path"] = a.output
     if a.report:

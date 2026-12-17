@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/type-outlined.svg",
+  "output_size": [
+    437.47,
+    393.01
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Jelly",
+    "milk"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/type-spec.json",
+  "spec_sha256": "da9a11249e077f7b051569d90f6c8e37d4ea8611207917d63ecb4f49b9f4925b",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "55d5cef3615dbd1c7572ac4ac4945272a166ca599614b31114f227666980d6a0",
+      "pixels": [
+        864,
+        1152
+      ]
+    }
+  ],
+  "proposed_use": "Queue sandwich board",
+  "board": "food",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/jelly-milk-queue-board.txt",
+  "notes": "Jewel-pink Jelly over opaque cream milk on plum. The master logo is one word, Jellymilk; it is set here on two lines for an editable lockup.",
+  "job_id": "retail/jelly-milk-queue-board",
+  "placement": {
+    "board": "food",
+    "title": "Queue sandwich board",
+    "note": null
+  }
+}

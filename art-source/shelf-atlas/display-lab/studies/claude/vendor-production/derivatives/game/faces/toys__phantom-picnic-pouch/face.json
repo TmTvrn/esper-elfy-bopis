@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "PHANTOM PICNIC GUESTS FOR TWO",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62",
+    "bytes": 965585,
+    "width": 912,
+    "height": 658,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:57Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 161694,
+      "sha256": "021e40e4f38de37f170182adfa8407cbea2aab892e164ac0df63922f3d09ad24",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        142,
+        1024,
+        739
+      ],
+      "uv": [
+        0.0,
+        0.139648,
+        1.0,
+        0.861328
+      ],
+      "aspect_h_over_w": 0.72168
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1103835,
+      "sha256": "a3989e68b0b79581f48e1cff8255fc0c8d66e62d0245a2d825a4a5aa321330e2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        142,
+        1024,
+        739
+      ],
+      "uv": [
+        0.0,
+        0.139648,
+        1.0,
+        0.861328
+      ],
+      "aspect_h_over_w": 0.72168
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 52830,
+      "sha256": "614ef8c0d0d39cf53cbd5053801fa8cb7564541dc584f4744982852392cf192c",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        71,
+        512,
+        369
+      ],
+      "uv": [
+        0.0,
+        0.140625,
+        1.0,
+        0.861328
+      ],
+      "aspect_h_over_w": 0.720703
+    }
+  ],
+  "job_id": "toys/phantom-picnic-pouch",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

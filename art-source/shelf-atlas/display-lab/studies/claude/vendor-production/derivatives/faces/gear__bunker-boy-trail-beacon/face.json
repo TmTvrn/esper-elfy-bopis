@@ -1,0 +1,43 @@
+{
+  "job_id": "gear/bunker-boy-trail-beacon",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    449,
+    740
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      347.0,
+      62.0
+    ],
+    [
+      797.0,
+      69.0
+    ],
+    [
+      796.0,
+      803.0
+    ],
+    [
+      348.0,
+      808.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); rounded corners r=8; printed blister card under the clear clamshell; outer clear flange and white backdrop excluded",
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Clip-on trail beacon"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

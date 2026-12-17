@@ -1,0 +1,30 @@
+{
+  "job_id": "retail/chromabyte-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "1f743b330485b2f87bbe1e0ab7290bc2cfdd5b6eb0b8f32b56459f8ade3301bd",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1205,
+    170
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "tasting",
+    "note": "Seven printed pouches and an overhead sign. The stepped window carries the bite. Cut the B for larger type.",
+    "title": "Chromabyte"
+  },
+  "status": "ready",
+  "crop_box_xywh": [
+    15,
+    8,
+    1230,
+    188
+  ],
+  "method": "colour-distance key against the aubergine field (ramp 35..80 RGB units), specks under 400 px removed, edge colour unmixed",
+  "face": "printed CHROMABYTE wordmark with orange shadow (as generated; its B reads like a lowercase b, header.svg corrects it)"
+}

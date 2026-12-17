@@ -1,0 +1,21 @@
+ASPHALT J E L L Y
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for ASPHALT J E L L Y (gear/asphalt-jelly-splat-course), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/asphalt-jelly-splat-course
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/asphalt-jelly/asphalt-jelly-scene.png
+
+Prompt
+Production art for ONE landscape 3:2 front panel of a colorful outdoor toy box, flat full bleed to every edge, no mockup. Preserve the first reference's extraordinary logo at the upper left: two rows of hand sculpted, perfectly legible “ASPHALT JELLY”. Top row thick black asphalt aggregate letters crossed by broken traffic-yellow stripes. Bottom row inflated clear translucent gel script-like capitals, pink J, amber E, lime L, cyan L, violet Y, with a few restrained drips. Keep the original silhouette. No other letters, numbers, web UI, badges or marketing copy.
+
+The main art is a punchy tactile product photograph in late afternoon glancing light. From a low oblique overhead angle, show a winding little racecourse made by pressing EXACTLY FIVE connected gel splats in one gently sinuous unbroken line on charcoal pavement. All five colors clearly distinct: hot pink, amber, lime, cyan, then violet nearest us. Each splat is one thick flattened transparent silicone pad with rounded lobes. A pair of tiny dashed yellow lane markers seen through the clear gel follows the S bend. At the very front, curl one thick edge of the violet pad up into the light, to clearly show peeling and rerouting. Catch a little translucent dusk glow through the lip and a wash of violet refraction across the gritty road. No detached extra splats.
+
+At the upper right show the toy's open carrying case, small enough for a child, molded from black road-textured plastic with a yellow clasp, clear hinged lid fully raised and exactly five EMPTY splat-shaped shallow wells visible in a row or quincunx. Bold printed cobalt and hot orange dry-paint corner graphics inspired by the second reference. Keep the actual little path, logo and case cleanly readable. Product alone, no children, figures, toy cars or distracting props.
+
+Original master · 1536 × 1024 px · native, no upscaling

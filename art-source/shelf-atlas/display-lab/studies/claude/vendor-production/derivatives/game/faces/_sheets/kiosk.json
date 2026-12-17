@@ -1,0 +1,200 @@
+{
+  "name": "kiosk",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:53Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "kiosk.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 96626,
+      "sha256": "29322d83ef5ff8fd5997018531b80031cc51c871e48d17504f9b0832ac02803e",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "kiosk.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 390731,
+      "sha256": "3b8cef9503e3a2b7497ee498f2544ff98ec4a9f6f524d2d29f63a721153f4adf",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.863268,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face-2.png",
+        "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+        "sha256": "1e48616ea2911ebcd6ab32ead5d752ac807b0146dbbce6913ad0fc48e7bfdf71",
+        "bytes": 1346578,
+        "width": 745,
+        "height": 863,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/chromabyte-kiosk",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-pouch.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2fca7e271d843731e6a3518e035d191a5f3bc182d932f839e53736b1f28bdff6"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__chromabyte-kiosk/face.png",
+        "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+        "sha256": "25950c24240ff7262b0a49bcf20b4a787719d67e81643a24388b19419a8db1dc",
+        "bytes": 2560968,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/chromabyte-kiosk",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-face.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1f743b330485b2f87bbe1e0ab7290bc2cfdd5b6eb0b8f32b56459f8ade3301bd"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face-2.png",
+        "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+        "sha256": "4a94f2449f30f0828ace5deac7062aeaf942162b432e3be3b46383a5a71d220b",
+        "bytes": 1067022,
+        "width": 700,
+        "height": 700,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/quantum-cookies-pack",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__quantum-cookies-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-portal.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "5d4daffe8a81585cf2cfc2a29450402a9671139168f2f1c18ab9b337a719b441"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__quantum-cookies-pack/face.png",
+        "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+        "sha256": "9fe506950d2f3e39d480205c9d77bd91e8fb7ac568d94b5604757e8f45ee9544",
+        "bytes": 3498480,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/quantum-cookies-pack",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__quantum-cookies-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "144bb5f8a0d35703c8eed2e0c6590ed2da9ffd5c85bcb0eb787e52fc650e7bc9"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.png",
+        "commit": "a3005bd81c40a084de8ca8e858b261a52e016c01",
+        "sha256": "9439380a853d9351c91186349e12ca38810c9fdccc632d088b055b3421f8c178",
+        "bytes": 3388657,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/thrum-nectar",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__thrum-nectar",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f10cc11e9643d22a7cd1577673410a8ee0af9c8baa30b3a60b5d3fa20cc0f3b3"
+    }
+  ],
+  "family": "kiosk",
+  "wired": false
+}

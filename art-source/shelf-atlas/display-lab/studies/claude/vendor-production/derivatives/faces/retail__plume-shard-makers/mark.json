@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/plume-shard-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output_size": [
+    669,
+    506
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      30,
+      205
+    ],
+    [
+      830,
+      205
+    ],
+    [
+      830,
+      905
+    ],
+    [
+      30,
+      905
+    ]
+  ],
+  "method": "crop + tools/cutout.py grabcut --rect (10, 10, 780, 680), shadow drop (object not rectified)",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Plume Shard · shoulder clasp"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "feather shoulder clasp on the cloak",
+  "cutout_confidence": 0.651
+}

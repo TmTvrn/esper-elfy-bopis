@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Fix & Flow ECHO MIX",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+    "commit": null,
+    "sha256": "0d0a8e91661b118c5ce85c9baddd029f508cd1d7616ef14bb6532ac67dd5eff4",
+    "bytes": 2479570,
+    "width": 1138,
+    "height": 1177,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:41Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 265368,
+      "sha256": "217dcf1bfd4ead015165cb3726b9ff6b1d29441a6844db5106a6cafc6faeb053",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        17,
+        0,
+        990,
+        1024
+      ],
+      "uv": [
+        0.016602,
+        0.0,
+        0.983398,
+        1.0
+      ],
+      "aspect_h_over_w": 1.034343
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1594535,
+      "sha256": "224c8105fb42ace212bd162c3ec3397d3491953e37fb0a62d2eb7dd10b7064d1",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        17,
+        0,
+        990,
+        1024
+      ],
+      "uv": [
+        0.016602,
+        0.0,
+        0.983398,
+        1.0
+      ],
+      "aspect_h_over_w": 1.034343
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 73884,
+      "sha256": "5744f640b358b8a952e59be63a67e851fb5073a6fe67d3074f1eba4ba3fa35a9",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        8,
+        0,
+        495,
+        512
+      ],
+      "uv": [
+        0.015625,
+        0.0,
+        0.982422,
+        1.0
+      ],
+      "aspect_h_over_w": 1.034343
+    }
+  ],
+  "job_id": "gear/fix-flow-effects-dial",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Effects dial"
+  }
+}

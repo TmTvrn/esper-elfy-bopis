@@ -1,0 +1,23 @@
+TAFFY CIRCUIT PIXEL POD
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for TAFFY CIRCUIT PIXEL POD (retail/taffy-circuit-pixel-pod), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/taffy-circuit-pixel-pod
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/taffy-circuit/taffy-circuit-scene.png
+
+Prompt
+Square 1:1 front art for a hands-on musical rhythm toy. Whimsical y2k candy electronics brand, physical product beauty shot with a very clean graphic hierarchy. Keep the original candy-letter logo from the first image, the second image is reference for the shape, pink-peach color and controls of the tiny desktop speaker only. Do not include people, photos of a room, any of the website or sales text.
+
+Set one glossy coral desktop toy large, just right of center, on a warm cream tabletop against deep plum. Its chunky rounded trapezoid body tilts back a touch on stubby rubber feet. A large, black glass circular pixel matrix on front has a faceted iridescent bezel. Below, a soft chunky lime plus-shaped pad for tapping beats, and a ridged ocean blue rotary tempo knob with one white pip. Bold arcade reflection. 
+
+One flexible translucent loop is fed into a socket at top left. It arches over the speaker and curves down, unlatched at the right, the tip ending in air above the matching empty socket. THREE chunky glossy sound beads are threaded on it like a musical abacus, in this exact order from left to right: bubblegum PINK, sunny YELLOW, clear AQUA. A fourth VIOLET bead in the air with the open bore aligned to slide right onto the exposed end of the loop, two tiny slanted action ticks. Echo the sequence on the black pixel matrix with a single centered line of four square beats made of LEDs: a solid pink block, solid yellow block, solid aqua block, hollow purple dotted outline. No numbers or face. The playful pattern makes the action obvious.
+
+In the clear plum space near upper left redraw the supplied stacked glossy multicolor lettering “TAFFY CIRCUIT” with round circuit terminals and a slim opalescent orbit dotted with three beads echoing the rhythm. “PIXEL POD” under it in chunky cream arcade capitals. Detailed molded seams, translucent refraction and soft shadows. Only these two names. No other writing, hands, characters, web UI, border or packaging mockup. Square composition, full bleed.
+
+Original master · 1254 × 1254 px · native, no upscaling

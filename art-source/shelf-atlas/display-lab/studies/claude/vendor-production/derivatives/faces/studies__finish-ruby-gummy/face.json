@@ -1,0 +1,40 @@
+{
+  "job_id": "studies/finish-ruby-gummy",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "93dc530f31ef4d2470ab18c41b8f9e96818e966f0622950d374b2431339b57c1",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.txt",
+  "output_px": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "placement": {
+    "board": "materials",
+    "title": "Jelly Milk",
+    "note": "Jelly Milk pudding packs below the counter."
+  },
+  "status": "ready",
+  "worker": "W11",
+  "kind": "seamless tileable texture swatch (finish study), not a pack face",
+  "crop_rect": [
+    407,
+    258,
+    128,
+    128
+  ],
+  "texel_size": [
+    128,
+    128
+  ],
+  "power_of_two": true,
+  "method": "native crop (no resampling) made seamless by blending with its half-period roll under a centre-weighted pyramid mask; tile 2x2 to check",
+  "material": "ruby gummy with tiny bubbles"
+}

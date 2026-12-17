@@ -1,0 +1,40 @@
+{
+  "job_id": "studies/finish-liquid-chrome",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "22b568610fd10de310a5aa67b4b5355a9c3afad1dac9bbe3f0a507e3bb9aa05e",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.txt",
+  "output_px": [
+    256,
+    128
+  ],
+  "alpha": false,
+  "placement": {
+    "board": "materials",
+    "title": "Black Lagoon",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "kind": "seamless tileable texture swatch (finish study), not a pack face",
+  "crop_rect": [
+    343,
+    826,
+    256,
+    128
+  ],
+  "texel_size": [
+    256,
+    128
+  ],
+  "power_of_two": true,
+  "method": "native crop (no resampling) made seamless by blending with its half-period roll under a centre-weighted pyramid mask; tile 2x2 to check",
+  "material": "glossy black liquid-chrome putty with teal sheen"
+}

@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Velvet Zip",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/mark.png",
+    "commit": null,
+    "sha256": "2f9d9556574be653271c207f6c2a23187ed478e77502454d6a68ef3c8b68de0c",
+    "bytes": 284847,
+    "width": 278,
+    "height": 434,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:56Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 133176,
+      "sha256": "c16b95ca22648ee3545ebc44588dd193559e4f4c47b49b5ffab9bd79a6018eac",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        184,
+        0,
+        656,
+        1024
+      ],
+      "uv": [
+        0.179688,
+        0.0,
+        0.820312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.560976
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 730698,
+      "sha256": "c3c899abfcb83e23284f8fa7b9737771a45bd62ce85dff8f8131c304099543f5",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        184,
+        0,
+        656,
+        1024
+      ],
+      "uv": [
+        0.179688,
+        0.0,
+        0.820312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.560976
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 57476,
+      "sha256": "d6f0df23802e2c1e7250c19e7bf17963a7d8e89b08b042c9e614b03698e62cf7",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        92,
+        0,
+        328,
+        512
+      ],
+      "uv": [
+        0.179688,
+        0.0,
+        0.820312,
+        1.0
+      ],
+      "aspect_h_over_w": 1.560976
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    278,
+    434
+  ],
+  "job_id": "retail/velvet-zip-letter-pockets",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

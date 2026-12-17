@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Basement UFO",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "f37734db4e8e5136bc9d078966aa3caf74803a25dfaa76d8c1f4a86bb2fff705",
+    "bytes": 2790756,
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:32Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 232934,
+      "sha256": "1abdc9f902b23db45492080846d9feb4063fa14c7e82685a2967b03fb487a0b7",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        102,
+        0,
+        819,
+        1024
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.899414,
+        1.0
+      ],
+      "aspect_h_over_w": 1.250305
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1409799,
+      "sha256": "9a676650fce56d772438d2cb50f4b3664820448c8c355ca4850a549d5166be03",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        102,
+        0,
+        819,
+        1024
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.899414,
+        1.0
+      ],
+      "aspect_h_over_w": 1.250305
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 70260,
+      "sha256": "312401c0a0ada88b15edecdd9359fe95272c4aad0861658870ae2fe48814a948",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        51,
+        0,
+        410,
+        512
+      ],
+      "uv": [
+        0.099609,
+        0.0,
+        0.900391,
+        1.0
+      ],
+      "aspect_h_over_w": 1.24878
+    }
+  ],
+  "job_id": "gear/basement-ufo-star-jacket",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__basement-ufo-star-jacket/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "6e0ba2e3cbd2eff4c26f65b8fbf1320857c592ce533cdda300f11f358008e447",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

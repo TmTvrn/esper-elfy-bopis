@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "SV SweepVolt SV-42",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "13a36f34835e0a5452ec3b202ee79d3ab52d5d7bfc7ac0f3a7f1a708a335d7dd",
+    "bytes": 78911,
+    "width": 233,
+    "height": 139,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:44Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 104498,
+      "sha256": "6be67e05fcc19b559be8013ceacb114f9ad1c817b60bb2b1acb035d429c04421",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        206,
+        1024,
+        611
+      ],
+      "uv": [
+        0.0,
+        0.202148,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.59668
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 453480,
+      "sha256": "f9494b2396d0e215866bdd8314795a2d7f1a48fccc8768f2835c0bef024ae5c0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        206,
+        1024,
+        611
+      ],
+      "uv": [
+        0.0,
+        0.202148,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.59668
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 46606,
+      "sha256": "e68fa095268c8cf7e2d7e214e56b0981fad3a0f5bbf81a64429f7a7aca37343e",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        103,
+        512,
+        305
+      ],
+      "uv": [
+        0.0,
+        0.203125,
+        1.0,
+        0.798828
+      ],
+      "aspect_h_over_w": 0.595703
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    233,
+    139
+  ],
+  "job_id": "studies/gritvow-sweepvolt",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077",
+    "master_px": [
+      1536,
+      1024
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "facilities",
+    "title": "SweepVolt SV-42",
+    "note": null
+  }
+}

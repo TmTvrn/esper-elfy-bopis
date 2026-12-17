@@ -1,0 +1,1041 @@
+{
+  "name": "gifts",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:12Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "gifts.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 353744,
+      "sha256": "66dd180fd468ea4a85032c675cfe7eacc52a9e62affb59b9e5e2129319169eda",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "gifts.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1886704,
+      "sha256": "389380bc710a3ebb71b97ddfab8f8c0af10286494f4a2b460d039f66ae0e1a74",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.767857,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chrome-fang-atomizer/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "0b95f493b109123b541df6e8161e83f8a9a0dfb5f3ddbb52edc92c6746ffeb97",
+        "bytes": 2002734,
+        "width": 1032,
+        "height": 1344,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/chrome-fang-atomizer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__chrome-fang-atomizer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.638579,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "a17aca2ac53b9709115cdf2d56670c89c9132a97e1ef118666e49de4a3a1de7c",
+        "bytes": 1212438,
+        "width": 629,
+        "height": 985,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/bad-apple-fragrance",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bad-apple-fragrance",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "7442e8a95687c0f696f9dd7efe7c384cc6c044017899d940b9400b9cabce6b83",
+        "bytes": 2512575,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/bad-apple-fragrance",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bad-apple-fragrance",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "1aeeca8e17a78485b6529af5bde6cc9024ed0a3537b41e813e251f8b4eea4773",
+        "bytes": 545735,
+        "width": 484,
+        "height": 484,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/ceremonia-orbit-loom",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ceremonia-orbit-loom",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.886145,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ceremonia-orbit-loom/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "e974618d7cd9741039ea8b2ab62520b400027810c336829d20198506b9d59669",
+        "bytes": 1256642,
+        "width": 646,
+        "height": 729,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/ceremonia-orbit-loom",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ceremonia-orbit-loom",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 7.5625,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__clearspace-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "92cbca563bd60a78c9a63468b5160d25a2f9117e55ea347bb63af3aa90395cae",
+        "bytes": 94083,
+        "width": 726,
+        "height": 96,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/clearspace-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__clearspace-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.090395,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "568e984bdc9ccbdc73d42c521631ab8ce7ca7c375a003b103ce06cdd1abb2ce0",
+        "bytes": 52625,
+        "width": 193,
+        "height": 177,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/common-scent-gift-set",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__common-scent-gift-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.53717,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__common-scent-gift-set/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "e9ecce8abae8f300d266041a58c10322ce86a1b75f1b7c874d70f7a632a7ba62",
+        "bytes": 129588,
+        "width": 224,
+        "height": 417,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/common-scent-gift-set",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__common-scent-gift-set",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.234649,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "233b8e0e9fea1a35275a1b59083909de9e37f4a4a5cf0e13cb64ec37e158cd4e",
+        "bytes": 699279,
+        "width": 563,
+        "height": 456,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/daytide-scent-pair",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__daytide-scent-pair",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__dead-battery-society-fragrance/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "fe379bf3b3329359706075f2608076e9c9c105ef1899ca726c73b4495e38d339",
+        "bytes": 3309576,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/dead-battery-society-fragrance",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__dead-battery-society-fragrance",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 8.159292,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "f217654b15bc6dfb28ee0a933382185f9714a0f8dfd23fc6b32bedd051988a7c",
+        "bytes": 131269,
+        "width": 922,
+        "height": 113,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/eclipse-atelier-grove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__eclipse-atelier-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.537367,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "a2469b510681c57f9ce8538a16360d216fc584e2063d0186a2dc821a22e29684",
+        "bytes": 750265,
+        "width": 604,
+        "height": 1124,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/eclipse-atelier-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__eclipse-atelier-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.689394,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "f8f623e11f3fb235e299a02c0279c284b91deb366a0abd25151c7b018e1353b9",
+        "bytes": 76069,
+        "width": 355,
+        "height": 132,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/ember-glass-grove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ember-glass-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.934783,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ember-glass-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "f747a60a30953363a21977e2f1c0a003dc25411563d64058ddb92a605febe428",
+        "bytes": 52267,
+        "width": 172,
+        "height": 184,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/ember-glass-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__ember-glass-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 4.38806,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "42a68ba9a06f6f6ca54c36314c4554b503c4ec33c79957bfb670acc3046a019e",
+        "bytes": 32459,
+        "width": 294,
+        "height": 67,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/fern-spiral-grove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.451327,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "392261a95bbcbc37766986636d7b2d24658e8a43a94c246f20638076c6aaba38",
+        "bytes": 66197,
+        "width": 277,
+        "height": 113,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/fern-spiral-grove",
+      "face": "face-3",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "a079920ed102437d286e9812bb992325cae684bada74cbf2ca21df25e5b756be",
+        "bytes": 961056,
+        "width": 660,
+        "height": 660,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/fern-spiral-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fern-spiral-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.867606,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "dd791d341116347e6e7751ef177b6c91f82c171b0365aa0cec8b73722dd57857",
+        "bytes": 156695,
+        "width": 308,
+        "height": 355,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/glass-grove-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__glass-grove-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.928571,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "c9c00901ba94ca7c99369542ef1764cf3d5ab2ef201117b0020c3f2b5dd97812",
+        "bytes": 403999,
+        "width": 507,
+        "height": 546,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/lunar-vine-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__lunar-vine-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.697436,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "f00e1f7bae6c5d17eaa9b74d27ae345903978efdb69e2c28f17d84ee79f87fe6",
+        "bytes": 1558404,
+        "width": 816,
+        "height": 1170,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/plume-shard-kiosk",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__plume-shard-kiosk",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 4.304348,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-makers/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "4c086b95642a90e0e403073fb9cd20dc473f072f034947dcbf509739ba03042f",
+        "bytes": 32913,
+        "width": 297,
+        "height": 69,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/plume-shard-makers",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__plume-shard-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee"
+    },
+    {
+      "index": 21,
+      "col": 5,
+      "row": 2,
+      "crop_px": [
+        964,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 5.157143,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "3a91ca714f02ccc88ae564772cca74ec4332b599a376936849ff4455455a9f9c",
+        "bytes": 34140,
+        "width": 361,
+        "height": 70,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/prana-pulse-grove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__prana-pulse-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82"
+    },
+    {
+      "index": 22,
+      "col": 6,
+      "row": 2,
+      "crop_px": [
+        1156,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.885315,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prana-pulse-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "7520e9bf9bb0eb91255e9108b4bb05e0ccbe2051ca148c4d5578cf6f570a6d0f",
+        "bytes": 484841,
+        "width": 633,
+        "height": 715,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/prana-pulse-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__prana-pulse-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82"
+    },
+    {
+      "index": 23,
+      "col": 7,
+      "row": 2,
+      "crop_px": [
+        1348,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.883085,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "b06bf962a7d458456928645ced25250f6741269dd4f21a7c1169a5bfc6f0e444",
+        "bytes": 216418,
+        "width": 355,
+        "height": 402,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/root-rising-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__root-rising-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8"
+    },
+    {
+      "index": 24,
+      "col": 0,
+      "row": 3,
+      "crop_px": [
+        4,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.895748,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "1386293db2ac72c4b02f139e30b33c5e505b9976d46a1db756269f01f34d5922",
+        "bytes": 146422,
+        "width": 653,
+        "height": 729,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sewer-mermaid-valve-mist",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sewer-mermaid-valve-mist",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc"
+    },
+    {
+      "index": 25,
+      "col": 1,
+      "row": 3,
+      "crop_px": [
+        196,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.877358,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "379c90337d1089d77236f2a5afc67a1bed864d5b9fc5558740d6d2a3aa33659a",
+        "bytes": 618418,
+        "width": 915,
+        "height": 318,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sewer-mermaid-valve-mist",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sewer-mermaid-valve-mist",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc"
+    },
+    {
+      "index": 26,
+      "col": 2,
+      "row": 3,
+      "crop_px": [
+        388,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.025253,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "0d402344eaa38c76324fe484ded9ac615dca6db9a704e73cee7c94631d0654d3",
+        "bytes": 1579630,
+        "width": 1015,
+        "height": 990,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sunpogo-portrait",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sunpogo-portrait",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28"
+    },
+    {
+      "index": 27,
+      "col": 3,
+      "row": 3,
+      "crop_px": [
+        580,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "53330cb54734535e6771adb11d32f992733e8c4b209d334e9eece23813b5e36f",
+        "bytes": 2167196,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sunpogo-portrait",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sunpogo-portrait",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28"
+    },
+    {
+      "index": 28,
+      "col": 4,
+      "row": 3,
+      "crop_px": [
+        772,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 6.903704,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "0c589d7936318d8cb8b98fb1acc59ac0a32eb0ccdec2a838cced9f53f54e1451",
+        "bytes": 198409,
+        "width": 932,
+        "height": 135,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-chainsaw-scent-trio",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-chainsaw-scent-trio",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc"
+    },
+    {
+      "index": 29,
+      "col": 5,
+      "row": 3,
+      "crop_px": [
+        964,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.781633,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "4ec4edab8cede2ee1bf15ef592efcfbd6490ad1aa2b2016bc5cce64adc3d8e8f",
+        "bytes": 1069048,
+        "width": 873,
+        "height": 490,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/velvet-chainsaw-scent-trio",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__velvet-chainsaw-scent-trio",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc"
+    },
+    {
+      "index": 30,
+      "col": 6,
+      "row": 3,
+      "crop_px": [
+        1156,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.24237,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "68d8445add9749e4dee4a91264d5392ed2150493564d45b192ca6a52dc778775",
+        "bytes": 704487,
+        "width": 692,
+        "height": 557,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/virelight-grove",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__virelight-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b"
+    },
+    {
+      "index": 31,
+      "col": 7,
+      "row": 3,
+      "crop_px": [
+        1348,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.683516,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__virelight-grove/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "cb961de8936e69ea1d42d03f3d4bf6d9109d96e390b1672a77bbe0cb6ee26642",
+        "bytes": 351579,
+        "width": 766,
+        "height": 455,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/virelight-grove",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__virelight-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b"
+    },
+    {
+      "index": 32,
+      "col": 0,
+      "row": 4,
+      "crop_px": [
+        4,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.85,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face-2.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "6ac71302780e924072680327eeab7bec12a263c617ea70246b144dec15747ae2",
+        "bytes": 33047,
+        "width": 228,
+        "height": 80,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/windveil-makers",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__windveil-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+    },
+    {
+      "index": 33,
+      "col": 1,
+      "row": 4,
+      "crop_px": [
+        196,
+        772,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.362069,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__windveil-makers/face.png",
+        "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+        "sha256": "aa011d19e94ca1b1caa02ecd8b2a7437440c89f1c06f9730f145ff0692d514c2",
+        "bytes": 1028090,
+        "width": 869,
+        "height": 638,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/windveil-makers",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__windveil-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450"
+    }
+  ],
+  "family": "gifts",
+  "wired": false
+}

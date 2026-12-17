@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "POD GUARD SEED DUTY",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "1a01c29587f810f9b933fc93243a3f2e8918f3e9042101f7b8588aa6ff467079",
+    "bytes": 1194429,
+    "width": 684,
+    "height": 773,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:08Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 205518,
+      "sha256": "320fad39d6de27ba8acea439462937d52ec36371d7b97379a2e5d0dc38cc8cd4",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        59,
+        0,
+        906,
+        1024
+      ],
+      "uv": [
+        0.057617,
+        0.0,
+        0.942383,
+        1.0
+      ],
+      "aspect_h_over_w": 1.130243
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1114465,
+      "sha256": "549cf3ff468d35178db9bc53e960696e444a5ecc67154533d7ae9d14aaebe43d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        59,
+        0,
+        906,
+        1024
+      ],
+      "uv": [
+        0.057617,
+        0.0,
+        0.942383,
+        1.0
+      ],
+      "aspect_h_over_w": 1.130243
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 77638,
+      "sha256": "fa33af7be03c70d9baef4241d69a2919ee880c1e73160b620650bfcfeed6691b",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        29,
+        0,
+        453,
+        512
+      ],
+      "uv": [
+        0.056641,
+        0.0,
+        0.941406,
+        1.0
+      ],
+      "aspect_h_over_w": 1.130243
+    }
+  ],
+  "job_id": "toys/spartan-pod-guard",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Pod Guard · Seed Duty"
+  }
+}

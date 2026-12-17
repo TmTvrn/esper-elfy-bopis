@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "MUTATION STATION",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "efebe349545358cb39fbe70ed690fe812748e2e24be871d59874d60a178134ea",
+    "bytes": 30927,
+    "width": 128,
+    "height": 128,
+    "mode": "RGB"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:30Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 70332,
+      "sha256": "737351ad6e4d203c61bb5a5e0eb36387c7a7fe9d55ba3b335cc985b080b6d47d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 682487,
+      "sha256": "54d5107a33ef4b720b60cb14b71e0297705584a4d5b85e9e58f4a94d4f4a9b14",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 32010,
+      "sha256": "88ed86dc6aefb02a4f93cc86302c06524e3791e2d65c06b51437c9ad035cf240",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "aspect_h_over_w": 1.0
+    }
+  ],
+  "job_id": "studies/finish-rainbow-panels",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-rainbow-panels.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2de200321367e5f6cbab3b9c6be9bcabb1405df288ce54f676d34f7d5c2e1403",
+    "master_px": [
+      1122,
+      1402
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "Mutation Station",
+    "note": null
+  }
+}

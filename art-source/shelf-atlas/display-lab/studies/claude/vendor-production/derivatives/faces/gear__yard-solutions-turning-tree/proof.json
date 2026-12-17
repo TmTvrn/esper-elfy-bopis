@@ -16,9 +16,9 @@
   "alpha": false,
   "method": "tools/face_proof.py",
   "neighbors": [
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-water-blaster/face.png",
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
-    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/face.png"
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzion-phase-core/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/face.png"
   ],
   "placement": {
     "board": "garden",

@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Clink Club MIX A CHIME",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark.png",
+    "commit": null,
+    "sha256": "4c379b32c7e77b49fa3ef7676b3b22234506f50514439f5a4c99644efad23aa2",
+    "bytes": 739312,
+    "width": 1017,
+    "height": 345,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:58:34Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 148716,
+      "sha256": "32cff513d924698bf1456ecf605b0f1751a4f4eeb4e2c571a9c8fe3afef9c669",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        82,
+        1024,
+        347
+      ],
+      "uv": [
+        0.0,
+        0.162109,
+        1.0,
+        0.839844
+      ],
+      "aspect_h_over_w": 0.338867
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 559823,
+      "sha256": "e728657f6a6b72915ce73df7c0171154a8a2cc19d7b9533ef3a1659bf21f78f5",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        82,
+        1024,
+        347
+      ],
+      "uv": [
+        0.0,
+        0.162109,
+        1.0,
+        0.839844
+      ],
+      "aspect_h_over_w": 0.338867
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 64584,
+      "sha256": "93271d10d01315451d0a0d3ca7deab3d2fc671f6b31978d16e97bf6ee30c4954",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        41,
+        512,
+        174
+      ],
+      "uv": [
+        0.0,
+        0.160156,
+        1.0,
+        0.839844
+      ],
+      "aspect_h_over_w": 0.339844
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1017,
+    345
+  ],
+  "job_id": "gear/clink-club-chime-bracelet",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__clink-club-chime-bracelet/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "62d60a64f924f35cba17dde0a3f0d908c1cc40448d09532d9276ac806aabca95",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "charms",
+    "note": null
+  }
+}

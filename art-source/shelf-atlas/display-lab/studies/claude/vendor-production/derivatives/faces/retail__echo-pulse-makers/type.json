@@ -1,0 +1,37 @@
+{
+  "job_id": "retail/echo-pulse-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/type.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false,
+      "file": "Inter-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "ECHO PULSE"
+  ],
+  "output_size": [
+    644,
+    644
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Echo Pulse · wave drum"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

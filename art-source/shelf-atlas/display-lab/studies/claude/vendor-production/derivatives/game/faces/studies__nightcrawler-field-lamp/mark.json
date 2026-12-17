@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Nightcrawler Club",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/mark.png",
+    "commit": null,
+    "sha256": "939d9df97e2d1e21e18c38c7ee5b7bae33032fc16d2ba7160fcb0a7f78737005",
+    "bytes": 967699,
+    "width": 910,
+    "height": 461,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:47Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 210736,
+      "sha256": "a17eb319723171ed41a2fc1b156d270446f37791c502ed260bd8b97b7e7c5754",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        252,
+        1024,
+        519
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.506836
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 762233,
+      "sha256": "c95d987c25e0a484c51e7cefe37c09845a03e052876b978d9364b8b374690c91",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        252,
+        1024,
+        519
+      ],
+      "uv": [
+        0.0,
+        0.24707,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.506836
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 86948,
+      "sha256": "7f97c7c7740c0a93a3b71f611df7a0d66f170ee1c8e9b1079b8e2c51df24a731",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        126,
+        512,
+        259
+      ],
+      "uv": [
+        0.0,
+        0.248047,
+        1.0,
+        0.753906
+      ],
+      "aspect_h_over_w": 0.505859
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    910,
+    461
+  ],
+  "job_id": "studies/nightcrawler-field-lamp",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "After-dark field lamp"
+  }
+}

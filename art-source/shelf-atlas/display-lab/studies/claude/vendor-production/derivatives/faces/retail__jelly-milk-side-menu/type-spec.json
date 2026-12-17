@@ -1,0 +1,58 @@
+{
+  "name": "jellymilk",
+  "source": {
+    "board": "food",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/jelly-milk-side-menu.txt",
+    "proposed_use": "Drink and pudding menu",
+    "notes": "Jewel-pink Jelly over opaque cream milk on plum. The master logo is one word, Jellymilk; it is set here on two lines for an editable lockup."
+  },
+  "lines": [
+    {
+      "text": "Jelly",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 130,
+      "case": "as-is",
+      "fill": "#ff3f8e",
+      "outline": {
+        "color": "#ffffff",
+        "width": 8
+      },
+      "round": 6
+    },
+    {
+      "text": "milk",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 110,
+      "case": "lower",
+      "fill": "#f5e9d8",
+      "outline": {
+        "color": "#5a2440",
+        "width": 6
+      },
+      "round": 6
+    },
+    {
+      "text": "Jelly Drink",
+      "size": 46,
+      "fill": "#f2e6ec",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "as-is"
+    },
+    {
+      "text": "Pudding Cup",
+      "size": 46,
+      "fill": "#f2e6ec",
+      "font": "Inter Display",
+      "weight": 800,
+      "case": "as-is"
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#3d1530",
+    "rx": 22
+  }
+}

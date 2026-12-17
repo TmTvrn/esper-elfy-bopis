@@ -1,0 +1,30 @@
+{
+  "job_id": "gear/precision-finish-craft-paints",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "2b8d9a2de1f65d55a6da99522f4cb0c2444c86f7c6e7564b6942bbb9b82164a4",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    1307,
+    300
+  ],
+  "alpha": true,
+  "crop_rect": [
+    116,
+    378,
+    1307,
+    300
+  ],
+  "method": "HSV key for silver (V>150,S<110), lacquer red and the bright blue banner, closed 13 px, outer contours filled, grown 2 px: PRECISION FINISH MODEL PAINTS lockup with speed rules; blue banner added as a hand polygon",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Model paint set"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

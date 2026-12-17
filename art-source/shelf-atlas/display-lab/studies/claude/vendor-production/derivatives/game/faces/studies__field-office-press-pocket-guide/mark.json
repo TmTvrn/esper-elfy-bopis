@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Field Office Press VITREEL",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/mark.png",
+    "commit": null,
+    "sha256": "0f8417d0a82de249683ae7e22108294d5127d3b2b2518a4eeccb5465f0d68da5",
+    "bytes": 514584,
+    "width": 507,
+    "height": 717,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:06:03Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 243620,
+      "sha256": "d7b9f88fda3f12b20535ce167e631016fde42f5569b54e591eb83a8b9d39e782",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        150,
+        0,
+        724,
+        1024
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.853516,
+        1.0
+      ],
+      "aspect_h_over_w": 1.414365
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1023812,
+      "sha256": "14d95dcb721d13126f38d02f76247743371c1afafa8bb017ef1e925d512bdb81",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        150,
+        0,
+        724,
+        1024
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.853516,
+        1.0
+      ],
+      "aspect_h_over_w": 1.414365
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 81464,
+      "sha256": "7dff22c3653b9fc31a16bafa2bde656851ddc0198b6a292fbb71014234448dec",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        75,
+        0,
+        362,
+        512
+      ],
+      "uv": [
+        0.146484,
+        0.0,
+        0.853516,
+        1.0
+      ],
+      "aspect_h_over_w": 1.414365
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    507,
+    717
+  ],
+  "job_id": "studies/field-office-press-pocket-guide",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Vitreel pocket guide"
+  }
+}

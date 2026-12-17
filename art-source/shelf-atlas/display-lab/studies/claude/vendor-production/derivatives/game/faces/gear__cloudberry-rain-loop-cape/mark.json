@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Cloudberry Rain",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/mark.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "7a779099689cd0ba0dc3df0a0d008668c45225cd0620fb2df39bca58122ea856",
+    "bytes": 376551,
+    "width": 520,
+    "height": 341,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:44Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 143320,
+      "sha256": "e4734389c47c94543859427a979c11ddcb60ecf0a6260bee78c4407965a0b8ea",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        176,
+        1024,
+        672
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.828125
+      ],
+      "aspect_h_over_w": 0.65625
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 852039,
+      "sha256": "0d9c9b6bd394b11e86bed71fc5d85ac389db391c3c1e197ee66585fcc5356c3d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        176,
+        1024,
+        672
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.828125
+      ],
+      "aspect_h_over_w": 0.65625
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59830,
+      "sha256": "ec11f16649131480f12b74294fd1dad40593e50c35b15b1937eaff33878a1bc1",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        88,
+        512,
+        336
+      ],
+      "uv": [
+        0.0,
+        0.171875,
+        1.0,
+        0.828125
+      ],
+      "aspect_h_over_w": 0.65625
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    520,
+    341
+  ],
+  "job_id": "gear/cloudberry-rain-loop-cape",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__cloudberry-rain-loop-cape/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "4e6f85ed29903ecc4cb4ed8fadcd420afcb15b4e3905ddc8b77341a6c860956b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "apparel",
+    "note": null
+  }
+}

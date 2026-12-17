@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "Ripple",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "5f0cb6372d25bee8d6286c112c039e4888d3cb4ac44dae0027fbf1778074db55",
+    "bytes": 32935,
+    "width": 106,
+    "height": 162,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:05Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 86754,
+      "sha256": "439996d9050708030210068e09b745e246dd1ca2c06e126748edade43d7304f6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        179,
+        0,
+        666,
+        1024
+      ],
+      "uv": [
+        0.174805,
+        0.0,
+        0.825195,
+        1.0
+      ],
+      "aspect_h_over_w": 1.537538
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 490967,
+      "sha256": "bf7d241ffe40ee6cf06e2e05a6c0832332180d873e3cb14f1fe98b80705cd476",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        179,
+        0,
+        666,
+        1024
+      ],
+      "uv": [
+        0.174805,
+        0.0,
+        0.825195,
+        1.0
+      ],
+      "aspect_h_over_w": 1.537538
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 37940,
+      "sha256": "59e7a5370909403b9b4949035f62c0ce6a38841db21e1f516f75f3242c97b2f0",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        89,
+        0,
+        333,
+        512
+      ],
+      "uv": [
+        0.173828,
+        0.0,
+        0.824219,
+        1.0
+      ],
+      "aspect_h_over_w": 1.537538
+    }
+  ],
+  "trim_box_px": [
+    1,
+    1,
+    104,
+    160
+  ],
+  "job_id": "toys/relax-ripple",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__relax-ripple/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Stillgrove · Ripple"
+  }
+}

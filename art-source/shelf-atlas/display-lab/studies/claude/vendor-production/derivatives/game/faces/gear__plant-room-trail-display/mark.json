@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "The Plant Room.",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/mark.png",
+    "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "sha256": "0cc1372a9cbf1f7cf54fb7d4af3ab2c9782e05256b5be41a0b917953288535d7",
+    "bytes": 78127,
+    "width": 188,
+    "height": 203,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:08Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 150188,
+      "sha256": "059c0dc610d4d0bf5380147c2f88076b1d4d9fa793d3a3d4f204d5a8d228b84d",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 684917,
+      "sha256": "2ab5b9f6e0ca336e4b61d0329b208bfd16e75e5bad2666d4c1fca641c75f3b0f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65394,
+      "sha256": "dbfd144dbf2fdaca4d6b779f08b925fa96ce3dfc00a5a45c9f780568109210ec",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        17,
+        0,
+        477,
+        512
+      ],
+      "uv": [
+        0.033203,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.073375
+    }
+  ],
+  "trim_box_px": [
+    0,
+    1,
+    188,
+    202
+  ],
+  "job_id": "gear/plant-room-trail-display",
+  "family": "botany",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Specimen window"
+  }
+}

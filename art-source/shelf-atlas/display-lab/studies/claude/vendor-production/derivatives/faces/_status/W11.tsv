@@ -1,0 +1,24 @@
+job_id	status	outputs	face_px	note
+studies/mikes-hidden-workshop	partial	face.png notes.md proof.jpg	128x256	[texture swatch] Rock cladding swatch 128x256 (tileable); no lettering or emblem on this entrance by design
+gear/turbo-fern-identity	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	1082x504	[sign/wayfinding face] Logo panel on black; mark chroma-keyed die-cut badge; type Turbo / Shift
+retail/jelly-milk-queue-board	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	864x1152	[sign/wayfinding face] Full-bleed board face; mark Jellymilk splash logo; type Jellymilk
+retail/jelly-milk-side-menu	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	1344x756	[sign/wayfinding face] Side-menu panel; mark Jellymilk; type adds Jelly Drink / Pudding Cup
+retail/melt-house-counter	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	1294x705	[sign/wayfinding face] Counter sign inside mat; mark scalloped emblem; type Melt House / ICE CREAM
+retail/sprout-riot-menu	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	1344x756	[sign/wayfinding face] Full menu face; mark Sprout Riot collage; type title plus all three menu rows
+retail/rh-hvac-access-panel	ready	face.png face-2.png mark.png type.svg type-outlined.svg proof.jpg	225x329	[sign/wayfinding face] Access door rectified; face-2 whole unit front; mark plate (small, ~75 px); type RH / HVAC
+retail/power-pros-dock	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	533x491	[sign/wayfinding face] Back panel rectified (scooter occludes lower left); mark PP medallion; type Power Pro’s
+retail/vitra-floor-track-tiles	partial	face.png mark.png type.svg type-outlined.svg notes.md proof.jpg	128x128	[texture swatch] Turn tile too oblique to rectify; marble swatch 128x128 tileable plus VF inlay mark
+studies/gritvow-plate	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	477x134	[sign/wayfinding face] Maker plate rectified (~480x140); mark tank SV monogram; type SweepVolt / SV-42. Teddy bear at top right kept out of all crops
+studies/gritvow-sweepvolt	partial	face.png mark.png type.svg type-outlined.svg proof.jpg	172x46	[sign/wayfinding face] Room-scale plate only ~175x45 px; prefer studies/gritvow-plate for the hi-res plate; mark tank SV
+studies/finish-bloblight	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	128x128	[texture swatch] Amber gel swatch 128x128 tileable; mark BlobLight base wordmark; type BlobLight
+studies/finish-bubble-gel	partial	face.png notes.md proof.jpg	128x128	[texture swatch] SipZip is on the skip list: material swatch only (128x128), no mark or type
+studies/finish-cobalt-glaze	partial	face.png face-2.png notes.md proof.jpg	256x128	[texture swatch] Daily Pour on skip list: glaze swatch 256x128 plus speckled stoneware face-2, no mark or type
+studies/finish-double-slime	ready	face.png type.svg type-outlined.svg proof.jpg	512x64	[texture swatch] Violet bubble gel swatch 512x64; no mark (label figure); type Slime / Division
+studies/finish-glow-fangs	partial	face.png notes.md proof.jpg	64x128	[texture swatch] Split Grins on skip list; red gloss swatch only 64x128 from a letter stroke
+studies/finish-iridescent-serif	ready	face.png face-2.png mark.png type.svg type-outlined.svg proof.jpg	256x256	[texture swatch] Knit swatch 256x256 tileable; face-2 hang tag; mark spiral+serif; type Bohemian Blends
+studies/finish-liquid-chrome	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	256x128	[texture swatch] Black chrome putty swatch 256x128; mark lid lettering; type Black Lagoon
+studies/finish-orange-blue-flock	ready	face.png face-2.png mark.png type.svg type-outlined.svg proof.jpg	128x128	[texture swatch] Orange flock swatch 128x128 + blue flock face-2; mark FUZZY THEORY; type
+studies/finish-packed-beads	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	256x256	[texture swatch] Packed bead swatch 256x256 (cream over orange band); mark FOAMLINE badge; type FOAMLINE
+studies/finish-rainbow-panels	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	128x128	[texture swatch] Blue bead panel swatch 128x128; mark MUTATION STATION; type
+studies/finish-red-lacquer	partial	face.png face-2.png mark.png type.svg type-outlined.svg proof.jpg	64x128	[texture swatch] Red lacquer swatch only 64x128 (narrow strokes); face-2 crest sign; mark crest die-cut; type Melt House
+studies/finish-ruby-gummy	ready	face.png mark.png type.svg type-outlined.svg proof.jpg	128x128	[texture swatch] Ruby gummy swatch 128x128; mark Jellymilk sticker; type Jellymilk

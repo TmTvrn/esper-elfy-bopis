@@ -1,0 +1,21 @@
+Drainlight
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Drainlight (retail/sewer-mermaid-valve-mist), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/sewer-mermaid-valve-mist
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sewer-mermaid/sewer-mermaid-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sewer-mermaid/sewer-mermaid-scene.png
+
+Prompt
+One upright 4:5 counter card, full bleed studio product photograph with a playful handmade paper backdrop. Borrow the first supplied image's turquoise pipe material and tiny orange valve wheel, and the second image's squat round little scent flacon with its opalescent color transition. Rebuild these into an entirely new, clean tester design named “Drainlight”. No original source names or marine motifs.
+
+Photograph a SINGLE wide circular fragrance bottle with low rounded shoulders, thick pristine aqua glass fading to opal lilac at the foot. One isolated convex glass body, smooth unlettered front, refraction magnifying a few small bubbles at its base. A silver pump with a raised spray button and dark pinhole nozzle. Two pleated translucent glass vanes curl close around the short neck like asymmetric folded scrolls. Keep the control front and center. One little working tangerine enamel valve wheel on a silver axle on the FRONT face of the pump collar, its five spokes and finger grips crisply visible. A short engraved arrow arc in the metal just above shows how far to turn to unlock the pump.
+
+Bottle stands on a thick perforated graphite metal disc set on wet purple slate. Across the front apron of this stand, in big custom clear turquoise water-filled pipe script spell exactly “Drainlight” ONCE, fully legible. Let the rounded bends become letters, tiny brushed metal coupling collars at a few joins, one acid-lime drop poised under the last open end. A few real beads of condensation and a reflection on the stone. Behind, two broad torn shapes of peacock teal and lavender paper on dark charcoal, fuzzy fibrous edges, graphic and sparse. Cool glint along the glass pleats, softly illuminated body. Keep the orange wheel isolated. Whole bottle and stand in view with generous breathing room. Strictly no people, mermaids, fins, tails, shells, sea life, promo copy or web controls.
+
+Original master · 1122 × 1402 px · native, no upscaling

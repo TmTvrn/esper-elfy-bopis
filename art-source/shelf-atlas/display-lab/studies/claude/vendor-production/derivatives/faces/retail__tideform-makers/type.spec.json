@@ -1,0 +1,31 @@
+{
+ "canvas": [
+  223,
+  285
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "TIDEFORM",
+   "x": 111,
+   "y": 252,
+   "size": 35.29411764705882,
+   "fill": "#bff3ff",
+   "outline": {
+    "color": "#1aa6c8",
+    "width": 1.2
+   },
+   "fit": 170,
+   "tracking": 0.02
+  }
+ ],
+ "background": "#22262a",
+ "name": "type",
+ "source": {
+  "job": "retail/tideform-makers",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d"
+ }
+}

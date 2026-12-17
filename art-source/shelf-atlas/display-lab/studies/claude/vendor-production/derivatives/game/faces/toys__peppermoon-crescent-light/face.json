@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Peppermoon CRESCENT BEDSIDE LIGHT",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "80a47e880f375c6164dbd99baf82386f350480e2f4071bc44f64a853458216d4",
+    "bytes": 778980,
+    "width": 492,
+    "height": 972,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:51Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 110372,
+      "sha256": "3e9d1363d74bc79873cc6f45cf8457cdd375d7ddc61254f75839141db3f0e983",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        253,
+        0,
+        518,
+        1024
+      ],
+      "uv": [
+        0.24707,
+        0.0,
+        0.75293,
+        1.0
+      ],
+      "aspect_h_over_w": 1.976834
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 829229,
+      "sha256": "9b0219a82d9212e9842ca60ef97cdf9b0f63c970bb3fff739204f5872668554a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        253,
+        0,
+        518,
+        1024
+      ],
+      "uv": [
+        0.24707,
+        0.0,
+        0.75293,
+        1.0
+      ],
+      "aspect_h_over_w": 1.976834
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 33084,
+      "sha256": "630c0bfed21f7965d44b2f9ac86f75105a7bc3ffb99e2bfaa1a2349c949c5d4d",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        126,
+        0,
+        259,
+        512
+      ],
+      "uv": [
+        0.246094,
+        0.0,
+        0.751953,
+        1.0
+      ],
+      "aspect_h_over_w": 1.976834
+    }
+  ],
+  "job_id": "toys/peppermoon-crescent-light",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__peppermoon-crescent-light/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

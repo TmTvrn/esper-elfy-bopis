@@ -1,0 +1,25 @@
+{
+ "canvas": [
+  210,
+  388
+ ],
+ "font": "Inter",
+ "weight": 600,
+ "lines": [
+  {
+   "text": "THINK DRIP",
+   "x": 98,
+   "y": 236,
+   "size": 23.383768913342504,
+   "fill": "#232323",
+   "tracking": 0.01
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/think-drip-makers",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b"
+ }
+}

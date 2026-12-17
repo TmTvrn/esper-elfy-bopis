@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "FOAMLINE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "3ba402e148b552926d3fd939a13e9ac20298394c924363215069c0f674c4a07a",
+    "bytes": 218544,
+    "width": 489,
+    "height": 223,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:06:28Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 90390,
+      "sha256": "aecc59538ebd5550ba77637e45ab0bb5343efefa2a88732ab4e4b5a0f9326de0",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        22,
+        1024,
+        467
+      ],
+      "uv": [
+        0.0,
+        0.044922,
+        1.0,
+        0.957031
+      ],
+      "aspect_h_over_w": 0.456055
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 505477,
+      "sha256": "692e2d4b3d6c02bf7fc1aa5bd9972c889812a90a9d27394e5a3dab07168ec6a3",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        22,
+        1024,
+        467
+      ],
+      "uv": [
+        0.0,
+        0.044922,
+        1.0,
+        0.957031
+      ],
+      "aspect_h_over_w": 0.456055
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 39544,
+      "sha256": "b2e78d1210ede715fe7e721146e5a3698a423a9cfe85e56ed6c343d6213022b1",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        11,
+        512,
+        233
+      ],
+      "uv": [
+        0.0,
+        0.046875,
+        1.0,
+        0.957031
+      ],
+      "aspect_h_over_w": 0.455078
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    489,
+    223
+  ],
+  "job_id": "studies/finish-packed-beads",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b",
+    "master_px": [
+      1672,
+      941
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "FOAMLINE",
+    "note": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "vitra-vf",
+  "source": {
+    "board": "ride",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/vitra-floor-track-tiles.txt",
+    "proposed_use": "Copper turn tile",
+    "notes": "VF monogram only on the floor; the line is the queue title."
+  },
+  "lines": [
+    {
+      "text": "VF",
+      "size": 120,
+      "fill": "#2f7bff",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#c9ced6",
+        "width": 8
+      }
+    },
+    {
+      "text": "COPPER TURN TILE",
+      "size": 34,
+      "fill": "#d8915c",
+      "font": "Inter Display",
+      "weight": 700,
+      "case": "upper",
+      "tracking": 0.2
+    }
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#0f1c33",
+    "rx": 10
+  }
+}

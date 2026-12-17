@@ -1,0 +1,18 @@
+SV SweepVolt SV-42
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for SV SweepVolt SV-42 (studies/gritvow-sweepvolt), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · studies/gritvow-sweepvolt
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gritvow/gritvow-logo.png
+
+Prompt
+Photograph the complete floor machine from the first image in the staff dock of a destination toy store on a distant world. Horizontal 3:2 candid architectural photograph, deep focus, camera knee high, normal focal length. Use image one as the master for all details and the second ONLY for the squat machine proportions. The entire machine occupies about half the width, parked side-on with its right-facing nose just turning towards us. Same stippled dark graphite tank with exactly the same brushed silver S next to a signal-yellow V whose upstroke carries into the perimeter stripe. Retain the small riveted black plate with its miniature "SV" and silver-and-yellow italic "SweepVolt" above tiny "SV-42". No other text anywhere. Follow the loop of a heavy ribbed recovery hose behind the tank to the rear squeegee beside two fat wheels. Amber running lamps just above a single black circular deck, worn yellow brush skirt. A few scuff marks from last shift. 
+Give the dock as much consideration as the machine. It fits snugly inside a worn mustard outline on the concrete beside a low stainless bucket basin against a pale green enamel splashback, a hose coiled over a tap, two parallel wall clips holding a jointed mop and one muted yellow wringer pail tucked under the tap. Suggest local use with an unusual three-loop handle for a wide three-pronged grasp, round-ended modular wall panels and flush arched locker doors with recessed three-lobed latches. Leave a completely clear horizontal cart route across the lower third. One fading crescent of water curving away from the yellow bristles catches a reflection of an overhead work light. Gentle unremarkable fluorescent light, subtle film grain, quiet, useful and lived in. No people, animals, mascots or plush. Omit any G or old contractor name, illustration style, poster, giant badge, spotlight, tears, rubble or advertising.
+
+Original master · 1536 × 1024 px · native, no upscaling

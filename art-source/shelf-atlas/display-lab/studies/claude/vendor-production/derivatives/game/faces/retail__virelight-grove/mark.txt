@@ -1,0 +1,20 @@
+VIRELIGHT BROOCH
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for VIRELIGHT BROOCH (retail/virelight-grove), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · retail/virelight-grove
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/virelight/virelight-sign.png
+
+Prompt
+Make a finely resolved jewelry photograph in portrait 4:5. One palm-width, working Virelight pin, presented on an inclined piece of midnight petrol velvet inside a shallow brass-lipped tray. Camera close to the counter so the physical brooch is large in the foreground, with the maker's larger rectangular sign actually mounted just above it, receding in space. A boutique in an off-world toy store. Echo the supplied black panel, intricate gold circuitry and arresting blue-green light at two scales. Capture the quiet, concentrated glow of the moment a mechanical detent clicks.
+
+Brooch face is black vitreous enamel over a low domed disc. Gold radial conducting traces inlaid flush like cloisonné, branching in precise short angular kinks and ending in tiny round contacts at three different radii. A brilliant luminous cyan cabochon occupies the very center. Only the inner two rings of contacts are lit teal. Outer tips stay dull gold. Make the outer rim a deep rotating grip in brushed gold with crisp vertical flutes. A tiny polished triangular pointer has reached the second of three plain index dots on the unmoving lower lip. Show a fine dark separating seam and the curling end of a clasp under one edge so the jewelry reads as wearable, no watch features. Plush pile crushed where the brooch rests.
+
+Use the supplied luminous design intact on the oversized dark hanging sign, cyan center, radial gold traces in a circle above warmly lit widely spaced satin gold letters spelling only “VIRELIGHT”. Thin gold line above the name. Keep this sign a shade dimmer than the brooch. Light the foreground with raking warm light from the left and an exquisite cyan reflection in the velvet. Seamlessly photographed real materials, little visible hardware, quiet near-black edges, clean and tactile. No people, devices, lettering on brooch, additional copy, magical effects or clutter.
+
+Original master · 1122 × 1402 px · native, no upscaling

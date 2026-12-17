@@ -1,0 +1,36 @@
+{
+  "job_id": "retail/thrum-nectar",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/seal.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f10cc11e9643d22a7cd1577673410a8ee0af9c8baa30b3a60b5d3fa20cc0f3b3",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1024,
+    1024
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "nectar",
+    "note": "Three-loop nectar organ, illustrated jars and a framed label. Lid seal to follow.",
+    "title": "Thrum · nectar"
+  },
+  "status": "ready",
+  "method": "composited: ivory disc with light grain, gold outer ring and burgundy keyline, pollinator.png centred, THRUM set in Caladea Regular (SIL OFL 1.1), tracked",
+  "params": {
+    "diameter_px": 1000,
+    "canvas": [
+      1024,
+      1024
+    ],
+    "pollinator_box": [
+      620,
+      600
+    ],
+    "font": "/usr/share/fonts/truetype/crosextra/Caladea-Regular.ttf"
+  },
+  "face": "circular lid seal"
+}

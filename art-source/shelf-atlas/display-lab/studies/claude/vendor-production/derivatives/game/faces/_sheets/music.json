@@ -1,0 +1,954 @@
+{
+  "name": "music",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:15Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "music.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 382038,
+      "sha256": "8fe0fd3e64a1bdc87645cd4b3ffcdd04e3f1ab6a12d3dcc72944075793c01816",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "music.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1852518,
+      "sha256": "20e99d88ebd335c6e8460071d23b6b10c8d661085049732a949cd28893d24b5a",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.333333,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+        "commit": null,
+        "sha256": "ab3ebd66f354128e4044529a1e9179f00243bc1f7322c886a740ad565d1497ae",
+        "bytes": 1394172,
+        "width": 1152,
+        "height": 864,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/arrowhead-ranch-trail-shelter",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__arrowhead-ranch-trail-shelter",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.606757,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+        "commit": null,
+        "sha256": "58d17d0ee3292e2ec883d730f4d6635486783f2de1cee3296aac562dd5bd9e95",
+        "bytes": 593500,
+        "width": 449,
+        "height": 740,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/bunker-boy-trail-beacon",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__bunker-boy-trail-beacon",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.75,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+        "commit": null,
+        "sha256": "923b6546569ab851006db0815f07adb3153971b1e3a54573b10346434823bde7",
+        "bytes": 1096293,
+        "width": 864,
+        "height": 1152,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/campoodle-nesting-flask",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__campoodle-nesting-flask",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/face.png",
+        "commit": null,
+        "sha256": "a8ac33357cdfd6f0d7172079dcd79a8d6403195542f6cb0d90008c95f48c7711",
+        "bytes": 3485789,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/coat-field-folding-room",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__coat-field-folding-room",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.966865,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+        "commit": null,
+        "sha256": "0d0a8e91661b118c5ce85c9baddd029f508cd1d7616ef14bb6532ac67dd5eff4",
+        "bytes": 2479570,
+        "width": 1138,
+        "height": 1177,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/fix-flow-effects-dial",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__fix-flow-effects-dial",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+        "commit": null,
+        "sha256": "3b4f56d3116197b7b50735bdf8eeabe482f9c7897004bff1965cc97375d0ce00",
+        "bytes": 2559815,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/lord-of-the-dings-chime-game",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__lord-of-the-dings-chime-game",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.333333,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+        "commit": null,
+        "sha256": "0da44d1795f42ad7cb474ddc513706adbc5034fd3b770c009f25f1c507b01408",
+        "bytes": 1324858,
+        "width": 1152,
+        "height": 864,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/patchbay-mini-synth",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__patchbay-mini-synth",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.png",
+        "commit": null,
+        "sha256": "73203d9a7dacb32ca316bdafde25d6fbb724b567b205f9567c03d797da55f9e8",
+        "bytes": 2348897,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/precision-finish-craft-paints",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__precision-finish-craft-paints",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2b8d9a2de1f65d55a6da99522f4cb0c2444c86f7c6e7564b6942bbb9b82164a4"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.800285,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png",
+        "commit": null,
+        "sha256": "2c75bac79cae9a6aa9a2cd64996640b219b4e171b16c1e27dec5c0e5f77afc8f",
+        "bytes": 3511136,
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/ravine-club-trail-pack",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__ravine-club-trail-pack",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.364211,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-2.png",
+        "commit": null,
+        "sha256": "28b05fb59b0e90f66237f5e97d8f3116cb9fe6536a985b37424b41295bf87326",
+        "bytes": 394969,
+        "width": 648,
+        "height": 475,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/buck-wild-camp-kitchen",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__buck-wild-camp-kitchen",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.651163,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-3.png",
+        "commit": null,
+        "sha256": "c1c16a436751dae969f423300abfb5eb4b4697a5b01e668b52afc83f9acfcd42",
+        "bytes": 397951,
+        "width": 392,
+        "height": 602,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/buck-wild-camp-kitchen",
+      "face": "face-3",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__buck-wild-camp-kitchen",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.994863,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-4.png",
+        "commit": null,
+        "sha256": "3d2653c81d9f9fe0e01765855bd1965b4bb7def9f050e75840a67a0c1169aa0e",
+        "bytes": 600623,
+        "width": 581,
+        "height": 584,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/buck-wild-camp-kitchen",
+      "face": "face-4",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__buck-wild-camp-kitchen",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.19434,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face-5.png",
+        "commit": null,
+        "sha256": "f9e0988987e630595f5f700818d1f0210cb1de75b52d8a618e60e6bc3112fdc4",
+        "bytes": 534839,
+        "width": 633,
+        "height": 530,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/buck-wild-camp-kitchen",
+      "face": "face-5",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__buck-wild-camp-kitchen",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.02449,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png",
+        "commit": null,
+        "sha256": "7d891963dab2c77c784a5f25e77e5021ac40d4bda21763711f6eef7913a4149a",
+        "bytes": 1965996,
+        "width": 1255,
+        "height": 1225,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/buck-wild-camp-kitchen",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__buck-wild-camp-kitchen",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.653846,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.png",
+        "commit": null,
+        "sha256": "70acb8a869b4f292cbd7932b259babe13bc9260d4f1f1ad3bfd98e33dd8f346f",
+        "bytes": 29071,
+        "width": 102,
+        "height": 156,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/echo-pulse-makers",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__echo-pulse-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face.png",
+        "commit": null,
+        "sha256": "5fd103d28c60ae21664c067721545c0dbf04f97b126156b20e1327fc939a3d06",
+        "bytes": 759413,
+        "width": 644,
+        "height": 644,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/echo-pulse-makers",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__echo-pulse-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png",
+        "commit": null,
+        "sha256": "a70e2ae869593901a9ea7b8428b42eed679f1befd2a59a08df258400c4129e8a",
+        "bytes": 1999012,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/taffy-circuit-pixel-pod",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__taffy-circuit-pixel-pod",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "d8611d3aedb137026db0ccc4ab0d9b6eb31a85ba4703dd80f8e07d4cddea1bea"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.541237,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/face.png",
+        "commit": null,
+        "sha256": "ef87ac1baf408353fd7649e66ea598feab3dcff73b407361522a87ea26297ee3",
+        "bytes": 105733,
+        "width": 210,
+        "height": 388,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/think-drip-makers",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__think-drip-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.302419,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face-2.png",
+        "commit": null,
+        "sha256": "1bf5dec72e85fe8edea05d7b24fcf65b5f87f25f9517d1ff70cd326761c569b2",
+        "bytes": 181084,
+        "width": 323,
+        "height": 248,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/tideform-makers",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__tideform-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.79078,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tideform-makers/face.png",
+        "commit": null,
+        "sha256": "556172d415bc3bd0ed5f238fba3d1e990d3ed36962f0ff542c27ba6cd2b4dabf",
+        "bytes": 111653,
+        "width": 223,
+        "height": 282,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/tideform-makers",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__tideform-makers",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildflower-frequency-sound-vase/face.png",
+        "commit": null,
+        "sha256": "a68d3c69a0c2e3fd4254953e8f55aa2642ff674a82d80797a58694abf567ab34",
+        "bytes": 2616553,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/wildflower-frequency-sound-vase",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__wildflower-frequency-sound-vase",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildflower-frequency-sound-vase.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "a1ce604f5c191c46efa0c18e2cfe0174c375ffbfac86407eda51ea831ac2d30f"
+    },
+    {
+      "index": 21,
+      "col": 5,
+      "row": 2,
+      "crop_px": [
+        964,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/face.png",
+        "commit": null,
+        "sha256": "5307530bbb3414fdeb5a23f043b557ef836d341b2d33f30db8e88d963f125314",
+        "bytes": 3979546,
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/zipzap-camp-goods-foldout",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__zipzap-camp-goods-foldout",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448"
+    },
+    {
+      "index": 22,
+      "col": 6,
+      "row": 2,
+      "crop_px": [
+        1156,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.524781,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/face.png",
+        "commit": null,
+        "sha256": "d02e35e40734befabf0c95f3ec5f3fc5941dd173f3f1c119d95b4e93c171e417",
+        "bytes": 2505226,
+        "width": 720,
+        "height": 1372,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/field-office-press-pocket-guide",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__field-office-press-pocket-guide",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a"
+    },
+    {
+      "index": 23,
+      "col": 7,
+      "row": 2,
+      "crop_px": [
+        1348,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.333333,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.png",
+        "commit": null,
+        "sha256": "7750409af2284e28152446293e1c06846a34a0d1a0df16cc2379a40c15916d82",
+        "bytes": 790732,
+        "width": 1152,
+        "height": 864,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/jireh-rift-echo-drums",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__jireh-rift-echo-drums",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e"
+    },
+    {
+      "index": 24,
+      "col": 0,
+      "row": 3,
+      "crop_px": [
+        4,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.658472,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/face.png",
+        "commit": null,
+        "sha256": "bbc830ab2b376e25f89d82e9e7d91c0d6bc7f58c629d2d0cc48916927f316f5d",
+        "bytes": 3232003,
+        "width": 991,
+        "height": 1505,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/nightcrawler-field-lamp",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__nightcrawler-field-lamp",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9"
+    },
+    {
+      "index": 25,
+      "col": 1,
+      "row": 3,
+      "crop_px": [
+        196,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.405813,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face-2.png",
+        "commit": null,
+        "sha256": "efc652f4e2b8118bb91c8fa1d29b8a4e82ab9dccbc2ec734d9d829f7122c7752",
+        "bytes": 2467279,
+        "width": 1306,
+        "height": 929,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/doodlevolt-stroke-kit",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__doodlevolt-stroke-kit",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60"
+    },
+    {
+      "index": 26,
+      "col": 2,
+      "row": 3,
+      "crop_px": [
+        388,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 3.1425,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face.png",
+        "commit": null,
+        "sha256": "6c4f536169a949da3d821b51ec5f3a01d5dda658b8372281cf56d1fc525545fe",
+        "bytes": 1116710,
+        "width": 1257,
+        "height": 400,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/doodlevolt-stroke-kit",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__doodlevolt-stroke-kit",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60"
+    },
+    {
+      "index": 27,
+      "col": 3,
+      "row": 3,
+      "crop_px": [
+        580,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.138655,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+        "commit": null,
+        "sha256": "966aa7bebf30498533d44241e0dbacfed43c88113b2f5dcb35933d8ecc7b8404",
+        "bytes": 1899962,
+        "width": 1084,
+        "height": 952,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/kiln-and-line-light-tiles",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__kiln-and-line-light-tiles",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6"
+    },
+    {
+      "index": 28,
+      "col": 4,
+      "row": 3,
+      "crop_px": [
+        772,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.99216,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png",
+        "commit": null,
+        "sha256": "0b7f147342bec9658050297f5349c2475cfaa9a17506b49512c6494085457cf7",
+        "bytes": 2155875,
+        "width": 1139,
+        "height": 1148,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/paintpuddle-studio-roller-pods",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__paintpuddle-studio-roller-pods",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3"
+    },
+    {
+      "index": 29,
+      "col": 5,
+      "row": 3,
+      "crop_px": [
+        964,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.623596,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face-2.png",
+        "commit": null,
+        "sha256": "03637e10d30b5c4bb9f3a52564bd21b9d56bd48d4a18566cea4bbfb608005b64",
+        "bytes": 1720715,
+        "width": 1156,
+        "height": 712,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/scribblepop-star-stamps",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__scribblepop-star-stamps",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1"
+    },
+    {
+      "index": 30,
+      "col": 6,
+      "row": 3,
+      "crop_px": [
+        1156,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.821023,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.png",
+        "commit": null,
+        "sha256": "fdd5fdf69ae786ffa5da0554bfff9a2685f30501f1a5cdd843b289ba1f656641",
+        "bytes": 868653,
+        "width": 578,
+        "height": 704,
+        "mode": "RGBA"
+      },
+      "job_id": "toys/scribblepop-star-stamps",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/toys__scribblepop-star-stamps",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1"
+    }
+  ],
+  "family": "music",
+  "wired": false
+}

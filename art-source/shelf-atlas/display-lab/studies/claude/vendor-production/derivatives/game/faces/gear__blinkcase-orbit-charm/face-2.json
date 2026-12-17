@@ -1,0 +1,122 @@
+{
+  "name": "face-2",
+  "title": "blinkcase",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face-2.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "701ae6f3c84bf3c34392ad18067620e4be04a2e1486829b1a4d93770ffccdeb3",
+    "bytes": 246680,
+    "width": 800,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:34Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 69564,
+      "sha256": "88aba6778df3ef7f51042dc095d6eff1845e92d30dafff714b822c771c8722ba",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        125,
+        1024,
+        261
+      ],
+      "uv": [
+        0.0,
+        0.246094,
+        1.0,
+        0.755859
+      ],
+      "aspect_h_over_w": 0.254883
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 307336,
+      "sha256": "e40a1a6b5282b178672113087614d9e08208aa1bd1f5f87c78343c0f68be477c",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        125,
+        1024,
+        261
+      ],
+      "uv": [
+        0.0,
+        0.246094,
+        1.0,
+        0.755859
+      ],
+      "aspect_h_over_w": 0.254883
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 26702,
+      "sha256": "e5305a7c13fa3c6d55853e0b5542debda0931920d5ddaf3f668c77c6c60703bc",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        62,
+        512,
+        131
+      ],
+      "uv": [
+        0.0,
+        0.246094,
+        1.0,
+        0.757812
+      ],
+      "aspect_h_over_w": 0.255859
+    }
+  ],
+  "job_id": "gear/blinkcase-orbit-charm",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "charms",
+    "note": null
+  }
+}

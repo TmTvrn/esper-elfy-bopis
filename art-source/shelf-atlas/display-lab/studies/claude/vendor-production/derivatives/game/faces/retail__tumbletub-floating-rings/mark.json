@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "TumbleTub FLOATING WAVE RINGS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "59c5dd92af4e7d16472b8e7ab530f77a85818a9440c505df2f668dffbc386e0b",
+    "bytes": 324144,
+    "width": 1159,
+    "height": 247,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T20:00:45Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 75374,
+      "sha256": "bca5f31b9ff18df7f5b4251a88a5be9262c7de733c15cf4bb737cc2f3aedae54",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        19,
+        1024,
+        218
+      ],
+      "uv": [
+        0.0,
+        0.074219,
+        1.0,
+        0.925781
+      ],
+      "aspect_h_over_w": 0.212891
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 319978,
+      "sha256": "2e8a4318b697085e27023b085d9b6d238db6ebb68037e64b5dd75480417c3358",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        19,
+        1024,
+        218
+      ],
+      "uv": [
+        0.0,
+        0.074219,
+        1.0,
+        0.925781
+      ],
+      "aspect_h_over_w": 0.212891
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 33198,
+      "sha256": "496b6a8e2bf955bced338c5599bf807395c9a40e6ad76fb0084fdf4dbd7e72a9",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        9,
+        512,
+        109
+      ],
+      "uv": [
+        0.0,
+        0.078125,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.212891
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1159,
+    247
+  ],
+  "job_id": "retail/tumbletub-floating-rings",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

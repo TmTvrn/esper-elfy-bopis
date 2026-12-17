@@ -1,0 +1,37 @@
+{
+  "job_id": "retail/think-drip-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/type.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 600,
+      "italic": false,
+      "file": "Inter-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "THINK DRIP"
+  ],
+  "output_size": [
+    210,
+    388
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Think Drip · ink maze"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

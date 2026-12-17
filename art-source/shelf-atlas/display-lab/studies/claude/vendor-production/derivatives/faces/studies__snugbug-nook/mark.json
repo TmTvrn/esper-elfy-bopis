@@ -13,12 +13,12 @@
   "board": "soft",
   "note": null
  },
- "status": "partial",
+ "status": "ready",
  "worker": "W9",
  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/mark.png",
  "output_size": [
-  528,
-  226
+  529,
+  236
  ],
  "kind": "mark",
  "mark": "sleepy folded cushion",
@@ -49,9 +49,132 @@
   532,
   235
  ],
- "method": "HSV saturation mask, holes filled, largest components",
+ "method": "cv2.grabCut seeded from a hand-traced polygon (GC_INIT_WITH_MASK: outside dilated polygon = bg, inside eroded polygon = sure fg, 5 px band probable), 1 px choke, 0.7 px feather",
  "cutout_report": null,
  "cutout_params": null,
  "tool": "scratchpad w9/facekit.py",
- "notes": " Needs a hand mask before seal use."
+ "notes": " Needs a hand mask before seal use.",
+ "seed_poly": [
+  [
+   167,
+   586
+  ],
+  [
+   180,
+   545
+  ],
+  [
+   200,
+   505
+  ],
+  [
+   230,
+   465
+  ],
+  [
+   265,
+   440
+  ],
+  [
+   300,
+   420
+  ],
+  [
+   340,
+   410
+  ],
+  [
+   385,
+   410
+  ],
+  [
+   430,
+   415
+  ],
+  [
+   470,
+   425
+  ],
+  [
+   500,
+   445
+  ],
+  [
+   525,
+   475
+  ],
+  [
+   545,
+   497
+  ],
+  [
+   575,
+   500
+  ],
+  [
+   625,
+   515
+  ],
+  [
+   660,
+   535
+  ],
+  [
+   677,
+   560
+  ],
+  [
+   670,
+   585
+  ],
+  [
+   640,
+   605
+  ],
+  [
+   590,
+   620
+  ],
+  [
+   540,
+   625
+  ],
+  [
+   490,
+   617
+  ],
+  [
+   440,
+   600
+  ],
+  [
+   400,
+   586
+  ]
+ ],
+ "seed_band_px": 5,
+ "seed_holes": null,
+ "force_fg": null,
+ "force_bg": null,
+ "crop_box_xywh": [
+  159,
+  402,
+  529,
+  236
+ ],
+ "cleanup": {
+  "worker": "W14",
+  "tool": "scratchpad w14/fix.py",
+  "note": "Cushion retraced in full (previous colour key clipped the top hump and kept a quilt fleck).",
+  "previous": {
+   "method": "HSV saturation mask, holes filled, largest components",
+   "status": "partial",
+   "source_rect_xywh": [
+    160,
+    405,
+    532,
+    235
+   ]
+  }
+ }
 }

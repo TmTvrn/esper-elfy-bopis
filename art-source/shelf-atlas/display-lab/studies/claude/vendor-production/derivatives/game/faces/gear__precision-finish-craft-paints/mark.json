@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "PRECISION FINISH MODEL PAINTS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/mark.png",
+    "commit": null,
+    "sha256": "c92378bd279a1a0131c64c0909074e9f2165a7db9fa660b4e387e6586d6efbbf",
+    "bytes": 556313,
+    "width": 1307,
+    "height": 300,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:49Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 91810,
+      "sha256": "952780216bf9feafc78b8ce024f1a86013b4b71684d44c1e4b45de033dea2d02",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        10,
+        1024,
+        235
+      ],
+      "uv": [
+        0.0,
+        0.042969,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.229492
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 340684,
+      "sha256": "dc9de60f2d4cf0e706d4c13dff8ff642bcb31b79214de569aefbecb19e7a041b",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        10,
+        1024,
+        235
+      ],
+      "uv": [
+        0.0,
+        0.042969,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.229492
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 38258,
+      "sha256": "769c04482cd768c8c38e726deed251a8ded463f2de1d0833b25ce8ab8018ab5a",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        5,
+        512,
+        118
+      ],
+      "uv": [
+        0.0,
+        0.039062,
+        1.0,
+        0.960938
+      ],
+      "aspect_h_over_w": 0.230469
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    1307,
+    300
+  ],
+  "job_id": "gear/precision-finish-craft-paints",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "2b8d9a2de1f65d55a6da99522f4cb0c2444c86f7c6e7564b6942bbb9b82164a4",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Model paint set"
+  }
+}

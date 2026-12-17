@@ -1,0 +1,37 @@
+{
+  "job_id": "retail/calyx-orbit-pin",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__calyx-orbit-pin/pin.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "94e6f09ba68531612aee1afaab8b59db00f859585ee5e129d1ec50d66b49d201",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output_size": [
+    787,
+    611
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "orbit",
+    "note": "Three-petal pin and impression case on a wide label. The large display sample has extra petals.",
+    "title": "Night bloom · cloak pin"
+  },
+  "status": "ready",
+  "method": "tools/cutout.py grabcut on source crop [100,100,900,750] with --rect 15,30,775,630 --pad 8; largest component kept",
+  "cutout_report": {
+    "mode": "grabcut",
+    "alpha_coverage_pct": 26.43,
+    "fringe_score": 150.06,
+    "halo_ratio": 0.128,
+    "confidence": 0.628,
+    "bbox": [
+      20,
+      46,
+      771,
+      595
+    ]
+  },
+  "face": "single three-petal cloak pin (moonstone, rose-gold filaments); the thin clasp bar behind the left petal is dark-on-dark and is not included"
+}

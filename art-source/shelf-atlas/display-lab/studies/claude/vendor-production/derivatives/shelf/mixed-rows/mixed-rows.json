@@ -1,0 +1,4838 @@
+{
+ "params": {
+  "px_per_mm_elevation": 0.6,
+  "eye_mm": 950.0,
+  "distance_mm": 2000.0,
+  "vfov_deg": 75.0,
+  "viewport_h_px": 1280,
+  "px_per_mm_2m": 0.417,
+  "deck_mm": 1000.0,
+  "lip_mm": 38.0,
+  "gap_mm": 30.0
+ },
+ "sources": {
+  "faces": "derivatives/faces/*/face.png (status ready in _status/*.tsv)",
+  "sizes": "derivatives/faces/face-specs.tsv package_mm_WxHxD, else derivatives/shelf/plan.tsv",
+  "queue_boards": "coordination/vendor/queue/queue.json @ 3fc7db0"
+ },
+ "face_sha256": {
+  "toys/crush-protocol-heart-lock": "e27f619ade38321ffabf2970b9a93d872c31c685be0ad6138019e04df759bb87",
+  "toys/ghoul-patrol-searchlight": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93",
+  "toys/hazard-berry-charm-set": "2c206417c3eb3a2bbe3b1045b33f1dd6af861d28baa13c1afd1ee643d6e2f77b",
+  "toys/rotten-cherry-arcade-mystery-pack": "a55ffecee16dccd818db89ac9a254c0b006af50c2c1b620e0905afcfd246dc8d",
+  "toys/parasite-picnic-pack-comparison": "5398c9212aacdc07045611e36a316f0c6b0b59f5faa54043f6f35fb89beea752",
+  "gear/blue-basin-tide-puzzle": "a4ae3fd4cdefbd167bf0a44ed5740aa57f9c7d2c6fb13a97a20460416c84c239",
+  "retail/taffy-circuit-pixel-pod": "a70e2ae869593901a9ea7b8428b42eed679f1befd2a59a08df258400c4129e8a",
+  "toys/swamp-club-local-life": "7327d56b85030846adcf18252d820a57e5c831aefb9d8374679ccb13efa9c95c",
+  "retail/sector-13-puzzle-vault": "cd4877d4426f2dd6f65109e752a712d63c422169a6b517c61853e9e7fed51a0e",
+  "studies/jireh-updraft": "ed4aea3fda041271223911cfb23642891d66db7bb82e6acafe6cc30dfb71d417",
+  "studies/junk-ops-cloud-stack": "69ef7a762bd5114f86f3f120181423183252ca3bb8a30ea5c8acb28178beb7d0",
+  "studies/junk-ops-rock-drop": "2a869ac36be1b42f233b47ef9d55c0653aaea0ecc4a4ab8e30445487ba6a90e3",
+  "studies/fort-collins-turn-gate": "fb891a654525f0ce2d596f8d79b5113b8c06e2173f3d05a44c737d75de377f44",
+  "toys/renewal-portal": "b8c06a31ebd961599fbf3bffde77e13ac9a02139d15bba7ca460c43de3f1d311",
+  "toys/cryptid-department-evidence": "01d2acef6094ea2ecb1f46673525e399755a21dcfe42623329e993d4678a3baa",
+  "studies/matts-latch-hideout": "07f1b2f8ca9b5806c50adaa6b2b2cf33042838227a1aee07110bad258dd1563a",
+  "toys/wingman-pilot-duo": "89c3569ed103a55cc6bac79603257579f0c730779d56cb75fbee27f8dedb2433",
+  "toys/black-lagoon-ooze-tin": "a7141f270d018cdd5a69f9f3286bb5714fae77013b370e1581fff460a60f516c",
+  "toys/gunkworks-mixing-kit": "dd13f251250d16cfa1b370b74ee89ccbe5ca1daa08036dcedd4f6a061f274d52",
+  "toys/slime-division-tubs": "ff1113105295839d3312606657b33d8c222158771a486e6262068a8042970cbd",
+  "toys/sludge-bunny-local-creature": "dca203d30d07adf72e4ab69b03f017d8a9458a7bbbf7e3d3ffb1ceca043e5e00",
+  "toys/mondomold-spiral-mold": "abd0427462a18a4178669209e7cedd99d953337a34ec77c442bfc2b336e0f4b9",
+  "gear/asphalt-jelly-splat-course": "2f529a4ed0bb9491020ee6c9c46b8450b3a5e57ad7e9c2d8833f6be9fd64c5c9",
+  "toys/dirt-angel-trail-racer": "ebb2f478c4d2e66e11f750c7be4dc116ea8d60a0d20cb3f0c96ec58298765250",
+  "toys/fuzion-phase-core": "1e71afd7443f77374eb04c7003bd7e0dd2652df3ce7d2026ccd0d8e29e301c48",
+  "gear/radbug-remote-runner": "50ef948d6f7557d66b5a6a0d2b9535c7f076f64fa1d8ff303bfb5dab99e322a8",
+  "retail/turbo-slug-pocket-racer": "cf85efaf2b6c85dca6ec966b266fc1f9f909c7290ef3e6be8f8a52fe9c5308a5",
+  "gear/chargepoint-mini-packs": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
+  "gear/gloss-garage-shell-kit": "39e60af4461800bee06c67e154b04b0174c7bb03aefb34b197587b2cbdc89849",
+  "toys/lk-automotive-link-kit": "bbb517a4f372c69bc3c0173cc8335362cb765cd7d8a3e29c75e94c7aa198bf90",
+  "toys/earth-love-rootlight": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
+  "toys/juanitos-furrow": "ce94275d05297a2aebce8241f185bb3bcebff54dedfca04dcb0601be963f986c",
+  "toys/noahs-ark-terrace": "da63da979cadf7c5902adbd4a26f17b4320f46080b3e40c2a2a1f9dfe4f73e1a",
+  "toys/relax-ripple": "449b4197d86ace2f809f5e73a2bb00f727f6a53fa7131dd469ad44b8a7acd2cc",
+  "toys/spartan-pod-guard": "1a01c29587f810f9b933fc93243a3f2e8918f3e9042101f7b8588aa6ff467079",
+  "retail/tulip-turbo-seed-race": "590a0fe7d1e9fcf67ee49a737580faee105a569a84fc4745547f831ff59c3dd1",
+  "gear/vibrance-balance-tree": "f48471ffa19176afb1ee5ed63042a2148006195374343f130c91a3eb1f0d5a3b",
+  "gear/plant-room-trail-display": "79dbbd21647465a7953ce7b408981be5e79a533cc32b3499d8c178e18f224326",
+  "gear/abes-habitat-tiles": "51d88105febe915bf762a3c984fbc03543967994e5c254e0c22817ccc6631085",
+  "gear/elk-and-bear-garden-kit": "23741a5caab541f88e438ef7801c9889576fef3fbefbaff0e8b7b3423ec5fd15",
+  "gear/hanson-field-cart": "03b09090850c941a7fd13595c55975edc41f1c357684fbad822007f65d201ab9",
+  "gear/mudberry-garden-club-clay-letters": "2aa90edb6e211c99b54222070b31d2d5cbd4d487b6559ffe8b8fc9dd6d29a28c",
+  "gear/neat-and-green-flock-roller": "7a63d511622d8c72c77478d93631625448175f27a49b7aa5f62e37c0c379bd2d",
+  "gear/yard-solutions-turning-tree": "1b15d0e1040b9bb98a2f56751cd88b05d4180cbdd11aa538a5a413791fbbb006",
+  "gear/garden-eden": "375ed291f923c7ee5e4348ab58ead732fe983e699fae3c1212e706064315e9eb",
+  "gear/chrome-fang-atomizer": "0b95f493b109123b541df6e8161e83f8a9a0dfb5f3ddbb52edc92c6746ffeb97",
+  "retail/bad-apple-fragrance": "7442e8a95687c0f696f9dd7efe7c384cc6c044017899d940b9400b9cabce6b83",
+  "retail/common-scent-gift-set": "e9ecce8abae8f300d266041a58c10322ce86a1b75f1b7c874d70f7a632a7ba62",
+  "retail/sewer-mermaid-valve-mist": "379c90337d1089d77236f2a5afc67a1bed864d5b9fc5558740d6d2a3aa33659a",
+  "retail/velvet-chainsaw-scent-trio": "4ec4edab8cede2ee1bf15ef592efcfbd6490ad1aa2b2016bc5cce64adc3d8e8f",
+  "retail/daytide-scent-pair": "233b8e0e9fea1a35275a1b59083909de9e37f4a4a5cf0e13cb64ec37e158cd4e",
+  "gear/blinkcase-orbit-charm": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5",
+  "studies/static-bloom-ear-cuffs": "10754bba9c62736b0108f8d94ddc29fd0a6b738afa75e5c01e8fba6d0fbabf17",
+  "retail/velvet-comet-orbit-pouch": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd",
+  "gear/charmstorm-letter-studio": "827ce97fcb5b0e7be57173bb200d37a21dbd0a7f36e25c5d4946a7b3e56d5681",
+  "gear/clink-club-chime-bracelet": "77204e8c74e54460cccdfb48549d00e11674d374117494bdc09e37eaa5a05711",
+  "toys/loopie-charm-stand": "e7487acc4a5207262f9c7d3d664084878fcebc20225f0f75381ede7fc81dbe99",
+  "retail/ceremonia-orbit-loom": "e974618d7cd9741039ea8b2ab62520b400027810c336829d20198506b9d59669",
+  "retail/virelight-grove": "cb961de8936e69ea1d42d03f3d4bf6d9109d96e390b1672a77bbe0cb6ee26642",
+  "toys/c-and-b-bolt-crew-claws": "5342790ebb509d11fbe941b1b98dc3be68ffa94467c97708c6cb66032e25e43b",
+  "toys/noco-salvage-truck": "8a74c6361aaee79f07a8793a9ba7cb45c3c0a6c8d4d852a2de5964bfb86f5386",
+  "toys/lift-load-stack-shift": "f432856d0f47ee0ad27e0457819f433cfc7d1a7d9e00a5a13649131f542365a7",
+  "toys/men-over-boys-cargo-sling": "c347ceea13f7430e7ffcba9b7e99a42c82d7720a6b1b4bfea4a32f998f123740",
+  "toys/recycling-ron-scrap-snap": "94a1b0061f4e07e695c5214327c050c271402c61264d3bbefd0b543c89b2fdec",
+  "toys/romeos-cut-grade": "751b015e6e1d7615f9b032dad666ff789ac70e756effec62194045c984175bc6",
+  "gear/break-form-block-wall": "3c34dd8c42cd39a934169a71ceae8a59609b94ba2bd7b4e31bcec1b5659cc402",
+  "toys/bedrock-structural-bridge": "9ec8cfdcaf16b653fb488007c302afa9b4fafe665333a2652f17bdb600dff874",
+  "toys/clickle-lab-grabber": "0deb5e47d8a428d1d3f09e0c71a86be14b3150047775988ba83d82a874ee5320",
+  "toys/mobile-mechanic-bench": "e5a70fb64e7d01ff8b1851dddfcb157482ca792d9846ed73099d012af069f864",
+  "gear/fix-flow-effects-dial": "0d0a8e91661b118c5ce85c9baddd029f508cd1d7616ef14bb6532ac67dd5eff4",
+  "gear/lord-of-the-dings-chime-game": "3b4f56d3116197b7b50735bdf8eeabe482f9c7897004bff1965cc97375d0ce00",
+  "gear/patchbay-mini-synth": "0da44d1795f42ad7cb474ddc513706adbc5034fd3b770c009f25f1c507b01408",
+  "retail/wildflower-frequency-sound-vase": "a68d3c69a0c2e3fd4254953e8f55aa2642ff674a82d80797a58694abf567ab34",
+  "studies/jireh-rift-echo-drums": "7750409af2284e28152446293e1c06846a34a0d1a0df16cc2379a40c15916d82",
+  "retail/echo-pulse-makers": "5fd103d28c60ae21664c067721545c0dbf04f97b126156b20e1327fc939a3d06",
+  "retail/think-drip-makers": "ef87ac1baf408353fd7649e66ea598feab3dcff73b407361522a87ea26297ee3",
+  "retail/tideform-makers": "556172d415bc3bd0ed5f238fba3d1e990d3ed36962f0ff542c27ba6cd2b4dabf",
+  "gear/blueberry-current-sail-racer": "d88325e6eff774d0dc3fa5a2a87992a22574ec741da5c03426213edccdb61c78",
+  "gear/three-aces-splash-targets": "ebc56a0869d84e585e8d8bcb921293a76c20dcbdd49e078826429de991a8cb7a",
+  "gear/three-aces-water-blaster": "4fb873579998db0f9cd12a1432d97ee3213c21e44147060ea334085a2ac60910",
+  "retail/sunclub-splash-stencils": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+  "retail/tumbletub-floating-rings": "a0db37bd61d99f1d6c1a3b3c951ac417a7736eba0dad13cd12defc6da6ec2ee4",
+  "toys/baby-muscles-grip-rattle": "7252147014ba9e2bbf431e3994e0ffcd79351c6f1f62ea63378bd695a1df356e",
+  "toys/mutation-station-letter-kit": "659ced62771164711296f11a42131a13051ee05f35900f4c350ea509ada0f0e4",
+  "toys/nibbin-letter-board": "3c6d365706d87f451ae99f7a629912f61620d2f3b9e7d90eff34e0927e5829aa",
+  "toys/oddbean-learning-goods-slider-panel": "e6046c18924d1c49b4c5be4fc83b817b1d22b9123a58e6db66562bf2847b0126",
+  "toys/soft-apocalypse-blocks": "ecb646ba9893ebb75e885b7baf0d22bc091457c6ffcbe0854516b8e7273cc232",
+  "toys/fuzzy-theory-plush-and-clip": "2878fd9e9d141dfa8e9f7d6f425a6b87224b08f55c14f6a0bbba1d0f04cdcb47",
+  "toys/peppermoon-crescent-light": "80a47e880f375c6164dbd99baf82386f350480e2f4071bc44f64a853458216d4",
+  "toys/phantom-picnic-pouch": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62",
+  "toys/plushtosh-pillow-wrap": "991d477541177c0414893f3b341b4db46827984f8db09ec5498b4f8acc0a6345"
+ },
+ "shelves": {
+  "pocket-games-rack": {
+   "title": "Pocket games and small finds rack (checkout-adjacent)",
+   "fixture": "Pocket Arcade wall / Palace Charms island end, the small-toy rack shoppers pass on the way to pickup",
+   "faces": [
+    {
+     "job": "toys/crush-protocol-heart-lock",
+     "title": "Heart lock",
+     "caption": "Crush Protocol · Heart lock",
+     "board": "portal",
+     "drawn_mm": [
+      129,
+      200
+     ],
+     "box_mm": [
+      200,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 83,
+     "L": 27.5,
+     "lab": [
+      27.5,
+      32.8,
+      -19.2
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 19.0,
+     "lip_edge_ratio": 0.52,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/ghoul-patrol-searchlight",
+     "title": "Ghoul Patrol",
+     "caption": "Ghoul Patrol",
+     "board": "portal",
+     "drawn_mm": [
+      233,
+      300
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 30.3,
+     "lab": [
+      30.3,
+      10.7,
+      1.1
+     ],
+     "dominant_hue": "violet",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.96,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/hazard-berry-charm-set",
+     "title": "Hazard Pulse",
+     "caption": "Hazard Pulse",
+     "board": "cabinet",
+     "drawn_mm": [
+      250,
+      140
+     ],
+     "box_mm": [
+      250,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 58,
+     "L": 26.1,
+     "lab": [
+      26.1,
+      37.7,
+      -9.1
+     ],
+     "dominant_hue": "violet",
+     "lip_hidden_pct": 27.2,
+     "lip_edge_ratio": 0.81,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/rotten-cherry-arcade-mystery-pack",
+     "title": "Rotten Glitch Arcade",
+     "caption": "Rotten Glitch Arcade",
+     "board": "cabinet",
+     "drawn_mm": [
+      238,
+      330
+     ],
+     "box_mm": [
+      300,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 138,
+     "L": 14.8,
+     "lab": [
+      14.8,
+      11.1,
+      8.1
+     ],
+     "dominant_hue": "blue",
+     "lip_hidden_pct": 11.5,
+     "lip_edge_ratio": 0.65,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/parasite-picnic-pack-comparison",
+     "title": "Blind bag or blister",
+     "caption": "Parasite Picnic · Blind bag or blister",
+     "board": "cabinet",
+     "drawn_mm": [
+      128,
+      181
+     ],
+     "box_mm": [
+      130,
+      181
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "pouch",
+     "h_px_2m": 75,
+     "L": 25.0,
+     "lab": [
+      25.0,
+      22.0,
+      7.4
+     ],
+     "dominant_hue": "magenta",
+     "lip_hidden_pct": 21.0,
+     "lip_edge_ratio": 0.47,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/blue-basin-tide-puzzle",
+     "title": "Pocket tide puzzle",
+     "caption": "Blue Basin · Pocket tide puzzle",
+     "board": "water",
+     "drawn_mm": [
+      200,
+      134
+     ],
+     "box_mm": [
+      200,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 56,
+     "L": 41.8,
+     "lab": [
+      41.8,
+      -3.0,
+      -8.9
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 28.3,
+     "lip_edge_ratio": 1.14,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/taffy-circuit-pixel-pod",
+     "title": "Pixel rhythm pod",
+     "caption": "Taffy Circuit · Pixel rhythm pod",
+     "board": "music",
+     "drawn_mm": [
+      206,
+      206
+     ],
+     "box_mm": [
+      340,
+      206
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 86,
+     "L": 38.3,
+     "lab": [
+      38.3,
+      26.4,
+      2.3
+     ],
+     "dominant_hue": "purple",
+     "lip_hidden_pct": 18.4,
+     "lip_edge_ratio": 0.73,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/swamp-club-local-life",
+     "title": "Four small discoveries",
+     "caption": "Swamp Club · Four small discoveries",
+     "board": "plants",
+     "drawn_mm": [
+      120,
+      79
+     ],
+     "box_mm": [
+      120,
+      160
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "pouch",
+     "h_px_2m": 33,
+     "L": 36.4,
+     "lab": [
+      36.4,
+      -3.4,
+      25.5
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 47.8,
+     "lip_edge_ratio": 1.03,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/sector-13-puzzle-vault",
+     "title": "Vault 13",
+     "caption": "Sector 13 · Vault 13",
+     "board": "portal",
+     "drawn_mm": [
+      300,
+      252
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 105,
+     "L": 28.2,
+     "lab": [
+      28.2,
+      3.5,
+      7.3
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 15.1,
+     "lip_edge_ratio": 0.7,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Heart lock",
+    "Ghoul Patrol",
+    "Hazard Pulse",
+    "Rotten Glitch Arcade",
+    "Blind bag or blister",
+    "Pocket tide puzzle",
+    "Pixel rhythm pod",
+    "Four small discoveries",
+    "Vault 13"
+   ],
+   "recommended_order": [
+    "Vault 13",
+    "Pixel rhythm pod",
+    "Heart lock",
+    "Rotten Glitch Arcade",
+    "Hazard Pulse",
+    "Four small discoveries",
+    "Blind bag or blister",
+    "Pocket tide puzzle",
+    "Ghoul Patrol"
+   ],
+   "recommended_jobs": [
+    "retail/sector-13-puzzle-vault",
+    "retail/taffy-circuit-pixel-pod",
+    "toys/crush-protocol-heart-lock",
+    "toys/rotten-cherry-arcade-mystery-pack",
+    "toys/hazard-berry-charm-set",
+    "toys/swamp-club-local-life",
+    "toys/parasite-picnic-pack-comparison",
+    "gear/blue-basin-tide-puzzle",
+    "toys/ghoul-patrol-searchlight"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Heart lock",
+     "right": "Ghoul Patrol",
+     "dE": 30.1,
+     "dL": 2.7,
+     "hue_diff": 0.82,
+     "score": 0.73,
+     "conflict": [
+      "same gray value (dL 2.7)"
+     ]
+    },
+    {
+     "left": "Ghoul Patrol",
+     "right": "Hazard Pulse",
+     "dE": 29.2,
+     "dL": 4.1,
+     "hue_diff": 0.52,
+     "score": 0.71,
+     "conflict": [
+      "same gray value (dL 4.1)"
+     ]
+    },
+    {
+     "left": "Hazard Pulse",
+     "right": "Rotten Glitch Arcade",
+     "dE": 33.7,
+     "dL": 11.3,
+     "hue_diff": 0.47,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Rotten Glitch Arcade",
+     "right": "Blind bag or blister",
+     "dE": 14.9,
+     "dL": 10.2,
+     "hue_diff": 0.52,
+     "score": 0.73,
+     "conflict": []
+    },
+    {
+     "left": "Blind bag or blister",
+     "right": "Pocket tide puzzle",
+     "dE": 34.2,
+     "dL": 16.8,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Pocket tide puzzle",
+     "right": "Pixel rhythm pod",
+     "dE": 31.6,
+     "dL": 3.5,
+     "hue_diff": 0.95,
+     "score": 0.78,
+     "conflict": [
+      "same gray value (dL 3.5)"
+     ]
+    },
+    {
+     "left": "Pixel rhythm pod",
+     "right": "Four small discoveries",
+     "dE": 37.9,
+     "dL": 1.8,
+     "hue_diff": 0.73,
+     "score": 0.69,
+     "conflict": [
+      "same gray value (dL 1.8)"
+     ]
+    },
+    {
+     "left": "Four small discoveries",
+     "right": "Vault 13",
+     "dE": 21.1,
+     "dL": 8.2,
+     "hue_diff": 0.39,
+     "score": 0.78,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Vault 13",
+     "right": "Pixel rhythm pod",
+     "dE": 25.5,
+     "dL": 10.0,
+     "hue_diff": 0.64,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Pixel rhythm pod",
+     "right": "Heart lock",
+     "dE": 24.9,
+     "dL": 10.7,
+     "hue_diff": 0.7,
+     "score": 0.91,
+     "conflict": []
+    },
+    {
+     "left": "Heart lock",
+     "right": "Rotten Glitch Arcade",
+     "dE": 37.1,
+     "dL": 12.7,
+     "hue_diff": 0.44,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Rotten Glitch Arcade",
+     "right": "Hazard Pulse",
+     "dE": 33.7,
+     "dL": 11.3,
+     "hue_diff": 0.47,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Hazard Pulse",
+     "right": "Four small discoveries",
+     "dE": 54.8,
+     "dL": 10.3,
+     "hue_diff": 0.87,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Four small discoveries",
+     "right": "Blind bag or blister",
+     "dE": 33.2,
+     "dL": 11.4,
+     "hue_diff": 0.82,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Blind bag or blister",
+     "right": "Pocket tide puzzle",
+     "dE": 34.2,
+     "dL": 16.8,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Pocket tide puzzle",
+     "right": "Ghoul Patrol",
+     "dE": 20.4,
+     "dL": 11.5,
+     "hue_diff": 0.99,
+     "score": 0.99,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.69,
+    "sum": 6.3,
+    "conflicts": 4
+   },
+   "score_recommended": {
+    "min": 0.88,
+    "sum": 7.41,
+    "conflicts": 0
+   },
+   "width_mm": 2104,
+   "outputs": [
+    "pocket-games-rack-elevation.png",
+    "pocket-games-rack-2m.png"
+   ]
+  },
+  "game-night-shelf": {
+   "title": "Game night and portals shelf",
+   "fixture": "Bay 44 Game Night / Bay 45 Puzzle Palace shared run",
+   "faces": [
+    {
+     "job": "studies/jireh-updraft",
+     "title": "Updraft · Sky Seeds",
+     "caption": "Updraft · Sky Seeds",
+     "board": "portal",
+     "drawn_mm": [
+      252,
+      330
+     ],
+     "box_mm": [
+      258,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 138,
+     "L": 51.2,
+     "lab": [
+      51.2,
+      1.3,
+      12.3
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 11.5,
+     "lip_edge_ratio": 1.08,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "studies/junk-ops-cloud-stack",
+     "title": "Pop Ops · Cloud Stack",
+     "caption": "Pop Ops · Cloud Stack",
+     "board": "portal",
+     "drawn_mm": [
+      165,
+      330
+     ],
+     "box_mm": [
+      258,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 138,
+     "L": 39.4,
+     "lab": [
+      39.4,
+      21.7,
+      23.0
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 11.5,
+     "lip_edge_ratio": 1.14,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "studies/junk-ops-rock-drop",
+     "title": "Pop Ops · Rock Drop",
+     "caption": "Pop Ops · Rock Drop",
+     "board": "portal",
+     "drawn_mm": [
+      258,
+      166
+     ],
+     "box_mm": [
+      258,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 69,
+     "L": 31.0,
+     "lab": [
+      31.0,
+      7.8,
+      6.0
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 22.8,
+     "lip_edge_ratio": 1.71,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 23% hidden, edge density x1.71)"
+     ]
+    },
+    {
+     "job": "studies/fort-collins-turn-gate",
+     "title": "The crossing",
+     "caption": "The crossing",
+     "board": "portal",
+     "drawn_mm": [
+      300,
+      319
+     ],
+     "box_mm": [
+      300,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 133,
+     "L": 41.9,
+     "lab": [
+      41.9,
+      -3.0,
+      1.5
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 11.9,
+     "lip_edge_ratio": 1.7,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 12% hidden, edge density x1.70)"
+     ]
+    },
+    {
+     "job": "toys/renewal-portal",
+     "title": "Turn Gate",
+     "caption": "Renewal · Turn Gate",
+     "board": "portal",
+     "drawn_mm": [
+      300,
+      325
+     ],
+     "box_mm": [
+      300,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 136,
+     "L": 30.3,
+     "lab": [
+      30.3,
+      3.3,
+      -6.4
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 11.7,
+     "lip_edge_ratio": 1.24,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 12% hidden, edge density x1.24)"
+     ]
+    },
+    {
+     "job": "toys/cryptid-department-evidence",
+     "title": "A case of missing footprints",
+     "caption": "Cryptid Department · A case of missing footprints",
+     "board": "cabinet",
+     "drawn_mm": [
+      300,
+      136
+     ],
+     "box_mm": [
+      300,
+      250
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 57,
+     "L": 50.9,
+     "lab": [
+      50.9,
+      5.4,
+      18.4
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 27.9,
+     "lip_edge_ratio": 1.44,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 28% hidden, edge density x1.44)"
+     ]
+    },
+    {
+     "job": "studies/matts-latch-hideout",
+     "title": "Latch pocket hideout",
+     "caption": "Matt’s Garage Door · Latch pocket hideout",
+     "board": "hideout",
+     "drawn_mm": [
+      233,
+      300
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 43.7,
+     "lab": [
+      43.7,
+      11.8,
+      8.8
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.88,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/wingman-pilot-duo",
+     "title": "Wingman pilots",
+     "caption": "Wingman pilots",
+     "board": "cabinet",
+     "drawn_mm": [
+      292,
+      165
+     ],
+     "box_mm": [
+      292,
+      278
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 69,
+     "L": 42.9,
+     "lab": [
+      42.9,
+      11.3,
+      -0.8
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 23.1,
+     "lip_edge_ratio": 1.45,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 23% hidden, edge density x1.45)"
+     ]
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Updraft · Sky Seeds",
+    "Pop Ops · Cloud Stack",
+    "Pop Ops · Rock Drop",
+    "The crossing",
+    "Turn Gate",
+    "A case of missing footprints",
+    "Latch pocket hideout",
+    "Wingman pilots"
+   ],
+   "recommended_order": [
+    "The crossing",
+    "Pop Ops · Rock Drop",
+    "Latch pocket hideout",
+    "Turn Gate",
+    "Updraft · Sky Seeds",
+    "Pop Ops · Cloud Stack",
+    "A case of missing footprints",
+    "Wingman pilots"
+   ],
+   "recommended_jobs": [
+    "studies/fort-collins-turn-gate",
+    "studies/junk-ops-rock-drop",
+    "studies/matts-latch-hideout",
+    "toys/renewal-portal",
+    "studies/jireh-updraft",
+    "studies/junk-ops-cloud-stack",
+    "toys/cryptid-department-evidence",
+    "toys/wingman-pilot-duo"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Updraft · Sky Seeds",
+     "right": "Pop Ops · Cloud Stack",
+     "dE": 25.9,
+     "dL": 11.8,
+     "hue_diff": 0.65,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Pop Ops · Cloud Stack",
+     "right": "Pop Ops · Rock Drop",
+     "dE": 23.5,
+     "dL": 8.4,
+     "hue_diff": 0.77,
+     "score": 0.86,
+     "conflict": []
+    },
+    {
+     "left": "Pop Ops · Rock Drop",
+     "right": "The crossing",
+     "dE": 16.0,
+     "dL": 10.9,
+     "hue_diff": 0.59,
+     "score": 0.79,
+     "conflict": []
+    },
+    {
+     "left": "The crossing",
+     "right": "Turn Gate",
+     "dE": 15.3,
+     "dL": 11.6,
+     "hue_diff": 0.53,
+     "score": 0.78,
+     "conflict": []
+    },
+    {
+     "left": "Turn Gate",
+     "right": "A case of missing footprints",
+     "dE": 32.3,
+     "dL": 20.5,
+     "hue_diff": 0.64,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "A case of missing footprints",
+     "right": "Latch pocket hideout",
+     "dE": 13.6,
+     "dL": 7.2,
+     "hue_diff": 0.74,
+     "score": 0.67,
+     "conflict": []
+    },
+    {
+     "left": "Latch pocket hideout",
+     "right": "Wingman pilots",
+     "dE": 9.6,
+     "dL": 0.8,
+     "hue_diff": 0.54,
+     "score": 0.37,
+     "conflict": [
+      "same gray value (dL 0.8)"
+     ]
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "The crossing",
+     "right": "Pop Ops · Rock Drop",
+     "dE": 16.0,
+     "dL": 10.9,
+     "hue_diff": 0.59,
+     "score": 0.79,
+     "conflict": []
+    },
+    {
+     "left": "Pop Ops · Rock Drop",
+     "right": "Latch pocket hideout",
+     "dE": 13.6,
+     "dL": 12.7,
+     "hue_diff": 0.76,
+     "score": 0.79,
+     "conflict": []
+    },
+    {
+     "left": "Latch pocket hideout",
+     "right": "Turn Gate",
+     "dE": 21.9,
+     "dL": 13.4,
+     "hue_diff": 0.83,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Turn Gate",
+     "right": "Updraft · Sky Seeds",
+     "dE": 28.2,
+     "dL": 20.9,
+     "hue_diff": 0.52,
+     "score": 0.9,
+     "conflict": []
+    },
+    {
+     "left": "Updraft · Sky Seeds",
+     "right": "Pop Ops · Cloud Stack",
+     "dE": 25.9,
+     "dL": 11.8,
+     "hue_diff": 0.65,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Pop Ops · Cloud Stack",
+     "right": "A case of missing footprints",
+     "dE": 20.4,
+     "dL": 11.4,
+     "hue_diff": 0.68,
+     "score": 0.92,
+     "conflict": []
+    },
+    {
+     "left": "A case of missing footprints",
+     "right": "Wingman pilots",
+     "dE": 21.5,
+     "dL": 7.9,
+     "hue_diff": 0.56,
+     "score": 0.81,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.37,
+    "sum": 5.32,
+    "conflicts": 1
+   },
+   "score_recommended": {
+    "min": 0.79,
+    "sum": 6.11,
+    "conflicts": 0
+   },
+   "width_mm": 2371,
+   "outputs": [
+    "game-night-shelf-elevation.png",
+    "game-night-shelf-2m.png"
+   ]
+  },
+  "goo-shelf": {
+   "title": "Goo and slime shelf",
+   "fixture": "Goo Crew rear shelf / Gloop Lab wall",
+   "faces": [
+    {
+     "job": "toys/black-lagoon-ooze-tin",
+     "title": "Black Lagoon tin",
+     "caption": "Black Lagoon tin",
+     "board": "hideout",
+     "drawn_mm": [
+      120,
+      120
+     ],
+     "box_mm": [
+      200,
+      120
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "can",
+     "h_px_2m": 50,
+     "L": 28.1,
+     "lab": [
+      28.1,
+      -2.4,
+      2.8
+     ],
+     "dominant_hue": "teal",
+     "lip_hidden_pct": 31.7,
+     "lip_edge_ratio": 0.55,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/gunkworks-mixing-kit",
+     "title": "Make your own goo",
+     "caption": "Gunkworks · Make your own goo",
+     "board": "hideout",
+     "drawn_mm": [
+      420,
+      320
+     ],
+     "box_mm": [
+      420,
+      320
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 133,
+     "L": 29.0,
+     "lab": [
+      29.0,
+      3.8,
+      4.8
+     ],
+     "dominant_hue": "violet",
+     "lip_hidden_pct": 11.9,
+     "lip_edge_ratio": 0.31,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/slime-division-tubs",
+     "title": "Ready-made slime",
+     "caption": "Slime Division · Ready-made slime",
+     "board": "hideout",
+     "drawn_mm": [
+      428,
+      182
+     ],
+     "box_mm": [
+      428,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "jar",
+     "h_px_2m": 76,
+     "L": 37.0,
+     "lab": [
+      37.0,
+      -10.8,
+      22.3
+     ],
+     "dominant_hue": "yellow",
+     "lip_hidden_pct": 20.9,
+     "lip_edge_ratio": 0.7,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/sludge-bunny-local-creature",
+     "title": "Sludge Wink",
+     "caption": "Sludge Wink",
+     "board": "hideout",
+     "drawn_mm": [
+      300,
+      215
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "jar",
+     "h_px_2m": 90,
+     "L": 57.1,
+     "lab": [
+      57.1,
+      19.5,
+      12.8
+     ],
+     "dominant_hue": "magenta",
+     "lip_hidden_pct": 17.6,
+     "lip_edge_ratio": 0.52,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/mondomold-spiral-mold",
+     "title": "Spiral press",
+     "caption": "Mondomold · Spiral press",
+     "board": "garden",
+     "drawn_mm": [
+      300,
+      122
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 51,
+     "L": 61.1,
+     "lab": [
+      61.1,
+      8.8,
+      11.8
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 31.2,
+     "lip_edge_ratio": 0.8,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Black Lagoon tin",
+    "Make your own goo",
+    "Ready-made slime",
+    "Sludge Wink",
+    "Spiral press"
+   ],
+   "recommended_order": [
+    "Black Lagoon tin",
+    "Sludge Wink",
+    "Ready-made slime",
+    "Spiral press",
+    "Make your own goo"
+   ],
+   "recommended_jobs": [
+    "toys/black-lagoon-ooze-tin",
+    "toys/sludge-bunny-local-creature",
+    "toys/slime-division-tubs",
+    "toys/mondomold-spiral-mold",
+    "toys/gunkworks-mixing-kit"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Black Lagoon tin",
+     "right": "Make your own goo",
+     "dE": 6.6,
+     "dL": 0.9,
+     "hue_diff": 0.8,
+     "score": 0.35,
+     "conflict": [
+      "same gray value (dL 0.9)"
+     ]
+    },
+    {
+     "left": "Make your own goo",
+     "right": "Ready-made slime",
+     "dE": 24.1,
+     "dL": 8.0,
+     "hue_diff": 0.62,
+     "score": 0.82,
+     "conflict": []
+    },
+    {
+     "left": "Ready-made slime",
+     "right": "Sludge Wink",
+     "dE": 37.6,
+     "dL": 20.2,
+     "hue_diff": 0.72,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "Sludge Wink",
+     "right": "Spiral press",
+     "dE": 11.4,
+     "dL": 4.0,
+     "hue_diff": 0.7,
+     "score": 0.52,
+     "conflict": [
+      "same gray value (dL 4.0)"
+     ]
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Black Lagoon tin",
+     "right": "Sludge Wink",
+     "dE": 37.7,
+     "dL": 29.0,
+     "hue_diff": 0.91,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Sludge Wink",
+     "right": "Ready-made slime",
+     "dE": 37.6,
+     "dL": 20.2,
+     "hue_diff": 0.72,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "Ready-made slime",
+     "right": "Spiral press",
+     "dE": 32.8,
+     "dL": 24.1,
+     "hue_diff": 0.82,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Spiral press",
+     "right": "Make your own goo",
+     "dE": 33.2,
+     "dL": 32.1,
+     "hue_diff": 0.59,
+     "score": 0.92,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.35,
+    "sum": 2.64,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.92,
+    "sum": 3.81,
+    "conflicts": 0
+   },
+   "width_mm": 1748,
+   "outputs": [
+    "goo-shelf-elevation.png",
+    "goo-shelf-2m.png"
+   ]
+  },
+  "vehicle-shelf": {
+   "title": "Racers and ride accessories shelf",
+   "fixture": "Bay 25 Motor Pool / Bay 26 Cloud Racers, with the ride-dock blister add-ons",
+   "faces": [
+    {
+     "job": "gear/asphalt-jelly-splat-course",
+     "title": "Peel-up course",
+     "caption": "Asphalt Jelly · Peel-up course",
+     "board": "track",
+     "drawn_mm": [
+      300,
+      200
+     ],
+     "box_mm": [
+      300,
+      280
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 83,
+     "L": 33.4,
+     "lab": [
+      33.4,
+      18.0,
+      -3.9
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 19.0,
+     "lip_edge_ratio": 0.79,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/dirt-angel-trail-racer",
+     "title": "Number 14 trail racer",
+     "caption": "Dirt Angel · Number 14 trail racer",
+     "board": "track",
+     "drawn_mm": [
+      300,
+      210
+     ],
+     "box_mm": [
+      300,
+      280
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 88,
+     "L": 38.4,
+     "lab": [
+      38.4,
+      20.5,
+      12.7
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 18.1,
+     "lip_edge_ratio": 0.9,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/fuzion-phase-core",
+     "title": "Phase Core",
+     "caption": "Phase Core",
+     "board": "veyr",
+     "drawn_mm": [
+      290,
+      193
+     ],
+     "box_mm": [
+      290,
+      280
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 81,
+     "L": 24.1,
+     "lab": [
+      24.1,
+      3.7,
+      6.5
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 19.7,
+     "lip_edge_ratio": 1.48,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 20% hidden, edge density x1.48)"
+     ]
+    },
+    {
+     "job": "gear/radbug-remote-runner",
+     "title": "Remote stunt buggy",
+     "caption": "RADBUG · Remote stunt buggy",
+     "board": "track",
+     "drawn_mm": [
+      361,
+      255
+     ],
+     "box_mm": [
+      361,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 106,
+     "L": 26.4,
+     "lab": [
+      26.4,
+      9.6,
+      2.7
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 14.9,
+     "lip_edge_ratio": 0.94,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/turbo-slug-pocket-racer",
+     "title": "Turbo Puff racer",
+     "caption": "Turbo Puff racer",
+     "board": "track",
+     "drawn_mm": [
+      203,
+      250
+     ],
+     "box_mm": [
+      300,
+      250
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 104,
+     "L": 44.9,
+     "lab": [
+      44.9,
+      28.3,
+      30.7
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 15.2,
+     "lip_edge_ratio": 0.62,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/chargepoint-mini-packs",
+     "title": "Pocket power pair",
+     "caption": "ChargePoint · Pocket power pair",
+     "board": "ride",
+     "drawn_mm": [
+      180,
+      242
+     ],
+     "box_mm": [
+      180,
+      260
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 101,
+     "L": 28.4,
+     "lab": [
+      28.4,
+      -12.6,
+      4.8
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 15.7,
+     "lip_edge_ratio": 0.74,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/gloss-garage-shell-kit",
+     "title": "Clip-on deck guards",
+     "caption": "Gloss Garage · Clip-on deck guards",
+     "board": "ride",
+     "drawn_mm": [
+      220,
+      122
+     ],
+     "box_mm": [
+      220,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 51,
+     "L": 20.7,
+     "lab": [
+      20.7,
+      6.1,
+      -5.2
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 31.1,
+     "lip_edge_ratio": 1.17,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 31% hidden, edge density x1.17)"
+     ]
+    },
+    {
+     "job": "toys/lk-automotive-link-kit",
+     "title": "Link Kit",
+     "caption": "Link Kit",
+     "board": "construction",
+     "drawn_mm": [
+      170,
+      196
+     ],
+     "box_mm": [
+      170,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 82,
+     "L": 26.9,
+     "lab": [
+      26.9,
+      2.9,
+      1.8
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 19.4,
+     "lip_edge_ratio": 0.67,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Peel-up course",
+    "Number 14 trail racer",
+    "Phase Core",
+    "Remote stunt buggy",
+    "Turbo Puff racer",
+    "Pocket power pair",
+    "Clip-on deck guards",
+    "Link Kit"
+   ],
+   "recommended_order": [
+    "Phase Core",
+    "Peel-up course",
+    "Clip-on deck guards",
+    "Pocket power pair",
+    "Turbo Puff racer",
+    "Link Kit",
+    "Number 14 trail racer",
+    "Remote stunt buggy"
+   ],
+   "recommended_jobs": [
+    "toys/fuzion-phase-core",
+    "gear/asphalt-jelly-splat-course",
+    "gear/gloss-garage-shell-kit",
+    "gear/chargepoint-mini-packs",
+    "retail/turbo-slug-pocket-racer",
+    "toys/lk-automotive-link-kit",
+    "toys/dirt-angel-trail-racer",
+    "gear/radbug-remote-runner"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Peel-up course",
+     "right": "Number 14 trail racer",
+     "dE": 17.5,
+     "dL": 5.0,
+     "hue_diff": 0.57,
+     "score": 0.68,
+     "conflict": [
+      "same gray value (dL 5.0)"
+     ]
+    },
+    {
+     "left": "Number 14 trail racer",
+     "right": "Phase Core",
+     "dE": 22.9,
+     "dL": 14.3,
+     "hue_diff": 0.34,
+     "score": 0.87,
+     "conflict": []
+    },
+    {
+     "left": "Phase Core",
+     "right": "Remote stunt buggy",
+     "dE": 7.4,
+     "dL": 2.3,
+     "hue_diff": 0.55,
+     "score": 0.35,
+     "conflict": [
+      "same gray value (dL 2.3)"
+     ]
+    },
+    {
+     "left": "Remote stunt buggy",
+     "right": "Turbo Puff racer",
+     "dE": 38.4,
+     "dL": 18.5,
+     "hue_diff": 0.5,
+     "score": 0.9,
+     "conflict": []
+    },
+    {
+     "left": "Turbo Puff racer",
+     "right": "Pocket power pair",
+     "dE": 51.1,
+     "dL": 16.5,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Pocket power pair",
+     "right": "Clip-on deck guards",
+     "dE": 22.5,
+     "dL": 7.7,
+     "hue_diff": 0.99,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Clip-on deck guards",
+     "right": "Link Kit",
+     "dE": 9.9,
+     "dL": 6.2,
+     "hue_diff": 0.69,
+     "score": 0.54,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Phase Core",
+     "right": "Peel-up course",
+     "dE": 20.0,
+     "dL": 9.3,
+     "hue_diff": 0.59,
+     "score": 0.85,
+     "conflict": []
+    },
+    {
+     "left": "Peel-up course",
+     "right": "Clip-on deck guards",
+     "dE": 17.5,
+     "dL": 12.7,
+     "hue_diff": 0.72,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Clip-on deck guards",
+     "right": "Pocket power pair",
+     "dE": 22.5,
+     "dL": 7.7,
+     "hue_diff": 0.99,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Pocket power pair",
+     "right": "Turbo Puff racer",
+     "dE": 51.1,
+     "dL": 16.5,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Turbo Puff racer",
+     "right": "Link Kit",
+     "dE": 42.5,
+     "dL": 18.0,
+     "hue_diff": 0.59,
+     "score": 0.92,
+     "conflict": []
+    },
+    {
+     "left": "Link Kit",
+     "right": "Number 14 trail racer",
+     "dE": 23.7,
+     "dL": 11.5,
+     "hue_diff": 0.79,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Number 14 trail racer",
+     "right": "Remote stunt buggy",
+     "dE": 19.1,
+     "dL": 12.0,
+     "hue_diff": 0.59,
+     "score": 0.89,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.35,
+    "sum": 5.23,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.85,
+    "sum": 6.38,
+    "conflicts": 0
+   },
+   "width_mm": 2294,
+   "outputs": [
+    "vehicle-shelf-elevation.png",
+    "vehicle-shelf-2m.png"
+   ]
+  },
+  "plant-toy-shelf": {
+   "title": "Plant toys shelf",
+   "fixture": "NEW-GRD-NURSERY run with Little Wild one-offs",
+   "faces": [
+    {
+     "job": "toys/earth-love-rootlight",
+     "title": "Rootlight",
+     "caption": "Earth Love Gardens · Rootlight",
+     "board": "nursery",
+     "drawn_mm": [
+      263,
+      360
+     ],
+     "box_mm": [
+      300,
+      360
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 29.0,
+     "lab": [
+      29.0,
+      -2.5,
+      13.9
+     ],
+     "dominant_hue": "yellow",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 1.15,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/juanitos-furrow",
+     "title": "Stillgrove · Furrow",
+     "caption": "Stillgrove · Furrow",
+     "board": "nursery",
+     "drawn_mm": [
+      420,
+      210
+     ],
+     "box_mm": [
+      420,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 87,
+     "L": 57.0,
+     "lab": [
+      57.0,
+      3.5,
+      20.2
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 18.1,
+     "lip_edge_ratio": 0.57,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/noahs-ark-terrace",
+     "title": "Drifting Terrace",
+     "caption": "Drifting Terrace",
+     "board": "nursery",
+     "drawn_mm": [
+      420,
+      282
+     ],
+     "box_mm": [
+      420,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 118,
+     "L": 36.7,
+     "lab": [
+      36.7,
+      -4.2,
+      11.8
+     ],
+     "dominant_hue": "green",
+     "lip_hidden_pct": 13.5,
+     "lip_edge_ratio": 0.28,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/relax-ripple",
+     "title": "Stillgrove · Ripple",
+     "caption": "Stillgrove · Ripple",
+     "board": "nursery",
+     "drawn_mm": [
+      360,
+      291
+     ],
+     "box_mm": [
+      360,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 121,
+     "L": 42.9,
+     "lab": [
+      42.9,
+      -8.1,
+      5.4
+     ],
+     "dominant_hue": "teal",
+     "lip_hidden_pct": 13.0,
+     "lip_edge_ratio": 0.25,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/spartan-pod-guard",
+     "title": "Pod Guard · Seed Duty",
+     "caption": "Pod Guard · Seed Duty",
+     "board": "nursery",
+     "drawn_mm": [
+      300,
+      339
+     ],
+     "box_mm": [
+      300,
+      380
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 141,
+     "L": 38.8,
+     "lab": [
+      38.8,
+      7.9,
+      19.3
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 11.2,
+     "lip_edge_ratio": 0.48,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/tulip-turbo-seed-race",
+     "title": "Bloom Turbo",
+     "caption": "Tulip Turbo · Bloom Turbo",
+     "board": "plants",
+     "drawn_mm": [
+      300,
+      300
+     ],
+     "box_mm": [
+      300,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 71.3,
+     "lab": [
+      71.3,
+      11.6,
+      7.8
+     ],
+     "dominant_hue": "purple",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 1.28,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 13% hidden, edge density x1.28)"
+     ]
+    },
+    {
+     "job": "gear/vibrance-balance-tree",
+     "title": "Balance tree",
+     "caption": "Vibrance · Balance tree",
+     "board": "plants",
+     "drawn_mm": [
+      360,
+      360
+     ],
+     "box_mm": [
+      360,
+      480
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 69.2,
+     "lab": [
+      69.2,
+      3.1,
+      13.4
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 1.1,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/plant-room-trail-display",
+     "title": "Specimen window",
+     "caption": "The Plant Room · Specimen window",
+     "board": "plants",
+     "drawn_mm": [
+      300,
+      400
+     ],
+     "box_mm": [
+      300,
+      450
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 167,
+     "L": 28.5,
+     "lab": [
+      28.5,
+      -2.2,
+      11.1
+     ],
+     "dominant_hue": "green",
+     "lip_hidden_pct": 9.5,
+     "lip_edge_ratio": 1.13,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Rootlight",
+    "Stillgrove · Furrow",
+    "Drifting Terrace",
+    "Stillgrove · Ripple",
+    "Pod Guard · Seed Duty",
+    "Bloom Turbo",
+    "Balance tree",
+    "Specimen window"
+   ],
+   "recommended_order": [
+    "Pod Guard · Seed Duty",
+    "Bloom Turbo",
+    "Drifting Terrace",
+    "Stillgrove · Furrow",
+    "Stillgrove · Ripple",
+    "Rootlight",
+    "Balance tree",
+    "Specimen window"
+   ],
+   "recommended_jobs": [
+    "toys/spartan-pod-guard",
+    "retail/tulip-turbo-seed-race",
+    "toys/noahs-ark-terrace",
+    "toys/juanitos-furrow",
+    "toys/relax-ripple",
+    "toys/earth-love-rootlight",
+    "gear/vibrance-balance-tree",
+    "gear/plant-room-trail-display"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Rootlight",
+     "right": "Stillgrove · Furrow",
+     "dE": 29.3,
+     "dL": 27.9,
+     "hue_diff": 0.46,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Furrow",
+     "right": "Drifting Terrace",
+     "dE": 23.3,
+     "dL": 20.3,
+     "hue_diff": 0.45,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Drifting Terrace",
+     "right": "Stillgrove · Ripple",
+     "dE": 9.7,
+     "dL": 6.2,
+     "hue_diff": 0.65,
+     "score": 0.53,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Ripple",
+     "right": "Pod Guard · Seed Duty",
+     "dE": 21.5,
+     "dL": 4.1,
+     "hue_diff": 0.66,
+     "score": 0.73,
+     "conflict": [
+      "same gray value (dL 4.1)"
+     ]
+    },
+    {
+     "left": "Pod Guard · Seed Duty",
+     "right": "Bloom Turbo",
+     "dE": 34.7,
+     "dL": 32.5,
+     "hue_diff": 0.8,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Bloom Turbo",
+     "right": "Balance tree",
+     "dE": 10.4,
+     "dL": 2.1,
+     "hue_diff": 0.78,
+     "score": 0.47,
+     "conflict": [
+      "same gray value (dL 2.1)"
+     ]
+    },
+    {
+     "left": "Balance tree",
+     "right": "Specimen window",
+     "dE": 41.2,
+     "dL": 40.7,
+     "hue_diff": 0.71,
+     "score": 0.94,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Pod Guard · Seed Duty",
+     "right": "Bloom Turbo",
+     "dE": 34.7,
+     "dL": 32.5,
+     "hue_diff": 0.8,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Bloom Turbo",
+     "right": "Drifting Terrace",
+     "dE": 38.3,
+     "dL": 34.6,
+     "hue_diff": 0.77,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Drifting Terrace",
+     "right": "Stillgrove · Furrow",
+     "dE": 23.3,
+     "dL": 20.3,
+     "hue_diff": 0.45,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Furrow",
+     "right": "Stillgrove · Ripple",
+     "dE": 23.5,
+     "dL": 14.1,
+     "hue_diff": 0.74,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Ripple",
+     "right": "Rootlight",
+     "dE": 17.2,
+     "dL": 13.8,
+     "hue_diff": 0.74,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Rootlight",
+     "right": "Balance tree",
+     "dE": 40.6,
+     "dL": 40.2,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Balance tree",
+     "right": "Specimen window",
+     "dE": 41.2,
+     "dL": 40.7,
+     "hue_diff": 0.71,
+     "score": 0.94,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.47,
+    "sum": 5.41,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.88,
+    "sum": 6.5,
+    "conflicts": 0
+   },
+   "width_mm": 2993,
+   "outputs": [
+    "plant-toy-shelf-elevation.png",
+    "plant-toy-shelf-2m.png"
+   ]
+  },
+  "garden-wall-shelf": {
+   "title": "Garden kits shelf",
+   "fixture": "Moss & Moon wall",
+   "faces": [
+    {
+     "job": "gear/abes-habitat-tiles",
+     "title": "Archways tiles",
+     "caption": "Archways tiles",
+     "board": "garden",
+     "drawn_mm": [
+      300,
+      200
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 83,
+     "L": 55.1,
+     "lab": [
+      55.1,
+      -3.0,
+      12.2
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 19.0,
+     "lip_edge_ratio": 1.42,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 19% hidden, edge density x1.42)"
+     ]
+    },
+    {
+     "job": "gear/elk-and-bear-garden-kit",
+     "title": "Stillgrove · Lantern Terrace",
+     "caption": "Stillgrove · Lantern Terrace",
+     "board": "garden",
+     "drawn_mm": [
+      400,
+      400
+     ],
+     "box_mm": [
+      400,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 167,
+     "L": 23.9,
+     "lab": [
+      23.9,
+      2.2,
+      7.9
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 9.5,
+     "lip_edge_ratio": 0.54,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/hanson-field-cart",
+     "title": "Field cart",
+     "caption": "Hanson Trailer Rentals and Lawn · Field cart",
+     "board": "garden",
+     "drawn_mm": [
+      400,
+      267
+     ],
+     "box_mm": [
+      400,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 111,
+     "L": 33.0,
+     "lab": [
+      33.0,
+      -6.5,
+      6.8
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 14.2,
+     "lip_edge_ratio": 1.26,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 14% hidden, edge density x1.26)"
+     ]
+    },
+    {
+     "job": "gear/mudberry-garden-club-clay-letters",
+     "title": "Clay letter bed",
+     "caption": "Mudberry Garden Club · Clay letter bed",
+     "board": "garden",
+     "drawn_mm": [
+      240,
+      240
+     ],
+     "box_mm": [
+      360,
+      240
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 100,
+     "L": 53.9,
+     "lab": [
+      53.9,
+      13.1,
+      32.4
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 15.8,
+     "lip_edge_ratio": 0.88,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/neat-and-green-flock-roller",
+     "title": "Reversible flock roller",
+     "caption": "Neat & Green · Reversible flock roller",
+     "board": "garden",
+     "drawn_mm": [
+      150,
+      150
+     ],
+     "box_mm": [
+      150,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 63,
+     "L": 38.8,
+     "lab": [
+      38.8,
+      -13.8,
+      27.3
+     ],
+     "dominant_hue": "yellow",
+     "lip_hidden_pct": 25.3,
+     "lip_edge_ratio": 1.26,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 25% hidden, edge density x1.26)"
+     ]
+    },
+    {
+     "job": "gear/yard-solutions-turning-tree",
+     "title": "Stillgrove · Turning Tree",
+     "caption": "Stillgrove · Turning Tree",
+     "board": "garden",
+     "drawn_mm": [
+      398,
+      400
+     ],
+     "box_mm": [
+      400,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 167,
+     "L": 32.8,
+     "lab": [
+      32.8,
+      -3.5,
+      15.6
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 9.5,
+     "lip_edge_ratio": 1.26,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 10% hidden, edge density x1.26)"
+     ]
+    },
+    {
+     "job": "gear/garden-eden",
+     "title": "Garden Eden terrace",
+     "caption": "Garden Eden terrace",
+     "board": "plants",
+     "drawn_mm": [
+      400,
+      82
+     ],
+     "box_mm": [
+      400,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 34,
+     "L": 45.8,
+     "lab": [
+      45.8,
+      0.2,
+      15.3
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 46.4,
+     "lip_edge_ratio": 1.02,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Archways tiles",
+    "Stillgrove · Lantern Terrace",
+    "Field cart",
+    "Clay letter bed",
+    "Reversible flock roller",
+    "Stillgrove · Turning Tree",
+    "Garden Eden terrace"
+   ],
+   "recommended_order": [
+    "Stillgrove · Turning Tree",
+    "Archways tiles",
+    "Field cart",
+    "Clay letter bed",
+    "Reversible flock roller",
+    "Stillgrove · Lantern Terrace",
+    "Garden Eden terrace"
+   ],
+   "recommended_jobs": [
+    "gear/yard-solutions-turning-tree",
+    "gear/abes-habitat-tiles",
+    "gear/hanson-field-cart",
+    "gear/mudberry-garden-club-clay-letters",
+    "gear/neat-and-green-flock-roller",
+    "gear/elk-and-bear-garden-kit",
+    "gear/garden-eden"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Archways tiles",
+     "right": "Stillgrove · Lantern Terrace",
+     "dE": 32.0,
+     "dL": 31.2,
+     "hue_diff": 0.35,
+     "score": 0.87,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Lantern Terrace",
+     "right": "Field cart",
+     "dE": 12.7,
+     "dL": 9.2,
+     "hue_diff": 0.39,
+     "score": 0.62,
+     "conflict": [
+      "similar colour (dE 13, hue overlap 61%)"
+     ]
+    },
+    {
+     "left": "Field cart",
+     "right": "Clay letter bed",
+     "dE": 38.4,
+     "dL": 20.8,
+     "hue_diff": 0.73,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Clay letter bed",
+     "right": "Reversible flock roller",
+     "dE": 31.3,
+     "dL": 15.1,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Reversible flock roller",
+     "right": "Stillgrove · Turning Tree",
+     "dE": 16.7,
+     "dL": 6.0,
+     "hue_diff": 0.34,
+     "score": 0.64,
+     "conflict": [
+      "same gray value (dL 6.0)"
+     ]
+    },
+    {
+     "left": "Stillgrove · Turning Tree",
+     "right": "Garden Eden terrace",
+     "dE": 13.5,
+     "dL": 13.0,
+     "hue_diff": 0.36,
+     "score": 0.71,
+     "conflict": [
+      "similar colour (dE 14, hue overlap 64%)"
+     ]
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Stillgrove · Turning Tree",
+     "right": "Archways tiles",
+     "dE": 22.6,
+     "dL": 22.3,
+     "hue_diff": 0.49,
+     "score": 0.9,
+     "conflict": []
+    },
+    {
+     "left": "Archways tiles",
+     "right": "Field cart",
+     "dE": 23.0,
+     "dL": 22.1,
+     "hue_diff": 0.44,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Field cart",
+     "right": "Clay letter bed",
+     "dE": 38.4,
+     "dL": 20.8,
+     "hue_diff": 0.73,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Clay letter bed",
+     "right": "Reversible flock roller",
+     "dE": 31.3,
+     "dL": 15.1,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Reversible flock roller",
+     "right": "Stillgrove · Lantern Terrace",
+     "dE": 29.2,
+     "dL": 14.9,
+     "hue_diff": 0.51,
+     "score": 0.9,
+     "conflict": []
+    },
+    {
+     "left": "Stillgrove · Lantern Terrace",
+     "right": "Garden Eden terrace",
+     "dE": 23.2,
+     "dL": 21.9,
+     "hue_diff": 0.63,
+     "score": 0.93,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.62,
+    "sum": 4.72,
+    "conflicts": 3
+   },
+   "score_recommended": {
+    "min": 0.89,
+    "sum": 5.49,
+    "conflicts": 0
+   },
+   "width_mm": 2528,
+   "outputs": [
+    "garden-wall-shelf-elevation.png",
+    "garden-wall-shelf-2m.png"
+   ]
+  },
+  "scents-shelf": {
+   "title": "Scents vanity shelf",
+   "fixture": "Dress Circle perfume bows / vanity island",
+   "faces": [
+    {
+     "job": "gear/chrome-fang-atomizer",
+     "title": "Twist atomizer",
+     "caption": "Chrome Fang · Twist atomizer",
+     "board": "scent",
+     "drawn_mm": [
+      80,
+      104
+     ],
+     "box_mm": [
+      80,
+      160
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "bottle",
+     "h_px_2m": 43,
+     "L": 38.9,
+     "lab": [
+      38.9,
+      11.0,
+      -9.1
+     ],
+     "dominant_hue": "blue",
+     "lip_hidden_pct": 36.5,
+     "lip_edge_ratio": 0.69,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/bad-apple-fragrance",
+     "title": "The bitten bottle",
+     "caption": "Bad Apple · The bitten bottle",
+     "board": "scent",
+     "drawn_mm": [
+      90,
+      60
+     ],
+     "box_mm": [
+      90,
+      150
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "bottle",
+     "h_px_2m": 25,
+     "L": 23.4,
+     "lab": [
+      23.4,
+      7.6,
+      10.8
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 63.3,
+     "lip_edge_ratio": 0.93,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/common-scent-gift-set",
+     "title": "Amber and stone",
+     "caption": "Common Scent · Amber and stone",
+     "board": "scent",
+     "drawn_mm": [
+      81,
+      150
+     ],
+     "box_mm": [
+      90,
+      150
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "bottle",
+     "h_px_2m": 63,
+     "L": 11.2,
+     "lab": [
+      11.2,
+      9.1,
+      -2.0
+     ],
+     "dominant_hue": "magenta",
+     "lip_hidden_pct": 25.3,
+     "lip_edge_ratio": 0.67,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/sewer-mermaid-valve-mist",
+     "title": "Valve mist",
+     "caption": "Sewer Mermaid · Valve mist",
+     "board": "scent",
+     "drawn_mm": [
+      90,
+      31
+     ],
+     "box_mm": [
+      90,
+      160
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "bottle",
+     "h_px_2m": 13,
+     "L": 34.8,
+     "lab": [
+      34.8,
+      -10.4,
+      -2.8
+     ],
+     "dominant_hue": "teal",
+     "lip_hidden_pct": 100.0,
+     "lip_edge_ratio": 1.0,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/velvet-chainsaw-scent-trio",
+     "title": "Heart-pull scent trio",
+     "caption": "Velvet Chainsaw · Heart-pull scent trio",
+     "board": "scent",
+     "drawn_mm": [
+      240,
+      135
+     ],
+     "box_mm": [
+      240,
+      160
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 56,
+     "L": 26.3,
+     "lab": [
+      26.3,
+      34.3,
+      10.3
+     ],
+     "dominant_hue": "magenta",
+     "lip_hidden_pct": 28.2,
+     "lip_edge_ratio": 0.88,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/daytide-scent-pair",
+     "title": "Daytide · travel scents",
+     "caption": "Daytide · travel scents",
+     "board": "vendors",
+     "drawn_mm": [
+      148,
+      120
+     ],
+     "box_mm": [
+      200,
+      120
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 50,
+     "L": 71.3,
+     "lab": [
+      71.3,
+      9.6,
+      26.5
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 31.7,
+     "lip_edge_ratio": 1.01,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Twist atomizer",
+    "The bitten bottle",
+    "Amber and stone",
+    "Valve mist",
+    "Heart-pull scent trio",
+    "Daytide · travel scents"
+   ],
+   "recommended_order": [
+    "The bitten bottle",
+    "Valve mist",
+    "Amber and stone",
+    "Daytide · travel scents",
+    "Twist atomizer",
+    "Heart-pull scent trio"
+   ],
+   "recommended_jobs": [
+    "retail/bad-apple-fragrance",
+    "retail/sewer-mermaid-valve-mist",
+    "retail/common-scent-gift-set",
+    "retail/daytide-scent-pair",
+    "gear/chrome-fang-atomizer",
+    "retail/velvet-chainsaw-scent-trio"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Twist atomizer",
+     "right": "The bitten bottle",
+     "dE": 25.4,
+     "dL": 15.4,
+     "hue_diff": 0.7,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "The bitten bottle",
+     "right": "Amber and stone",
+     "dE": 17.8,
+     "dL": 12.3,
+     "hue_diff": 0.88,
+     "score": 0.92,
+     "conflict": []
+    },
+    {
+     "left": "Amber and stone",
+     "right": "Valve mist",
+     "dE": 30.7,
+     "dL": 23.7,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Valve mist",
+     "right": "Heart-pull scent trio",
+     "dE": 47.4,
+     "dL": 8.5,
+     "hue_diff": 0.99,
+     "score": 0.91,
+     "conflict": []
+    },
+    {
+     "left": "Heart-pull scent trio",
+     "right": "Daytide · travel scents",
+     "dE": 53.8,
+     "dL": 45.0,
+     "hue_diff": 0.86,
+     "score": 0.97,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "The bitten bottle",
+     "right": "Valve mist",
+     "dE": 25.3,
+     "dL": 11.4,
+     "hue_diff": 0.93,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Valve mist",
+     "right": "Amber and stone",
+     "dE": 30.7,
+     "dL": 23.7,
+     "hue_diff": 0.99,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Amber and stone",
+     "right": "Daytide · travel scents",
+     "dE": 66.6,
+     "dL": 60.2,
+     "hue_diff": 0.98,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Daytide · travel scents",
+     "right": "Twist atomizer",
+     "dE": 48.2,
+     "dL": 32.5,
+     "hue_diff": 0.89,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Twist atomizer",
+     "right": "Heart-pull scent trio",
+     "dE": 32.8,
+     "dL": 12.5,
+     "hue_diff": 0.88,
+     "score": 0.98,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.91,
+    "sum": 4.74,
+    "conflicts": 0
+   },
+   "score_recommended": {
+    "min": 0.97,
+    "sum": 4.92,
+    "conflicts": 0
+   },
+   "width_mm": 939,
+   "outputs": [
+    "scents-shelf-elevation.png",
+    "scents-shelf-2m.png"
+   ]
+  },
+  "charms-peg-wall": {
+   "title": "Charms and accessories peg row",
+   "fixture": "Palace Charms island racks",
+   "faces": [
+    {
+     "job": "gear/blinkcase-orbit-charm",
+     "title": "Orbit zip charm",
+     "caption": "Blinkcase · Orbit zip charm",
+     "board": "charms",
+     "drawn_mm": [
+      120,
+      120
+     ],
+     "box_mm": [
+      120,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 50,
+     "L": 28.8,
+     "lab": [
+      28.8,
+      23.7,
+      -33.4
+     ],
+     "dominant_hue": "blue",
+     "lip_hidden_pct": 31.7,
+     "lip_edge_ratio": 0.65,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "studies/static-bloom-ear-cuffs",
+     "title": "Light-up ear cuffs",
+     "caption": "Static Bloom · Light-up ear cuffs",
+     "board": "charms",
+     "drawn_mm": [
+      120,
+      150
+     ],
+     "box_mm": [
+      120,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 63,
+     "L": 32.2,
+     "lab": [
+      32.2,
+      4.3,
+      6.7
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 25.3,
+     "lip_edge_ratio": 0.48,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/velvet-comet-orbit-pouch",
+     "title": "Hidden orbit pocket",
+     "caption": "Velvet Comet · Hidden orbit pocket",
+     "board": "charms",
+     "drawn_mm": [
+      200,
+      250
+     ],
+     "box_mm": [
+      200,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "hang",
+     "h_px_2m": 104,
+     "L": 17.0,
+     "lab": [
+      17.0,
+      23.4,
+      -13.4
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 15.2,
+     "lip_edge_ratio": 0.24,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/charmstorm-letter-studio",
+     "title": "Letter bead studio",
+     "caption": "Charmstorm Studio · Letter bead studio",
+     "board": "charms",
+     "drawn_mm": [
+      300,
+      200
+     ],
+     "box_mm": [
+      300,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 83,
+     "L": 51.2,
+     "lab": [
+      51.2,
+      8.8,
+      -12.7
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 19.0,
+     "lip_edge_ratio": 0.69,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/clink-club-chime-bracelet",
+     "title": "Mix a Chime",
+     "caption": "Clink Club · Mix a Chime",
+     "board": "charms",
+     "drawn_mm": [
+      184,
+      200
+     ],
+     "box_mm": [
+      200,
+      200
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 83,
+     "L": 37.5,
+     "lab": [
+      37.5,
+      -7.4,
+      0.3
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 19.0,
+     "lip_edge_ratio": 1.02,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/loopie-charm-stand",
+     "title": "Chain and spiral stand",
+     "caption": "Loopie · Chain and spiral stand",
+     "board": "charms",
+     "drawn_mm": [
+      300,
+      379
+     ],
+     "box_mm": [
+      300,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "loose",
+     "h_px_2m": 158,
+     "L": 68.8,
+     "lab": [
+      68.8,
+      17.3,
+      17.0
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 10.0,
+     "lip_edge_ratio": 1.15,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/ceremonia-orbit-loom",
+     "title": "Orbit Loom · cord kit",
+     "caption": "Orbit Loom · cord kit",
+     "board": "vendors",
+     "drawn_mm": [
+      180,
+      203
+     ],
+     "box_mm": [
+      180,
+      260
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "pouch",
+     "h_px_2m": 85,
+     "L": 62.7,
+     "lab": [
+      62.7,
+      13.7,
+      26.3
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 18.7,
+     "lip_edge_ratio": 0.97,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/virelight-grove",
+     "title": "Virelight · brooch",
+     "caption": "Virelight · brooch",
+     "board": "grove",
+     "drawn_mm": [
+      120,
+      71
+     ],
+     "box_mm": [
+      120,
+      160
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 30,
+     "L": 6.5,
+     "lab": [
+      6.5,
+      -1.9,
+      2.8
+     ],
+     "dominant_hue": "teal",
+     "lip_hidden_pct": 53.3,
+     "lip_edge_ratio": 0.94,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Orbit zip charm",
+    "Light-up ear cuffs",
+    "Hidden orbit pocket",
+    "Letter bead studio",
+    "Mix a Chime",
+    "Chain and spiral stand",
+    "Orbit Loom · cord kit",
+    "Virelight · brooch"
+   ],
+   "recommended_order": [
+    "Hidden orbit pocket",
+    "Mix a Chime",
+    "Chain and spiral stand",
+    "Orbit zip charm",
+    "Virelight · brooch",
+    "Light-up ear cuffs",
+    "Orbit Loom · cord kit",
+    "Letter bead studio"
+   ],
+   "recommended_jobs": [
+    "retail/velvet-comet-orbit-pouch",
+    "gear/clink-club-chime-bracelet",
+    "toys/loopie-charm-stand",
+    "gear/blinkcase-orbit-charm",
+    "retail/virelight-grove",
+    "studies/static-bloom-ear-cuffs",
+    "retail/ceremonia-orbit-loom",
+    "gear/charmstorm-letter-studio"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Orbit zip charm",
+     "right": "Light-up ear cuffs",
+     "dE": 44.6,
+     "dL": 3.3,
+     "hue_diff": 0.63,
+     "score": 0.71,
+     "conflict": [
+      "same gray value (dL 3.3)"
+     ]
+    },
+    {
+     "left": "Light-up ear cuffs",
+     "right": "Hidden orbit pocket",
+     "dE": 31.6,
+     "dL": 15.1,
+     "hue_diff": 0.37,
+     "score": 0.87,
+     "conflict": []
+    },
+    {
+     "left": "Hidden orbit pocket",
+     "right": "Letter bead studio",
+     "dE": 37.2,
+     "dL": 34.2,
+     "hue_diff": 0.75,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Letter bead studio",
+     "right": "Mix a Chime",
+     "dE": 24.9,
+     "dL": 13.7,
+     "hue_diff": 0.39,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Mix a Chime",
+     "right": "Chain and spiral stand",
+     "dE": 43.3,
+     "dL": 31.3,
+     "hue_diff": 0.79,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Chain and spiral stand",
+     "right": "Orbit Loom · cord kit",
+     "dE": 11.6,
+     "dL": 6.1,
+     "hue_diff": 0.3,
+     "score": 0.5,
+     "conflict": [
+      "similar colour (dE 12, hue overlap 70%)"
+     ]
+    },
+    {
+     "left": "Orbit Loom · cord kit",
+     "right": "Virelight · brooch",
+     "dE": 62.9,
+     "dL": 56.3,
+     "hue_diff": 0.84,
+     "score": 0.97,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Hidden orbit pocket",
+     "right": "Mix a Chime",
+     "dE": 39.5,
+     "dL": 20.5,
+     "hue_diff": 0.91,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Mix a Chime",
+     "right": "Chain and spiral stand",
+     "dE": 43.3,
+     "dL": 31.3,
+     "hue_diff": 0.79,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Chain and spiral stand",
+     "right": "Orbit zip charm",
+     "dE": 64.7,
+     "dL": 40.0,
+     "hue_diff": 0.94,
+     "score": 0.99,
+     "conflict": []
+    },
+    {
+     "left": "Orbit zip charm",
+     "right": "Virelight · brooch",
+     "dE": 49.6,
+     "dL": 22.4,
+     "hue_diff": 0.98,
+     "score": 1.0,
+     "conflict": []
+    },
+    {
+     "left": "Virelight · brooch",
+     "right": "Light-up ear cuffs",
+     "dE": 26.7,
+     "dL": 25.7,
+     "hue_diff": 0.84,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Light-up ear cuffs",
+     "right": "Orbit Loom · cord kit",
+     "dE": 37.5,
+     "dL": 30.6,
+     "hue_diff": 0.92,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Orbit Loom · cord kit",
+     "right": "Letter bead studio",
+     "dE": 40.9,
+     "dL": 11.5,
+     "hue_diff": 0.92,
+     "score": 0.97,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.5,
+    "sum": 5.84,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.96,
+    "sum": 6.85,
+    "conflicts": 0
+   },
+   "width_mm": 1794,
+   "outputs": [
+    "charms-peg-wall-elevation.png",
+    "charms-peg-wall-2m.png"
+   ]
+  },
+  "build-salvage-shelf": {
+   "title": "Build and salvage shelf",
+   "fixture": "Bolt Crew crane wing / NEW-SALVAGE / Brickworks",
+   "faces": [
+    {
+     "job": "toys/c-and-b-bolt-crew-claws",
+     "title": "Bolt Crew · Twin Claws",
+     "caption": "Bolt Crew · Twin Claws",
+     "board": "construction",
+     "drawn_mm": [
+      707,
+      520
+     ],
+     "box_mm": [
+      707,
+      661
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 217,
+     "L": 42.7,
+     "lab": [
+      42.7,
+      5.4,
+      9.0
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 7.3,
+     "lip_edge_ratio": 0.74,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/noco-salvage-truck",
+     "title": "Bolt Crew · Salvage Truck",
+     "caption": "Bolt Crew · Salvage Truck",
+     "board": "construction",
+     "drawn_mm": [
+      707,
+      534
+     ],
+     "box_mm": [
+      707,
+      661
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 223,
+     "L": 43.3,
+     "lab": [
+      43.3,
+      -2.1,
+      7.8
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 7.1,
+     "lip_edge_ratio": 1.13,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/lift-load-stack-shift",
+     "title": "Stack Shift",
+     "caption": "Lift & Load · Stack Shift",
+     "board": "salvage",
+     "drawn_mm": [
+      360,
+      360
+     ],
+     "box_mm": [
+      480,
+      360
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 41.6,
+     "lab": [
+      41.6,
+      5.9,
+      18.0
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 0.89,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/men-over-boys-cargo-sling",
+     "title": "Cargo Sling",
+     "caption": "Men Over Boys Moving · Cargo Sling",
+     "board": "salvage",
+     "drawn_mm": [
+      318,
+      360
+     ],
+     "box_mm": [
+      480,
+      360
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 42.8,
+     "lab": [
+      42.8,
+      9.6,
+      18.5
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 1.13,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/recycling-ron-scrap-snap",
+     "title": "Scrap Snap",
+     "caption": "Recycling Ron · Scrap Snap",
+     "board": "salvage",
+     "drawn_mm": [
+      480,
+      360
+     ],
+     "box_mm": [
+      480,
+      360
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 51.0,
+     "lab": [
+      51.0,
+      5.8,
+      9.7
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 0.88,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/romeos-cut-grade",
+     "title": "Cut & Grade",
+     "caption": "Romeo’s Lawn and Garden · Cut & Grade",
+     "board": "salvage",
+     "drawn_mm": [
+      465,
+      360
+     ],
+     "box_mm": [
+      480,
+      360
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 150,
+     "L": 49.8,
+     "lab": [
+      49.8,
+      9.0,
+      25.8
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 10.6,
+     "lip_edge_ratio": 1.33,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 11% hidden, edge density x1.33)"
+     ]
+    },
+    {
+     "job": "gear/break-form-block-wall",
+     "title": "Breakaway wall",
+     "caption": "Break / Form · Breakaway wall",
+     "board": "construction",
+     "drawn_mm": [
+      323,
+      215
+     ],
+     "box_mm": [
+      323,
+      271
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 90,
+     "L": 40.6,
+     "lab": [
+      40.6,
+      3.9,
+      8.9
+     ],
+     "dominant_hue": "neutral",
+     "lip_hidden_pct": 17.6,
+     "lip_edge_ratio": 1.07,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/bedrock-structural-bridge",
+     "title": "Lift Bridge",
+     "caption": "Bedrock Structural · Lift Bridge",
+     "board": "construction",
+     "drawn_mm": [
+      323,
+      158
+     ],
+     "box_mm": [
+      323,
+      271
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 66,
+     "L": 33.1,
+     "lab": [
+      33.1,
+      2.8,
+      13.1
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 24.1,
+     "lip_edge_ratio": 0.92,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/clickle-lab-grabber",
+     "title": "Build a grabber",
+     "caption": "Clickle Lab · Build a grabber",
+     "board": "construction",
+     "drawn_mm": [
+      242,
+      278
+     ],
+     "box_mm": [
+      242,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 116,
+     "L": 43.8,
+     "lab": [
+      43.8,
+      6.3,
+      -7.1
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 13.6,
+     "lip_edge_ratio": 1.25,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 14% hidden, edge density x1.25)"
+     ]
+    },
+    {
+     "job": "toys/mobile-mechanic-bench",
+     "title": "Fold-out service bay",
+     "caption": "The Mobile Mechanic · Fold-out service bay",
+     "board": "construction",
+     "drawn_mm": [
+      400,
+      231
+     ],
+     "box_mm": [
+      400,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 97,
+     "L": 38.1,
+     "lab": [
+      38.1,
+      4.0,
+      11.8
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 16.4,
+     "lip_edge_ratio": 1.23,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 16% hidden, edge density x1.23)"
+     ]
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Bolt Crew · Twin Claws",
+    "Bolt Crew · Salvage Truck",
+    "Stack Shift",
+    "Cargo Sling",
+    "Scrap Snap",
+    "Cut & Grade",
+    "Breakaway wall",
+    "Lift Bridge",
+    "Build a grabber",
+    "Fold-out service bay"
+   ],
+   "recommended_order": [
+    "Stack Shift",
+    "Build a grabber",
+    "Lift Bridge",
+    "Bolt Crew · Salvage Truck",
+    "Cargo Sling",
+    "Scrap Snap",
+    "Fold-out service bay",
+    "Breakaway wall",
+    "Cut & Grade",
+    "Bolt Crew · Twin Claws"
+   ],
+   "recommended_jobs": [
+    "toys/lift-load-stack-shift",
+    "toys/clickle-lab-grabber",
+    "toys/bedrock-structural-bridge",
+    "toys/noco-salvage-truck",
+    "toys/men-over-boys-cargo-sling",
+    "toys/recycling-ron-scrap-snap",
+    "toys/mobile-mechanic-bench",
+    "gear/break-form-block-wall",
+    "toys/romeos-cut-grade",
+    "toys/c-and-b-bolt-crew-claws"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Bolt Crew · Twin Claws",
+     "right": "Bolt Crew · Salvage Truck",
+     "dE": 7.6,
+     "dL": 0.6,
+     "hue_diff": 0.38,
+     "score": 0.28,
+     "conflict": [
+      "similar colour (dE 8, hue overlap 62%)",
+      "same gray value (dL 0.6)"
+     ]
+    },
+    {
+     "left": "Bolt Crew · Salvage Truck",
+     "right": "Stack Shift",
+     "dE": 13.0,
+     "dL": 1.8,
+     "hue_diff": 0.64,
+     "score": 0.5,
+     "conflict": [
+      "same gray value (dL 1.8)"
+     ]
+    },
+    {
+     "left": "Stack Shift",
+     "right": "Cargo Sling",
+     "dE": 4.0,
+     "dL": 1.2,
+     "hue_diff": 0.06,
+     "score": 0.14,
+     "conflict": [
+      "similar colour (dE 4, hue overlap 94%)",
+      "same gray value (dL 1.2)"
+     ]
+    },
+    {
+     "left": "Cargo Sling",
+     "right": "Scrap Snap",
+     "dE": 12.6,
+     "dL": 8.2,
+     "hue_diff": 0.54,
+     "score": 0.63,
+     "conflict": []
+    },
+    {
+     "left": "Scrap Snap",
+     "right": "Cut & Grade",
+     "dE": 16.5,
+     "dL": 1.2,
+     "hue_diff": 0.55,
+     "score": 0.55,
+     "conflict": [
+      "same gray value (dL 1.2)"
+     ]
+    },
+    {
+     "left": "Cut & Grade",
+     "right": "Breakaway wall",
+     "dE": 19.9,
+     "dL": 9.2,
+     "hue_diff": 0.58,
+     "score": 0.84,
+     "conflict": []
+    },
+    {
+     "left": "Breakaway wall",
+     "right": "Lift Bridge",
+     "dE": 8.7,
+     "dL": 7.5,
+     "hue_diff": 0.38,
+     "score": 0.48,
+     "conflict": [
+      "similar colour (dE 9, hue overlap 62%)"
+     ]
+    },
+    {
+     "left": "Lift Bridge",
+     "right": "Build a grabber",
+     "dE": 23.1,
+     "dL": 10.6,
+     "hue_diff": 0.72,
+     "score": 0.91,
+     "conflict": []
+    },
+    {
+     "left": "Build a grabber",
+     "right": "Fold-out service bay",
+     "dE": 19.8,
+     "dL": 5.7,
+     "hue_diff": 0.72,
+     "score": 0.78,
+     "conflict": [
+      "same gray value (dL 5.7)"
+     ]
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Stack Shift",
+     "right": "Build a grabber",
+     "dE": 25.1,
+     "dL": 2.2,
+     "hue_diff": 0.78,
+     "score": 0.71,
+     "conflict": [
+      "same gray value (dL 2.2)"
+     ]
+    },
+    {
+     "left": "Build a grabber",
+     "right": "Lift Bridge",
+     "dE": 23.1,
+     "dL": 10.6,
+     "hue_diff": 0.72,
+     "score": 0.91,
+     "conflict": []
+    },
+    {
+     "left": "Lift Bridge",
+     "right": "Bolt Crew · Salvage Truck",
+     "dE": 12.5,
+     "dL": 10.2,
+     "hue_diff": 0.52,
+     "score": 0.67,
+     "conflict": []
+    },
+    {
+     "left": "Bolt Crew · Salvage Truck",
+     "right": "Cargo Sling",
+     "dE": 15.9,
+     "dL": 0.5,
+     "hue_diff": 0.7,
+     "score": 0.55,
+     "conflict": [
+      "same gray value (dL 0.5)"
+     ]
+    },
+    {
+     "left": "Cargo Sling",
+     "right": "Scrap Snap",
+     "dE": 12.6,
+     "dL": 8.2,
+     "hue_diff": 0.54,
+     "score": 0.63,
+     "conflict": []
+    },
+    {
+     "left": "Scrap Snap",
+     "right": "Fold-out service bay",
+     "dE": 13.2,
+     "dL": 12.9,
+     "hue_diff": 0.6,
+     "score": 0.75,
+     "conflict": []
+    },
+    {
+     "left": "Fold-out service bay",
+     "right": "Breakaway wall",
+     "dE": 3.8,
+     "dL": 2.6,
+     "hue_diff": 0.62,
+     "score": 0.28,
+     "conflict": [
+      "same gray value (dL 2.6)"
+     ]
+    },
+    {
+     "left": "Breakaway wall",
+     "right": "Cut & Grade",
+     "dE": 19.9,
+     "dL": 9.2,
+     "hue_diff": 0.58,
+     "score": 0.84,
+     "conflict": []
+    },
+    {
+     "left": "Cut & Grade",
+     "right": "Bolt Crew · Twin Claws",
+     "dE": 18.6,
+     "dL": 7.1,
+     "hue_diff": 0.26,
+     "score": 0.7,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.14,
+    "sum": 5.12,
+    "conflicts": 8
+   },
+   "score_recommended": {
+    "min": 0.28,
+    "sum": 6.04,
+    "conflicts": 3
+   },
+   "width_mm": 4655,
+   "outputs": [
+    "build-salvage-shelf-elevation.png",
+    "build-salvage-shelf-2m.png"
+   ]
+  },
+  "music-makers-shelf": {
+   "title": "Music and makers shelf",
+   "fixture": "Noise Parade cabinets / Bay 15 Crafts",
+   "faces": [
+    {
+     "job": "gear/fix-flow-effects-dial",
+     "title": "Effects dial",
+     "caption": "Fix & Flow · Effects dial",
+     "board": "music",
+     "drawn_mm": [
+      290,
+      300
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 26.9,
+     "lab": [
+      26.9,
+      5.7,
+      -4.5
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.8,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/lord-of-the-dings-chime-game",
+     "title": "Crown chimes",
+     "caption": "Lord of the Dings · Crown chimes",
+     "board": "music",
+     "drawn_mm": [
+      300,
+      300
+     ],
+     "box_mm": [
+      300,
+      540
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 27.7,
+     "lab": [
+      27.7,
+      11.5,
+      -11.7
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.5,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/patchbay-mini-synth",
+     "title": "Pocket patch synth",
+     "caption": "Plainspoken Systems · Pocket patch synth",
+     "board": "music",
+     "drawn_mm": [
+      360,
+      270
+     ],
+     "box_mm": [
+      360,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 113,
+     "L": 19.5,
+     "lab": [
+      19.5,
+      1.1,
+      -3.8
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 14.1,
+     "lip_edge_ratio": 0.19,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/wildflower-frequency-sound-vase",
+     "title": "Sound vase",
+     "caption": "Wildflower Frequency · Sound vase",
+     "board": "music",
+     "drawn_mm": [
+      300,
+      300
+     ],
+     "box_mm": [
+      300,
+      540
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 25.6,
+     "lab": [
+      25.6,
+      -0.3,
+      8.2
+     ],
+     "dominant_hue": "teal",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.98,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "studies/jireh-rift-echo-drums",
+     "title": "RIFT Echo Drums",
+     "caption": "RIFT Echo Drums",
+     "board": "music",
+     "drawn_mm": [
+      540,
+      405
+     ],
+     "box_mm": [
+      540,
+      540
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 169,
+     "L": 15.3,
+     "lab": [
+      15.3,
+      -1.4,
+      2.4
+     ],
+     "dominant_hue": "neutral",
+     "lip_hidden_pct": 9.4,
+     "lip_edge_ratio": 0.01,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/echo-pulse-makers",
+     "title": "Echo Pulse · wave drum",
+     "caption": "Echo Pulse · wave drum",
+     "board": "makers",
+     "drawn_mm": [
+      420,
+      420
+     ],
+     "box_mm": [
+      420,
+      420
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 175,
+     "L": 70.0,
+     "lab": [
+      70.0,
+      3.3,
+      19.5
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 9.0,
+     "lip_edge_ratio": 0.29,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/think-drip-makers",
+     "title": "Think Drip · ink maze",
+     "caption": "Think Drip · ink maze",
+     "board": "makers",
+     "drawn_mm": [
+      162,
+      300
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 84.8,
+     "lab": [
+      84.8,
+      -0.4,
+      3.2
+     ],
+     "dominant_hue": "neutral",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.35,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/tideform-makers",
+     "title": "Tideform · rune wheel",
+     "caption": "Tideform · rune wheel",
+     "board": "makers",
+     "drawn_mm": [
+      237,
+      300
+     ],
+     "box_mm": [
+      300,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 31.3,
+     "lab": [
+      31.3,
+      -3.8,
+      -5.6
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 0.86,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Effects dial",
+    "Crown chimes",
+    "Pocket patch synth",
+    "Sound vase",
+    "RIFT Echo Drums",
+    "Echo Pulse · wave drum",
+    "Think Drip · ink maze",
+    "Tideform · rune wheel"
+   ],
+   "recommended_order": [
+    "Effects dial",
+    "Think Drip · ink maze",
+    "Sound vase",
+    "Echo Pulse · wave drum",
+    "Pocket patch synth",
+    "Tideform · rune wheel",
+    "RIFT Echo Drums",
+    "Crown chimes"
+   ],
+   "recommended_jobs": [
+    "gear/fix-flow-effects-dial",
+    "retail/think-drip-makers",
+    "retail/wildflower-frequency-sound-vase",
+    "retail/echo-pulse-makers",
+    "gear/patchbay-mini-synth",
+    "retail/tideform-makers",
+    "studies/jireh-rift-echo-drums",
+    "gear/lord-of-the-dings-chime-game"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Effects dial",
+     "right": "Crown chimes",
+     "dE": 9.2,
+     "dL": 0.8,
+     "hue_diff": 0.37,
+     "score": 0.32,
+     "conflict": [
+      "similar colour (dE 9, hue overlap 63%)",
+      "same gray value (dL 0.8)"
+     ]
+    },
+    {
+     "left": "Crown chimes",
+     "right": "Pocket patch synth",
+     "dE": 15.4,
+     "dL": 8.2,
+     "hue_diff": 0.5,
+     "score": 0.69,
+     "conflict": []
+    },
+    {
+     "left": "Pocket patch synth",
+     "right": "Sound vase",
+     "dE": 13.6,
+     "dL": 6.1,
+     "hue_diff": 0.8,
+     "score": 0.65,
+     "conflict": []
+    },
+    {
+     "left": "Sound vase",
+     "right": "RIFT Echo Drums",
+     "dE": 11.9,
+     "dL": 10.3,
+     "hue_diff": 0.92,
+     "score": 0.74,
+     "conflict": []
+    },
+    {
+     "left": "RIFT Echo Drums",
+     "right": "Echo Pulse · wave drum",
+     "dE": 57.5,
+     "dL": 54.7,
+     "hue_diff": 0.95,
+     "score": 0.99,
+     "conflict": []
+    },
+    {
+     "left": "Echo Pulse · wave drum",
+     "right": "Think Drip · ink maze",
+     "dE": 22.4,
+     "dL": 14.8,
+     "hue_diff": 0.93,
+     "score": 0.99,
+     "conflict": []
+    },
+    {
+     "left": "Think Drip · ink maze",
+     "right": "Tideform · rune wheel",
+     "dE": 54.4,
+     "dL": 53.6,
+     "hue_diff": 0.88,
+     "score": 0.98,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Effects dial",
+     "right": "Think Drip · ink maze",
+     "dE": 58.7,
+     "dL": 57.9,
+     "hue_diff": 0.72,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "Think Drip · ink maze",
+     "right": "Sound vase",
+     "dE": 59.4,
+     "dL": 59.2,
+     "hue_diff": 0.88,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Sound vase",
+     "right": "Echo Pulse · wave drum",
+     "dE": 45.9,
+     "dL": 44.4,
+     "hue_diff": 0.83,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Echo Pulse · wave drum",
+     "right": "Pocket patch synth",
+     "dE": 55.7,
+     "dL": 50.5,
+     "hue_diff": 0.91,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Pocket patch synth",
+     "right": "Tideform · rune wheel",
+     "dE": 12.9,
+     "dL": 11.8,
+     "hue_diff": 0.74,
+     "score": 0.77,
+     "conflict": []
+    },
+    {
+     "left": "Tideform · rune wheel",
+     "right": "RIFT Echo Drums",
+     "dE": 18.0,
+     "dL": 16.0,
+     "hue_diff": 0.94,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "RIFT Echo Drums",
+     "right": "Crown chimes",
+     "dE": 22.8,
+     "dL": 12.5,
+     "hue_diff": 0.87,
+     "score": 0.97,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.32,
+    "sum": 5.36,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.77,
+    "sum": 6.54,
+    "conflicts": 0
+   },
+   "width_mm": 2880,
+   "outputs": [
+    "music-makers-shelf-elevation.png",
+    "music-makers-shelf-2m.png"
+   ]
+  },
+  "water-bath-shelf": {
+   "title": "Water and bath shelf",
+   "fixture": "Splashworks wall / Bath Brigade rear shelf",
+   "faces": [
+    {
+     "job": "gear/blueberry-current-sail-racer",
+     "title": "Split-hull sail racer",
+     "caption": "Blueberry Current · Split-hull sail racer",
+     "board": "water",
+     "drawn_mm": [
+      468,
+      391
+     ],
+     "box_mm": [
+      468,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 163,
+     "L": 69.5,
+     "lab": [
+      69.5,
+      4.4,
+      -12.5
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 9.7,
+     "lip_edge_ratio": 0.52,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "gear/three-aces-splash-targets",
+     "title": "Tip-back splash targets",
+     "caption": "3 Aces Sprinkler · Tip-back splash targets",
+     "board": "water",
+     "drawn_mm": [
+      400,
+      267
+     ],
+     "box_mm": [
+      400,
+      400
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 111,
+     "L": 30.4,
+     "lab": [
+      30.4,
+      4.1,
+      -24.1
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 14.2,
+     "lip_edge_ratio": 1.17,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 14% hidden, edge density x1.17)"
+     ]
+    },
+    {
+     "job": "gear/three-aces-water-blaster",
+     "title": "Three-jet blaster",
+     "caption": "3 Aces Sprinkler · Three-jet blaster",
+     "board": "water",
+     "drawn_mm": [
+      500,
+      281
+     ],
+     "box_mm": [
+      500,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 117,
+     "L": 55.3,
+     "lab": [
+      55.3,
+      -5.4,
+      -16.7
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 13.5,
+     "lip_edge_ratio": 0.95,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/sunclub-splash-stencils",
+     "title": "Splash stencils",
+     "caption": "Sunclub · Splash stencils",
+     "board": "water",
+     "drawn_mm": [
+      220,
+      293
+     ],
+     "box_mm": [
+      220,
+      300
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "blister",
+     "h_px_2m": 122,
+     "L": 71.0,
+     "lab": [
+      71.0,
+      9.7,
+      18.7
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 13.0,
+     "lip_edge_ratio": 0.49,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "retail/tumbletub-floating-rings",
+     "title": "Floating wave rings",
+     "caption": "TumbleTub · Floating wave rings",
+     "board": "water",
+     "drawn_mm": [
+      399,
+      399
+     ],
+     "box_mm": [
+      399,
+      453
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 166,
+     "L": 75.4,
+     "lab": [
+      75.4,
+      -7.7,
+      6.9
+     ],
+     "dominant_hue": "cyan",
+     "lip_hidden_pct": 9.5,
+     "lip_edge_ratio": 1.16,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 10% hidden, edge density x1.16)"
+     ]
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Split-hull sail racer",
+    "Tip-back splash targets",
+    "Three-jet blaster",
+    "Splash stencils",
+    "Floating wave rings"
+   ],
+   "recommended_order": [
+    "Split-hull sail racer",
+    "Tip-back splash targets",
+    "Floating wave rings",
+    "Three-jet blaster",
+    "Splash stencils"
+   ],
+   "recommended_jobs": [
+    "gear/blueberry-current-sail-racer",
+    "gear/three-aces-splash-targets",
+    "retail/tumbletub-floating-rings",
+    "gear/three-aces-water-blaster",
+    "retail/sunclub-splash-stencils"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Split-hull sail racer",
+     "right": "Tip-back splash targets",
+     "dE": 40.8,
+     "dL": 39.1,
+     "hue_diff": 0.76,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Tip-back splash targets",
+     "right": "Three-jet blaster",
+     "dE": 27.7,
+     "dL": 24.9,
+     "hue_diff": 0.66,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Three-jet blaster",
+     "right": "Splash stencils",
+     "dE": 41.6,
+     "dL": 15.7,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Splash stencils",
+     "right": "Floating wave rings",
+     "dE": 21.5,
+     "dL": 4.5,
+     "hue_diff": 0.52,
+     "score": 0.72,
+     "conflict": [
+      "same gray value (dL 4.5)"
+     ]
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Split-hull sail racer",
+     "right": "Tip-back splash targets",
+     "dE": 40.8,
+     "dL": 39.1,
+     "hue_diff": 0.76,
+     "score": 0.95,
+     "conflict": []
+    },
+    {
+     "left": "Tip-back splash targets",
+     "right": "Floating wave rings",
+     "dE": 56.0,
+     "dL": 45.1,
+     "hue_diff": 0.86,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Floating wave rings",
+     "right": "Three-jet blaster",
+     "dE": 31.1,
+     "dL": 20.2,
+     "hue_diff": 0.55,
+     "score": 0.91,
+     "conflict": []
+    },
+    {
+     "left": "Three-jet blaster",
+     "right": "Splash stencils",
+     "dE": 41.6,
+     "dL": 15.7,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.72,
+    "sum": 3.53,
+    "conflicts": 1
+   },
+   "score_recommended": {
+    "min": 0.91,
+    "sum": 3.77,
+    "conflicts": 0
+   },
+   "width_mm": 2167,
+   "outputs": [
+    "water-bath-shelf-elevation.png",
+    "water-bath-shelf-2m.png"
+   ]
+  },
+  "early-soft-shelf": {
+   "title": "Early years and soft toys shelf",
+   "fixture": "Bay 30 Tumble Yard / Bay 40-42 soft bays",
+   "faces": [
+    {
+     "job": "toys/baby-muscles-grip-rattle",
+     "title": "Big flex rattle",
+     "caption": "Baby Muscles · Big flex rattle",
+     "board": "early",
+     "drawn_mm": [
+      403,
+      538
+     ],
+     "box_mm": [
+      417,
+      538
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 224,
+     "L": 72.8,
+     "lab": [
+      72.8,
+      -6.4,
+      22.5
+     ],
+     "dominant_hue": "yellow",
+     "lip_hidden_pct": 7.1,
+     "lip_edge_ratio": 0.51,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/mutation-station-letter-kit",
+     "title": "Build the A",
+     "caption": "Mutation Station · Build the A",
+     "board": "early",
+     "drawn_mm": [
+      417,
+      538
+     ],
+     "box_mm": [
+      417,
+      538
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 224,
+     "L": 21.4,
+     "lab": [
+      21.4,
+      10.3,
+      5.3
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 7.1,
+     "lip_edge_ratio": 0.37,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/nibbin-letter-board",
+     "title": "Rock & Roll",
+     "caption": "Nibbin · Rock & Roll",
+     "board": "early",
+     "drawn_mm": [
+      417,
+      300
+     ],
+     "box_mm": [
+      417,
+      538
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 125,
+     "L": 59.1,
+     "lab": [
+      59.1,
+      4.6,
+      17.7
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 12.7,
+     "lip_edge_ratio": 1.2,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 13% hidden, edge density x1.20)"
+     ]
+    },
+    {
+     "job": "toys/oddbean-learning-goods-slider-panel",
+     "title": "Letter sliders",
+     "caption": "Oddbean Learning Goods · Letter sliders",
+     "board": "early",
+     "drawn_mm": [
+      417,
+      212
+     ],
+     "box_mm": [
+      417,
+      538
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 89,
+     "L": 62.1,
+     "lab": [
+      62.1,
+      8.1,
+      13.4
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 17.9,
+     "lip_edge_ratio": 1.39,
+     "name_above_lip": false,
+     "flags": [
+      "detail under lip (bottom 18% hidden, edge density x1.39)"
+     ]
+    },
+    {
+     "job": "toys/soft-apocalypse-blocks",
+     "title": "Four noisy blocks",
+     "caption": "Soft Apocalypse · Four noisy blocks",
+     "board": "early",
+     "drawn_mm": [
+      417,
+      231
+     ],
+     "box_mm": [
+      417,
+      538
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 96,
+     "L": 34.6,
+     "lab": [
+      34.6,
+      15.4,
+      9.2
+     ],
+     "dominant_hue": "red",
+     "lip_hidden_pct": 16.5,
+     "lip_edge_ratio": 0.6,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/fuzzy-theory-plush-and-clip",
+     "title": "Plush and pocket twin",
+     "caption": "Fuzzy Theory · Plush and pocket twin",
+     "board": "soft",
+     "drawn_mm": [
+      270,
+      330
+     ],
+     "box_mm": [
+      329,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 138,
+     "L": 24.9,
+     "lab": [
+      24.9,
+      9.7,
+      -1.2
+     ],
+     "dominant_hue": "purple",
+     "lip_hidden_pct": 11.5,
+     "lip_edge_ratio": 0.35,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/peppermoon-crescent-light",
+     "title": "Pull the little star",
+     "caption": "Peppermoon · Pull the little star",
+     "board": "soft",
+     "drawn_mm": [
+      163,
+      323
+     ],
+     "box_mm": [
+      400,
+      323
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 135,
+     "L": 18.1,
+     "lab": [
+      18.1,
+      9.5,
+      -4.8
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 11.8,
+     "lip_edge_ratio": 0.3,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/phantom-picnic-pouch",
+     "title": "Guests for Two",
+     "caption": "Phantom Picnic · Guests for Two",
+     "board": "soft",
+     "drawn_mm": [
+      250,
+      180
+     ],
+     "box_mm": [
+      250,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "carton",
+     "h_px_2m": 75,
+     "L": 34.7,
+     "lab": [
+      34.7,
+      9.7,
+      -6.1
+     ],
+     "dominant_hue": "azure",
+     "lip_hidden_pct": 21.1,
+     "lip_edge_ratio": 0.78,
+     "name_above_lip": true,
+     "flags": []
+    },
+    {
+     "job": "toys/plushtosh-pillow-wrap",
+     "title": "Pillow wrap",
+     "caption": "Plushtosh · Pillow wrap",
+     "board": "soft",
+     "drawn_mm": [
+      338,
+      48
+     ],
+     "box_mm": [
+      338,
+      330
+     ],
+     "pkg_source": "face-specs.tsv",
+     "format": "pouch",
+     "h_px_2m": 20,
+     "L": 56.2,
+     "lab": [
+      56.2,
+      9.1,
+      19.3
+     ],
+     "dominant_hue": "orange",
+     "lip_hidden_pct": 79.9,
+     "lip_edge_ratio": 0.96,
+     "name_above_lip": true,
+     "flags": []
+    }
+   ],
+   "skipped_no_size": [],
+   "grouping_order": [
+    "Big flex rattle",
+    "Build the A",
+    "Rock & Roll",
+    "Letter sliders",
+    "Four noisy blocks",
+    "Plush and pocket twin",
+    "Pull the little star",
+    "Guests for Two",
+    "Pillow wrap"
+   ],
+   "recommended_order": [
+    "Four noisy blocks",
+    "Pull the little star",
+    "Rock & Roll",
+    "Guests for Two",
+    "Pillow wrap",
+    "Plush and pocket twin",
+    "Big flex rattle",
+    "Build the A",
+    "Letter sliders"
+   ],
+   "recommended_jobs": [
+    "toys/soft-apocalypse-blocks",
+    "toys/peppermoon-crescent-light",
+    "toys/nibbin-letter-board",
+    "toys/phantom-picnic-pouch",
+    "toys/plushtosh-pillow-wrap",
+    "toys/fuzzy-theory-plush-and-clip",
+    "toys/baby-muscles-grip-rattle",
+    "toys/mutation-station-letter-kit",
+    "toys/oddbean-learning-goods-slider-panel"
+   ],
+   "pairs_grouping": [
+    {
+     "left": "Big flex rattle",
+     "right": "Build the A",
+     "dE": 56.7,
+     "dL": 51.4,
+     "hue_diff": 0.7,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "Build the A",
+     "right": "Rock & Roll",
+     "dE": 40.1,
+     "dL": 37.8,
+     "hue_diff": 0.47,
+     "score": 0.89,
+     "conflict": []
+    },
+    {
+     "left": "Rock & Roll",
+     "right": "Letter sliders",
+     "dE": 6.3,
+     "dL": 3.0,
+     "hue_diff": 0.27,
+     "score": 0.28,
+     "conflict": [
+      "similar colour (dE 6, hue overlap 73%)",
+      "same gray value (dL 3.0)"
+     ]
+    },
+    {
+     "left": "Letter sliders",
+     "right": "Four noisy blocks",
+     "dE": 28.7,
+     "dL": 27.4,
+     "hue_diff": 0.42,
+     "score": 0.88,
+     "conflict": []
+    },
+    {
+     "left": "Four noisy blocks",
+     "right": "Plush and pocket twin",
+     "dE": 15.4,
+     "dL": 9.7,
+     "hue_diff": 0.5,
+     "score": 0.73,
+     "conflict": []
+    },
+    {
+     "left": "Plush and pocket twin",
+     "right": "Pull the little star",
+     "dE": 7.6,
+     "dL": 6.8,
+     "hue_diff": 0.56,
+     "score": 0.47,
+     "conflict": []
+    },
+    {
+     "left": "Pull the little star",
+     "right": "Guests for Two",
+     "dE": 16.6,
+     "dL": 16.5,
+     "hue_diff": 0.44,
+     "score": 0.8,
+     "conflict": []
+    },
+    {
+     "left": "Guests for Two",
+     "right": "Pillow wrap",
+     "dE": 33.3,
+     "dL": 21.5,
+     "hue_diff": 0.78,
+     "score": 0.96,
+     "conflict": []
+    }
+   ],
+   "pairs_recommended": [
+    {
+     "left": "Four noisy blocks",
+     "right": "Pull the little star",
+     "dE": 22.5,
+     "dL": 16.5,
+     "hue_diff": 0.67,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Pull the little star",
+     "right": "Rock & Roll",
+     "dE": 47.0,
+     "dL": 41.0,
+     "hue_diff": 0.9,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Rock & Roll",
+     "right": "Guests for Two",
+     "dE": 34.5,
+     "dL": 24.5,
+     "hue_diff": 0.9,
+     "score": 0.98,
+     "conflict": []
+    },
+    {
+     "left": "Guests for Two",
+     "right": "Pillow wrap",
+     "dE": 33.3,
+     "dL": 21.5,
+     "hue_diff": 0.78,
+     "score": 0.96,
+     "conflict": []
+    },
+    {
+     "left": "Pillow wrap",
+     "right": "Plush and pocket twin",
+     "dE": 37.4,
+     "dL": 31.3,
+     "hue_diff": 0.63,
+     "score": 0.93,
+     "conflict": []
+    },
+    {
+     "left": "Plush and pocket twin",
+     "right": "Big flex rattle",
+     "dE": 55.8,
+     "dL": 47.9,
+     "hue_diff": 0.86,
+     "score": 0.97,
+     "conflict": []
+    },
+    {
+     "left": "Big flex rattle",
+     "right": "Build the A",
+     "dE": 56.7,
+     "dL": 51.4,
+     "hue_diff": 0.7,
+     "score": 0.94,
+     "conflict": []
+    },
+    {
+     "left": "Build the A",
+     "right": "Letter sliders",
+     "dE": 41.6,
+     "dL": 40.7,
+     "hue_diff": 0.54,
+     "score": 0.91,
+     "conflict": []
+    }
+   ],
+   "score_grouping": {
+    "min": 0.28,
+    "sum": 5.96,
+    "conflicts": 2
+   },
+   "score_recommended": {
+    "min": 0.91,
+    "sum": 7.59,
+    "conflicts": 0
+   },
+   "width_mm": 3392,
+   "outputs": [
+    "early-soft-shelf-elevation.png",
+    "early-soft-shelf-2m.png"
+   ]
+  }
+ }
+}

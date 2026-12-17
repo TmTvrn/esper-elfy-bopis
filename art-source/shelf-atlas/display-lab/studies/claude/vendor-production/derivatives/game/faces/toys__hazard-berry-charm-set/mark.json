@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "HAZARD PULSE",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/mark.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "73315b25f6e94cb7a7e5f1952b56ef3dc6776ca9a78f9512453c1e36a6345849",
+    "bytes": 217656,
+    "width": 403,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:08Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 110470,
+      "sha256": "867f115256c4da8d22f4de95de32ff8dfae3db70a7d51acda7f2fe485342e331",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        156,
+        1024,
+        711
+      ],
+      "uv": [
+        0.0,
+        0.15332,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.694336
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 651017,
+      "sha256": "b7e215b0543aa432acdbda759d621bb794678bffdda8e34637e934ef7de1b749",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        156,
+        1024,
+        711
+      ],
+      "uv": [
+        0.0,
+        0.15332,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.694336
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 50056,
+      "sha256": "9a4fd42eb39dce9e61ccdcb71ce64fcb7ba3eef0c21cac43aba30d49a2e95d89",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        78,
+        512,
+        356
+      ],
+      "uv": [
+        0.0,
+        0.152344,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.695312
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    403,
+    280
+  ],
+  "job_id": "toys/hazard-berry-charm-set",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Hazard Pulse"
+  }
+}

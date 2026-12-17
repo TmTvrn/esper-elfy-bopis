@@ -1,0 +1,101 @@
+{
+  "status": "ready",
+  "figure": "Mirebelly",
+  "figure_id": "frill_gulper",
+  "row": "lower",
+  "units": "game mm",
+  "coords": "box = [x, y, w, h] in the panel's own frame (origin top-left of the panel rect, y down); sheet_box = the same in the dieline SVG user units",
+  "cart_height_check": "see ../proof.png",
+  "packaging": {
+    "blister-card": {
+      "panel_size": {
+        "front": [
+          658.67,
+          667.0
+        ],
+        "back": [
+          658.67,
+          667.0
+        ]
+      },
+      "items": [
+        {
+          "element": "split-grins mark (Astra, referenced)",
+          "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+          "panel": "front",
+          "box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ],
+          "sheet_box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ]
+        },
+        {
+          "element": "front name plate",
+          "file": "mirebelly/mirebelly-name-outlined.svg",
+          "panel": "front",
+          "box": [
+            178.62,
+            580.0,
+            301.43,
+            77.0
+          ],
+          "sheet_box": [
+            178.62,
+            580.0,
+            301.43,
+            77.0
+          ]
+        },
+        {
+          "element": "side line (header strip on the back, blister cards have no side panel)",
+          "file": "mirebelly/mirebelly-side-outlined.svg",
+          "panel": "back",
+          "box": [
+            218.29,
+            33.5,
+            222.09,
+            46
+          ],
+          "sheet_box": [
+            976.0,
+            33.5,
+            222.09,
+            46
+          ]
+        },
+        {
+          "element": "back panel: name + {{BLURB}}",
+          "file": "mirebelly/mirebelly-back-live.svg",
+          "panel": "back",
+          "box": [
+            40.0,
+            105.82,
+            578.67,
+            205.36
+          ],
+          "blurb_area": [
+            50,
+            343.5,
+            558.67,
+            283.5
+          ],
+          "sheet_box": [
+            797.71,
+            105.82,
+            578.67,
+            205.36
+          ]
+        }
+      ],
+      "dieline": null,
+      "derived_panel": "658.67 x 667.0 game mm card (lower-row height from studies/astra/packaging/prompts/split-grins/README.md); window bottom assumed at H - 95 and the euro slot at y 15.2-29.5 as on the upper cards. Re-place once a lower-row dieline exists."
+    }
+  }
+}

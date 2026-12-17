@@ -1,0 +1,20 @@
+{
+  "job_id": "gear/turbo-fern-identity",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/proof.jpg",
+  "tool": "tools/face_proof.py",
+  "params": {
+    "shelf_h": 96
+  },
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+  "face_in_proof": "face.png",
+  "neighbors": [
+    "gear__abes-habitat-tiles/face.png",
+    "gear__arc-forge-hoverboard/face.png",
+    "gear__arrowhead-ranch-trail-shelter/face.png",
+    "gear__asphalt-jelly-splat-course/face.png"
+  ],
+  "status": "ready",
+  "worker": "W11"
+}

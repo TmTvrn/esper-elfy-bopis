@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/plume-shard-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "output_size": [
+    736,
+    696
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      190,
+      280
+    ],
+    [
+      940,
+      280
+    ],
+    [
+      940,
+      995
+    ],
+    [
+      190,
+      995
+    ]
+  ],
+  "method": "crop + tools/cutout.py grabcut --rect (10, 10, 730, 695), shadow drop (object not rectified)",
+  "placement": {
+    "board": "vendors",
+    "note": "Pairing for the finished cord on the clasp side.",
+    "title": "Plume Shard"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "vane shoulder clasp",
+  "cutout_confidence": 0.66
+}

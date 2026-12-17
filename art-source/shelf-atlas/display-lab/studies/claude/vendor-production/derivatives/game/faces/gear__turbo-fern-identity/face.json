@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "Turbo Shift",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "caf489bca39ae396aeef17b75acb85470a78b9b57b1dbea5b5aaf0a7b07d2274",
+    "bytes": 585228,
+    "width": 1082,
+    "height": 504,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:04:50Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 73088,
+      "sha256": "66e0de149c351b3e5f59189c82ff45ca93b3af8539508f82729610d3f0b26254",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        17,
+        1024,
+        477
+      ],
+      "uv": [
+        0.0,
+        0.035156,
+        1.0,
+        0.966797
+      ],
+      "aspect_h_over_w": 0.46582
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 488901,
+      "sha256": "42de788b7953245cbfe1039d5399264f38a8eba6a83cafef784710127729b822",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        17,
+        1024,
+        477
+      ],
+      "uv": [
+        0.0,
+        0.035156,
+        1.0,
+        0.966797
+      ],
+      "aspect_h_over_w": 0.46582
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 27280,
+      "sha256": "13770364c53d6e4880611816aae846014fbd86f8b10f23ad5d6eb8689014d0b4",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        9,
+        512,
+        238
+      ],
+      "uv": [
+        0.0,
+        0.035156,
+        1.0,
+        0.964844
+      ],
+      "aspect_h_over_w": 0.464844
+    }
+  ],
+  "job_id": "gear/turbo-fern-identity",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+    "master_px": [
+      1152,
+      864
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "track",
+    "title": "Speed badge trial",
+    "note": null
+  }
+}

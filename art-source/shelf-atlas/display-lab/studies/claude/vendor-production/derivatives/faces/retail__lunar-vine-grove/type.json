@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/type.svg",
+  "output_size": [
+    632.44,
+    163.46
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "LUNAR VINE",
+    "TRAILING GARDEN"
+  ],
+  "spec": {
+    "name": "lunar-vine",
+    "lines": [
+      {
+        "text": "Lunar Vine",
+        "size": 80,
+        "tracking": 0.18,
+        "case": "upper",
+        "fill": "#2f4a2c",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Trailing garden",
+        "size": 32,
+        "tracking": 0.25,
+        "case": "upper",
+        "fill": "#8a7a3c",
+        "weight": 400,
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Widely spaced serif capitals as on the sign; product line from the queue title.",
+      "job": "retail/lunar-vine-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#efe8d6",
+      "stroke": "#c4ad7a",
+      "stroke_width": 3,
+      "rx": 2
+    }
+  },
+  "spec_sha256": "138d70f6fe1f4b2e8b01203a883b24f8683c65d7fe1fe952fbb6cf04a554b536",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Widely spaced serif capitals as on the sign; product line from the queue title.",
+  "job_id": "retail/lunar-vine-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579"
+}

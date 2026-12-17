@@ -1,0 +1,50 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/type-outlined.svg",
+  "output_size": [
+    538.12,
+    404.56
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Turbo",
+    "Shift"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/type-spec.json",
+  "spec_sha256": "9193c895587af86d7fcc1bd7c2e5b3ac3efc8aa71ab3d19d6ee19b9fcdd36058",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+      "pixels": [
+        1152,
+        864
+      ]
+    }
+  ],
+  "proposed_use": "Speed badge trial",
+  "board": "track",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/turbo-fern-identity.txt",
+  "notes": "Leaning chartreuse Turbo over connected turquoise Shift, black outline, as the master. Queue title Speed badge trial is the study name.",
+  "job_id": "gear/turbo-fern-identity",
+  "placement": {
+    "board": "track",
+    "title": "Speed badge trial",
+    "note": null
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "Renewal TURN GATE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png",
+    "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f",
+    "sha256": "fb891a654525f0ce2d596f8d79b5113b8c06e2173f3d05a44c737d75de377f44",
+    "bytes": 1015027,
+    "width": 702,
+    "height": 747,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:06Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 229788,
+      "sha256": "676098467e218ca5598ffd705a237a7f72420fc35004fb807d2073da81ef18ea",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        31,
+        0,
+        962,
+        1024
+      ],
+      "uv": [
+        0.030273,
+        0.0,
+        0.969727,
+        1.0
+      ],
+      "aspect_h_over_w": 1.064449
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1413318,
+      "sha256": "d5e22f4b95d23466b505a87f9a0d8d76833c41c0853cb9e1bcaf63784d83677b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        31,
+        0,
+        962,
+        1024
+      ],
+      "uv": [
+        0.030273,
+        0.0,
+        0.969727,
+        1.0
+      ],
+      "aspect_h_over_w": 1.064449
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 82106,
+      "sha256": "d494bcd1acac10dc91a6b4718a6aaa3774a5f4a13148d51e4214422b397a5258",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        15,
+        0,
+        481,
+        512
+      ],
+      "uv": [
+        0.029297,
+        0.0,
+        0.96875,
+        1.0
+      ],
+      "aspect_h_over_w": 1.064449
+    }
+  ],
+  "job_id": "studies/fort-collins-turn-gate",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+    "master_px": [
+      1152,
+      864
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "portal",
+    "title": "The crossing",
+    "note": null
+  }
+}

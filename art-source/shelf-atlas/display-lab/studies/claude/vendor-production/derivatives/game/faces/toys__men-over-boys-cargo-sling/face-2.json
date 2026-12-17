@@ -1,0 +1,123 @@
+{
+  "name": "face-2",
+  "title": "BOLT CREW CARGO SLING",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "7bea3cba0bac8feab3ee52eda4cfe2c8e186486f723558fd0538afd261e13c83",
+    "bytes": 51073,
+    "width": 203,
+    "height": 102,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:02:20Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 65144,
+      "sha256": "3e374c89dc7fabc52cc267d3d6cc30f46708a47c833b087a3bf9e26d6e278ded",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        254,
+        1024,
+        515
+      ],
+      "uv": [
+        0.0,
+        0.249023,
+        1.0,
+        0.751953
+      ],
+      "aspect_h_over_w": 0.50293
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 555462,
+      "sha256": "4196cb188b07559b8a03bc161e162e0f9af99cd5b12d91a413cd571dbc166fc6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        254,
+        1024,
+        515
+      ],
+      "uv": [
+        0.0,
+        0.249023,
+        1.0,
+        0.751953
+      ],
+      "aspect_h_over_w": 0.50293
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 30108,
+      "sha256": "495b0eb7416fe2e4d8cc6506c31c3b952b1a04eaa0cfd8c5ac671a4de4c211f2",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        127,
+        512,
+        257
+      ],
+      "uv": [
+        0.0,
+        0.25,
+        1.0,
+        0.751953
+      ],
+      "aspect_h_over_w": 0.501953
+    }
+  ],
+  "job_id": "toys/men-over-boys-cargo-sling",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "salvage",
+    "note": "Crate with carrying straps.",
+    "title": "Cargo Sling"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/sewer-mermaid-valve-mist",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc",
+  "master_size": [
+    1122,
+    1402
+  ],
+  "output_size": [
+    653,
+    729
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      190,
+      160
+    ],
+    [
+      925,
+      160
+    ],
+    [
+      925,
+      905
+    ],
+    [
+      190,
+      905
+    ]
+  ],
+  "method": "crop + tools/cutout.py grabcut --rect (10, 10, 715, 725), shadow drop (object not rectified)",
+  "placement": {
+    "board": "scent",
+    "note": null,
+    "title": "Valve mist"
+  },
+  "status": "ready",
+  "worker": "W10",
+  "face": "aqua-to-lilac bottle with valve and glass vanes",
+  "cutout_confidence": 0.514
+}

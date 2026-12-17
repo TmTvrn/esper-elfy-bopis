@@ -1,0 +1,33 @@
+{
+  "job_id": "studies/finish-bloblight",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.txt",
+  "output_px": [
+    195,
+    67
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "materials",
+    "title": "BlobLight",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W11",
+  "bbox": [
+    531,
+    995,
+    195,
+    67
+  ],
+  "method": "OpenCV GrabCut inside rect [515, 975, 750, 1060], feather 1 px. Multicolour BlobLight wordmark on the bronze base; small (about 200 px) and partly lit from below. Enclosed holes filled."
+}

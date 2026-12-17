@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "BlobLight",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/mark.png",
+    "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+    "sha256": "db9657bca9cec059b07464fe756a3109e1a512678ca7f468801c98ed2390a68e",
+    "bytes": 116801,
+    "width": 334,
+    "height": 376,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "a091c91eb2a4df542dae87d3a3ac79f5f0446f4d",
+    "made": "2026-12-17T20:08:44Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 108072,
+      "sha256": "50ed39df57efd437c6b9eadb1139dcd0e7e1be6d4e218fbd6e3bff5e98c023af",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        57,
+        0,
+        910,
+        1024
+      ],
+      "uv": [
+        0.055664,
+        0.0,
+        0.944336,
+        1.0
+      ],
+      "aspect_h_over_w": 1.125275
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 542019,
+      "sha256": "476e29dafd3c1d79b7d87326405ac345fabcec888e04818434c8f751ccc513b6",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        57,
+        0,
+        910,
+        1024
+      ],
+      "uv": [
+        0.055664,
+        0.0,
+        0.944336,
+        1.0
+      ],
+      "aspect_h_over_w": 1.125275
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 47440,
+      "sha256": "309a3eb61c0ec5f9b5e5db0039786dc8dd5740222a561657feccc086b58d5199",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        28,
+        0,
+        455,
+        512
+      ],
+      "uv": [
+        0.054688,
+        0.0,
+        0.943359,
+        1.0
+      ],
+      "aspect_h_over_w": 1.125275
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    334,
+    376
+  ],
+  "job_id": "gear/bloblight-lamp-pair",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

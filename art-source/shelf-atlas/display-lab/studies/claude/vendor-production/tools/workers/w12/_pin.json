@@ -1,0 +1,56 @@
+{
+  "input": {
+    "path": "_pincrop.png",
+    "sha256": "eebb70e0223945f35869e58db2663e8ce7a5014e9d5a18facbd415bb8c6d20a9",
+    "width": 800,
+    "height": 650
+  },
+  "output": {
+    "width": 787,
+    "height": 611,
+    "path": "_pin.png"
+  },
+  "bbox": [
+    20,
+    46,
+    771,
+    595
+  ],
+  "pad": 8,
+  "background": {
+    "rgb": [
+      29,
+      23,
+      30
+    ],
+    "noise_p90": 34.67,
+    "ring_px": 10,
+    "ring_outlier_fraction": 0.041
+  },
+  "mode": "grabcut",
+  "mode_requested": "auto",
+  "params": {
+    "feather": 0.7,
+    "pad": 8,
+    "rect": [
+      15,
+      30,
+      775,
+      630
+    ],
+    "holes": "auto",
+    "tol": 0.0,
+    "min_speck": 48,
+    "shadow": "drop",
+    "choke": 0.0,
+    "poly": null,
+    "fg_polys": null,
+    "bg_polys": null
+  },
+  "alpha_coverage_pct": 26.43,
+  "fringe_score": 150.06,
+  "halo_ratio": 0.128,
+  "soft_edge_ratio": 1.48,
+  "touches_border": false,
+  "confidence": 0.628
+}

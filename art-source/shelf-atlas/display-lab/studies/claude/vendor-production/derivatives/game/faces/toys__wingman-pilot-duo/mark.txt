@@ -1,0 +1,24 @@
+Wingman
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Wingman (toys/wingman-pilot-duo), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/wingman-pilot-duo
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/wingman/wingman-logo.png
+art-source/shelf-atlas/display-lab/casting/refs/goggle_strider.jpg
+art-source/shelf-atlas/display-lab/casting/refs/jet_knuckle.jpg
+
+Prompt
+One WIDE standalone transparent toy-brand emblem, straight on, complete connected silhouette and clear margin on all sides. A gleaming chrome script with two small mischievous nonhuman test pilots shoulder-to-shoulder above it, backs pressed together in friendly rivalry. Use the first attached mark for its title, framing, back-to-back pose, cocky expressions, pilot fashion and colors. Completely replace the two existing character anatomies. The new pilots should look like two cheerful, wildly different kinetic sculptures brought to life. Each takes half the space. Vinyl cast figures painted with satin enamel, vivid eyes, distinctly sewn tiny flight jackets, glints in machined metal, bespoke toy catalog lighting. Each sleeve carries the same embroidered orange dash patch.
+
+LEFT pilot. A single telescoping ivory neck of nested padded rings rising from a cropped cobalt bomber jacket. Its entire head is a shallow upcurved ivory crossbar in a jaunty sideways tilt with THREE dark shiny sight lenses fitted along it. One lens has just shuttered into a crescent wink. A custom three-port set of bronze flight goggles is flipped up on hinges so you can see the lenses below. The second image suggests the extension mechanism. Two stubby padded grips fold across its jacket.
+
+RIGHT pilot. Dusk-black rounded triangular open frame, very broad at the bottom like a delta wing. A large triangular hole right through it. A tiny bright orange laughing face with two squinted crescents and a joyous tilted open smile is suspended inside the hole on a taut translucent blue membrane. A polished silver brow curves around the smooth top edge of the frame. Use the third reference's jacket tailoring and bold posing only. A black quilted flight jacket fitted to the bottom corners of this triangle. Exactly two sleek jointed black steering grips coming from a single cuff spread into a V victory salute.
+
+Below them the one word “Wingman” with all the rich swept chrome hand-lettering, deep cobalt bevel, tiny orange crown over i, orange shooting star underline, and streamlined silver stabilizers at both ends of the first logo. Keep its full width and open letter counters visible. Let the tiny jackets tuck BEHIND the script. No other lettering or insignia, no animal anatomy, ears, tails, fur, paws, whiskers, feathers, human faces, familiar characters, generic gray aliens, portraits in helmets, background scenery, backdrop, checkerboard or floating effects. True alpha transparency around the logo.
+
+Original master · 1774 × 887 px · native, no upscaling

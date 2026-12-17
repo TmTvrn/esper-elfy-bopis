@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 437.47 513.1" width="437.47" height="513.1">
+<!-- jellymilk · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "jellymilk", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="jellymilk-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="218.73" y="148.08" text-anchor="middle" xml:space="preserve">Jelly</text>
+<text id="jellymilk-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" x="218.73" y="317.91" text-anchor="middle" xml:space="preserve">milk</text>
+<text id="jellymilk-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" x="218.73" y="383.86" text-anchor="middle" xml:space="preserve">Jelly Drink</text>
+<text id="jellymilk-line-4" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" x="218.73" y="444" text-anchor="middle" xml:space="preserve">Pudding Cup</text>
+</defs>
+<rect id="badge" x="8" y="8" width="421.47" height="497.1" rx="22" fill="#3d1530"/>
+<g id="jellymilk-line-1-layers"><use xlink:href="#jellymilk-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#jellymilk-line-1" fill="#ff3f8e" stroke="#ff3f8e" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="jellymilk-line-2-layers"><use xlink:href="#jellymilk-line-2" fill="#5a2440" stroke="#5a2440" stroke-width="18" stroke-linejoin="round"/><use xlink:href="#jellymilk-line-2" fill="#f5e9d8" stroke="#f5e9d8" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="jellymilk-line-3-layers"><use xlink:href="#jellymilk-line-3" fill="#f2e6ec"/></g>
+<g id="jellymilk-line-4-layers"><use xlink:href="#jellymilk-line-4" fill="#f2e6ec"/></g>
+</svg>

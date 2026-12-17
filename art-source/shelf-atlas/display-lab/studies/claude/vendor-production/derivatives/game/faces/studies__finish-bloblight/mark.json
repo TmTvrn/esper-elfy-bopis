@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "BlobLight",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/mark.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "87f926b86b43c47a5858b2578b09671acdc51f68893ac216819209071f442b8c",
+    "bytes": 27244,
+    "width": 195,
+    "height": 67,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:06:05Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 83294,
+      "sha256": "449b90dced7d0b87a29137cd92a5c0276734d4bbc33a007a9c7088fe675c4f9a",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        80,
+        1024,
+        352
+      ],
+      "uv": [
+        0.0,
+        0.15625,
+        1.0,
+        0.84375
+      ],
+      "aspect_h_over_w": 0.34375
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 354276,
+      "sha256": "fac9fe49075a6f197608b5ee41e71350468800c099edd986f3754c72b277ba75",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        80,
+        1024,
+        352
+      ],
+      "uv": [
+        0.0,
+        0.15625,
+        1.0,
+        0.84375
+      ],
+      "aspect_h_over_w": 0.34375
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 36500,
+      "sha256": "525e4cfc78b12f96613244cd9cdfe9219f346c088245ef0db09bbb667927a1ea",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        40,
+        512,
+        176
+      ],
+      "uv": [
+        0.0,
+        0.15625,
+        1.0,
+        0.84375
+      ],
+      "aspect_h_over_w": 0.34375
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    195,
+    67
+  ],
+  "job_id": "studies/finish-bloblight",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651",
+    "master_px": [
+      1254,
+      1254
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "materials",
+    "title": "BlobLight",
+    "note": null
+  }
+}

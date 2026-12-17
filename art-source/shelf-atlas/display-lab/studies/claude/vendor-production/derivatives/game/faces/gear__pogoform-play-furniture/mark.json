@@ -1,0 +1,130 @@
+{
+  "name": "mark",
+  "title": "Pogoform modular play furniture",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/mark.png",
+    "commit": null,
+    "sha256": "45fc6f6a1809edeb37155a69c5a64756fd8405107ee396cdf9e777c50c2ffd55",
+    "bytes": 418756,
+    "width": 966,
+    "height": 311,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:10Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 126630,
+      "sha256": "31c578cc7b49eeae82ca2b3ff71a678de490df1a5ed2231055ea476039a6e5a8",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        91,
+        1024,
+        330
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.822266
+      ],
+      "aspect_h_over_w": 0.322266
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 523663,
+      "sha256": "0752284e1d0337ac684282c806d50bc9b4a039cdd00685b6a9e12da091e07b21",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        91,
+        1024,
+        330
+      ],
+      "uv": [
+        0.0,
+        0.177734,
+        1.0,
+        0.822266
+      ],
+      "aspect_h_over_w": 0.322266
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 45912,
+      "sha256": "c4f421df465bbd7079798e3a15411b1797651816a7baa37e87550da826a59a7f",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        45,
+        512,
+        165
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.322266
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    966,
+    311
+  ],
+  "job_id": "gear/pogoform-play-furniture",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__pogoform-play-furniture/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

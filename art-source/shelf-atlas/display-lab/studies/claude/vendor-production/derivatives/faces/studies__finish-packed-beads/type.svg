@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 599.83 162.75" width="599.83" height="162.75">
+<!-- foamline · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "foamline", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="foamline-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="100" font-weight="900" font-style="italic" x="299.91" y="111.75" text-anchor="middle" xml:space="preserve">FOAMLINE</text>
+</defs>
+<rect id="badge" x="4" y="4" width="591.83" height="154.75" rx="16" fill="#1b2230"/>
+<g id="foamline-line-1-layers"><use xlink:href="#foamline-line-1" fill="#ff6a1a"/></g>
+</svg>

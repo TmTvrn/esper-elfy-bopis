@@ -1,0 +1,126 @@
+{
+  "name": "face",
+  "title": "Melt House ICE CREAM",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/face.png",
+    "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "sha256": "19dd6bb9f2c1e818ac5c9c4cfcb5d9088bfeccc1f5ddab963414fb3b9aefc963",
+    "bytes": 1361922,
+    "width": 1294,
+    "height": 705,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:05:21Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 116118,
+      "sha256": "247bc086a520ab60ef5d18a554eaff0512f2a3aaff87940084062154af66aeb3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        233,
+        1024,
+        558
+      ],
+      "uv": [
+        0.0,
+        0.227539,
+        1.0,
+        0.772461
+      ],
+      "aspect_h_over_w": 0.544922
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 851590,
+      "sha256": "157d133e96bcd3dff02bc546867739c647effcdfd28ceb9abc2fe494f841d62f",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        233,
+        1024,
+        558
+      ],
+      "uv": [
+        0.0,
+        0.227539,
+        1.0,
+        0.772461
+      ],
+      "aspect_h_over_w": 0.544922
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 39914,
+      "sha256": "a37a0a0971c101c99a924a3835cfccf40da3e85eef0edc2e3127b85b09379f71",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        116,
+        512,
+        279
+      ],
+      "uv": [
+        0.0,
+        0.228516,
+        1.0,
+        0.773438
+      ],
+      "aspect_h_over_w": 0.544922
+    }
+  ],
+  "job_id": "retail/melt-house-counter",
+  "family": "signs",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b",
+    "master_px": [
+      1344,
+      756
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "food",
+    "title": "Ice cream counter",
+    "note": null
+  }
+}

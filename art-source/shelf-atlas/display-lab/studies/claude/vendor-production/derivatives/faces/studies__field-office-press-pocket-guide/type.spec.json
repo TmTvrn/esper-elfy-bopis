@@ -1,0 +1,58 @@
+{
+ "canvas": [
+  720,
+  1372
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "Field",
+   "x": 62,
+   "y": 150,
+   "anchor": "start",
+   "size": 118.18181818181817,
+   "fill": "#f1e6cf",
+   "tracking": -0.01
+  },
+  {
+   "text": "Office",
+   "x": 62,
+   "y": 238,
+   "anchor": "start",
+   "size": 118.18181818181817,
+   "fill": "#f1e6cf",
+   "fit": 330,
+   "tracking": -0.01
+  },
+  {
+   "text": "Press",
+   "x": 420,
+   "y": 236,
+   "anchor": "start",
+   "size": 96.96969696969697,
+   "italic": true,
+   "fill": "#151515",
+   "fit": 230
+  },
+  {
+   "text": "VITREEL",
+   "x": 40,
+   "y": 985,
+   "anchor": "start",
+   "font": "Liberation Sans",
+   "weight": 400,
+   "size": 73.97260273972603,
+   "fill": "#d8382a",
+   "fit": 185,
+   "tracking": 0.02
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "studies/field-office-press-pocket-guide",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a"
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/type-outlined.svg",
+  "output_size": [
+    591.5,
+    647.18
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 600,
+      "italic": false,
+      "file": "InterDisplay-SemiBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Sprout",
+    "RIOT",
+    "PLANT BURGERS",
+    "House Stack   Crunch Double",
+    "SIDES",
+    "Twist Fries   Loaded Twists",
+    "DRINKS",
+    "Cloud Fizz   Blue Pop"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/type-spec.json",
+  "spec_sha256": "6a4c0657377527b82c5d169f0f9ac9cde4f1bc3c019d445bf85dbbfd9b292e22",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/sprout-riot-menu/sprout-riot-menu_master.jpg",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "45bf2b38cf422f98132a3d3354f3a01c4c1f1c74bd1bc5013cf35a9a241f967a",
+      "pixels": [
+        1344,
+        756
+      ]
+    }
+  ],
+  "proposed_use": "Plant burger menu",
+  "board": "food",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sprout-riot-menu.txt",
+  "notes": "Marker-script Sprout, one-letter-per-scrap RIOT, then the menu rows exactly as the master prints them.",
+  "job_id": "retail/sprout-riot-menu",
+  "placement": {
+    "board": "food",
+    "title": "Plant burger menu",
+    "note": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "canvas": [
+  1122,
+  1402
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "round": 8,
+ "lines": [
+  {
+   "text": "Ravine",
+   "x": 555,
+   "y": 200,
+   "size": 206.3273727647868,
+   "fill": "#e0702a",
+   "outline": {
+    "color": "#3a1c0c",
+    "width": 6
+   },
+   "fit": 520,
+   "tracking": -0.02
+  },
+  {
+   "text": "CLUB",
+   "x": 565,
+   "y": 285,
+   "size": 99.03713892709766,
+   "fill": "#a8a83a",
+   "outline": {
+    "color": "#2f2f10",
+    "width": 5
+   },
+   "fit": 300,
+   "tracking": 0.02
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/ravine-club-trail-pack",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138"
+ }
+}

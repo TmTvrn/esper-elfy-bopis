@@ -1,0 +1,20 @@
+blinkcase
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for blinkcase (gear/blinkcase-orbit-charm), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · gear/blinkcase-orbit-charm
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blinkcase/blinkcase-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blinkcase/blinkcase-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-confetti-charms.png
+
+Prompt
+Produce a single square campaign still for a zipper charm. Macro fashion-accessory photography in a precise indigo set, cold violet rim and cherry bounce, thin clean glints. In the top fifth of the dark backdrop put the single word “blinkcase” in the exact airbrushed lowercase logo style of image 1, polished chrome rims, soft multicolor reflections, tiny scattered square pixels and a hairline silver orbit. No other text anywhere. Use reference 2 only for the lilac pearl finish and stage colors. Use reference 3 ONLY for the transparent shaker construction. Absolutely no letters from the last reference.
+
+Crop close to the rounded corner of a boxy iridescent lavender case. The body sweeps in from upper left to middle, casting a dense blue shadow. Show a real silver zipper with its slider pulled partway around this corner, teeth visibly separated to one side. From the slider and a tiny functioning silver swivel clasp at center dangles the oversized hero, one clear oval resin orbital charm caught swinging down towards the right. Keep all of the charm, its gentle shadow and entire clip clear against midnight blue. A thick, optically clear toroidal lip turns in a continuous curve around a transparent hollow center, tiny fused seam visible on the edge. A very fine chrome line orbits one candy-pink planet mounted inside. A loose spill of delicate individually die-cut foil stars in fuchsia, icy blue, citrus and gold clusters at the LOWEST point inside the tilted charm by gravity. Three stray stars are still falling. The upper half of the cavity is visibly empty, transparent air. Let the light throw one refracted rainbow caustic on the ground nearby, hold reflections off the stars, focused along the transparent edge. Keep this simple and physical, no loose confetti elsewhere, no people, no faces, no phones, no UI, no poster collage.
+
+Original master · 1254 × 1254 px · native, no upscaling

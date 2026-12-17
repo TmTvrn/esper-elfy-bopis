@@ -1,0 +1,122 @@
+{
+  "name": "face",
+  "title": "Plushtosh",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+    "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "sha256": "991d477541177c0414893f3b341b4db46827984f8db09ec5498b4f8acc0a6345",
+    "bytes": 235622,
+    "width": 1066,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:00Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 26300,
+      "sha256": "91905fa524dfb3903adc1cb6250401eb569818a7d2ffcd7194bafb2232703c9f",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        56,
+        1024,
+        144
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 201583,
+      "sha256": "68a575d42897b727d5708f6bec2f54c7c4c016e1074602f039594a6d6ba59062",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        56,
+        1024,
+        144
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 9478,
+      "sha256": "dedf0342ea6d34f7deeefd176e524161b8801ff7873843a9671b57185cbe5bbc",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        28,
+        512,
+        72
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.78125
+      ],
+      "aspect_h_over_w": 0.140625
+    }
+  ],
+  "job_id": "toys/plushtosh-pillow-wrap",
+  "family": "plush",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "soft",
+    "note": null
+  }
+}

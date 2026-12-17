@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "Wingman",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png",
+    "commit": "d71ef736ea04320000a106b278eef46e7201ea65",
+    "sha256": "89c3569ed103a55cc6bac79603257579f0c730779d56cb75fbee27f8dedb2433",
+    "bytes": 1864657,
+    "width": 1570,
+    "height": 885,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:03:33Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 157630,
+      "sha256": "3926c12b224603b06551cb11c82fd0e0566f88b24fc259bf3650ffb5ff3ac62a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        223,
+        1024,
+        577
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.782227
+      ],
+      "aspect_h_over_w": 0.563477
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 735189,
+      "sha256": "7298ef79c3e8f85bc3303131dbb528a74e24537527db58cab1de21b0c61c611a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        223,
+        1024,
+        577
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.782227
+      ],
+      "aspect_h_over_w": 0.563477
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 52924,
+      "sha256": "65446fa21d561d617ced5cd5c37eb08299ea7bbe69ad3dd1362574dda2934076",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        111,
+        512,
+        289
+      ],
+      "uv": [
+        0.0,
+        0.21875,
+        1.0,
+        0.783203
+      ],
+      "aspect_h_over_w": 0.564453
+    }
+  ],
+  "job_id": "toys/wingman-pilot-duo",
+  "family": "cabinet-portal",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Wingman pilots"
+  }
+}

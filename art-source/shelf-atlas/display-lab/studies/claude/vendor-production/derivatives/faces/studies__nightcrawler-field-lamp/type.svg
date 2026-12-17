@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 991 1505" width="991" height="1505">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="143.74" font-weight="900" font-style="italic" letter-spacing="-4.31" x="495" y="265" text-anchor="middle" xml:space="preserve">Nightcrawler</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96.29" font-weight="900" font-style="italic" x="478" y="428" text-anchor="middle" xml:space="preserve">Club</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#c8f03a" stroke="#c8f03a" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#8a3fd1" stroke="#8a3fd1" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#3a1f4f" stroke="#3a1f4f" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#type-line-2" fill="#d6f53a" stroke="#d6f53a" stroke-width="10" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,131 @@
+{
+  "name": "mark",
+  "title": "ZipZap CAMP GOODS",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/mark.png",
+    "commit": null,
+    "sha256": "57c47bfb3e0b1dfcaac2a6a80ea3d1b8533775cf07cab1c2e1f8ec27941379ca",
+    "bytes": 295444,
+    "width": 588,
+    "height": 205,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+    "made": "2026-12-17T20:06:01Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 147714,
+      "sha256": "30fd4f43a178da774a672bf1d2b5414bce2d574847d25e1fa559f902c93e3a84",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        77,
+        1024,
+        357
+      ],
+      "uv": [
+        0.0,
+        0.152344,
+        1.0,
+        0.849609
+      ],
+      "aspect_h_over_w": 0.348633
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 593028,
+      "sha256": "728b5b78ad85825335ef531423bb4d5e3a626e7562892a24d65402ba5a6dc1d9",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        77,
+        1024,
+        357
+      ],
+      "uv": [
+        0.0,
+        0.152344,
+        1.0,
+        0.849609
+      ],
+      "aspect_h_over_w": 0.348633
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 59634,
+      "sha256": "9fa742ce3a65e85342237ef113064d3e8fe6cae412df673b711fa1fcfa3ab4b0",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        38,
+        512,
+        179
+      ],
+      "uv": [
+        0.0,
+        0.152344,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.349609
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    588,
+    205
+  ],
+  "job_id": "retail/zipzap-camp-goods-foldout",
+  "family": "music",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "trail",
+    "note": "Two boxed shelters under the left path.",
+    "title": "Packable campsite"
+  }
+}

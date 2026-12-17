@@ -1,0 +1,64 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/type-outlined.svg",
+  "output_size": [
+    656.83,
+    184.31
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "file": "InterDisplay-ExtraBoldItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Drainlight"
+  ],
+  "spec": {
+    "name": "drainlight",
+    "lines": [
+      {
+        "text": "Drainlight",
+        "font": "Inter Display",
+        "weight": 800,
+        "italic": true,
+        "size": 116,
+        "tracking": 0.0,
+        "case": "as-is",
+        "fill": "#2fd6b8",
+        "round": 8,
+        "outline": {
+          "color": "#0b4a44",
+          "width": 10
+        }
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Turquoise rounded italic standing in for the pipe script.",
+      "job": "retail/sewer-mermaid-valve-mist",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "scent"
+    }
+  },
+  "spec_sha256": "5949b51e86bb27c3e9b4097a1cee99bf093a2220b02f6bec71949b8a355a3612",
+  "sources": [],
+  "proposed_use": null,
+  "board": "scent",
+  "prompt": null,
+  "notes": "Turquoise rounded italic standing in for the pipe script.",
+  "job_id": "retail/sewer-mermaid-valve-mist",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc"
+}

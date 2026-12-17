@@ -1,0 +1,24 @@
+job_id	status	outputs	face_px	note
+gear/patchbay-mini-synth	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1152x864	full-bleed sign, identity warp; mark=PATCHBAY logo with coupler (flat key); type re-sets PATCHBAY + BEND/THE/BEAT
+gear/fix-flow-effects-dial	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1138x1177	die-cut hanging card on slate: hand-placed polygon, hanger slot punched; mark=Fix&Flow wordmark (grabcut); type Fix & Flow + ECHO MIX
+gear/lord-of-the-dings-chime-game	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	full-bleed square front; mark=CROWN CHIMES shield (polygon); type Caladea CROWN/CHIMES
+retail/taffy-circuit-pixel-pod	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	full-bleed square front; original bead/candy lettering kept as printed (mark=TAFFY CIRCUIT logo with bead orbit, counters punched); type.svg is an editable stand-in only
+retail/wildflower-frequency-sound-vase	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1254x1254	full-bleed square front; mark=Wildflower FREQUENCY lettering (contour lines dropped, letter fills kept)
+studies/jireh-rift-echo-drums	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1152x864	full-bleed black box front; mark=RIFT pads + ECHO DRUMS on transparency
+retail/echo-pulse-makers	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	644x644	scene photo; face=round drum head (circular alpha; tag and stand lip stay in front), face-2=kraft tag; mark=inked wave + red striker
+retail/think-drip-makers	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	210x388	scene photo with hands (excluded); face=sleeve top, rotated upright, lower-right corner hidden by acrylic board left transparent; small native size 210x388; mark=printed maze panel from the lid; type drops the invented TM
+retail/tideform-makers	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	223x282	scene photo; face=hanging blade sign, face-2=tilted rune-wheel panel; mark=spiral drop (cyan key)
+gear/arrowhead-ranch-trail-shelter	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1152x864	full-bleed sign/box face; mark=stone arrowhead emblem
+gear/bunker-boy-trail-beacon	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	449x740	blister card: printed card under clamshell, 4-corner warp; mark=BUNKER BOY badge (polygon); type adds TRAIL BEACON from queue title
+gear/campoodle-nesting-flask	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	864x1152	full-bleed portrait print; mark=Campoodle Outdoors lettering
+gear/ravine-club-trail-pack	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1122x1402	full-bleed portrait print (daypack product); mark=whole Ravine Club patch incl. navy border
+retail/buck-wild-camp-kitchen	ready	face-2.png,face-3.png,face-4.png,face-5.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1255x1225	4-item Flipstone sheet: face=all four on transparency, face-2..5=spoon, jar, loaf, skillet; mark=mascot cut flat at the jar lid line
+retail/zipzap-camp-goods-foldout	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	full-bleed foldout print; mark=ZipZap felt letters + CAMP GOODS patch
+studies/field-office-press-pocket-guide	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	720x1372	card in jacket pocket: straightened, part below pocket edge transparent (diagonal); mark=Vitreel stained-glass resident
+studies/nightcrawler-field-lamp	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	991x1505	straight-on card, chamfered die-cut polygon, hanger slot punched; mark=Nightcrawler lettering + wooden Club sign
+gear/coat-field-folding-room	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	full-bleed box front; mark=arched window diorama (die-cut arch)
+gear/precision-finish-craft-paints	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1536x1024	full-bleed box front; mark=PRECISION FINISH MODEL PAINTS lockup (HSV key + banner polygon)
+toys/doodlevolt-stroke-kit	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1257x400	open case top-down; face=lid logo panel, face-2=whole open case; mark=Doodlevolt lettering + ART SUPPLIES
+toys/kiln-and-line-light-tiles	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1084x952	3/4 box: front panel perspective-corrected; mark=poured-glass Kiln & Line plaque
+toys/paintpuddle-studio-roller-pods	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1139x1148	flat-lay lid, straight-on; mark=Paintpuddle lettering + asterisk + STUDIO
+toys/scribblepop-star-stamps	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	578x704	open star compact: face=logo lid (die-cut star), face-2=whole open compact; mark=Scribblepop lettering

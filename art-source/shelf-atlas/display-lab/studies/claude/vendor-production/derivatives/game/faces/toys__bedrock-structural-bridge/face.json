@@ -1,0 +1,123 @@
+{
+  "name": "face",
+  "title": "BEDROCK STRUCTURAL LIFT BRIDGE",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/face.png",
+    "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310",
+    "sha256": "9ec8cfdcaf16b653fb488007c302afa9b4fafe665333a2652f17bdb600dff874",
+    "bytes": 706653,
+    "width": 908,
+    "height": 444,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+    "made": "2026-12-17T20:01:30Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 109284,
+      "sha256": "95af4229224da9eb0af0644fa7ecd7d59a8434feac7624f7ef1854f0a99d1608",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        5,
+        1024,
+        501
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.990234
+      ],
+      "aspect_h_over_w": 0.489258
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 771254,
+      "sha256": "bd0b7d57ea816be8a0cf154d5db6a80c56d5f5f31789d6c76d57a566a90e8cc3",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        5,
+        1024,
+        501
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.990234
+      ],
+      "aspect_h_over_w": 0.489258
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 33792,
+      "sha256": "098170b77785e0dd8abd76fb283d818fc616a2c93b82a0ddafb2316f49b70837",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        3,
+        512,
+        250
+      ],
+      "uv": [
+        0.0,
+        0.011719,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.488281
+    }
+  ],
+  "job_id": "toys/bedrock-structural-bridge",
+  "family": "salvage-construction",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/face.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/face.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+    "master_px": null,
+    "quad": null
+  },
+  "placement": {
+    "board": "construction",
+    "note": "Lift bridge on lower shelf.",
+    "title": "Lift Bridge"
+  }
+}

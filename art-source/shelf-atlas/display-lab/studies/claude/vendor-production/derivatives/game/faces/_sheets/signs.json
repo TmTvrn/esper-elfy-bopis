@@ -1,0 +1,867 @@
+{
+  "name": "signs",
+  "kind": "sheet",
+  "status": "ready",
+  "layout": {
+    "grid": [
+      8,
+      8
+    ],
+    "cell_px": 192,
+    "inset_px": 4,
+    "sheet_px": 1536,
+    "order": "row-major from top-left; crop = [192*(i%8)+4, 192*floor(i/8)+4, 184, 184]",
+    "background_rgb": [
+      250,
+      240,
+      212
+    ],
+    "alpha": "none"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "74458d436c53867a576920217dc0cd87d0210b78",
+    "made": "2026-12-17T20:07:16Z",
+    "params": {
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none"
+    }
+  },
+  "colour_space": "sRGB",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "signs.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 268162,
+      "sha256": "7342dcae5269c62c9952adfd6bd70044d7511c5b2df7b366ab1d5afa793486da",
+      "gpu_bytes_rgba8_mips": 12582904
+    },
+    {
+      "file": "signs.png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1546505,
+      "sha256": "d87e2a5fe97cf93fdb6e770fc4420dfa6607834839113ea29ce1dcbd76a51d15",
+      "gpu_bytes_rgba8_mips": 12582904
+    }
+  ],
+  "cells": [
+    {
+      "index": 0,
+      "col": 0,
+      "row": 0,
+      "crop_px": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.146825,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__turbo-fern-identity/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "caf489bca39ae396aeef17b75acb85470a78b9b57b1dbea5b5aaf0a7b07d2274",
+        "bytes": 585228,
+        "width": 1082,
+        "height": 504,
+        "mode": "RGBA"
+      },
+      "job_id": "gear/turbo-fern-identity",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__turbo-fern-identity",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493"
+    },
+    {
+      "index": 1,
+      "col": 1,
+      "row": 0,
+      "crop_px": [
+        196,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.75,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-queue-board/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "6bcbab497c46663572c1ab03f7ccb080e78936db73bc292bbf2988ef76a230cb",
+        "bytes": 1272051,
+        "width": 864,
+        "height": 1152,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/jelly-milk-queue-board",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__jelly-milk-queue-board",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "55d5cef3615dbd1c7572ac4ac4945272a166ca599614b31114f227666980d6a0"
+    },
+    {
+      "index": 2,
+      "col": 2,
+      "row": 0,
+      "crop_px": [
+        388,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.777778,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__jelly-milk-side-menu/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "dd8ff9a366e572190a6da4f04e8e24674590893632f7b4558b4f0a02d2756206",
+        "bytes": 1034045,
+        "width": 1344,
+        "height": 756,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/jelly-milk-side-menu",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__jelly-milk-side-menu",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e09da821077b2273354bf0a0b88c7c73c9c2f0e37963bb4c5fbaa767ff7db97f"
+    },
+    {
+      "index": 3,
+      "col": 3,
+      "row": 0,
+      "crop_px": [
+        580,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.835461,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__melt-house-counter/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "19dd6bb9f2c1e818ac5c9c4cfcb5d9088bfeccc1f5ddab963414fb3b9aefc963",
+        "bytes": 1361922,
+        "width": 1294,
+        "height": 705,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/melt-house-counter",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__melt-house-counter",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b"
+    },
+    {
+      "index": 4,
+      "col": 4,
+      "row": 0,
+      "crop_px": [
+        772,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.08554,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__power-pros-dock/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "efbea20b8d7c43948090e176f60f676d43130752a5f241c8ce54098c73f6766e",
+        "bytes": 431327,
+        "width": 533,
+        "height": 491,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/power-pros-dock",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__power-pros-dock",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf"
+    },
+    {
+      "index": 5,
+      "col": 5,
+      "row": 0,
+      "crop_px": [
+        964,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.26087,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rh-hvac-access-panel/face-2.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "2f8502c16e9985f7179f273042a9f63ec90723f6bce3fc296d10393fa300d8b4",
+        "bytes": 286034,
+        "width": 464,
+        "height": 368,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/rh-hvac-access-panel",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__rh-hvac-access-panel",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/rh-hvac-access-panel/rh-hvac-access-panel_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f1878e4a96c98d60b2c6f538ca76b3698d3b10da5c96ac0f0e4cf6fea0ef7f7c"
+    },
+    {
+      "index": 6,
+      "col": 6,
+      "row": 0,
+      "crop_px": [
+        1156,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.683891,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rh-hvac-access-panel/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "b93315ec0794f76cefc68280a1523872e27a37f74b4c9066bc93cef9a66a3558",
+        "bytes": 116036,
+        "width": 225,
+        "height": 329,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/rh-hvac-access-panel",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__rh-hvac-access-panel",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/rh-hvac-access-panel/rh-hvac-access-panel_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "f1878e4a96c98d60b2c6f538ca76b3698d3b10da5c96ac0f0e4cf6fea0ef7f7c"
+    },
+    {
+      "index": 7,
+      "col": 7,
+      "row": 0,
+      "crop_px": [
+        1348,
+        4,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.777778,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sprout-riot-menu/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "d64982549303b6bc381d1962a080e958c2bf2cd7b3b9e7bd24c064cd520be78c",
+        "bytes": 1454993,
+        "width": 1344,
+        "height": 756,
+        "mode": "RGBA"
+      },
+      "job_id": "retail/sprout-riot-menu",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__sprout-riot-menu",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/sprout-riot-menu/sprout-riot-menu_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "45bf2b38cf422f98132a3d3354f3a01c4c1f1c74bd1bc5013cf35a9a241f967a"
+    },
+    {
+      "index": 8,
+      "col": 0,
+      "row": 1,
+      "crop_px": [
+        4,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__vitra-floor-track-tiles/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "25c1dd7fa338a3b6a3a7ed74fbca779a8000c6538f77b5570688f941135ff4da",
+        "bytes": 28756,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "retail/vitra-floor-track-tiles",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__vitra-floor-track-tiles",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "7bedd21e82300663d39eec918ff5ca560335d6ca10c050a7dc7e7866ce3f4f98"
+    },
+    {
+      "index": 9,
+      "col": 1,
+      "row": 1,
+      "crop_px": [
+        196,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "7ece175d60ab085dfbd027390e763296d9ac5c7e2c7fbdf5a65896f9dc443d0a",
+        "bytes": 20189,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-bloblight",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-bloblight",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651"
+    },
+    {
+      "index": 10,
+      "col": 2,
+      "row": 1,
+      "crop_px": [
+        388,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bubble-gel/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "6d8a75f14386ecb18992cf8a1203b0a1d9f45438ed48cfa672f31a582cbafa90",
+        "bytes": 13348,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-bubble-gel",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-bubble-gel",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bubble-gel.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "b7c461972564ba08da051ddce3d98cf82306b48baea735ef62d7eb0cd8ffab3b"
+    },
+    {
+      "index": 11,
+      "col": 3,
+      "row": 1,
+      "crop_px": [
+        580,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-cobalt-glaze/face-2.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "9ccf9559588ddf152e33bd05b1ac65c4b89398cd332295df2f8defb936274340",
+        "bytes": 17257,
+        "width": 64,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-cobalt-glaze",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-cobalt-glaze",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-cobalt-glaze.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e897b47b73f17bc690312506b7ae45e338bd35bfb56d72d9fefd33888932688e"
+    },
+    {
+      "index": 12,
+      "col": 4,
+      "row": 1,
+      "crop_px": [
+        772,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-cobalt-glaze/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "2b3070dd925b278d103aaae87acf0a578478b78434aeaf6493457e685f04c637",
+        "bytes": 67511,
+        "width": 256,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-cobalt-glaze",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-cobalt-glaze",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-cobalt-glaze.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e897b47b73f17bc690312506b7ae45e338bd35bfb56d72d9fefd33888932688e"
+    },
+    {
+      "index": 13,
+      "col": 5,
+      "row": 1,
+      "crop_px": [
+        964,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 8.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-double-slime/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "13533c04d242f00d5aa5088926e9be3df22062552930973fd08e06c130b78994",
+        "bytes": 56177,
+        "width": 512,
+        "height": 64,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-double-slime",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-double-slime",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-double-slime.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "db3f5bddd1fdc3ec3d1bedf2237f49651c80bb2871fd103e21c1ff12be214746"
+    },
+    {
+      "index": 14,
+      "col": 6,
+      "row": 1,
+      "crop_px": [
+        1156,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-glow-fangs/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "d38f02ee81604c6e14dfb996844047e716f309990f2df471082afd5d8b36b627",
+        "bytes": 10061,
+        "width": 64,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-glow-fangs",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-glow-fangs",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-glow-fangs.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "18e99378c37844e4357af4f6bf912614573d0f301960ac377641794e51cd2889"
+    },
+    {
+      "index": 15,
+      "col": 7,
+      "row": 1,
+      "crop_px": [
+        1348,
+        196,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.68559,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/face-2.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "451dab7330b32d3541d6261e13471fb7f5bbadf5b72202841594114d6081a3b0",
+        "bytes": 1147831,
+        "width": 628,
+        "height": 916,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/finish-iridescent-serif",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-iridescent-serif",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568"
+    },
+    {
+      "index": 16,
+      "col": 0,
+      "row": 2,
+      "crop_px": [
+        4,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-iridescent-serif/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "553793b6b6ae9cafd813fb43ba667857daf94f89347d49bdaa466e6bea4c0bf8",
+        "bytes": 89357,
+        "width": 256,
+        "height": 256,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-iridescent-serif",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-iridescent-serif",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568"
+    },
+    {
+      "index": 17,
+      "col": 1,
+      "row": 2,
+      "crop_px": [
+        196,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 2.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-liquid-chrome/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "d1846dfebde34d678e43854ea43e5d3cb4e2bf992fd5209d47073edde3c06428",
+        "bytes": 54105,
+        "width": 256,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-liquid-chrome",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-liquid-chrome",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "22b568610fd10de310a5aa67b4b5355a9c3afad1dac9bbe3f0a507e3bb9aa05e"
+    },
+    {
+      "index": 18,
+      "col": 2,
+      "row": 2,
+      "crop_px": [
+        388,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/face-2.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "b6219f186d660614204b08dba97f293b237f9a7d6181d0b5e4b7c4f0ad108b2c",
+        "bytes": 30797,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-orange-blue-flock",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-orange-blue-flock",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f"
+    },
+    {
+      "index": 19,
+      "col": 3,
+      "row": 2,
+      "crop_px": [
+        580,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-orange-blue-flock/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "30fd656fec1d70d5126dbac64a60df906f3180c03324a2766a0fe0d9dfbd0f77",
+        "bytes": 30096,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-orange-blue-flock",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-orange-blue-flock",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f"
+    },
+    {
+      "index": 20,
+      "col": 4,
+      "row": 2,
+      "crop_px": [
+        772,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-packed-beads/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "64a8c7262eec1de5c26b1dce4fd66662c20395767cf68db0e17c91621935e6c1",
+        "bytes": 124880,
+        "width": 256,
+        "height": 256,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-packed-beads",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-packed-beads",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b"
+    },
+    {
+      "index": 21,
+      "col": 5,
+      "row": 2,
+      "crop_px": [
+        964,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-rainbow-panels/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "efebe349545358cb39fbe70ed690fe812748e2e24be871d59874d60a178134ea",
+        "bytes": 30927,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-rainbow-panels",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-rainbow-panels",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-rainbow-panels.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "2de200321367e5f6cbab3b9c6be9bcabb1405df288ce54f676d34f7d5c2e1403"
+    },
+    {
+      "index": 22,
+      "col": 6,
+      "row": 2,
+      "crop_px": [
+        1156,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.099815,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face-2.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "2724fa2bdf38e7f8a33b8930c4912bcea3bcdb82efb9148da2b64a5435e1b65e",
+        "bytes": 1925063,
+        "width": 1190,
+        "height": 1082,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/finish-red-lacquer",
+      "face": "face-2",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-red-lacquer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb"
+    },
+    {
+      "index": 23,
+      "col": 7,
+      "row": 2,
+      "crop_px": [
+        1348,
+        388,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-red-lacquer/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "713cb8792ce696a8829ff08f7845a2f8a950e03b58dd331f65547e104a5c7c24",
+        "bytes": 13617,
+        "width": 64,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-red-lacquer",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-red-lacquer",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb"
+    },
+    {
+      "index": 24,
+      "col": 0,
+      "row": 3,
+      "crop_px": [
+        4,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 1.0,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-ruby-gummy/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "5c548118c85ae0714a8e3bf04bbcc85a8754ad403feedd0a31cd22c795288184",
+        "bytes": 33991,
+        "width": 128,
+        "height": 128,
+        "mode": "RGB"
+      },
+      "job_id": "studies/finish-ruby-gummy",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__finish-ruby-gummy",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "93dc530f31ef4d2470ab18c41b8f9e96818e966f0622950d374b2431339b57c1"
+    },
+    {
+      "index": 25,
+      "col": 1,
+      "row": 3,
+      "crop_px": [
+        196,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 3.559701,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-plate/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "ef2353da45c678dd0f03407d8ef3ec4df8c813708ceab2432d2efb4fbada1ce5",
+        "bytes": 110318,
+        "width": 477,
+        "height": 134,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/gritvow-plate",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__gritvow-plate",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8"
+    },
+    {
+      "index": 26,
+      "col": 2,
+      "row": 3,
+      "crop_px": [
+        388,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 3.73913,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__gritvow-sweepvolt/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "157ef1749ee7a25e4a112017bbd5939ba92d007e61468ca098f5933eb063c315",
+        "bytes": 17500,
+        "width": 172,
+        "height": 46,
+        "mode": "RGBA"
+      },
+      "job_id": "studies/gritvow-sweepvolt",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__gritvow-sweepvolt",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077"
+    },
+    {
+      "index": 27,
+      "col": 3,
+      "row": 3,
+      "crop_px": [
+        580,
+        580,
+        184,
+        184
+      ],
+      "source_aspect_w_over_h": 0.5,
+      "source_crop_px": null,
+      "status": "ready",
+      "source": {
+        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__mikes-hidden-workshop/face.png",
+        "commit": "c9b162a370db3af67846f9860ce9ca962ade3fcc",
+        "sha256": "66a1993648adb4aaf250dac5942d9e1fb5b24a83fe2d4df87a5df7f9ec91bde2",
+        "bytes": 62618,
+        "width": 128,
+        "height": 256,
+        "mode": "RGB"
+      },
+      "job_id": "studies/mikes-hidden-workshop",
+      "face": "face",
+      "game_derivative_dir": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/studies__mikes-hidden-workshop",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/mikes-hidden-workshop/mikes-hidden-workshop_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "master_sha256": "beb69e3ec54cac5093372512ffbac655ea3fb3b602b665245207c63a7a2d8675"
+    }
+  ],
+  "family": "signs",
+  "wired": false
+}

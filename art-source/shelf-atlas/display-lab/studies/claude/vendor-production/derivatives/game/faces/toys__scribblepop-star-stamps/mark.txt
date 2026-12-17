@@ -1,0 +1,21 @@
+Scribblepop
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for Scribblepop (toys/scribblepop-star-stamps), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/scribblepop-star-stamps
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/scribblepop/scribblepop-scene.png
+
+Prompt
+Editorial product photograph, near overhead, widescreen landscape format. A richly colored tactile drawing kit like a collector's treasure on matte black tabletop. A violet hinge case opened out like a book, left inside lid and right fitted tray, all corners visible. A little torn ivory sketch paper angled on the right side of the arrangement. Side lighting reveals real ink, dust, scuffs and rainbow foil. 
+
+Put the whole “Scribblepop” logo from image 1 across the inside lid in one line, reproducing each letter's personality including the diagonal crayon grain in orange b, fleshy wet and outlined letters, brilliant color contrasts and little doodled crown. Dress the lid with a few tiny abstract doodles and one blank round iridescent foil seal. No other letters anywhere. Use the scalloped rainbow star case at lower right of reference two as the basis of the real kit inside. 
+
+Build a large rounded five-point star of thick concentric wax stencil bands, hot pink, red, orange, yellow and gold inside a deep violet star-shaped well, around a snug, solid black star core. Softly matte and visibly separable. The orange band is lifted OUT so leave one obvious dark recessed star-shaped gap of even width between red and yellow bands. Lay that missing piece, an orange five-pointed hollow wax star, flat on the sketch paper beside the case. Alongside it on the page show a single fresh stamp of an orange five-point star outline made by the band, same scale and shape, with broken edges of pressed wax. Just below the print show a short row of brisk diagonal hatch marks drawn with its edge, matching the grain on the orange b. A few wax crumbs catch the light. One real kit, a clear demonstration. Exclude human figures, hands, faces, animals, words on seal, website, UI or other props.
+
+Original master · 1536 × 1024 px · native, no upscaling

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 587.63 168.71" width="587.63" height="168.71">
+<!-- glass-grove · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "glass-grove", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="glass-grove-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="84" font-weight="400" letter-spacing="5.04" x="293.82" y="89.53" text-anchor="middle" xml:space="preserve">GLASS GROVE</text>
+<text id="glass-grove-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="34" font-weight="400" letter-spacing="10.2" x="293.82" y="125.13" text-anchor="middle" xml:space="preserve">LIGHT TREE</text>
+</defs>
+<rect id="badge" x="5.5" y="5.5" width="576.63" height="157.71" rx="2" fill="#cfe3e6" stroke="#b7975a" stroke-width="3" stroke-linejoin="round"/>
+<g id="glass-grove-line-1-layers"><use xlink:href="#glass-grove-line-1" fill="#6c5a3a"/></g>
+<g id="glass-grove-line-2-layers"><use xlink:href="#glass-grove-line-2" fill="#a8894f"/></g>
+</svg>

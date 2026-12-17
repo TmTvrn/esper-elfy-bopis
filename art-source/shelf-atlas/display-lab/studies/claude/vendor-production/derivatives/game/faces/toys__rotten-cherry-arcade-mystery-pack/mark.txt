@@ -1,0 +1,22 @@
+ROTTEN GLITCH ARCADE
+BOPIS game derivative · Transparent background · Logo · Ready
+
+Brand mark for ROTTEN GLITCH ARCADE (toys/rotten-cherry-arcade-mystery-pack), cut from the approved master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png at 3fc7db0. Placement is Astra's call.
+
+Exact original generation prompt
+
+ChatGPT Images · original generation
+Job · toys/rotten-cherry-arcade-mystery-pack
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rotten-cherry-arcade/rotten-cherry-arcade-scene-blind-bag.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rotten-cherry-arcade/rotten-cherry-arcade-scene-perfume.png
+art-source/shelf-atlas/display-lab/casting/refs/tracewalker.jpg
+
+Prompt
+Midnight arcade limited-edition collectible, one meticulously staged 3:2 product photograph on a satin midnight-blue laminate counter. Three objects, all edges clear in frame and outlined with thin cool reflections against a dark indigo sweep. At left an upright, fully sealed glossy black foil mystery pouch with finely heat-crimped seams, tall enough to hold both other objects. At right a single uncaptioned portrait trading card, 63 x 88 mm, standing with just a slight backward tilt on its rounded corners. Between them, a little closer to lens, the one collectible itself. The tiny figure stands half as tall as the card. Keep the card illustration unobstructed, all three silhouettes separate, convincing small shadows. Red rim light from stage left, lavender kicker skimming the figure, sharp focus throughout.
+
+Invent a local life form whose body has literally skipped a frame. Sculpt a chunky, thick, translucent violet vinyl ring in a pixel-art shape with offset stair-step edges, a notched crown on just one side, and a big exactly square open hole cut clean through the middle. Fit an optically clear thin insert across the opening so a SINGLE bright neon-yellow square pixel appears to float slightly off-center in the gap. Below the opening, embed tiny recessed square light cells in a cheeky lopsided pink grin. Hairline copper traces run toward four folded metal contacts that prop it up like a minute table. Lean the whole creature on its shorter contacts toward that runaway pixel. Borrow the circuitry and smile from reference 3, remove all standard animal and human features. Repeat the identical stair-step silhouette with its square hole, floating yellow pixel, crooked smile and contacts in a flat two-ink screenprint on the dark card using violet and volt yellow. No text on the card.
+
+Keep the pouch mostly quiet with the crinkles along its sides. A tightly stacked, original, glossy raised ink title taking its energy from reference one. Exactly “ROTTEN” in dripping acid-lime, above enormous “GLITCH” sculpted in candy-apple red lacquer with the ruby-glass depth of the bottle from reference two. Small pixelated hot pink “ARCADE” below. One split foil pixel heart at the pouch seam. NO additional words, numbers, cartoon mascots, cherries, other fruit, stems, leaves, food, bottle, perfume, people, arcade cabinet or web graphics.
+
+Original master · 1536 × 1024 px · native, no upscaling

@@ -1,0 +1,49 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/type-outlined.svg",
+  "output_size": [
+    627.5,
+    188.23
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BlobLight"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__finish-bloblight/type-spec.json",
+  "spec_sha256": "00081e4182fb457a7d78e59656f0c04688ce705acad06ef275ec68e1ddbc9bd1",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651",
+      "pixels": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "proposed_use": "BlobLight",
+  "board": "materials",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/finish-bloblight.txt",
+  "notes": "Rounded multicolour BlobLight on the lamp base.",
+  "job_id": "studies/finish-bloblight",
+  "placement": {
+    "board": "materials",
+    "title": "BlobLight",
+    "note": null
+  }
+}

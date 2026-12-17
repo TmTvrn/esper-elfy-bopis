@@ -1,0 +1,134 @@
+{
+  "name": "mark",
+  "title": "3 ACES SPLASH",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/mark.png",
+    "commit": "27075599d55f7e936172719e7bdca635f92102ec",
+    "sha256": "dbe82ca05917884f0c1c859110b9d429ffdd15a3b73a7405b6915966b54fdc49",
+    "bytes": 150186,
+    "width": 439,
+    "height": 185,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "9a626ed3fe27887e1087e38186696a79fd61a4e7",
+    "made": "2026-12-17T19:59:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 87414,
+      "sha256": "698af01240638b0334b3f44960b6802fb043f75d869cb97f68538d039a1769f0",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        40,
+        1024,
+        432
+      ],
+      "uv": [
+        0.0,
+        0.078125,
+        1.0,
+        0.921875
+      ],
+      "aspect_h_over_w": 0.421875
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 515735,
+      "sha256": "03d478d9bdabc9e48d27c8133c3334e3149d6b5a6a77934127b1a816edd1bef0",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        40,
+        1024,
+        432
+      ],
+      "uv": [
+        0.0,
+        0.078125,
+        1.0,
+        0.921875
+      ],
+      "aspect_h_over_w": 0.421875
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 39762,
+      "sha256": "2c17b84f7b779e64df71823374a8d322f6ab908f5bdae07c67caf11a3d7f9e38",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        20,
+        512,
+        216
+      ],
+      "uv": [
+        0.0,
+        0.078125,
+        1.0,
+        0.921875
+      ],
+      "aspect_h_over_w": 0.421875
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    439,
+    185
+  ],
+  "job_id": "gear/three-aces-splash-targets",
+  "family": "water",
+  "wired": false,
+  "upstream": {
+    "face_file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/mark.png",
+    "face_provenance": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/mark.json",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "master_sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35",
+    "master_px": [
+      1248,
+      832
+    ],
+    "quad": null
+  },
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  }
+}

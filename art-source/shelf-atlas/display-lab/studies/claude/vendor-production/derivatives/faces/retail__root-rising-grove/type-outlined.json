@@ -1,0 +1,82 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/type-outlined.svg",
+  "output_size": [
+    715.77,
+    175.85
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 400,
+      "italic": false,
+      "file": "InterDisplay-Regular.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 500,
+      "italic": false,
+      "file": "InterDisplay-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "ROOT & RISING",
+    "PLAY RUG"
+  ],
+  "spec": {
+    "name": "root-rising",
+    "lines": [
+      {
+        "text": "Root & Rising",
+        "font": "Inter Display",
+        "weight": 500,
+        "size": 84,
+        "tracking": 0.06,
+        "case": "upper",
+        "fill": "#3b332e"
+      },
+      {
+        "text": "Play rug",
+        "font": "Inter Display",
+        "weight": 400,
+        "size": 34,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#a45a3c"
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Wall wordmark re-set in a humanist sans; product line from the queue title.",
+      "job": "retail/root-rising-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#efe6d6",
+      "stroke": "#c9b79a",
+      "stroke_width": 3,
+      "rx": 6
+    }
+  },
+  "spec_sha256": "ddc471504872e7c26db12310873078620a335431c0a287ee98288777653bc590",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Wall wordmark re-set in a humanist sans; product line from the queue title.",
+  "job_id": "retail/root-rising-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8"
+}
