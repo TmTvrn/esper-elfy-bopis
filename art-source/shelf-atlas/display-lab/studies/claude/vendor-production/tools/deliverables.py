@@ -31,6 +31,19 @@ RANK = {'ready': 3, 'partial': 2, 'skipped': 1}
 # designs Astra processes itself (derivatives/faces/README.md skip list)
 ASTRA_DESIGNS = re.compile(r'sipzip|packier|\baster\b|calyx|daily.?pour|sludge.?wink|split.?grins|print.?set', re.I)
 
+# Astra's answers on issue #1 (2026-12-17 20:14 UTC). Jobs or categories listed here leave "Decisions".
+ASTRA_TS = '20:14'
+TUBS = {'toys/hazard-berry-charm-set', 'toys/mondomold-spiral-mold'}
+RESOLVED = [
+    ('Odd Orchid', 'Keep the crescent, textiles and logo. Hold the portrait panel out of runtime, because the faces read too close to people in costumes. Use folded sweaters and the mark until characters with original anatomy exist, and keep the master intact. Here `face-2.png` (the photo panel) is `runtime: hold`. `face.png` also contains that panel, so it is held as well until it is recropped to the crescent and logo; `mark.png` (crescent and logo) is `ok`. No separate textile face was extracted.'),
+    ('Back-of-card copy', 'Back copy may share a silhouette with a front blister on opposite surfaces. Keep text off seams, punched holes and clear plastic. Move carton side text onto an uninterrupted opaque spine, and keep the provisional sizes with explicit labels. Replace the `{{BLURB}}` filler with short in-world text drawn from the character records, with no invented safety or material claims.'),
+    ('Tubs', 'Correct Hazard Berry and Mondomold to tubs. `toys/hazard-berry-charm-set` and `toys/mondomold-spiral-mold` are being re-flatted as tubs, so their carton and blister spec mismatches are dropped from Decisions.'),
+    ('Priorities', 'Split Grins first, then the 420 × 320 Gunkworks box and Blueberry Current. Include high-quality product fits before expanding. Keep the full pollinator art: on Thrum, `pollinator.png` is the full-art deliverable and `pollinator.svg` is a flattened preview only.'),
+    ('Counting', 'Count unique product IDs separately from WebP exports and mixed shelf rows. See the headline counts above. W13–16 overlap W1–12. Each job keeps its own folder and proof.jpg, and the TSV links every proof.'),
+]
+RUNTIME_HOLD = {'retail/odd-orchid-apparel': {'face.png': 'hold (contains the portrait panel; recrop to crescent and logo)', 'face-2.png': 'hold (portrait photo panel)'}}
+EXTRA_NOTES = {'retail/thrum-nectar': 'pollinator.png is the full-art deliverable (keep the full pollinator art); pollinator.svg is a flattened preview only.'}
+
 CATS = {
     'Earth-plant log': re.compile(r'houseplant|leaf-shaped|Earth[- ](like|looking|type|plant|leaf|sprig|foliage|lawn|seedling|ivy|houseplant|poppy|succulent|toy|shopper)|real-world leaves', re.I),
     'Misspelled master': re.compile(r'misspell|garbl|typo|mis-?lettered|reads? "[^"]+" instead|keep master.s', re.I),
@@ -175,7 +188,10 @@ def main():
             'package_format': s0.get('package_format', ''), 'package_mm': s0.get('package_mm_WxHxD', ''),
             'px_per_mm': s0.get('px_per_mm', ''), 'flat_template': fl.get('template', ''),
             'flags': '; '.join(flags), 'skip_reasons': '; '.join(dict.fromkeys(skip)),
-            'notes': ' | '.join(fnotes.get(j, []))[:600],
+            'proof': rel(os.path.join(fd, 'proof.jpg')) if os.path.exists(os.path.join(fd, 'proof.jpg')) else '',
+            'runtime': '; '.join(f'{os.path.basename(p)}:{RUNTIME_HOLD.get(j, {}).get(os.path.basename(p), "ok")}'
+                                 for p in faces + [os.path.join(fd, 'mark.png')] if os.path.exists(p)) or 'n/a',
+            'notes': ((EXTRA_NOTES[j] + ' | ') if j in EXTRA_NOTES else '') + ' | '.join(fnotes.get(j, []))[:600],
         }
         rows.append(row)
         # decisions
@@ -243,8 +259,43 @@ def main():
         head = subprocess.run(['git', '-C', REPO, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     except Exception:
         head = ''
+    face_png = sorted(glob.glob(os.path.join(DER, 'faces/*/face.png')))
+    face_all = sorted(glob.glob(os.path.join(DER, 'faces/*/face*.png')))
+    marks = glob.glob(os.path.join(DER, 'faces/*/mark.png'))
+    proofs = glob.glob(os.path.join(DER, 'faces/*/proof.jpg'))
+    webp_all = [p for p in glob.glob(os.path.join(DER, 'game/faces/*/*.webp'))]
+    webp_drop = [p for p in webp_all if not p.endswith('-512.webp')]
+    sheets = glob.glob(os.path.join(DER, 'game/faces/_sheets/*.webp'))
+    flats_built = [r for r in rows if r['flat_svg']]
+    shelf = Counter()
+    for pj in glob.glob(os.path.join(DER, 'faces/*/proof.json')):
+        try:
+            pr = json.load(open(pj))
+        except Exception:
+            continue
+        shelf[os.path.basename(os.path.dirname(pj))] += 1
+        for nb in pr.get('neighbors', []):
+            shelf[os.path.basename(os.path.dirname(nb))] += 1
+    w_lo, w_hi = set(), set()
+    for p in glob.glob(os.path.join(DER, 'faces/_status/W*.tsv')):
+        k = int(re.search(r'W(\d+)', p).group(1))
+        ids = {r.get('job_id') for r in read_tsv(p) if r.get('job_id')}
+        (w_lo if k <= 12 else w_hi).update(ids)
+    uniq_face_ids = sum(1 for r in rows_q if r['faces'])
+    held = sum(1 for r in rows if 'hold' in r['runtime'])
     L = ['# Deliverables for Astra', '',
          f'Generated by `tools/deliverables.py` at repo HEAD `{head}` from {n} queue jobs. Re-run it after new faces, flats or game derivatives land; do not edit by hand. Every row and path is in [DELIVERABLES.tsv](DELIVERABLES.tsv). Nothing here is wired into the game.', '',
+         '## Headline counts (each counted separately)', '', '| What | Count | How it is counted |', '|---|---|---|',
+         f'| Unique product ids with a face | {uniq_face_ids} | Queue job ids whose `derivatives/faces/<job>/` holds at least one face png. Each id counts once, whichever workers touched it. |',
+         f'| face.png files | {len(face_png)} | One per job folder. Astra counted 163. |',
+         f'| All face pngs (face, face-2 and so on) | {len(face_all)} | Extra sides, lids, cards and labels. |',
+         f'| mark.png files | {len(marks)} | |',
+         f'| proof.jpg files | {len(proofs)} | One per job folder; a few folders hold a proof but no face.png, such as swatch or skip notes. Each is linked in the TSV `proof` column. |',
+         f'| Flats built (flat.svg or dressed.svg) | {len(flats_built)} | Includes {len(extras)} extra flat that is not a queue job. |',
+         f'| WebP exports | {len(webp_all)} | {len(webp_drop)} drop-ins at 1024 px plus {len(webp_all) - len(webp_drop)} at -512, across faces and marks, plus {len(sheets)} family sheets. These are files, not products. |',
+         f'| Mixed shelf-row appearances | {sum(shelf.values())} | Each proof.jpg shelf row shows its own face plus 2–4 neighbours from other jobs, so a face can appear in several rows. {len(shelf)} distinct faces appear. These are appearances, not products. |',
+         f'| Faces held out of runtime | {held} job | Odd Orchid portrait (see Resolved). |', '',
+         f'**Overlap.** The second pass, W13–16, revisited {len(w_hi & w_lo)} of the {len(w_lo)} job ids that W1–12 had extracted (game WebP exports, mark fixes and rechecks), and added {len(w_hi - w_lo)} new ids. Status rows therefore outnumber products. The manifest keeps one row per job id and the best status (ready > partial > skipped), and every job keeps its own folder and proof.', '',
          '## Counts per stage', '', '| Stage | Jobs |', '|---|---|']
     order = ['face ready', 'face partial', 'face skipped', 'face none', 'mark', 'type.svg', 'flat.svg + atlas', 'game webp', 'sheet cell']
     L += [f'| {k} | {stage[k]} |' for k in order]
@@ -266,10 +317,13 @@ def main():
     if extras:
         L += ['', f'## Extra flats, not queue jobs ({len(extras)})', '']
         L += [f'- `{r["job_id"]}`: {r["title"]}, {r["flat_template"]}, finished {r["package_mm"]} mm, `{r["flat_svg"]}`. Face from `{r["faces"]}`. {r["notes"]}' for r in extras]
+    L += ['', f'## Resolved by Astra ({ASTRA_TS})', '', 'These come from issue #1, 2026-12-17 20:14 UTC. These items no longer appear under Decisions.', '']
+    L += [f'- **{k}:** {v}' for k, v in RESOLVED]
     L += ['', '## Decisions for Astra', '']
     for cat in ['Spec-format mismatch', 'Window holes', 'Earth-plant log', 'Misspelled master', 'Near-human or figure check', 'Prompt conflict',
                 'Front lettering band on flat', 'Bottle labels']:
-        items = list(dict.fromkeys(decisions.get(cat, [])))
+        items = [(j, x) for j, x in dict.fromkeys(decisions.get(cat, []))
+                 if not (j in TUBS and cat == 'Spec-format mismatch') and not (j in RUNTIME_HOLD and cat == 'Near-human or figure check')]
         L += [f'### {cat} ({len(items)})', '']
         if cat == 'Window holes' and items:
             L.append('The flat dieline cuts the window, but the atlas keeps the photographed contents instead of an alpha hole, because no product model exists. Choose a hole with an insert model, or keep the printed fill.')
