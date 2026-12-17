@@ -57,6 +57,8 @@ import { gatemawCast } from './gatemaw-cast.js'
 import { papierCast } from './papier-cast.js'
 import { fleeceCumulaCast } from './fleece-cumula-cast.js'
 import { aegisMaruCast } from './aegis-maru-cast.js'
+import { blushCast } from './blush-cast.js'
+import { rimeCast } from './rime-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -318,6 +320,8 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='papier')return papierCast()
   if(toy.userData.model==='fleece_cumula')return fleeceCumulaCast()
   if(toy.userData.model==='aegis_maru')return aegisMaruCast()
+  if(toy.userData.model==='blush')return blushCast()
+  if(toy.userData.model==='rime')return rimeCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

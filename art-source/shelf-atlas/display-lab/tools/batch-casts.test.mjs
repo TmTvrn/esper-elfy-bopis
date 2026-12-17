@@ -99,6 +99,17 @@ function clearances(geometry,p){
   const points=Array.from({length:pos.count},(_,i)=>new T.Vector3().fromBufferAttribute(pos,i).applyMatrix4(matrix))
   const bounds=new T.Box3().setFromPoints(points)
   assert.ok(Math.abs(bounds.min.y-p.y)<.001,'base offset')
+  // The pearl stand faces into the aisle. Check every edition of
+  // the shell against the back panel AND the open front. A collision
+  // test alone cannot detect an overhang at the unguarded edge.
+  if(p.model==='tidebauble'&&p.size>.8){
+    const wall=extras.find(e=>e.title===tour.find(t=>t.key==='tide').name)
+    const c=Math.cos(wall.ry),s=Math.sin(wall.ry)
+    for(const v of points){
+      const d=(v.x-wall.x)*s+(v.z-wall.z)*c
+      assert.ok(d>.211&&d<1.1,'Tidebauble needs 20 mm at both edges. Found depth '+d)
+    }
+  }
   const nearby=[],q=new T.Vector3(),range=.1
   for(const {type,center,scale,rotation} of parts){
     if(bounds.distanceToPoint(center)>scale.length()/2+range)continue
@@ -188,7 +199,7 @@ const supports={
   rivet_warden:{size:.535,gap:.003},
   hivelancer:{size:.31,gap:.009},
   vertex_bruiser:{size:.552,gap:.019},
-  tidebauble:{size:.939,gap:.02},
+  tidebauble:{size:.874,gap:.02},
   nacrelle:{size:.584,gap:.021}
 }
 const sizes=g=>{

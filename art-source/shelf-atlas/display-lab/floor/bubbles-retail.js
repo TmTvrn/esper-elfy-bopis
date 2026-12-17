@@ -91,9 +91,10 @@ export function bubbleRetail(api){
     ball(u+.038,y+.043,.818,.134,shell)
   }
   // The rising plume leaves the adjacent logo visible from either aisle.
-  // Keep the seaweed and shell clear of the wall at full size.
-  put('rod',-2.715,2.602,.726,.939,.137,.939,shell)
-  put('rod',-2.715,2.614,.726,.961,.033,.961,rose)
-  figure('tidebauble',-2.715,2.6705,.755,.939,.5)
+  // Face the promenade. The raw shell reaches farther back than the
+  // fitted one, so reserve 2 cm in front of the wall and inside the lip.
+  put('rod',-2.715,2.602,.655,.867,.137,.867,shell)
+  put('rod',-2.715,2.614,.655,.893,.033,.893,rose)
+  figure('tidebauble',-2.715,2.6705,.655,.874,0)
   label('TIDEBAUBLE',-2.716,1.79,1.095,0,2.048,.181,ink,ice)
 }

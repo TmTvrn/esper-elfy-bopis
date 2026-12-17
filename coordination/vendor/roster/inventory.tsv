@@ -111,7 +111,7 @@ settee_snarl	Settee Snarl	119	Gallery	custom	in use	dollhouse	2	0	2	1.033	dollho
 shalegrin	Shalegrin	120	Gallery	GLB	in use	quarry	1	0	1	0.442	quarry=1	casting/refs/shalegrin.jpg	studies/neon/vendor-art/sculpts/shalegrin/shalegrin.glb	2996				scenery/station.glb	7780	0
 dreamdoor	Dreamdoor	123	Gallery	GLB	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/dreamdoor.jpg	studies/neon/vendor-art/sculpts/dreamdoor/dreamdoor.glb	2608				scenery/attic.glb	4266	0
 scoreblaze	Scoreblaze	132	Gallery	GLB	in use	synth	4	1	5	1.302	kiosk=1,synth=1,orchestra=2,front17=1	casting/refs/scoreblaze.jpg	studies/neon/batch-5/scoreblaze/scoreblaze_b5.glb	2536				scenery/collectibles.glb	2880	0
-tidebauble	Tidebauble	137	Gallery	GLB	in use	tide	5	1	6	0.939	tide=5,front31=1	casting/refs/tidebauble.jpg	studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb	2292				scenery/collectibles.glb	4510	0
+tidebauble	Tidebauble	137	Gallery	GLB	in use	tide	5	1	6	0.874	tide=5,front31=1	casting/refs/tidebauble.jpg	studies/neon/vendor-art/sculpts/tidebauble/tidebauble.glb	2292				scenery/collectibles.glb	4510	0
 patinaut	Patinaut	138	Gallery	custom	in use	abyss	2	0	2	1.594	abyss=2	casting/refs/patinaut.jpg	floor/patina-cast.js					scenery/collectibles.glb	3526	0
 nacrelle	Nacrelle	144	Gallery	GLB	in use	front8	2	1	3	0.682	island-harp=1,charms=1,front8=1	casting/refs/nacrelle.jpg	studies/neon/vendor-art/sculpts/nacrelle/nacrelle.glb	2684				scenery/attic.glb	6708	0
 nebulurk	Nebulurk	148	Gallery	packed	Gallery 121-250	starline	1	1	2	0.709	starline=1,front24=1	casting/refs/nebulurk.jpg	scenery/loop.glb					scenery/loop.glb	2986	0
@@ -327,7 +327,7 @@ nacre	Nacre	734	Gallery	custom	in use	charms	2	0	2	2.049	charms=2	casting/refs/n
 resin	Resin	735	Gallery	packed	Gallery 251+	thimble	2	0	2	0.613	thimble=2	casting/refs/resin.jpg	scenery/attic.glb					scenery/attic.glb	4588	0
 peony	Peony	736	Gallery	custom	in use	thimble	2	0	2	1.373	thimble=2	casting/refs/peony.jpg	floor/peony-cast.js					scenery/attic.glb	10836	0
 cinderling	Cinderling	737	Gallery	packed	Gallery 251+	island-hatch	1	1	2	0.465	island-hatch=1,front1=1	casting/refs/cinderling.jpg	scenery/station.glb					scenery/station.glb	5724	0
-rime	Rime	738	Gallery	packed	Gallery 251+	charms	1	0	1	0.845	charms=1	casting/refs/rime.jpg	scenery/attic.glb					scenery/attic.glb	4036	0
+rime	Rime	738	Gallery	custom	in use	charms	1	0	1	0.845	charms=1	casting/refs/rime.jpg	floor/rime-cast.js					scenery/attic.glb	4036	0
 selene	Selene	739	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/selene.jpg	scenery/attic.glb					scenery/attic.glb	3770	0
 thunderbud	Thunderbud	741	Gallery	custom	in use	frost	3	0	3	1.574	frost=3	casting/refs/thunderbud.jpg	floor/thunderbud-cast.js					scenery/collectibles.glb	5837	0
 curdle	Curdle	742	Gallery	packed	Gallery 251+	bake	2	0	2	0.565	bake=2	casting/refs/curdle.jpg	scenery/attic.glb					scenery/attic.glb	8593	0
@@ -335,7 +335,7 @@ wrack	Wrack	743	Gallery	packed	Gallery 251+	abyss	2	0	2	0.976	abyss=2	casting/re
 corona	Corona	744	Gallery	custom	in use	minerals	1	0	1	0.417	minerals=1	casting/refs/corona.jpg	floor/corona-cast.js					scenery/station.glb	1762	0
 glim	Glim	746	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/glim.jpg	scenery/attic.glb					scenery/attic.glb	9967	0
 brittle	Brittle	747	Gallery	packed	Gallery 251+	bake	2	0	2	0.598	bake=2	casting/refs/brittle.jpg	scenery/attic.glb					scenery/attic.glb	6674	0
-blush	Blush	749	Gallery	packed	Gallery 251+	charms	2	0	2	1.006	charms=2	casting/refs/blush.jpg	scenery/attic.glb					scenery/attic.glb	3190	0
+blush	Blush	749	Gallery	custom	in use	charms	2	0	2	1.006	charms=2	casting/refs/blush.jpg	floor/blush-cast.js					scenery/attic.glb	3190	0
 foxfire	Foxfire	750	Gallery	packed	Gallery 251+	afterlight	1	0	1	0.466	afterlight=1	casting/refs/foxfire.jpg	scenery/attic.glb					scenery/attic.glb	7255	0
 papier	Papier	751	Gallery	custom	in use	afterlight	2	0	2	1.082	afterlight=2	casting/refs/papier.jpg	floor/papier-cast.js					scenery/station.glb	3907	0
 vug	Vug	752	Gallery	custom	in use	minerals	1	0	1	1.211	minerals=1	casting/refs/vug.jpg	floor/vug-cast.js					scenery/station.glb	9116	0
