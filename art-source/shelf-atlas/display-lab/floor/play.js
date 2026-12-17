@@ -11,7 +11,8 @@ import { musicBox } from './music.js'
 import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
-import { makeEyeCamera } from '../../../../game/src/render/cameras.js'
+import { bayShot, cartEye } from './shot-framing.js'
+import { makeEyeCamera, FIELD_OF_VIEW } from '../../../../game/src/render/cameras.js'
 import { runGame, startError } from '../../../../game/src/run.js'
 import { ShiftView } from '../../../../game/src/render/shift-view.js'
 import { Order } from '../../../../game/src/game/order.js'
@@ -368,7 +369,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       if(e.code==='BracketLeft') visit((current||1)-1)
       if(e.code==='BracketRight') visit(current+1)
       if(/^Digit[1-3]$/.test(e.code)) landing(+e.code.at(-1)-1)
-      if(e.code==='KeyC') cameras.eyes.position.y=cameras.eyes.position.y===eyeHeight?.95:eyeHeight
+      if(e.code==='KeyC') cameras.eyes.position.y=cameras.eyes.position.y===eyeHeight?cartEye:eyeHeight
     }
     if(e.code==='KeyB') {
       lab.setBillboards(!lab.sprites.visible)
@@ -416,16 +417,17 @@ for(const stop of showcases)places[stop.key]=stop
 for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
   views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}
 }
+const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {
-  const { x,y,z }=viewPoint(b)
-  views['bay'+b.id]={from:[x,y+1.53,z],to:[b.x,y+1.98,b.z]}
+  const sign=plan.extras.find(e=>e.level===b.level&&e.x===b.x&&e.z===b.z&&e.title===b.title)
+  views['bay'+b.id]=bayShot(b,viewPoint(b),sign,FIELD_OF_VIEW,atCart)
 }
-// Translate both points together to keep the adult framing angle. The
+// Translate both points together to preserve each shot’s chosen pitch. The
 // cart comparison applies to named shots only. Explore keeps its C toggle.
-if(query.has('shot') && query.get('eye')==='cart'){
+if(atCart){
   for(const {from,to} of Object.values(views)){
     const floor=levelOf({y:from[1]})*STEP
-    const drop=from[1]-floor-.95
+    const drop=from[1]-floor-cartEye
     from[1]-=drop
     to[1]-=drop
   }

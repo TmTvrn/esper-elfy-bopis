@@ -15,15 +15,15 @@ const designs=[
   ['rocket','burst'],['brass','steps'],['pool','towers'],['berry','sprout'],
   ['cobalt','robot'],['rose','crown'],['lagoon','towers'],['coral','gem'],
   ['night','controller'],['lime','cartridge'],['pool','pocket'],['night','signal'],
-  ['cobalt','wing'],['rocket','bricks'],['coral','burst'],['lagoon','lab'],
+  ['cobalt','wing'],['rocket','clock'],['coral','burst'],['lagoon','lab'],
   ['rocket','signal'],['berry','crown'],['rose','burst'],['brass','gem'],
-  ['lagoon','lab'],['cobalt','bricks'],['orchard','sprout'],['night','stick'],
+  ['lagoon','waterwheel'],['cobalt','bricks'],['orchard','sprout'],['night','stick'],
   ['cobalt','finish'],['pool','wing'],['rocket','bricks'],['lagoon','steps'],
   ['fern','lab'],['lime','bounce'],['pool','bounce'],['brass','wing'],
-  ['lime','dpad'],['night','signal'],['rocket','burst'],['cobalt','robot'],
+  ['lime','dpad'],['night','pixel'],['rocket','shield'],['cobalt','glove'],
   ['orchard','towers'],['berry','gem'],['lime','robot'],['rose','sprout'],
   ['coral','bounce'],['lagoon','sprout'],['berry','bounce'],['rocket','steps'],
-  ['fern','bricks'],['rose','crown'],['brass','towers']
+  ['fern','bricks'],['rose','snowflake'],['brass','towers']
 ]
 export const palette=id=>tones[designs[+id-1][0]]
 export const address=b=>b.id+'   '+b.title.toUpperCase()
@@ -68,7 +68,66 @@ function emblem({box,base,pop,trim},form,x,y,z){
     box(x+u,y+v-h*.5,z,w,h,layer,c,0,a)
   }
   const dot=(u,v,size,c)=>piece(u,v,size,size,c,Math.PI/4)
-  if(form==='lab'){
+  if(form==='waterwheel'){
+    // Discovery Lab echoes the eight paddles on the canal lock below.
+    for(let i=0;i<4;i++)piece(0,.159,.879,.065,paper,i*Math.PI/4)
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4
+      piece(.447*Math.cos(a),.159+.447*Math.sin(a),.133,.233,trim,a)
+    }
+    dot(0,.159,.274,ink)
+    dot(0,.159,.142,paper)
+    for(let i=-2;i<=2;i++)piece(.186*i,-.425,.213,.085,trim,i%2?-.394:.394)
+  }else if(form==='clock'){
+    // The clock and folded gable from the Fold City building set.
+    piece(0,.001,.711,.794,trim)
+    dot(0,.351,.559,trim)
+    for(const k of [-1,1])piece(.207*k,.537,.637,.104,paper,-k*Math.PI/4)
+    piece(0,-.39,.894,.111,paper)
+    piece(0,-.232,.14,.216,ink)
+    for(const a of [0,Math.PI/4])piece(0,.175,.451,.451,ink,a)
+    piece(0,.253,.06,.188,paper)
+    piece(.062,.134,.17,.062,paper,-.571)
+  }else if(form==='pixel'){
+    // A chunky coin chaser with two raised feelers and an open stride.
+    piece(0,.03,.851,.486,trim)
+    piece(0,.311,.631,.16,trim)
+    for(const k of [-1,1]){
+      piece(k*.271,.455,.13,.132,trim)
+      piece(k*.395,.588,.135,.144,trim)
+      piece(k*.182,.094,.131,.175,ink)
+      piece(k*.49,-.079,.13,.332,trim)
+      piece(k*.259,-.265,.141,.137,trim)
+      piece(k*.361,-.391,.248,.124,paper)
+    }
+  }else if(form==='shield'){
+    // Hero Hall's shield has a bolt that cuts across the dark inset.
+    for(const [width,c] of [[.915,trim],[.682,ink]]){
+      piece(0,.334,width,width*.566,c)
+      dot(0,.074,width/Math.SQRT2,c)
+    }
+    piece(-.037,.324,.127,.436,paper,-.588)
+    piece(0,.154,.36,.106,paper)
+    piece(.034,-.011,.129,.451,paper,-.588)
+  }else if(form==='glove'){
+    // Tiny Titans' boxing glove with a tucked thumb and laced cuff.
+    piece(-.065,.155,.729,.623,trim)
+    piece(-.065,.432,.541,.241,trim)
+    piece(.325,.072,.264,.432,paper,-.38)
+    piece(-.001,-.157,.609,.202,trim)
+    piece(-.001,-.342,.681,.242,paper)
+    for(const k of [-1,1])piece(0,-.341,.245,.055,ink,k*.57)
+    for(const k of [-1,0,1])piece(-.066+k*.16,.428,.049,.108,base)
+  }else if(form==='snowflake'){
+    // Dress Circle's snow carousel. Six forked arms around a dark jewel.
+    for(let i=0;i<3;i++)piece(0,.106,.089,1.091,paper,i*Math.PI/3)
+    for(let i=0;i<6;i++)for(const k of [-1,1]){
+      const a=Math.PI/2+i*Math.PI/3,b=a+k*.826
+      piece(.292*Math.cos(a)+.119*Math.cos(b),.106+.292*Math.sin(a)+.119*Math.sin(b),.253,.076,paper,b)
+    }
+    dot(0,.106,.287,trim)
+    dot(0,.106,.151,ink)
+  }else if(form==='lab'){
     // A sloped flask with a rising trail of bubbles.
     for(const k of [-1,1])piece(k*.244,-.119,.117,.657,paper,k*.48)
     piece(0,.199,.282,.279,paper)
@@ -194,6 +253,11 @@ export function mast(b,kit){
     for(const k of [-1,1])box(k*1.014,y+.385,z,2.129,.138,.179,trim,0,-k*.124)
   }
   box(num,y-.399,z,.895,.801,.229,trim)
+  // A violet enamel pin at the top of every number plate. Its pale
+  // rim clears the digits and keeps the shape legible on dark ceilings.
+  for(const [w,d,c] of [[.236,.239,paper],[.161,.257,'#7042c1']]){
+    box(num,y+.513-w/2,z,w,w,d,c,0,Math.PI/4)
+  }
   box(title,y-.267,z,w+.063,.536,.205,base)
   label(b.id,num,y-.336,z+.119,.784,.672,ink,paper)
   label(b.title.toUpperCase(),title,y-.242,z+.108,w,.484,base,paper)
