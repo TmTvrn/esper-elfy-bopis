@@ -18,6 +18,14 @@ For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor
 2. **[The bohemian room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#grove).** Combine an assembled room with stock directly below it. A playable light or puzzle gives a child something to explore. A full-size lamp or textile gives an adult a reason to linger. Let a brass-and-amber Thrum pollinator carry the eye from the Stillgrove plant demo to the nectar stall.
 3. **[Salvage yard](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#salvage).** Prototype a single folding scrap bundle before styling the machines. Test the hook, the clear press, the pallet slots and the reset as one repeatable game. Check the Veyr Scout on the ride side after dimming the display. Only the two eyes should cast headlight beams.
 
+### Aster Duet and Calyx Orbit
+
+Steven saw premium wands in the Core Pulse references. My first prototype would pair [the reversible wand](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#duet) with [the six-petal flower](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#orbit). Set it at the turn from the music toys into the furnished room.
+
+**Try it without a sign.** Leave two petals glowing and a third softly blinking. Touch violet to the blinking petal to add a note. Turn the outer ring to hear the three notes in sequence. Flip the wand and touch pearl to the middle petal. On the next pass, the gap should sound like a rest. Watch whether a second player can repeat the trick after seeing it once. The other five wand studies are alternatives or later additions.
+
+Across the table, show a pair of the same flower pins. Fasten one to a cloak and clip the second into a little turning orrery on the desk. A shopper can see both uses at once. Carry the copper curve and cloudy stone from the toy into the jewelry. Give the children's instrument broad, rounded petals and reserve the delicate enamel and metalwork for the adult case.
+
 ## What the store should feel like
 
 **Toys that children would desperately want and adults would proudly display on their shelves.** A child should recognize what they can do with a toy before they read the label. Up close, give an adult a reason to linger, such as a real seam, a working latch or a tiny character doing something inside a letter.

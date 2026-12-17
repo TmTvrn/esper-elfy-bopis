@@ -4,7 +4,7 @@
 
 Open the HTML files locally with the Git LFS originals present. On GitHub, use the source and prompt links below. Each source is a visual reference. The proposed products, names and placements are open for review.
 
-The early Brand Exploration files supplied with .jpg names contain PNG data. Their copies use the matching extension. The source index keeps the original filenames and checksums.
+Some .jpg sources contain PNG data. Copies use the extension matching the original bytes. The source index keeps the original filenames and checksums.
 
 ## The snack market
 
@@ -47,6 +47,7 @@ Put the pale lavender swirl at the front of Melt House. Farther along, give a vi
 
 | Source | Proposed use | What to look for |
 | --- | --- | --- |
+| [Quantum Cookies](quantum-cookies/quantum-cookies-pack.jpg) | [Quantum Cookies · complete the portal](../prompts/retail/quantum-cookies-pack.txt) | Fit a cookie into the printed circle on the flap. Turn it until the embossed waves meet the ones on the pouch and the little traveler has a way home. |
 | [Ghost Cream](ghost-cream/ghost-cream-pack.png) | [Ghost Cream](../prompts/retail/ghost-cream-kiosk.txt) | The swirl above the rim completes the outline on the cup. Keep the three-dot expression tiny. |
 | [Mycobucha](mycobucha/mycobucha-pack.png) | [Cap Fizz](../prompts/retail/mycobucha-kiosk.txt) | Three floating canopy lights repeat a mushroom print on an amber soda bottle. |
 | [PetalFast](petalfast/petalfast-pack.png) | [Petalwhip](../prompts/retail/petalfast-kiosk.txt) | Lift a white cap to discover a folding scoop for the speckled blossom mousse. |
@@ -84,6 +85,35 @@ At the edge of the music toys, a drum invites a first tap. A fan and a clasp sha
 | [Think Drip](think-drip/think-drip-paper.png) | [Think Drip · ink maze](../prompts/retail/think-drip-makers.txt) | Slide the sleeve off to reveal a sealed tilting maze. Roll one glossy ink bead between circuit paths into a central eye. Print the solution under the flap. |
 | [Tideform Runes](tideform/tideform-sign.png) | [Tideform · rune wheel](../prompts/retail/tideform-makers.txt) | Rotate three transparent wheels to align symbols into one glowing vortex. The blade sign over the tryout table depicts the solved state. |
 
+## Aster Duet
+
+Start with one reversible wand and a six-petal instrument. Let two players take turns adding and lifting notes. The other five designs explore what else a wand could do.
+
+**If the pearl end lifts a note, how quickly will a new player discover it?**
+
+| Source | Proposed use | What to look for |
+| --- | --- | --- |
+| [Core Pulse](core-pulse/core-pulse-duet.png) | [Aster Duet · write and lift](../prompts/retail/core-pulse-duet.txt) | Tap a petal with the violet end to write a note. Turn the wand over and touch the same petal with pearl to lift the note. Leave a gap in the pattern so the next move is obvious. |
+| [Core Pulse](core-pulse/core-pulse-lens.png) | [Aster · color finder](../prompts/retail/core-pulse-lens.txt) | Look through the oval at a luminous leaf. The next note takes its color. A little crescent in the handle shows what you picked. |
+| [Core Pulse](core-pulse/core-pulse-baton.png) | [Aster · ribbon baton](../prompts/retail/core-pulse-baton.txt) | Drag the violet tip between two lit petals. A glowing line holds the first note until the second starts. |
+| [Core Pulse](core-pulse/core-pulse-tempo.png) | [Aster · timekeeper](../prompts/retail/core-pulse-tempo.txt) | Tap a beat on the frosted block. The three dots on the handle count it back and the flower follows your tempo. |
+| [Core Pulse](core-pulse/core-pulse-spindle.png) | [Aster · loop shuttle](../prompts/retail/core-pulse-spindle.txt) | Slide the violet shuttle along the copper track. Its two bands mark where the tune starts and repeats. |
+| [Core Pulse](core-pulse/core-pulse-trio.png) | [Aster · ensemble case](../prompts/retail/core-pulse-trio.txt) | Three players can take a layer each. A dot, a wave and a ring distinguish percussion, melody and harmony even in dim light. |
+
+## Calyx Orbit
+
+Set the listening flower at the end of the music aisle. Carry its milky blue center and fine copper orbit into a jewelry case on the adult side of the same table.
+
+**Does the flower still read as the same design on a cloak, on a desk and at the scale of a playable table?**
+
+| Source | Proposed use | What to look for |
+| --- | --- | --- |
+| [Calyx Orbit](calyx-orbit/calyx-orbit-flower.png) | [Listening flower · floor demo](../prompts/retail/calyx-orbit-flower.txt) | Turn the outer ring. Each lit petal sounds as the tiny satellite passes, and the cloudy center brightens on the first beat. |
+| [Calyx Orbit](calyx-orbit/calyx-orbit-cuff.png) | [Moonrise · open cuff](../prompts/retail/calyx-orbit-cuff.txt) | Keep a sliver of space between the two tapered ends. A small flower sits off center so the copper line stays visible around the wrist. |
+| [Calyx Orbit](calyx-orbit/calyx-orbit-rings.png) | [Two phases · ring pair](../prompts/retail/calyx-orbit-rings.txt) | One ring cups the moon from below, the other curves over it. Stack the pair to close the orbit around a single stone. |
+| [Calyx Orbit](calyx-orbit/calyx-orbit-mobile.png) | [Orrery · rotating stand](../prompts/retail/calyx-orbit-mobile.txt) | The clasp of the brooch slips into the inner hoop. Turn the outer hoop to sweep a flower shadow across the wall. |
+| [Calyx Orbit](calyx-orbit/calyx-orbit-pin.png) | [Night bloom · cloak pin](../prompts/retail/calyx-orbit-pin.txt) | Three broad petals make the pin recognizable across the aisle. Repeat that silhouette as a blind impression inside the case. |
+
 ## The bohemian room
 
 Anchor a furnished nook beside the garden toys with a playable wall spiral. Show adult-size textiles, a reading lamp and a cloak in use. Stock the take-home boxes in bays under the display.
@@ -95,6 +125,7 @@ Anchor a furnished nook beside the garden toys with a playable wall spiral. Show
 | [Fern spiral](fern-spiral/fern-spiral-logo.png) | [Glowcurl · wall puzzle](../prompts/retail/fern-spiral-grove.txt) | Rotate three tactile wooden rings until the leaf tips line up. A warm amber spiral appears at the center. Place a smaller boxed puzzle below the wall piece. |
 | [Root & Rising](root-rising/root-rising-logo.png) | [Root & Rising · play rug](../prompts/retail/root-rising-grove.txt) | A reversible woven rug doubles as a path game. Follow a branching root to its matching leaf. Display an adult reading chair on one corner and rolls under the bench. |
 | [Solbird](solbird/solbird-logo.png) | [Solweft · throw](../prompts/retail/solbird-grove.txt) | Let the strokes be woven ridges that turn into fringe on the edge of a rust-colored throw. The folded stack repeats the motif down the shelf. |
+| [Solbird](solbird/solbird-sun.jpg) | [Solweft · sunrise pair](../prompts/retail/solbird-sun.txt) | One cushion carries a woven half-sun. Slide it next to the second cushion and the rust-colored wing carries the sun across the seam. |
 | [Prana Pulse](prana-pulse/prana-pulse-logo.png) | [Pulse Garden · rhythm lamp](../prompts/retail/prana-pulse-grove.txt) | A tabletop light responds to taps on its base. Points climb the spine and fan out toward the tips. Pair the floor sample with the wave drum at the next kiosk. |
 | [Clearspace study](clearspace/clearspace-logo.png) | [Halo Stack · color mobile](../prompts/retail/clearspace-grove.txt) | A hanging mobile of translucent offset discs casts new colors on a pale wall. A hand wheel on the tabletop model changes the overlaps. |
 | [Lunar Vine](lunar-vine/lunar-vine-stall.png) | [Lunar Vine · trailing garden](../prompts/retail/lunar-vine-grove.txt) | Let a trailing alien vine complete the missing side of the crescent. Offer a small trellis kit beneath its full-size display at the garden entrance. |

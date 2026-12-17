@@ -2,7 +2,7 @@
 
 [Creative direction](../../../../../../../docs/bopis-brand-direction.md) · [Brand notes](../../../../../../../docs/bopis-brand-notes.md) · [Checklist](../../../../../../../docs/bopis-idea-checklist.md) · [Floor plan](../../../../../../../docs/bopis-floor-plan-revisions.md) · [Reference viewer](../references/index.html)
 
-201 drafts for review. Start with [Mab’s fit notes](split-grins/README.md) and the two Split Grins finishes. Product names, labels, locations, styling and mechanics proposed inside these drafts are provisional. A prompt describes intended artwork. No rendering or in-game placement is implied.
+214 drafts for review. Start with [Mab’s fit notes](split-grins/README.md) and the two Split Grins finishes. Product names, labels, locations, styling and mechanics proposed inside these drafts are provisional. A prompt describes intended artwork. No rendering or in-game placement is implied.
 
 For each study, supply the images in its References section in order, then paste the **Prompt** section into Nano Banana 3. Paths start at the text file. A Save Sparky reference guides anatomy or material unless the featured toy is explicitly named. Sunpogo’s original logo is a rejection sample only. Keep it out of the image inputs. For packaging, check the folded fit against the [local brief](../../../../../../../coordination/local-astra.md) before a final texture pass.
 
@@ -73,11 +73,22 @@ For each study, supply the images in its References section in order, then paste
 - [Bluebellion Kiosk](retail/bluebellion-kiosk.txt)
 - [Bohemian Blends Hangtag](retail/bohemian-blends-hangtag.txt)
 - [Buck Wild Camp Kitchen](retail/buck-wild-camp-kitchen.txt)
+- [Calyx Orbit Cuff](retail/calyx-orbit-cuff.txt)
+- [Calyx Orbit Flower](retail/calyx-orbit-flower.txt)
+- [Calyx Orbit Mobile](retail/calyx-orbit-mobile.txt)
+- [Calyx Orbit Pin](retail/calyx-orbit-pin.txt)
+- [Calyx Orbit Rings](retail/calyx-orbit-rings.txt)
 - [Ceremonia Orbit Loom](retail/ceremonia-orbit-loom.txt)
 - [Chromabyte Kiosk](retail/chromabyte-kiosk.txt)
 - [Citralore Kiosk](retail/citralore-kiosk.txt)
 - [Clearspace Grove](retail/clearspace-grove.txt)
 - [Common Scent Gift Set](retail/common-scent-gift-set.txt)
+- [Core Pulse Baton](retail/core-pulse-baton.txt)
+- [Core Pulse Duet](retail/core-pulse-duet.txt)
+- [Core Pulse Lens](retail/core-pulse-lens.txt)
+- [Core Pulse Spindle](retail/core-pulse-spindle.txt)
+- [Core Pulse Tempo](retail/core-pulse-tempo.txt)
+- [Core Pulse Trio](retail/core-pulse-trio.txt)
 - [Daily Pour Blue Coffee](retail/daily-pour-blue-coffee.txt)
 - [Daytide Scent Pair](retail/daytide-scent-pair.txt)
 - [Dead Battery Society Fragrance](retail/dead-battery-society-fragrance.txt)
@@ -108,6 +119,7 @@ For each study, supply the images in its References section in order, then paste
 - [Power Pros Dock](retail/power-pros-dock.txt)
 - [Prana Pulse Grove](retail/prana-pulse-grove.txt)
 - [Prismmilk Nectar](retail/prismmilk-nectar.txt)
+- [Quantum Cookies Pack](retail/quantum-cookies-pack.txt)
 - [Rare Candy Nectar](retail/rare-candy-nectar.txt)
 - [Rh Hvac Access Panel](retail/rh-hvac-access-panel.txt)
 - [Root Rising Grove](retail/root-rising-grove.txt)
@@ -119,6 +131,7 @@ For each study, supply the images in its References section in order, then paste
 - [Sipzip In Use](retail/sipzip-in-use.txt)
 - [Solarchew Kiosk](retail/solarchew-kiosk.txt)
 - [Solbird Grove](retail/solbird-grove.txt)
+- [Solbird Sun](retail/solbird-sun.txt)
 - [Solghee Sunspill](retail/solghee-sunspill.txt)
 - [Solthread Sunbraid](retail/solthread-sunbraid.txt)
 - [Sporesip Nectar](retail/sporesip-nectar.txt)
