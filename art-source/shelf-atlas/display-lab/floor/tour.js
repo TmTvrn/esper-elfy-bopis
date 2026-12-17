@@ -58,3 +58,15 @@ export const tour=[
 
 export const wallStart=tour.length-islandTour.length-wallTour.length
 export const islandStart=tour.length-islandTour.length
+
+// Short collector walks share the stops, reference art and cameras above.
+export const walks={
+  grins:['Teeth after dark', 'cabinet front20 witching dollhouse marionettes market story-end'.split(' ')],
+  rocks:['Crystal hunters', 'geode front2 minerals quarry relay charms'.split(' ')],
+  duels:['Heroes & rivals', 'heroes front35 front1 rampart relay island-fort ring island-gamepad titans'.split(' ')],
+  craft:['Tools & machines', 'crane lift forge robotShop metal front27 front29 pit'.split(' ')],
+  prizes:['Arcade & prizes', 'kiosk handheld glitch island-clawbox prize-acts caps replay front11 games'.split(' ')],
+  water:['Bubble trails', 'tide bubbles bubble-tricks front31 splashAisle divers abyss'.split(' ')],
+  court:['Dress-up & dolls', 'runway front6 island-compact vanity front7 front47 island-harp front46'.split(' ')],
+  stage:['Music & magic', 'synth orchestra orchestraKits organ front17 choir front18 circus'.split(' ')],
+}

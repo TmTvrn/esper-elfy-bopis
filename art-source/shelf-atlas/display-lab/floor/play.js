@@ -2,7 +2,7 @@ import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
 import { addRotors } from './rotors.js'
 import { watchStore } from './renderer.js'
-import { tour as showcases, wallStart, islandStart } from './tour.js'
+import { tour as showcases, walks, wallStart, islandStart } from './tour.js'
 import { addSpeedway } from './speedway.js'
 import { stage, stops } from './site.js'
 import { musicBox } from './music.js'
@@ -28,7 +28,10 @@ import { addPickup } from './pickup.js'
 const plan=buildFloor(), { world, bays, job } = plan
 const query = new URLSearchParams(location.search)
 const byId = id => document.getElementById(id)
-const visitIndex=showcases.findIndex(s=>s.key===query.get('visit'))
+const walkId=query.get('walk')
+const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
+const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
+const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
@@ -54,7 +57,10 @@ if(destination){
   byId('start').classList.add('visitor')
   byId('headline').textContent=destination.name
   byId('brief').textContent='Explore store starts here on '+levels[destination.level].name+'. Aim at a figure and press E to inspect it. Press G for the next display or H for the concept art.'
-  document.querySelector('.hero b').textContent='✦   '+levels[destination.level].name.toUpperCase()
+  if(route.includes(visitIndex)){
+    byId('brief').textContent='Explore store starts the '+keys.length+'-stop walk. Press G to advance, Shift G to go back and E to inspect a toy. The number keys leave this walk.'
+  }
+  document.querySelector('.hero b').textContent='✦   '+(route.includes(visitIndex)?collection:levels[destination.level].name).toUpperCase()
   const hero=document.querySelector('.hero img')
   hero.src=new URL('../../media/scenes/'+String(destination.ref).padStart(3,'0')+'.jpg',import.meta.url)
   hero.alt=destination.name+' inspiration'
@@ -188,7 +194,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       // A tour stop can be just inside another department's pickup zone.
       const view=showcases[display]
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
-      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:address+(caption?'   /   '+caption:'')
+      const badge=walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
+      const text=r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(caption?'   /   '+caption:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
   } })
@@ -234,6 +241,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     byId('hud').hidden=!query.has('debug')||!exploring
     if(exploring) {
       display=tour=-1
+      walking=route.includes(visitIndex)
       if(destination){
         lookAtDisplay(visitIndex)
         if(requestedToy){
@@ -256,7 +264,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     spot=zone?.name||''
     if(/^\d\d/.test(spot)) current=Number(spot.slice(0,2))
   })
-  let tour=-1, display=-1
+  let tour=-1, display=-1, walking=false
   const ref=document.createElement('figure')
   ref.className='reference'
   ref.hidden=true
@@ -296,6 +304,12 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       }
       if(['KeyG','Digit8','Digit9'].includes(e.code)){
         leaveTrain()
+        if(walking&&e.code==='KeyG'){
+          const next=(route.indexOf(display)+(e.shiftKey?-1:1)+route.length)%route.length
+          lookAtDisplay(route[next])
+          return
+        }
+        walking=false
         const lo=e.code==='Digit8'?wallStart:e.code==='Digit9'?islandStart:0
         const hi=e.code==='Digit8'?islandStart:showcases.length
         display=display<lo||display>=hi ? (e.shiftKey?hi-1:lo) : lo+(display-lo+(e.shiftKey?-1:1)+hi-lo)%(hi-lo)
@@ -306,6 +320,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       }
       if(/^(Key[NF]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
         ref.hidden=true
+        walking=false
         display=-1
       }
       if(e.code==='Tab')ref.hidden=true

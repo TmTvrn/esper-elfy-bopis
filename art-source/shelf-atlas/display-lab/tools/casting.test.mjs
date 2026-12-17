@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { casting, totals } from './casting.mjs'
-import { tour } from '../floor/tour.js'
+import { tour, walks } from '../floor/tour.js'
 
 const rows=casting()
+test('themed walks have unique stops and an existing tour camera at every step',()=>{
+  const links=new Set(tour.map(t=>t.key))
+  for(const [title,keys] of Object.values(walks)){
+    assert.equal(new Set(keys).size,keys.length,title)
+    assert.ok(keys.length>1&&keys.every(key=>links.has(key)),title)
+  }
+})
 test('every original sheet has a unique record and every placed figure has a store stop',()=>{
   assert.equal(new Set(rows.map(r=>r.id)).size,454)
   assert.equal(rows.length,454)
