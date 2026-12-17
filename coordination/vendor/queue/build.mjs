@@ -67,14 +67,14 @@ if (!process.argv.includes('--no-neon') && existsSync(resolve(root,neon))) {
 // count as another finished job or displace the first studio's source art.
 const production='art-source/shelf-atlas/display-lab/studies/astra/production/'
 const variants={
+  'studies/static-bloom-ear-cuffs':['static-bloom/comet','Static Bloom · Comet'],
   'retail/moonmilk-night-shakes':['moonmilk/little-dipper','Moonmilk · Little Dipper'],
   'retail/chromabyte-kiosk':['chromabyte/chromabyte-pouch','Pouch and sliced tuber'],
   'retail/quantum-cookies-pack':['quantum-cookies/quantum-cookies-portal','Cookie portal puzzle'],
   'retail/thrum-nectar':['thrum/thrum-pantry','Stillgrove gift flight'],
   'toys/recycling-ron-scrap-snap':['bolt-crew/bolt-crew-scrap','Scrap Snap carton']
 }
-function companion(id) {
-  const [file,edition]=variants[id]||['series/'+id]
+function companion([file,edition]) {
   const path=production+file
   if(['.png','.txt'].every(ext=>existsSync(resolve(root,path+ext))))
     return {studio:'Astra',image:path+'.png',prompt:path+'.txt',edition}
@@ -125,6 +125,7 @@ const conditions = {
   'split-grins/04-mab-flat-wrap': 'Wait for the selected header, tested fit, measured template and window mask.',
   'split-grins/05-cabinet-family': 'Use fitted packs and the same Cabinet 13 cart camera.',
   'studies/mikes-hidden-workshop': 'Lead with toy wayfinding. Follow the amber rail from the case into the passage.',
+  'studies/static-bloom-ear-cuffs': 'Use the Comet edition on the floor. The four-petal original is archived for reference.',
   'retail/sunpogo-cooler-cans': 'Use the two scenes only. Draw fresh lettering. The archived mark is rejected.'
 }
 
@@ -146,7 +147,10 @@ const tasks = promptFiles.map(file => {
   assert(inputs.length && inputs.every(p=>p.startsWith('art-source/') && existsSync(resolve(root,p))), 'Check inputs for '+id)
   const neonFiles=delivered.get(prompt) || []
   const hero=owner==='Astra' && astraPair(id)
-  const masters=[hero,...neonFiles,companion(id)].filter(Boolean)
+  const variant=variants[id]
+  const previous=id==='studies/static-bloom-ear-cuffs'?'Static Bloom · original, on hold':undefined
+  const series=companion(['series/'+id,previous])
+  const masters=[hero,...neonFiles,variant&&companion(variant),series].filter(Boolean)
   const approved=masters.some(m=>m.studio==='Astra'||/^approved(?:_with_\w+)?$/i.test(m.qa))
   const face=masters.length?faces.get(id):undefined
   const stage=masters.length ? (approved?(face?.status==='ready'?'processed':'master'):'hold') : 'queued'
