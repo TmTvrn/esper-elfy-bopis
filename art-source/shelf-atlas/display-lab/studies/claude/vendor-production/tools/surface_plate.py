@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Turn one of Neon's surface masters (nano/surfaces/briefs.tsv) into a print plate.
+
+Usage
+  surface_plate.py SLUG --master PATH [--master-file LOCAL] [--branch neon/vendor-art] [--commit SHA]
+                   [--briefs briefs.tsv] [--out DIR] [--stand-in] [--size WxH]
+
+  SLUG          row in briefs.tsv (e.g. moonmilk, petalwhip, prismmilk-flight).
+  --master      repo path of the native master as committed on --branch, e.g.
+                art-source/shelf-atlas/display-lab/studies/neon/vendor-art/surfaces/01-night-market/moonmilk/moonmilk.png.
+                The plate links this path (relative to the plate) and never edits or re-encodes the master.
+  --master-file where to read the bytes now, when the master is not in this checkout (for example
+                a separate checkout of neon/vendor-art). Defaults to REPO/--master.
+  --branch / --commit  recorded with the master sha256 (commit defaults to `git rev-parse origin/<branch>`).
+  --briefs      defaults to `git show origin/codex/vendor-production:coordination/vendor/nano/surfaces/briefs.tsv`.
+  --out         defaults to derivatives/surfaces/<slug>/.
+  --stand-in    dry run: status "stand-in" (use only with a scratch --out).
+  --size        override the plate size in mm.
+
+What it writes (all sizes are provisional game mm, labelled as such)
+  plate.svg   Layers bottom to top: art (the master, linked, cropped only by clip paths), pairing
+              (the parent job's small lockup or mark from derivatives/faces/<parent>/, linked),
+              guide (fold line, keep-clear zones, rim), cut (outline, splits) and info.
+  plate.png   3 px/mm preview of the whole plate with the guides.
+  atlas.png + atlas.json  1024 px atlas of the printed faces (one per split field), uv v-down and uv_gl.
+  plate.webp  the art with a transparent perimeter where the template is not rectangular (tools/game_derivative.py --kind sign).
+  proof.jpg   tools/face_proof.py: master | plate face | pairing mark | plate, plus a 96 px mixed shelf row in colour and gray.
+  plate.json  provenance: master path, branch, commit, sha256, pixel size; parent job; brief row; template; sizes.
+
+Templates (picked from the brief's application text, first match wins)
+  pair     "Paired ...", "... tags", "... swatches", "... cells": N equal fields (4 for "tags"), cut between them,
+           the pairing mark repeated small in each field's lower corner.
+  fold     "Folding sleeve", "Folded ... map": one rectangle, a fold line at the centre with an 8 mm
+           keep-clear strip for anything we add (the art itself is untouched and crosses the fold).
+  band     "band", "wrap", "liner", "rail": a wrap band; the master is repeated along the band at full band
+           height (the briefs ask for edges that join), glue overlap at the end.
+  round    "lid", "medallion", "seal", "coaster", "dial", "drum head", "cup", "compact", "door", "backplate",
+           "under the tin lid", "patch": circular crop, rim ring 6 % of the radius, mark on the rim.
+  drop     "handle": teardrop die-cut (the Icespore slush handle).
+  panel    everything else (inserts, interiors, mats, floors, thresholds, reveals): rectangle with bleed.
+Sizes come from the parent's N7 flat (derivatives/flats/n7/<parent>/ dieline json) when it has one:
+round uses the jar or can diameter, band the label circumference and height, fold and panel the
+label height or carton front. Otherwise a per-template default. Needs Pillow, numpy and cairosvg.
+"""
+import argparse, csv, glob, hashlib, io, json, math, os, re, subprocess, sys
+from datetime import datetime, timezone
+from PIL import Image, ImageOps
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VP = os.path.dirname(HERE)
+REPO = os.path.abspath(os.path.join(VP, *['..'] * 6))
+VPR = os.path.relpath(VP, REPO)
+BRIEFS_REF = 'origin/codex/vendor-production:coordination/vendor/nano/surfaces/briefs.tsv'
+PXMM = 3.0
+BLEED = 3.0
+DEFAULTS = {'round': (90, 90), 'drop': (100, 120), 'fold': (240, 120), 'band': (360, 80), 'pair': (240, 120), 'panel': (240, 120)}
+RULES = [('pair', r'paired|tags|swatches|cells'), ('fold', r'folding sleeve|folded'), ('drop', r'handle'),
+         ('band', r'band|wrap|liner|rail'),
+         ('round', r'lid|medallion|seal|coaster|dial|drum head|cup|compact|door|backplate|patch'), ('panel', r'.')]
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for c in iter(lambda: f.read(1 << 20), b''):
+            h.update(c)
+    return h.hexdigest()
+
+
+def git(*a):
+    return subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, text=True).stdout.strip()
+
+
+def briefs(path=None):
+    text = open(path).read() if path else git('show', BRIEFS_REF)
+    if not text:
+        raise SystemExit('briefs.tsv not found: pass --briefs or fetch origin/codex/vendor-production')
+    return {r['slug']: r for r in csv.DictReader(io.StringIO(text), delimiter='\t')}
+
+
+def template_for(app):
+    a = app.lower()
+    for name, rx in RULES:
+        if re.search(rx, a):
+            return name
+    return 'panel'
+
+
+def parent_dims(parent):
+    """Normalised sizes of the parent's N7 flat: {dia, circ, h, W, H, D} (any may be missing), plus the source.
+
+    Reads derivatives/flats/n7/<parent with / -> __>/: the dieline json (dieline.json, flat-dieline.json) when present,
+    then flat.json, whose fields differ between workers: template strings ("label --w C --h H --dia D"),
+    package_mm_WxHxD / package_mm, dims_game_mm {circ|w, h, d}, label_mm / band_mm {circumference, height},
+    bottle_mm / jar_mm {dia}, cup_mm {top_d, sleeve_h} (cup sleeves) and product_mm."""
+    d = os.path.join(VP, 'derivatives', 'flats', 'n7', parent.replace('/', '__'))
+    if not os.path.isdir(d):
+        return {}, None
+    out, used = {}, []
+
+    def put(k, v, src):
+        if v not in (None, '', 0) and k not in out:
+            out[k] = float(v); used.append(f'{src}:{k}')
+    for n in ('dieline.json', 'flat-dieline.json'):
+        p = os.path.join(d, n)
+        if os.path.exists(p):
+            pp = json.load(open(p)).get('params', {})
+            put('circ', pp.get('circumference'), n); put('h', pp.get('H') if pp.get('circumference') else None, n)
+            put('dia', pp.get('dia'), n)
+            if not pp.get('circumference'):
+                put('W', pp.get('W'), n); put('H', pp.get('H'), n); put('D', pp.get('D'), n)
+            break
+    fp = os.path.join(d, 'flat.json')
+    if os.path.exists(fp):
+        f = json.load(open(fp))
+        t = f.get('template') if isinstance(f.get('template'), str) else ''
+        m = dict(re.findall(r'--(w|h|d|dia)\s+([\d.]+)', t))
+        if t.startswith('label'):
+            put('circ', m.get('w'), 'flat.json template'); put('h', m.get('h'), 'flat.json template'); put('dia', m.get('dia'), 'flat.json template')
+        else:
+            put('W', m.get('w'), 'flat.json template'); put('H', m.get('h'), 'flat.json template'); put('D', m.get('d'), 'flat.json template')
+        pk = f.get('package_mm_WxHxD') or f.get('package_mm')
+        if isinstance(pk, str) and 'x' in pk:
+            pk = [float(v) for v in pk.split('x')]
+        if isinstance(pk, list) and len(pk) >= 3:
+            put('W', pk[0], 'flat.json package'); put('H', pk[1], 'flat.json package'); put('D', pk[2], 'flat.json package')
+            if t.startswith('label') or f.get('template') == 'label':
+                put('dia', pk[0], 'flat.json package')
+        g = f.get('dims_game_mm') or {}
+        put('circ', g.get('circ'), 'dims_game_mm'); put('h' if g.get('circ') else 'H', g.get('h'), 'dims_game_mm')
+        put('W', g.get('w'), 'dims_game_mm'); put('D', g.get('d'), 'dims_game_mm')
+        for k in ('label_mm', 'band_mm'):
+            if isinstance(f.get(k), dict):
+                put('circ', f[k].get('circumference'), k); put('h', f[k].get('height'), k)
+        for k in ('bottle_mm', 'jar_mm'):
+            if isinstance(f.get(k), dict):
+                put('dia', f[k].get('dia'), k)
+        cup = f.get('cup_mm')
+        if isinstance(cup, dict):
+            put('dia', cup.get('top_d'), 'cup_mm.top_d'); put('h', cup.get('sleeve_h'), 'cup_mm.sleeve_h')
+            put('circ', math.pi * cup['top_d'] if cup.get('top_d') else None, 'cup_mm.top_d x pi')
+    if 'dia' not in out and 'circ' in out:
+        out['dia'] = round(out['circ'] / math.pi, 2); used.append('dia = circ / pi')
+    return out, (f'{os.path.relpath(d, REPO)} ({", ".join(used)})' if out else None)
+
+
+def plate_size(tpl, aspect, parent):
+    pd, src = parent_dims(parent)
+    W = H = None
+    if tpl == 'round' and (pd.get('dia') or pd.get('W')):
+        W = H = pd.get('dia') or pd['W']
+    elif tpl == 'band' and pd.get('circ') and pd.get('h'):
+        W, H = pd['circ'], pd['h']
+    elif tpl in ('fold', 'panel', 'pair') and (pd.get('h') or pd.get('H')):
+        H = pd.get('h') or pd['H']; W = H * aspect
+    elif tpl == 'drop' and (pd.get('h') or pd.get('H')):
+        H = pd.get('h') or pd['H']; W = H / 1.2
+    if W is None:
+        W, H = DEFAULTS[tpl]
+        if tpl in ('fold', 'panel', 'pair'):
+            W = H * aspect
+        src = None
+    return round(W, 2), round(H, 2), src
+
+
+def pairing_asset(parent):
+    d = os.path.join(VP, 'derivatives', 'faces', parent.replace('/', '__'))
+    for n in ('mark-small.png', 'mark.png', 'type-outlined.svg'):
+        if os.path.exists(os.path.join(d, n)):
+            return os.path.join(d, n)
+    return None
+
+
+def asset_size(p):
+    if p.endswith('.svg'):
+        vb = [float(v) for v in re.split(r'[\s,]+', re.search(r'viewBox="([^"]+)"', open(p).read()).group(1).strip())]
+        return vb[2], vb[3]
+    return Image.open(p).size
+
+
+def drop_path(cx, cy, w, h):
+    """Teardrop: round bottom, point at the top."""
+    r = w / 2; by = cy + h / 2 - r
+    ty = cy - h / 2
+    return (f'M{cx:.2f},{ty:.2f} C{cx + r * 0.55:.2f},{ty + h * 0.28:.2f} {cx + r:.2f},{by - r * 0.55:.2f} {cx + r:.2f},{by:.2f} '
+            f'A{r:.2f},{r:.2f} 0 1 1 {cx - r:.2f},{by:.2f} C{cx - r:.2f},{by - r * 0.55:.2f} {cx - r * 0.55:.2f},{ty + h * 0.28:.2f} {cx:.2f},{ty:.2f} Z')
+
+
+def build(slug, master, master_file=None, branch='neon/vendor-art', commit=None, briefs_path=None, out=None,
+          stand_in=False, size=None):
+    B = briefs(briefs_path)
+    if slug not in B:
+        raise SystemExit(f'{slug}: not in briefs.tsv')
+    row = B[slug]
+    parent = row['parent']
+    out = out or os.path.join(VP, 'derivatives', 'surfaces', slug)
+    os.makedirs(out, exist_ok=True)
+    mfile = master_file or os.path.join(REPO, master)
+    if not os.path.exists(mfile):
+        raise SystemExit(f'master not readable: {mfile}')
+    iw, ih = Image.open(mfile).size
+    a_w, a_h = [float(v) for v in row['aspect'].split(':')]
+    aspect = a_w / a_h
+    tpl = template_for(row['application'])
+    if size:
+        W, H = [float(v) for v in size.split('x')]; dsrc = '--size'
+    else:
+        W, H, dsrc = plate_size(tpl, aspect, parent)
+    nfield = 4 if (tpl == 'pair' and re.search(r'tags', row['application'], re.I)) else 2
+    # link paths relative to the plate
+    master_link = os.path.relpath(os.path.join(REPO, master), out)
+    pair = pairing_asset(parent)
+    b = BLEED
+    VBx, VBy, VBw, VBh = -b - 10, -b - 10, W + 2 * b + 20, H + 2 * b + 30
+    art, pairing, guide, cut, defs, faces = [], [], [], [], [], []
+    img_aspect = iw / ih
+
+    def image(href, x, y, w, h, par='xMidYMid slice', extra=''):
+        return (f'<image href="{href}" xlink:href="{href}" x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" '
+                f'preserveAspectRatio="{par}"{extra}/>')
+
+    crop_note = ''
+    if tpl == 'round':
+        r = W / 2; cx, cy = W / 2, H / 2
+        defs.append(f'<clipPath id="clip-plate"><circle cx="{cx}" cy="{cy}" r="{r + b}"/></clipPath>')
+        art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, -b, -b, W + 2 * b, H + 2 * b)}</g>')
+        rim = 0.06 * r
+        guide.append(f'<circle cx="{cx}" cy="{cy}" r="{r - rim:.2f}" fill="none" stroke="#2e3192" stroke-width="0.3" stroke-dasharray="1.5 1.5"/>')
+        cut.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        crop_note = 'circular crop of the full master (square master inscribed; corners fall outside the lid)'
+        faces.append(('top', [0, 0, W, H]))
+        if pair:
+            pw, ph = asset_size(pair); mw = r * 0.55; mh = mw * ph / pw
+            pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, cy + r - rim / 2 - mh - 1.5, mw, mh, 'xMidYMid meet'))
+    elif tpl == 'drop':
+        cx, cy = W / 2, H / 2
+        d = drop_path(cx, cy, W, H)
+        defs.append(f'<clipPath id="clip-plate"><path d="{d}"/></clipPath>')
+        s = max(W, H) + 2 * b
+        art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, cx - s / 2, cy + H / 2 - s + b, s, s)}</g>')
+        cut.append(f'<path d="{d}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        crop_note = 'teardrop die-cut over the master (art kept whole underneath the clip)'
+        faces.append(('front', [0, 0, W, H]))
+        if pair:
+            pw, ph = asset_size(pair); mw = W * 0.4; mh = mw * ph / pw
+            pairing.append(image(os.path.relpath(pair, out), cx - mw / 2, cy + H / 2 - W * 0.18 - mh, mw, mh, 'xMidYMid meet'))
+    elif tpl == 'band':
+        th = H + 2 * b; tw = th * img_aspect
+        n = int(math.ceil((W + 2 * b) / tw)) + 1
+        defs.append(f'<clipPath id="clip-plate"><rect x="{-b}" y="{-b}" width="{W + 2 * b}" height="{H + 2 * b}"/></clipPath>')
+        art.append('<g clip-path="url(#clip-plate)">' + ''.join(image(master_link, -b + i * tw, -b, tw, th, 'none')
+                                                              for i in range(n)) + '</g>')
+        glue = 8.0
+        cut.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        guide.append(f'<rect x="{W - glue}" y="0" width="{glue}" height="{H}" fill="url(#hatch)" stroke="#8c8c8c" stroke-width="0.3"/>')
+        crop_note = f'master repeated {n}x along the band at full band height (briefed edges join), glue overlap {glue} mm at the end'
+        faces.append(('front', [0, 0, W, H]))
+        if pair:
+            pw, ph = asset_size(pair); mh = H * 0.22; mw = mh * pw / ph
+            pairing.append(image(os.path.relpath(pair, out), W - glue - 4 - mw, H - 4 - mh, mw, mh, 'xMidYMid meet'))
+    else:   # fold, pair, panel: rectangle(s)
+        defs.append(f'<clipPath id="clip-plate"><rect x="{-b}" y="{-b}" width="{W + 2 * b}" height="{H + 2 * b}"/></clipPath>')
+        art.append(f'<g clip-path="url(#clip-plate)">{image(master_link, -b, -b, W + 2 * b, H + 2 * b)}</g>')
+        cut.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#e4002b" stroke-width="0.5"/>')
+        if abs(img_aspect - (W + 2 * b) / (H + 2 * b)) > 0.03:
+            crop_note = f'master {iw}x{ih} filled to the plate with an even trim (slice)'
+        else:
+            crop_note = 'master fills the plate plus bleed (no crop beyond the bleed)'
+        if tpl == 'fold':
+            clear = 8.0
+            guide.append(f'<line x1="{W / 2}" y1="0" x2="{W / 2}" y2="{H}" stroke="#00a651" stroke-width="0.5" stroke-dasharray="4 2"/>')
+            guide.append(f'<rect x="{W / 2 - clear / 2}" y="0" width="{clear}" height="{H}" fill="#00a651" fill-opacity="0.08" stroke="none"><title>keep clear: fold</title></rect>')
+            faces += [('front', [0, 0, W / 2, H]), ('back', [W / 2, 0, W / 2, H])]
+            if pair:
+                pw, ph = asset_size(pair); mh = H * 0.12; mw = mh * pw / ph
+                pairing.append(image(os.path.relpath(pair, out), W - 5 - mw, H - 5 - mh, mw, mh, 'xMidYMid meet'))
+        elif tpl == 'pair':
+            fw = W / nfield
+            for i in range(1, nfield):
+                cut.append(f'<line x1="{i * fw:.3f}" y1="0" x2="{i * fw:.3f}" y2="{H}" stroke="#e4002b" stroke-width="0.5"/>')
+            for i in range(nfield):
+                faces.append((f'field-{i + 1}', [i * fw, 0, fw, H]))
+                if pair:
+                    pw, ph = asset_size(pair); mh = H * 0.1; mw = min(mh * pw / ph, fw * 0.4); mh = mw * ph / pw
+                    pairing.append(image(os.path.relpath(pair, out), (i + 1) * fw - 4 - mw, H - 4 - mh, mw, mh, 'xMidYMid meet'))
+            crop_note += f'; cut into {nfield} equal fields, each its own atlas face'
+        else:
+            faces.append(('front', [0, 0, W, H]))
+            if pair:
+                pw, ph = asset_size(pair); mh = H * 0.1; mw = mh * pw / ph
+                pairing.append(image(os.path.relpath(pair, out), W - 5 - mw, H - 5 - mh, mw, mh, 'xMidYMid meet'))
+    status = 'stand-in' if stand_in else 'ready'
+    info = (f'<text x="0" y="{H + b + 8:.2f}" font-family="Inter, sans-serif" font-size="3.2" fill="#333">'
+            f'{slug} · {row["application"]} · {tpl} · provisional size {W:g}×{H:g} game mm · parent {parent} · {status}</text>')
+    hatch = ('<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+             '<rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.5"/></pattern>')
+    L = lambda n, body, lock=False: (f'<g inkscape:groupmode="layer" inkscape:label="{n}" id="layer-{n}"'
+                                     + (' sodipodi:insensitive="true"' if lock else '') + f'>{body}</g>\n')
+    svg = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+           f'xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" '
+           f'width="{VBw:.2f}mm" height="{VBh:.2f}mm" viewBox="{VBx:.2f} {VBy:.2f} {VBw:.2f} {VBh:.2f}">\n'
+           f'<title>{slug} · {row["application"]}</title>\n<defs>{hatch}{"".join(defs)}</defs>\n'
+           + L('art', ''.join(art)) + L('pairing', ''.join(pairing)) + L('guide', ''.join(guide), True)
+           + L('cut', ''.join(cut)) + L('info', info, True) + '</svg>\n')
+    open(os.path.join(out, 'plate.svg'), 'w').write(svg)
+    # renders (scratch copies with absolute links; the committed SVG keeps relative ones)
+    import cairosvg
+    absd = os.path.abspath(out)
+
+    def absolute(s):
+        def fix(m):
+            p = os.path.normpath(os.path.join(absd, m.group(2)))
+            if os.path.normpath(os.path.join(REPO, master)) == p:
+                p = os.path.abspath(mfile)
+            return f'{m.group(1)}="{p}"'
+        return re.sub(r'((?:xlink:)?href)="(?!#|data:|/|https?:)([^"]+)"', fix, s)
+    tmpdir = os.environ.get('VP_SCRATCH') or os.path.join(VP, '_scratch')
+    os.makedirs(tmpdir, exist_ok=True)
+    tv = os.path.join(tmpdir, f'surface-{slug}-view.svg'); open(tv, 'w').write(absolute(svg))
+    png = cairosvg.svg2png(url=tv, output_width=round(VBw * PXMM), output_height=round(VBh * PXMM), unsafe=True)
+    Image.open(io.BytesIO(png)).convert('RGBA').save(os.path.join(out, 'plate.png'))
+    # art-only render for faces/atlas
+    art_svg = re.sub(r'(<g\b[^>]*id="layer-(?!art"|pairing")[a-z]+")', r'\1 style="display:none"', absolute(svg))
+    ta = os.path.join(tmpdir, f'surface-{slug}-art.svg'); open(ta, 'w').write(art_svg)
+    s_art = min(8.0, 4096 / max(VBw, VBh))
+    png = cairosvg.svg2png(url=ta, output_width=round(VBw * s_art), output_height=round(VBh * s_art), unsafe=True)
+    full = Image.open(io.BytesIO(png)).convert('RGBA')
+    crops = []
+    for name, (fx, fy, fw, fh) in faces:
+        box = [round((fx - VBx) * s_art), round((fy - VBy) * s_art), round((fx + fw - VBx) * s_art), round((fy + fh - VBy) * s_art)]
+        crops.append((name, full.crop(box), (fw, fh)))
+    full.crop((round((-b - VBx) * s_art), round((-b - VBy) * s_art), round((W + b - VBx) * s_art), round((H + b - VBy) * s_art))).save(os.path.join(tmpdir, f'surface-{slug}-face.png'))
+    face_png = os.path.join(tmpdir, f'surface-{slug}-face.png')
+    # atlas: one row per face if it fits, every face at the same px/mm
+    A = 1024; g = 8
+    tot_w = sum(c[2][0] for c in crops); max_h = max(c[2][1] for c in crops)
+    k = min((A - g * (len(crops) + 1)) / tot_w, (A - 2 * g) / max_h)
+    atlas = Image.new('RGBA', (A, A), (0, 0, 0, 0)); x = g; uv = {}
+    for name, im, (fw, fh) in crops:
+        w, h = max(1, round(fw * k)), max(1, round(fh * k))
+        atlas.paste(im.resize((w, h), Image.LANCZOS), (x, g))
+        uv[name] = {'rect_px': [x, g, w, h], 'size_mm': [fw, fh], 'uv': [x / A, g / A, (x + w) / A, (g + h) / A],
+                    'uv_gl': [x / A, 1 - (g + h) / A, (x + w) / A, 1 - g / A]}
+        x += w + g
+    atlas.save(os.path.join(out, 'atlas.png'))
+    json.dump({'status': status, 'size': [A, A], 'px_per_mm': round(k, 4), 'gutter_px': g, 'faces': uv,
+               'uv_convention': 'uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: v up',
+               'source': {'path': f'{os.path.relpath(out, REPO)}/plate.svg', 'note': f'art and pairing layers rendered at {s_art:.2f} px/mm'},
+               'tool': f'{VPR}/tools/surface_plate.py'}, open(os.path.join(out, 'atlas.json'), 'w'), indent=1)
+    # transparent-perimeter WebP plate (game_derivative sign)
+    py = sys.executable
+    subprocess.run([py, os.path.join(HERE, 'game_derivative.py'), face_png, '--kind', 'sign', '--out', out, '--name', 'plate',
+                    '--status', 'practice' if stand_in else 'ready', '--title', f'{slug} {row["application"]}'], check=True, capture_output=True)
+    # game_derivative writes its own plate.json; keep it as plate.webp.json, ours is plate.json
+    if os.path.exists(os.path.join(out, 'plate.json')):
+        gj = json.load(open(os.path.join(out, 'plate.json')))
+        gj['input'] = 'plate.svg art layer, rendered (temporary raster not kept)'
+        gj = json.loads(json.dumps(gj).replace(tmpdir, '(render scratch)'))
+        json.dump(gj, open(os.path.join(out, 'plate.webp.json'), 'w'), indent=1)
+    for t in glob.glob(os.path.join(out, 'plate*.txt')):
+        os.remove(t)
+    # proof at 96 px
+    neigh = [p for p in sorted(glob.glob(os.path.join(VP, 'derivatives', 'faces', 'retail__*', 'face.png')))
+             if parent.replace('/', '__') not in p][:3]
+    mark = pair if (pair and pair.endswith('.png')) else face_png
+    subprocess.run([py, os.path.join(HERE, 'face_proof.py'), '--job', f'{slug} ({row["application"]}, {status})', '--master', mfile,
+                    '--face', face_png, '--mark', mark, '--type', os.path.join(out, 'plate.png'), '--shelf-h', '96',
+                    '--out', os.path.join(out, 'proof.jpg'), '--neighbors'] + neigh, check=True, capture_output=True)
+    # provenance
+    commit = commit or git('rev-parse', f'origin/{branch}') or None
+    rec = {'slug': slug, 'status': status, 'brief': row, 'parent_job': parent, 'template': tpl,
+           'size_mm': [W, H], 'size_provisional': True, 'size_source': dsrc or 'template default',
+           'master': {'path': master, 'branch': branch, 'commit': commit, 'sha256': sha(mfile), 'pixels': [iw, ih]},
+           'master_link_in_svg': master_link, 'crop': crop_note,
+           'pairing': ({'path': os.path.relpath(pair, REPO), 'sha256': sha(pair), 'commit': git('log', '-1', '--format=%H', '--', os.path.relpath(pair, REPO)) or None}
+                       if pair else None),
+           'outputs': {'plate.svg': 'layers art (linked master), pairing, guide, cut, info', 'plate.png': f'{PXMM:g} px/mm',
+                       'atlas.png': f'{A}x{A}, {k:.3f} px/mm, faces {list(uv)}', 'plate.webp': 'transparent perimeter (game_derivative sign)',
+                       'proof.jpg': '96 px shelf row in colour and gray'},
+           'tool': f'{VPR}/tools/surface_plate.py', 'made': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    json.dump(rec, open(os.path.join(out, 'plate.json'), 'w'), indent=1, ensure_ascii=False)
+    print(f'{slug}: {tpl} {W:g}x{H:g} mm, faces {list(uv)}, pairing {os.path.basename(pair) if pair else None} -> {out}')
+    return rec
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('slug'); ap.add_argument('--master', required=True); ap.add_argument('--master-file')
+    ap.add_argument('--branch', default='neon/vendor-art'); ap.add_argument('--commit')
+    ap.add_argument('--briefs'); ap.add_argument('--out'); ap.add_argument('--stand-in', action='store_true')
+    ap.add_argument('--size')
+    a = ap.parse_args(argv)
+    if a.stand_in and not a.out:
+        ap.error('--stand-in needs a scratch --out (stand-ins never go in derivatives/)')
+    build(a.slug, a.master, a.master_file, a.branch, a.commit, a.briefs, a.out, a.stand_in, a.size)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

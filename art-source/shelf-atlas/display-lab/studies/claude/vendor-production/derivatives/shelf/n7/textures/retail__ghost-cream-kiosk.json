@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/ghost-cream-kiosk",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__ghost-cream-kiosk.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__ghost-cream-kiosk/atlas.png",
+   "sha256": "f76cd6089abed17813b16d4eb97cb1362c7eb9c4de1ecc925e567bd1d6b0c754"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__ghost-cream-kiosk/atlas.json",
+   "sha256": "7563aebe361a68c6f670ce626b698b2b875148a1d9b865a988e8429902a83bd7"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

@@ -5,7 +5,7 @@ mark-small-spec.json, mark-small-live.svg, mark-small-outlined.svg (+ their .jso
 mark-small.png (512 px wide render of the outlined SVG) and mark-small.json (provenance)."""
 import json, hashlib, subprocess, sys, io
 from pathlib import Path
-REPO = Path('/home/user/esper-elfy-bopis')
+REPO = Path(__file__).resolve().parents[9]
 VP = REPO / 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP / 'derivatives/faces'
 PY = sys.executable

@@ -166,5 +166,6 @@
   ],
   "made": "2026-12-17T22:51:31Z"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py (see dimensions.md)"
+ "regenerate": "N7_FLOOD='#e97a38' python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py retail/rare-candy-nectar flat face 100 120 jar 'Turn the lid until the flame meets the sweet. Every twist hides a tart red center.' 73.2",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
 }

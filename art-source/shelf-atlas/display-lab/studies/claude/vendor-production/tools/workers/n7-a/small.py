@@ -1,6 +1,6 @@
 import sys, json, os, hashlib, cairosvg
 from PIL import Image
-REPO='/home/user/esper-elfy-bopis'; VP='art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
+REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 9)); VP='art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 for job in sys.argv[1:]:
     d=f'{REPO}/{VP}/derivatives/faces/{job.replace("/","__")}'
     p=f'{d}/mark-small.png'

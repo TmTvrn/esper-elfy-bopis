@@ -166,5 +166,6 @@
   ],
   "made": "2026-12-17T22:51:43Z"
  },
- "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py (see dimensions.md)"
+ "regenerate": "N7_FLOOD='#8fd0ea' python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py retail/sporesip-nectar flat face 113 208 can 'A cloud of fizz in every can. Find the little cup'\"'\"'s other moods on the five bottles.' 175.1",
+ "regenerate_note": "Verified by derivatives/REGEN-CHECK.md: rebuilds flat.svg, flat.png and atlas.png; atlas max abs diff 0."
 }

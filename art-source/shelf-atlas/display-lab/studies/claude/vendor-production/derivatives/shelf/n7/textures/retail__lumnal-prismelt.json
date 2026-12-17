@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/lumnal-prismelt",
+ "kind": "box",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__lumnal-prismelt.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__lumnal-prismelt/atlas.png",
+   "sha256": "0c285cf5bafa62f0f908ef056d0e77010be253dcb2d993dd037f67e0245cd389"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__lumnal-prismelt/atlas.json",
+   "sha256": "a7ca637c86fb69ab4a4dbf456d9cfac864bdd287585927f633d958ba6a525e1e"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

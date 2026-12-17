@@ -1,5 +1,5 @@
 import json, glob, os, hashlib, re, sys
-REPO = '/home/user/esper-elfy-bopis'; VP = 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 9)); VP = 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def fixm(o):
     if isinstance(o, dict):

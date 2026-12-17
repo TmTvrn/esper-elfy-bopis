@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/flowstate-tideglass",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__flowstate-tideglass.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__flowstate-tideglass/atlas.png",
+   "sha256": "f09ab55162d5282b243f8f7a7fc3747da9c506bcd7f368c955a00ef0323a72da"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__flowstate-tideglass/atlas.json",
+   "sha256": "32b0ea62a68f84de7c4171a9fad690262b1707098180b9158c158e98cfd61bf6"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

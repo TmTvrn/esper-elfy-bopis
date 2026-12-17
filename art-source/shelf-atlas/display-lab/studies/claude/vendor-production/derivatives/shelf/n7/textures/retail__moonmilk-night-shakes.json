@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/moonmilk-night-shakes",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__moonmilk-night-shakes.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__moonmilk-night-shakes/atlas.png",
+   "sha256": "7243af1f2effae1f45b23191a74c3a50eabe9985c5c3aea93be6926b823f9cc8"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__moonmilk-night-shakes/atlas.json",
+   "sha256": "874f73d86c6986be228e9088244559e75aae098b85e13a40b073cf29704cd598"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

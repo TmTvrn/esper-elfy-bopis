@@ -213,5 +213,7 @@
    "2048"
   ],
   "note": "run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer"
- }
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/jobs_n7c.py retail/sweet-mycelia-kiosk",
+ "regenerate_note": "Rebuilds the N7-C face kit and carrier flat for this job (kit.py is the library). Verified for retail/petalfast-kiosk in derivatives/REGEN-CHECK.md."
 }

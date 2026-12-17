@@ -1,0 +1,17 @@
+{
+ "job_id": "retail/mycobucha-kiosk",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__mycobucha-kiosk.png",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/atlas.png",
+   "sha256": "a6a76c7739fb14f320e752ff6a628f905aeeacfc90a19ba8604c2f14f0b28aef"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/atlas.json",
+   "sha256": "a070158d66b70b92ff6e11de96ddab5cbed7f7ac4c14de7a29009c0c021b5774"
+  }
+ ],
+ "note": null,
+ "reason": null
+}
