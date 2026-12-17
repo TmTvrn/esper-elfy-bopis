@@ -1,0 +1,25 @@
+Lane: 01-split-grins-collectibles
+Slug: matts-latch-hideout
+Job ID: studies/matts-latch-hideout
+Tool: generate_image
+Would Benefit From 2K: true
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/matts-latch-hideout.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg
+Aspect Ratio: 4:3
+Native Dimensions: 1152 x 864
+Format: JPEG (RGB)
+File Size Bytes: 606769
+SHA-256: 69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/matts-garage/matts-garage-logo.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mikes-garage/mikes-garage-logo.png
+- art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+
+QA Verdict: APPROVED
+QA Note: Spot-on landscape studio product photo of two identical palm-sized play sets side by side on neutral gray paper — closed at left (slider far left with silver spring coil exposed, white slatted shutter shut), open at right (slider far right, shutter rolled up revealing rock-lined stage with faithful tiny Mab Milktooth in red shoes with clear tooth ring and lime sample jar in right side recess). Sharp red pitched roof with narrow white trim, black ribbed siding, paired red-lit wall lamps, four warm amber tunnel panes, crisp red LATCH and white POCKET HIDEOUT lettering. Zero vehicles, zero contractor text, zero human hands, zero captions, zero Earth animals.
+
+Verbatim Prompt:
+Make a landscape product photograph of two identical palm-sized play sets side by side, closed on the left, open on the right. Same front three-quarter view and scale. The first source’s sharp red roof, narrow white edge, black ribs and paired lamps form the real silhouette of each carry case. Above the shutter add four amber panes like the store tunnel in the second reference. Let a broad black base support heavy, forward-cut red “LATCH” and a white “POCKET HIDEOUT” line. Mold a bright silver spring relief onto a thick captive red slider at the lowest point of the badge.
+
+At left the slider is fully left and the white slatted shutter covers the opening. At right the slider rests at the far right. The linked shutter has rolled up inside the ridge. A little rock-lined stage is now visible, with a single tiny Mab Milktooth in her red shoes on the stage and a lime sample jar in a side recess. Frame her split face with the twin lamps and keep her finger ring clear. Make the hinge barrels, tracks and seam around the captive slider evident. Bright toy enamel, strong white separation lines and sharp product lighting on neutral gray paper. No vehicle, contractor text, loose spring, additional accessories, human hand or captions.

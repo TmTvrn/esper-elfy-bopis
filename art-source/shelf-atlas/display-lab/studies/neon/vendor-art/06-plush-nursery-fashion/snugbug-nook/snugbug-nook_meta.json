@@ -1,0 +1,24 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "snugbug-nook",
+  "job_id": "studies/snugbug-nook",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/snugbug-nook.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/snugbug-home/snugbug-home-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-scene.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/pogoform/pogoform-scene-furniture.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "PNG",
+  "bytes": 2195358,
+  "sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Wide fabric-lobed die-cut Pillow Forts sign with rich warm side-lit quilting, dark running stitches, gingham insert, sage and powder blue panels, and quilted cream base reading 'Snugbug Home' under stuffed 'Pillow Forts' header lettering. Cobalt corduroy sofa with saffron back arch holds three pocket-sized nap cushions; enlarged soft folded powder-blue cushion peeks over the front edge with three sleepy stitched eyelids and a long loose spiral seam. Zero recognizable animal anatomy, zero insect motifs, zero humans, zero stray web copy.",
+  "prompt": "Create a wide Pillow Forts sign. Nest three pocket-sized nap cushions in a cobalt corduroy sofa with a saffron back arch. Enlarge one soft folded cushion at the front edge so it seems to peek over the others like the held word in the second image. Give it three sleepy stitched eyelids and one long seam tracing a loose spiral, with no recognizable animal anatomy. Keep the quilted “Snugbug Home” name, dark running stitches, gingham insert, soft cream base and sage and powder blue panels. Make the sign edge follow the fabric lobes. Warm side light emphasizes the stitch holes. No human family, insect motifs or other copy."
+}

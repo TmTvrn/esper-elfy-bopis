@@ -1,0 +1,22 @@
+{
+  "lane": "08-luxury-decor-gifts",
+  "slug": "windveil-makers",
+  "job_id": "retail/windveil-makers",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/windveil-makers.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/windveil/windveil-fan.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 720680,
+  "sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Tactile pleated charcoal linen folding fan spread wide on a brass display stand atop cleft dark slate, showing pale wooden ribs, turquoise radial stitching, twine-wrapped grip, and a luminous turquoise vortex revealed across the open pleats. Matching dark fabric folded sleeve displays the embroidered turquoise half-circle alongside a crisp brushed-metal 'WINDVEIL' plaque. All source smoke/smudge clutter and gibberish cards cleanly eliminated; zero Earth animals.",
+  "prompt": "Design one original BOPIS retail study. Borrow the wrapped grip, radial stitching, dark pleats and blue glancing light. Open pleated charcoal fabric over pale ribs. A turquoise vortex appears only at full spread. The dark folded sleeve holds the matching half circle. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “WINDVEIL”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

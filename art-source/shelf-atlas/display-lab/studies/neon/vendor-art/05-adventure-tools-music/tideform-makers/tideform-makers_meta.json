@@ -1,0 +1,22 @@
+{
+  "lane": "05-adventure-tools-music",
+  "job_id": "retail/tideform-makers",
+  "slug": "tideform-makers",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/tideform-makers.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/tideform/tideform-sign.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 619171,
+  "sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved on first pass. Tactile walnut-and-brass tryout table displaying three nested transparent edge-lit cyan rune wheels encircling a glowing drop-spiral vortex, topped by a dark metal hanging blade sign depicting the solved glowing cyan drop vortex and crisp 'TIDEFORM' lettering. Uncluttered silhouette, realistic shop lighting, zero stray text, zero service copy, zero Earth mascots. Marked would_benefit_from_2k=true for fine engraved rune clarity on the three transparent concentric wheels.",
+  "prompt": "Design one original BOPIS retail study. A cyan spiral inside a drop has the presence of a lighted shop window. Rotate three transparent wheels to align symbols into one glowing vortex. The blade sign over the tryout table depicts the solved state. Photograph the complete item in its physical display, with plausible materials, clear scale, tactile detail and an uncluttered silhouette. Set only “TIDEFORM”. Remove source taglines, stray type, service copy, Earth mascots and health claims."
+}

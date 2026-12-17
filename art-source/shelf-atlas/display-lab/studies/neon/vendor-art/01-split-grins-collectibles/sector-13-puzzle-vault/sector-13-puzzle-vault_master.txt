@@ -1,0 +1,22 @@
+Lane: 01-split-grins-collectibles
+Slug: sector-13-puzzle-vault
+Job ID: retail/sector-13-puzzle-vault
+Tool: generate_image
+Would Benefit From 2K: true
+Source Astra Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/sector-13-puzzle-vault.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg
+Aspect Ratio: 4:3
+Native Dimensions: 1152 x 864
+Format: JPEG (RGB)
+File Size Bytes: 727876
+SHA-256: 4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761
+
+Resolved Reference Repo Paths:
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sector-13/sector-13-logo.png
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-black-crust-core.png
+
+QA Verdict: APPROVED
+QA Note: Exceptional tactile hero box art of a palm-sized puzzle vault on cool graphite backdrop. Hinged front door faithfully integrates the bolted ivory Sector lettering with spring-loaded left hinge barrel, two independent rotating knurled drums displaying aligned orange 1 and yellow 3 with striped hazard thumb tabs, two glowing amber flank lamps, and a slightly unlatched right edge. Lid borrows the second reference's pitted charcoal crust rind around a glossy sunk amber viewing port revealing a glinting faceted prize inside. Zero magenta, zero initials, zero figures, zero Earth animals, zero additional text.
+
+Verbatim Prompt:
+Create square, full-bleed box art for a palm-sized puzzle vault. Use the “Sector 13” badge as the actual hinged door. Under the bolted ivory letters, mount an orange 1 and yellow 3 on two independent rotating drums. Each drum has a striped thumb tab. Show both digits freshly aligned in a little horizontal recess, two amber lamps lit, and the door just beginning to spring open. Sink one polished amber viewing port into a pitted charcoal grip on the lid. Let a faceted prize glint through it. Borrow the second reference’s glossy core and dark rind. Use a cool graphite backdrop. Omit magenta, initials, figures and additional text.

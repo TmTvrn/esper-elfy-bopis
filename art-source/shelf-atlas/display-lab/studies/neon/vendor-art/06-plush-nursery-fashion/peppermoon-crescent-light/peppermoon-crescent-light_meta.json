@@ -1,0 +1,23 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "peppermoon-crescent-light",
+  "job_id": "toys/peppermoon-crescent-light",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/peppermoon-crescent-light.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/peppermoon/peppermoon-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/peppermoon/peppermoon-scene.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 659556,
+  "sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Crisp open-front midnight-blue bedside light carton on matching midnight-blue sweep. Header preserves exact sweeping ivory 'Peppermoon' serifs, crescent, magenta bloom, and four-point glints. Slim ivory crescent lamp hangs from a stitched navy clip strap inside a partly open folded magenta velvet shade, revealing a second tiny glowing crescent moon in the hollow with warm illuminated fold edges and a short cord down to a weighted brass star medallion just above the lower tray. Zero humans, zero Earth species, zero extra text or website imagery.",
+  "prompt": "Photograph one open-front bedside light carton on a midnight blue sweep. Preserve the sweeping ivory “Peppermoon” serifs, crescent and four-point glints on the header. Translate the scene’s plush magenta bloom into a curved shade of folded velvet. Hang a slim ivory crescent lamp inside the carton from a stitched navy strap that could clip to a pillow fort.\n\nShow the shade partly open, revealing a second tiny glowing moon in the crescent’s hollow. Run a short cord from the pleats to a weighted star medallion just above the lower tray. Give each fold a warm illuminated edge. Keep the entire carton sharp and readable. No people, Earth species, extra text or website imagery."
+}

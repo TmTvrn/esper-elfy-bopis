@@ -1,0 +1,22 @@
+{
+  "lane": "07-food-drink",
+  "slug": "bloom-tonic-kiosk",
+  "job_id": "retail/bloom-tonic-kiosk",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/bloom-tonic-kiosk.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bloom-tonic/bloom-tonic-pack.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 669320,
+  "sha256": "6c9d66d1c555ba4b1773e9d4ced0aad7eb7d0a24f0d680436953e5bc09c5a5de",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Slender chilled silver-capped glass bottle of pink blossom soda with realistic condensation, floating petal ring near the neck, and delicate floral mark crossing from the soft blush paper label onto clear glass. Positioned at counter height along an illuminated cooler trough lined with floating petal curls, receding into a softly lit dark-teal off-world toy store stocked exclusively with antenna aliens and robots. Crisp lettering reads solely 'Bloom Tonic' with zero microtext, health claims, or Earth animals.",
+  "prompt": "Photograph one finished retail product concept at a specialty snack stall in an off-world toy store. Use this aspect of the reference. A slender silver-capped bottle leaves the pink liquid and a floating ring of petals in view against dark teal. Design the following product. Blossom soda. A three-loop flower crosses from a soft paper label onto clear glass. Line up a row of floating petal curls along the cooler sightline. Show the entire product at counter height with tactile details, a clear focal point and a falloff into a softly lit store interior. Label only “Bloom Tonic”. Remove all source microtext, health claims and unrelated props."
+}

@@ -1,0 +1,22 @@
+{
+  "lane": "05-adventure-tools-music",
+  "job_id": "gear/arrowhead-ranch-trail-shelter",
+  "slug": "arrowhead-ranch-trail-shelter",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/arrowhead-ranch-trail-shelter.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/arrowhead-ranch/arrowhead-ranch-scene.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 657753,
+  "sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved on first pass. Rich near-black plum paper stock with subtle tooth and delicate old-gold border rules; huge knapped arrowhead aperture on right with warm-glint chipped edges framing the glowing amber split-arch trail tent, rolled olive carry sleeve with brass toggles, perforated stone canyon arches, and two small moons in twilight violet haze. Left side carries the small ivory knapped arrowhead crest with negative-space plum split-arch tent doorway above crisp bone-serif 'ARROWHEAD' and spaced 'RANCH'. Zero horses, animals, trees, humans, service copy, or extra text. Marked would_benefit_from_2k=true for fine foil rules, paper tooth, and detailed canyon/tent texture.",
+  "prompt": "Create a single flat 2:1 horizontal advertising sign for a packable trail shelter. Match the rich, almost black plum surface of the supplied reference, with delicate old-gold rules and bone-colored serif lettering. On the right, cut one huge irregular knapped arrowhead opening in the plum paper. Give its chipped edges a thin warm glint. Through that opening show a low amber tent held taut by one split arch, its entrance glowing in the last light. A rolled olive carry sleeve with two brass toggles rests beside the entrance. Behind it, a canyon of naturally perforated stone spans recedes into violet haze under two small moons. Keep every piece of the landscape inside the arrowhead aperture.\n\nAt left repeat the shape as a small ivory crest with the split arch of the tent cut out of the center in plum. Keep the open doorway readable in the negative space. Under it set “ARROWHEAD” above the smaller, widely spaced “RANCH”. Leave quiet plum margins around the crest. Broad light, subtle paper tooth and foil grain. Exclude horses, animal profiles, tracks, trees, riders, humans, service wording, buttons and any other text."
+}

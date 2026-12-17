@@ -1,0 +1,22 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "juanitos-furrow",
+  "job_id": "toys/juanitos-furrow",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/juanitos-furrow.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/juanitos/juanitos-logo.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 788512,
+  "sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Play mechanic reads instantly: chunky red hood over a cylinder of three fat, blunt rounded silver crescent paddles with a short push bar and thick black grip, pressing three crisp parallel tracks through cocoa play compound toward three matching rigid silver cups on a dark green oval tray with thin brass rim. Curved kraft carton behind features clean buttery cream 'Furrow' script with low green shadow and swash. Zero cutter blades, zero lawn service copy, zero Earth crops or animals.",
+  "prompt": "Photograph a small working toy on a dark green oval garden tray with a thin brass rim. A red hood arcs over a cylinder of three fat, rounded silver crescent paddles. The toy has a short push bar with a thick grip. Raking light catches three freshly pressed lines in the cocoa play compound. End each line at a matching rigid cup beyond the soft patch. Keep the moving parts visibly chunky, molded and blunt. On a small curved carton behind it set only “Furrow” in buttery cream script, low green shadow and a swash that continues the middle row. Adapt the raised lettering and low perspective of the reference. Remove the cutter blades, lawn service copy and Earth crops. Show the entire toy and its track."
+}

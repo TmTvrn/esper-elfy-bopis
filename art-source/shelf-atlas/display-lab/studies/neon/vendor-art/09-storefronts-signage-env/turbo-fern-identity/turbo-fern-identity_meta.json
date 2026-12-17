@@ -1,0 +1,24 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "job_id": "gear/turbo-fern-identity",
+  "slug": "turbo-fern-identity",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/turbo-fern-identity.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/turbo-fern/turbo-fern-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/turbo-fern/turbo-fern-scene-badge.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/turbo-fern/turbo-fern-scene-fingerboard.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 402127,
+  "sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Crisp standalone 'Turbo Shift' two-line mark on clean black ground with arrow-leading chartreuse 'Turbo', rounded connected turquoise 'Shift' with clear dotted i and open counters, hot-pink horizontal speed strokes, single four-point glint, open twisted glossy emerald ribbon loop above the o, and sharply tapered emerald undercut below the S. Zero fern/leaves/foliage, zero Earth animals, zero mockups or UI chrome.",
+  "prompt": "Draw one standalone wide two-line logo reading exactly “Turbo Shift” against a clean, uniform black ground. Use the first reference as the close guide to the raised lettering and the other two for its energy at small sizes. Keep the arrow-like leading T, sharply leaning chartreuse “Turbo,” deep black outline, hot pink horizontal speed strokes and a single four-point glint. Nest “Shift” underneath in rounded, connected turquoise lettering. Give each letter a soft, inflated bevel and a narrow controlled strip of reflected light. Maintain open counters, distinct capitals and a clearly dotted i.\n\nReplace all foliage with two substantially different forms of motion. Above the o, a single glossy emerald ribbon passes through itself in an open twisted loop. Below the S, the ribbon tightens into a short, sharply tapered undercut that carries the eye forward. Keep the outer silhouette compact enough for a die-cut badge. Leave clear black space all around the full logo and let its two words stay legible at thumbnail size. No fern, leaves, branches, botanical flourishes, Earth creatures, person, product mockup, secondary lettering or interface."
+}
