@@ -1,3 +1,4 @@
+import {voiceBoxes} from './voice-boxes.js'
 // Neon's freestanding miniature stage (68ede90). The two shutters and
 // puppet rotate or slide in their own local coordinates. Consolidate
 // their trim inside those pivots so the case takes six draws before the puppet.
@@ -16,6 +17,7 @@ export function installStage({scene:stage,animations},hall,track){
     pivot.remove(part)
     part.geometry.dispose()
   }
+  voiceBoxes(root)
   for(const pivot of [root,...root.children.filter(n=>!n.isMesh)]){
     const parts=pivot.children.filter(n=>n.isMesh)
     for(const [material,group] of Map.groupBy(parts,n=>n.material)){

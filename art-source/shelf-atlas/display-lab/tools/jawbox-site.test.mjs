@@ -56,7 +56,7 @@ test('visitors can see the full marquee and base from the same cart and adult st
 
 test('a loaded cart can pivot anywhere on the four-sided circuit and at the viewing stop',()=>{
   const radius=Math.hypot(.35,.6)
-  const path=[[-19.66,28.35],[-13.9,28.35],[-13.9,31.88],[-19.66,31.88],[-19.66,28.35]]
+  const path=[[-19.66,27.69],[-13.9,27.69],[-13.9,31.88],[-19.66,31.88],[-19.66,27.69]]
   function clear([x,z],[X,Z]){
     for(const s of loop){
       const dx=Math.max(0,s.minX-Math.max(x,X),Math.min(x,X)-s.maxX)

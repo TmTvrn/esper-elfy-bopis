@@ -1,3 +1,5 @@
+import { jawbox } from './jawbox-site.js'
+import { counterDispatch } from './counter-porters.js'
 import { archiveMode } from './pickup-route.js'
 import { presentStock } from './presentation.js'
 import { picnicSong } from './picnic-song.js'
@@ -24,7 +26,8 @@ import { musicBox } from './music.js'
 import { figureStudy } from './figure-study.js'
 import { addInspection, shelfAim } from './inspect.js'
 import { WebGLRenderer } from 'three'
-import { bayShot, cartEye, frontShot, rearShot } from './shot-framing.js'
+import { endcaps } from './endcaps.js'
+import { bayShot, cartEye, frontShot, rearShot, endShot, mineralShot } from './shot-framing.js'
 import { rearDisplays } from './rear-shelves.js'
 import { makeEyeCamera, FIELD_OF_VIEW } from '../../../../game/src/render/cameras.js'
 import { runGame, startError } from '../../../../game/src/run.js'
@@ -177,8 +180,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   theater.catch(e=>console.error('Jawbox Theater',e))
   const glide=skyRay(scene)
   const breathe=lunaLine(scene)
+  const dispatch=counterDispatch(scene,job)
   const chime=picnicSong({scene,track,bus,player,controls,cameras})
-  if(!reduced)moving.push(glide,breathe,chime)
+  if(!reduced)moving.push(glide,breathe,chime,dispatch)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'))
@@ -542,10 +546,15 @@ for(const b of bays) {
   if(views[key])views[key]=frontShot(b,views[key],sign,FIELD_OF_VIEW,atCart)
   const rear=rearDisplays.find(([id])=>id===Number(b.id))?.[1]
   if(rear&&views[rear])views[rear]=rearShot(b,views[rear],sign,FIELD_OF_VIEW,atCart)
+  for(const end of endcaps)if(end.dept===Number(b.id)){
+    const [key]=end.shot
+    if(views[key])views[key]=endShot(end,views[key],sign,FIELD_OF_VIEW,atCart)
+  }
 }
 // Translate both points together to preserve each shot’s chosen pitch. The
 // cart comparison applies to named shots only. Explore keeps its C toggle.
 if(atCart){
+  views.minerals=mineralShot(views.minerals)
   for(const {from,to,base} of Object.values(views)){
     const floor=base??levelOf({y:from[1]})*STEP
     const drop=from[1]-floor-cartEye
@@ -553,7 +562,7 @@ if(atCart){
     to[1]-=drop
   }
 }
-if(views.jawbox)views.thirdVoice={from:[-16.8,8,31.5],to:[-16.8,8.04,29.92]}
+if(views.jawbox)views.thirdVoice={from:[jawbox.x,8,jawbox.z+2.15],to:[jawbox.x,8.04,jawbox.z+.57]}
 
 async function play(){
   if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])

@@ -6,6 +6,13 @@ import {bayHalf} from './anchors.js'
 // when the lower view would clip the sign.
 export const cartEye=.95
 
+// The Mineral Case sits higher than the neighboring rock bins. Raise the
+// cart's aim by nine centimeters per meter to include the Deep Glow crest.
+export function mineralShot(view){
+  const [x,y,z]=view.to
+  return {...view,to:[x,y+.09,z]}
+}
+
 export function bayShot(bay,eye,sign,verticalFov,atCart){
   const {x,y,z}=eye, distance=Math.hypot(x-bay.x,z-bay.z)
   const margin=(verticalFov/2-3.5)*Math.PI/180
@@ -28,6 +35,37 @@ export function frontShot(bay,view,sign,verticalFov,atCart){
 export function rearShot(bay,view,sign,verticalFov,atCart){
   if(!atCart || !view || !sign)return view
   return frameSign(bay,view,sign,verticalFov,true)
+}
+
+// The short ends need both the low kits and the number above the logo.
+// Move only the still camera, along its authored line of sight. Include
+// the rolled peaks of the Attic signs and the nearer corner of the rack.
+export function endShot({mount,side},view,sign,verticalFov,atCart){
+  if(!view||!sign)return view
+  const {from,to}=view,dx=to[0]-from[0],dz=to[2]-from[2]
+  const run=Math.hypot(dx,dz)
+  if(!run)return view
+  const crest=sign.prims.filter(p=>side*p.x>bayHalf&&p.y>=2)
+  if(!crest.length)return view
+  const top=Math.max(...crest.map(({y,h,w,rz=0})=>
+    y+h/2+(h*Math.abs(Math.cos(rz))+w*Math.abs(Math.sin(rz)))/2))
+  const c=Math.cos(mount.ry),s=Math.sin(mount.ry)
+  const u=(dx*c-dz*s)/run,v=(dx*s+dz*c)/run
+  const distance=((mount.x-from[0])*dx+(mount.z-from[2])*dz)/run
+  const near=distance-Math.abs(u)*mount.width/2-Math.abs(v)*.55
+  const rad=Math.PI/180,half=verticalFov*rad/2,eye=atCart?cartEye:from[1]-sign.y
+  // At the closest fit the angles to the floor and crest add up to the
+  // available field, with 1.5 degrees below and 2.5 above the display.
+  const term=top/(2*Math.tan((verticalFov-4)*rad))
+  const fit=term+Math.sqrt(term*term+eye*(top-eye))
+  const shift=Math.max(0,fit-near)
+  const low=Math.atan2(top-eye,near+shift)-half+2.5*rad
+  const high=half-Math.atan2(eye,near+shift)-1.5*rad
+  const pitch=Math.atan2(to[1]-from[1],run)
+  if(!shift&&pitch>=low&&pitch<=high)return view
+  const x=from[0]-dx*shift/run,z=from[2]-dz*shift/run
+  return {...view,from:[x,from[1],z],
+    to:[x+dx,from[1]+run*Math.tan(Math.max(low,Math.min(high,pitch))),z+dz]}
 }
 
 function frameSign(bay,view,sign,verticalFov,rear,canMove=rear){

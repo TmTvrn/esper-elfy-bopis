@@ -5,7 +5,7 @@ import { STEP } from './curve.js'
 // Cabinet 13's Court of Fools, just beyond the end of the Loop runner.
 export const jawbox = {
   key:'jawbox', name:'Cabinet 13 • Jawbox Theater', ref:44,
-  level:1, x:-16.8, y:STEP, z:29.35, ry:0, scale:1,
+  level:1, x:-16.8, y:STEP, z:28.75, ry:0, scale:1,
   width:3.8, height:4.543, depth:1.478
 }
 

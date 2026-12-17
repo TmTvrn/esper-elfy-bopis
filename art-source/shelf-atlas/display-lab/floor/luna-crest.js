@@ -1,7 +1,7 @@
 // Neon’s Luna Line study, built in relief on the cabin. Widen the plate
 // for the view between the lamps, with a shallower crown under Veyro.
-import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Mesh,
-  MeshBasicMaterial, ShapeUtils, Vector2 } from 'three'
+import { BufferGeometry, CatmullRomCurve3, Color, DoubleSide, Float32BufferAttribute, Mesh,
+  MeshBasicMaterial, ShapeUtils, Vector2, Vector3 } from 'three'
 
 const {cos,sin,PI}=Math
 const ink='#171738',navy='#101a3b',bronze='#86432b',brass='#cd7631'
@@ -124,34 +124,39 @@ export function lunaCrest(){
     cursor+=advance(letter)
   }
 
-  // The pearl coil grows from the small end out. Each rib is paler
-  // across its back and narrows to a violet seam at the next chamber.
-  disc(-.146,.625,.303,.086,bronze,.013,24)
-  disc(-.146,.625,.28,.092,'#483059',.085,24)
-  const shades=['#cab0eb','#fff2ea','#fff8e3','#dfccff','#9564ac','#79509c','#765299','#b584c3']
-  let previous
-  for(let i=0;i<=60;i++){
-    const t=i/60,a=PI*(3.13-2.9*t),r=.021+.204*t
-    const radius=(.022+.066*t)*(.79+.21*sin(PI*(i%4)/4))
-    const band=shades.map((c,k)=>{
-      const b=k*PI/4,d=r+radius*cos(b)
-      return vertex(-.163+d*cos(a),.629+d*sin(a),.132+radius*sin(b),i%4?c:'#ae80b3')
+  // An open bend of jade tubing feeds the gauge. Extend the centreline
+  // along the last tangent to turn the flared mouth towards the visitor.
+  const line=new CatmullRomCurve3([
+    [.104,.575,.1],[-.104,.469,.114],[-.303,.496,.116],[-.377,.635,.118],
+    [-.324,.788,.122],[-.174,.842,.113],[-.096,.831,.102],[-.049,.807,.152],
+  ].map(p=>new Vector3(...p)))
+  const shades=['#076974','#0cbab7','#61ecce','#0bc3b5','#087682','#16355c','#084b58','#104962']
+  function tube(t,r,paint){
+    const end=Math.min(1,t),v=line.getTangentAt(end)
+    const p=line.getPointAt(end).addScaledVector(v,t-end)
+    const u=new Vector3(v.y,-v.x,0).normalize(),w=new Vector3().crossVectors(u,v)
+    return shades.map((c,k)=>{
+      const a=k*PI/4
+      const q=p.clone().addScaledVector(u,r*cos(a)).addScaledVector(w,r*sin(a))
+      return vertex(q.x,q.y,q.z,paint||c)
     })
-    if(previous)bridge(previous,band)
-    previous=band
   }
-  disc(-.166,.627,.039,.166,pearl,.092)
-  // A flared intake faces down towards the visitor. The second ring
-  // folds back into the opening, just like the large working horn.
-  const flare=(r,z,c)=>Array.from({length:8},(_,i)=>{
-    const a=PI*i/4
-    return vertex(.041+r*cos(a),.749+r*.76*sin(a),z+r*.65*sin(a),c)
-  })
-  const rim=flare(.089,.198,gold),lip=flare(.064,.2,silk),bore=flare(.05,.184,lagoon)
-  bridge(previous,rim)
+  let previous=tube(0,.057)
+  for(let i=1;i<=20;i++){
+    const ring=tube(i/20,.057)
+    bridge(previous,ring)
+    previous=ring
+  }
+  const joint=tube(.033,.071,brass),collar=tube(.082,.071,gold)
+  bridge(tube(.033,.053,brass),joint)
+  bridge(joint,collar)
+  bridge(collar,tube(.082,.053,gold))
+  bridge(previous,tube(1.053,.097,'#0d7d82'))
+  const rim=tube(1.075,.096,gold),lip=tube(1.075,.069,silk),bore=tube(1.034,.049,ink)
+  bridge(tube(1.053,.097,brass),rim)
   bridge(rim,lip)
   bridge(lip,bore)
-  const throat=vertex(.041,.749,.146,ink)
+  const throat=vertex(...line.getPointAt(1).toArray(),ink)
   bore.forEach((k,i)=>faces.push(k,bore[(i+1)%8],throat))
   // Only one needle, no digits. Match the live glass above the stays.
   const x=.269,y=.573
