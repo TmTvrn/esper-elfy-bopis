@@ -87,7 +87,8 @@ const frames={
   '06-digital/12-01.webp':'067-01','06-digital/12-03.webp':'058-01',
   '06-digital/12-04.webp':'060-07',
   '09-plush/22-1.webp':'031-09','09-plush/23-2.webp':'031-09',
-  '09-plush/36-1.webp':'031-02',
+  '09-plush/36-1.webp':'031-02','09-plush/44-1.webp':'031-10',
+  '09-plush/04-2.webp':'031-17',
   '10-archives/32-01.webp':'120-01',
   'pack-study/cutouts/121-01.png':'090-01',
   'pack-study/study-02/07/026-03.png':'014-04',
@@ -104,7 +105,11 @@ const captions={
   'SWAN LAKE':'AFTERLIGHT','Swan Lake $24.99':'Princess puppet $24.99',
   'Odette':'Afterlight','NEW: Swan Lake Barbie':'NEW • Princess puppet',
   'Godzilla bean dolls  $3.99':'Orbit League  $3.99','Bean bag pals  $4.99':'Team mascot  $4.99',
-  'Mighty Beanz':'Star players','Plush moose':'Orbit balls',
+  'Mighty Beanz':'Star players','Plush moose':'Orbit balls','Crazy Bones packs':'Player 01',
+  'Try me! Press his foot':'Number 8','Nerf ball: indoor ball':'Team lineup',
+  'Water blasters':'Hoverball',
+  'Super Soaker 50  $24.99':'Gravity Bounce  $24.99','Nerf Blast-a-Ball  $17.99':'Team pack  $17.99',
+  'Please touch: try-me toys on every step':'ORBIT LEAGUE   •   PICK YOUR TEAM',
   'Pecking chicken | China 1970s | $12.00':'Chattering teeth | $12.00',
   'N.E.O · Limited Edition':'Astro Buddy · Limited Edition',
   'N.E.O   •   LIMITED EDITION':'ASTRO BUDDY   •   LIMITED EDITION',
@@ -114,10 +119,17 @@ const captions={
 function facing(p){
   switch(p.img){
     case '03-sofubi/014.webp':return {113:'062-05',288:'056-01'}[p.crop[0]]
+    case '08-touch/001.webp':
+      return {660:'031-16',3560:'031-17',1170:'031-02',1440:'031-10'}[p.crop[0]]
+    case '08-touch/002.webp':return p.crop[0]===178?'031-07':'031-08'
     case '08-touch/003.webp':
       return {90:'031-12',352:stadiumSet}[p.crop[0]]
+    case '09-plush/04-1.webp':return p.x< -1?'031-15':'031-17'
     case '09-plush/23-1.webp':return p.face==='top'?'031-08':'031-10'
-    case '09-plush/45-1.webp':return {20:'031-11',165:'031-16',338:'031-14'}[p.crop[0]]
+    case '09-plush/45-1.webp':
+      // Mirror the captains in the front six. The yellow team's two
+      // reserve packs sit behind a deeper stack on the far left.
+      return {20:p.x<.47?'031-11':'031-12',165:'031-13',338:'031-14'}[p.crop[0]]
     default:return frames[p.img]
   }
 }
@@ -125,7 +137,24 @@ function facing(p){
 export function collectorDisplay(b,fit){
   if(!b.prims.some(p=>p.img&&facing(p)))return b
   const prims=b.prims.map(p=>{
-    if(p.text&&captions[p.text])return {...p,text:captions[p.text]}
+    if(b.id==='17'){
+      // The tray below the order sign has no room for a tall backboard.
+      // A deeper price rail keeps the whole ticket on the front edge.
+      if(p.kind==='box'&&p.x===1.4&&p.y===.65&&p.h===.06)
+        return {...p,h:.098,color:'#261940'}
+      if(p.text==='Nerf Minecraft blasters'||p.text==='$14.99'){
+        const price=p.text==='$14.99'
+        return {...p,text:price?p.text:'Arena game',y:.657,h:.084,
+          x:price?1.655:1.244,w:price?.298:.492,
+          bg:price?'#fff3c6':'#462173',fg:price?'#261940':'#fff3c6',bold:true}
+      }
+    }
+    if(p.text&&captions[p.text]){
+      const ticket={...p,text:captions[p.text]}
+      // Use most of the 72 cm riser at each end for its product and price.
+      if(b.id==='17'&&Math.abs(p.x)>2)return {...ticket,w:.64,h:.085}
+      return ticket
+    }
     if(!p.img)return p
     if(p.img==='09-plush/23-1.webp'&&p.crop[0]===14){
       // A printed strip with a 9.5:1 aspect ratio across the team's tray.

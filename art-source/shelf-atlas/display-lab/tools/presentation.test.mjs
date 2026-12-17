@@ -159,9 +159,11 @@ test('the theater and the capsule counter offer every advertised product at both
       }
       assert.ok(p.source.startsWith(theater?'014-':'020-'))
       ids.add(p.source)
-      // The apron still clears the audience. Every new front sits inside
-      // the original volume, including tilted clips and upward-facing pins.
-      const prev=old[i],dx=p.x-prev.x,dz=p.z-prev.z,s=Math.sin(p.ry),c=Math.cos(p.ry)
+      // The two stars face the audience from separate stage marks. All
+      // other fronts keep their original footprint, even tilted clips.
+      const star=theater&&p.source==='014-02'&&p.kind==='pack'&&p.z>0
+      const prev=star?{...old[i],x:Math.sign(old[i].x)*.21,z:.72}:old[i]
+      const dx=p.x-prev.x,dz=p.z-prev.z,s=Math.sin(p.ry),c=Math.cos(p.ry)
       assert.ok(Math.abs(dx*c-dz*s)+p.w/2<=prev.w/2+1e-6)
       assert.ok(Math.abs(dx*s+dz*c)+(p.d||0)/2<=(prev.d||0)/2+1e-6)
       assert.ok(p.y>=prev.y&&p.y+p.h<=prev.y+prev.h+1e-6)
@@ -179,6 +181,23 @@ test('the theater and the capsule counter offer every advertised product at both
       assert.deepEqual(visible,ids)
     }
   }
+})
+
+test('both Dusk cartons and their full titles clear the other acts on the apron',()=>{
+  const b=store.bays.find(b=>b.id==='18')
+  const scenery=b.prims.filter(p=>p.kind==='box'&&p.z>0&&p.y===.225&&p.h>.3)
+  const stars=scenery.filter(p=>p.color==='#462173')
+  const letters=b.prims.filter(p=>p.text==='DUSK'&&p.z>0)
+  assert.equal(stars.length,2)
+  assert.equal(letters.length,2)
+  const half=p=>(p.w*Math.abs(Math.cos(p.ry))+(p.d||0)*Math.abs(Math.sin(p.ry)))/2
+  for(const p of stars){
+    assert.ok(Math.abs(p.x)+half(p)<.475)
+    for(const q of scenery)if(p!==q)assert.ok(Math.abs(p.x-q.x)>half(p)+half(q)+.05)
+  }
+  const [left,right]=letters.sort((a,b)=>a.x-b.x)
+  assert.ok(right.x-half(right)-left.x-half(left)>.08)
+  assert.ok(Math.abs(right.z-left.z)<.002)
 })
 
 test('the mask, garden and puppet sets use the same replacements on all visible runs',()=>{
@@ -220,6 +239,53 @@ test('the live pickup cards, sights and labels agree on all three counters',()=>
       assert.ok(Math.abs(p.y+p.h/2-print.y)<.002)
       assert.ok(Math.abs(b.z-p.x-print.z)<.002)
     }
+  }
+})
+
+test('Try Me holds the whole Orbit League, with supported stacks and legible price rails',()=>{
+  const b=store.bays.find(b=>b.id==='17')
+  const faces=b.prims.filter(p=>p.img),tags=b.prims.filter(p=>p.text)
+  const league=new Set(STOCK.filter(p=>p.title.startsWith('Orbit League · ')).map(p=>p.id))
+  assert.equal(league.size,13)
+  assert.deepEqual(new Set(faces.map(p=>p.source)),league)
+  assert.equal(faces.length,121)
+  assert.doesNotMatch(tags.map(p=>p.text).join(' '),/Nerf|Minecraft|Blaster|Soaker|Crazy Bones/i)
+  const stacks=faces.filter(p=>p.kind==='pack'&&Math.abs(p.x)>2)
+  for(const p of stacks){
+    if(p.y===.12)continue
+    assert.ok(stacks.some(q=>q!==p&&Math.abs(p.y-q.y-q.h)<1e-6&&
+      Math.abs(p.x-q.x)<q.w/2&&Math.abs(p.z-q.z)<q.d/2),p.title)
+  }
+  const ends=tags.filter(p=>Math.abs(p.x)>2)
+  assert.equal(ends.length,2)
+  for(const p of ends){
+    assert.ok(p.h>=.08&&p.y+p.h<=.12&&p.w>=.6&&p.w<=.72)
+    assert.match(p.text,/\$\d+\.99$/)
+  }
+  const arena=tags.find(p=>p.text==='Arena game'),price=tags.find(p=>p.text==='$14.99')
+  assert.ok(arena.x+arena.w/2+.01<price.x-price.w/2)
+  const board=b.prims.find(p=>p.kind==='box'&&p.x===1.4&&p.color==='#261940')
+  for(const p of [arena,price]){
+    assert.ok(p.h>=.08&&p.w/p.text.length>.048)
+    assert.ok(Math.abs(p.x-board.x)+p.w/2<board.w/2)
+    assert.ok(p.y>=board.y&&p.y+p.h<=board.y+board.h)
+    assert.ok(p.z>board.z+board.d/2)
+  }
+  // The centre of every distinct product is a direct hit from the aisle
+  // at both heights, with all neighbour cases participating in the ray.
+  const displays=[...store.bays,...store.extras]
+  for(const eye of [.95,PLAYER.eyeHeight])for(const turn of [false,true]){
+    const hits=new Set()
+    for(const p of faces){
+      if(hits.has(p.source))continue
+      const top=p.face==='top',d=top?0:(p.d||0)/2
+      const dx=Math.sin(p.ry)*d,dz=3.3-p.z-Math.cos(p.ry)*d
+      const aim={x:b.x+3.3,y:b.y,z:b.z-p.x,yaw:b.ry-Math.atan2(dx,dz),
+        pitch:Math.atan2(p.y+(top?p.h:p.h/2)-eye,Math.hypot(dx,dz))}
+      const hit=inspectionTarget(displays,aim,eye,turn)
+      if(hit?.bay===b&&!hit.miss&&hit.p.source===p.source)hits.add(p.source)
+    }
+    assert.deepEqual(hits,league)
   }
 })
 

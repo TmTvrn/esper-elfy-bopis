@@ -48,9 +48,14 @@ function carton(p,id,fit){
 export function plushStage(prims,fit){
   return prims.flatMap(p=>{
     if(p.kind==='label')return playbill(p)
+    // The two star cartons originally overlapped front to back. Give each
+    // an equal share of the twin pedestals, inside the teal and violet acts.
+    if(p.kind==='shadow'&&p.x===0&&p.w===.5&&p.z===.75)return {...p,z:.72,w:.86}
     if(!p.img?.startsWith('09-plush/'))return p
     const id=acts[p.img.slice(9,-5)]
     if(!id)return p
+    if(id==='014-02'&&p.kind==='pack'&&p.z>0)
+      return carton({...p,x:Math.sign(p.x)*.21,z:.72},id,fit)
     if(p.kind==='pack'&&!p.rx&&bands[id])return carton(p,id,fit)
     const face=fit(p,id)
     // The free-standing playbills stay on the ends of their poles.
