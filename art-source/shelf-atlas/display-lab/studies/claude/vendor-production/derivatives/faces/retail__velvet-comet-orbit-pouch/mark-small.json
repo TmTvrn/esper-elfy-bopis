@@ -1,0 +1,41 @@
+{
+  "job_id": "retail/velvet-comet-orbit-pouch",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark-small.png",
+  "output_px": [
+    512,
+    388
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Velvet Comet",
+  "reason": "Dark navy pouch hero went nearly black in gray and carried no name.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark-small-spec.json",
+  "spec_sha256": "d593929ef97ffea35ca5af95c251bf5fa31de994644cad208ce41745d0023a6a",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    27,
+    214
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+      "sha256": "fc9ed1d431abb95d311f4a9ab448b23275bac8e1c11965697e9cf2232fc335dd"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "51d0032ed306ee21ca4178d2d7ebf119302f4c91",
+      "sha256": "de85b796b45da32263e9b4179fbce1f1f32a2a08764b21ab0167e07d3c203883"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

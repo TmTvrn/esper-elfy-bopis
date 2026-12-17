@@ -1,0 +1,44 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#170c2e",
+    "stroke": "#ff4fd8",
+    "stroke_width": 6,
+    "rx": 26
+  },
+  "lines": [
+    {
+      "text": "blink",
+      "size": 140,
+      "fill": "#ffffff",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "outline": {
+        "color": "#b23cff",
+        "width": 9
+      },
+      "round": 6
+    },
+    {
+      "text": "case",
+      "size": 140,
+      "fill": "#ffe14d",
+      "font": "Inter Display",
+      "weight": 900,
+      "case": "as-is",
+      "round": 6
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Blinkcase",
+    "notes": "Simplified high-contrast shelf lockup. Clear orbit charm merged with its purple card in gray at 66 mm and carried no name.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/mark.png"
+    ]
+  }
+}

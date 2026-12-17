@@ -44,6 +44,13 @@ FIX = {
     [L('BOHEMIAN', 104, '#ffd760', font='Caladea', weight=700, case='upper', outline={'color': '#5a1230', 'width': 6}),
      L('BLENDS', 104, '#ffd760', font='Caladea', weight=700, case='upper', outline={'color': '#5a1230', 'width': 6})],
     {'shape': 'tag', 'fill': '#d8351c'}),
+ 'gear/blinkcase-orbit-charm': ('Blinkcase', 'Clear orbit charm merged with its purple card in gray at 66 mm and carried no name.',
+    [L('blink', 140, '#ffffff', outline={'color': '#b23cff', 'width': 9}, round=6), L('case', 140, '#ffe14d', round=6)],
+    {'shape': 'rect', 'fill': '#170c2e', 'stroke': '#ff4fd8', 'stroke_width': 6, 'rx': 26}),
+ 'retail/velvet-comet-orbit-pouch': ('Velvet Comet', 'Dark navy pouch hero went nearly black in gray and carried no name.',
+    [L('Velvet', 120, '#ffd27a', font='Caladea', weight=700, italic=True, outline={'color': '#3a0f2a', 'width': 6}),
+     L('Comet', 120, '#ff7aa8', font='Caladea', weight=700, italic=True, outline={'color': '#3a0f2a', 'width': 6})],
+    {'shape': 'rect', 'fill': '#14183f', 'stroke': '#ffd27a', 'stroke_width': 5, 'rx': 22}),
 }
 
 def build(job):

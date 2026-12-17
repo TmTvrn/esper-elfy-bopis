@@ -24,11 +24,11 @@ G = [  # job, group, grade, fixed, note
  ('retail/bohemian-blends-hangtag', 'apparel rail', 'mismatched', 'mark-small', 'Mark was an opaque square crop of the spiral (no alpha, no name, a lettering fragment at the bottom edge). Tag-shaped lockup added.'),
  ('retail/velvet-zip-letter-pockets', 'apparel rail', 'ok', '', 'Pink V charm is strong. Header card 110x60 mm.'),
  ('retail/odd-orchid-apparel', 'apparel rail', 'weak', 'held', 'Thin serif lettering: dd and the blue d merge into the moon in gray. The portrait also has one very human-looking model, against the nonhuman-residents rule. On hold, so not touched.'),
- ('gear/blinkcase-orbit-charm', 'charms peg', 'weak', '', 'Clear charm on purple, only 66 mm wide at one facing; it merges with the card in gray and has no name. Next to fix.'),
+ ('gear/blinkcase-orbit-charm', 'charms peg', 'weak', 'mark-small', 'Clear charm on purple, only 66 mm wide at one facing; it merged with the card in gray and had no name. Stacked blink / case lockup added; a one-line pill was too thin at 66 mm.'),
  ('gear/charmstorm-letter-studio', 'charms peg', 'weak', 'mark-small', 'Bead-sticker wordmark is illegible and flat in gray. Dark plate with a white outlined name added.'),
  ('gear/clink-club-chime-bracelet', 'charms peg', 'weak', 'mark-small', 'Thin balloon script with dangling charms breaks up. Pink-on-teal plate lockup added; at 66 mm only Clink Club survives.'),
- ('retail/velvet-comet-orbit-pouch', 'charms peg', 'weak', '', 'Dark navy pouch hero goes nearly black in gray and has no name. The face lettering is good, so use the face crop as mark. Next to fix.'),
- ('studies/static-bloom-ear-cuffs', 'charms peg', 'mismatched', 'mark-small', 'Mark was the cuffs, whose four-petal flower in a circle reads as a luxury-house monogram motif. The flower is also on the face: re-art it before release. STATIC BLOOM lockup added.'),
+ ('retail/velvet-comet-orbit-pouch', 'charms peg', 'weak', 'mark-small', 'Dark navy pouch hero went nearly black in gray and had no name. Gold and pink Velvet Comet lockup on navy added.'),
+ ('studies/static-bloom-ear-cuffs', 'charms peg', 'mismatched', 'mark-small', 'Mark was the cuffs, whose four-petal flower in a circle reads as a luxury-house monogram motif. The flower is also on the face: face.json now carries runtime: hold until it is re-arted. STATIC BLOOM lockup added.'),
  ('toys/loopie-charm-stand', 'charms stand', 'weak', 'mark-small', 'Translucent pink tube script has almost no gray contrast. Outlined pill lockup added.'),
 ]
 rows = ['job_id\tgroup\tpackage\tgrade\tfix\tmark_px_2m\tmark_gray_spread\tsmall_px_2m\tsmall_gray_spread\tnote']
@@ -41,7 +41,7 @@ n = {k: sum(1 for g in G if g[2] == k) for k in ('ok', 'weak', 'mismatched')}
 car = met['carriers']
 md = ['# Soft, charms and apparel review at cart height', '',
  f'Scope: the {len(G)} ready faces in the N6 plush, early-years and fashion families plus the charm jobs, and the {len(car)} hang carriers in `derivatives/flats/hang/`. Packier is skipped (Astra design).',
- f'Grades: **{n["ok"]} ok, {n["weak"]} weak, {n["mismatched"]} mismatched.** 8 marks have a new `mark-small.png`.', '',
+ f'Grades: **{n["ok"]} ok, {n["weak"]} weak, {n["mismatched"]} mismatched.** 10 marks have a new `mark-small.png`.', '',
  '## Viewer', '',
  f'Eye 950 mm, 2 m away, 75° vertical FOV, 1280 px viewport, so {met["params"]["px_per_mm"]} px/mm. Rows are rendered at that scale, then shown 2x nearest-neighbour so you judge the real pixels. Every facing has a second unit behind it: a carton one pack depth back, the next card on the peg, or the next garment on the rail, darkened. Each also has its real carrier: a 38 mm shelf lip, a peg hook, or a hanger with the hang tag or header card at `carrier_mm`.', '',
  '| Sheet | What |', '|---|---|',
@@ -62,9 +62,8 @@ md += ['', '## Fixes', '',
  '## Stock behind', '',
  'The second unit stays hidden behind cartons and peg cards. On the apparel rail the next garment shows as an edge on the right, which is fine. The Basement UFO and Cloudberry posters are vertical faces whose name sits at the top, so it stays clear above the next garment and the hanger bar.', '',
  '## Next', '',
- '1. Blinkcase and Velvet Comet mark-small (the next two by visibility).',
- '2. Static Bloom face: re-art the four-petal flower before release.',
- '3. Odd Orchid: once released from hold, replace the human-looking model and thicken the serif for gray.', '',
+ '1. Static Bloom face: re-art the four-petal flower (face.json has `runtime: hold`).',
+ '2. Odd Orchid: once released from hold, replace the human-looking model and thicken the serif for gray.', '',
  'Scripts: `tools/workers/review-soft/` (fix_marks.py, review.py, write_review.py).', '']
 (OUT / 'review.md').write_text('\n'.join(md))
 print(n)

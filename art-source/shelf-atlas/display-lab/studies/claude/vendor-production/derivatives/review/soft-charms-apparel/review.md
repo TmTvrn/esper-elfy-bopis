@@ -1,7 +1,7 @@
 # Soft, charms and apparel review at cart height
 
 Scope: the 23 ready faces in the N6 plush, early-years and fashion families plus the charm jobs, and the 13 hang carriers in `derivatives/flats/hang/`. Packier is skipped (Astra design).
-Grades: **12 ok, 8 weak, 3 mismatched.** 8 marks have a new `mark-small.png`.
+Grades: **12 ok, 8 weak, 3 mismatched.** 10 marks have a new `mark-small.png`.
 
 ## Viewer
 
@@ -23,11 +23,11 @@ Eye 950 mm, 2 m away, 75° vertical FOV, 1280 px viewport, so 0.417 px/mm. Rows 
 - **toys/phantom-picnic-pouch** (weak, fixed: mark-small): Gingham lettering turns to noise below about 80 px and is flat in gray. Clean two-line lockup added.
 - **retail/bohemian-blends-hangtag** (mismatched, fixed: mark-small): Mark was an opaque square crop of the spiral (no alpha, no name, a lettering fragment at the bottom edge). Tag-shaped lockup added.
 - **retail/odd-orchid-apparel** (weak, on hold): Thin serif lettering: dd and the blue d merge into the moon in gray. The portrait also has one very human-looking model, against the nonhuman-residents rule. On hold, so not touched.
-- **gear/blinkcase-orbit-charm** (weak, not fixed): Clear charm on purple, only 66 mm wide at one facing; it merges with the card in gray and has no name. Next to fix.
+- **gear/blinkcase-orbit-charm** (weak, fixed: mark-small): Clear charm on purple, only 66 mm wide at one facing; it merged with the card in gray and had no name. Stacked blink / case lockup added; a one-line pill was too thin at 66 mm.
 - **gear/charmstorm-letter-studio** (weak, fixed: mark-small): Bead-sticker wordmark is illegible and flat in gray. Dark plate with a white outlined name added.
 - **gear/clink-club-chime-bracelet** (weak, fixed: mark-small): Thin balloon script with dangling charms breaks up. Pink-on-teal plate lockup added; at 66 mm only Clink Club survives.
-- **retail/velvet-comet-orbit-pouch** (weak, not fixed): Dark navy pouch hero goes nearly black in gray and has no name. The face lettering is good, so use the face crop as mark. Next to fix.
-- **studies/static-bloom-ear-cuffs** (mismatched, fixed: mark-small): Mark was the cuffs, whose four-petal flower in a circle reads as a luxury-house monogram motif. The flower is also on the face: re-art it before release. STATIC BLOOM lockup added.
+- **retail/velvet-comet-orbit-pouch** (weak, fixed: mark-small): Dark navy pouch hero went nearly black in gray and had no name. Gold and pink Velvet Comet lockup on navy added.
+- **studies/static-bloom-ear-cuffs** (mismatched, fixed: mark-small): Mark was the cuffs, whose four-petal flower in a circle reads as a luxury-house monogram motif. The flower is also on the face: face.json now carries runtime: hold until it is re-arted. STATIC BLOOM lockup added.
 - **toys/loopie-charm-stand** (weak, fixed: mark-small): Translucent pink tube script has almost no gray contrast. Outlined pill lockup added.
 
 ## Fixes
@@ -44,8 +44,7 @@ The second unit stays hidden behind cartons and peg cards. On the apparel rail t
 
 ## Next
 
-1. Blinkcase and Velvet Comet mark-small (the next two by visibility).
-2. Static Bloom face: re-art the four-petal flower before release.
-3. Odd Orchid: once released from hold, replace the human-looking model and thicken the serif for gray.
+1. Static Bloom face: re-art the four-petal flower (face.json has `runtime: hold`).
+2. Odd Orchid: once released from hold, replace the human-looking model and thicken the serif for gray.
 
 Scripts: `tools/workers/review-soft/` (fix_marks.py, review.py, write_review.py).

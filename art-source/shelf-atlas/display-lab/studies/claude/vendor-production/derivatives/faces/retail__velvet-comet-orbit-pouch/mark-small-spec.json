@@ -1,0 +1,48 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "rect",
+    "fill": "#14183f",
+    "stroke": "#ffd27a",
+    "stroke_width": 5,
+    "rx": 22
+  },
+  "lines": [
+    {
+      "text": "Velvet",
+      "size": 120,
+      "fill": "#ffd27a",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#3a0f2a",
+        "width": 6
+      }
+    },
+    {
+      "text": "Comet",
+      "size": 120,
+      "fill": "#ff7aa8",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "as-is",
+      "italic": true,
+      "outline": {
+        "color": "#3a0f2a",
+        "width": 6
+      }
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Velvet Comet",
+    "notes": "Simplified high-contrast shelf lockup. Dark navy pouch hero went nearly black in gray and carried no name.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-comet-orbit-pouch/mark.png"
+    ]
+  }
+}

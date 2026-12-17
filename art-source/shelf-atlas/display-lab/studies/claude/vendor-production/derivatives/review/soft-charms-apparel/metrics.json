@@ -160,6 +160,14 @@
     ],
     "gray_spread": 147.5,
     "gray_mean": 101.6
+   },
+   "small": {
+    "px": [
+     27,
+     23
+    ],
+    "gray_spread": 241.6,
+    "gray_mean": 87.1
    }
   },
   "studies/static-bloom-ear-cuffs": {
@@ -224,6 +232,14 @@
     ],
     "gray_spread": 104.4,
     "gray_mean": 33.6
+   },
+   "small": {
+    "px": [
+     45,
+     34
+    ],
+    "gray_spread": 160.0,
+    "gray_mean": 55.9
    }
   },
   "toys/loopie-charm-stand": {
