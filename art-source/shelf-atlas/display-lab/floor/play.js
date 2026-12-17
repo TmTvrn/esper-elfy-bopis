@@ -503,6 +503,12 @@ const views = {
   sweep:{from:[.34,STEP+1.62,30.38],to:[0,STEP+1.55,21.85]},
   lantern:{from:[2.24,1.62,9.85],to:[6.35,2.75,7.4]},
   balconyLift:{from:[6.35,STEP+1.62,2.31],to:[6.35,STEP+1.86,6.4]},
+  // The lift crest. The car parks on the camera's floor, so each view
+  // frames it at one height: 01 past the crane arm, 02 and 03 across the
+  // atrium from the rear rail. Add &eye=cart for cart height.
+  liftCrest:{from:[3.4,2.4,9.4],to:[6.35,3.05,7.42]},
+  liftCrestLoop:{from:[6.35,STEP+1.62,26.4],to:[6.35,STEP+3.0,7.42]},
+  liftCrestAttic:{from:[6.35,top+1.62,26.4],to:[6.35,top+3.0,7.42]},
   moth:{from:[6.35,STEP+1.62,5.165],to:[6.35,STEP+2.56,0]},
   atticExit:{from:[6.35,top+1.62,5.174],to:[6.35,top+2.47,0]},
   lanternView:{from:[6.35,STEP+1.62,7.42],to:[0,STEP+1.89,20]},
