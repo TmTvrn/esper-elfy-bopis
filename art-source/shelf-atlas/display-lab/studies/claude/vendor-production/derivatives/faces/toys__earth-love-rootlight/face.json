@@ -1,0 +1,99 @@
+{
+  "job_id": "toys/earth-love-rootlight",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/face.png",
+  "output_size": [
+    713,
+    975
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      864,
+      0
+    ],
+    [
+      864,
+      1152
+    ],
+    [
+      0,
+      1152
+    ]
+  ],
+  "face": "die-cut leaf case with trowel, isolated from charcoal",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      68,
+      318
+    ],
+    [
+      150,
+      325
+    ],
+    [
+      230,
+      225
+    ],
+    [
+      430,
+      82
+    ],
+    [
+      640,
+      255
+    ],
+    [
+      765,
+      480
+    ],
+    [
+      778,
+      700
+    ],
+    [
+      725,
+      905
+    ],
+    [
+      625,
+      1055
+    ],
+    [
+      235,
+      1055
+    ],
+    [
+      135,
+      945
+    ],
+    [
+      88,
+      700
+    ],
+    [
+      68,
+      420
+    ]
+  ],
+  "earth_motif_note": "The outer leaf frame with midribs and the two broad simple leaves on the stem (x 280-590, y 515-600) read as Earth foliage. The brand note keeps a pointed leaf as the outer frame by design; the stem leaves were not requested and could be swapped for loop bands.",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Rootlight"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

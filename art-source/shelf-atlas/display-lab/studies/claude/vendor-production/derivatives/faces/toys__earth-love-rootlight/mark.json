@@ -1,0 +1,94 @@
+{
+  "job_id": "toys/earth-love-rootlight",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/mark.png",
+  "output_size": [
+    283,
+    240
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      864,
+      0
+    ],
+    [
+      864,
+      1152
+    ],
+    [
+      0,
+      1152
+    ]
+  ],
+  "face": "three-loop magenta bloom with amber bead cluster",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      292,
+      470
+    ],
+    [
+      330,
+      410
+    ],
+    [
+      370,
+      330
+    ],
+    [
+      420,
+      272
+    ],
+    [
+      480,
+      285
+    ],
+    [
+      495,
+      380
+    ],
+    [
+      570,
+      430
+    ],
+    [
+      575,
+      490
+    ],
+    [
+      480,
+      510
+    ],
+    [
+      435,
+      480
+    ],
+    [
+      385,
+      512
+    ],
+    [
+      295,
+      492
+    ]
+  ],
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Rootlight"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

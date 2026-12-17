@@ -1,0 +1,44 @@
+{
+  "job_id": "gear/elk-and-bear-garden-kit",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "88cebe6dafb9638713f5cb2b130fd426075638e34fb99e9f036cd5a7ea36cbde",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__elk-and-bear-garden-kit/face.png",
+  "output_size": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "face": "square box front, flat full-bleed artwork",
+  "method": "full-bleed flat artwork, whole frame",
+  "placement": {
+    "board": "garden",
+    "note": "Lantern Terrace pack underneath the grove.",
+    "title": "Stillgrove · Lantern Terrace"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

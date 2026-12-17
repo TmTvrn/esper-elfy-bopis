@@ -1,0 +1,46 @@
+{
+  "job_id": "gear/hanson-field-cart",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/mark.png",
+  "output_size": [
+    1509,
+    354
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1536,
+      0
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      0,
+      1024
+    ]
+  ],
+  "face": "STILLGROVE / FIELD CART silver lockup",
+  "method": "perspective warp + tools/cutout.py --rect 25,662,1495,350 --pad 6",
+  "cutout_confidence": 0.613,
+  "cutout_mode": "grabcut",
+  "placement": {
+    "board": "garden",
+    "note": "Field Cart on the right side of the adventure case.",
+    "title": "Field cart"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

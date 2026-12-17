@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 665.8 140.7" width="665.8" height="140.7">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="100" font-weight="700" letter-spacing="6" x="332.9" y="96.7" text-anchor="middle" xml:space="preserve">STILLGROVE</text>
+</defs>
+<rect id="badge" x="6" y="6" width="653.8" height="128.7" rx="0" fill="#173c37" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round"/>
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#3b2a12" stroke="#3b2a12" stroke-width="4" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#d9b25a"/></g>
+</svg>

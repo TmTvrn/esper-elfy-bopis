@@ -1,0 +1,74 @@
+{
+  "job_id": "gear/abes-habitat-tiles",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/mark.png",
+  "output_size": [
+    840,
+    465
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1536,
+      0
+    ],
+    [
+      1536,
+      1024
+    ],
+    [
+      0,
+      1024
+    ]
+  ],
+  "face": "stone A arch with its moss",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      130,
+      450
+    ],
+    [
+      410,
+      10
+    ],
+    [
+      715,
+      10
+    ],
+    [
+      995,
+      460
+    ],
+    [
+      860,
+      470
+    ],
+    [
+      520,
+      470
+    ],
+    [
+      250,
+      470
+    ]
+  ],
+  "placement": {
+    "board": "garden",
+    "note": "Tiles and an arch above the two paths of the orange scout.",
+    "title": "Archways tiles"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

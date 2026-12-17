@@ -1,0 +1,57 @@
+{
+  "job_id": "gear/garden-eden",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__garden-eden/type-outlined.svg",
+  "output_size": [
+    907.8,
+    196.44
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (outlined)",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "GARDEN EDEN"
+  ],
+  "lettering_spec": {
+    "font": "Caladea",
+    "weight": 700,
+    "fill": "#f1e7cc",
+    "outline": {
+      "color": "#1f4a2c",
+      "width": 6
+    },
+    "lines": [
+      {
+        "text": "Garden Eden",
+        "case": "upper",
+        "size": 120,
+        "tracking": 0.02
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Garden Eden terrace"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

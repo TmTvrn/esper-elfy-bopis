@@ -1,0 +1,94 @@
+{
+  "job_id": "gear/plant-room-trail-display",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+  "master_size": [
+    864,
+    1152
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/mark.png",
+  "output_size": [
+    188,
+    203
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      864,
+      0
+    ],
+    [
+      864,
+      1152
+    ],
+    [
+      0,
+      1152
+    ]
+  ],
+  "face": "molded play version: three soft interlocking loops",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      205,
+      985
+    ],
+    [
+      255,
+      930
+    ],
+    [
+      290,
+      905
+    ],
+    [
+      335,
+      915
+    ],
+    [
+      340,
+      960
+    ],
+    [
+      380,
+      985
+    ],
+    [
+      380,
+      1040
+    ],
+    [
+      330,
+      1065
+    ],
+    [
+      325,
+      1100
+    ],
+    [
+      235,
+      1100
+    ],
+    [
+      230,
+      1060
+    ],
+    [
+      200,
+      1030
+    ]
+  ],
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Specimen window"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

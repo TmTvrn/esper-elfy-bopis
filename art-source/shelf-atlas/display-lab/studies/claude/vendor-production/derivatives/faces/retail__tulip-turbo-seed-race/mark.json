@@ -1,0 +1,86 @@
+{
+  "job_id": "retail/tulip-turbo-seed-race",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/mark.png",
+  "output_size": [
+    878,
+    528
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "face": "Bloom TURBO lettering lockup",
+  "method": "cv2.grabCut seeded from hand polygon (source px)",
+  "seed_poly": [
+    [
+      560,
+      760
+    ],
+    [
+      650,
+      700
+    ],
+    [
+      1245,
+      690
+    ],
+    [
+      1245,
+      1100
+    ],
+    [
+      1150,
+      1175
+    ],
+    [
+      700,
+      1215
+    ],
+    [
+      375,
+      1215
+    ],
+    [
+      375,
+      1085
+    ],
+    [
+      455,
+      990
+    ],
+    [
+      470,
+      880
+    ]
+  ],
+  "placement": {
+    "board": "plants",
+    "note": null,
+    "title": "Bloom Turbo"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

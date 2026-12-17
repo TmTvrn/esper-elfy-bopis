@@ -1,0 +1,69 @@
+{
+  "job_id": "toys/spartan-pod-guard",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/type.svg",
+  "output_size": [
+    878.74,
+    277.34
+  ],
+  "output_units": "SVG px",
+  "alpha": true,
+  "method": "tools/lettering.py build (live)",
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "POD GUARD",
+    "SEED DUTY"
+  ],
+  "lettering_spec": {
+    "font": "Inter Display",
+    "weight": 900,
+    "fill": "#cfa552",
+    "outline": {
+      "color": "#2a1d0e",
+      "width": 5
+    },
+    "lines": [
+      {
+        "text": "Pod Guard",
+        "case": "upper",
+        "size": 130,
+        "tracking": 0.01
+      },
+      {
+        "text": "Seed Duty",
+        "case": "upper",
+        "size": 48,
+        "tracking": 0.12,
+        "fill": "#c3262d",
+        "outline": {
+          "color": "#f0d79a",
+          "width": 3
+        }
+      }
+    ],
+    "name": "type"
+  },
+  "type_note": "",
+  "placement": {
+    "board": "nursery",
+    "note": null,
+    "title": "Pod Guard · Seed Duty"
+  },
+  "status": "ready",
+  "worker": "W7"
+}

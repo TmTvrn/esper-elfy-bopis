@@ -1,0 +1,888 @@
+{
+ "toys/earth-love-rootlight": {
+  "faces": [
+   {
+    "alpha": "gc-poly",
+    "desc": "die-cut leaf case with trowel, isolated from charcoal",
+    "poly": [
+     [
+      68,
+      318
+     ],
+     [
+      150,
+      325
+     ],
+     [
+      230,
+      225
+     ],
+     [
+      430,
+      82
+     ],
+     [
+      640,
+      255
+     ],
+     [
+      765,
+      480
+     ],
+     [
+      778,
+      700
+     ],
+     [
+      725,
+      905
+     ],
+     [
+      625,
+      1055
+     ],
+     [
+      235,
+      1055
+     ],
+     [
+      135,
+      945
+     ],
+     [
+      88,
+      700
+     ],
+     [
+      68,
+      420
+     ]
+    ],
+    "fg": [
+     [
+      [
+       230,
+       640
+      ],
+      [
+       640,
+       640
+      ],
+      [
+       640,
+       900
+      ],
+      [
+       230,
+       900
+      ]
+     ],
+     [
+      [
+       300,
+       920
+      ],
+      [
+       580,
+       920
+      ],
+      [
+       580,
+       990
+      ],
+      [
+       300,
+       990
+      ]
+     ]
+    ],
+    "crop_earth": "The outer leaf frame with midribs and the two broad simple leaves on the stem (x 280-590, y 515-600) read as Earth foliage. The brand note keeps a pointed leaf as the outer frame by design; the stem leaves were not requested and could be swapped for loop bands."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "three-loop magenta bloom with amber bead cluster",
+   "poly": [
+    [
+     292,
+     470
+    ],
+    [
+     330,
+     410
+    ],
+    [
+     370,
+     330
+    ],
+    [
+     420,
+     272
+    ],
+    [
+     480,
+     285
+    ],
+    [
+     495,
+     380
+    ],
+    [
+     570,
+     430
+    ],
+    [
+     575,
+     490
+    ],
+    [
+     480,
+     510
+    ],
+    [
+     435,
+     480
+    ],
+    [
+     385,
+     512
+    ],
+    [
+     295,
+     492
+    ]
+   ],
+   "fg": [
+    [
+     [
+      400,
+      390
+     ],
+     [
+      470,
+      390
+     ],
+     [
+      470,
+      440
+     ],
+     [
+      400,
+      440
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "fill": "#f0e2c2",
+   "outline": {
+    "color": "#1f3a1e",
+    "width": 5
+   },
+   "lines": [
+    {
+     "text": "Rootlight",
+     "case": "as-is",
+     "size": 130,
+     "tracking": 0.0
+    }
+   ]
+  }
+ },
+ "toys/spartan-pod-guard": {
+  "faces": [
+   {
+    "alpha": "gc-poly",
+    "desc": "die-cut shelf badge, isolated from slate",
+    "poly": [
+     [
+      228,
+      400
+     ],
+     [
+      258,
+      250
+     ],
+     [
+      330,
+      168
+     ],
+     [
+      440,
+      88
+     ],
+     [
+      560,
+      38
+     ],
+     [
+      700,
+      58
+     ],
+     [
+      830,
+      108
+     ],
+     [
+      912,
+      165
+     ],
+     [
+      872,
+      240
+     ],
+     [
+      882,
+      480
+     ],
+     [
+      862,
+      560
+     ],
+     [
+      856,
+      725
+     ],
+     [
+      742,
+      772
+     ],
+     [
+      590,
+      828
+     ],
+     [
+      440,
+      772
+     ],
+     [
+      328,
+      722
+     ],
+     [
+      300,
+      580
+     ],
+     [
+      298,
+      522
+     ],
+     [
+      248,
+      512
+     ]
+    ],
+    "fg": [
+     [
+      [
+       330,
+       580
+      ],
+      [
+       840,
+       580
+      ],
+      [
+       840,
+       700
+      ],
+      [
+       330,
+       700
+      ]
+     ],
+     [
+      [
+       300,
+       140
+      ],
+      [
+       880,
+       140
+      ],
+      [
+       880,
+       200
+      ],
+      [
+       300,
+       200
+      ]
+     ],
+     [
+      [
+       380,
+       500
+      ],
+      [
+       820,
+       500
+      ],
+      [
+       820,
+       560
+      ],
+      [
+       380,
+       560
+      ]
+     ]
+    ],
+    "bg": [
+     [
+      [
+       450,
+       220
+      ],
+      [
+       700,
+       220
+      ],
+      [
+       700,
+       250
+      ],
+      [
+       450,
+       250
+      ]
+     ],
+     [
+      [
+       232,
+       160
+      ],
+      [
+       328,
+       150
+      ],
+      [
+       262,
+       236
+      ]
+     ],
+     [
+      [
+       858,
+       212
+      ],
+      [
+       905,
+       178
+      ],
+      [
+       874,
+       236
+      ]
+     ]
+    ],
+    "crop_earth": "Bottom emblem is an Earth two-leaf seedling in a roundel (x 540-610, y 725-790), and the runaway seed sprouts a two-leaf Earth seedling (x 750-825, y 295-335). Prompt asked for no other text or symbols; flag both for a loop-band sprout."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "Pod Guard defender (single eye, shield, spring limb); a little slate remains under the tray edge",
+   "poly": [
+    [
+     392,
+     300
+    ],
+    [
+     480,
+     258
+    ],
+    [
+     565,
+     268
+    ],
+    [
+     640,
+     328
+    ],
+    [
+     690,
+     388
+    ],
+    [
+     690,
+     445
+    ],
+    [
+     605,
+     452
+    ],
+    [
+     600,
+     522
+    ],
+    [
+     418,
+     528
+    ],
+    [
+     392,
+     450
+    ]
+   ],
+   "fg": [
+    [
+     [
+      470,
+      300
+     ],
+     [
+      560,
+      300
+     ],
+     [
+      560,
+      400
+     ],
+     [
+      470,
+      400
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 900,
+   "fill": "#cfa552",
+   "outline": {
+    "color": "#2a1d0e",
+    "width": 5
+   },
+   "lines": [
+    {
+     "text": "Pod Guard",
+     "case": "upper",
+     "size": 130,
+     "tracking": 0.01
+    },
+    {
+     "text": "Seed Duty",
+     "case": "upper",
+     "size": 48,
+     "tracking": 0.12,
+     "fill": "#c3262d",
+     "outline": {
+      "color": "#f0d79a",
+      "width": 3
+     }
+    }
+   ]
+  }
+ },
+ "toys/relax-ripple": {
+  "faces": [
+   {
+    "alpha": "gc-poly",
+    "desc": "whole countertop toy, isolated from the studio sweep (the base is the printed surface)",
+    "poly": [
+     [
+      100,
+      560
+     ],
+     [
+      150,
+      480
+     ],
+     [
+      270,
+      395
+     ],
+     [
+      280,
+      300
+     ],
+     [
+      330,
+      300
+     ],
+     [
+      345,
+      370
+     ],
+     [
+      520,
+      360
+     ],
+     [
+      525,
+      320
+     ],
+     [
+      570,
+      190
+     ],
+     [
+      580,
+      40
+     ],
+     [
+      665,
+      40
+     ],
+     [
+      660,
+      190
+     ],
+     [
+      745,
+      230
+     ],
+     [
+      760,
+      340
+     ],
+     [
+      980,
+      400
+     ],
+     [
+      1025,
+      430
+     ],
+     [
+      1060,
+      520
+     ],
+     [
+      1060,
+      700
+     ],
+     [
+      880,
+      815
+     ],
+     [
+      600,
+      790
+     ],
+     [
+      300,
+      720
+     ],
+     [
+      100,
+      650
+     ]
+    ],
+    "fg": [
+     [
+      [
+       200,
+       560
+      ],
+      [
+       1000,
+       560
+      ],
+      [
+       1000,
+       680
+      ],
+      [
+       200,
+       680
+      ]
+     ],
+     [
+      [
+       590,
+       60
+      ],
+      [
+       650,
+       60
+      ],
+      [
+       650,
+       170
+      ],
+      [
+       590,
+       170
+      ]
+     ]
+    ],
+    "crop_earth": "The center sprout lifts strap leaves plus two broad pointed Earth-type leaves at the cup (x 490-620, y 440-500). Prompt asked for three hollow ribbon leaves curling; flag for a loop-band replacement if this toy is reused as a hero."
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "transparent cyan teardrop press control",
+   "poly": [
+    [
+     568,
+     95
+    ],
+    [
+     618,
+     38
+    ],
+    [
+     668,
+     100
+    ],
+    [
+     662,
+     180
+    ],
+    [
+     620,
+     198
+    ],
+    [
+     574,
+     182
+    ]
+   ],
+   "fg": [
+    [
+     [
+      600,
+      100
+     ],
+     [
+      640,
+      100
+     ],
+     [
+      640,
+      170
+     ],
+     [
+      600,
+      170
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "fill": "#e3e6e8",
+   "outline": {
+    "color": "#1d4d40",
+    "width": 5
+   },
+   "lines": [
+    {
+     "text": "Ripple",
+     "case": "as-is",
+     "size": 140,
+     "tracking": 0.0
+    }
+   ]
+  }
+ },
+ "gear/plant-room-trail-display": {
+  "faces": [
+   {
+    "desc": "4:5 poster, flat full-bleed artwork",
+    "crop_earth": "The small emblem in the narrow frame (x 290-378, y 73-377) is an Earth sprig: lanceolate leaves and a cluster of buds. Prompt asked for one stem of the alien three-loop specimen; flag for Neon or crop the emblem out of any reuse."
+   },
+   {
+    "quad": [
+     [
+      717,
+      855
+     ],
+     [
+      820,
+      867
+     ],
+     [
+      812,
+      1002
+     ],
+     [
+      700,
+      987
+     ]
+    ],
+    "size": [
+     112,
+     140
+    ],
+    "desc": "sewn trail patch on the indigo pack, rectified (three-loop silhouette)"
+   }
+  ],
+  "mark": {
+   "alpha": "gc-poly",
+   "desc": "molded play version: three soft interlocking loops",
+   "poly": [
+    [
+     205,
+     985
+    ],
+    [
+     255,
+     930
+    ],
+    [
+     290,
+     905
+    ],
+    [
+     335,
+     915
+    ],
+    [
+     340,
+     960
+    ],
+    [
+     380,
+     985
+    ],
+    [
+     380,
+     1040
+    ],
+    [
+     330,
+     1065
+    ],
+    [
+     325,
+     1100
+    ],
+    [
+     235,
+     1100
+    ],
+    [
+     230,
+     1060
+    ],
+    [
+     200,
+     1030
+    ]
+   ],
+   "fg": [
+    [
+     [
+      270,
+      1060
+     ],
+     [
+      310,
+      1060
+     ],
+     [
+      310,
+      1090
+     ],
+     [
+      270,
+      1090
+     ]
+    ]
+   ],
+   "bg": [
+    [
+     [
+      228,
+      1010
+     ],
+     [
+      246,
+      1010
+     ],
+     [
+      246,
+      1030
+     ],
+     [
+      228,
+      1030
+     ]
+    ],
+    [
+     [
+      328,
+      1010
+     ],
+     [
+      346,
+      1010
+     ],
+     [
+      346,
+      1030
+     ],
+     [
+      328,
+      1030
+     ]
+    ],
+    [
+     [
+      283,
+      950
+     ],
+     [
+      294,
+      950
+     ],
+     [
+      294,
+      975
+     ],
+     [
+      283,
+      975
+     ]
+    ],
+    [
+     [
+      340,
+      895
+     ],
+     [
+      385,
+      895
+     ],
+     [
+      385,
+      960
+     ],
+     [
+      340,
+      960
+     ]
+    ]
+   ]
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 400,
+   "fill": "#efe3c8",
+   "background": "#1f3127",
+   "padding": 30,
+   "lines": [
+    {
+     "text": "The",
+     "case": "as-is",
+     "size": 56,
+     "italic": true
+    },
+    {
+     "text": "Plant Room.",
+     "case": "as-is",
+     "size": 110,
+     "tracking": -0.01
+    }
+   ]
+  },
+  "type_note": "Stacked as two lines (The / Plant Room.) on the evergreen ground; the master stacks Plant and Room separately."
+ }
+}
