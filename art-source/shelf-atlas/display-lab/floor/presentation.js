@@ -1,16 +1,43 @@
 import { cabinet, stacks } from './stacks.js'
 import { ORIGINAL_ITEMS } from './originals.js'
+import { plushStage, prizeCounter } from './plush-playbills.js'
 
 // A product in a stack is indexed by its crop ID. The separately painted
 // boxes can share that ID, so keep those by their own image path instead.
 const packages=new Map(Object.entries(ORIGINAL_ITEMS).map(([img,item])=>[item.id,img]))
 const fashion=packages.get('025-05')
 const replacements={
+  // Little Wild's seed library. The orderable greenhouse is a separate
+  // product. These are the illustrated seed packets and starter plants.
+  '005-01':'039-08','005-02':'039-03','005-03':'039-09',
+  '005-04':'039-04','005-05':'039-06','005-06':'039-05',
+  '005-07':'039-07','005-08':'039-10','005-09':'039-14',
+  '008-01':'008-04','009-08':'009-09',
   // Marble Falls has the counter for the printing and hand press sets.
   '025-01':'022-01','025-02':'022-02','025-03':packages.get('022-03'),
   '025-04':'022-09','025-05':'025-13',
   '032-09':packages.get('032-04'),
   '017-05':'017-08','017-06':packages.get('017-01'),'017-07':'017-04',
+  // Preserve the miniature gardens, their lanterns and mushroom houses.
+  '026-03':'026-02','026-04':'026-06','026-08':'026-10','026-09':'026-11',
+  // The costume rack alternates capes, tower hats, horned dragon hoods
+  // and the carved mask, calendar and gilt statuette from the palace.
+  '036-04':'037-13','036-05':'037-11','036-06':'036-11','036-07':'036-03',
+  '036-09':'037-13','036-10':'036-08','036-12':'036-03','036-13':'037-12',
+  '036-14':'037-13','036-15':'036-11',
+  '036-16':'020-06','036-17':'020-07','036-18':'020-08','036-19':'020-09',
+  '036-20':'020-10','036-22':'019-04',
+  // The opening compact comes in three studies, including its unfurled
+  // garden. The cast below the mirrored showroom joins the escape game.
+  'research-05-dolls-31-1':'196-01','research-05-dolls-31-2':'196-02',
+  'research-05-dolls-31-3':'197-01',
+  '044-01':'093-05','044-02':'083-07','044-03':'036-08','044-04':'037-13',
+  '044-05':'036-03','044-06':'036-11','044-07':'062-09','044-08':packages.get('070-03'),
+  '044-09':'037-11','044-10':'196-02','044-11':'197-01',
+  '044-12':'120-03','044-13':'019-08','044-14':'093-01',
+  '047-17':'026-02','047-42':'026-10','047-43':'026-11',
+  '048-16':'026-12','049-07':'026-05',
+  '090-04':'093-03','121-06':'026-11','121-07':'026-10',
 }
 
 // Order matching lots in pairs to make blocks of colour down the aisle.
@@ -42,6 +69,34 @@ function streetTicket({text,x}){
   }
 }
 
+// The garden's nursery has eight different box sizes. One long box holds
+// four actual seed packets, while the little window boxes behind the
+// figures keep their single backdrop. Keep the labels below the shelf lip.
+function seedTray(p,fit){
+  const kits={
+    '005-01':['Galaxy Blooms','#245d69','039-08'],
+    '005-03':['Plant a garden','#18564e','039-03','039-09','039-07','039-06'],
+    '005-04':['Moon Beet','#963750','039-04'],
+    '005-05':['Meteor Radish','#8b4424','039-06'],
+    '005-06':p.x< -2?['Garden greens','#265537','039-05','039-09']:
+      ['Moon roots','#963750','039-04','039-03'],
+    '005-08':['Comet Corn','#855520','039-10'],
+    '005-09':['First sprouts','#245d69','039-14'],
+  }
+  const [name,color,...ids]=kits[p.source],pitch=p.w/ids.length
+  const {x,y,z,w,h,rx,ry,rz}=p
+  const holder={x,w,h,rx,ry,rz}
+  return [
+    {...holder,kind:'box',y,z:z+.008,d:.012,color},
+    {...holder,kind:'label',y:y+h*.809,z:z+.019,w:w*.931,h:h*.152,
+      text:name.toUpperCase(),bg:color,fg:'#fff2c9',bold:true},
+    ...ids.map((id,j)=>{
+      const face=fit({...p,w:pitch*.908,h:h*.712},id)
+      return {...face,x:x+(j+.5-ids.length/2)*pitch,y:y+h*.409-face.h/2,z:z+.017}
+    }),
+  ]
+}
+
 // Rendering and inspection share the returned records. The archive keeps
 // its own tickets and its original, complete index for the miniature sheet.
 export function presentStock(archive){
@@ -62,19 +117,22 @@ export function presentStock(archive){
   function refill(lot,i){
     return product(lot[Math.floor(i/2)%lot.length])
   }
-  function fit(p,{id,crop}){
-    const ratio=crop[2]/crop[3],w=Math.min(p.w,p.h*ratio)
-    return {...p,...prints.get(id),w,h:w/ratio}
+  function fit(p,id){
+    const {crop}=product(id),axis=p.face==='top'?'d':'h'
+    const ratio=crop[2]/crop[3],w=Math.min(p.w,p[axis]*ratio)
+    return {...p,...prints.get(id),w,[axis]:w/ratio}
   }
   const bays=archive.bays.map(b=>{
     if(b.id==='07'){
       const prims=b.prims.map(p=>{
         if(p.kind==='label')return {...p,text:streetTicket(p)}
         const id=tinyStreet[p.img]
-        return id?fit(p,product(id)):p
+        return id?fit(p,id):p
       })
       return {...b,prims}
     }
+    if(b.id==='18')return {...b,prims:plushStage(b.prims,fit)}
+    if(b.id==='19')return {...b,prims:prizeCounter(b.prims,fit)}
     const stack=stacks.find(s=>s.id===b.id),lot=lots[b.id]
     if(!stack||(!lot&&!stack.items.some(p=>Object.hasOwn(replacements,p.id))))return b
     const order=stack.items.map((p,i)=>{
@@ -90,14 +148,20 @@ export function presentStock(archive){
     return {...b,prims}
   })
   const extras=archive.extras.map(e=>{
-    const lot=lots[e.id]
-    // Only the plain return racks use the department title. Authored
-    // windows, islands and peg walls have their own stock and casts.
-    if(!lot||e.title!==bays.find(b=>b.id===e.id)?.title)return e
+    // Plain return racks use their department lot. Authored displays
+    // keep their placements and exchange only the specified products.
+    const lot=e.title===bays.find(b=>b.id===e.id)?.title&&lots[e.id]
+    if(!lot&&!e.prims.some(p=>Object.hasOwn(replacements,p.source)))return e
     let i=0
-    const prims=e.prims.map(p=>{
-      if(!p.source||lot.includes(p.source))return p
-      return fit(p,refill(lot,i++))
+    const prims=e.prims.flatMap(p=>{
+      if(!p.source)return p
+      if(e.title==='Little Wild'&&p.source.startsWith('005-')&&p.z>1)
+        return seedTray(p,fit)
+      if(lot)return lot.includes(p.source)?p:fit(p,refill(lot,i++).id)
+      if(!Object.hasOwn(replacements,p.source))return p
+      const face=fit(p,replacements[p.source])
+      // Art on a shaped case sits at the centre of its painted insert.
+      return p.d<=.012?{...face,y:p.y+(p.h-face.h)/2}:face
     })
     return {...e,prims}
   })
