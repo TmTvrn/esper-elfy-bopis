@@ -6,7 +6,9 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
-**Explore store** · **U** visits the [pickup room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=holding). **X** visits [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks). On foot, enter the crew door beside Tumble Yard and turn left for holding. The snack train sits at the front windows across from the ramp. Both are scenery. [NVIDIA placeholder credits and rebuild](scenery/operations.md)
+**Explore store** · **Q** visits [Owl Post Checkout](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) under the upper ramp. **U** visits the [pickup room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=holding). **X** visits [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks). On foot, enter the crew door beside Tumble Yard and turn left for holding. The snack train sits at the front windows across from the ramp. Both are scenery. [NVIDIA placeholder credits and rebuild](scenery/operations.md)
+
+At [Owl Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=checkout), follow the floor arrows toward the doors. Express and Family each fit one cart at the belt and one behind it. Use the open aisle on the Family side to bypass the queue toward pickup. The [close view](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=till) shows the readers. Registers are scenery. From the lab, run `node --test tools/checkout.test.mjs` to check both lanes, the bypass with both queues full and the guided pickup. The clearance test uses a 70 × 120 cm cart and room to rotate at turns. Live crowds and vehicle steering remain untested.
 
 **[Pickup room study](staging/index.html)** pairs a read-only employee handheld with the holding aisle. Open the file directly to compare dry, mixed and oversize orders. [Scope and field evidence](PICKUP.md#pickup-room-study)
 

@@ -34,7 +34,8 @@ const [collection,keys]=Object.hasOwn(walks,walkId)?walks[walkId]:['',[]]
 const route=keys.map(key=>showcases.findIndex(s=>s.key===key))
 const visitIndex=showcases.findIndex(s=>s.key===(query.get('visit')||keys[0]))
 const destination=showcases[visitIndex]
-const visitRoom=['holding','snacks'].includes(query.get('visit')) ? query.get('visit') : null
+const rooms={holding:'Pickup room',snacks:'Snack Express',checkout:'Owl Post Checkout'}
+const visitRoom=Object.hasOwn(rooms,query.get('visit')) ? query.get('visit') : null
 const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
@@ -78,8 +79,8 @@ if(destination){
 if(visitRoom) {
   byId('start').classList.add('visitor')
   document.querySelector('.hero b').textContent='✦   STORE TOUR'
-  byId('headline').textContent=visitRoom==='holding'?'Pickup room':'Snack Express'
-  byId('brief').textContent='Choose Explore store to start here. Press U for the pickup room or X for Snack Express.'
+  byId('headline').textContent=rooms[visitRoom]
+  byId('brief').textContent='Choose Explore store to start here. Press Q for checkout, X for snacks or U for the pickup room.'
 }
 const trial=document.createElement('button')
 trial.id='pickup-start'
@@ -166,7 +167,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const browse=document.createElement('div')
   browse.className='floor-browse'
   browse.hidden=true
-  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
+  const shortcuts='[ ] Shelves  ·  G Displays  ·  H Reference  ·  1–3 Floors  ·  4 Band  ·  5 Lot  ·  6 Crew  ·  U Pickup  ·  Q Checkout  ·  X Snacks  ·  7 Dock  ·  8 Walls  ·  9 Islands  ·  N Tour  ·  F Train  ·  Tab Map'
   browse.innerHTML='<strong></strong><span></span>'
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
@@ -348,13 +349,14 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
         return
       }
-      if(/^(Key[NFUX]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
+      if(/^(Key[NFUXQ]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
         ref.hidden=true
         walking=false
         display=-1
       }
       if(e.code==='Tab')ref.hidden=true
       if(e.code==='KeyU') return jump(places.holding)
+      if(e.code==='KeyQ') return jump(places.checkout)
       if(e.code==='KeyX') return jump(places.snacks)
       if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
       if(/^Digit[4-7]$/.test(e.code)) return jump([places.show,places.lot,places.crew,places.dock][Number(e.code.at(-1))-4])
@@ -381,6 +383,7 @@ const views = {
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
   arcade: {from:[0,STEP+1.5,26.9],to:[0,STEP+2.1,34]},
   skyline: {from:[0,top+1.65,4.4],to:[0,top+1.95,0]},
+  till:{from:[-7.1,1.53,10.89],to:[-9.38,1.39,8.77]},
   dryRack: {from:[-34.99,1.62,13.04],to:[-31.37,1.46,13.08]},
   coldHold: {from:[-33.6,1.62,13.04],to:[-37.29,1.56,13.16]},
   carryout: {from:[-34.9,1.62,17.12],to:[-30.2,1.54,17.04]},
@@ -395,7 +398,7 @@ const views = {
   attic: {from:[4.1,top+1.65,5.58],to:[0,7.1,20]},
   toys: {from:[15.6,1.65,7],to:[18.25,1.85,18]},
 }
-const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks'].map((key,i)=>[key,stops[i]]))
+const places=Object.fromEntries(['show','lot','mountain','arcadePickup','crew','sun','moon','lounge','office','picking','packing','stockroom','receiving','dock','truck','holding','snacks','checkout'].map((key,i)=>[key,stops[i]]))
 for(const stop of showcases)places[stop.key]=stop
 for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
   views[key]={from:[x,y+1.62,z],to:[x-Math.sin(yaw),y+1.62+Math.tan(pitch),z-Math.cos(yaw)]}
