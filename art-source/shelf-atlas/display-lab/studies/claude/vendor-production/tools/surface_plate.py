@@ -87,31 +87,74 @@ def template_for(app):
 
 
 def parent_dims(parent):
-    """(template, params) of the parent's N7 flat dieline, or (None, None)."""
+    """Normalised sizes of the parent's N7 flat: {dia, circ, h, W, H, D} (any may be missing), plus the source.
+
+    Reads derivatives/flats/n7/<parent with / -> __>/: the dieline json (dieline.json, flat-dieline.json) when present,
+    then flat.json, whose fields differ between workers: template strings ("label --w C --h H --dia D"),
+    package_mm_WxHxD / package_mm, dims_game_mm {circ|w, h, d}, label_mm / band_mm {circumference, height},
+    bottle_mm / jar_mm {dia}, cup_mm {top_d, sleeve_h} (cup sleeves) and product_mm."""
     d = os.path.join(VP, 'derivatives', 'flats', 'n7', parent.replace('/', '__'))
+    if not os.path.isdir(d):
+        return {}, None
+    out, used = {}, []
+
+    def put(k, v, src):
+        if v not in (None, '', 0) and k not in out:
+            out[k] = float(v); used.append(f'{src}:{k}')
     for n in ('dieline.json', 'flat-dieline.json'):
         p = os.path.join(d, n)
         if os.path.exists(p):
-            j = json.load(open(p))
-            return j.get('template'), j.get('params', {}), os.path.relpath(p, REPO)
-    return None, None, None
+            pp = json.load(open(p)).get('params', {})
+            put('circ', pp.get('circumference'), n); put('h', pp.get('H') if pp.get('circumference') else None, n)
+            put('dia', pp.get('dia'), n)
+            if not pp.get('circumference'):
+                put('W', pp.get('W'), n); put('H', pp.get('H'), n); put('D', pp.get('D'), n)
+            break
+    fp = os.path.join(d, 'flat.json')
+    if os.path.exists(fp):
+        f = json.load(open(fp))
+        t = f.get('template') if isinstance(f.get('template'), str) else ''
+        m = dict(re.findall(r'--(w|h|d|dia)\s+([\d.]+)', t))
+        if t.startswith('label'):
+            put('circ', m.get('w'), 'flat.json template'); put('h', m.get('h'), 'flat.json template'); put('dia', m.get('dia'), 'flat.json template')
+        else:
+            put('W', m.get('w'), 'flat.json template'); put('H', m.get('h'), 'flat.json template'); put('D', m.get('d'), 'flat.json template')
+        pk = f.get('package_mm_WxHxD') or f.get('package_mm')
+        if isinstance(pk, str) and 'x' in pk:
+            pk = [float(v) for v in pk.split('x')]
+        if isinstance(pk, list) and len(pk) >= 3:
+            put('W', pk[0], 'flat.json package'); put('H', pk[1], 'flat.json package'); put('D', pk[2], 'flat.json package')
+            if t.startswith('label') or f.get('template') == 'label':
+                put('dia', pk[0], 'flat.json package')
+        g = f.get('dims_game_mm') or {}
+        put('circ', g.get('circ'), 'dims_game_mm'); put('h' if g.get('circ') else 'H', g.get('h'), 'dims_game_mm')
+        put('W', g.get('w'), 'dims_game_mm'); put('D', g.get('d'), 'dims_game_mm')
+        for k in ('label_mm', 'band_mm'):
+            if isinstance(f.get(k), dict):
+                put('circ', f[k].get('circumference'), k); put('h', f[k].get('height'), k)
+        for k in ('bottle_mm', 'jar_mm'):
+            if isinstance(f.get(k), dict):
+                put('dia', f[k].get('dia'), k)
+        cup = f.get('cup_mm')
+        if isinstance(cup, dict):
+            put('dia', cup.get('top_d'), 'cup_mm.top_d'); put('h', cup.get('sleeve_h'), 'cup_mm.sleeve_h')
+            put('circ', math.pi * cup['top_d'] if cup.get('top_d') else None, 'cup_mm.top_d x pi')
+    if 'dia' not in out and 'circ' in out:
+        out['dia'] = round(out['circ'] / math.pi, 2); used.append('dia = circ / pi')
+    return out, (f'{os.path.relpath(d, REPO)} ({", ".join(used)})' if out else None)
 
 
 def plate_size(tpl, aspect, parent):
-    ptpl, pp, src = parent_dims(parent)
+    pd, src = parent_dims(parent)
     W = H = None
-    if pp:
-        if tpl == 'round':
-            dia = pp.get('dia') or pp.get('W') or (pp['circumference'] / math.pi if pp.get('circumference') else None)
-            if dia:
-                W = H = float(dia)
-        elif tpl == 'band' and pp.get('circumference'):
-            W, H = float(pp['circumference']), float(pp['H'])
-        elif tpl in ('fold', 'panel', 'pair') and pp.get('H'):
-            H = float(pp['H']) if ptpl != 'label' else float(pp['H'])
-            W = H * aspect
-        elif tpl == 'drop' and pp.get('H'):
-            H = float(pp['H']); W = H / 1.2
+    if tpl == 'round' and (pd.get('dia') or pd.get('W')):
+        W = H = pd.get('dia') or pd['W']
+    elif tpl == 'band' and pd.get('circ') and pd.get('h'):
+        W, H = pd['circ'], pd['h']
+    elif tpl in ('fold', 'panel', 'pair') and (pd.get('h') or pd.get('H')):
+        H = pd.get('h') or pd['H']; W = H * aspect
+    elif tpl == 'drop' and (pd.get('h') or pd.get('H')):
+        H = pd.get('h') or pd['H']; W = H / 1.2
     if W is None:
         W, H = DEFAULTS[tpl]
         if tpl in ('fold', 'panel', 'pair'):

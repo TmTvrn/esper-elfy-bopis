@@ -39,7 +39,7 @@ The tool picks a template from the brief's `application` text; the first matchin
 | `drop` | Slush handle | A teardrop die cut over the whole master. |
 | `panel` | Inserts, interiors, mats, floors, thresholds, reveals | A rectangle with bleed. |
 
-**Sizes** are provisional game mm and are always labelled as such. They come from the parent's N7 flat (`derivatives/flats/n7/<parent>/` dieline json) when there is one:
+**Sizes** are provisional game mm and are always labelled as such. They come from the parent's N7 flat when there is one. The tool reads the dieline json in `derivatives/flats/n7/<parent>/`, then the fields different workers write to `flat.json`: template strings, `package_mm`, `dims_game_mm`, `label_mm` or `band_mm`, `bottle_mm` or `jar_mm`, and `cup_mm` for cup sleeves. The Moonmilk sleeve, for example, comes out at 160 × 80 from its 80 mm sleeve height.
 
 - `round` uses the jar or can diameter (a label circumference divided by π).
 - `band` uses the label circumference and height.
@@ -52,4 +52,4 @@ Otherwise each template has a default: round 90 mm, drop 100 × 120, band 360 ×
 ## Status
 
 - **Ready.** No surface master exists yet; this folder fills as Neon delivers.
-- **Dry run.** Three briefs ran end to end on stand-in masters, using the parent `face.png` in place of Neon's art: `moonmilk` (fold), `petalwhip` (round lid, 242 mm from the parent's 760 mm label) and `prismmilk-flight` (four tags). Those outputs were marked `stand-in`, written only to scratch and are not kept here. On stand-ins the crops look wrong because the parent faces don't have the briefs' aspects.
+- **Dry run.** Three briefs ran end to end on stand-in masters, using the parent `face.png` in place of Neon's art: `moonmilk` (fold, 160 × 80 from the parent's cup sleeve), `petalwhip` (round lid, 242 mm from the parent's 760 mm label) and `prismmilk-flight` (four tags). Those outputs were marked `stand-in`, written only to scratch and are not kept here. On stand-ins the crops look wrong because the parent faces don't have the briefs' aspects.
