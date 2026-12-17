@@ -1,0 +1,25 @@
+{
+  "job_id": "gear/arrowhead-ranch-trail-shelter",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Fold-out shelter"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

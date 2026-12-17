@@ -1,0 +1,25 @@
+{
+  "job_id": "gear/campoodle-nesting-flask",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+  "master_size": [
+    864,
+    1152
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Map flask and mug"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

@@ -1,0 +1,25 @@
+{
+  "job_id": "studies/jireh-rift-echo-drums",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png"
+  ],
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "RIFT Echo Drums"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

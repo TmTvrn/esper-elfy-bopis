@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/zipzap-camp-goods-foldout",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/type-outlined.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "ZipZap",
+    "CAMP GOODS"
+  ],
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "trail",
+    "note": "Two boxed shelters under the left path.",
+    "title": "Packable campsite"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

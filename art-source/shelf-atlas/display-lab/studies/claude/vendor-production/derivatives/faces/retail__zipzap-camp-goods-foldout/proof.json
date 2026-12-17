@@ -1,0 +1,25 @@
+{
+  "job_id": "retail/zipzap-camp-goods-foldout",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": "Two boxed shelters under the left path.",
+    "title": "Packable campsite"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

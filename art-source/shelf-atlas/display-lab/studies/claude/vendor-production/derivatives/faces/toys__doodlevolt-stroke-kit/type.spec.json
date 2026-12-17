@@ -1,0 +1,42 @@
+{
+ "canvas": [
+  1257,
+  400
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "italic": true,
+ "round": 8,
+ "lines": [
+  {
+   "text": "Doodlevolt",
+   "x": 640,
+   "y": 255,
+   "size": 240.7152682255846,
+   "fill": "#ff3d9a",
+   "outline": {
+    "color": "#101014",
+    "width": 10
+   },
+   "fit": 930,
+   "tracking": -0.02
+  },
+  {
+   "text": "ART SUPPLIES",
+   "x": 640,
+   "y": 340,
+   "size": 60.52269601100413,
+   "fill": "#f4f1ea",
+   "italic": false,
+   "weight": 700,
+   "tracking": 0.06
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "toys/doodlevolt-stroke-kit",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60"
+ }
+}

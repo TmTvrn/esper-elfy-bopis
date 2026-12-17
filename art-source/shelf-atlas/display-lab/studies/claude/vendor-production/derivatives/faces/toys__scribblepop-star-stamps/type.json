@@ -1,0 +1,37 @@
+{
+  "job_id": "toys/scribblepop-star-stamps",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/type.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "method": "tools/lettering.py build type.spec.json",
+  "spec": "type.spec.json",
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Scribblepop"
+  ],
+  "output_size": [
+    565,
+    700
+  ],
+  "output_units": "SVG px",
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Nested wax stars"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

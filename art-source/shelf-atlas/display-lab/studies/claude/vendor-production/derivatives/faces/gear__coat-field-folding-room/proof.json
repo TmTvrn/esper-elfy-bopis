@@ -1,0 +1,25 @@
+{
+  "job_id": "gear/coat-field-folding-room",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__coat-field-folding-room/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39",
+  "master_size": [
+    1536,
+    1024
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__precision-finish-craft-paints/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__doodlevolt-stroke-kit/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png"
+  ],
+  "placement": {
+    "board": "workshop",
+    "note": null,
+    "title": "Folding paint room"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

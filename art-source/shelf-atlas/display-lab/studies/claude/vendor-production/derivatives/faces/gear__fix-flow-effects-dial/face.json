@@ -1,0 +1,174 @@
+{
+  "job_id": "gear/fix-flow-effects-dial",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1138,
+    1177
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1254.0,
+      0.0
+    ],
+    [
+      1254.0,
+      1254.0
+    ],
+    [
+      0.0,
+      1254.0
+    ]
+  ],
+  "crop_polygon": [
+    [
+      57,
+      230
+    ],
+    [
+      62,
+      160
+    ],
+    [
+      80,
+      118
+    ],
+    [
+      110,
+      88
+    ],
+    [
+      160,
+      62
+    ],
+    [
+      220,
+      47
+    ],
+    [
+      300,
+      40
+    ],
+    [
+      380,
+      48
+    ],
+    [
+      440,
+      52
+    ],
+    [
+      500,
+      43
+    ],
+    [
+      560,
+      33
+    ],
+    [
+      620,
+      29
+    ],
+    [
+      680,
+      35
+    ],
+    [
+      740,
+      52
+    ],
+    [
+      800,
+      78
+    ],
+    [
+      860,
+      110
+    ],
+    [
+      920,
+      140
+    ],
+    [
+      980,
+      160
+    ],
+    [
+      1050,
+      172
+    ],
+    [
+      1110,
+      182
+    ],
+    [
+      1150,
+      200
+    ],
+    [
+      1176,
+      228
+    ],
+    [
+      1190,
+      265
+    ],
+    [
+      1192,
+      1150
+    ],
+    [
+      1184,
+      1182
+    ],
+    [
+      1158,
+      1199
+    ],
+    [
+      1110,
+      1203
+    ],
+    [
+      110,
+      1203
+    ],
+    [
+      78,
+      1197
+    ],
+    [
+      63,
+      1180
+    ],
+    [
+      59,
+      1150
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); polygon alpha; card is straight-on (identity quad); die-cut silhouette from a hand-placed polygon, then trimmed; hanger slot punched (rounded slot 499-759 x 89-147 src px)",
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Effects dial"
+  },
+  "status": "ready",
+  "worker": "W8",
+  "trim_bbox": [
+    56,
+    28,
+    1194,
+    1205
+  ]
+}

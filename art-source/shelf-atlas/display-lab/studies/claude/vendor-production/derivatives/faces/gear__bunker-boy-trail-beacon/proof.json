@@ -1,0 +1,25 @@
+{
+  "job_id": "gear/bunker-boy-trail-beacon",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__buck-wild-camp-kitchen/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "Clip-on trail beacon"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

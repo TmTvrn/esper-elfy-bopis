@@ -1,0 +1,25 @@
+{
+  "job_id": "studies/nightcrawler-field-lamp",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__nightcrawler-field-lamp/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9",
+  "master_size": [
+    1024,
+    1536
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arrowhead-ranch-trail-shelter/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ravine-club-trail-pack/face.png"
+  ],
+  "placement": {
+    "board": "trail",
+    "note": null,
+    "title": "After-dark field lamp"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

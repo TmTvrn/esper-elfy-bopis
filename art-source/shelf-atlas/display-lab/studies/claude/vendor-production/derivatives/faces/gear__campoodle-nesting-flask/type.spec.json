@@ -1,0 +1,38 @@
+{
+ "canvas": [
+  864,
+  1152
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "round": 6,
+ "lines": [
+  {
+   "text": "Campoodle",
+   "x": 432,
+   "y": 272,
+   "size": 206.3273727647868,
+   "fill": "#1d4fc4",
+   "fit": 690,
+   "tracking": -0.03,
+   "round": 6
+  },
+  {
+   "text": "outdoors",
+   "x": 445,
+   "y": 420,
+   "size": 165.06189821182943,
+   "fill": "#e8641c",
+   "fit": 600,
+   "tracking": -0.02,
+   "round": 6
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/campoodle-nesting-flask",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86"
+ }
+}

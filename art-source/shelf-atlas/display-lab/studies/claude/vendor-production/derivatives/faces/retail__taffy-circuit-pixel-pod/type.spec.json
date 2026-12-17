@@ -1,0 +1,56 @@
+{
+ "canvas": [
+  1254,
+  1254
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "round": 10,
+ "lines": [
+  {
+   "text": "TAFFY",
+   "x": 340,
+   "y": 190,
+   "size": 118.29436038514443,
+   "fill": "#ff4fa3",
+   "outline": {
+    "color": "#fff3e6",
+    "width": 10
+   },
+   "round": 10,
+   "fit": 410,
+   "tracking": 0.02
+  },
+  {
+   "text": "CIRCUIT",
+   "x": 340,
+   "y": 292,
+   "size": 118.29436038514443,
+   "fill": "#8a5cff",
+   "outline": {
+    "color": "#fff3e6",
+    "width": 10
+   },
+   "round": 10,
+   "fit": 470,
+   "tracking": 0.02
+  },
+  {
+   "text": "PIXEL POD",
+   "x": 288,
+   "y": 420,
+   "size": 71.52682255845943,
+   "fill": "#fbeed2",
+   "weight": 900,
+   "fit": 420,
+   "tracking": 0.02
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/taffy-circuit-pixel-pod",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d8611d3aedb137026db0ccc4ab0d9b6eb31a85ba4703dd80f8e07d4cddea1bea"
+ }
+}

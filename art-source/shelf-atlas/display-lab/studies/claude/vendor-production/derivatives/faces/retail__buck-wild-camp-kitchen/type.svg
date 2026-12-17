@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1254 1254" width="1254" height="1254">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="97.4" font-weight="700" x="312" y="1080" text-anchor="middle" xml:space="preserve">FLIPSTONE</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="44.51" font-weight="700" letter-spacing="1.78" x="312" y="1142" text-anchor="middle" xml:space="preserve">CAMP KITCHEN</text>
+</defs>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#3a2414" stroke="#3a2414" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#ead7b0"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#f1e2c3"/></g>
+</svg>

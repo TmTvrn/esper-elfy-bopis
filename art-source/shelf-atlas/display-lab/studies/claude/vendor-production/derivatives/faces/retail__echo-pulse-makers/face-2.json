@@ -1,0 +1,43 @@
+{
+  "job_id": "retail/echo-pulse-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    102,
+    156
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      686.0,
+      592.0
+    ],
+    [
+      786.0,
+      578.0
+    ],
+    [
+      800.0,
+      738.0
+    ],
+    [
+      697.0,
+      742.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); kraft hang tag with three rhythm dots",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Echo Pulse · wave drum"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

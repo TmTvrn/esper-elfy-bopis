@@ -1,0 +1,47 @@
+{
+ "canvas": [
+  450,
+  740
+ ],
+ "font": "Inter Display",
+ "weight": 900,
+ "lines": [
+  {
+   "text": "BUNKER",
+   "x": 225,
+   "y": 180,
+   "size": 85.28198074277854,
+   "fill": "#efe2c2",
+   "outline": {
+    "color": "#2b2b22",
+    "width": 5
+   },
+   "fit": 330,
+   "tracking": 0.01
+  },
+  {
+   "text": "BOY",
+   "x": 225,
+   "y": 240,
+   "size": 49.51856946354883,
+   "fill": "#1f1f1c",
+   "tracking": 0.08
+  },
+  {
+   "text": "TRAIL BEACON",
+   "x": 225,
+   "y": 285,
+   "size": 19.257221458046768,
+   "fill": "#e0742a",
+   "weight": 700,
+   "tracking": 0.2
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/bunker-boy-trail-beacon",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b"
+ }
+}

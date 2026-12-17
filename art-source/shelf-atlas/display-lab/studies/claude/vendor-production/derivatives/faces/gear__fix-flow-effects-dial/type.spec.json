@@ -1,0 +1,68 @@
+{
+ "canvas": [
+  1254,
+  1254
+ ],
+ "font": "Inter Display",
+ "italic": true,
+ "weight": 900,
+ "lines": [
+  {
+   "text": "Fix",
+   "x": 145,
+   "y": 330,
+   "anchor": "start",
+   "size": 185.6946354883081,
+   "fill": "#55585e",
+   "outline": {
+    "color": "#d9dce0",
+    "width": 3
+   },
+   "tracking": -0.03
+  },
+  {
+   "text": "&",
+   "x": 470,
+   "y": 330,
+   "anchor": "start",
+   "size": 185.6946354883081,
+   "fill": "#f26a10",
+   "outline": {
+    "color": "#d9dce0",
+    "width": 3
+   }
+  },
+  {
+   "text": "Flow",
+   "x": 650,
+   "y": 330,
+   "anchor": "start",
+   "size": 185.6946354883081,
+   "fill": "#1556d6",
+   "outline": {
+    "color": "#d9dce0",
+    "width": 3
+   },
+   "tracking": -0.03,
+   "fit": 440
+  },
+  {
+   "text": "ECHO MIX",
+   "x": 627,
+   "y": 1120,
+   "anchor": "middle",
+   "size": 60.52269601100413,
+   "fill": "#9a9ea6",
+   "italic": false,
+   "weight": 700,
+   "tracking": 0.22
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "gear/fix-flow-effects-dial",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf"
+ }
+}

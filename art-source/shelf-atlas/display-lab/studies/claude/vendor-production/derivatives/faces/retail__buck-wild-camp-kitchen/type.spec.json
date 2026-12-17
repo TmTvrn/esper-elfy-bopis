@@ -1,0 +1,40 @@
+{
+ "canvas": [
+  1254,
+  1254
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "lines": [
+  {
+   "text": "FLIPSTONE",
+   "x": 312,
+   "y": 1080,
+   "size": 166.66666666666666,
+   "fill": "#ead7b0",
+   "outline": {
+    "color": "#3a2414",
+    "width": 8
+   },
+   "fit": 480,
+   "tracking": 0.0
+  },
+  {
+   "text": "CAMP KITCHEN",
+   "x": 312,
+   "y": 1142,
+   "size": 60.6060606060606,
+   "fill": "#f1e2c3",
+   "weight": 700,
+   "fit": 330,
+   "tracking": 0.04
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/buck-wild-camp-kitchen",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e"
+ }
+}

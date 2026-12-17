@@ -1,0 +1,25 @@
+{
+  "job_id": "retail/wildflower-frequency-sound-vase",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildflower-frequency-sound-vase/proof.jpg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildflower-frequency-sound-vase.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a1ce604f5c191c46efa0c18e2cfe0174c375ffbfac86407eda51ea831ac2d30f",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "method": "tools/face_proof.py",
+  "neighbors": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__patchbay-mini-synth/face.png",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png"
+  ],
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Sound vase"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

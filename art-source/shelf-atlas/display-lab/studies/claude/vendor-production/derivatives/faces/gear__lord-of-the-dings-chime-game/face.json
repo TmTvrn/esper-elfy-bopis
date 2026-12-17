@@ -1,0 +1,43 @@
+{
+  "job_id": "gear/lord-of-the-dings-chime-game",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      1254.0,
+      0.0
+    ],
+    [
+      1254.0,
+      1254.0
+    ],
+    [
+      0.0,
+      1254.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); full-bleed square package front, already straight-on; identity warp",
+  "placement": {
+    "board": "music",
+    "note": null,
+    "title": "Crown chimes"
+  },
+  "status": "ready",
+  "worker": "W8"
+}

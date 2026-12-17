@@ -1,0 +1,43 @@
+{
+ "canvas": [
+  1084,
+  950
+ ],
+ "font": "Caladea",
+ "weight": 700,
+ "italic": true,
+ "lines": [
+  {
+   "text": "Kiln",
+   "x": 140,
+   "y": 300,
+   "size": 189.39393939393938,
+   "fill": "#121212",
+   "tracking": -0.02,
+   "fit": 240
+  },
+  {
+   "text": "&",
+   "x": 140,
+   "y": 515,
+   "size": 189.39393939393938,
+   "fill": "#b8721c"
+  },
+  {
+   "text": "Line",
+   "x": 140,
+   "y": 725,
+   "size": 189.39393939393938,
+   "fill": "#121212",
+   "tracking": -0.02,
+   "fit": 230
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "toys/kiln-and-line-light-tiles",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6"
+ }
+}

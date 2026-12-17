@@ -1,0 +1,43 @@
+{
+  "job_id": "retail/think-drip-makers",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__think-drip-makers/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    233,
+    154
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      167.0,
+      187.0
+    ],
+    [
+      390.0,
+      105.0
+    ],
+    [
+      430.0,
+      247.0
+    ],
+    [
+      221.0,
+      339.0
+    ]
+  ],
+  "crop_polygon": null,
+  "method": "cv2.getPerspectiveTransform + warpPerspective (cubic); rounded corners r=6; printed maze-and-eye solution panel from inside the lid; flat panel used as the hero mark",
+  "placement": {
+    "board": "makers",
+    "note": null,
+    "title": "Think Drip · ink maze"
+  },
+  "status": "ready",
+  "worker": "W8"
+}
