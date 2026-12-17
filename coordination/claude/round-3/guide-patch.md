@@ -1,5 +1,7 @@
 # Guide patch: walking routes avoid the Star Post head-on band
 
+> **Status: optional, for consistency only. Superseded by Codex 992eaf2** (see "Recheck at b7b2f31" below).
+
 Reviewer 2 (visitor trip).
 
 - **Base:** d9d0ba8. Built in my scratch worktree `/tmp/claude-0/s/188646723268/scratchpad/guidewt`, with scratch files in `scratchpad/r8/`.
@@ -67,3 +69,29 @@ node coordination/claude/round-3/tools/recheck.mjs --root <tree> --only guide \
 
 - The same head-on effect applies to the **inbound** stream at x +1.13. `standoff.steered.w180.x0.55/0.6` still fails on every build. Walkers leaving along x 0.55–0.6 meet carts coming in. The hint could add a third box at x 0.13…2.1 for southbound legs, but that is a separate change.
 - If Codex prefers the simulation side, a cart could offset 0.5 m when it closes head-on on a walker. The guide hint is the smaller change and leaves the measured cart services (22 in 180 s) untouched.
+
+## Recheck at b7b2f31 (port 5214, shift9)
+
+**Who is right.** Codex is right for the route players actually walk. Our old `guide.doorToPickup` row measured the planner line under traffic, and no mode combines those two.
+
+- **Where the planner line appears.** It is drawn and auto-walked only in Start order and Three-stop pickup:
+  - `job.routePlanner` drives the shift system;
+  - `pickup.js:35` builds its own `floorPlanner`;
+  - the directory map line is empty unless an order or pickup is running (`directory.js:63,174`).
+- **Where traffic runs.** Star Post traffic runs only in Explore: `crowd.enable(exploring&&withTraffic)` at `play.js:334`, and the 0 toggle sits inside `if(exploring)`.
+- **What Explore shows instead.** There is no drawn route. `Q` and `?visit=` teleport. The only door-to-counter guidance is Codex's painted seal path.
+- **The seal path is not read by the planner.** `counter-walk.js` exports `counterWalk` = (0, 1.6) → (0, 3.9) → (−4, 3.9) → (−4, 1.54) → (−8.85, 1.54). It is used only by `markCounterWalk`, through `site.js`, and by its own test.
+
+| Walk with live traffic, 60 phases (my harness) | b7b2f31 |
+|---|---|
+| Painted seal path (`counterWalk`) | **0 / 60**, mean 4.40 s. Codex's `counter-walk.test.mjs`: 2/2. |
+| Planner door → counter (−8.85, 2.0) | 22 / 60, first at (−1.29, 1.68). Unchanged, but never shown with traffic. |
+| Planner door → counter (−8.85, 1.54) | 9 / 60 |
+
+**guide.patch** still applies to b7b2f31 (`git apply --check` passes; it touches only `levels.js`) and does not conflict with `counter-walk.js`. Its boxes reproduce the seal route almost exactly: out along x ≥ 0, behind at z ≈ 3.8, across at x −4, then along z ≈ 1.5. It is now **optional consistency only**. It would make the drawn order and pickup line agree with the seals, and it would matter if a future mode ran traffic during orders.
+
+**recheck.mjs changes.**
+
+- `guide.doorToPickup.stalls` now walks `counterWalk` when `floor/counter-walk.js` exists, and the planner route otherwise, so older baselines keep their meaning.
+- A new **informational** row, `guide.plannerDoorToPickup.stalls`, always passes and records the planner-with-traffic count (22 at b7b2f31).
+- New **baseline-b7b2f31.json**: 263 rows. The guide rows are 0 / 0 / 0 / 0, with 22 informational. The other 48 failures belong to other groups and are unchanged by this edit.

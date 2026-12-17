@@ -5,7 +5,7 @@
 // exits 1 when a row fails that passed (or did not exist) in the baseline.
 // Groups: route, entrance, yield, standoff, roundtrip, freight, family, timed, stock, guide
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { routeSweep } from './route-sweep.mjs'
@@ -214,14 +214,35 @@ export async function recheck(ROOT,{only}={}){
   if(want('guide')){
     // Walk the planner's own route with live Star Post traffic from 60 phases
     // (20..256 s). A stall is no progress to the next waypoint within 20 s.
+    // The planner's line is only drawn in order and pickup modes, where the
+    // traffic is off. Explore has traffic and no drawn line; from 992eaf2
+    // its door-to-counter walk is the painted seal path in counter-walk.js.
     const plan=floorPlanner(world)
+    const seals=existsSync(L+'counter-walk.js')?(await import(L+'counter-walk.js')).counterWalk:null
+    const stallsOn=pts=>{let stalls=0,at=''
+      for(let i=0;i<60;i++){const r=walkPoints(warmed(20+4*i),pts,20);if(!r.ok){stalls++;at=at||r.at.join(',')}}
+      return [stalls,at]}
     for(const [name,[ax,az],[bx,bz]] of [['doorToPickup',[0,1.6],[-8.85,2]],['doorToCheckout',[0,1.6],[-9.6,13.68]],
       ['doorToLift',[0,1.6],[6.35,9.47]],['pickupToDoor',[-8.85,1.5],[0,-1.5]]]){
-      const pts=[[ax,az],...plan({x:ax,y:0,z:az},{x:bx,y:0,z:bz}).map(p=>[p.x,p.z])]
-      let stalls=0,at=''
-      for(let i=0;i<60;i++){const r=walkPoints(warmed(20+4*i),pts,20);if(!r.ok){stalls++;at=at||r.at.join(',')}}
-      row(`guide.${name}.stalls`,stalls,stalls===0,stalls?'of 60 phases; first at '+at:'60 traffic phases')
+      const planned=[[ax,az],...plan({x:ax,y:0,z:az},{x:bx,y:0,z:bz}).map(p=>[p.x,p.z])]
+      const marked=name==='doorToPickup'&&seals
+      const [stalls,at]=stallsOn(marked?seals:planned)
+      row(`guide.${name}.stalls`,stalls,stalls===0,(stalls?'of 60 phases; first at '+at:'60 traffic phases')+(marked?' (painted seal path)':''))
+      if(marked){const [s2,at2]=stallsOn(planned)
+        row('guide.plannerDoorToPickup.stalls',s2,true,'informational: planner line with traffic, a pairing no mode shows'+(s2?'; first at '+at2:''))}
     }
+  }
+  if(want('picnic')){
+    // Chimepuff Picnic (02): queue inlays, the strip to the rail and a family
+    // stopped at the tables (Luna family cart 0.809 wide plus one adult 0.50).
+    const { terrace }=await import(L+'terrace.js'), lanes=[], spots=[]
+    terrace({solid:()=>{},label:()=>{},prop:()=>{},box:(x,y,z,w,h,d)=>{if(h<.01&&d>1.5&&w>.84)lanes.push({z,d})},
+      put:(t,x,y,z,w)=>{if(t==='rod'&&Math.abs(w-.638)<1e-6)spots.push(z)}})
+    const rail=Math.min(...world.solids.filter(s=>s.area==='Rail'&&s.minY===5.4&&s.minZ>5&&s.maxZ<6.2&&s.minX<0&&s.maxX>-1).map(s=>s.minZ))
+    const strip=rail-Math.max(...lanes.map(l=>l.z+l.d/2)), left=strip-(.809+.5)
+    row('picnic.queueSpots',spots.length,spots.length===4,'waiting spots on the two lanes')
+    row('picnic.stripAtQueue',strip,strip>=2.39,'queue end to the 02 rail (2.39 m promised)')
+    row('picnic.stoppedFamily.left',left,left>=1.44,'room beside a family stopped at the tables; 1.44 m lets a cart turn')
   }
   return rows
 }
