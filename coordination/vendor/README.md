@@ -8,6 +8,8 @@ Use the private branch `codex/vendor-production` for integrated work. Keep the [
 
 Browse the [visual catalog](gallery/README.md) to compare original images, prompts and shelf photographs. The [Mab packaging study](../../art-source/shelf-atlas/display-lab/studies/astra/fit-review/README.md) pairs the in-game meshes with two different shells. Use the folding carton for Mab’s first trial. The same depth cuts into Hushlurk, so set each cover from the figure’s own measured reach.
 
+**[Shared shelves at checkout](../../docs/bopis-floor-plan-revisions.md#shared-shelves-at-checkout)** · Plan one-off products among related brands. A prompt named “kiosk” does not commit the floor team to building one.
+
 ## Take the Stamp Rally
 
 [Play the picture hunt](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/rally/) or [enter the 3D route](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pitlane&rally=1). Forty-two pictures, fourteen clues, one printable souvenir sheet. Choose Explore store, then G or Shift G to move through the fourteen scenes. The [guide](rally/README.md) covers the offline edition.

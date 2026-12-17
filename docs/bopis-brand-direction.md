@@ -12,6 +12,8 @@ For the next pass, open the [idea checklist](bopis-idea-checklist.md) and [floor
 
 **Keep the store mostly toys.** Steven likes the range of a destination roadside market, warehouse stacks and furnished room displays. Give the big sightlines to the toy demos. Put adult discoveries on short side trips, each with a view back to play. A caregiver looking at a woven throw can see the wall puzzle. A collector browsing the workshop can see the maze table. Borrow the scale and ease of shopping, with original brands and creatures throughout.
 
+**Design for neighbors.** A one-off product can have a memorable identity on a [shared shelf](bopis-floor-plan-revisions.md#shared-shelves-at-checkout). Check the front at the size a shopper sees among competing packs, with the bottom partly hidden by the shelf lip. Give the brand a distinctive cue on the pack itself. Save dedicated kiosks for ranges, demonstrations and services that need the space.
+
 ### Three first passes
 
 1. **[Snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market).** Set a row of Sunspill drops next to a bag of Chromabyte crisps. Test whether the silhouette and the real color of the food can sell each one from across the aisle. Use independent vendor names, materials and signs on a common counter footprint. Reserve one adjustable shelf for a possible supplement vendor. No formulations or benefits are established by the reference art.
@@ -38,7 +40,11 @@ Across the table, show a pair of the same flower pins. Fasten one to a cloak and
 
 ## Who lives here
 
-Elfy is the exception to the human-like casting rule. Give new residents original nonhuman bodies. Use the [Save Sparky gray-background gallery](../art-source/shelf-atlas/display-lab/casting/refs/) alongside the corresponding brand image. Borrow how an inhabitant sees, moves or grasps. Change pose, expression, color, scale, clothes and accessories for the assignment. Preserve a pose or outfit when Steven specifically singled it out, as with Dead Battery Society. For a package featuring a named existing collectible, keep that toy identifiable.
+**Steven’s character reference is the [blue SipZip water creature](../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png).** He especially likes how appealing and unmistakably alien she feels even with a humanoid silhouette. You recognize the casual sip at once. Then you notice the wave that catches rain, the wink in the middle of three lenses and the three soft pads curled around the bottle. The turquoise body, coral visor, chartreuse knit and fuchsia bottle each read clearly against one another.
+
+Use that balance in new characters. Start with an expressive gesture, invent the anatomy that makes it possible and choose colors that make the action easy to read. Vary the body plan and palette from one resident to the next. Elfy remains the exception for human features.
+
+Use the [Save Sparky gray-background gallery](../art-source/shelf-atlas/display-lab/casting/refs/) alongside the corresponding brand image. Borrow how an inhabitant sees, moves or grasps. Change pose, expression, color, scale, clothes and accessories for the assignment. Preserve a pose or outfit when Steven specifically singled it out, as with Dead Battery Society. For a package featuring a named existing collectible, keep that toy identifiable.
 
 Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids, generic gray aliens and familiar folklore silhouettes. Give a local cryptid local evidence. Check the tiny details too, including seals, footprints, hanging charms, reflections and background foliage. **Bad Apple is an explicit exception for the fruit.** Replace cherries, berries and fern motifs where requested. See [Living in the Wonder Wheel](../art-source/shelf-atlas/display-lab/casting/local-life.md).
 
@@ -57,7 +63,7 @@ Avoid humans in the finished ads, familiar animals with new ears, Earth hybrids,
 | Construction and water play | Try C&B’s twin arms on the existing yellow Bolt Crew crane and NoCo’s white and lime skip as its companion. Adapt the three 3 Aces sprays into a toy water blaster. |
 | Collector corner | Explore an immersive passage into darker collectibles and goo. Treat Mike’s rock entrance as full-size architecture and try Matt’s peaked badge as a miniature playable hideout. |
 | Proposed food row | A plant-based quick-service burger restaurant needs a new name and a full menu sign. Keep Secret Menu’s visual language. Put Melt House next door and The Daily Pour beside it. Jelly Milk goes on the burger side menu and potentially on a sandwich board beside the restaurant register line. Allow for this in a future floor plan. |
-| Store checkout | Sunpogo cans go in the refrigerated endcaps. SipZip is a separate reusable bottle range. The Jelly Milk queue belongs to the burger restaurant. |
+| Store checkout | Mix several brands on the same snack shelf. Try Quantum Cookies beside Licoria ribbon chews and Void Snacks puffs. Sunpogo cans go in the refrigerated endcaps. SipZip is a separate reusable bottle range. The Jelly Milk queue belongs to the burger restaurant. |
 
 ## From references to physical packs
 

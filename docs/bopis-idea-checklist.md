@@ -43,6 +43,7 @@ Check an item when its idea appears in a reviewed BOPIS asset. Add a link to tha
 - [ ] **Ride-ons and play areas** · Check a usable Zoomkin trial path, the FOAMLINE play area and Pogoform next to Cozy Construct.
 - [ ] **Electronics and music** · Compare ChargePoint and Reset near games. Check Patchbay’s neon cable, silver disc and Fix & Flow companion at the music display.
 - [ ] **Food** · Review the plant burger menu, Jelly Milk queue board, Melt House and blue coffee as neighbors. Compare a Red Mill color study. Check Sunpogo cans separately in the checkout coolers.
+- [ ] **[Checkout assortment](bopis-floor-plan-revisions.md#shared-shelves-at-checkout)** · From one spot in line, can a shopper tell the cookies from the chews and puffs, see each price and reach a pack without blocking the next cart? Check other one-offs for a good shelf neighbor before adding any kiosks.
 - [ ] **Service brands** · Compare Abe’s terrain tiles, Vibrance balancing tree, Lord of the Dings chimes and the Precision Finish model paints. Check that the play is clear with the original service copy removed.
 - [ ] **Miniatures** · Shape a tabletop alien tree and build a lighted landscape beneath it. Remove the Elk & Bear name and animal details.
 - [ ] **Facilities** · Check a small RH HVAC badge on one or two access panels and consider the Power Pro’s mark for a dock.

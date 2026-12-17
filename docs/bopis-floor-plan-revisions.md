@@ -39,11 +39,23 @@ Keep a bright alternate approach, a view back out and an unobstructed cart turn 
 - **Apparel.** Give the large Odd Orchid portraits a long sightline. Set Bohemian Blends on a fixture where its orange and magenta tags are visible up close. Leave room for charms, beauty and fragrance nearby.
 - **Small fixtures.** Place compact ChargePoint packs near Video Games, Patchbay with Noise Parade and Gunkworks in the goo section. Test a separate ready-made slime assortment alongside the kit.
 
+## Shared shelves at checkout
+
+[Steven’s direction for the floor and packaging teams](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818070059) applies throughout the store. Stock a one-off product alongside related items on an existing shelf. Reserve a kiosk for a range, demonstration or service that gives shoppers a reason to stop. A brand name, a piece of key art or a prompt called “kiosk” doesn’t allocate floor space.
+
+**At Star Post**, picture waiting in line and picking between Quantum Cookies, Licoria ribbon chews and Void Snacks puffs without moving the cart. Try them together on the dry snack shelf beside the Sunpogo cooler. One shelf edge carries the prices. Each wrapper carries its own name and character. Keep the register signs visible and the cart turn clear.
+
+![Star Post checkout study with Quantum Cookies, Licoria, Void Snacks and Solarchew above crisps, puffs and mints](../coordination/vendor/star-post-shared-shelf.webp)
+
+*Placement study.* Six snack brands fit across two 65 cm shelves in this mockup of the [existing rack](../art-source/shelf-atlas/display-lab/floor/chill-feature.js). The mix and prices are examples. The [current floor](../art-source/shelf-atlas/display-lab/studies/astra/production/store/chill.webp) still shows the earlier assortment.
+
+**Elsewhere**, a single charm can hang beside the accessory range. A working instrument that shoppers can play together can earn a table. Choose the space by what people do there.
+
 ## Vendor kiosks and adult shopping
 
 Keep the main path through toys. Give rotating vendors a common counter depth, rear stock space and a small projecting sign visible from the side. Allow each maker to choose its own materials. Use the scale of a warehouse store for stock, the furnished examples of a home showroom and the variety of a travel stop. Keep a direct path past every demonstration.
 
-- **Food side.** Add a [snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market) beside the counters without changing their order. Start with a yellow Sunspill dispenser by the popcorn, a wall of Chromabyte crisp bags with Rootkind dip and the Thrum nectar stall. Leave a gap for a future pantry or supplement vendor. Place the Moonmilk tasting cups away from the pickup queue.
+- **Food side.** Add a [snack market](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#market) beside the counters without changing their order. Stock Chromabyte crisps alongside Rootkind dip and other snacks. Try a yellow Sunspill dispenser by the popcorn and a shared tasting counter with the Thrum nectar demonstration. Leave a gap for a future pantry or supplement vendor. Place the Moonmilk tasting cups away from the pickup queue.
 - **Garden side.** Look through the Lunar Vine crescent toward the [nursery game](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#nursery). The Thrum pollinator fits the three looping blooms. A [furnished room](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#grove) facing the game holds textiles, an interactive wall spiral and warm reading lights. Stock flat boxes and rolled rugs directly beneath their samples. A short route back to toys keeps the room optional.
 - **Ride side.** Set the [Veyr Scout](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#veyr) in a recessed demonstration bay beside the bikes and boards. Aim both amber beams onto the plinth. At the [Bolt Crew yard](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html#salvage), set the digging tray, pickup head, clear press and forklift within reach of the same side of the table. Route the return carrier along the back.
 
