@@ -18,8 +18,13 @@ vendorFiles.add(rainfilm)
 vendorFiles.add(vendorPrint('goowells-kit'))
 vendorFiles.add(vendorPrint('gunkworks-kit'))
 vendorFiles.add(vendorPrint('monster-maker'))
-const toyFace=(toy,plate='face')=>vendorFiles.add(lab+
-  'studies/claude/vendor-production/derivatives/game/faces/toys__'+toy+'/'+plate+'-512.webp')
+vendorFiles.add(vendorPrint('gearbench'))
+const jobFace=(key,plate='face')=>vendorFiles.add(lab+
+  'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
+for(const key of ['studies__matts-latch-hideout','retail__sector-13-puzzle-vault',
+  'studies__fort-collins-turn-gate','toys__renewal-portal'])jobFace(key)
+jobFace('studies__matts-latch-hideout','face-2')
+const toyFace=(toy,plate)=>jobFace('toys__'+toy,plate)
 for(const toy of ['crush-protocol-heart-lock','ghoul-patrol-searchlight']){
   toyFace(toy)
   toyFace(toy,'mark')

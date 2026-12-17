@@ -6,6 +6,10 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
+**Find a product or try a free demo.** In **Explore store**, tap **Guide** or press **Shift + Q**. Search for a product or aisle and choose a result to face its spot on the shelf. Press **E** or tap the gold button there to interact. Try searching for **SipZip** to see the drinkware and play the rain song.
+
+The guide shows each product once, with the price, stock left and how many you’re carrying. **In basket** filters to your picks. Choose **Star Post** or **Snack Express** to visit a register and confirm payment at the till. **Q** still takes a full basket to Star Post. Reopen the guide and choose **Return** to resume your original walk. Closing the guide with **×** or **Escape** leaves you in the current aisle.
+
 **On a phone, choose Explore store.** Use the pad to walk and drag anywhere on the scene to aim. You can do both at once. Tap the gold button to inspect a toy, run a demo or pick an item. The arrows turn a figure and **Put back** closes the card. **Toys** advances to the next display, **Tour** visits the next stop, and **Cart** lowers your view. **Pause** lets you resume or leave. The two order modes need a keyboard.
 
 Tap **Checkout** then **Snacks** for the mixed shelf. **Undo** puts the latest pick back. With items in your basket, **Register** takes you to Star Post. Tap **Pay** to spend play money, then tap the page number to flip through a long receipt. **Keep shopping** resets the stock. With an empty basket, tap **Lift**, walk through the doors and choose **Station**, **Loop** or **Attic**. The freight car has the same floor buttons.
@@ -42,9 +46,11 @@ Tap **Checkout** then **Snacks** for the mixed shelf. **Undo** puts the latest p
 
 **Argent Drover through Lather Brill** · Catch [Argent Drover](floor/?visit=island-clawbox&toy=mercury_juggler) pouring silver at Clawbox and [Lather Brill](floor/?visit=bubble-tricks&toy=bubble_wisp) sending bubbles across the aisle. Find [Zippermaw](floor/?visit=vinyl&toy=zippermaw), [Vintner Sour](floor/?visit=island-gloop&toy=gullet_chemist), [Stave Rumble](floor/?visit=orchestraKits&toy=keg_bruiser), [Coverbreaker](floor/?visit=rampart&toy=rivet_brute) and [Brimwinder Lull](floor/?visit=bath&toy=tide_reeler). Use `&cast=vendor6` for the [seven source studies](floor/?visit=island-clawbox&toy=mercury_juggler&cast=vendor6).
 
+**Gallowsprig through Sowerby Drift** · Follow the strings to [Gallowsprig](floor/?visit=marionettes&toy=bell_jester) and look past [Antecedent](floor/?visit=marionettes&toy=shadow_twin) in the puppet theater. Turn [Matron Caliper](floor/?visit=curios&toy=gear_widow) and [Tracewalker](floor/?visit=signal&toy=tracewalker) to catch the light on their metal limbs. Find [Rook Emberfang](floor/?visit=forge&toy=cinder_imp), [Hexgrin](floor/?visit=decoder&toy=spiral_stitcher), [Hairsbreadth](floor/?visit=heroes&toy=scythe_dancer), [Lurklimb](floor/?visit=rally&toy=lantern_jackal) and [Sowerby Drift](floor/?visit=thimble&toy=spore_piper). Use `&cast=vendor7` for the [nine source studies](floor/?visit=thimble&toy=spore_piper&cast=vendor7).
+
 **Comparisons** · Add `&cast=vendor` for the [seven raw exports](floor/?visit=island-crayons&toy=chrome_splat&cast=vendor). Use `&cast=batch5` to see [the fifth group before the lab’s finishing pass](floor/?visit=runway&toy=tundra_belle&cast=batch5). The `&cast=gallery` comparison loads all eight original Gallery studies, including [Moplurk](floor/?visit=expedition&toy=ranger_gecko&cast=gallery) and [Crinkleton](floor/?visit=island-clawbox&toy=crinkleton&cast=gallery). The [first group](floor/?visit=market&toy=hush_behind&cast=batch2), [earlier cloak](floor/?visit=market&toy=hush_behind&cast=polish) and [earlier third group](floor/?visit=paper&toy=cone_tusker&cast=batch3) remain available. Use `&cast=original` for the packed figures. Explicit study comparisons require the corresponding GLBs.
 
-The [casting guide](casting/) also links to the comparisons. Run `node --test tools/{neon,cast-contacts,batch-casts,batch-five,gallery-finish,vendor-sculpts,vendor-sculpt-finish,vendor-sculpts-2,vendor-sculpt-3-finish,vendor-sculpt-4-finish,vendor-sculpt-5-finish,vendor-sculpt-6-finish,grins-display}.test.mjs` in Bash from this folder to check assemblies, shelf and carton fit, partial installations and pickups at walking and cart height.
+The [casting guide](casting/) also links to the comparisons. Run `node --test tools/{neon,cast-contacts,batch-casts,batch-five,gallery-finish,vendor-sculpts,vendor-sculpt-finish,vendor-sculpts-2,vendor-sculpt-3-finish,vendor-sculpt-4-finish,vendor-sculpt-5-finish,vendor-sculpt-6-finish,vendor-sculpt-7-finish,grins-display}.test.mjs` in Bash from this folder to check assemblies, shelf and carton fit, partial installations and pickups at walking and cart height.
 
 **At the wheel** · Find the three eyes and clasped hands of [Thumbsquish](floor/?visit=odd&toy=thumbsquish) on two cars on each face. The lift carries [two open Twill harps](floor/?shot=liftCrest) over the spool. Upstairs the Masquerade crest has five panes of folded glass. Visit the [café clock](floor/?shot=cometClock) and the [parcel balance](floor/?shot=tare) to see the moving weights. Reduced motion holds both mechanisms in place.
 
@@ -154,16 +160,21 @@ Open the [low-memory walkthrough](http://127.0.0.1:5199/) or [full-resolution pr
 
 Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=10&view=oblique) or [plush theater from the cart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=18&view=cart&boxes). Low-memory mode limits photo textures to 512 px and loads three at a time. The preview redraws when you move, resize, switch modes or receive a texture.
 
-## Check the touch controls
+## Check the touch controls and shop guide
 
 With the local server above running, use Node 24 and an installed Playwright and Chrome. Run these commands from the repository root. The browser check creates a **new private directory** for phone captures. Keep it outside the checkout.
 
 ```sh
-node --test game/test/input.test.js art-source/shelf-atlas/display-lab/tools/touch-visit.test.mjs
+node --test game/test/input.test.js art-source/shelf-atlas/display-lab/tools/{touch-visit,product-guide}.test.mjs
 node art-source/shelf-atlas/display-lab/tools/touch-visit-check.mjs /tmp/bopis-touch-proof 5199
+node art-source/shelf-atlas/display-lab/tools/product-guide-check.mjs /tmp/bopis-guide-proof 5199
 ```
 
 Set `CHROME_BIN` to a local Chromium executable to select a different browser build. The [touch check](tools/touch-visit-check.mjs) uses an emulated phone with real touch events. It inspects Orbitot, takes five different treats, tests the free SipZip demo, pays at Star Post, checks receipt pages in both orientations and rides the Lantern Lift. It also checks that controls remain visible, clear of one another and at least 44 CSS pixels wide and tall.
+
+The [guide check](tools/product-guide-check.mjs) exercises touch and keyboard navigation, including a sold-out product, a free demo, returning to the original display and paying for a basket. Append `phone` or `desktop` to run just one device. Append `express` to focus on buying a cold drink and paying at Snack Express by touch.
+
+The guide reads the same stock and demo slots as the inspector. When adding a new shelf, pass its tour stop as the fourth argument to `shop.register(bank, items, update, stop)`. Existing banks that the camera already faces can use the matching stop from `featureStops`. A slot with a `till` name appears as a register choice while the visitor is carrying items.
 
 ## Verify or change a bay
 

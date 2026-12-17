@@ -1,3 +1,5 @@
+import frostbox from './frostbox-feature.js'
+import curiopacks from './curio-feature.js'
 import cooler from './cooler-feature.js'
 import pocketduo from './pocket-feature.js'
 import monstermaker from './monster-feature.js'
@@ -21,7 +23,7 @@ import terrain from './terrain-feature.js'
 
 // Art, geometry and camera share a key. This file is also used in Node
 // to serve the list of prints and to reconstruct the walkable plan.
-export const features={chill,cooler,sipzip,rainfilm,canal,boatyard,pondpals,cradle,deepglow,milktooth,grins,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,orbitloom,terrain}
+export const features={chill,cooler,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,cradle,deepglow,milktooth,grins,curiopacks,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,orbitloom,terrain}
 export const featureStops=Object.fromEntries(Object.entries(features)
   .filter(([,item])=>item.stop).map(([key,item])=>[key,item.stop]))
 export const featurePrints=Object.values(features).flatMap(item=>item.prints??[])

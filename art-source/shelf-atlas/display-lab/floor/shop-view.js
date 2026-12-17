@@ -1,9 +1,10 @@
 import {basket,shopTarget,atRegister,ticketPage,shelfPitch} from './shop.js'
+import {guideIndex} from './product-guide.js'
 
 // Only the Explore inspector can take an item. Order and pickup scanners
 // never join this session. Stopping to read the map preserves the basket.
 export function shopView({player,cameras,bus,controls}){
-  const cart=basket(),banks=[],catalog=new Map()
+  const cart=basket(),banks=[],catalog=new Map(),stops=new Map()
   const ui=document.createElement('aside')
   ui.id='post-basket'
   ui.hidden=true
@@ -12,8 +13,9 @@ export function shopView({player,cameras,bus,controls}){
   document.body.append(ui)
   let browsing=false,receipt,version=0,sequence=0,page=0,pages=1
   const active=()=>browsing&&controls.active&&cameras.active===cameras.eyes
-  function register(bank,items,update){
+  function register(bank,items,update,stop){
     banks.push(bank)
+    if(stop)stops.set(bank,stop)
     for(const p of items){
       catalog.set(p.id,p)
       cart.stock(p.id,p,count=>update(p.id,count))
@@ -33,7 +35,7 @@ export function shopView({player,cameras,bus,controls}){
     if(!receipt&&!cart.size)return
     const touch=controls.pointerLook?.mode==='touch'
     const bill=receipt||cart.ticket()
-    const title=receipt?'Star Post   /   '+receipt.lane:'My basket   ·   '+bill.count
+    const title=receipt?(receipt.till??'Star Post   /   '+receipt.lane):'My basket   ·   '+bill.count
     label('header',title)
     const lines=label('dl','')
     const sheet=ticketPage(bill.lines,focus,window.innerWidth,window.innerHeight)
@@ -50,7 +52,7 @@ export function shopView({player,cameras,bus,controls}){
       label('b','✦  PAID  ✦')
       label('small','Wonder Wheel / Ticket '+String(sequence).padStart(3,'0'))
       if(!touch)label('small','E  Keep shopping')
-    }else if(!touch)label('small','⌫  Put one back     Q  Register')
+    }else if(!touch)label('small','⌫  Undo   Q  Register   ⇧Q  Guide')
     if(touch&&(!receipt||pages>1)){
       const actions=label('div','')
       if(!receipt){
@@ -92,6 +94,10 @@ export function shopView({player,cameras,bus,controls}){
     if(lane)return {label:'Pay $'+cart.ticket().total+' at register '+lane,type:'pay',lane}
     const slot=shopTarget(banks,player,cameras.eyes.position.y)
     if(!slot)return
+    if(slot.till){
+      if(cart.size)return {type:'pay',lane:slot.till,till:slot.till,label:'Pay $'+cart.ticket().total+' at '+slot.till}
+      return
+    }
     if(slot.demo)return {type:'demo',label:slot.label,demo:slot.demo}
     const {id}=slot,product=catalog.get(id)
     const label=cart.available(id)?'Take '+product.name+'  ·  $'+product.price:product.name+'  ·  Sold out'
@@ -108,7 +114,7 @@ export function shopView({player,cameras,bus,controls}){
     if(hit.type==='pay'){
       const bill=cart.pay()
       if(!bill)return
-      receipt={...bill,lane:hit.lane}
+      receipt={...bill,lane:hit.lane,till:hit.till}
       sequence++
       bus.emit('sound','complete')
     }else if(cart.take(hit.id))bus.emit('sound','correct')
@@ -135,6 +141,7 @@ export function shopView({player,cameras,bus,controls}){
   bus.on('control:active',()=>draw())
   return {
     register,scan,target,
+    guide:()=>guideIndex({banks,stops,catalog,cart}),
     eyeChange(from,to){player.pitch=shelfPitch(banks,player,from,to)},
     get version(){return version},
     get count(){return cart.size},

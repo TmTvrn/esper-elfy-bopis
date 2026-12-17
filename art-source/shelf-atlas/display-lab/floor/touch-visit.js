@@ -69,6 +69,8 @@ export function touchVisit({bus,controls,loop,cameras,navigate,checkout,cartHeig
   ui.hidden=true
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
   ui.innerHTML='<button type="button" class="pause" aria-label="Pause">'+icon('M8 5v14M16 5v14')+'</button>'+
+    '<button type="button" class="guide-call" data-route="Guide" aria-controls="product-guide" aria-haspopup="dialog">'+
+      icon('M3 4l6 2 6-2 6 2v14l-6-2-6 2-6-2ZM9 6v14M15 4v14')+'Guide</button>'+
     '<button type="button" class="lift-call" data-route="KeyO" aria-label="Visit Lantern Lift">'+
       icon('M7 21V3m-4 4 4-4 4 4M17 3v18m-4-4 4 4 4-4')+'Lift</button>'+
     '<div class="stick" role="group" aria-label="Drag to walk">'+
@@ -104,7 +106,7 @@ export function touchVisit({bus,controls,loop,cameras,navigate,checkout,cartHeig
     group.append(button)
     return button
   }
-  const [nav,floors]=ui.querySelectorAll('nav'),call=ui.querySelector('.lift-call')
+  const [nav,floors]=ui.querySelectorAll('nav'),call=ui.querySelector('.lift-call'),guide=ui.querySelector('.guide-call')
   for(const [i,name] of ['Station','Loop','Attic'].entries())control('Digit'+(i+1),name,null,floors)
   ui.addEventListener('click',e=>{
     const button=e.target.closest('[data-route]')
@@ -123,7 +125,7 @@ export function touchVisit({bus,controls,loop,cameras,navigate,checkout,cartHeig
     const level=lift()
     if(deck!==level){
       deck=level
-      nav.hidden=call.hidden=deck!==-1
+      nav.hidden=call.hidden=guide.hidden=deck!==-1
       floors.hidden=!nav.hidden
       for(const [i,button] of Array.from(floors.children).entries()){
         button.disabled=deck===i||deck==='riding'

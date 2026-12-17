@@ -28,6 +28,8 @@ body.touch-visit {
 #touch-visit svg { width:22px; height:22px; stroke:var(--mint); fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
 #touch-visit .pause { position:absolute; top:var(--top); left:var(--edge); border-radius:50% }
 #touch-visit .pause svg { stroke-width:4 }
+#touch-visit .guide-call { position:absolute; left:var(--edge); top:calc(var(--top) + 52px); font-size:12px; border-radius:14px; gap:0 }
+#touch-visit .guide-call svg { width:17px; height:17px }
 #touch-visit .lift-call { position:absolute; right:var(--edge); top:var(--top); font-size:12px; border-radius:14px; gap:0 }
 #touch-visit .lift-call svg { width:17px; height:17px }
 #touch-visit nav {

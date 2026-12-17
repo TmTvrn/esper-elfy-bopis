@@ -5,7 +5,8 @@ const jobs={wave:'flowstate-tideglass',bloom:'bloom-tonic-kiosk',cap:'mycobucha-
   dew:'sporesip-nectar',milk:'prismmilk-nectar'}
 function drink(key,name,kind,row,u,w,h,color,step=0){
   const base=shelves[row]+step
-  return {id:'car-'+key,price:2,capacity:2,name,kind,u,w,h,color,base,row,job:'retail/'+jobs[kind]}
+  const keywords={wave:'sparkling water',milk:'milk',cap:'soda',bloom:'tonic',dew:'nectar'}
+  return {keywords:'cooler '+(key==='can'?'can ':'bottle ')+keywords[kind],id:'car-'+key,price:2,capacity:2,name,kind,u,w,h,color,base,row,job:'retail/'+jobs[kind]}
 }
 
 export const bottles=[

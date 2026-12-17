@@ -15,7 +15,8 @@ export const assortment=[
   ['coil','Sunpogo · Coil','Coil',2,.096,.189,0xffb039],
   ['stars','Sunpogo · Stars','Stars',2,.096,.189,0x4bc5ff],
 ].map(([id,name,label,price,width,height,tint],tile)=>({
-  id,name,label,price,width,height,tint,tile,capacity:tile<8?3:4
+  id,name,label,price,width,height,tint,tile,capacity:tile<8?3:4,
+  keywords:tile<8?'checkout snacks '+(tile===1?'ribbon chews':tile===4?'chips':''):'checkout cold drinks cans soda'
 }))
 
 export const rows=[.8,1.053]

@@ -1,3 +1,5 @@
+import frostbox from './frostbox-live.js'
+import curiopacks from './curio-live.js'
 import cooler from './cooler-live.js'
 import pocketduo from './pocket-live.js'
 import monstermaker from './monster-live.js'
@@ -19,4 +21,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,cooler,sipzip,rainfilm,canal,boatyard,pondpals,cradle,deepglow,milktooth,grins,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,orbitloom,terrain]
+export const performances=[chill,cooler,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,cradle,deepglow,milktooth,grins,curiopacks,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,orbitloom,terrain]

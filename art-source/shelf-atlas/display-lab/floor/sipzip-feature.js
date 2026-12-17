@@ -11,7 +11,7 @@ export const drinkware=[
   ['sip-pink','Fuchsia Sip',0,.39,'#fc1875','#ffbde8'],
   ['sip-lime','Lime Loop',.38,.35,'#92d300',lime]
 ].map(([id,name,offset,height,tint,edge])=>({
-  id,name,u:rail+offset,height,tint,edge,capacity:3,price:12
+  id,name,keywords:'water bottles reusable straw',u:rail+offset,height,tint,edge,capacity:3,price:12
 }))
 export const bottleBank={...rainSite,reach:2.58,front:1.49,
   slots:drinkware.map(({id,u,height})=>({id,u,w:.31,h:deck+height/2,height:height+.078}))}

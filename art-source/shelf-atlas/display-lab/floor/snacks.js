@@ -1,3 +1,4 @@
+import { tray,terminal as till,turn } from './frostbox-feature.js'
 import { coldShelves,fridge } from './cooler-feature.js'
 import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
@@ -94,8 +95,7 @@ export function snacks({box,ball,put,label,solid,prop}) {
     sign(text,rack,y,z+.014,1.144,.129,ink)
   }
 
-  // A little frost chest. Wrapped ice pops in the rear bin, lidded cups
-  // in the front. The point-of-sale stand has its own clear counter.
+  // The till has a separate counter beside the three tasting positions.
   const chest=1.315
   block(.69,1.228,.593,.09,1.505,.625,gold)
   block(chest,1.342,.364,1.237,1.28,.154,blue)
@@ -107,20 +107,14 @@ export function snacks({box,ball,put,label,solid,prop}) {
   block(chest,.722,.611,1.221,.489,.701,mint)
   block(chest,.722,.968,1.133,.376,.027,teal)
   block(chest,.985,.635,1.237,.083,.731,frost)
-  const tray=1.097
   block(tray,1.027,.66,.664,.015,.568,ink)
-  for(let j=-1.5;j<=1.5;j++) {
-    const x=tray+j*.153, c=[rose,grape,mint,gold][j+1.5]
-    block(x,1.151,.532,.13,.233,.097,c)
-    block(x,1.262,.532,.14,.037,.089,cream)
-    block(x,1.167,.584,.132,.035,.014,gold,0,0,-.27)
-    part('rod',x,1.088,.806,.13,.111,.13,cream)
-    part('rod',x,1.151,.806,.144,.034,.144,c)
+  for(const [offset,brand,color] of [[-.219,'PRISMELT',frost],[0,'SWIRL',gold],[.219,'GHOST',rose]]){
+    block(tray+offset,.974,1.006,.214,.071,.013,ink)
+    sign(brand,tray+offset,.974,1.014,.203,.062,ink,color)
   }
   // The recessed display sits 191 mm forward of the terminal's pivot.
-  const turn=-.13, till=1.677
   stock('pos',till,1.0265,.681,.39,.357,.398,turn)
-  label('$2.00',center+till+.191*Math.sin(turn),1.296,.681+.191*Math.cos(turn),
+  label('PAY',center+till+.191*Math.sin(turn),1.296,.681+.191*Math.cos(turn),
     turn,.232,.138,'#95ffe5',ink)
   sign('ICE POPS  $2',chest,.73,.988,.852,.174,ink)
   for(const k of [-1,1]) part('gem',chest+k*.483,.73,.989,.108,.153,.034,frost)

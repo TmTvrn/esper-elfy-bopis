@@ -1,5 +1,6 @@
 import {touchIntro,touchVisit} from './touch-visit.js'
 import {shopView} from './shop-view.js'
+import {guideAim,productGuide} from './product-guide.js'
 import {cashier,atRegister} from './shop.js'
 import {shelfStudy} from './post-stock.js'
 import {rally} from './rally-route.js'
@@ -420,6 +421,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     byId('hud').hidden=!query.has('debug')||!exploring
     if(exploring) {
       display=tour=-1
+      beforeGuide=null
       walking=route.includes(visitIndex)
       rallyAt=firstStop
       if(rallyAt>=0)describeStop(rallyAt)
@@ -484,6 +486,29 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     const byShelf=Math.hypot(player.x-places.chill.x,player.z-places.chill.z)<.18
     return atCounter&&!byShelf?places.chill:places.checkout
   }
+  let beforeGuide
+  function visitProduct(target){
+    const eye=cameras.eyes.position.y
+    if(target==='back'){
+      const saved=beforeGuide
+      beforeGuide=null
+      moveTo(saved.x,saved.y,saved.z,saved.yaw,saved.pitch)
+      shop.eyeChange(saved.eye,eye)
+      ;({spot,tour,display,walking,rallyAt,current}=saved)
+      return
+    }
+    // Keep one return address while hopping among aisles, including the
+    // original display walk or stamp rally. The basket follows the visitor.
+    const {x,y,z,yaw,pitch}=player
+    beforeGuide??={x,y,z,yaw,pitch,eye,spot,tour,display,walking,rallyAt,current}
+    display=rallyAt=-1
+    walking=false
+    if(target==='checkout')return jump(cashier)
+    jump(target.stop)
+    Object.assign(player,guideAim(target,eye))
+  }
+  const openGuide=productGuide({pointer:controls.pointerLook,shop,visit:visitProduct})
+  browse.querySelector('[aria-controls="product-guide"]').onclick=()=>navigate('Guide')
   touchVisit({bus,controls,cameras,loop,navigate,cartHeight:()=>cameras.eyes.position.y===cartEye,
     lift(){
       if(!inCar(player)&&!inFreightCar(player))return -1
@@ -495,13 +520,22 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     }
   })
   window.addEventListener('keydown',e=>{
-    if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey)navigate(e.code,e.shiftKey)
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+    // The guide focuses search on desktop. Do not type the opening Q
+    // into that newly focused field.
+    if(exploring&&controls.active&&e.shiftKey&&e.code==='KeyQ')e.preventDefault()
+    navigate(e.code,e.shiftKey)
   })
   function navigate(code,backward=false){
     if(!controls.active)return
     if(exploring) {
       const ride=currentRide()
       if(ride.target!==undefined)return
+      if(code==='Guide'||code==='KeyQ'&&backward){
+        if(cameras.active!==cameras.eyes)return
+        shop.dismiss()
+        return openGuide(!!beforeGuide)
+      }
       if(rallyAt>=0){
         if(code==='KeyG'){
           ref.hidden=true

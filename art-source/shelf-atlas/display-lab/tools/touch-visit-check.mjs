@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
+import {sitePlaces,stops} from '../floor/site.js'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const [out,port='5199']=process.argv.slice(2)
 if(!out||!/^\d+$/.test(port))throw Error('Specify a new private output directory and optionally the local server port')
@@ -132,8 +133,11 @@ try{
   await nextPage.tap()
   await capture('basket')
 
-  // The next stop sells drinkware, but the rain song is free.
-  await route('N')
+  // Follow the live tour through the other coolers to SipZip. The
+  // drinkware is for sale but playing the rain song is free.
+  const distance=(stops.indexOf(sitePlaces.sipzip)-stops.indexOf(sitePlaces.chill)+stops.length)%stops.length
+  assert.ok(distance>0)
+  for(let i=0;i<distance;i++)await route('N')
   await pan(-90,0)
   await capture('sipzip')
   await page.evaluate(()=>{
