@@ -1,3 +1,4 @@
+import { skyRay } from './sky-ray.js'
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
 import { addFreightCar } from './freight-car.js'
@@ -153,6 +154,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
+  const glide=skyRay(scene)
+  if(!reduced)moving.push(glide)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast')==='original')
@@ -443,7 +446,12 @@ const views = {
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
   receivingGate:{from:[-34.8,1.62,39.15],to:[-31.9,1.87,42.6]},
+  porthole:{from:[-33.72,STEP+1.62,40.86],to:[-39,STEP+2.27,41.41]},
+  bells:{from:[-38.52,STEP+1.62,41.47],to:[-42.28,STEP+2.26,41.45]},
+  glider:{from:[-35.17,STEP+1.62,44.52],to:[-37,STEP+3.35,41.36]},
   cargoLoop:{from:[-26.9,STEP+1.62,40.6],to:[-35.2,STEP+2.52,40.63]},
+  moonPalace:{from:[-34.37,top+1.62,41.26],to:[-41.82,top+3.13,41.55]},
+  court:{from:[-35.71,top+1.62,44.55],to:[-38.53,top+2.91,37.89]},
   cargoAttic:{from:[-31.9,top+1.62,41.39],to:[-38.9,top+1.82,38.83]},
   cargoRide:{from:[-31.9,1.62,43.17],to:[-31.9,1.41,45.6]},
   compass:{from:[0,STEP+1.62,24.2],to:[0,6.52,20]},

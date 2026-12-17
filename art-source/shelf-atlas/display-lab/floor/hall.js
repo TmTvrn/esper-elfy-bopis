@@ -1,3 +1,5 @@
+import { moonPalace } from './moon-palace.js'
+import { abyssWindow } from './abyss-window.js'
 import { freightTower } from './freight.js'
 import { liftTower, liftLandings } from './lift.js'
 import { helix } from './marbles.js'
@@ -209,6 +211,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   buildSite({put,box,ball,label,face:()=>{}})
   liftTower({put,box,label})
   freightTower({put,box,label})
+  abyssWindow({put,box,ball})
+  moonPalace({put,box,ball})
   liftLandings({put,box,label})
   decorate({put,box,ball,label})
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
