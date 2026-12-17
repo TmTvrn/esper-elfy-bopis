@@ -1,29 +1,28 @@
 import { nameplate as name } from './nameplate.js'
 
 // Atlas 044's gothic doll windows, the little rooms of 093 and the
-// gold proscenium of 009. The two open doors frame Mab's own toy stage.
+// gold proscenium of 009. The two open doors frame the Countess and her crown.
 const ink='#150f27',berry='#351139',plum='#65195f',velvet='#902862',rose='#f36391'
 const violet='#7540bc',lilac='#ca9cff',enamel='#fff3dc',gold='#efb555',brass='#995328'
 const fir='#123140',teal='#137575',lime='#cafa47',mint='#75ffc5'
 const {PI,sin,cos}=Math
 const dolls=[
-  ['yolk','dribble','cinder_maud','sniffle','lank','murmur','calla_stare'],
-  ['granny_tatter','dame_pitch','mab_milktooth','countess_carbuncle','matron_clutch','madam_lining']
+  ['dribble','cinder_maud','sniffle','lank','murmur','calla_stare'],
+  ['granny_tatter','dame_pitch','flesh_cabinet','countess_carbuncle','matron_clutch','madam_lining']
 ]
 const grins=[
   ['frill_gulper','maw_maiden','ribcage_brute'],
-  ['seam_stalker','flesh_cabinet','apron_ghoul']
+  ['seam_stalker','mab_milktooth','apron_ghoul']
 ]
 
 function build({box,put,ball,logo,figure,label,art}){
   const round=(x,y,z,w,h,d,c)=>put('rod',x,y,z,w,h,d,c)
   const inset=(x,y,z,w,h,c)=>put('rod',x,y,z,w,.043,h,c,PI/2)
   const jewel=(x,y,z,w,h,c)=>put('gem',x,y,z,w,h,.078,c)
-  const mab=-1.168
+  const stage=-1.168
 
-  // A stepped pair of shelves. Broad monsters take three windows per
-  // shelf. The slimmer dolls get a run of seven, then six larger boxes.
-  const facing={seam_stalker:-.792,apron_ghoul:-.873,flesh_cabinet:-.318,
+  // Each shelf holds six dolls and three wider monster boxes.
+  const facing={seam_stalker:-.792,apron_ghoul:-.873,flesh_cabinet:.33,mab_milktooth:.083,
     frill_gulper:-.756,ribcage_brute:-.649,maw_maiden:-.296,calla_stare:-.68,
     murmur:-.39,lank:-.462,cinder_maud:-.152,dame_pitch:.463,granny_tatter:.171}
   box(-.184,.907,.118,5.756,1.814,.174,ink)
@@ -70,28 +69,28 @@ function build({box,put,ball,logo,figure,label,art}){
     stock(grins[row],.533,2.566,row,true)
   }
 
-  // A velvet alcove with a scalloped crown. Thirteen porcelain lamps
-  // pick out the edge of the arch like Mab's little milk teeth.
-  box(mab,3.091,.123,3.682,2.569,.185,berry)
-  box(mab,2.72,.252,2.36,1.86,.091,plum)
+  // Thirteen ruby drops echo the Countess’s crown.
+  box(stage,3.091,.123,3.682,2.569,.185,berry)
+  box(stage,2.72,.252,2.36,1.86,.091,plum)
   for(let i=-5;i<=5;i++){
     const a=i*.239
-    box(mab+.714*sin(a),2.596+.714*cos(a),.318,.157,1.084,.033,i%2?velvet:violet,0,0,-a)
+    box(stage+.714*sin(a),2.596+.714*cos(a),.318,.157,1.084,.033,i%2?velvet:violet,0,0,-a)
   }
-  inset(mab,3.105,.365,1.722,1.692,lilac)
-  inset(mab,3.082,.394,1.61,1.608,berry)
+  inset(stage,3.105,.365,1.722,1.692,lilac)
+  inset(stage,3.082,.394,1.61,1.608,velvet)
   for(let j=-6;j<=6;j++){
-    const a=j*.245,x=mab+1.082*sin(a),y=2.779+1.034*cos(a)
+    const a=j*.245,x=stage+1.082*sin(a),y=2.779+1.034*cos(a)
     box(x,y,.413,.296,.223,.173,brass,0,0,-a)
     box(x,y,.509,.27,.127,.06,gold,0,0,-a)
     put('bead',x,y,.586,.183,.222,.181,lilac,0,0,-a)
-    ball(x,y,.657,.112,enamel)
+    jewel(x,y,.697,.153,.202,'#e4245f')
+    ball(x-.019,y+.031,.722,.04,enamel)
   }
   // Both shutters turn on brass pins. Pane bars, knobs and even the
   // lamplight behind the windows follow the same hinge as the wood.
   function shutter(s){
     const a=-s*(s<0 ? .896 : 1.038),c=cos(a),t=sin(a)
-    const hinge=mab+s*1.063
+    const hinge=stage+s*1.063
     function pane(u,y,v,w,h,d,tint){
       box(hinge+s*u*c+v*t,y,.463-s*u*t+v*c,w,h,d,tint,0,a)
     }
@@ -130,53 +129,44 @@ function build({box,put,ball,logo,figure,label,art}){
   }
   shutter(-1)
   shutter(1)
-  round(mab,1.877,.921,1.822,.1,1.095,brass)
-  round(mab,1.944,.921,1.759,.041,1.062,gold)
-  round(mab,1.978,.921,1.668,.033,.952,velvet)
-  figure('mab_milktooth',mab,1.995,.986,1.889,.072)
-  box(mab,1.887,1.461,1.597,.17,.051,gold)
-  label('MAB  MILKTOOTH',mab,1.888,1.494,0,1.535,.135,berry,enamel)
-  for(const s of [-1,1])jewel(mab+s*.803,1.884,1.476,.162,.193,lilac)
+  round(stage,1.877,.921,1.822,.1,1.095,brass)
+  round(stage,1.944,.921,1.759,.041,1.062,gold)
+  round(stage,1.978,.921,1.668,.033,.952,velvet)
+  figure('countess_carbuncle',stage,1.995,.94,1.583,-.095)
+  box(stage,1.887,1.461,1.597,.17,.051,gold)
+  label(name('countess_carbuncle'),stage,1.888,1.494,0,1.535,.135,berry,enamel)
+  for(const s of [-1,1])jewel(stage+s*.803,1.884,1.476,.162,.193,lilac)
 
-  // The gold zipper pull and lavender horns repeat the tiny mascot on
-  // the sign. The eyes are in the shadows above the two open windows.
-  const middle=1.749
+  // Split Grins. A giant open zipper frames the same trio as the
+  // upper row of cartons. The pull hangs from Mab’s plinth.
+  const middle=1.57
   box(middle,2.986,.103,2.431,2.379,.155,ink)
-  for(const s of [-1,1]){
-    const x=middle+s*.616
-    box(x,2.975,.229,1.179,2.264,.084,fir,0,0,.046)
-    box(x,2.597,.284,1.017,1.476,.057,teal,0,0,.046)
-    box(x+s*.52,2.91,.373,.079,2.159,.193,brass,0,0,.046)
-    box(x+s*.52,2.91,.475,.028,2.154,.036,gold,0,0,.046)
-    for(const side of [-1,1]){
-      put('bulb',x+.127*side,3.477,.343,.18,.077,.048,lime,0,0,side*.403)
-      ball(x+.109*side,3.495,.376,.039,enamel)
+  inset(middle,2.85,.219,2.32,2.194,teal)
+  inset(middle,2.85,.251,2.09,2.016,fir)
+  for(const side of [-1,1]){
+    for(let i=0;i<10;i++){
+      const t=.205+i*.213
+      const x=middle+side*1.048*sin(t),y=2.626+.988*cos(t)
+      box(x,y,.332,.183,.228,.097,teal,0,0,-side*t)
+      box(x,y,.407,.156,.112,.077,enamel,0,0,-side*t)
     }
   }
-  const imp=1.704
-  put('bead',imp,3.109,.536,.543,.773,.405,ink)
-  for(const s of [-1,1]){
-    put('spire',imp+.181*s,3.425,.559,.151,.26,.162,lilac,0,0,-s*.438)
-    for(let i=0;i<7;i++){
-      const t=i-3
-      box(imp+.046*s,3.146+t*.079+.019*s,.747-.006*t*t,.099,.047,.041,enamel)
-    }
-  }
-  box(imp,2.849,.709,.158,.116,.123,rose)
-  inset(imp,2.752,.79,.152,.204,gold)
-  inset(imp,2.741,.817,.07,.105,ink)
-  for(const [id,x,y,z,size,turn] of [
-    ['seam_stalker',1.001,1.987,.923,1.095,facing.seam_stalker],
-    ['apron_ghoul',2.328,1.919,.921,1.174,facing.apron_ghoul]
+  // Lift Mab above the other two so her outstretched hand reads clearly.
+  for(const [id,x,y,z,size,width] of [
+    ['seam_stalker',.795,1.924,1.05,.805,.68],
+    ['mab_milktooth',middle,2.262,.784,1.13,.82],
+    ['apron_ghoul',2.333,1.924,1.05,.807,.68]
   ]){
-    round(x,(1.827+y)/2,.902,1.079,y-1.827,1.107,fir)
-    round(x,y-.019,.91,1.08,.037,1.128,lime)
-    figure(id,x,y,z,size,turn)
-    label(name(id),x-.118,1.775,1.514,0,.934,.109,ink,mint)
+    round(x,(1.827+y)/2,z,width,y-1.827,.789,fir)
+    round(x,y-.019,z,width,.037,.798,lime)
+    figure(id,x,y,z,size,facing[id])
+    label(name(id),x,1.768,1.514,0,width-.05,.113,ink,mint)
   }
+  inset(middle,2.006,1.196,.315,.263,gold)
+  inset(middle,2.006,1.228,.166,.125,ink)
+  box(middle,2.163,1.193,.107,.152,.08,rose)
 
-  // Offset pediments keep the key below the main crest clear of the
-  // arch. Gold pins at either end hold the crooked marquees in place.
+  // Gold pins at either end hold the crooked marquees in place.
   function crest(id,x,y,w,h,angle,bg,light){
     box(x,y,.556,w,h,.271,brass,0,0,angle)
     box(x,y,.707,w-.047,h-.052,.063,gold,0,0,angle)
@@ -187,8 +177,8 @@ function build({box,put,ball,logo,figure,label,art}){
     }
     logo(id,x,y,.884,w-.158,h+.194)
   }
-  crest('cabinet',mab-.058,4.214,3.565,.877,.042,berry,lilac)
-  crest('grins',middle+.051,4.01,2.337,.702,-.079,ink,lime)
+  crest('cabinet',stage-.058,4.214,3.565,.877,.042,berry,lilac)
+  crest('grins',middle+.148,4.01,2.337,.702,-.079,ink,lime)
 }
 
 export const cabinetWall={name:'Cabinet 13 • Split Grins',key:'cabinet',ref:44,dept:20,level:1,x:-25.6,z:45.98,width:6.18,depth:1.52,build}

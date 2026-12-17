@@ -16,7 +16,7 @@ Use `?visit=<stop>&toy=<model ID>` for a walkable start. A missing or obstructed
 
 ## A short collector walk
 
-* Find [Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) on The Loop. The seam down Hushlurk’s face links entry 17 to Mab Milktooth, entry 698. Look for Murmur in the little boxes. The central doorway showcases Mab at a second scale.
+* Find [Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) on The Loop. The seam down Hushlurk’s face links entry 17 to Mab Milktooth, entry 698. Look for Murmur in the little boxes. Compare the trio under Split Grins with their boxes below. The Cabinet 13 doorway now frames Countess Carbuncle.
 * Compare [Witching Hour](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=witching) and the [arcade](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=glitch). The first uses a cake stand and candle figures. The second puts Redline inside a cabinet with its own joystick.
 * Compare [Rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=rampart) and [Wreck Divers](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=divers). The castle’s wall pose already includes the stone face. Wreck Divers shows Anchor Annie standing and curled into her Cannonball pose.
 * Look for the [arcade winners](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=kiosk&toy=scoreblaze) above their game cartridges and [the two pawns](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=games&toy=globbo_prime) on the Game Night finish line. Each repeats a figure from a different department.

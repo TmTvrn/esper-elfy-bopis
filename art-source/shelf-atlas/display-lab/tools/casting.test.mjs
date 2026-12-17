@@ -1,3 +1,4 @@
+import { cabinetWall } from '../floor/cabinet-wall.js'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { casting, totals } from './casting.mjs'
@@ -39,4 +40,26 @@ test('the name shared by an island and wall leads to the right fixture',()=>{
     ['festival_herald','prize-acts'],['sporelight_drifter','story-end']]){
     assert.ok(rows.find(r=>r.id===id).sites.some(s=>s.key===shot),id)
   }
+})
+
+test('the Split Grins stage matches the cartons below and Yolk stays at First hatch',()=>{
+  const figures=[],logos=[]
+  const ignore=()=>{}
+  cabinetWall.build({
+    box:ignore,put:ignore,ball:ignore,label:ignore,art:ignore,
+    figure:(id,x,y)=>figures.push({id,x,y}),
+    logo:(brand,x,y,z,width)=>logos.push({brand,x,y,width})
+  })
+  const grins=logos.filter(l=>l.brand==='grins')
+  const crest=grins.reduce((a,b)=>a.y>b.y?a:b)
+  const trio=['seam_stalker','mab_milktooth','apron_ghoul']
+  const upperBox=grins.filter(l=>l!==crest).sort((a,b)=>b.y-a.y).slice(0,3).sort((a,b)=>a.x-b.x)
+  const stage=figures.filter(f=>f.y>upperBox[0].y && Math.abs(f.x-crest.x)<crest.width/2)
+  assert.deepEqual(stage.sort((a,b)=>a.x-b.x).map(f=>f.id),trio)
+  for(const [i,id] of trio.entries()){
+    const copies=figures.filter(f=>f.id===id)
+    assert.equal(copies.length,2,id)
+    assert.ok(copies.some(f=>f.x===upperBox[i].x && f.y<upperBox[i].y),id)
+  }
+  assert.deepEqual(rows.find(r=>r.id==='yolk').sites.map(s=>s.key),['front23'])
 })
