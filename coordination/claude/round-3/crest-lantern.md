@@ -62,3 +62,16 @@ The new crest is inside the original box on every axis: 19 mm narrower on each s
 - With no wing plates, eyespots, veins or antennae left, it no longer reads as a moth, butterfly or any other Earth animal. [J]
 
 **Out of scope, flagged.** The 02 landing still carries the "moth atlas" wall art (`floor/lift.js` `liftLandings`, `?shot=moth`). Its paired wing ovals with eyes read as a moth in the same way. It is a separate fixture, so I left it alone.
+
+## Follow-up at 31d1d92 (shift15): tilt variant and the 02 wall
+
+**Tilted variant.** [crest-lantern-tilt.patch](crest-lantern-tilt.patch) is a complete alternative to crest-lantern.patch; it includes everything in that patch. Both apply cleanly to 31d1d92.
+
+- **What changes:** each hoop leans 12° outward (`TILT=.21` rad), pivoting on the spool end of its rails. The hoops are scaled to 0.9 and raised 0.065 m, so the crest stays inside the moth's original box. Setting `TILT=0` restores the upright version.
+- **Bounding box:** x ±0.736, y 2.615–3.347, z ±0.105. The original box was x ±0.808, y 2.612–3.467, z ±0.113.
+- **Tests:** 479/480, with the usual atlas failure. `recheck --only route,timed` against 31d1d92 reports no changes.
+- **Captures:** `/tmp/claude-0/s/188646723268/scratchpad/r11/`. `cmp-liftCrestLoop.png` and `cmp-liftCrestAttic.png` show 3× crops, upright on the left and tilted on the right. The full frames are `U-*` and `T-*`, plus `T-liftCrest.png` for 01.
+- **Decision: keep the tilted version.** Upright, the two hoops are equal circles side by side at the same height, which is exactly the spectacles read from 02/03. Tilted, the tops splay apart and the open ends tuck in, so the pair forms a lyre-like V.
+- **Costs:** the hoops are 10% smaller. From 02/03 the difference is only a few pixels, so the effect is modest. Apply crest-lantern-tilt.patch *instead of* crest-lantern.patch.
+
+**02 landing wall (`?shot=moth`): no patch needed.** The moth atlas no longer exists. In b3d6069, Codex replaced it with `lanternColony()` (`floor/lift.js:109–160`). It is a modelled local-life form: a rolled hood rim after Sporelight Drifter (Gallery 79), three lenses on stalks after Sowerby Drift (49), resonating chambers after Gourdmaestro (308) and a trail of light beads (`r11/T-moth*.png`, colour, cart height and gray). It reads as an original three-eyed creature, not as a moth or butterfly. Its curled feelers could hint at a squid, but no Earth species reads at once. I am not adding moth-wall.patch: the frame, position and size were already kept by Codex's own replacement.
