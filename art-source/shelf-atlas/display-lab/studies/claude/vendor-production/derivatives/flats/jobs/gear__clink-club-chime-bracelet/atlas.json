@@ -1,0 +1,106 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/dieline.json",
+   "commit": null,
+   "sha256": "8d9387f8885b62f2ba6131ba7d1d51c43e2d98533958be194bdae4dfb3e95fe0"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__clink-club-chime-bracelet-flat-hi.png",
+   "commit": null,
+   "sha256": "2f257458e1ddcacfb4146e92ebece2c73a6500a5dad0b2ab7bef568873ca25b4"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/atlas.png",
+  "width": 1024,
+  "height": 2048,
+  "sha256": "071e7434cfdca5c675ad87a62bc9944300d0bb479ed48977ed31c9935784f02d",
+  "gpu_bytes_rgba8_with_mips": 11184810
+ },
+ "px_per_mm": 5.0425,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "1024x2048 RGBA8, 5.042 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    200,
+    200
+   ],
+   "uv": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    200,
+    200
+   ],
+   "uv": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 200,
+   "H": 200,
+   "bubble_depth": 80,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__clink-club-chime-bracelet-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__clink-club-chime-bracelet/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:44Z"
+ }
+}

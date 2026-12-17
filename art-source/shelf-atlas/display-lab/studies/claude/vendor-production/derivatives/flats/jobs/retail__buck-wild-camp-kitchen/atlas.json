@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/dieline.json",
+   "commit": null,
+   "sha256": "04d0703549aa0138348dca588b5b070d446661187efde377f8e5f299d8fae34f"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__buck-wild-camp-kitchen-flat-hi.png",
+   "commit": null,
+   "sha256": "8a45585dbc9e140cfbcf3241d2c2e38628db1684eff0039953779b240a721790"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "43ec2579930ec0948f90ec382a72c72e007f0a8b848d3de10c5e6f6ed025e636",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.5635,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.563 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    385,
+    807
+   ],
+   "size_mm": [
+    150,
+    315
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.191895,
+    0.397949
+   ],
+   "uv_gl": [
+    0.003906,
+    0.602051,
+    0.191895,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    409,
+    8,
+    715,
+    807
+   ],
+   "size_mm": [
+    279,
+    315
+   ],
+   "uv": [
+    0.199707,
+    0.003906,
+    0.548828,
+    0.397949
+   ],
+   "uv_gl": [
+    0.199707,
+    0.602051,
+    0.548828,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1140,
+    8,
+    385,
+    807
+   ],
+   "size_mm": [
+    150,
+    315
+   ],
+   "uv": [
+    0.556641,
+    0.003906,
+    0.744629,
+    0.397949
+   ],
+   "uv_gl": [
+    0.556641,
+    0.602051,
+    0.744629,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    831,
+    715,
+    807
+   ],
+   "size_mm": [
+    279,
+    315
+   ],
+   "uv": [
+    0.003906,
+    0.405762,
+    0.353027,
+    0.799805
+   ],
+   "uv_gl": [
+    0.003906,
+    0.200195,
+    0.353027,
+    0.594238
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    739,
+    831,
+    715,
+    385
+   ],
+   "size_mm": [
+    279,
+    150
+   ],
+   "uv": [
+    0.36084,
+    0.405762,
+    0.709961,
+    0.59375
+   ],
+   "uv_gl": [
+    0.36084,
+    0.40625,
+    0.709961,
+    0.594238
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1654,
+    715,
+    385
+   ],
+   "size_mm": [
+    279,
+    150
+   ],
+   "uv": [
+    0.003906,
+    0.807617,
+    0.353027,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.353027,
+    0.192383
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 279,
+   "H": 315,
+   "D": 150,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__buck-wild-camp-kitchen-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__buck-wild-camp-kitchen/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:16:37Z"
+ }
+}

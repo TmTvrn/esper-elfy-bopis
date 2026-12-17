@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="431.60mm" height="322.98mm" viewBox="-15.00 -15.00 431.60 322.98">
+<title>gear/chargepoint-mini-packs · Pocket power pair</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="431.60" height="322.98" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="224.82,-2.74 226.80,-3.00 396.40,-3.00 398.38,-2.74 400.41,-1.90 402.16,-0.56 403.50,1.19 404.34,3.22 404.60,5.20 404.60,254.80 404.34,256.78 403.50,258.81 402.16,260.56 400.41,261.90 398.38,262.74 396.40,263.00 226.80,263.00 224.82,262.74 222.79,261.90 221.04,260.56 219.70,258.81 218.86,256.78 218.60,254.80 218.60,5.20 218.86,3.22 219.70,1.19 221.04,-0.56 222.79,-1.90" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="3.22,-2.74 5.20,-3.00 174.80,-3.00 176.78,-2.74 178.81,-1.90 180.56,-0.56 181.90,1.19 182.74,3.22 183.00,5.20 183.00,254.80 182.74,256.78 181.90,258.81 180.56,260.56 178.81,261.90 176.78,262.74 174.80,263.00 5.20,263.00 3.22,262.74 1.19,261.90 -0.56,260.56 -1.90,258.81 -2.74,256.78 -3.00,254.80 -3.00,5.20 -2.74,3.22 -1.90,1.19 -0.56,-0.56 1.19,-1.90" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-front"><rect x="0" y="0" width="180.00" height="260.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="180.00" height="260.00"/></clipPath></defs>
+<polygon points="224.82,-2.74 226.80,-3.00 396.40,-3.00 398.38,-2.74 400.41,-1.90 402.16,-0.56 403.50,1.19 404.34,3.22 404.60,5.20 404.60,254.80 404.34,256.78 403.50,258.81 402.16,260.56 400.41,261.90 398.38,262.74 396.40,263.00 226.80,263.00 224.82,262.74 222.79,261.90 221.04,260.56 219.70,258.81 218.86,256.78 218.60,254.80 218.60,5.20 218.86,3.22 219.70,1.19 221.04,-0.56 222.79,-1.90" fill="#082421" data-role="bleed-flood"/>
+<polygon points="3.22,-2.74 5.20,-3.00 174.80,-3.00 176.78,-2.74 178.81,-1.90 180.56,-0.56 181.90,1.19 182.74,3.22 183.00,5.20 183.00,254.80 182.74,256.78 181.90,258.81 180.56,260.56 178.81,261.90 176.78,262.74 174.80,263.00 5.20,263.00 3.22,262.74 1.19,261.90 -0.56,260.56 -1.90,258.81 -2.74,256.78 -3.00,254.80 -3.00,5.20 -2.74,3.22 -1.90,1.19 -0.56,-0.56 1.19,-1.90" fill="#082421" data-role="bleed-flood"/>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(90.000 130.000) rotate(0) translate(-90.000 -130.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="180.00" height="260.00" fill="#082421" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/gear__chargepoint-mini-packs/face.png" xlink:href="../../../faces/gear__chargepoint-mini-packs/face.png" x="0.00" y="9.23" width="180.00" height="241.55" preserveAspectRatio="none"/></g></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(311.600 130.000) rotate(0) translate(-90.000 -130.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="180.00" height="260.00" fill="#082421" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 300" x="22.00" y="14.56" width="136.00" height="53.68" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__chargepoint-mini-packs/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": true, "file": "InterDisplay-ExtraBoldItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i31-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="21.3" y="120" text-anchor="start" xml:space="preserve">Charge</text>
+<text id="i31-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="443.2" y="120" text-anchor="start" xml:space="preserve">Point</text>
+<text id="i31-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="92" font-weight="800" letter-spacing="5.52" x="380" y="255" text-anchor="middle" xml:space="preserve">POWER DUO</text>
+</defs>
+<rect id="i31-artboard" width="760" height="300" fill="#0b3a37"/>
+
+<g id="i31-type-line-1-layers"><use xlink:href="#i31-type-line-1" fill="#c9ced2"/></g>
+<g id="i31-type-line-2-layers"><use xlink:href="#i31-type-line-2" fill="#3df01a"/></g>
+<g id="i31-type-line-3-layers"><use xlink:href="#i31-type-line-3" fill="#ffffff"/></g>
+</svg><text x="90.00" y="143.00" text-anchor="middle" style="font-family:Inter;font-size:10.80px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="36.00" y="236.80" width="108.00" height="18.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i32-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i32-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i32-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i32-study-mark-line-1-layers"><use xlink:href="#i32-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i32-study-mark-line-2-layers"><use xlink:href="#i32-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="170.00" height="250.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="226.60" y="5.00" width="170.00" height="250.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="154.55,56.80 158.18,57.28 162.05,58.88 165.37,61.43 167.92,64.75 169.52,68.62 170.00,72.25 170.00,190.25 169.52,193.88 167.92,197.75 165.37,201.07 162.05,203.62 158.18,205.22 154.55,205.70 25.45,205.70 21.82,205.22 17.95,203.62 14.63,201.07 12.08,197.75 10.48,193.88 10.00,190.25 10.00,72.25 10.48,68.62 12.08,64.75 14.63,61.43 17.95,58.88 21.82,57.28 25.45,56.80" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="heat_seal_flange"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M225.60,0.18 L227.00,0.00 L396.20,0.00 L397.60,0.18 L398.90,0.72 L400.02,1.58 L400.88,2.70 L401.42,4.00 L401.60,5.40 L401.60,254.60 L401.42,256.00 L400.88,257.30 L400.02,258.42 L398.90,259.28 L397.60,259.82 L396.20,260.00 L227.00,260.00 L225.60,259.82 L224.30,259.28 L223.18,258.42 L222.32,257.30 L221.78,256.00 L221.60,254.60 L221.60,5.40 L221.78,4.00 L222.32,2.70 L223.18,1.58 L224.30,0.72 L225.60,0.18 M4.00,0.18 L5.40,0.00 L174.60,0.00 L176.00,0.18 L177.30,0.72 L178.42,1.58 L179.28,2.70 L179.82,4.00 L180.00,5.40 L180.00,254.60 L179.82,256.00 L179.28,257.30 L178.42,258.42 L177.30,259.28 L176.00,259.82 L174.60,260.00 L5.40,260.00 L4.00,259.82 L2.70,259.28 L1.58,258.42 L0.72,257.30 L0.18,256.00 L0.00,254.60 L0.00,5.40 L0.18,4.00 L0.72,2.70 L1.58,1.58 L2.70,0.72 L4.00,0.18" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="154.03,64.80 156.09,65.07 158.01,65.87 159.66,67.14 160.93,68.79 161.73,70.71 162.00,72.77 162.00,189.73 161.73,191.79 160.93,193.71 159.66,195.36 158.01,196.63 156.09,197.43 154.03,197.70 25.97,197.70 23.91,197.43 21.99,196.63 20.34,195.36 19.07,193.71 18.27,191.79 18.00,189.73 18.00,72.77 18.27,70.71 19.07,68.79 20.34,67.14 21.99,65.87 23.91,65.07 25.97,64.80" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:0.6" data-panel="front"/>
+  <polygon points="154.03,64.80 156.09,65.07 158.01,65.87 159.66,67.14 160.93,68.79 161.73,70.71 162.00,72.77 162.00,189.73 161.73,191.79 160.93,193.71 159.66,195.36 158.01,196.63 156.09,197.43 154.03,197.70 25.97,197.70 23.91,197.43 21.99,196.63 20.34,195.36 19.07,193.71 18.27,191.79 18.00,189.73 18.00,72.77 18.27,70.71 19.07,68.79 20.34,67.14 21.99,65.87 23.91,65.07 25.97,64.80" style="fill:none;stroke:#f7941d;stroke-width:0.25;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="101.50,9.50 103.22,9.84 104.68,10.82 105.66,12.28 106.00,14.00 105.66,15.72 104.68,17.18 103.22,18.16 101.50,18.50 78.50,18.50 76.78,18.16 75.32,17.18 74.34,15.72 74.00,14.00 74.34,12.28 75.32,10.82 76.78,9.84 78.50,9.50 84.38,9.50 85.27,8.57 86.31,7.81 87.48,7.26 88.72,6.92 90.00,6.80 91.28,6.92 92.52,7.26 93.69,7.81 94.73,8.57 95.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot"/>
+  <polygon points="323.10,9.50 324.82,9.84 326.28,10.82 327.26,12.28 327.60,14.00 327.26,15.72 326.28,17.18 324.82,18.16 323.10,18.50 300.10,18.50 298.38,18.16 296.92,17.18 295.94,15.72 295.60,14.00 295.94,12.28 296.92,10.82 298.38,9.84 300.10,9.50 305.98,9.50 306.87,8.57 307.91,7.81 309.08,7.26 310.32,6.92 311.60,6.80 312.88,6.92 314.12,7.26 315.29,7.81 316.33,8.57 317.22,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot_back"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polygon points="154.03,64.80 156.09,65.07 158.01,65.87 159.66,67.14 160.93,68.79 161.73,70.71 162.00,72.77 162.00,189.73 161.73,191.79 160.93,193.71 159.66,195.36 158.01,196.63 156.09,197.43 154.03,197.70 25.97,197.70 23.91,197.43 21.99,196.63 20.34,195.36 19.07,193.71 18.27,191.79 18.00,189.73 18.00,72.77 18.27,70.71 19.07,68.79 20.34,67.14 21.99,65.87 23.91,65.07 25.97,64.80" style="fill:#9fe3ff;fill-opacity:0.25;stroke:#0071bc;stroke-width:0.8"/>
+  <text x="18.00" y="60.80" style="font-family:sans-serif;font-size:4px;fill:#4b2c69">formed bubble</text>
+  <polygon points="247.57,64.80 245.51,65.07 243.59,65.87 241.94,67.14 240.67,68.79 239.87,70.71 239.60,72.77 239.60,189.73 239.87,191.79 240.67,193.71 241.94,195.36 243.59,196.63 245.51,197.43 247.57,197.70 375.63,197.70 377.69,197.43 379.61,196.63 381.26,195.36 382.53,193.71 383.33,191.79 383.60,189.73 383.60,72.77 383.33,70.71 382.53,68.79 381.26,67.14 379.61,65.87 377.69,65.07 375.63,64.80" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="288.72" style="font-family:sans-serif;font-size:6.10px;fill:#333">gear/chargepoint-mini-packs · Pocket power pair</text>
+  <text x="-11.00" y="296.35" style="font-family:sans-serif;font-size:6.10px;fill:#333">W=180.0 H=260.0 bubble_depth=None flange=8.0 hang=hole · mm</text>
+  <text x="-11.00" y="303.98" style="font-family:sans-serif;font-size:6.10px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

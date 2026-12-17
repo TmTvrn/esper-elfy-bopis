@@ -1,0 +1,65 @@
+{
+ "job_id": "studies/snugbug-nook",
+ "status": "ready",
+ "worker": "F4",
+ "template": "pouch",
+ "package_format_spec": "pouch",
+ "package_mm": [
+  338,
+  330,
+  227
+ ],
+ "package_mm_spec": "338x330x227",
+ "fixture": "Bay 40 Cuddle Corner",
+ "front_fit": "meet",
+ "front_letterbox_colour": "#d4ccbe",
+ "flood_colour": "#d4ccbe",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face.png",
+   "sha256": "c5c2e2d04bc574550e36e6258afa5e450abb432ff60cf44d971e076938aa1536",
+   "px": [
+    1063,
+    686
+   ],
+   "panel": "front"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__snugbug-nook/face-2.png",
+   "sha256": "fa0048852d3a41f53a087934abc701144e9aa10e6db977be859dac1b310491ad",
+   "px": [
+    980,
+    186
+   ],
+   "panel": "back"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

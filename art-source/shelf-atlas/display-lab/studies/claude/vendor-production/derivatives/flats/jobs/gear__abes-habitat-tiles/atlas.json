@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/dieline.json",
+   "commit": null,
+   "sha256": "693ab7877c38436d65784fbe677045f1fa1195d4b152bc862e23639367caf1ca"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__abes-habitat-tiles/art.png",
+   "commit": null,
+   "sha256": "91bec751013874570767e8889696b94a17729cf7b040003c2fb2a860c5c5657c"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "7e46e96605c29e6e5103d59870f2f96c601ba300b68b768f14b80b56a91a3265",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.9417,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.942 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    235,
+    882
+   ],
+   "size_mm": [
+    80.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.118652,
+    0.43457
+   ],
+   "uv_gl": [
+    0.003906,
+    0.56543,
+    0.118652,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    259,
+    8,
+    882,
+    882
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.126465,
+    0.003906,
+    0.557129,
+    0.43457
+   ],
+   "uv_gl": [
+    0.126465,
+    0.56543,
+    0.557129,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1157,
+    8,
+    235,
+    882
+   ],
+   "size_mm": [
+    80.0,
+    300.0
+   ],
+   "uv": [
+    0.564941,
+    0.003906,
+    0.679688,
+    0.43457
+   ],
+   "uv_gl": [
+    0.564941,
+    0.56543,
+    0.679688,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    906,
+    882,
+    882
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.442383,
+    0.43457,
+    0.873047
+   ],
+   "uv_gl": [
+    0.003906,
+    0.126953,
+    0.43457,
+    0.557617
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    906,
+    906,
+    882,
+    235
+   ],
+   "size_mm": [
+    300.0,
+    80.0
+   ],
+   "uv": [
+    0.442383,
+    0.442383,
+    0.873047,
+    0.557129
+   ],
+   "uv_gl": [
+    0.442383,
+    0.442871,
+    0.873047,
+    0.557617
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1804,
+    882,
+    235
+   ],
+   "size_mm": [
+    300.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.880859,
+    0.43457,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.43457,
+    0.119141
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 300.0,
+   "D": 80.0,
+   "glue": 15.0,
+   "tuck": 28.0,
+   "dust": 56.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__abes-habitat-tiles/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:01Z"
+ }
+}

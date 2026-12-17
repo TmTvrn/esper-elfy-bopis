@@ -1,0 +1,56 @@
+{
+ "job_id": "gear/campoodle-nesting-flask",
+ "status": "ready",
+ "worker": "F4",
+ "template": "blister",
+ "package_format_spec": "blister",
+ "package_mm": [
+  220,
+  315,
+  90
+ ],
+ "package_mm_spec": "220x315x90",
+ "fixture": "Bay 37 Adventure Club (wall)",
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#f2ecde",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+   "sha256": "923b6546569ab851006db0815f07adb3153971b1e3a54573b10346434823bde7",
+   "px": [
+    864,
+    1152
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "bubble plan omitted; flask and mug printed on the card",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

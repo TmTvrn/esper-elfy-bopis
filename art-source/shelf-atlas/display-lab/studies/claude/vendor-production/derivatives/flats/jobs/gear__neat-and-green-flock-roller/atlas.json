@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
+   "commit": null,
+   "sha256": "313064a42c7c5eabffb38d03fef4e0aef26888afa1a2c206ec3a729d8bdf8f3e"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__neat-and-green-flock-roller/art.png",
+   "commit": null,
+   "sha256": "28d9c2412b04ff729254fb2a55f703fc55172a5b307db087ac40e8b7548fd3d1"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "03fcd2f830917102b4641dd4ad78bd727424650e521b11756dce48f279441aed",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.31,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.310 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.246094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.349609,
+    0.246094,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    520,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.253906,
+    0.003906,
+    0.496094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.253906,
+    0.349609,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1032,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.746094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.503906,
+    0.349609,
+    0.746094,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1544,
+    8,
+    496,
+    1324
+   ],
+   "size_mm": [
+    150.0,
+    400.0
+   ],
+   "uv": [
+    0.753906,
+    0.003906,
+    0.996094,
+    0.650391
+   ],
+   "uv_gl": [
+    0.753906,
+    0.349609,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1348,
+    496,
+    496
+   ],
+   "size_mm": [
+    150.0,
+    150.0
+   ],
+   "uv": [
+    0.003906,
+    0.658203,
+    0.246094,
+    0.900391
+   ],
+   "uv_gl": [
+    0.003906,
+    0.099609,
+    0.246094,
+    0.341797
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    520,
+    1348,
+    496,
+    496
+   ],
+   "size_mm": [
+    150.0,
+    150.0
+   ],
+   "uv": [
+    0.253906,
+    0.658203,
+    0.496094,
+    0.900391
+   ],
+   "uv_gl": [
+    0.253906,
+    0.099609,
+    0.496094,
+    0.341797
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 150.0,
+   "H": 400.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 67.5,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__neat-and-green-flock-roller/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:09Z"
+ }
+}

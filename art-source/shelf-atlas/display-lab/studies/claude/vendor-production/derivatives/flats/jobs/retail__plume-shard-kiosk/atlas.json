@@ -1,0 +1,106 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/dieline.json",
+   "commit": null,
+   "sha256": "9fc025b4f7ce92f25002e972af9cc2ebe6d963cfebc4d329a6cbf37935095eee"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__plume-shard-kiosk/art.png",
+   "commit": null,
+   "sha256": "9f86b87b56ed40a28d392f88104493fa4220434b8fb53b42f7c94894ed4b987c"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "487aab194b7f914fb5c6b44400d8e475dd070e5715ad6fedf37ea5892c7cb6ca",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.5841,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.584 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1375
+   ],
+   "size_mm": [
+    220.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.675293
+   ],
+   "uv_gl": [
+    0.003906,
+    0.324707,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1375
+   ],
+   "size_mm": [
+    220.0,
+    300.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.675293
+   ],
+   "uv_gl": [
+    0.503906,
+    0.324707,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 220.0,
+   "H": 300.0,
+   "bubble_depth": 40.0,
+   "flange": 8.0,
+   "hang": "tab"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__plume-shard-kiosk/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:31Z"
+ }
+}

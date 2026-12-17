@@ -1,0 +1,57 @@
+{
+ "job_id": "toys/cryptid-department-evidence",
+ "title": "A case of missing footprints",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x250x150",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "250",
+  "--d",
+  "150"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+ "master_sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/type.svg": {
+   "sha256": "2c0b2e1c1e3ab89a13870806ba0bb25923acc8f4afd1befb0416f3627d9361c1",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/face.png": {
+   "sha256": "01d2acef6094ea2ecb1f46673525e399755a21dcfe42623329e993d4678a3baa",
+   "size": [
+    1750,
+    795
+   ]
+  }
+ },
+ "dominant_colour": "#2c2820",
+ "front_fit": {
+  "mode": "letterbox on #2c2820",
+  "mm_per_px": 0.144,
+  "x0_mm": 24.000000000000014,
+  "y0_mm": 20.0
+ },
+ "flags": [],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.078
+}

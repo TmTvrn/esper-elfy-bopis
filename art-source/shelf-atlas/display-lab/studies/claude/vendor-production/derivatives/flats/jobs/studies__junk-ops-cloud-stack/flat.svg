@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1061.00mm" height="979.75mm" viewBox="-15.00 -15.00 1061.00 979.75">
+<title>studies/junk-ops-cloud-stack · Pop Ops · Cloud Stack</title>
+<defs><symbol id="brand-type" viewBox="0 0 760 300" overflow="visible">
+<!-- junk-ops-cloud-stack · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="brand-type-junk-ops-cloud-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="168" font-weight="900" letter-spacing="-1.68" x="372" y="170" text-anchor="end" xml:space="preserve">POP</text>
+<text id="brand-type-junk-ops-cloud-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="168" font-weight="900" letter-spacing="-1.68" x="392" y="170" text-anchor="start" xml:space="preserve">OPS</text>
+<text id="brand-type-junk-ops-cloud-stack-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="6.48" x="380" y="258" text-anchor="middle" xml:space="preserve">CLOUD STACK</text>
+</defs>
+<rect id="brand-type-badge" x="10" y="10" width="740" height="280" rx="22" fill="#24262b"/>
+<g id="brand-type-junk-ops-cloud-stack-line-1-layers"><use xlink:href="#brand-type-junk-ops-cloud-stack-line-1" fill="#16171a" stroke="#16171a" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#brand-type-junk-ops-cloud-stack-line-1" fill="#eee4cc"/></g>
+<g id="brand-type-junk-ops-cloud-stack-line-2-layers"><use xlink:href="#brand-type-junk-ops-cloud-stack-line-2" fill="#16171a" stroke="#16171a" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#brand-type-junk-ops-cloud-stack-line-2" fill="#d8261e"/></g>
+<g id="brand-type-junk-ops-cloud-stack-line-3-layers"><use xlink:href="#brand-type-junk-ops-cloud-stack-line-3" fill="#efe4c8"/></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="264.000" height="336.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1061.00" height="979.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="262.00,873.00 264.79,632.00 266.97,650.04 202.68,739.10 13.03,739.10 12.01,621.35 -3.00,607.84 -3.00,302.16 12.05,288.62 13.03,259.96 77.32,170.90 266.97,170.90 267.97,287.00 520.03,287.00 521.03,170.90 710.68,170.90 774.97,259.96 772.79,278.00 770.00,36.98 771.50,36.99 771.50,31.85 772.16,25.17 774.15,18.60 777.39,12.55 781.74,7.24 787.05,2.89 793.10,-0.35 799.67,-2.34 806.35,-3.00 997.65,-3.00 1004.33,-2.34 1010.90,-0.35 1016.95,2.89 1022.26,7.24 1026.61,12.55 1029.85,18.60 1031.84,25.17 1032.50,31.85 1032.50,37.00 1034.00,37.00 1034.00,623.00 775.97,623.00 774.97,739.10 585.32,739.10 521.03,650.04 523.21,632.00 526.00,873.00 524.50,873.00 524.50,878.15 523.84,884.83 521.85,891.40 518.61,897.45 514.26,902.76 508.95,907.11 502.90,910.35 496.33,912.34 489.65,913.00 298.35,913.00 291.67,912.34 285.10,910.35 279.05,907.11 273.74,902.76 269.39,897.45 266.15,891.40 264.16,884.83 263.50,878.15 263.50,873.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5305"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="262.00,873.00 264.79,632.00 266.97,650.04 202.68,739.10 13.03,739.10 12.01,621.35 -3.00,607.84 -3.00,302.16 12.05,288.62 13.03,259.96 77.32,170.90 266.97,170.90 267.97,287.00 520.03,287.00 521.03,170.90 710.68,170.90 774.97,259.96 772.79,278.00 770.00,36.98 771.50,36.99 771.50,31.85 772.16,25.17 774.15,18.60 777.39,12.55 781.74,7.24 787.05,2.89 793.10,-0.35 799.67,-2.34 806.35,-3.00 997.65,-3.00 1004.33,-2.34 1010.90,-0.35 1016.95,2.89 1022.26,7.24 1026.61,12.55 1029.85,18.60 1031.84,25.17 1032.50,31.85 1032.50,37.00 1034.00,37.00 1034.00,623.00 775.97,623.00 774.97,739.10 585.32,739.10 521.03,650.04 523.21,632.00 526.00,873.00 524.50,873.00 524.50,878.15 523.84,884.83 521.85,891.40 518.61,897.45 514.26,902.76 508.95,907.11 502.90,910.35 496.33,912.34 489.65,913.00 298.35,913.00 291.67,912.34 285.10,910.35 279.05,907.11 273.74,902.76 269.39,897.45 266.15,891.40 264.16,884.83 263.50,878.15 263.50,873.00" fill="#382522"/></g>
+<g id="art-front-1" transform="translate(394.000,455.000) rotate(0) translate(-132.000,-168.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="264.000" height="336.000" fill="#ba5144"/><image href="../../../faces/studies__junk-ops-cloud-stack/face.png" xlink:href="../../../faces/studies__junk-ops-cloud-stack/face.png" x="55.957" y="16.200" width="152.086" height="303.600" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-right-2" transform="translate(648.000,455.000) rotate(0) translate(-128.000,-168.000)"><use href="#brand-type" xlink:href="#brand-type" x="8.000" y="120.632" width="240.000" height="94.737"/></g>
+<g id="art-left-3" transform="translate(140.000,455.000) rotate(0) translate(-128.000,-168.000)"><use href="#brand-type" xlink:href="#brand-type" x="8.000" y="120.632" width="240.000" height="94.737"/></g>
+<g id="art-top-4" transform="translate(902.000,165.000) rotate(180) translate(-132.000,-128.000)"><use href="#brand-type" xlink:href="#brand-type" x="8.000" y="79.053" width="248.000" height="97.895"/></g>
+<g id="art-back-5" transform="translate(902.000,455.000) rotate(0) translate(-132.000,-168.000)"><use href="#brand-type" xlink:href="#brand-type" x="10.400" y="27.200" width="243.200" height="96.000"/><text id="blurb" x="132.000" y="187.200" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.00" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="72.000" y="305.789" width="120.000" height="20.211"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="295.00" width="240.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="270.00" y="295.00" width="248.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="528.00" y="295.00" width="240.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="778.00" y="295.00" width="248.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="778.00" y="45.00" width="248.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="779.50" y="5.00" width="245.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="270.00" y="625.00" width="248.00" height="240.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+  <rect x="271.50" y="875.00" width="245.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6366;stroke-dasharray:3.183 3.183"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,303.50 15.00,290.00 15.00,620.00 0.00,606.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.6366" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M523.00,870.00 L265.00,870.00 M773.00,40.00 L1031.00,40.00 M265.00,620.00 L15.00,620.00 L15.00,290.00 L265.00,290.00 L265.00,620.00 L523.00,620.00 L523.00,290.00 L1031.00,290.00 M773.00,290.00 L773.00,620.00 L523.00,620.00" style="fill:none;stroke:#00a651;stroke-width:1.061;stroke-dasharray:8.488 4.244"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M265.00,870.00 L265.00,620.00 L264.00,649.02 L201.14,736.10 L16.00,736.10 L15.00,620.00 L0.00,606.50 L0.00,303.50 L15.00,290.00 L16.00,260.98 L78.86,173.90 L264.00,173.90 L265.00,290.00 L523.00,290.00 L524.00,173.90 L709.14,173.90 L772.00,260.98 L773.00,290.00 L773.00,40.00 L774.50,40.01 L774.50,32.00 L775.11,25.76 L776.94,19.75 L779.89,14.22 L783.87,9.37 L788.72,5.39 L794.25,2.44 L800.26,0.61 L806.50,0.00 L997.50,0.00 L1003.74,0.61 L1009.75,2.44 L1015.28,5.39 L1020.13,9.37 L1024.11,14.22 L1027.06,19.75 L1028.89,25.76 L1029.50,32.00 L1029.50,40.00 L1031.00,40.00 L1031.00,620.00 L773.00,620.00 L772.00,736.10 L586.86,736.10 L524.00,649.02 L523.00,620.00 L523.00,870.00 L521.50,870.00 L521.50,878.00 L520.89,884.24 L519.06,890.25 L516.11,895.78 L512.13,900.63 L507.28,904.61 L501.75,907.56 L495.74,909.39 L489.50,910.00 L298.50,910.00 L292.26,909.39 L286.25,907.56 L280.72,904.61 L275.87,900.63 L271.89,895.78 L268.94,890.25 L267.11,884.24 L266.50,878.00 L266.50,870.00 L265.00,870.00 M773.00,40.00 L774.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.061"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="938.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">studies/junk-ops-cloud-stack · Pop Ops · Cloud Stack</text>
+  <text x="-11.00" y="949.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=258.0 H=330.0 D=250.0 glue=15.0 tuck=40.0 dust=116.1 window=None hang=None · mm</text>
+  <text x="-11.00" y="960.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

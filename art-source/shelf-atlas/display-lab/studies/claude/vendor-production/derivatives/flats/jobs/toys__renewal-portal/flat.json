@@ -1,0 +1,57 @@
+{
+ "job_id": "toys/renewal-portal",
+ "title": "Turn Gate",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__renewal-portal/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x330x200",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "330",
+  "--d",
+  "200"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+ "master_sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/type.svg": {
+   "sha256": "ad21f6e869ed54ac66f432c36cc6398babfea95c0b4104614cfa364a2d7fde60",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/face.png": {
+   "sha256": "b8c06a31ebd961599fbf3bffde77e13ac9a02139d15bba7ca460c43de3f1d311",
+   "size": [
+    1102,
+    1194
+   ]
+  }
+ },
+ "dominant_colour": "#12131a",
+ "front_fit": {
+  "mode": "fill and trim to bleed",
+  "mm_per_px": 0.2814070351758794,
+  "x0_mm": -5.05527638190955,
+  "y0_mm": -3.0
+ },
+ "flags": [],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.3258
+}

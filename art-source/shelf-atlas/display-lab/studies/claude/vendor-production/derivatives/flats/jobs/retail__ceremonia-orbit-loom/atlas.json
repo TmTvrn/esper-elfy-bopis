@@ -1,0 +1,133 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/dieline.json",
+   "commit": null,
+   "sha256": "cbc4b65b8c4a9244ee05b8373d77b2b4acb5a33378189ace9a40e88a19b32db6"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__ceremonia-orbit-loom/art.png",
+   "commit": null,
+   "sha256": "3bac3681ebc01f653c244efaf8c58be43645f705addc600b71fa4349433f4d6e"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a727a12c3cc6a2eaa2b07bb51e4dae057961233c424a65e116ebbc15f7883b60",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.6028,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.603 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.003906,
+    0.284668,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.503906,
+    0.284668,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1481,
+    1008,
+    448
+   ],
+   "size_mm": [
+    180.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.723145,
+    0.496094,
+    0.941895
+   ],
+   "uv_gl": [
+    0.003906,
+    0.058105,
+    0.496094,
+    0.276855
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 180.0,
+   "H": 260.0,
+   "gusset": 40.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__ceremonia-orbit-loom/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:29Z"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "job_id": "gear/fix-flow-effects-dial",
+ "status": "ready",
+ "worker": "F4",
+ "template": "blister",
+ "package_format_spec": "carton",
+ "package_mm": [
+  300,
+  300,
+  120
+ ],
+ "package_mm_spec": "300x300x120",
+ "fixture": "Noise Parade cabinets",
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#242328",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": null
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__fix-flow-effects-dial/face.png",
+   "sha256": "0d0a8e91661b118c5ce85c9baddd029f508cd1d7616ef14bb6532ac67dd5eff4",
+   "px": [
+    1138,
+    1177
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "spec says carton; the face is a die-cut hanging blister card, so blister template; bubble plan omitted",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

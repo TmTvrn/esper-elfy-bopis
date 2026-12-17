@@ -1,0 +1,39 @@
+job_id	status	template	package_mm	flags
+retail/stem-soil-canopy	ready	carton	330x425x250	flood-shifted-for-contrast; front-lettering-band; earth-motif: poppy bloom on the front face (faces status partial)
+gear/yard-solutions-turning-tree	ready	carton	400x400x300	
+toys/earth-love-rootlight	ready	carton	300x360x160	front-lettering-band
+toys/juanitos-furrow	ready	carton	420x300x200	flood-shifted-for-contrast; front-lettering-band
+toys/noahs-ark-terrace	ready	carton	420x300x240	
+toys/relax-ripple	ready	carton	360x300x200	front-lettering-band
+toys/spartan-pod-guard	ready	carton	300x380x160	front-lettering-band
+gear/garden-eden	ready	carton	400x300x400	front-lettering-band; earth-motif: Earth leaf behind EDEN on front band
+gear/plant-room-trail-display	ready	carton	300x450x300	earth-motif: Earth sprig emblem on poster
+gear/tom-neff-tile-mist-alcove	ready	carton	330x425x250	front-lettering-band
+gear/vibrance-balance-tree	ready	carton	360x480x200	front-lettering-band
+retail/tulip-turbo-seed-race	ready	carton	300x400x160	front-lettering-band
+gear/abes-habitat-tiles	ready	carton	300x300x80	front-lettering-band
+gear/elk-and-bear-garden-kit	ready	carton	400x400x300	front-lettering-band
+gear/hanson-field-cart	ready	carton	400x300x250	front-lettering-band
+gear/mudberry-garden-club-clay-letters	ready	carton	360x240x120	flood-shifted-for-contrast
+gear/neat-and-green-flock-roller	ready	carton	150x400x150	front-lettering-band
+retail/root-rising-grove	skip-not-boxed		500x500x1400	loose
+retail/ember-glass-grove	ready	carton	300x450x300	front-lettering-band
+retail/plume-shard-makers	ready	blister	220x300x40	blister: face in header above bubble
+retail/windveil-makers	skip-not-boxed		200x480x40	hang
+retail/clearspace-grove	ready	carton	400x120x400	front-lettering-band
+retail/eclipse-atelier-grove	skip-not-boxed		600x1100x100	hang
+retail/fern-spiral-grove	ready	carton	600x560x80	earth-motif: puzzle art is literal Earth fern fronds (brand note asks to replace the fronds)
+retail/glass-grove-grove	ready	carton	350x550x350	front-lettering-band
+retail/lunar-vine-grove	ready	carton	300x300x300	front-lettering-band
+retail/prana-pulse-grove	ready	carton	300x500x300	front-lettering-band
+retail/virelight-grove	ready	blister	120x160x25	blister: face in header above bubble
+retail/ceremonia-orbit-loom	ready	pouch	180x260x40	front-lettering-band
+retail/daytide-scent-pair	ready	carton	200x120x90	
+retail/plume-shard-kiosk	ready	blister	220x300x40	blister: face in header above bubble
+gear/chrome-fang-atomizer	ready	label	80x160x80	label: copy on RIGHT quadrant, label H = 0.5 x pack H
+retail/bad-apple-fragrance	ready	label	90x150x90	front-lettering-band; label: copy on RIGHT quadrant, label H = 0.5 x pack H
+retail/common-scent-gift-set	ready	label	90x150x90	label: copy on RIGHT quadrant, label H = 0.5 x pack H; no type.svg (wordmark left off by direction): side and back panels carry flood only
+retail/dead-battery-society-fragrance	ready	label	90x155x90	front-lettering-band; label: copy on RIGHT quadrant, label H = 0.5 x pack H
+retail/sewer-mermaid-valve-mist	ready	label	90x160x90	front-lettering-band; label: copy on RIGHT quadrant, label H = 0.5 x pack H
+retail/sunpogo-portrait	ready	label	90x155x90	label: copy on RIGHT quadrant, label H = 0.5 x pack H; no type.svg (label kept blank by direction)
+retail/velvet-chainsaw-scent-trio	ready	carton	240x160x80	

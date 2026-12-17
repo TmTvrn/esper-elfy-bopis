@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__elk-and-bear-garden-kit/dieline.json",
+   "commit": null,
+   "sha256": "229deb60d0264d2013d14f9990388969fa1ad4ce1f8149fced2495eb61920cdd"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__elk-and-bear-garden-kit/art.png",
+   "commit": null,
+   "sha256": "4a78907cbf64cc3a98ce10e9f171d16efe812df93d01a16ebaf621171ebaebed"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__elk-and-bear-garden-kit/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "b5a6b95b3d6659b1c882704d13218276afc5cd1246a670599fb6abf3a83b5b4b",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.8187,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.819 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    546,
+    727
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.270508,
+    0.358887
+   ],
+   "uv_gl": [
+    0.003906,
+    0.641113,
+    0.270508,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    570,
+    8,
+    727,
+    727
+   ],
+   "size_mm": [
+    400.0,
+    400.0
+   ],
+   "uv": [
+    0.27832,
+    0.003906,
+    0.633301,
+    0.358887
+   ],
+   "uv_gl": [
+    0.27832,
+    0.641113,
+    0.633301,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1313,
+    8,
+    546,
+    727
+   ],
+   "size_mm": [
+    300.0,
+    400.0
+   ],
+   "uv": [
+    0.641113,
+    0.003906,
+    0.907715,
+    0.358887
+   ],
+   "uv_gl": [
+    0.641113,
+    0.641113,
+    0.907715,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    751,
+    727,
+    727
+   ],
+   "size_mm": [
+    400.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.366699,
+    0.358887,
+    0.72168
+   ],
+   "uv_gl": [
+    0.003906,
+    0.27832,
+    0.358887,
+    0.633301
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    751,
+    751,
+    727,
+    546
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.366699,
+    0.366699,
+    0.72168,
+    0.633301
+   ],
+   "uv_gl": [
+    0.366699,
+    0.366699,
+    0.72168,
+    0.633301
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1494,
+    727,
+    546
+   ],
+   "size_mm": [
+    400.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.729492,
+    0.358887,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.358887,
+    0.270508
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 400.0,
+   "H": 400.0,
+   "D": 300.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 180.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__elk-and-bear-garden-kit/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__elk-and-bear-garden-kit/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__elk-and-bear-garden-kit/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:04Z"
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
+   "commit": null,
+   "sha256": "21b209428593726ded5edb46f5e775d5909c85285b9e478ddd212552dae68a6b"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__mudberry-garden-club-clay-letters/art.png",
+   "commit": null,
+   "sha256": "9836284e101d1ecbaceab3953cdbaa2f3bc45964c64bf388a5cc7611541196d0"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "506475581d8199476153e671e60e590078bbd5fc5b3bbf407929f6181d7862be",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.8014,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.801 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    120.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.167969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.667969,
+    0.167969,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    360,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    360.0,
+    240.0
+   ],
+   "uv": [
+    0.175781,
+    0.003906,
+    0.667969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.175781,
+    0.667969,
+    0.667969,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1384,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    120.0,
+    240.0
+   ],
+   "uv": [
+    0.675781,
+    0.003906,
+    0.839844,
+    0.332031
+   ],
+   "uv_gl": [
+    0.675781,
+    0.667969,
+    0.839844,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    696,
+    1008,
+    672
+   ],
+   "size_mm": [
+    360.0,
+    240.0
+   ],
+   "uv": [
+    0.003906,
+    0.339844,
+    0.496094,
+    0.667969
+   ],
+   "uv_gl": [
+    0.003906,
+    0.332031,
+    0.496094,
+    0.660156
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    696,
+    1008,
+    336
+   ],
+   "size_mm": [
+    360.0,
+    120.0
+   ],
+   "uv": [
+    0.503906,
+    0.339844,
+    0.996094,
+    0.503906
+   ],
+   "uv_gl": [
+    0.503906,
+    0.496094,
+    0.996094,
+    0.660156
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1384,
+    1008,
+    336
+   ],
+   "size_mm": [
+    360.0,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.675781,
+    0.496094,
+    0.839844
+   ],
+   "uv_gl": [
+    0.003906,
+    0.160156,
+    0.496094,
+    0.324219
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 360.0,
+   "H": 240.0,
+   "D": 120.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__mudberry-garden-club-clay-letters/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:08Z"
+ }
+}

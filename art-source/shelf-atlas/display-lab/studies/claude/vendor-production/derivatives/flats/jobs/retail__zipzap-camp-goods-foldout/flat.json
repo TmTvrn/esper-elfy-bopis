@@ -1,0 +1,56 @@
+{
+ "job_id": "retail/zipzap-camp-goods-foldout",
+ "status": "ready",
+ "worker": "F4",
+ "template": "carton",
+ "package_format_spec": "carton",
+ "package_mm": [
+  600,
+  400,
+  300
+ ],
+ "package_mm_spec": "600x400x300",
+ "fixture": "Frostbound wall",
+ "front_fit": "slice",
+ "front_letterbox_colour": null,
+ "flood_colour": "#1a1b14",
+ "lettering": {
+  "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/type.svg",
+  "embedded": "live SVG (nested <svg>, ids prefixed)",
+  "contrast_band": "#f3ead6"
+ },
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zipzap-camp-goods-foldout/face.png",
+   "sha256": "5307530bbb3414fdeb5a23f043b557ef836d341b2d33f30db8e88d963f125314",
+   "px": [
+    1536,
+    1024
+   ],
+   "panel": "front"
+  }
+ ],
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448",
+ "windows_front_mm": [],
+ "flags": [],
+ "lowres": [],
+ "notes": "",
+ "outputs": [
+  "flat.svg",
+  "flat.png",
+  "atlas.png",
+  "atlas.json",
+  "dieline.svg",
+  "dieline.json"
+ ],
+ "flat_png_px_per_mm": 1.0,
+ "atlas_source_px_per_mm": 3.0,
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "f4/build.py (scratch)"
+ ]
+}

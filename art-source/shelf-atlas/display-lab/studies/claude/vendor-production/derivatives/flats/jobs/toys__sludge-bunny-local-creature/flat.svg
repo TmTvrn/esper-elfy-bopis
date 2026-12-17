@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1306.48mm" height="341.00mm" viewBox="-15.00 -15.00 1306.48 341.00">
+<title>toys/sludge-bunny-local-creature · Sludge Wink</title>
+<defs><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="241.620" height="206.000"/></clipPath><clipPath id="clip-top-6"><rect x="0" y="0" width="306.000" height="306.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1306.48" height="341.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="1120.480" cy="150.000" r="153.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="953.48,203.00 -3.00,203.00 -3.00,-3.00 953.48,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.490239"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="953.48,203.00 -3.00,203.00 -3.00,-3.00 953.48,-3.00" fill="#f25c92"/></g>
+<g id="art-front-1" transform="translate(471.240,100.000) rotate(0) translate(-120.810,-103.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="241.620" height="206.000" fill="#f25c92"/><image href="../../../faces/toys__sludge-bunny-local-creature/face.png" xlink:href="../../../faces/toys__sludge-bunny-local-creature/face.png" x="12.425" y="25.147" width="216.770" height="155.705" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-left-2" transform="translate(235.620,100.000) rotate(0) translate(-120.810,-103.000)"></g>
+<g id="art-right-3" transform="translate(706.860,100.000) rotate(0) translate(-120.810,-103.000)"></g>
+<g id="art-back_b-4" transform="translate(883.575,100.000) rotate(0) translate(-61.905,-103.000)"><text id="blurb" x="61.905" y="114.400" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.70" font-weight="600" fill="#1a1a1a">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="28.484" y="184.742" width="66.842" height="11.258"/></g>
+<g id="art-back_a-5" transform="translate(58.905,100.000) rotate(0) translate(-61.905,-103.000)"></g>
+<g id="art-top-6" transform="translate(1120.480,150.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-top-6)"><rect x="0" y="0" width="306.000" height="306.000" fill="#f25c92"/></g>
+<g id="art-top-7" transform="translate(1120.480,150.000) rotate(0) translate(-153.000,-153.000)"></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="107.81" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="122.81" y="5.00" width="225.62" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="358.43" y="5.00" width="225.62" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="594.05" y="5.00" width="225.62" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+  <rect x="829.67" y="5.00" width="107.81" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.588287;stroke-dasharray:2.94143 2.94143"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="942.48,0.00 950.48,0.00 950.48,200.00 942.48,200.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.588287" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="1120.480" cy="150.000" r="150.000" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M950.48,200.00 L0.00,200.00 L0.00,0.00 L950.48,0.00 L950.48,200.00" style="fill:none;stroke:#e4002b;stroke-width:0.980478"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="117.81,0.00 117.81,200.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="353.43,0.00 353.43,200.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="589.05,0.00 589.05,200.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+  <polyline points="824.67,0.00 824.67,200.00" style="fill:none;stroke:#4b2c69;stroke-width:0.980478;stroke-dasharray:11.7657 5.88287"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="228.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/sludge-bunny-local-creature · Sludge Wink</text>
+  <text x="-11.00" y="239.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=942.48 H=200.0 dia=300.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="250.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

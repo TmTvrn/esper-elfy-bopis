@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="805.00mm" height="485.75mm" viewBox="-15.00 -15.00 805.00 485.75">
+<title>gear/charmstorm-letter-studio flat · gear/charmstorm-letter-studio · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="805.00" height="485.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="92.00,391.00 94.57,319.99 96.93,323.05 65.75,367.00 13.05,367.00 12.02,309.36 -3.00,295.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 392.05,105.00 393.05,49.00 445.75,49.00 476.93,92.95 474.57,96.01 472.00,24.98 473.50,24.99 473.50,22.25 473.97,17.44 475.42,12.67 477.77,8.28 480.93,4.43 484.78,1.27 489.17,-1.08 493.94,-2.53 498.75,-3.00 751.25,-3.00 756.06,-2.53 760.83,-1.08 765.22,1.27 769.07,4.43 772.23,8.28 774.58,12.67 776.03,17.44 776.50,22.25 776.50,25.00 778.00,25.00 778.00,311.00 477.95,311.00 476.95,367.00 424.25,367.00 393.07,323.05 395.43,319.99 398.00,391.00 396.50,391.00 396.50,393.75 396.03,398.56 394.58,403.33 392.23,407.72 389.07,411.57 385.22,414.73 380.83,417.08 376.06,418.53 371.25,419.00 118.75,419.00 113.94,418.53 109.17,417.08 104.78,414.73 100.93,411.57 97.77,407.72 95.42,403.33 93.97,398.56 93.50,393.75 93.50,391.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4025"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="105.0" width="86" height="206"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(55.00 208.00) rotate(0) translate(-40.00 -100.00)"><rect x="-3" y="-3" width="86" height="206" fill="#14b7c1"/><g transform="translate(5.00 176.00) rotate(-90)"><rect x="-3.00" y="13.31" width="158.00" height="43.38" rx="3" fill="#141414"/><svg x="0.00" y="16.31" width="152.00" height="37.38" viewBox="53.98 34.39 829.11 203.88">
+
+
+<defs>
+<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="470.1" y="145.08" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="left-type-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="70" font-weight="700" x="470.1" y="233.37" text-anchor="middle" xml:space="preserve">studio</text>
+</defs>
+
+<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#ec3d9a" stroke="#ec3d9a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#2a1a3a"/></g>
+</svg></g></g></g>
+<clipPath id="clip-front"><rect x="92.0" y="105.0" width="306" height="206"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(245.00 208.00) rotate(0) translate(-150.00 -100.00)"><rect x="-3" y="-3" width="306" height="206" fill="#14b7c1"/><image href="../../../faces/gear__charmstorm-letter-studio/face.png" xlink:href="../../../faces/gear__charmstorm-letter-studio/face.png" x="-4.50" y="-3.00" width="309.00" height="206.00" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-right"><rect x="392.0" y="105.0" width="86" height="206"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(435.00 208.00) rotate(0) translate(-40.00 -100.00)"><rect x="-3" y="-3" width="86" height="206" fill="#14b7c1"/><g transform="translate(5.00 176.00) rotate(-90)"><rect x="-3.00" y="13.31" width="158.00" height="43.38" rx="3" fill="#141414"/><svg x="0.00" y="16.31" width="152.00" height="37.38" viewBox="53.98 34.39 829.11 203.88">
+
+
+<defs>
+<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="470.1" y="145.08" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="right-type-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="70" font-weight="700" x="470.1" y="233.37" text-anchor="middle" xml:space="preserve">studio</text>
+</defs>
+
+<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#ec3d9a" stroke="#ec3d9a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#2a1a3a"/></g>
+</svg></g></g></g>
+<clipPath id="clip-back"><rect x="472.0" y="105.0" width="306" height="206"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(625.00 208.00) rotate(0) translate(-150.00 -100.00)"><rect x="-3" y="-3" width="306" height="206" fill="#14b7c1"/><rect x="57.53" y="10.00" width="184.94" height="50.00" rx="3" fill="#141414"/><svg x="60.53" y="13.00" width="178.94" height="44.00" viewBox="53.98 34.39 829.11 203.88">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="470.1" y="145.08" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="back-type-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="70" font-weight="700" x="470.1" y="233.37" text-anchor="middle" xml:space="preserve">studio</text>
+</defs>
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#ec3d9a" stroke="#ec3d9a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#2a1a3a"/></g>
+</svg><text id="back-blurb" x="150.00" y="156.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:9.00px;fill:#141414">{{BLURB}}</text><svg x="90.00" y="172.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="clip-top"><rect x="472.0" y="25.0" width="306" height="86"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(625.00 68.00) rotate(180) translate(-150.00 -40.00)"><rect x="-3" y="-3" width="306" height="86" fill="#14b7c1"/><rect x="33.13" y="9.00" width="233.74" height="62.00" rx="3" fill="#141414"/><svg x="36.13" y="12.00" width="227.74" height="56.00" viewBox="53.98 34.39 829.11 203.88">
+
+
+<defs>
+<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="470.1" y="145.08" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="top-type-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="70" font-weight="700" x="470.1" y="233.37" text-anchor="middle" xml:space="preserve">studio</text>
+</defs>
+
+<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#ec3d9a" stroke="#ec3d9a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#2a1a3a"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_top"><rect x="473.5" y="-3.0" width="303" height="34.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(625.00 14.00) rotate(180) translate(-148.50 -14.00)"><rect x="-3" y="-3" width="303" height="34.0" fill="#14b7c1"/></g></g>
+<clipPath id="clip-bottom"><rect x="92.0" y="305.0" width="306" height="86"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(245.00 348.00) rotate(0) translate(-150.00 -40.00)"><rect x="-3" y="-3" width="306" height="86" fill="#14b7c1"/><rect x="72.00" y="18.56" width="156.00" height="42.88" rx="3" fill="#141414"/><svg x="75.00" y="21.56" width="150.00" height="36.88" viewBox="53.98 34.39 829.11 203.88">
+
+
+<defs>
+<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="470.1" y="145.08" text-anchor="middle" xml:space="preserve">Charmstorm</text>
+<text id="bottom-type-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="70" font-weight="700" x="470.1" y="233.37" text-anchor="middle" xml:space="preserve">studio</text>
+</defs>
+
+<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#ffffff" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#ec3d9a" stroke="#ec3d9a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#2a1a3a"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="93.5" y="385.0" width="303" height="34.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(245.00 402.00) rotate(0) translate(-148.50 -14.00)"><rect x="-3" y="-3" width="303" height="34.0" fill="#14b7c1"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="113.00" width="70.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="100.00" y="113.00" width="290.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="400.00" y="113.00" width="70.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="480.00" y="113.00" width="290.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="480.00" y="33.00" width="290.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="481.50" y="5.00" width="287.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="100.00" y="313.00" width="290.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+  <rect x="101.50" y="393.00" width="287.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.483;stroke-dasharray:2.415 2.415"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,121.50 15.00,108.00 15.00,308.00 0.00,294.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.483" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M395.00,388.00 L95.00,388.00 M475.00,28.00 L775.00,28.00 M95.00,308.00 L15.00,308.00 L15.00,108.00 L95.00,108.00 L95.00,308.00 L395.00,308.00 L395.00,108.00 L775.00,108.00 M475.00,108.00 L475.00,308.00 L395.00,308.00" style="fill:none;stroke:#00a651;stroke-width:0.805;stroke-dasharray:6.44 3.22"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M95.00,388.00 L95.00,308.00 L94.00,322.00 L64.20,364.00 L16.00,364.00 L15.00,308.00 L0.00,294.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L395.00,108.00 L396.00,52.00 L444.20,52.00 L474.00,94.00 L475.00,108.00 L475.00,28.00 L476.50,28.01 L476.50,22.40 L476.93,18.03 L478.21,13.83 L480.28,9.96 L483.06,6.56 L486.46,3.78 L490.33,1.71 L494.53,0.43 L498.90,0.00 L751.10,0.00 L755.47,0.43 L759.67,1.71 L763.54,3.78 L766.94,6.56 L769.72,9.96 L771.79,13.83 L773.07,18.03 L773.50,22.40 L773.50,28.00 L775.00,28.00 L775.00,308.00 L475.00,308.00 L474.00,364.00 L425.80,364.00 L396.00,322.00 L395.00,308.00 L395.00,388.00 L393.50,388.00 L393.50,393.60 L393.07,397.97 L391.79,402.17 L389.72,406.04 L386.94,409.44 L383.54,412.22 L379.67,414.29 L375.47,415.57 L371.10,416.00 L118.90,416.00 L114.53,415.57 L110.33,414.29 L106.46,412.22 L103.06,409.44 L100.28,406.04 L98.21,402.17 L96.93,397.97 L96.50,393.60 L96.50,388.00 L95.00,388.00 M475.00,28.00 L476.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:0.805"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="444.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/charmstorm-letter-studio · </text>
+  <text x="-11.00" y="455.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=200 D=80 glue=15.0 tuck=28.0 dust=56.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="466.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

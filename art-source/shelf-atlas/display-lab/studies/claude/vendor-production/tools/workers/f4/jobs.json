@@ -1,0 +1,1344 @@
+[
+ {
+  "job": "gear/patchbay-mini-synth",
+  "format": "carton",
+  "mm": "360x300x120",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1152x864",
+    "face_mm_WxH": "360x270",
+    "px_per_mm": "3.20",
+    "aspect_flag": "MISMATCH +11%"
+   }
+  ]
+ },
+ {
+  "job": "retail/echo-pulse-makers",
+  "format": "carton",
+  "mm": "420x420x160",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "644x644",
+    "face_mm_WxH": "420x420",
+    "px_per_mm": "1.53",
+    "aspect_flag": "ok"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "",
+    "px_WxH": "102x156",
+    "face_mm_WxH": "274.6x420",
+    "px_per_mm": "0.37",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "retail/think-drip-makers",
+  "format": "carton",
+  "mm": "300x300x50",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "210x388",
+    "face_mm_WxH": "162.4x300",
+    "px_per_mm": "1.29",
+    "aspect_flag": "MISMATCH -46%"
+   }
+  ]
+ },
+ {
+  "job": "retail/tideform-makers",
+  "format": "carton",
+  "mm": "300x300x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "223x282",
+    "face_mm_WxH": "237.2x300",
+    "px_per_mm": "0.94",
+    "aspect_flag": "MISMATCH -21%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "323x248",
+    "face_mm_WxH": "300x230.3",
+    "px_per_mm": "1.08",
+    "aspect_flag": "MISMATCH +30%"
+   }
+  ]
+ },
+ {
+  "job": "gear/arrowhead-ranch-trail-shelter",
+  "format": "carton",
+  "mm": "700x450x300",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1152x864",
+    "face_mm_WxH": "600x450",
+    "px_per_mm": "1.92",
+    "aspect_flag": "MISMATCH -14%"
+   }
+  ]
+ },
+ {
+  "job": "gear/bunker-boy-trail-beacon",
+  "format": "blister",
+  "mm": "200x300x40",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "449x740",
+    "face_mm_WxH": "182x300",
+    "px_per_mm": "2.47",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "gear/campoodle-nesting-flask",
+  "format": "blister",
+  "mm": "220x315x90",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "864x1152",
+    "face_mm_WxH": "220x293.3",
+    "px_per_mm": "3.93",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "gear/ravine-club-trail-pack",
+  "format": "hang",
+  "mm": "350x450x150",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "350x437.3",
+    "px_per_mm": "3.21",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "retail/buck-wild-camp-kitchen",
+  "format": "carton",
+  "mm": "279x315x150",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1255x1225",
+    "face_mm_WxH": "279x272.3",
+    "px_per_mm": "4.50",
+    "aspect_flag": "MISMATCH +16%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "",
+    "px_WxH": "648x475",
+    "face_mm_WxH": "279x204.5",
+    "px_per_mm": "2.32",
+    "aspect_flag": "n/a"
+   },
+   {
+    "face_file": "face-3.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "392x602",
+    "face_mm_WxH": "205.1x315",
+    "px_per_mm": "1.91",
+    "aspect_flag": "MISMATCH -26%"
+   },
+   {
+    "face_file": "face-4.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "581x584",
+    "face_mm_WxH": "279x280.4",
+    "px_per_mm": "2.08",
+    "aspect_flag": "MISMATCH +12%"
+   },
+   {
+    "face_file": "face-5.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "633x530",
+    "face_mm_WxH": "279x233.6",
+    "px_per_mm": "2.27",
+    "aspect_flag": "MISMATCH +35%"
+   }
+  ]
+ },
+ {
+  "job": "retail/zipzap-camp-goods-foldout",
+  "format": "carton",
+  "mm": "600x400x300",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1536x1024",
+    "face_mm_WxH": "600x400",
+    "px_per_mm": "2.56",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "studies/field-office-press-pocket-guide",
+  "format": "carton",
+  "mm": "150x220x20",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "720x1372",
+    "face_mm_WxH": "115.5x220",
+    "px_per_mm": "6.24",
+    "aspect_flag": "MISMATCH -23%"
+   }
+  ]
+ },
+ {
+  "job": "studies/nightcrawler-field-lamp",
+  "format": "carton",
+  "mm": "200x315x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "991x1505",
+    "face_mm_WxH": "200x303.7",
+    "px_per_mm": "4.96",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "gear/coat-field-folding-room",
+  "format": "carton",
+  "mm": "500x400x120",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1536x1024",
+    "face_mm_WxH": "500x333.3",
+    "px_per_mm": "3.07",
+    "aspect_flag": "MISMATCH +20%"
+   }
+  ]
+ },
+ {
+  "job": "gear/precision-finish-craft-paints",
+  "format": "carton",
+  "mm": "360x200x197",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1536x1024",
+    "face_mm_WxH": "300x200",
+    "px_per_mm": "5.12",
+    "aspect_flag": "MISMATCH -17%"
+   }
+  ]
+ },
+ {
+  "job": "toys/doodlevolt-stroke-kit",
+  "format": "carton",
+  "mm": "300x300x60",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1257x400",
+    "face_mm_WxH": "300x95.5",
+    "px_per_mm": "4.19",
+    "aspect_flag": "MISMATCH +214%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1306x929",
+    "face_mm_WxH": "300x213.4",
+    "px_per_mm": "4.35",
+    "aspect_flag": "MISMATCH +41%"
+   }
+  ]
+ },
+ {
+  "job": "toys/kiln-and-line-light-tiles",
+  "format": "carton",
+  "mm": "300x300x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1084x952",
+    "face_mm_WxH": "300x263.5",
+    "px_per_mm": "3.61",
+    "aspect_flag": "MISMATCH +14%"
+   }
+  ]
+ },
+ {
+  "job": "toys/paintpuddle-studio-roller-pods",
+  "format": "carton",
+  "mm": "200x200x60",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "top",
+    "face_label": "",
+    "px_WxH": "1139x1148",
+    "face_mm_WxH": "59.5x60",
+    "px_per_mm": "19.13",
+    "aspect_flag": "MISMATCH -70%"
+   }
+  ]
+ },
+ {
+  "job": "toys/scribblepop-star-stamps",
+  "format": "carton",
+  "mm": "200x200x60",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "578x704",
+    "face_mm_WxH": "164.2x200",
+    "px_per_mm": "3.52",
+    "aspect_flag": "MISMATCH -18%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "",
+    "px_WxH": "1156x712",
+    "face_mm_WxH": "200x123.2",
+    "px_per_mm": "5.78",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "gear/fix-flow-effects-dial",
+  "format": "carton",
+  "mm": "300x300x120",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1138x1177",
+    "face_mm_WxH": "290.1x300",
+    "px_per_mm": "3.92",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "gear/lord-of-the-dings-chime-game",
+  "format": "carton",
+  "mm": "300x540x120",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1254x1254",
+    "face_mm_WxH": "300x300",
+    "px_per_mm": "4.18",
+    "aspect_flag": "MISMATCH +80%"
+   }
+  ]
+ },
+ {
+  "job": "retail/taffy-circuit-pixel-pod",
+  "format": "carton",
+  "mm": "340x206x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1254x1254",
+    "face_mm_WxH": "206x206",
+    "px_per_mm": "6.09",
+    "aspect_flag": "MISMATCH -39%"
+   }
+  ]
+ },
+ {
+  "job": "retail/wildflower-frequency-sound-vase",
+  "format": "carton",
+  "mm": "300x540x300",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1254x1254",
+    "face_mm_WxH": "300x300",
+    "px_per_mm": "4.18",
+    "aspect_flag": "MISMATCH +80%"
+   }
+  ]
+ },
+ {
+  "job": "studies/jireh-rift-echo-drums",
+  "format": "carton",
+  "mm": "540x540x240",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1152x864",
+    "face_mm_WxH": "540x405",
+    "px_per_mm": "2.13",
+    "aspect_flag": "MISMATCH +33%"
+   }
+  ]
+ },
+ {
+  "job": "toys/baby-muscles-grip-rattle",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "die-cut backer card with rattle",
+    "px_WxH": "666x890",
+    "face_mm_WxH": "402.6x538",
+    "px_per_mm": "1.65",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "toys/fuzzy-theory-plush-and-clip",
+  "format": "carton",
+  "mm": "329x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "open-front cradle with plush",
+    "px_WxH": "588x718",
+    "face_mm_WxH": "270.3x330",
+    "px_per_mm": "2.18",
+    "aspect_flag": "MISMATCH -18%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "hanging card with bag charm",
+    "px_WxH": "250x552",
+    "face_mm_WxH": "149.5x330",
+    "px_per_mm": "1.67",
+    "aspect_flag": "MISMATCH -55%"
+   }
+  ]
+ },
+ {
+  "job": "gear/bloblight-lamp-pair",
+  "format": "carton",
+  "mm": "428x533x300",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "detail",
+    "face_label": "BlobLight wordmark sign",
+    "px_WxH": "955x370",
+    "face_mm_WxH": "428x165.8",
+    "px_per_mm": "2.23",
+    "aspect_flag": "n/a"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "lamp pair on table (product art)",
+    "px_WxH": "590x400",
+    "face_mm_WxH": "428x290.2",
+    "px_per_mm": "1.38",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "gear/pogoform-play-furniture",
+  "format": "loose",
+  "mm": "1800x600x900",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "department sign, felt frame",
+    "px_WxH": "1344x756",
+    "face_mm_WxH": "1066.7x600",
+    "px_per_mm": "1.26",
+    "aspect_flag": "MISMATCH -41%"
+   }
+  ]
+ },
+ {
+  "job": "studies/snugbug-nook",
+  "format": "pouch",
+  "mm": "338x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "die-cut Pillow Forts sign",
+    "px_WxH": "1063x686",
+    "face_mm_WxH": "338x218.1",
+    "px_per_mm": "3.14",
+    "aspect_flag": "MISMATCH +51%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "Snugbug Home quilted plaque",
+    "px_WxH": "980x186",
+    "face_mm_WxH": "338x64.2",
+    "px_per_mm": "2.90",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/peppermoon-crescent-light",
+  "format": "carton",
+  "mm": "400x323x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "open-front carton",
+    "px_WxH": "492x972",
+    "face_mm_WxH": "163.5x323",
+    "px_per_mm": "3.01",
+    "aspect_flag": "MISMATCH -59%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "carton header panel",
+    "px_WxH": "492x214",
+    "face_mm_WxH": "400x174",
+    "px_per_mm": "1.23",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/phantom-picnic-pouch",
+  "format": "carton",
+  "mm": "250x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "open-front carton, top-down",
+    "px_WxH": "912x658",
+    "face_mm_WxH": "250x180.4",
+    "px_per_mm": "3.65",
+    "aspect_flag": "MISMATCH +83%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "bottom rail (GUESTS FOR TWO)",
+    "px_WxH": "903x68",
+    "face_mm_WxH": "250x18.8",
+    "px_per_mm": "3.61",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/plushtosh-pillow-wrap",
+  "format": "pouch",
+  "mm": "338x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "tray front panel with padded letters",
+    "px_WxH": "1066x150",
+    "face_mm_WxH": "338x47.6",
+    "px_per_mm": "3.15",
+    "aspect_flag": "MISMATCH +594%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "tray with plush (catalog tile)",
+    "px_WxH": "1080x790",
+    "face_mm_WxH": "338x247.2",
+    "px_per_mm": "3.20",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/nibbin-letter-board",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "open-front carton",
+    "px_WxH": "916x659",
+    "face_mm_WxH": "417x300",
+    "px_per_mm": "2.20",
+    "aspect_flag": "MISMATCH +79%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "top header panel",
+    "px_WxH": "916x162",
+    "face_mm_WxH": "417x73.7",
+    "px_per_mm": "2.20",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/oddbean-learning-goods-slider-panel",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "activity panel in open tray",
+    "px_WxH": "1272x648",
+    "face_mm_WxH": "417x212.4",
+    "px_per_mm": "3.05",
+    "aspect_flag": "MISMATCH +153%"
+   }
+  ]
+ },
+ {
+  "job": "toys/oddsock-club-letter-drawer",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "top",
+    "face_label": "drawer-box lid (navy textile)",
+    "px_WxH": "717x584",
+    "face_mm_WxH": "278.7x227",
+    "px_per_mm": "2.57",
+    "aspect_flag": "MISMATCH -33%"
+   }
+  ]
+ },
+ {
+  "job": "toys/soft-apocalypse-blocks",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "four-block plush set in tray",
+    "px_WxH": "1520x842",
+    "face_mm_WxH": "417x231",
+    "px_per_mm": "3.65",
+    "aspect_flag": "MISMATCH +133%"
+   }
+  ]
+ },
+ {
+  "job": "gear/basement-ufo-star-jacket",
+  "format": "hang",
+  "mm": "600x1000x100",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "full-bleed fashion poster",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "600x749.7",
+    "px_per_mm": "1.87",
+    "aspect_flag": "MISMATCH +33%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "Basement UFO logo",
+    "px_WxH": "870x378",
+    "face_mm_WxH": "600x260.7",
+    "px_per_mm": "1.45",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "gear/cloudberry-rain-loop-cape",
+  "format": "hang",
+  "mm": "600x1100x100",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "high-key fashion poster",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "600x749.7",
+    "px_per_mm": "1.87",
+    "aspect_flag": "MISMATCH +47%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "Cloudberry Rain logo",
+    "px_WxH": "790x330",
+    "face_mm_WxH": "600x250.6",
+    "px_per_mm": "1.32",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "retail/bohemian-blends-hangtag",
+  "format": "hang",
+  "mm": "500x900x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "hang tag front",
+    "px_WxH": "661x944",
+    "face_mm_WxH": "500x714.1",
+    "px_per_mm": "1.32",
+    "aspect_flag": "MISMATCH +26%"
+   }
+  ]
+ },
+ {
+  "job": "retail/odd-orchid-apparel",
+  "format": "loose",
+  "mm": "2400x3000x50",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "2:1 apparel department graphic",
+    "px_WxH": "1344x756",
+    "face_mm_WxH": "2400x1350",
+    "px_per_mm": "0.56",
+    "aspect_flag": "MISMATCH +122%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "knitwear photo panel",
+    "px_WxH": "732x701",
+    "face_mm_WxH": "2400x2298.4",
+    "px_per_mm": "0.30",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "retail/velvet-zip-letter-pockets",
+  "format": "hang",
+  "mm": "500x900x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "suede mounting board demo",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "500x624.8",
+    "px_per_mm": "2.24",
+    "aspect_flag": "MISMATCH +44%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "Velvet Zip patch logo",
+    "px_WxH": "688x406",
+    "face_mm_WxH": "500x295.1",
+    "px_per_mm": "1.38",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "toys/packier-expedition-pack",
+  "format": null
+ },
+ {
+  "job": "gear/blinkcase-orbit-charm",
+  "format": "blister",
+  "mm": "120x200x30",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "square campaign still",
+    "px_WxH": "1254x1254",
+    "face_mm_WxH": "120x120",
+    "px_per_mm": "10.45",
+    "aspect_flag": "MISMATCH +67%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "blinkcase logo",
+    "px_WxH": "800x204",
+    "face_mm_WxH": "120x30.6",
+    "px_per_mm": "6.67",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "gear/charmstorm-letter-studio",
+  "format": "carton",
+  "mm": "300x200x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "maker kit, overhead flat lay",
+    "px_WxH": "1536x1024",
+    "face_mm_WxH": "300x200",
+    "px_per_mm": "5.12",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "gear/clink-club-chime-bracelet",
+  "format": "carton",
+  "mm": "200x200x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "blister card with hang slot",
+    "px_WxH": "1096x1192",
+    "face_mm_WxH": "183.9x200",
+    "px_per_mm": "5.96",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "retail/velvet-comet-orbit-pouch",
+  "format": "hang",
+  "mm": "200x300x40",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "4:5 display card",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "200x249.9",
+    "px_per_mm": "5.61",
+    "aspect_flag": "MISMATCH +20%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "Velvet Comet mark",
+    "px_WxH": "730x368",
+    "face_mm_WxH": "200x100.8",
+    "px_per_mm": "3.65",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "studies/static-bloom-ear-cuffs",
+  "format": "blister",
+  "mm": "120x200x30",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "full-bleed merchandiser poster",
+    "px_WxH": "1122x1402",
+    "face_mm_WxH": "120x149.9",
+    "px_per_mm": "9.35",
+    "aspect_flag": "MISMATCH +33%"
+   }
+  ]
+ },
+ {
+  "job": "toys/loopie-charm-stand",
+  "format": "loose",
+  "mm": "300x400x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "presentation box, top-down",
+    "px_WxH": "954x1204",
+    "face_mm_WxH": "300x378.6",
+    "px_per_mm": "3.18",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "studies/mikes-hidden-workshop",
+  "format": "carton",
+  "mm": "300x320x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x256",
+    "face_mm_WxH": "160x320",
+    "px_per_mm": "0.80",
+    "aspect_flag": "MISMATCH -47%"
+   }
+  ]
+ },
+ {
+  "job": "gear/turbo-fern-identity",
+  "format": "blister",
+  "mm": "200x300x40",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1082x504",
+    "face_mm_WxH": "200x93.2",
+    "px_per_mm": "5.41",
+    "aspect_flag": "MISMATCH +222%"
+   }
+  ]
+ },
+ {
+  "job": "retail/jelly-milk-queue-board",
+  "format": "loose",
+  "mm": "600x1100x400",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "864x1152",
+    "face_mm_WxH": "600x800",
+    "px_per_mm": "1.44",
+    "aspect_flag": "MISMATCH +38%"
+   }
+  ]
+ },
+ {
+  "job": "retail/jelly-milk-side-menu",
+  "format": "loose",
+  "mm": "355x640x255",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1344x756",
+    "face_mm_WxH": "355x199.7",
+    "px_per_mm": "3.79",
+    "aspect_flag": "MISMATCH +221%"
+   }
+  ]
+ },
+ {
+  "job": "retail/melt-house-counter",
+  "format": "loose",
+  "mm": "355x640x255",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1294x705",
+    "face_mm_WxH": "355x193.4",
+    "px_per_mm": "3.65",
+    "aspect_flag": "MISMATCH +231%"
+   }
+  ]
+ },
+ {
+  "job": "retail/sprout-riot-menu",
+  "format": "loose",
+  "mm": "355x640x255",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "1344x756",
+    "face_mm_WxH": "355x199.7",
+    "px_per_mm": "3.79",
+    "aspect_flag": "MISMATCH +221%"
+   }
+  ]
+ },
+ {
+  "job": "retail/rh-hvac-access-panel",
+  "format": "carton",
+  "mm": "330x425x250",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "225x329",
+    "face_mm_WxH": "290.7x425",
+    "px_per_mm": "0.77",
+    "aspect_flag": "MISMATCH -12%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "464x368",
+    "face_mm_WxH": "330x261.7",
+    "px_per_mm": "1.41",
+    "aspect_flag": "MISMATCH +62%"
+   }
+  ]
+ },
+ {
+  "job": "retail/power-pros-dock",
+  "format": "carton",
+  "mm": "900x350x290",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "back",
+    "face_label": "",
+    "px_WxH": "533x491",
+    "face_mm_WxH": "379.9x350",
+    "px_per_mm": "1.40",
+    "aspect_flag": "MISMATCH -58%"
+   }
+  ]
+ },
+ {
+  "job": "retail/vitra-floor-track-tiles",
+  "format": "carton",
+  "mm": "900x350x290",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "350x350",
+    "px_per_mm": "0.37",
+    "aspect_flag": "MISMATCH -61%"
+   }
+  ]
+ },
+ {
+  "job": "studies/gritvow-plate",
+  "format": "carton",
+  "mm": "300x330x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "side",
+    "face_label": "",
+    "px_WxH": "477x134",
+    "face_mm_WxH": "200x56.2",
+    "px_per_mm": "2.38",
+    "aspect_flag": "MISMATCH +487%"
+   }
+  ]
+ },
+ {
+  "job": "studies/gritvow-sweepvolt",
+  "format": "carton",
+  "mm": "300x330x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "172x46",
+    "face_mm_WxH": "300x80.2",
+    "px_per_mm": "0.57",
+    "aspect_flag": "MISMATCH +311%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-bloblight",
+  "format": "carton",
+  "mm": "428x533x300",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "428x428",
+    "px_per_mm": "0.30",
+    "aspect_flag": "MISMATCH +25%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-bubble-gel",
+  "format": "hang",
+  "mm": "110x330x110",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "110x110",
+    "px_per_mm": "1.16",
+    "aspect_flag": "MISMATCH +200%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-cobalt-glaze",
+  "format": "loose",
+  "mm": "110x180x110",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "256x128",
+    "face_mm_WxH": "110x55",
+    "px_per_mm": "2.33",
+    "aspect_flag": "MISMATCH +227%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "64x128",
+    "face_mm_WxH": "90x180",
+    "px_per_mm": "0.71",
+    "aspect_flag": "MISMATCH -18%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-double-slime",
+  "format": "jar",
+  "mm": "428x300x428",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "512x64",
+    "face_mm_WxH": "428x53.5",
+    "px_per_mm": "1.20",
+    "aspect_flag": "MISMATCH +461%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-glow-fangs",
+  "format": "blister",
+  "mm": "659x735x610",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "64x128",
+    "face_mm_WxH": "367.5x735",
+    "px_per_mm": "0.17",
+    "aspect_flag": "MISMATCH -44%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-iridescent-serif",
+  "format": "hang",
+  "mm": "500x900x80",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "256x256",
+    "face_mm_WxH": "500x500",
+    "px_per_mm": "0.51",
+    "aspect_flag": "MISMATCH +80%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "",
+    "px_WxH": "628x916",
+    "face_mm_WxH": "500x729.3",
+    "px_per_mm": "1.26",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-liquid-chrome",
+  "format": "can",
+  "mm": "200x120x200",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "256x128",
+    "face_mm_WxH": "200x100",
+    "px_per_mm": "1.28",
+    "aspect_flag": "MISMATCH +20%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-orange-blue-flock",
+  "format": "carton",
+  "mm": "329x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "329x329",
+    "px_per_mm": "0.39",
+    "aspect_flag": "ok"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "329x329",
+    "px_per_mm": "0.39",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-packed-beads",
+  "format": "carton",
+  "mm": "300x271x370",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "256x256",
+    "face_mm_WxH": "271x271",
+    "px_per_mm": "0.94",
+    "aspect_flag": "ok"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-rainbow-panels",
+  "format": "carton",
+  "mm": "417x538x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "417x417",
+    "px_per_mm": "0.31",
+    "aspect_flag": "MISMATCH +29%"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-red-lacquer",
+  "format": "carton",
+  "mm": "326x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "64x128",
+    "face_mm_WxH": "165x330",
+    "px_per_mm": "0.39",
+    "aspect_flag": "MISMATCH -49%"
+   },
+   {
+    "face_file": "face-2.png",
+    "face_role": "detail",
+    "face_label": "",
+    "px_WxH": "1190x1082",
+    "face_mm_WxH": "326x296.4",
+    "px_per_mm": "3.65",
+    "aspect_flag": "n/a"
+   }
+  ]
+ },
+ {
+  "job": "studies/finish-ruby-gummy",
+  "format": "carton",
+  "mm": "326x330x227",
+  "faces": [
+   {
+    "face_file": "face.png",
+    "face_role": "front",
+    "face_label": "",
+    "px_WxH": "128x128",
+    "face_mm_WxH": "326x326",
+    "px_per_mm": "0.39",
+    "aspect_flag": "ok"
+   }
+  ]
+ }
+]

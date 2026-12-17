@@ -1,0 +1,133 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__snugbug-nook/dieline.json",
+   "commit": null,
+   "sha256": "6d25921ed8d71f03cccb61423c6a1a2fa77fbb1b91664773c011610f07294cf4"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__snugbug-nook-flat-hi.png",
+   "commit": null,
+   "sha256": "12eb48a95da6b9fa133612263a61549ca1753dbd9cb8b60bf42d3eee3126e1a0"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__snugbug-nook/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "114377518a0604ea41fc69b7063b5c17d40c326a41b4468f09794fa763279062",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.9837,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.984 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    985
+   ],
+   "size_mm": [
+    338,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.484863
+   ],
+   "uv_gl": [
+    0.003906,
+    0.515137,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    985
+   ],
+   "size_mm": [
+    338,
+    330
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.484863
+   ],
+   "uv_gl": [
+    0.503906,
+    0.515137,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1009,
+    1008,
+    677
+   ],
+   "size_mm": [
+    338,
+    227.0
+   ],
+   "uv": [
+    0.003906,
+    0.492676,
+    0.496094,
+    0.823242
+   ],
+   "uv_gl": [
+    0.003906,
+    0.176758,
+    0.496094,
+    0.507324
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 338,
+   "H": 330,
+   "gusset": 113.5,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__snugbug-nook/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__snugbug-nook-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__snugbug-nook/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:22Z"
+ }
+}

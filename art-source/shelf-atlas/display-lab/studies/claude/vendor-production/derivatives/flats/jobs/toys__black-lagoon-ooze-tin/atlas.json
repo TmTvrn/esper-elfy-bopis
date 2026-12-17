@@ -1,0 +1,180 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat-dieline.json",
+   "commit": null,
+   "sha256": "d139852cc40a041365656c61366f1fac27bf6441f0587ae7d468aa769a11e131"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "1bf44100ad3630ba523bf499b8821f0d8319856e50b722be87a37293e0bdee75",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.5458,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.546 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    909,
+    909
+   ],
+   "size_mm": [
+    200,
+    200
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.447754,
+    0.447754
+   ],
+   "uv_gl": [
+    0.003906,
+    0.552246,
+    0.447754,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    933,
+    8,
+    714,
+    545
+   ],
+   "size_mm": [
+    157.08,
+    120.0
+   ],
+   "uv": [
+    0.455566,
+    0.003906,
+    0.804199,
+    0.27002
+   ],
+   "uv_gl": [
+    0.455566,
+    0.72998,
+    0.804199,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    933,
+    714,
+    545
+   ],
+   "size_mm": [
+    157.08,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.455566,
+    0.352539,
+    0.72168
+   ],
+   "uv_gl": [
+    0.003906,
+    0.27832,
+    0.352539,
+    0.544434
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    738,
+    933,
+    714,
+    545
+   ],
+   "size_mm": [
+    157.08,
+    120.0
+   ],
+   "uv": [
+    0.360352,
+    0.455566,
+    0.708984,
+    0.72168
+   ],
+   "uv_gl": [
+    0.360352,
+    0.27832,
+    0.708984,
+    0.544434
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1494,
+    714,
+    545
+   ],
+   "size_mm": [
+    157.08,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.729492,
+    0.352539,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.352539,
+    0.270508
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 628.32,
+   "H": 120.0,
+   "dia": 200.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__black-lagoon-ooze-tin-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:04Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

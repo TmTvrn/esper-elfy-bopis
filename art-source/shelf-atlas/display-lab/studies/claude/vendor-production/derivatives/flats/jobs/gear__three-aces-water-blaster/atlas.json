@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-water-blaster-dl-atlas.json",
+   "commit": null,
+   "sha256": "97192cda5d5039e381403077e1cc0ed4dd163bf166de38652eec2f10a92265ca"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-water-blaster-art.png",
+   "commit": null,
+   "sha256": "50114a089d93d20e87111e3858f09abf719e5b593ec2e0b54e20a898e4aae377"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-water-blaster/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a3ce839c7fb6e04c4ed9663d494a540052820d1139383e325a3621349d238eb6",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.205,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.205 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    331,
+    661
+   ],
+   "size_mm": [
+    150.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.165527,
+    0.32666
+   ],
+   "uv_gl": [
+    0.003906,
+    0.67334,
+    0.165527,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    355,
+    8,
+    1102,
+    661
+   ],
+   "size_mm": [
+    500.0,
+    300.0
+   ],
+   "uv": [
+    0.17334,
+    0.003906,
+    0.711426,
+    0.32666
+   ],
+   "uv_gl": [
+    0.17334,
+    0.67334,
+    0.711426,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1473,
+    8,
+    331,
+    661
+   ],
+   "size_mm": [
+    150.0,
+    300.0
+   ],
+   "uv": [
+    0.719238,
+    0.003906,
+    0.880859,
+    0.32666
+   ],
+   "uv_gl": [
+    0.719238,
+    0.67334,
+    0.880859,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    685,
+    1102,
+    661
+   ],
+   "size_mm": [
+    500.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.334473,
+    0.541992,
+    0.657227
+   ],
+   "uv_gl": [
+    0.003906,
+    0.342773,
+    0.541992,
+    0.665527
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1362,
+    1102,
+    331
+   ],
+   "size_mm": [
+    500.0,
+    150.0
+   ],
+   "uv": [
+    0.003906,
+    0.665039,
+    0.541992,
+    0.82666
+   ],
+   "uv_gl": [
+    0.003906,
+    0.17334,
+    0.541992,
+    0.334961
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1709,
+    1102,
+    331
+   ],
+   "size_mm": [
+    500.0,
+    150.0
+   ],
+   "uv": [
+    0.003906,
+    0.834473,
+    0.541992,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.541992,
+    0.165527
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 500.0,
+   "H": 300.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-water-blaster-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-water-blaster-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-water-blaster/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:52Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-water-blaster/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 2.69 px/mm"
+}

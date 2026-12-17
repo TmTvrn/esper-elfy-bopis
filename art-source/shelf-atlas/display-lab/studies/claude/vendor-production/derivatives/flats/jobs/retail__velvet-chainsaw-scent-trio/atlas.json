@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/dieline.json",
+   "commit": null,
+   "sha256": "5ef9d122d5b85ba6c2e91aa03840403c8c5df9e4f4be910789d3759513786535"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__velvet-chainsaw-scent-trio/art.png",
+   "commit": null,
+   "sha256": "5ee168c8b09031140e62c3ae97e87b574e5122673013f13db9bdc313213d927d"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a33c26539ecaf716ee7ac6ab9c262c72f927848e0762abaa24c9f72e8ffdfb78",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.2021,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.202 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    80.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.167969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.667969,
+    0.167969,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    360,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    240.0,
+    160.0
+   ],
+   "uv": [
+    0.175781,
+    0.003906,
+    0.667969,
+    0.332031
+   ],
+   "uv_gl": [
+    0.175781,
+    0.667969,
+    0.667969,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1384,
+    8,
+    336,
+    672
+   ],
+   "size_mm": [
+    80.0,
+    160.0
+   ],
+   "uv": [
+    0.675781,
+    0.003906,
+    0.839844,
+    0.332031
+   ],
+   "uv_gl": [
+    0.675781,
+    0.667969,
+    0.839844,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    696,
+    1008,
+    672
+   ],
+   "size_mm": [
+    240.0,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.339844,
+    0.496094,
+    0.667969
+   ],
+   "uv_gl": [
+    0.003906,
+    0.332031,
+    0.496094,
+    0.660156
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    1032,
+    696,
+    1008,
+    336
+   ],
+   "size_mm": [
+    240.0,
+    80.0
+   ],
+   "uv": [
+    0.503906,
+    0.339844,
+    0.996094,
+    0.503906
+   ],
+   "uv_gl": [
+    0.503906,
+    0.496094,
+    0.996094,
+    0.660156
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1384,
+    1008,
+    336
+   ],
+   "size_mm": [
+    240.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.675781,
+    0.496094,
+    0.839844
+   ],
+   "uv_gl": [
+    0.003906,
+    0.160156,
+    0.496094,
+    0.324219
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 240.0,
+   "H": 160.0,
+   "D": 80.0,
+   "glue": 15.0,
+   "tuck": 28.0,
+   "dust": 56.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__velvet-chainsaw-scent-trio/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:41Z"
+ }
+}

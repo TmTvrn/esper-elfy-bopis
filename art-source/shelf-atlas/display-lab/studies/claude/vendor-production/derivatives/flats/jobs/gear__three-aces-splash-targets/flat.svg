@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1145.00mm" height="849.75mm" viewBox="-15.00 -15.00 1145.00 849.75">
+<title>gear/three-aces-splash-targets · Tip-back splash targets</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1145.00" height="849.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="162.00,743.00 164.77,602.00 166.96,617.27 108.79,698.00 13.03,698.00 12.01,591.35 -3.00,577.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 562.03,187.00 563.03,82.00 658.79,82.00 716.96,162.73 714.77,178.00 712.00,36.98 713.50,36.99 713.50,31.85 714.16,25.17 716.15,18.60 719.39,12.55 723.74,7.24 729.05,2.89 735.10,-0.35 741.67,-2.34 748.35,-3.00 1081.65,-3.00 1088.33,-2.34 1094.90,-0.35 1100.95,2.89 1106.26,7.24 1110.61,12.55 1113.85,18.60 1115.84,25.17 1116.50,31.85 1116.50,37.00 1118.00,37.00 1118.00,593.00 717.97,593.00 716.97,698.00 621.21,698.00 563.04,617.27 565.23,602.00 568.00,743.00 566.50,743.00 566.50,748.15 565.84,754.83 563.85,761.40 560.61,767.45 556.26,772.76 550.95,777.11 544.90,780.35 538.33,782.34 531.65,783.00 198.35,783.00 191.67,782.34 185.10,780.35 179.05,777.11 173.74,772.76 169.39,767.45 166.15,761.40 164.16,754.83 163.50,748.15 163.50,743.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5725"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="150.00" height="400.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="400.00" height="400.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="150.00" height="400.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="400.00" height="400.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="400.00" height="150.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="397.00" height="40.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="400.00" height="150.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="397.00" height="40.00"/></clipPath></defs>
+<polygon points="162.00,743.00 164.77,602.00 166.96,617.27 108.79,698.00 13.03,698.00 12.01,591.35 -3.00,577.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 562.03,187.00 563.03,82.00 658.79,82.00 716.96,162.73 714.77,178.00 712.00,36.98 713.50,36.99 713.50,31.85 714.16,25.17 716.15,18.60 719.39,12.55 723.74,7.24 729.05,2.89 735.10,-0.35 741.67,-2.34 748.35,-3.00 1081.65,-3.00 1088.33,-2.34 1094.90,-0.35 1100.95,2.89 1106.26,7.24 1110.61,12.55 1113.85,18.60 1115.84,25.17 1116.50,31.85 1116.50,37.00 1118.00,37.00 1118.00,593.00 717.97,593.00 716.97,698.00 621.21,698.00 563.04,617.27 565.23,602.00 568.00,743.00 566.50,743.00 566.50,748.15 565.84,754.83 563.85,761.40 560.61,767.45 556.26,772.76 550.95,777.11 544.90,780.35 538.33,782.34 531.65,783.00 198.35,783.00 191.67,782.34 185.10,780.35 179.05,777.11 173.74,772.76 169.39,767.45 166.15,761.40 164.16,754.83 163.50,748.15 163.50,743.00" fill="#061f41" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(90.000 390.000) rotate(0) translate(-75.000 -200.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="150.00" height="400.00" fill="#061f41" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.96 257.54" x="12.00" y="54.27" width="126.00" height="61.46" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-splash-targets/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i1-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="i1-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+</defs>
+<rect id="i1-badge" x="14" y="14" width="499.96" height="229.54" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round"/>
+<g id="i1-type-line-1-layers"><use xlink:href="#i1-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#i1-type-line-1" fill="#ffffff"/></g>
+<g id="i1-type-line-2-layers"><use xlink:href="#i1-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#i1-type-line-2" fill="#8fd933"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(365.000 390.000) rotate(0) translate(-200.000 -200.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="400.00" height="400.00" fill="#062e5f" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/gear__three-aces-splash-targets/face.png" xlink:href="../../../faces/gear__three-aces-splash-targets/face.png" x="-0.00" y="66.67" width="400.00" height="266.67" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(640.000 390.000) rotate(0) translate(-75.000 -200.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="150.00" height="400.00" fill="#061f41" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.96 257.54" x="12.00" y="54.27" width="126.00" height="61.46" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-splash-targets/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i2-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="i2-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+</defs>
+<rect id="i2-badge" x="14" y="14" width="499.96" height="229.54" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round"/>
+<g id="i2-type-line-1-layers"><use xlink:href="#i2-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#i2-type-line-1" fill="#ffffff"/></g>
+<g id="i2-type-line-2-layers"><use xlink:href="#i2-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#i2-type-line-2" fill="#8fd933"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(915.000 390.000) rotate(0) translate(-200.000 -200.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="400.00" height="400.00" fill="#061f41" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.96 257.54" x="85.20" y="5.00" width="229.60" height="112.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-splash-targets/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i3-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="i3-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+</defs>
+<rect id="i3-badge" x="14" y="14" width="499.96" height="229.54" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round"/>
+<g id="i3-type-line-1-layers"><use xlink:href="#i3-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#i3-type-line-1" fill="#ffffff"/></g>
+<g id="i3-type-line-2-layers"><use xlink:href="#i3-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#i3-type-line-2" fill="#8fd933"/></g>
+</svg><text x="200.00" y="220.00" text-anchor="middle" style="font-family:Inter;font-size:24.00px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="80.00" y="367.00" width="240.00" height="28.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i4-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i4-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i4-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i4-study-mark-line-1-layers"><use xlink:href="#i4-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i4-study-mark-line-2-layers"><use xlink:href="#i4-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(915.000 115.000) rotate(180) translate(-200.000 -75.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="400.00" height="150.00" fill="#061f41" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.96 257.54" x="56.50" y="5.00" width="287.00" height="140.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-splash-targets/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i5-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="i5-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+</defs>
+<rect id="i5-badge" x="14" y="14" width="499.96" height="229.54" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round"/>
+<g id="i5-type-line-1-layers"><use xlink:href="#i5-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#i5-type-line-1" fill="#ffffff"/></g>
+<g id="i5-type-line-2-layers"><use xlink:href="#i5-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#i5-type-line-2" fill="#8fd933"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(915.000 20.000) rotate(180) translate(-198.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="397.00" height="40.00" fill="#061f41" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(365.000 665.000) rotate(0) translate(-200.000 -75.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="400.00" height="150.00" fill="#061f41" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.96 257.54" x="56.50" y="5.00" width="287.00" height="140.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__three-aces-splash-targets/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i6-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="-1.2" x="263.98" y="127.3" text-anchor="middle" xml:space="preserve">3 ACES</text>
+<text id="i6-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="74" font-weight="900" letter-spacing="1.48" x="263.98" y="193.14" text-anchor="middle" xml:space="preserve">SPLASH</text>
+</defs>
+<rect id="i6-badge" x="14" y="14" width="499.96" height="229.54" rx="28" fill="#14285e" stroke="#c9d2e0" stroke-width="4" stroke-linejoin="round"/>
+<g id="i6-type-line-1-layers"><use xlink:href="#i6-type-line-1" fill="#0b1838" stroke="#0b1838" stroke-width="24" stroke-linejoin="round"/><use xlink:href="#i6-type-line-1" fill="#ffffff"/></g>
+<g id="i6-type-line-2-layers"><use xlink:href="#i6-type-line-2" fill="#0b1838" stroke="#0b1838" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#i6-type-line-2" fill="#8fd933"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(365.000 760.000) rotate(0) translate(-198.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="397.00" height="40.00" fill="#061f41" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="170.00" y="195.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="570.00" y="195.00" width="140.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="720.00" y="195.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="720.00" y="45.00" width="390.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="721.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="170.00" y="595.00" width="390.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+  <rect x="171.50" y="745.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.687;stroke-dasharray:3.435 3.435"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,203.50 15.00,190.00 15.00,590.00 0.00,576.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.687" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M565.00,740.00 L165.00,740.00 M715.00,40.00 L1115.00,40.00 M165.00,590.00 L15.00,590.00 L15.00,190.00 L165.00,190.00 L165.00,590.00 L565.00,590.00 L565.00,190.00 L1115.00,190.00 M715.00,190.00 L715.00,590.00 L565.00,590.00" style="fill:none;stroke:#00a651;stroke-width:1.145;stroke-dasharray:9.16 4.58"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M165.00,740.00 L165.00,590.00 L164.00,616.25 L107.25,695.00 L16.00,695.00 L15.00,590.00 L0.00,576.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L565.00,190.00 L566.00,85.00 L657.25,85.00 L714.00,163.75 L715.00,190.00 L715.00,40.00 L716.50,40.01 L716.50,32.00 L717.11,25.76 L718.94,19.75 L721.89,14.22 L725.87,9.37 L730.72,5.39 L736.25,2.44 L742.26,0.61 L748.50,0.00 L1081.50,0.00 L1087.74,0.61 L1093.75,2.44 L1099.28,5.39 L1104.13,9.37 L1108.11,14.22 L1111.06,19.75 L1112.89,25.76 L1113.50,32.00 L1113.50,40.00 L1115.00,40.00 L1115.00,590.00 L715.00,590.00 L714.00,695.00 L622.75,695.00 L566.00,616.25 L565.00,590.00 L565.00,740.00 L563.50,740.00 L563.50,748.00 L562.89,754.24 L561.06,760.25 L558.11,765.78 L554.13,770.63 L549.28,774.61 L543.75,777.56 L537.74,779.39 L531.50,780.00 L198.50,780.00 L192.26,779.39 L186.25,777.56 L180.72,774.61 L175.87,770.63 L171.89,765.78 L168.94,760.25 L167.11,754.24 L166.50,748.00 L166.50,740.00 L165.00,740.00 M715.00,40.00 L716.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.145"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="808.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/three-aces-splash-targets · Tip-back splash targets</text>
+  <text x="-11.00" y="819.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=400.0 H=400.0 D=150.0 glue=15.0 tuck=40.0 dust=105.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="830.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

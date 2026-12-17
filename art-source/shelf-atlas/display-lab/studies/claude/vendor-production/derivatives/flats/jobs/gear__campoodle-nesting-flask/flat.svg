@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="516.40mm" height="419.27mm" viewBox="-15.00 -51.00 516.40 419.27">
+<title>gear/campoodle-nesting-flask flat · gear/campoodle-nesting-flask · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-51.00" width="516.40" height="419.27" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="263.57,310.28 263.40,308.55 263.40,6.45 263.57,4.72 264.12,2.92 265.01,1.26 266.20,-0.20 267.66,-1.39 269.32,-2.28 271.12,-2.83 272.85,-3.00 329.99,-3.00 336.03,-30.47 336.16,-31.76 336.67,-33.45 337.50,-35.01 338.63,-36.37 339.99,-37.50 341.55,-38.33 343.24,-38.84 344.85,-39.00 407.95,-39.00 409.56,-38.84 411.25,-38.33 412.81,-37.50 414.17,-36.37 415.30,-35.01 416.13,-33.45 416.64,-31.76 416.77,-30.47 422.81,-3.00 479.95,-3.00 481.68,-2.83 483.48,-2.28 485.14,-1.39 486.60,-0.20 487.79,1.26 488.68,2.92 489.23,4.72 489.40,6.45 489.40,308.55 489.23,310.28 488.68,312.08 487.79,313.74 486.60,315.20 485.14,316.39 483.48,317.28 481.68,317.83 479.95,318.00 272.85,318.00 271.12,317.83 269.32,317.28 267.66,316.39 266.20,315.20 265.01,313.74 264.12,312.08" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582"/>
+  <polygon points="-2.83,310.28 -3.00,308.55 -3.00,6.45 -2.83,4.72 -2.28,2.92 -1.39,1.26 -0.20,-0.20 1.26,-1.39 2.92,-2.28 4.72,-2.83 6.45,-3.00 63.59,-3.00 69.63,-30.47 69.76,-31.76 70.27,-33.45 71.10,-35.01 72.23,-36.37 73.59,-37.50 75.15,-38.33 76.84,-38.84 78.45,-39.00 141.55,-39.00 143.16,-38.84 144.85,-38.33 146.41,-37.50 147.77,-36.37 148.90,-35.01 149.73,-33.45 150.24,-31.76 150.37,-30.47 156.41,-3.00 213.55,-3.00 215.28,-2.83 217.08,-2.28 218.74,-1.39 220.20,-0.20 221.39,1.26 222.28,2.92 222.83,4.72 223.00,6.45 223.00,308.55 222.83,310.28 222.28,312.08 221.39,313.74 220.20,315.20 218.74,316.39 217.08,317.28 215.28,317.83 213.55,318.00 6.45,318.00 4.72,317.83 2.92,317.28 1.26,316.39 -0.20,315.20 -1.39,313.74 -2.28,312.08" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-front"><rect x="-3" y="-3" width="226" height="321"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(110.00 157.50) rotate(0) translate(-110.00 -157.50)"><rect x="-3" y="-3" width="226" height="321" fill="#f2ecde"/><image href="../../../faces/gear__campoodle-nesting-flask/face.png" xlink:href="../../../faces/gear__campoodle-nesting-flask/face.png" x="-10.37" y="-3.00" width="240.75" height="321.00" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-back"><rect x="263.4" y="-3" width="226" height="321"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(376.40 157.50) rotate(0) translate(-110.00 -157.50)"><rect x="-3" y="-3" width="226" height="321" fill="#f2ecde"/><svg x="16.99" y="17.60" width="186.02" height="69.30" viewBox="82.40 168.80 699.20 260.48">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="129.66" font-weight="900" letter-spacing="-3.89" x="432" y="272" text-anchor="middle" xml:space="preserve">Campoodle</text>
+<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="139.11" font-weight="900" letter-spacing="-2.78" x="445" y="420" text-anchor="middle" xml:space="preserve">outdoors</text>
+</defs>
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#1d4fc4" stroke="#1d4fc4" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#e8641c" stroke="#e8641c" stroke-width="6" stroke-linejoin="round"/></g>
+</svg><text id="back-blurb" x="110.00" y="245.70" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:9.90px;fill:#141414">{{BLURB}}</text><svg x="50.00" y="287.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="210.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492"/>
+  <rect x="271.40" y="5.00" width="210.00" height="305.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M266.53,309.69 L266.40,308.40 L266.40,6.60 L266.53,5.31 L266.90,4.07 L267.51,2.93 L268.33,1.93 L269.33,1.11 L270.47,0.50 L271.71,0.13 L273.00,0.00 L332.40,0.00 L339.00,-30.00 L339.12,-31.17 L339.46,-32.30 L340.01,-33.33 L340.76,-34.24 L341.67,-34.99 L342.70,-35.54 L343.83,-35.88 L345.00,-36.00 L407.80,-36.00 L408.97,-35.88 L410.10,-35.54 L411.13,-34.99 L412.04,-34.24 L412.79,-33.33 L413.34,-32.30 L413.68,-31.17 L413.80,-30.00 L420.40,0.00 L479.80,0.00 L481.09,0.13 L482.33,0.50 L483.47,1.11 L484.47,1.93 L485.29,2.93 L485.90,4.07 L486.27,5.31 L486.40,6.60 L486.40,308.40 L486.27,309.69 L485.90,310.93 L485.29,312.07 L484.47,313.07 L483.47,313.89 L482.33,314.50 L481.09,314.87 L479.80,315.00 L273.00,315.00 L271.71,314.87 L270.47,314.50 L269.33,313.89 L268.33,313.07 L267.51,312.07 L266.90,310.93 L266.53,309.69 M0.13,309.69 L0.00,308.40 L0.00,6.60 L0.13,5.31 L0.50,4.07 L1.11,2.93 L1.93,1.93 L2.93,1.11 L4.07,0.50 L5.31,0.13 L6.60,0.00 L66.00,0.00 L72.60,-30.00 L72.72,-31.17 L73.06,-32.30 L73.61,-33.33 L74.36,-34.24 L75.27,-34.99 L76.30,-35.54 L77.43,-35.88 L78.60,-36.00 L141.40,-36.00 L142.57,-35.88 L143.70,-35.54 L144.73,-34.99 L145.64,-34.24 L146.39,-33.33 L146.94,-32.30 L147.28,-31.17 L147.40,-30.00 L154.00,0.00 L213.40,0.00 L214.69,0.13 L215.93,0.50 L217.07,1.11 L218.07,1.93 L218.89,2.93 L219.50,4.07 L219.87,5.31 L220.00,6.60 L220.00,308.40 L219.87,309.69 L219.50,310.93 L218.89,312.07 L218.07,313.07 L217.07,313.89 L215.93,314.50 L214.69,314.87 L213.40,315.00 L6.60,315.00 L5.31,314.87 L4.07,314.50 L2.93,313.89 L1.93,313.07 L1.11,312.07 L0.50,310.93 L0.13,309.69" style="fill:none;stroke:#e4002b;stroke-width:0.5164"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  <polygon points="121.50,-22.50 123.22,-22.16 124.68,-21.18 125.66,-19.72 126.00,-18.00 125.66,-16.28 124.68,-14.82 123.22,-13.84 121.50,-13.50 98.50,-13.50 96.78,-13.84 95.32,-14.82 94.34,-16.28 94.00,-18.00 94.34,-19.72 95.32,-21.18 96.78,-22.16 98.50,-22.50 104.38,-22.50 105.27,-23.43 106.31,-24.19 107.48,-24.74 108.72,-25.08 110.00,-25.20 111.28,-25.08 112.52,-24.74 113.69,-24.19 114.73,-23.43 115.62,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot"/>
+  <polygon points="387.90,-22.50 389.62,-22.16 391.08,-21.18 392.06,-19.72 392.40,-18.00 392.06,-16.28 391.08,-14.82 389.62,-13.84 387.90,-13.50 364.90,-13.50 363.18,-13.84 361.72,-14.82 360.74,-16.28 360.40,-18.00 360.74,-19.72 361.72,-21.18 363.18,-22.16 364.90,-22.50 370.78,-22.50 371.67,-23.43 372.71,-24.19 373.88,-24.74 375.12,-25.08 376.40,-25.20 377.68,-25.08 378.92,-24.74 380.09,-24.19 381.13,-23.43 382.02,-22.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot_back"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="345.97" style="font-family:sans-serif;font-size:7.32px;fill:#333">gear/campoodle-nesting-flask · </text>
+  <text x="-11.00" y="355.12" style="font-family:sans-serif;font-size:7.32px;fill:#333">W=220 H=315 bubble_depth=90 flange=8.0 hang=tab · mm</text>
+  <text x="-11.00" y="364.27" style="font-family:sans-serif;font-size:7.32px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

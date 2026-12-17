@@ -1,0 +1,108 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-dl-atlas.json",
+   "commit": null,
+   "sha256": "99d46f80b6b5d2b83dcdf983e6264e43e77b584fc39481d1b87550bd298e9b24"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-art.png",
+   "commit": null,
+   "sha256": "99f1df2532cc9c1901d4fbbe7ecd68135f3345b1ef8fa76526c4b86ba40e31c9"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "aab9f56c45f8a1732098c78a8ed23eb128658bae84dea79c708ea407bcc4db94",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.5841,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.584 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1375
+   ],
+   "size_mm": [
+    220.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.675293
+   ],
+   "uv_gl": [
+    0.003906,
+    0.324707,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1375
+   ],
+   "size_mm": [
+    220.0,
+    300.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.675293
+   ],
+   "uv_gl": [
+    0.503906,
+    0.324707,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 220.0,
+   "H": 300.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:57Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

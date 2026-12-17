@@ -1,0 +1,108 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__dirt-angel-trail-racer-dl-atlas.json",
+   "commit": null,
+   "sha256": "8c5065eef3927c0b4bf2fd9c3293627a32014f3184d5418640391ec18edcd0de"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__dirt-angel-trail-racer-art.png",
+   "commit": null,
+   "sha256": "c5e97e98de5a03ac09d1978fdc9f9410ba915e870ed21afa147b65dcb42f7965"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__dirt-angel-trail-racer/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "313bd04aab8f380bd86e9e71e2d2934351ea50c9f77826187fee4a6fc3465662",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.6018,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.602 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1081,
+    1008
+   ],
+   "size_mm": [
+    300.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.531738,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.531738,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1081,
+    1008
+   ],
+   "size_mm": [
+    300.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.531738,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.531738,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 300.0,
+   "H": 280.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__dirt-angel-trail-racer-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__dirt-angel-trail-racer-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__dirt-angel-trail-racer/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:11Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__dirt-angel-trail-racer/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

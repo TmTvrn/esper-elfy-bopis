@@ -1,0 +1,209 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.json",
+   "commit": null,
+   "sha256": "bcf9487af803f76807be0d7df6ae09d1e770350305ea61a200a09b37092446b9"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "122fce02fa7c0394d3824a5925dd22c86d7d304f7891fc80a75a9b979a374ea4",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.1675,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.167 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    80.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.166504,
+    0.410645
+   ],
+   "uv_gl": [
+    0.003906,
+    0.589355,
+    0.166504,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    357,
+    8,
+    833,
+    833
+   ],
+   "size_mm": [
+    200.0,
+    200.0
+   ],
+   "uv": [
+    0.174316,
+    0.003906,
+    0.581055,
+    0.410645
+   ],
+   "uv_gl": [
+    0.174316,
+    0.589355,
+    0.581055,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1206,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    80.0,
+    200.0
+   ],
+   "uv": [
+    0.588867,
+    0.003906,
+    0.751465,
+    0.410645
+   ],
+   "uv_gl": [
+    0.588867,
+    0.589355,
+    0.751465,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    857,
+    833,
+    833
+   ],
+   "size_mm": [
+    200.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.418457,
+    0.410645,
+    0.825195
+   ],
+   "uv_gl": [
+    0.003906,
+    0.174805,
+    0.410645,
+    0.581543
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    857,
+    857,
+    833,
+    333
+   ],
+   "size_mm": [
+    200.0,
+    80.0
+   ],
+   "uv": [
+    0.418457,
+    0.418457,
+    0.825195,
+    0.581055
+   ],
+   "uv_gl": [
+    0.418457,
+    0.418945,
+    0.825195,
+    0.581543
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1706,
+    833,
+    333
+   ],
+   "size_mm": [
+    200.0,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.833008,
+    0.410645,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.410645,
+    0.166992
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 200.0,
+   "H": 200.0,
+   "D": 80.0,
+   "glue": 15.0,
+   "tuck": 28.0,
+   "dust": 56.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__crush-protocol-heart-lock-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:19:56Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

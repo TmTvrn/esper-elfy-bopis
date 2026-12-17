@@ -1,0 +1,108 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__fuzion-phase-core-dl-atlas.json",
+   "commit": null,
+   "sha256": "0d05993f4bf2ce371c23660e5cce29447aeffca7694be856023cc56e2327bf47"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__fuzion-phase-core-art.png",
+   "commit": null,
+   "sha256": "f52e7f557192f5d151f26f1a306895c69335cbdd36738b54cf504660e31a8ee4"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzion-phase-core/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "c4aeda6e0f11772fae3cc7cd864c8c5e9a74d934b69ef895fe5511480c618d2a",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.6018,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.602 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1045,
+    1008
+   ],
+   "size_mm": [
+    290.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.51416,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.51416,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1045,
+    1008
+   ],
+   "size_mm": [
+    290.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.51416,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.51416,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 290.0,
+   "H": 280.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__fuzion-phase-core-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__fuzion-phase-core-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzion-phase-core/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:56Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzion-phase-core/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-dl-atlas.json",
+   "commit": null,
+   "sha256": "a4cb91b64722a1df22fae05b3aa8fe1e443e912e59af421501a68fb328198161"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-art.png",
+   "commit": null,
+   "sha256": "ac7af96add519399959f5db04905e55d5de1c471da1911332e78370e60af955d"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "516018454fe2c168b9fe8b53c48d60db952ccbdc422a2881b881409f8509b908",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.6808,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.681 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "top": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    600.0,
+    400.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.332031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.667969,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    600.0,
+    400.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.332031
+   ],
+   "uv_gl": [
+    0.503906,
+    0.667969,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    696,
+    672,
+    580
+   ],
+   "size_mm": [
+    400.0,
+    345.0
+   ],
+   "uv": [
+    0.003906,
+    0.339844,
+    0.332031,
+    0.623047
+   ],
+   "uv_gl": [
+    0.003906,
+    0.376953,
+    0.332031,
+    0.660156
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    696,
+    696,
+    1008,
+    580
+   ],
+   "size_mm": [
+    600.0,
+    345.0
+   ],
+   "uv": [
+    0.339844,
+    0.339844,
+    0.832031,
+    0.623047
+   ],
+   "uv_gl": [
+    0.339844,
+    0.376953,
+    0.832031,
+    0.660156
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    1292,
+    672,
+    580
+   ],
+   "size_mm": [
+    400.0,
+    345.0
+   ],
+   "uv": [
+    0.003906,
+    0.630859,
+    0.332031,
+    0.914062
+   ],
+   "uv_gl": [
+    0.003906,
+    0.085938,
+    0.332031,
+    0.369141
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    696,
+    1292,
+    1008,
+    580
+   ],
+   "size_mm": [
+    600.0,
+    345.0
+   ],
+   "uv": [
+    0.339844,
+    0.630859,
+    0.832031,
+    0.914062
+   ],
+   "uv_gl": [
+    0.339844,
+    0.085938,
+    0.832031,
+    0.369141
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 600.0,
+   "H": 345.0,
+   "D": 400.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 270.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:55Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 1.99 px/mm"
+}

@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/dieline.json",
+   "commit": null,
+   "sha256": "4a106b5eb464356f864ef0337b013a32b6173f61f96c03461745b0625de9c76d"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__phantom-picnic-pouch-flat-hi.png",
+   "commit": null,
+   "sha256": "7d140a1f6be994ff17727b9187ccaf5492a57d870cb9ee585cb714d187810104"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a7659efb75b41726e80e90f855bbb41d42b56909b74a7af16373800d08024d66",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.666,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.666 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    605,
+    880
+   ],
+   "size_mm": [
+    227,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.299316,
+    0.433594
+   ],
+   "uv_gl": [
+    0.003906,
+    0.566406,
+    0.299316,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    629,
+    8,
+    666,
+    880
+   ],
+   "size_mm": [
+    250,
+    330
+   ],
+   "uv": [
+    0.307129,
+    0.003906,
+    0.632324,
+    0.433594
+   ],
+   "uv_gl": [
+    0.307129,
+    0.566406,
+    0.632324,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1311,
+    8,
+    605,
+    880
+   ],
+   "size_mm": [
+    227,
+    330
+   ],
+   "uv": [
+    0.640137,
+    0.003906,
+    0.935547,
+    0.433594
+   ],
+   "uv_gl": [
+    0.640137,
+    0.566406,
+    0.935547,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    904,
+    666,
+    880
+   ],
+   "size_mm": [
+    250,
+    330
+   ],
+   "uv": [
+    0.003906,
+    0.441406,
+    0.329102,
+    0.871094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.128906,
+    0.329102,
+    0.558594
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    904,
+    666,
+    605
+   ],
+   "size_mm": [
+    250,
+    227
+   ],
+   "uv": [
+    0.336914,
+    0.441406,
+    0.662109,
+    0.736816
+   ],
+   "uv_gl": [
+    0.336914,
+    0.263184,
+    0.662109,
+    0.558594
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    904,
+    666,
+    605
+   ],
+   "size_mm": [
+    250,
+    227
+   ],
+   "uv": [
+    0.669922,
+    0.441406,
+    0.995117,
+    0.736816
+   ],
+   "uv_gl": [
+    0.669922,
+    0.263184,
+    0.995117,
+    0.558594
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 250,
+   "H": 330,
+   "D": 227,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 112.5,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__phantom-picnic-pouch-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:25Z"
+ }
+}

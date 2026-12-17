@@ -1,0 +1,108 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-dl-atlas.json",
+   "commit": null,
+   "sha256": "2b3c4f4e21c04502df7804854750dc7bac9fa3b6ba0932f29f15136e1f021248"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-art.png",
+   "commit": null,
+   "sha256": "5dd10ef8fc2000276f75e28644ae6fb39d7762fd1784a1706047815d060198e6"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "cee7b81e3e015434df34e97336b22bc46b7056adc477d55c3d77da1f86407ee1",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 5.6028,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 5.603 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.003906,
+    0.284668,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1457
+   ],
+   "size_mm": [
+    180.0,
+    260.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.715332
+   ],
+   "uv_gl": [
+    0.503906,
+    0.284668,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 180.0,
+   "H": 260.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:12Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

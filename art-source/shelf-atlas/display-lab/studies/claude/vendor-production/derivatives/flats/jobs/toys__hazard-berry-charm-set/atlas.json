@@ -1,0 +1,102 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
+   "commit": null,
+   "sha256": "0bd12182d6f8db7e680133a7f82f15f887618256e57e63d1378a0b36e5c8023d"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "3abcb44fd8346d2a5bcb15ba9e6c535a0c035cfa8b9c936a819ad6c6d8e87049",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.034,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.034 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1331
+   ],
+   "size_mm": [
+    250.0,
+    330.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.653809
+   ],
+   "uv_gl": [
+    0.003906,
+    0.346191,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1331
+   ],
+   "size_mm": [
+    250.0,
+    330.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.653809
+   ],
+   "uv_gl": [
+    0.503906,
+    0.346191,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 250.0,
+   "H": 330.0,
+   "bubble_depth": 40.0,
+   "flange": 8.0,
+   "hang": "tab"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__hazard-berry-charm-set-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:32Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

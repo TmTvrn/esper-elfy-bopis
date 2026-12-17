@@ -1,0 +1,58 @@
+{
+ "job_id": "retail/sunpogo-portrait",
+ "kind": "flat packaging",
+ "status": "ready",
+ "worker": "F3",
+ "package_format": "bottle",
+ "package_mm_WxHxD": [
+  90.0,
+  155.0,
+  90.0
+ ],
+ "template": "label --dia 90.0 --w 282.74 --h 78",
+ "label_height_mm": 78,
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28",
+ "faces": [
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face-2.png",
+   "sha256": "0d402344eaa38c76324fe484ded9ac615dca6db9a704e73cee7c94631d0654d3",
+   "px": [
+    1015,
+    990
+   ],
+   "role": "front",
+   "panel": "right (label back-of-pack copy panel)"
+  },
+  {
+   "file": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunpogo-portrait/face.png",
+   "sha256": "53330cb54734535e6771adb11d32f992733e8c4b209d334e9eece23813b5e36f",
+   "px": [
+    1536,
+    1024
+   ],
+   "role": "front",
+   "panel": "front"
+  }
+ ],
+ "lettering": null,
+ "study_mark": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+ "colours": {
+  "flood_dominant": "#d2316a",
+  "front_letterbox_edge": "#26146a",
+  "ink": "#f6f1e4"
+ },
+ "front_px_per_mm": 23.62,
+ "outputs": {
+  "flat.svg": "layered, art links face PNGs by relative path",
+  "flat.png": "1 px per mm preview",
+  "atlas.png": "flat_to_texture.py, art-only render at 4.00 px/mm",
+  "dieline.json": "panel rects (mm)"
+ },
+ "flags": [],
+ "notes": [
+  "label: back-of-pack copy on the RIGHT quadrant; the two BACK halves carry the seam flood"
+ ],
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+}

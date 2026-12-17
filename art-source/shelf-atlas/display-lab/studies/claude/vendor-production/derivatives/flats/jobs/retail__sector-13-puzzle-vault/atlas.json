@@ -1,0 +1,209 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat-dieline.json",
+   "commit": null,
+   "sha256": "0afd9cca19194b188294f8d36108ab7bbc0779c9a8bb5d68cc8e507fa0c3320f"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "59e5b364293ab2117e1c9b27fc66faa961e4e6296a1e29b3fa4d97e70c98f5b3",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 2.7783,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 2.778 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    120.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.166504,
+    0.410645
+   ],
+   "uv_gl": [
+    0.003906,
+    0.589355,
+    0.166504,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    357,
+    8,
+    833,
+    833
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.174316,
+    0.003906,
+    0.581055,
+    0.410645
+   ],
+   "uv_gl": [
+    0.174316,
+    0.589355,
+    0.581055,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1206,
+    8,
+    333,
+    833
+   ],
+   "size_mm": [
+    120.0,
+    300.0
+   ],
+   "uv": [
+    0.588867,
+    0.003906,
+    0.751465,
+    0.410645
+   ],
+   "uv_gl": [
+    0.588867,
+    0.589355,
+    0.751465,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    857,
+    833,
+    833
+   ],
+   "size_mm": [
+    300.0,
+    300.0
+   ],
+   "uv": [
+    0.003906,
+    0.418457,
+    0.410645,
+    0.825195
+   ],
+   "uv_gl": [
+    0.003906,
+    0.174805,
+    0.410645,
+    0.581543
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    857,
+    857,
+    833,
+    333
+   ],
+   "size_mm": [
+    300.0,
+    120.0
+   ],
+   "uv": [
+    0.418457,
+    0.418457,
+    0.825195,
+    0.581055
+   ],
+   "uv_gl": [
+    0.418457,
+    0.418945,
+    0.825195,
+    0.581543
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1706,
+    833,
+    333
+   ],
+   "size_mm": [
+    300.0,
+    120.0
+   ],
+   "uv": [
+    0.003906,
+    0.833008,
+    0.410645,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.410645,
+    0.166992
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300.0,
+   "H": 300.0,
+   "D": 120.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 84.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-retail__sector-13-puzzle-vault-flat.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:19:42Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+}

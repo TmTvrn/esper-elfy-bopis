@@ -1,0 +1,106 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/dieline.json",
+   "commit": null,
+   "sha256": "7c13a5a97b796a7b9a7eaf9bc2c0edeed491fc2e6fc72735ec2904505b0a5192"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__fix-flow-effects-dial-flat-hi.png",
+   "commit": null,
+   "sha256": "9d3b44e04b76ba133da4625e44aa7c0bd9d30493fff103790bc51596b3f4a06d"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/atlas.png",
+  "width": 1024,
+  "height": 2048,
+  "sha256": "bc12c8cd1b7904496ff893714a6476694c7089023c3d0905df3e846400a4d3c8",
+  "gpu_bytes_rgba8_with_mips": 11184810
+ },
+ "px_per_mm": 3.3617,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "1024x2048 RGBA8, 3.362 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1008,
+    1008
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.007812,
+    0.503906,
+    0.992188,
+    0.996094
+   ],
+   "uv_gl": [
+    0.007812,
+    0.003906,
+    0.992188,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 300,
+   "H": 300,
+   "bubble_depth": 120,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__fix-flow-effects-dial-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__fix-flow-effects-dial/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:18:09Z"
+ }
+}

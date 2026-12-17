@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel/dieline.json",
+   "commit": null,
+   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__oddbean-learning-goods-slider-panel-flat-hi.png",
+   "commit": null,
+   "sha256": "b7aec8d2fc23470893d0708deb7c1362899b890454c6e08aaae3147c24b3b6a9"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "8c7f902e2d5839818d63327599878dba504093f31e938d7c8755443ffbd4b7cb",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5983,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.598 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.181152,
+    0.423828
+   ],
+   "uv_gl": [
+    0.003906,
+    0.576172,
+    0.181152,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    387,
+    8,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.188965,
+    0.003906,
+    0.51416,
+    0.423828
+   ],
+   "uv_gl": [
+    0.188965,
+    0.576172,
+    0.51416,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1069,
+    8,
+    363,
+    860
+   ],
+   "size_mm": [
+    227,
+    538
+   ],
+   "uv": [
+    0.521973,
+    0.003906,
+    0.699219,
+    0.423828
+   ],
+   "uv_gl": [
+    0.521973,
+    0.576172,
+    0.699219,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    884,
+    666,
+    860
+   ],
+   "size_mm": [
+    417,
+    538
+   ],
+   "uv": [
+    0.003906,
+    0.431641,
+    0.329102,
+    0.851562
+   ],
+   "uv_gl": [
+    0.003906,
+    0.148438,
+    0.329102,
+    0.568359
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    690,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.336914,
+    0.431641,
+    0.662109,
+    0.608887
+   ],
+   "uv_gl": [
+    0.336914,
+    0.391113,
+    0.662109,
+    0.568359
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1372,
+    884,
+    666,
+    363
+   ],
+   "size_mm": [
+    417,
+    227
+   ],
+   "uv": [
+    0.669922,
+    0.431641,
+    0.995117,
+    0.608887
+   ],
+   "uv_gl": [
+    0.669922,
+    0.391113,
+    0.995117,
+    0.568359
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 417,
+   "H": 538,
+   "D": 227,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 158.9,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__oddbean-learning-goods-slider-panel-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__oddbean-learning-goods-slider-panel/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:17:32Z"
+ }
+}

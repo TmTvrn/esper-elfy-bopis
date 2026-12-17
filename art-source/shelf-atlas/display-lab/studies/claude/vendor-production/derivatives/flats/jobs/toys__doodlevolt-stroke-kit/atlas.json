@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__doodlevolt-stroke-kit/dieline.json",
+   "commit": null,
+   "sha256": "d43b33fcdd06f40ea38f95b2070a945ed5431d38b59240d103936dab576ed97a"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__doodlevolt-stroke-kit-flat-hi.png",
+   "commit": null,
+   "sha256": "f046a6b4f77abed8f21804c534115b90657d8db0f48b20d17c4b63ae38bf2769"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__doodlevolt-stroke-kit/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "a9ef3d2d42d8252ae799d91076af2de4c07536d2d370845a67e4cc68fb332dc0",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.0317,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.032 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    182,
+    909
+   ],
+   "size_mm": [
+    60,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.092773,
+    0.447754
+   ],
+   "uv_gl": [
+    0.003906,
+    0.552246,
+    0.092773,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    206,
+    8,
+    909,
+    909
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.100586,
+    0.003906,
+    0.544434,
+    0.447754
+   ],
+   "uv_gl": [
+    0.100586,
+    0.552246,
+    0.544434,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1131,
+    8,
+    182,
+    909
+   ],
+   "size_mm": [
+    60,
+    300
+   ],
+   "uv": [
+    0.552246,
+    0.003906,
+    0.641113,
+    0.447754
+   ],
+   "uv_gl": [
+    0.552246,
+    0.552246,
+    0.641113,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    933,
+    909,
+    909
+   ],
+   "size_mm": [
+    300,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.455566,
+    0.447754,
+    0.899414
+   ],
+   "uv_gl": [
+    0.003906,
+    0.100586,
+    0.447754,
+    0.544434
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    933,
+    933,
+    909,
+    182
+   ],
+   "size_mm": [
+    300,
+    60
+   ],
+   "uv": [
+    0.455566,
+    0.455566,
+    0.899414,
+    0.544434
+   ],
+   "uv_gl": [
+    0.455566,
+    0.455566,
+    0.899414,
+    0.544434
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1858,
+    909,
+    182
+   ],
+   "size_mm": [
+    300,
+    60
+   ],
+   "uv": [
+    0.003906,
+    0.907227,
+    0.447754,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.447754,
+    0.092773
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 300,
+   "H": 300,
+   "D": 60,
+   "glue": 15.0,
+   "tuck": 21.0,
+   "dust": 42.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__doodlevolt-stroke-kit/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__doodlevolt-stroke-kit-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__doodlevolt-stroke-kit/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:16:53Z"
+ }
+}

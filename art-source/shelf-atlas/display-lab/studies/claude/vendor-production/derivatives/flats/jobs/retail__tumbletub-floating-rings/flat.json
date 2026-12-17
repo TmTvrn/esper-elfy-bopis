@@ -1,0 +1,301 @@
+{
+ "job_id": "retail/tumbletub-floating-rings",
+ "title": "Floating wave rings",
+ "board": "water",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  399.0,
+  453.0,
+  150.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 399.0,
+   "H": 453.0,
+   "D": 150.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 105.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1143.0,
+   902.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     190.0,
+     150.0,
+     453.0
+    ],
+    "bleed_rect": [
+     12.0,
+     187.0,
+     156.0,
+     459.0
+    ],
+    "safe_rect": [
+     20.0,
+     195.0,
+     140.0,
+     443.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     165.0,
+     190.0,
+     399.0,
+     453.0
+    ],
+    "bleed_rect": [
+     162.0,
+     187.0,
+     405.0,
+     459.0
+    ],
+    "safe_rect": [
+     170.0,
+     195.0,
+     389.0,
+     443.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     564.0,
+     190.0,
+     150.0,
+     453.0
+    ],
+    "bleed_rect": [
+     561.0,
+     187.0,
+     156.0,
+     459.0
+    ],
+    "safe_rect": [
+     569.0,
+     195.0,
+     140.0,
+     443.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     714.0,
+     190.0,
+     399.0,
+     453.0
+    ],
+    "bleed_rect": [
+     711.0,
+     187.0,
+     405.0,
+     459.0
+    ],
+    "safe_rect": [
+     719.0,
+     195.0,
+     389.0,
+     443.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     714.0,
+     40.0,
+     399.0,
+     150.0
+    ],
+    "bleed_rect": [
+     711.0,
+     37.0,
+     405.0,
+     156.0
+    ],
+    "safe_rect": [
+     719.0,
+     45.0,
+     389.0,
+     140.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     715.5,
+     0.0,
+     396.0,
+     40.0
+    ],
+    "bleed_rect": [
+     712.5,
+     -3.0,
+     402.0,
+     46.0
+    ],
+    "safe_rect": [
+     720.5,
+     5.0,
+     386.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     165.0,
+     643.0,
+     399.0,
+     150.0
+    ],
+    "bleed_rect": [
+     162.0,
+     640.0,
+     405.0,
+     156.0
+    ],
+    "safe_rect": [
+     170.0,
+     648.0,
+     389.0,
+     140.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     166.5,
+     793.0,
+     396.0,
+     40.0
+    ],
+    "bleed_rect": [
+     163.5,
+     790.0,
+     402.0,
+     46.0
+    ],
+    "safe_rect": [
+     171.5,
+     798.0,
+     386.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     190.0,
+     15.0,
+     453.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 4499.98,
+  "crease_length_mm": 4008.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(399.0,453.0,150.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#9dccc4"
+ },
+ "dominant_colour": "#45adc4",
+ "edge_colour": "#9dccc4",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/face.png",
+   "sha256": "a0db37bd61d99f1d6c1a3b3c951ac417a7736eba0dad13cd12defc6da6ec2ee4",
+   "px": [
+    1254,
+    1254
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/type.svg",
+  "sha256": "4822b4c2d85234b2af59b9bc49e5d6b411cdde7c9986f458f8b306bee935e590",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1143 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": []
+}

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1385.00mm" height="1160.75mm" viewBox="-15.00 -15.00 1385.00 1160.75">
+<title>gear/foamline-foam-track · Snap-together ball run</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1385.00" height="1160.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="382.00,1054.00 384.82,693.00 386.97,715.76 312.28,819.00 13.02,819.00 12.01,682.34 -3.00,668.84 -3.00,422.16 12.04,408.63 13.03,375.24 87.72,272.00 386.98,272.00 387.98,407.00 682.02,407.00 683.02,272.00 982.28,272.00 1056.97,375.24 1054.82,398.00 1052.00,36.98 1053.50,36.99 1053.50,31.85 1054.16,25.17 1056.15,18.60 1059.39,12.55 1063.74,7.24 1069.05,2.89 1075.10,-0.35 1081.67,-2.34 1088.35,-3.00 1321.65,-3.00 1328.33,-2.34 1334.90,-0.35 1340.95,2.89 1346.26,7.24 1350.61,12.55 1353.85,18.60 1355.84,25.17 1356.50,31.85 1356.50,37.00 1358.00,37.00 1358.00,684.00 1057.98,684.00 1056.98,819.00 757.72,819.00 683.03,715.76 685.18,693.00 688.00,1054.00 686.50,1054.00 686.50,1059.15 685.84,1065.83 683.85,1072.40 680.61,1078.45 676.26,1083.76 670.95,1088.11 664.90,1091.35 658.33,1093.34 651.65,1094.00 418.35,1094.00 411.67,1093.34 405.10,1091.35 399.05,1088.11 393.74,1083.76 389.39,1078.45 386.15,1072.40 384.16,1065.83 383.50,1059.15 383.50,1054.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6925"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="370.00" height="271.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="300.00" height="271.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="370.00" height="271.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="300.00" height="271.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="300.00" height="370.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="297.00" height="40.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="300.00" height="370.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="297.00" height="40.00"/></clipPath></defs>
+<polygon points="382.00,1054.00 384.82,693.00 386.97,715.76 312.28,819.00 13.02,819.00 12.01,682.34 -3.00,668.84 -3.00,422.16 12.04,408.63 13.03,375.24 87.72,272.00 386.98,272.00 387.98,407.00 682.02,407.00 683.02,272.00 982.28,272.00 1056.97,375.24 1054.82,398.00 1052.00,36.98 1053.50,36.99 1053.50,31.85 1054.16,25.17 1056.15,18.60 1059.39,12.55 1063.74,7.24 1069.05,2.89 1075.10,-0.35 1081.67,-2.34 1088.35,-3.00 1321.65,-3.00 1328.33,-2.34 1334.90,-0.35 1340.95,2.89 1346.26,7.24 1350.61,12.55 1353.85,18.60 1355.84,25.17 1356.50,31.85 1356.50,37.00 1358.00,37.00 1358.00,684.00 1057.98,684.00 1056.98,819.00 757.72,819.00 683.03,715.76 685.18,693.00 688.00,1054.00 686.50,1054.00 686.50,1059.15 685.84,1065.83 683.85,1072.40 680.61,1078.45 676.26,1083.76 670.95,1088.11 664.90,1091.35 658.33,1093.34 651.65,1094.00 418.35,1094.00 411.67,1093.34 405.10,1091.35 399.05,1088.11 393.74,1083.76 389.39,1078.45 386.15,1072.40 384.16,1065.83 383.50,1059.15 383.50,1054.00" fill="#151a20" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(200.000 545.500) rotate(0) translate(-185.000 -135.500)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="370.00" height="271.00" fill="#151a20" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" x="50.32" y="5.00" width="269.36" height="108.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__foamline-foam-track/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i37-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="18.6" y="130" text-anchor="start" xml:space="preserve">FOAM</text>
+<text id="i37-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="467.6" y="130" text-anchor="start" xml:space="preserve">LINE</text>
+<text id="i37-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="410" y="290" text-anchor="middle" xml:space="preserve">ROLL TRACK</text>
+</defs>
+<rect id="i37-artboard" width="820" height="330" fill="#14223a"/>
+
+<g id="i37-type-line-1-layers"><use xlink:href="#i37-type-line-1" fill="#efe6d0"/></g>
+<g id="i37-type-line-2-layers"><use xlink:href="#i37-type-line-2" fill="#f26a12"/></g>
+<g id="i37-type-line-3-layers"><use xlink:href="#i37-type-line-3" fill="#f3eadb"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(535.000 545.500) rotate(0) translate(-150.000 -135.500)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="300.00" height="271.00" fill="#161e25" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/gear__foamline-foam-track/face.png" xlink:href="../../../faces/gear__foamline-foam-track/face.png" x="45.68" y="0.00" width="208.65" height="271.00" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(870.000 545.500) rotate(0) translate(-185.000 -135.500)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="370.00" height="271.00" fill="#151a20" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" x="50.32" y="5.00" width="269.36" height="108.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__foamline-foam-track/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i38-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="18.6" y="130" text-anchor="start" xml:space="preserve">FOAM</text>
+<text id="i38-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="467.6" y="130" text-anchor="start" xml:space="preserve">LINE</text>
+<text id="i38-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="410" y="290" text-anchor="middle" xml:space="preserve">ROLL TRACK</text>
+</defs>
+<rect id="i38-artboard" width="820" height="330" fill="#14223a"/>
+
+<g id="i38-type-line-1-layers"><use xlink:href="#i38-type-line-1" fill="#efe6d0"/></g>
+<g id="i38-type-line-2-layers"><use xlink:href="#i38-type-line-2" fill="#f26a12"/></g>
+<g id="i38-type-line-3-layers"><use xlink:href="#i38-type-line-3" fill="#f3eadb"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1205.000 545.500) rotate(0) translate(-150.000 -135.500)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="300.00" height="271.00" fill="#151a20" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" x="55.72" y="5.00" width="188.55" height="75.88" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__foamline-foam-track/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i39-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="18.6" y="130" text-anchor="start" xml:space="preserve">FOAM</text>
+<text id="i39-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="467.6" y="130" text-anchor="start" xml:space="preserve">LINE</text>
+<text id="i39-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="410" y="290" text-anchor="middle" xml:space="preserve">ROLL TRACK</text>
+</defs>
+<rect id="i39-artboard" width="820" height="330" fill="#14223a"/>
+
+<g id="i39-type-line-1-layers"><use xlink:href="#i39-type-line-1" fill="#efe6d0"/></g>
+<g id="i39-type-line-2-layers"><use xlink:href="#i39-type-line-2" fill="#f26a12"/></g>
+<g id="i39-type-line-3-layers"><use xlink:href="#i39-type-line-3" fill="#f3eadb"/></g>
+</svg><text x="150.00" y="149.05" text-anchor="middle" style="font-family:Inter;font-size:16.26px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="60.00" y="247.03" width="180.00" height="18.97" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i40-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i40-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i40-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i40-study-mark-line-1-layers"><use xlink:href="#i40-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i40-study-mark-line-2-layers"><use xlink:href="#i40-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1205.000 225.000) rotate(180) translate(-150.000 -185.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="300.00" height="370.00" fill="#151a20" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" x="26.75" y="135.40" width="246.50" height="99.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__foamline-foam-track/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i41-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="18.6" y="130" text-anchor="start" xml:space="preserve">FOAM</text>
+<text id="i41-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="467.6" y="130" text-anchor="start" xml:space="preserve">LINE</text>
+<text id="i41-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="410" y="290" text-anchor="middle" xml:space="preserve">ROLL TRACK</text>
+</defs>
+<rect id="i41-artboard" width="820" height="330" fill="#14223a"/>
+
+<g id="i41-type-line-1-layers"><use xlink:href="#i41-type-line-1" fill="#efe6d0"/></g>
+<g id="i41-type-line-2-layers"><use xlink:href="#i41-type-line-2" fill="#f26a12"/></g>
+<g id="i41-type-line-3-layers"><use xlink:href="#i41-type-line-3" fill="#f3eadb"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1205.000 20.000) rotate(180) translate(-148.500 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="297.00" height="40.00" fill="#151a20" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(535.000 866.000) rotate(0) translate(-150.000 -185.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="300.00" height="370.00" fill="#151a20" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" x="26.75" y="135.40" width="246.50" height="99.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__foamline-foam-track/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i42-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="18.6" y="130" text-anchor="start" xml:space="preserve">FOAM</text>
+<text id="i42-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="150" font-weight="900" font-style="italic" x="467.6" y="130" text-anchor="start" xml:space="preserve">LINE</text>
+<text id="i42-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" font-style="italic" x="410" y="290" text-anchor="middle" xml:space="preserve">ROLL TRACK</text>
+</defs>
+<rect id="i42-artboard" width="820" height="330" fill="#14223a"/>
+
+<g id="i42-type-line-1-layers"><use xlink:href="#i42-type-line-1" fill="#efe6d0"/></g>
+<g id="i42-type-line-2-layers"><use xlink:href="#i42-type-line-2" fill="#f26a12"/></g>
+<g id="i42-type-line-3-layers"><use xlink:href="#i42-type-line-3" fill="#f3eadb"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(535.000 1071.000) rotate(0) translate(-148.500 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="297.00" height="40.00" fill="#151a20" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="415.00" width="360.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="390.00" y="415.00" width="290.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="690.00" y="415.00" width="360.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="1060.00" y="415.00" width="290.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="1060.00" y="45.00" width="290.00" height="360.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="1061.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="390.00" y="686.00" width="290.00" height="360.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+  <rect x="391.50" y="1056.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.831;stroke-dasharray:4.155 4.155"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,423.50 15.00,410.00 15.00,681.00 0.00,667.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.831" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M685.00,1051.00 L385.00,1051.00 M1055.00,40.00 L1355.00,40.00 M385.00,681.00 L15.00,681.00 L15.00,410.00 L385.00,410.00 L385.00,681.00 L685.00,681.00 L685.00,410.00 L1355.00,410.00 M1055.00,410.00 L1055.00,681.00 L685.00,681.00" style="fill:none;stroke:#00a651;stroke-width:1.385;stroke-dasharray:11.08 5.54"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M385.00,1051.00 L385.00,681.00 L384.00,714.75 L310.75,816.00 L16.00,816.00 L15.00,681.00 L0.00,667.50 L0.00,423.50 L15.00,410.00 L16.00,376.25 L89.25,275.00 L384.00,275.00 L385.00,410.00 L685.00,410.00 L686.00,275.00 L980.75,275.00 L1054.00,376.25 L1055.00,410.00 L1055.00,40.00 L1056.50,40.01 L1056.50,32.00 L1057.11,25.76 L1058.94,19.75 L1061.89,14.22 L1065.87,9.37 L1070.72,5.39 L1076.25,2.44 L1082.26,0.61 L1088.50,0.00 L1321.50,0.00 L1327.74,0.61 L1333.75,2.44 L1339.28,5.39 L1344.13,9.37 L1348.11,14.22 L1351.06,19.75 L1352.89,25.76 L1353.50,32.00 L1353.50,40.00 L1355.00,40.00 L1355.00,681.00 L1055.00,681.00 L1054.00,816.00 L759.25,816.00 L686.00,714.75 L685.00,681.00 L685.00,1051.00 L683.50,1051.00 L683.50,1059.00 L682.89,1065.24 L681.06,1071.25 L678.11,1076.78 L674.13,1081.63 L669.28,1085.61 L663.75,1088.56 L657.74,1090.39 L651.50,1091.00 L418.50,1091.00 L412.26,1090.39 L406.25,1088.56 L400.72,1085.61 L395.87,1081.63 L391.89,1076.78 L388.94,1071.25 L387.11,1065.24 L386.50,1059.00 L386.50,1051.00 L385.00,1051.00 M1055.00,40.00 L1056.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.385"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="623.91,461.50 625.72,461.74 627.40,462.44 628.85,463.55 629.96,465.00 630.66,466.68 630.90,468.49 630.90,571.01 630.66,572.82 629.96,574.50 628.85,575.95 627.40,577.06 625.72,577.76 623.91,578.00 443.89,578.00 442.08,577.76 440.39,577.06 438.95,575.95 437.84,574.50 437.14,572.82 436.90,571.01 436.90,468.49 437.14,466.68 437.84,465.00 438.95,463.55 440.39,462.44 442.08,461.74 443.89,461.50" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.662" data-panel="front"/>
+  <polygon points="623.71,464.50 624.94,464.66 625.89,465.06 626.71,465.69 627.34,466.51 627.74,467.46 627.90,468.69 627.90,570.81 627.74,572.04 627.34,572.99 626.71,573.81 625.89,574.44 624.94,574.84 623.71,575.00 444.09,575.00 442.86,574.84 441.91,574.44 441.09,573.81 440.46,572.99 440.06,572.04 439.90,570.81 439.90,468.69 440.06,467.46 440.46,466.51 441.09,465.69 441.91,465.06 442.86,464.66 444.09,464.50" style="fill:none;stroke:#f7941d;stroke-width:0.6925;stroke-dasharray:2.77 2.77"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1119.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">gear/foamline-foam-track · Snap-together ball run</text>
+  <text x="-11.00" y="1130.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300.0 H=271.0 D=370.0 glue=15.0 tuck=40.0 dust=135.0 window=51.9,51.5,194.0,116.5 hang=None · mm</text>
+  <text x="-11.00" y="1141.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

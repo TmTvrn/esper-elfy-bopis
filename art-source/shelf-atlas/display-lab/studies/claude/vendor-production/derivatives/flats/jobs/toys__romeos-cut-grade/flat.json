@@ -1,0 +1,301 @@
+{
+ "job_id": "toys/romeos-cut-grade",
+ "title": "Cut & Grade",
+ "board": "salvage",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  480.0,
+  360.0,
+  240.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 480.0,
+   "H": 360.0,
+   "D": 240.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 168.0,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   1485.0,
+   989.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     12.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     20.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     255.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     252.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     260.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     735.0,
+     280.0,
+     240.0,
+     360.0
+    ],
+    "bleed_rect": [
+     732.0,
+     277.0,
+     246.0,
+     366.0
+    ],
+    "safe_rect": [
+     740.0,
+     285.0,
+     230.0,
+     350.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     975.0,
+     280.0,
+     480.0,
+     360.0
+    ],
+    "bleed_rect": [
+     972.0,
+     277.0,
+     486.0,
+     366.0
+    ],
+    "safe_rect": [
+     980.0,
+     285.0,
+     470.0,
+     350.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     975.0,
+     40.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     972.0,
+     37.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     980.0,
+     45.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     976.5,
+     0.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     973.5,
+     -3.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     981.5,
+     5.0,
+     467.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     255.0,
+     640.0,
+     480.0,
+     240.0
+    ],
+    "bleed_rect": [
+     252.0,
+     637.0,
+     486.0,
+     246.0
+    ],
+    "safe_rect": [
+     260.0,
+     645.0,
+     470.0,
+     230.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     256.5,
+     880.0,
+     477.0,
+     40.0
+    ],
+    "bleed_rect": [
+     253.5,
+     877.0,
+     483.0,
+     46.0
+    ],
+    "safe_rect": [
+     261.5,
+     885.0,
+     467.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     280.0,
+     15.0,
+     360.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 5768.71,
+  "crease_length_mm": 4320.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(480.0,360.0,240.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#222636"
+ },
+ "dominant_colour": "#222636",
+ "edge_colour": "#222636",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/face.png",
+   "sha256": "751b015e6e1d7615f9b032dad666ff789ac70e756effec62194045c984175bc6",
+   "px": [
+    1054,
+    816
+   ],
+   "role": "front"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/type.svg",
+  "sha256": "a2d9d921ccf26735d55ba03d28df3ecb4b9c54577c0a9747704683717592d658",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "1485 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": []
+}

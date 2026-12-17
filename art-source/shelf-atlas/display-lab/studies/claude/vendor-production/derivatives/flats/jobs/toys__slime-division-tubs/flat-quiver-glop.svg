@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1836.60mm" height="469.00mm" viewBox="-15.00 -15.00 1836.60 469.00">
+<title>toys/slime-division-tubs · Ready-made slime</title>
+<defs><symbol id="brand-type" viewBox="0 0 541.38 371.62" overflow="visible">
+<!-- slime-division · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="brand-type-slime-division-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="270.69" y="143.3" text-anchor="middle" xml:space="preserve">SLIME</text>
+<text id="brand-type-slime-division-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="900" letter-spacing="4.32" x="270.69" y="221.69" text-anchor="middle" xml:space="preserve">DIVISION</text>
+<text id="brand-type-slime-division-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="2.04" x="270.69" y="272.42" text-anchor="middle" xml:space="preserve">QUIVER GLOP</text>
+<text id="brand-type-slime-division-line-4" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="0.52" x="270.69" y="301.22" text-anchor="middle" xml:space="preserve">Ready-made slime</text>
+</defs>
+
+<g id="brand-type-slime-division-line-1-layers"><use xlink:href="#brand-type-slime-division-line-1" fill="#2a1638" stroke="#2a1638" stroke-width="38" stroke-linejoin="round"/><use xlink:href="#brand-type-slime-division-line-1" fill="#a6e22e" stroke="#a6e22e" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="brand-type-slime-division-line-2-layers"><use xlink:href="#brand-type-slime-division-line-2" fill="#2a2a2e" stroke="#2a2a2e" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#brand-type-slime-division-line-2" fill="#d9dde2"/></g>
+<g id="brand-type-slime-division-line-3-layers"><use xlink:href="#brand-type-slime-division-line-3" fill="#f29a1e"/></g>
+<g id="brand-type-slime-division-line-4-layers"><use xlink:href="#brand-type-slime-division-line-4" fill="#c9c9c9"/></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
+</symbol><clipPath id="clip-wrap-1"><rect x="-3.000" y="-3.000" width="1350.610" height="228.000"/></clipPath><clipPath id="clip-top-4"><rect x="0" y="0" width="434.000" height="434.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1836.60" height="469.00" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="1586.600" cy="214.000" r="217.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="1355.60,225.00 -3.00,225.00 -3.00,-3.00 1355.60,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.691301"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="1355.60,225.00 -3.00,225.00 -3.00,-3.00 1355.60,-3.00" fill="#1d2116"/></g>
+<g id="art-wrap" clip-path="url(#clip-wrap-1)"><image href="../../../faces/toys__slime-division-tubs/face-2.png" xlink:href="../../../faces/toys__slime-division-tubs/face-2.png" x="410.855" y="0.577" width="522.900" height="220.846" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-back_b-2" transform="translate(1260.570,111.000) rotate(0) translate(-87.040,-114.000)"><use href="#brand-type" xlink:href="#brand-type" x="40.713" y="20.720" width="92.653" height="63.600"/><text id="blurb" x="87.040" y="126.720" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.29" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="38.035" y="201.493" width="98.010" height="16.507"/></g>
+<g id="art-back_a-3" transform="translate(84.040,111.000) rotate(0) translate(-87.040,-114.000)"><use href="#brand-type" xlink:href="#brand-type" x="8.000" y="59.744" width="158.080" height="108.511"/></g>
+<g id="art-top-4" transform="translate(1586.600,214.000) rotate(0) translate(-217.000,-217.000)" clip-path="url(#clip-top-4)"><rect x="0" y="0" width="434.000" height="434.000" fill="#1d2116"/><image href="../../../faces/toys__slime-division-tubs/face-4.png" xlink:href="../../../faces/toys__slime-division-tubs/face-4.png" x="0.000" y="0.000" width="434.000" height="434.000" preserveAspectRatio="xMidYMid meet"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="158.08" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="173.08" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="509.23" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="845.38" y="5.00" width="326.15" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+  <rect x="1181.53" y="5.00" width="158.08" height="212.00" style="fill:none;stroke:#2e3192;stroke-width:0.829561;stroke-dasharray:4.1478 4.1478"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="1344.60,0.00 1352.60,0.00 1352.60,222.00 1344.60,222.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.829561" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="1586.600" cy="214.000" r="214.000" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M1352.60,222.00 L0.00,222.00 L0.00,0.00 L1352.60,0.00 L1352.60,222.00" style="fill:none;stroke:#e4002b;stroke-width:1.3826"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="168.08,0.00 168.08,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="504.23,0.00 504.23,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="840.38,0.00 840.38,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+  <polyline points="1176.53,0.00 1176.53,222.00" style="fill:none;stroke:#4b2c69;stroke-width:1.3826;stroke-dasharray:16.5912 8.29561"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="250.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/slime-division-tubs · Ready-made slime</text>
+  <text x="-11.00" y="261.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=1344.6 H=222.0 dia=428.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="272.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

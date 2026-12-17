@@ -1,0 +1,69 @@
+{
+ "job_id": "toys/gunkworks-mixing-kit",
+ "title": "Make your own goo",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "420x320x200",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "420",
+  "--h",
+  "320",
+  "--d",
+  "200",
+  "--window",
+  "32.2,175.7,357.4,122.5",
+  "--window-r",
+  "27"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+ "master_sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/type.svg": {
+   "sha256": "32f5ee19688fc6d4ba01a4dbb392ee4029ca74855aa8dee398367765d8c25724",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face.png": {
+   "sha256": "dd13f251250d16cfa1b370b74ee89ccbe5ca1daa08036dcedd4f6a061f274d52",
+   "size": [
+    709,
+    540
+   ]
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png": {
+   "sha256": "3370c3c34785e4deb0127f696b389eb8b6eff418e49ec1d565c482e81f905baf",
+   "size": [
+    107,
+    540
+   ]
+  }
+ },
+ "dominant_colour": "#201b22",
+ "front_fit": {
+  "mode": "fill and trim to bleed",
+  "mm_per_px": 0.6037037037037037,
+  "x0_mm": -4.012962962962973,
+  "y0_mm": -3.0
+ },
+ "flags": [],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.3825,
+ "window_note": "Window measured on face.png (px x 60-652, y 296-499 incl. its printed rim, corner r ~45 px) and mapped through the FRONT fill fit (0.6037 mm/px, origin -4.0, -3.0 mm), so the die-cut matches the printed window in the master."
+}

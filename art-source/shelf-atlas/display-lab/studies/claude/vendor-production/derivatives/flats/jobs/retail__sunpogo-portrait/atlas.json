@@ -1,0 +1,158 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunpogo-portrait/dieline.json",
+   "commit": null,
+   "sha256": "cc2990eda2424fcef44e8b1e06149ac104bffb865e484ee8dcc83c1848a56959"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sunpogo-portrait/art.png",
+   "commit": null,
+   "sha256": "d6e522eb9d4f97f4f53b53adbbdcdf3ac5d94ed19f9ecd13ca4bc278430798c8"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunpogo-portrait/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "864f6f144be83976c1c9dd651c111630f3e8dead7515ba25c1cd168de8c25a55",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 12.9295,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 12.929 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    938,
+    8,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.450195,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.450195,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    938,
+    1032,
+    914,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    78.0
+   ],
+   "uv": [
+    0.458008,
+    0.503906,
+    0.904297,
+    0.996094
+   ],
+   "uv_gl": [
+    0.458008,
+    0.003906,
+    0.904297,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 78.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunpogo-portrait/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sunpogo-portrait/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunpogo-portrait/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:40Z"
+ }
+}

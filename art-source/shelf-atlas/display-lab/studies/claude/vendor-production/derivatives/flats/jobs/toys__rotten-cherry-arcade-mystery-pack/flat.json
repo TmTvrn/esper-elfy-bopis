@@ -1,0 +1,66 @@
+{
+ "job_id": "toys/rotten-cherry-arcade-mystery-pack",
+ "title": "Rotten Glitch Arcade",
+ "status": "ready",
+ "worker": "F1",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__rotten-cherry-arcade-mystery-pack/flat.svg",
+ "preview": "flat.png",
+ "preview_px_per_mm": 1.0,
+ "package_format": "carton",
+ "package_mm_WxHxD": "300x330x100",
+ "template": "carton",
+ "dieline_args": [
+  "--w",
+  "300",
+  "--h",
+  "330",
+  "--d",
+  "100"
+ ],
+ "dieline": "flat-dieline.json",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+ "master_sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/type.svg": {
+   "sha256": "acdca4e01b74f4c4442a4b1ea94a5dd6d65d06e831aab296e91a114b53b0c173",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0",
+   "size": null
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face.png": {
+   "sha256": "a55ffecee16dccd818db89ac9a254c0b006af50c2c1b620e0905afcfd246dc8d",
+   "size": [
+    561,
+    779
+   ]
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__rotten-cherry-arcade-mystery-pack/face-2.png": {
+   "sha256": "07aa4e1d4f1f500cd0a2709dbc8518183de7cada56534b30e3fbd53b9061aa0d",
+   "size": [
+    448,
+    626
+   ]
+  }
+ },
+ "dominant_colour": "#0b0509",
+ "front_fit": {
+  "mode": "letterbox on #0b0509",
+  "mm_per_px": 0.3897304236200257,
+  "x0_mm": 40.680616174582795,
+  "y0_mm": 13.200000000000003
+ },
+ "flags": [
+  "aspect"
+ ],
+ "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
+ "atlas": "atlas.png",
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.6318
+}

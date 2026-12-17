@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="885.00mm" height="491.75mm" viewBox="-15.00 -15.00 885.00 491.75">
+<title>retail/taffy-circuit-pixel-pod flat · retail/taffy-circuit-pixel-pod · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="885.00" height="491.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="92.00,397.00 94.57,325.99 96.93,329.05 65.75,373.00 13.05,373.00 12.02,315.36 -3.00,301.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 432.05,105.00 433.05,49.00 485.75,49.00 516.93,92.95 514.57,96.01 512.00,24.98 513.50,24.99 513.50,22.25 513.97,17.44 515.42,12.67 517.77,8.28 520.93,4.43 524.78,1.27 529.17,-1.08 533.94,-2.53 538.75,-3.00 831.25,-3.00 836.06,-2.53 840.83,-1.08 845.22,1.27 849.07,4.43 852.23,8.28 854.58,12.67 856.03,17.44 856.50,22.25 856.50,25.00 858.00,25.00 858.00,317.00 517.95,317.00 516.95,373.00 464.25,373.00 433.07,329.05 435.43,325.99 438.00,397.00 436.50,397.00 436.50,399.75 436.03,404.56 434.58,409.33 432.23,413.72 429.07,417.57 425.22,420.73 420.83,423.08 416.06,424.53 411.25,425.00 118.75,425.00 113.94,424.53 109.17,423.08 104.78,420.73 100.93,417.57 97.77,413.72 95.42,409.33 93.97,404.56 93.50,399.75 93.50,397.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4425"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="clip-left"><rect x="12.0" y="105.0" width="86" height="212"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(55.00 211.00) rotate(0) translate(-40.00 -103.00)"><rect x="-3" y="-3" width="86" height="212" fill="#30052a"/><g transform="translate(5.00 181.28) rotate(-90)"><svg x="27.19" y="0.00" width="102.18" height="70.00" viewBox="87.96 84.83 504.38 345.54">
+
+
+<defs>
+<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="118.29" font-weight="900" letter-spacing="2.37" x="340" y="190" text-anchor="middle" xml:space="preserve">TAFFY</text>
+<text id="left-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112.89" font-weight="900" letter-spacing="2.26" x="340" y="292" text-anchor="middle" xml:space="preserve">CIRCUIT</text>
+<text id="left-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="71.53" font-weight="900" letter-spacing="1.43" x="288" y="420" text-anchor="middle" xml:space="preserve">PIXEL POD</text>
+</defs>
+
+<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-2" fill="#8a5cff" stroke="#8a5cff" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="left-type-type-line-3-layers"><use xlink:href="#left-type-type-line-3" fill="#fbeed2" stroke="#fbeed2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg></g></g></g>
+<clipPath id="clip-front"><rect x="92.0" y="105.0" width="346" height="212"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(265.00 211.00) rotate(0) translate(-170.00 -103.00)"><rect x="-3" y="-3" width="346" height="212" fill="#2f022d"/><image href="../../../faces/retail__taffy-circuit-pixel-pod/face.png" xlink:href="../../../faces/retail__taffy-circuit-pixel-pod/face.png" x="67.00" y="0.00" width="206.00" height="206.00" preserveAspectRatio="none"/></g></g>
+<clipPath id="clip-right"><rect x="432.0" y="105.0" width="86" height="212"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(475.00 211.00) rotate(0) translate(-40.00 -103.00)"><rect x="-3" y="-3" width="86" height="212" fill="#30052a"/><g transform="translate(5.00 181.28) rotate(-90)"><svg x="27.19" y="0.00" width="102.18" height="70.00" viewBox="87.96 84.83 504.38 345.54">
+
+
+<defs>
+<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="118.29" font-weight="900" letter-spacing="2.37" x="340" y="190" text-anchor="middle" xml:space="preserve">TAFFY</text>
+<text id="right-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112.89" font-weight="900" letter-spacing="2.26" x="340" y="292" text-anchor="middle" xml:space="preserve">CIRCUIT</text>
+<text id="right-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="71.53" font-weight="900" letter-spacing="1.43" x="288" y="420" text-anchor="middle" xml:space="preserve">PIXEL POD</text>
+</defs>
+
+<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-2" fill="#8a5cff" stroke="#8a5cff" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="right-type-type-line-3-layers"><use xlink:href="#right-type-type-line-3" fill="#fbeed2" stroke="#fbeed2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg></g></g></g>
+<clipPath id="clip-back"><rect x="512.0" y="105.0" width="346" height="212"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(685.00 211.00) rotate(0) translate(-170.00 -103.00)"><rect x="-3" y="-3" width="346" height="212" fill="#30052a"/><svg x="136.92" y="13.24" width="66.15" height="45.32" viewBox="87.96 84.83 504.38 345.54">
+
+
+<defs>
+<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="118.29" font-weight="900" letter-spacing="2.37" x="340" y="190" text-anchor="middle" xml:space="preserve">TAFFY</text>
+<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112.89" font-weight="900" letter-spacing="2.26" x="340" y="292" text-anchor="middle" xml:space="preserve">CIRCUIT</text>
+<text id="back-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="71.53" font-weight="900" letter-spacing="1.43" x="288" y="420" text-anchor="middle" xml:space="preserve">PIXEL POD</text>
+</defs>
+
+<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-2" fill="#8a5cff" stroke="#8a5cff" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="back-type-type-line-3-layers"><use xlink:href="#back-type-type-line-3" fill="#fbeed2" stroke="#fbeed2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg><text id="back-blurb" x="170.00" y="160.68" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:9.27px;fill:#f6f1e6">{{BLURB}}</text><svg x="110.00" y="178.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
+<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="clip-top"><rect x="512.0" y="25.0" width="346" height="86"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(685.00 68.00) rotate(180) translate(-170.00 -40.00)"><rect x="-3" y="-3" width="346" height="86" fill="#30052a"/><svg x="129.13" y="12.00" width="81.74" height="56.00" viewBox="87.96 84.83 504.38 345.54">
+
+
+<defs>
+<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="118.29" font-weight="900" letter-spacing="2.37" x="340" y="190" text-anchor="middle" xml:space="preserve">TAFFY</text>
+<text id="top-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112.89" font-weight="900" letter-spacing="2.26" x="340" y="292" text-anchor="middle" xml:space="preserve">CIRCUIT</text>
+<text id="top-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="71.53" font-weight="900" letter-spacing="1.43" x="288" y="420" text-anchor="middle" xml:space="preserve">PIXEL POD</text>
+</defs>
+
+<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-2" fill="#8a5cff" stroke="#8a5cff" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="top-type-type-line-3-layers"><use xlink:href="#top-type-type-line-3" fill="#fbeed2" stroke="#fbeed2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_top"><rect x="513.5" y="-3.0" width="343" height="34.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(685.00 14.00) rotate(180) translate(-168.50 -14.00)"><rect x="-3" y="-3" width="343" height="34.0" fill="#30052a"/></g></g>
+<clipPath id="clip-bottom"><rect x="92.0" y="311.0" width="346" height="86"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(265.00 354.00) rotate(0) translate(-170.00 -40.00)"><rect x="-3" y="-3" width="346" height="86" fill="#30052a"/><svg x="140.81" y="20.00" width="58.39" height="40.00" viewBox="87.96 84.83 504.38 345.54">
+
+
+<defs>
+<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="118.29" font-weight="900" letter-spacing="2.37" x="340" y="190" text-anchor="middle" xml:space="preserve">TAFFY</text>
+<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="112.89" font-weight="900" letter-spacing="2.26" x="340" y="292" text-anchor="middle" xml:space="preserve">CIRCUIT</text>
+<text id="bottom-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="71.53" font-weight="900" letter-spacing="1.43" x="288" y="420" text-anchor="middle" xml:space="preserve">PIXEL POD</text>
+</defs>
+
+<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#fff3e6" stroke="#fff3e6" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-2" fill="#8a5cff" stroke="#8a5cff" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="bottom-type-type-line-3-layers"><use xlink:href="#bottom-type-type-line-3" fill="#fbeed2" stroke="#fbeed2" stroke-width="10" stroke-linejoin="round"/></g>
+</svg></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="93.5" y="391.0" width="343" height="34.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(265.00 408.00) rotate(0) translate(-168.50 -14.00)"><rect x="-3" y="-3" width="343" height="34.0" fill="#30052a"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="113.00" width="70.00" height="196.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="100.00" y="113.00" width="330.00" height="196.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="440.00" y="113.00" width="70.00" height="196.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="520.00" y="113.00" width="330.00" height="196.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="520.00" y="33.00" width="330.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="521.50" y="5.00" width="327.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="100.00" y="319.00" width="330.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+  <rect x="101.50" y="399.00" width="327.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.531;stroke-dasharray:2.655 2.655"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,121.50 15.00,108.00 15.00,314.00 0.00,300.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.531" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M435.00,394.00 L95.00,394.00 M515.00,28.00 L855.00,28.00 M95.00,314.00 L15.00,314.00 L15.00,108.00 L95.00,108.00 L95.00,314.00 L435.00,314.00 L435.00,108.00 L855.00,108.00 M515.00,108.00 L515.00,314.00 L435.00,314.00" style="fill:none;stroke:#00a651;stroke-width:0.885;stroke-dasharray:7.08 3.54"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M95.00,394.00 L95.00,314.00 L94.00,328.00 L64.20,370.00 L16.00,370.00 L15.00,314.00 L0.00,300.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L435.00,108.00 L436.00,52.00 L484.20,52.00 L514.00,94.00 L515.00,108.00 L515.00,28.00 L516.50,28.01 L516.50,22.40 L516.93,18.03 L518.21,13.83 L520.28,9.96 L523.06,6.56 L526.46,3.78 L530.33,1.71 L534.53,0.43 L538.90,0.00 L831.10,0.00 L835.47,0.43 L839.67,1.71 L843.54,3.78 L846.94,6.56 L849.72,9.96 L851.79,13.83 L853.07,18.03 L853.50,22.40 L853.50,28.00 L855.00,28.00 L855.00,314.00 L515.00,314.00 L514.00,370.00 L465.80,370.00 L436.00,328.00 L435.00,314.00 L435.00,394.00 L433.50,394.00 L433.50,399.60 L433.07,403.97 L431.79,408.17 L429.72,412.04 L426.94,415.44 L423.54,418.22 L419.67,420.29 L415.47,421.57 L411.10,422.00 L118.90,422.00 L114.53,421.57 L110.33,420.29 L106.46,418.22 L103.06,415.44 L100.28,412.04 L98.21,408.17 L96.93,403.97 L96.50,399.60 L96.50,394.00 L95.00,394.00 M515.00,28.00 L516.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:0.885"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="450.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/taffy-circuit-pixel-pod · </text>
+  <text x="-11.00" y="461.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=340 H=206 D=80 glue=15.0 tuck=28.0 dust=56.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="472.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

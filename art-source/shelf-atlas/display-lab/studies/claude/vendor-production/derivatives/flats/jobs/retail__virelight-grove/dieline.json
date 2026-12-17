@@ -1,0 +1,272 @@
+{
+ "template": "blister",
+ "params": {
+  "W": 120.0,
+  "H": 160.0,
+  "bubble_depth": 25.0,
+  "flange": 8.0,
+  "hang": "tab"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -51.0,
+  304.4,
+  251.03
+ ],
+ "bleed": 3.0,
+ "safe": 5.0,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    120.0,
+    160.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    126.0,
+    166.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    110.0,
+    150.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    154.4,
+    0,
+    120.0,
+    160.0
+   ],
+   "bleed_rect": [
+    151.4,
+    -3.0,
+    126.0,
+    166.0
+   ],
+   "safe_rect": [
+    159.4,
+    5.0,
+    110.0,
+    150.0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "panel": "front",
+   "shape": "bubble",
+   "kind": "die-cut",
+   "bbox": [
+    26.4,
+    84.8,
+    67.2,
+    64.0
+   ],
+   "points": [
+    [
+     89.76,
+     84.8
+    ],
+    [
+     90.75,
+     84.93
+    ],
+    [
+     91.68,
+     85.31
+    ],
+    [
+     92.48,
+     85.92
+    ],
+    [
+     93.09,
+     86.72
+    ],
+    [
+     93.47,
+     87.65
+    ],
+    [
+     93.6,
+     88.64
+    ],
+    [
+     93.6,
+     144.96
+    ],
+    [
+     93.47,
+     145.95
+    ],
+    [
+     93.09,
+     146.88
+    ],
+    [
+     92.48,
+     147.68
+    ],
+    [
+     91.68,
+     148.29
+    ],
+    [
+     90.75,
+     148.67
+    ],
+    [
+     89.76,
+     148.8
+    ],
+    [
+     30.24,
+     148.8
+    ],
+    [
+     29.25,
+     148.67
+    ],
+    [
+     28.32,
+     148.29
+    ],
+    [
+     27.52,
+     147.68
+    ],
+    [
+     26.91,
+     146.88
+    ],
+    [
+     26.53,
+     145.95
+    ],
+    [
+     26.4,
+     144.96
+    ],
+    [
+     26.4,
+     88.64
+    ],
+    [
+     26.53,
+     87.65
+    ],
+    [
+     26.91,
+     86.72
+    ],
+    [
+     27.52,
+     85.92
+    ],
+    [
+     28.32,
+     85.31
+    ],
+    [
+     29.25,
+     84.93
+    ],
+    [
+     30.24,
+     84.8
+    ]
+   ]
+  }
+ ],
+ "glue": [
+  {
+   "name": "heat_seal_flange",
+   "bbox": [
+    18.4,
+    76.8,
+    83.2,
+    80.0
+   ]
+  }
+ ],
+ "hang": [
+  {
+   "name": "euro_slot",
+   "bbox": [
+    44.0,
+    -25.2,
+    32.0,
+    11.7
+   ]
+  },
+  {
+   "name": "euro_slot_back",
+   "bbox": [
+    198.4,
+    -25.2,
+    32.0,
+    11.7
+   ]
+  }
+ ],
+ "guides": [
+  {
+   "name": "formed_bubble_plan",
+   "bbox": [
+    26.4,
+    84.8,
+    67.2,
+    64.0
+   ]
+  },
+  {
+   "name": "bubble_through_back",
+   "bbox": [
+    180.8,
+    84.8,
+    67.2,
+    64.0
+   ]
+  }
+ ],
+ "cut_length_mm": 1634.87,
+ "crease_length_mm": 0,
+ "notes": [
+  "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
+  "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "argv": [
+   "blister",
+   "--w",
+   "120.0",
+   "--h",
+   "160.0",
+   "--bubble",
+   "56x40%@50,73",
+   "--depth",
+   "25.0",
+   "--title",
+   "retail/virelight-grove",
+   "-o",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__virelight-grove/dl.svg"
+  ]
+ }
+}

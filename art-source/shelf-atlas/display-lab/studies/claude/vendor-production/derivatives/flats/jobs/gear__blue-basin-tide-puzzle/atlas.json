@@ -1,0 +1,215 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-dl-atlas.json",
+   "commit": null,
+   "sha256": "665e6e5f0f79861c7c5fe1c248d23e8daebc9cfb0b3d0868de147810c831a6c6"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-art.png",
+   "commit": null,
+   "sha256": "3e8180337aa0a8928f7acb4d45ced573717ea407f71437f8b61b40169796b006"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "d34438f60180b7edf58cffa0b12c835ec96efb13eb68dc4d20168f37ee420f2d",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 4.3475,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 4.347 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    261,
+    869
+   ],
+   "size_mm": [
+    60.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.131348,
+    0.428223
+   ],
+   "uv_gl": [
+    0.003906,
+    0.571777,
+    0.131348,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    285,
+    8,
+    869,
+    869
+   ],
+   "size_mm": [
+    200.0,
+    200.0
+   ],
+   "uv": [
+    0.13916,
+    0.003906,
+    0.563477,
+    0.428223
+   ],
+   "uv_gl": [
+    0.13916,
+    0.571777,
+    0.563477,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1170,
+    8,
+    261,
+    869
+   ],
+   "size_mm": [
+    60.0,
+    200.0
+   ],
+   "uv": [
+    0.571289,
+    0.003906,
+    0.69873,
+    0.428223
+   ],
+   "uv_gl": [
+    0.571289,
+    0.571777,
+    0.69873,
+    0.996094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    893,
+    869,
+    869
+   ],
+   "size_mm": [
+    200.0,
+    200.0
+   ],
+   "uv": [
+    0.003906,
+    0.436035,
+    0.428223,
+    0.860352
+   ],
+   "uv_gl": [
+    0.003906,
+    0.139648,
+    0.428223,
+    0.563965
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    893,
+    893,
+    869,
+    261
+   ],
+   "size_mm": [
+    200.0,
+    60.0
+   ],
+   "uv": [
+    0.436035,
+    0.436035,
+    0.860352,
+    0.563477
+   ],
+   "uv_gl": [
+    0.436035,
+    0.436523,
+    0.860352,
+    0.563965
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1778,
+    869,
+    261
+   ],
+   "size_mm": [
+    200.0,
+    60.0
+   ],
+   "uv": [
+    0.003906,
+    0.868164,
+    0.428223,
+    0.995605
+   ],
+   "uv_gl": [
+    0.003906,
+    0.004395,
+    0.428223,
+    0.131836
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 200.0,
+   "H": 200.0,
+   "D": 60.0,
+   "glue": 15.0,
+   "tuck": 21.0,
+   "dust": 42.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:13:52Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

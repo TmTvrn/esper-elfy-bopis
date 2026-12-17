@@ -1,0 +1,158 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/dieline.json",
+   "commit": null,
+   "sha256": "6b406ad85eea7a60c8090ae852f173a52ca3bd63b72ef08055c75c5a206915c8"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sewer-mermaid-valve-mist/art.png",
+   "commit": null,
+   "sha256": "3ed480d35c064e0f5f4823c072eab8693f23076a20b6ebc9631c246731e3ed75"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "3e9afc99207daa32b6b68d6e3665f057d3e734bc9751e6493f333e180a3d86b9",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 12.6062,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 12.606 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "back": {
+   "rect_px": [
+    8,
+    8,
+    891,
+    1008
+   ],
+   "size_mm": [
+    70.68,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.438965,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.438965,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    915,
+    8,
+    891,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    80.0
+   ],
+   "uv": [
+    0.446777,
+    0.003906,
+    0.881836,
+    0.496094
+   ],
+   "uv_gl": [
+    0.446777,
+    0.503906,
+    0.881836,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    8,
+    1032,
+    891,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    80.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.438965,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.438965,
+    0.496094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    915,
+    1032,
+    891,
+    1008
+   ],
+   "size_mm": [
+    70.69,
+    80.0
+   ],
+   "uv": [
+    0.446777,
+    0.503906,
+    0.881836,
+    0.996094
+   ],
+   "uv_gl": [
+    0.446777,
+    0.003906,
+    0.881836,
+    0.496094
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "label",
+  "params": {
+   "circumference": 282.74,
+   "H": 80.0,
+   "dia": 90.0,
+   "overlap": 8.0,
+   "shape": "rect"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sewer-mermaid-valve-mist/art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:21:38Z"
+ }
+}

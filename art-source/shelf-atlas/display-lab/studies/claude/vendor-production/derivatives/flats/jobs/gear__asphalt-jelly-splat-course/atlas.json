@@ -1,0 +1,108 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-dl-atlas.json",
+   "commit": null,
+   "sha256": "d1f6c7b688a020123d5cc3eb5c01f7c003f041b79bc68a9e83390dad61b63e12"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-art.png",
+   "commit": null,
+   "sha256": "84c1c885f1f9106bf813d3b059a3459b0b734615f93af2427719852f975b0d69"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "9b7343049ac01f7c41221380f7e343d7127b9c60f96ebfe16ae6bc3e5d530310",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.6018,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.602 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1081,
+    1008
+   ],
+   "size_mm": [
+    300.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.531738,
+    0.496094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.503906,
+    0.531738,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    8,
+    1032,
+    1081,
+    1008
+   ],
+   "size_mm": [
+    300.0,
+    280.0
+   ],
+   "uv": [
+    0.003906,
+    0.503906,
+    0.531738,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.531738,
+    0.496094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 300.0,
+   "H": 280.0,
+   "bubble_depth": null,
+   "flange": 8.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-dl-atlas.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-art.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:14:11Z"
+ },
+ "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.json",
+ "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+}

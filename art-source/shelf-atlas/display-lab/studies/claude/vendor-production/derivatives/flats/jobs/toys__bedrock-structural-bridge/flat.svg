@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1431.00mm" height="1160.75mm" viewBox="-15.00 -15.00 1431.00 1160.75">
+<title>toys/bedrock-structural-bridge · Lift Bridge</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1431.00" height="1160.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="93.41,261.65 386.98,261.65 387.98,407.00 705.02,407.00 706.02,261.65 999.59,261.65 1079.97,372.65 1077.83,398.00 1075.00,36.98 1076.50,36.99 1076.50,31.85 1077.16,25.17 1079.15,18.60 1082.39,12.55 1086.74,7.24 1092.05,2.89 1098.10,-0.35 1104.67,-2.34 1111.35,-3.00 1367.65,-3.00 1374.33,-2.34 1380.90,-0.35 1386.95,2.89 1392.26,7.24 1396.61,12.55 1399.85,18.60 1401.84,25.17 1402.50,31.85 1402.50,37.00 1404.00,37.00 1404.00,684.00 1080.98,684.00 1079.98,829.35 786.41,829.35 706.03,718.35 708.17,693.00 711.00,1054.00 709.50,1054.00 709.50,1059.15 708.84,1065.83 706.85,1072.40 703.61,1078.45 699.26,1083.76 693.95,1088.11 687.90,1091.35 681.33,1093.34 674.65,1094.00 418.35,1094.00 411.67,1093.34 405.10,1091.35 399.05,1088.11 393.74,1083.76 389.39,1078.45 386.15,1072.40 384.16,1065.83 383.50,1059.15 383.50,1054.00 382.00,1054.00 384.83,693.00 386.97,718.35 306.59,829.35 13.02,829.35 12.01,682.34 -3.00,668.84 -3.00,422.16 12.04,408.63 13.03,372.65" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.7155"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="0" y="0" width="370.00" height="271.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="323.00" height="271.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="370.00" height="271.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="323.00" height="271.00"/></clipPath><clipPath id="clip-top"><rect x="0" y="0" width="323.00" height="370.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="0" y="0" width="320.00" height="40.00"/></clipPath><clipPath id="clip-bottom"><rect x="0" y="0" width="323.00" height="370.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="0" y="0" width="320.00" height="40.00"/></clipPath></defs>
+<polygon points="93.41,261.65 386.98,261.65 387.98,407.00 705.02,407.00 706.02,261.65 999.59,261.65 1079.97,372.65 1077.83,398.00 1075.00,36.98 1076.50,36.99 1076.50,31.85 1077.16,25.17 1079.15,18.60 1082.39,12.55 1086.74,7.24 1092.05,2.89 1098.10,-0.35 1104.67,-2.34 1111.35,-3.00 1367.65,-3.00 1374.33,-2.34 1380.90,-0.35 1386.95,2.89 1392.26,7.24 1396.61,12.55 1399.85,18.60 1401.84,25.17 1402.50,31.85 1402.50,37.00 1404.00,37.00 1404.00,684.00 1080.98,684.00 1079.98,829.35 786.41,829.35 706.03,718.35 708.17,693.00 711.00,1054.00 709.50,1054.00 709.50,1059.15 708.84,1065.83 706.85,1072.40 703.61,1078.45 699.26,1083.76 693.95,1088.11 687.90,1091.35 681.33,1093.34 674.65,1094.00 418.35,1094.00 411.67,1093.34 405.10,1091.35 399.05,1088.11 393.74,1083.76 389.39,1078.45 386.15,1072.40 384.16,1065.83 383.50,1059.15 383.50,1054.00 382.00,1054.00 384.83,693.00 386.97,718.35 306.59,829.35 13.02,829.35 12.01,682.34 -3.00,668.84 -3.00,422.16 12.04,408.63 13.03,372.65" fill="#342f21" data-role="bleed-flood"/>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(200.000 545.500) rotate(0) translate(-185.000 -135.500)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="370.00" height="271.00" fill="#342f21" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.22 323.84" x="72.99" y="5.00" width="224.01" height="108.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__bedrock-structural-bridge/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i13-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" letter-spacing="6.6" x="334.61" y="124.53" text-anchor="middle" xml:space="preserve">BEDROCK</text>
+<text id="i13-type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="12" x="334.61" y="169.76" text-anchor="middle" xml:space="preserve">STRUCTURAL</text>
+<text id="i13-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="5.76" x="334.61" y="266.14" text-anchor="middle" xml:space="preserve">LIFT BRIDGE</text>
+</defs>
+
+<g id="i13-type-line-1-layers"><use xlink:href="#i13-type-line-1" fill="#5b5546" stroke="#5b5546" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i13-type-line-1" fill="#e9e1cf"/></g>
+<g id="i13-type-line-2-layers"><use xlink:href="#i13-type-line-2" fill="#5b5546" stroke="#5b5546" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#i13-type-line-2" fill="#e9e1cf"/></g>
+<g id="i13-type-line-3-layers"><use xlink:href="#i13-type-line-3" fill="#c79a62"/></g>
+</svg></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(546.500 545.500) rotate(0) translate(-161.500 -135.500)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="323.00" height="271.00" fill="#2c2e21" data-role="flood"/><g data-role="face" data-fit="contain"><image href="../../../faces/toys__bedrock-structural-bridge/face.png" xlink:href="../../../faces/toys__bedrock-structural-bridge/face.png" x="0.00" y="56.53" width="323.00" height="157.94" preserveAspectRatio="none"/></g></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(893.000 545.500) rotate(0) translate(-185.000 -135.500)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="370.00" height="271.00" fill="#342f21" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.22 323.84" x="72.99" y="5.00" width="224.01" height="108.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__bedrock-structural-bridge/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i14-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" letter-spacing="6.6" x="334.61" y="124.53" text-anchor="middle" xml:space="preserve">BEDROCK</text>
+<text id="i14-type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="12" x="334.61" y="169.76" text-anchor="middle" xml:space="preserve">STRUCTURAL</text>
+<text id="i14-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="5.76" x="334.61" y="266.14" text-anchor="middle" xml:space="preserve">LIFT BRIDGE</text>
+</defs>
+
+<g id="i14-type-line-1-layers"><use xlink:href="#i14-type-line-1" fill="#5b5546" stroke="#5b5546" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i14-type-line-1" fill="#e9e1cf"/></g>
+<g id="i14-type-line-2-layers"><use xlink:href="#i14-type-line-2" fill="#5b5546" stroke="#5b5546" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#i14-type-line-2" fill="#e9e1cf"/></g>
+<g id="i14-type-line-3-layers"><use xlink:href="#i14-type-line-3" fill="#c79a62"/></g>
+</svg></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(1239.500 545.500) rotate(0) translate(-161.500 -135.500)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="323.00" height="271.00" fill="#342f21" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.22 323.84" x="83.10" y="5.00" width="156.81" height="75.88" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__bedrock-structural-bridge/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i15-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" letter-spacing="6.6" x="334.61" y="124.53" text-anchor="middle" xml:space="preserve">BEDROCK</text>
+<text id="i15-type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="12" x="334.61" y="169.76" text-anchor="middle" xml:space="preserve">STRUCTURAL</text>
+<text id="i15-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="5.76" x="334.61" y="266.14" text-anchor="middle" xml:space="preserve">LIFT BRIDGE</text>
+</defs>
+
+<g id="i15-type-line-1-layers"><use xlink:href="#i15-type-line-1" fill="#5b5546" stroke="#5b5546" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i15-type-line-1" fill="#e9e1cf"/></g>
+<g id="i15-type-line-2-layers"><use xlink:href="#i15-type-line-2" fill="#5b5546" stroke="#5b5546" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#i15-type-line-2" fill="#e9e1cf"/></g>
+<g id="i15-type-line-3-layers"><use xlink:href="#i15-type-line-3" fill="#c79a62"/></g>
+</svg><text x="161.50" y="149.05" text-anchor="middle" style="font-family:Inter;font-size:16.26px;fill:#f4f1ea" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="64.60" y="247.03" width="193.80" height="18.97" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i16-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i16-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i16-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i16-study-mark-line-1-layers"><use xlink:href="#i16-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i16-study-mark-line-2-layers"><use xlink:href="#i16-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-top" data-face="top" data-rot="180" transform="translate(1239.500 225.000) rotate(180) translate(-161.500 -185.000)"><g clip-path="url(#clip-top)"><rect x="0" y="0" width="323.00" height="370.00" fill="#342f21" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.22 323.84" x="28.47" y="120.63" width="266.05" height="128.74" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__bedrock-structural-bridge/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i17-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" letter-spacing="6.6" x="334.61" y="124.53" text-anchor="middle" xml:space="preserve">BEDROCK</text>
+<text id="i17-type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="12" x="334.61" y="169.76" text-anchor="middle" xml:space="preserve">STRUCTURAL</text>
+<text id="i17-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="5.76" x="334.61" y="266.14" text-anchor="middle" xml:space="preserve">LIFT BRIDGE</text>
+</defs>
+
+<g id="i17-type-line-1-layers"><use xlink:href="#i17-type-line-1" fill="#5b5546" stroke="#5b5546" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i17-type-line-1" fill="#e9e1cf"/></g>
+<g id="i17-type-line-2-layers"><use xlink:href="#i17-type-line-2" fill="#5b5546" stroke="#5b5546" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#i17-type-line-2" fill="#e9e1cf"/></g>
+<g id="i17-type-line-3-layers"><use xlink:href="#i17-type-line-3" fill="#c79a62"/></g>
+</svg></g></g>
+<g id="art-tuck_top" data-face="None" data-rot="180" transform="translate(1239.500 20.000) rotate(180) translate(-160.000 -20.000)"><g clip-path="url(#clip-tuck_top)"><rect x="0" y="0" width="320.00" height="40.00" fill="#342f21" data-role="flood"/></g></g>
+<g id="art-bottom" data-face="bottom" data-rot="0" transform="translate(546.500 866.000) rotate(0) translate(-161.500 -185.000)"><g clip-path="url(#clip-bottom)"><rect x="0" y="0" width="323.00" height="370.00" fill="#342f21" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 669.22 323.84" x="28.47" y="120.63" width="266.05" height="128.74" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__bedrock-structural-bridge/type.svg">
+
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 600, "italic": false, "file": "InterDisplay-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i18-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" letter-spacing="6.6" x="334.61" y="124.53" text-anchor="middle" xml:space="preserve">BEDROCK</text>
+<text id="i18-type-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="12" x="334.61" y="169.76" text-anchor="middle" xml:space="preserve">STRUCTURAL</text>
+<text id="i18-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="5.76" x="334.61" y="266.14" text-anchor="middle" xml:space="preserve">LIFT BRIDGE</text>
+</defs>
+
+<g id="i18-type-line-1-layers"><use xlink:href="#i18-type-line-1" fill="#5b5546" stroke="#5b5546" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i18-type-line-1" fill="#e9e1cf"/></g>
+<g id="i18-type-line-2-layers"><use xlink:href="#i18-type-line-2" fill="#5b5546" stroke="#5b5546" stroke-width="8" stroke-linejoin="round"/><use xlink:href="#i18-type-line-2" fill="#e9e1cf"/></g>
+<g id="i18-type-line-3-layers"><use xlink:href="#i18-type-line-3" fill="#c79a62"/></g>
+</svg></g></g>
+<g id="art-tuck_bottom" data-face="None" data-rot="0" transform="translate(546.500 1071.000) rotate(0) translate(-160.000 -20.000)"><g clip-path="url(#clip-tuck_bottom)"><rect x="0" y="0" width="320.00" height="40.00" fill="#342f21" data-role="flood"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="415.00" width="360.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="390.00" y="415.00" width="313.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="713.00" y="415.00" width="360.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="1083.00" y="415.00" width="313.00" height="261.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="1083.00" y="45.00" width="313.00" height="360.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="1084.50" y="5.00" width="310.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="390.00" y="686.00" width="313.00" height="360.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+  <rect x="391.50" y="1056.00" width="310.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.8586;stroke-dasharray:4.293 4.293"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,423.50 15.00,410.00 15.00,681.00 0.00,667.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.8586" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M708.00,1051.00 L385.00,1051.00 M1078.00,40.00 L1401.00,40.00 M385.00,681.00 L15.00,681.00 L15.00,410.00 L385.00,410.00 L385.00,681.00 L708.00,681.00 L708.00,410.00 L1401.00,410.00 M1078.00,410.00 L1078.00,681.00 L708.00,681.00" style="fill:none;stroke:#00a651;stroke-width:1.431;stroke-dasharray:11.448 5.724"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M94.94,264.65 L384.00,264.65 L385.00,410.00 L708.00,410.00 L709.00,264.65 L998.06,264.65 L1077.00,373.66 L1078.00,410.00 L1078.00,40.00 L1079.50,40.01 L1079.50,32.00 L1080.11,25.76 L1081.94,19.75 L1084.89,14.22 L1088.87,9.37 L1093.72,5.39 L1099.25,2.44 L1105.26,0.61 L1111.50,0.00 L1367.50,0.00 L1373.74,0.61 L1379.75,2.44 L1385.28,5.39 L1390.13,9.37 L1394.11,14.22 L1397.06,19.75 L1398.89,25.76 L1399.50,32.00 L1399.50,40.00 L1401.00,40.00 L1401.00,681.00 L1078.00,681.00 L1077.00,826.35 L787.94,826.35 L709.00,717.34 L708.00,681.00 L708.00,1051.00 L706.50,1051.00 L706.50,1059.00 L705.89,1065.24 L704.06,1071.25 L701.11,1076.78 L697.13,1081.63 L692.28,1085.61 L686.75,1088.56 L680.74,1090.39 L674.50,1091.00 L418.50,1091.00 L412.26,1090.39 L406.25,1088.56 L400.72,1085.61 L395.87,1081.63 L391.89,1076.78 L388.94,1071.25 L387.11,1065.24 L386.50,1059.00 L386.50,1051.00 L385.00,1051.00 L385.00,681.00 L384.00,717.34 L305.06,826.35 L16.00,826.35 L15.00,681.00 L-0.00,667.50 L0.00,423.50 L15.00,410.00 L16.00,373.66 L94.94,264.65 M1078.00,40.00 L1079.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.431"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="685.26,482.30 686.98,482.53 688.58,483.19 689.96,484.24 691.01,485.62 691.67,487.22 691.90,488.94 691.90,586.26 691.67,587.98 691.01,589.58 689.96,590.96 688.58,592.01 686.98,592.67 685.26,592.90 407.84,592.90 406.12,592.67 404.52,592.01 403.14,590.96 402.09,589.58 401.43,587.98 401.20,586.26 401.20,488.94 401.43,487.22 402.09,485.62 403.14,484.24 404.52,483.19 406.12,482.53 407.84,482.30" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.7172" data-panel="front"/>
+  <polygon points="685.07,485.30 686.20,485.45 687.07,485.81 687.82,486.38 688.39,487.13 688.75,488.00 688.90,489.13 688.90,586.07 688.75,587.20 688.39,588.07 687.82,588.82 687.07,589.39 686.20,589.75 685.07,589.90 408.03,589.90 406.90,589.75 406.03,589.39 405.28,588.82 404.71,588.07 404.35,587.20 404.20,586.07 404.20,489.13 404.35,488.00 404.71,487.13 405.28,486.38 406.03,485.81 406.90,485.45 408.03,485.30" style="fill:none;stroke:#f7941d;stroke-width:0.7155;stroke-dasharray:2.862 2.862"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="1119.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/bedrock-structural-bridge · Lift Bridge</text>
+  <text x="-11.00" y="1130.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=323.0 H=271.0 D=370.0 glue=15.0 tuck=40.0 dust=145.35 window=16.2,72.3,290.7,110.6 hang=None · mm</text>
+  <text x="-11.00" y="1141.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

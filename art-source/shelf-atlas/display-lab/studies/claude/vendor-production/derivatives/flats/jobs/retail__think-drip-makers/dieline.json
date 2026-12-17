@@ -1,0 +1,246 @@
+{
+ "template": "carton",
+ "params": {
+  "W": 300,
+  "H": 300,
+  "D": 50,
+  "glue": 15.0,
+  "tuck": 17.5,
+  "dust": 35.0,
+  "window": null,
+  "hang": null
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  745.0,
+  504.75
+ ],
+ "bleed": 3,
+ "safe": 5,
+ "panels": [
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    15.0,
+    67.5,
+    50,
+    300
+   ],
+   "bleed_rect": [
+    12.0,
+    64.5,
+    56,
+    306
+   ],
+   "safe_rect": [
+    20.0,
+    72.5,
+    40,
+    290
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    65.0,
+    67.5,
+    300,
+    300
+   ],
+   "bleed_rect": [
+    62.0,
+    64.5,
+    306,
+    306
+   ],
+   "safe_rect": [
+    70.0,
+    72.5,
+    290,
+    290
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    365.0,
+    67.5,
+    50,
+    300
+   ],
+   "bleed_rect": [
+    362.0,
+    64.5,
+    56,
+    306
+   ],
+   "safe_rect": [
+    370.0,
+    72.5,
+    40,
+    290
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    415.0,
+    67.5,
+    300,
+    300
+   ],
+   "bleed_rect": [
+    412.0,
+    64.5,
+    306,
+    306
+   ],
+   "safe_rect": [
+    420.0,
+    72.5,
+    290,
+    290
+   ]
+  },
+  {
+   "name": "top",
+   "label": "TOP",
+   "face": "top",
+   "rot": 180,
+   "rect": [
+    415.0,
+    17.5,
+    300,
+    50
+   ],
+   "bleed_rect": [
+    412.0,
+    14.5,
+    306,
+    56
+   ],
+   "safe_rect": [
+    420.0,
+    22.5,
+    290,
+    40
+   ]
+  },
+  {
+   "name": "tuck_top",
+   "label": "TUCK",
+   "face": null,
+   "rot": 180,
+   "rect": [
+    416.5,
+    0.0,
+    297,
+    17.5
+   ],
+   "bleed_rect": [
+    413.5,
+    -3.0,
+    303,
+    23.5
+   ],
+   "safe_rect": [
+    421.5,
+    5.0,
+    287,
+    7.5
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    65.0,
+    367.5,
+    300,
+    50
+   ],
+   "bleed_rect": [
+    62.0,
+    364.5,
+    306,
+    56
+   ],
+   "safe_rect": [
+    70.0,
+    372.5,
+    290,
+    40
+   ]
+  },
+  {
+   "name": "tuck_bottom",
+   "label": "TUCK",
+   "face": null,
+   "rot": 0,
+   "rect": [
+    66.5,
+    417.5,
+    297,
+    17.5
+   ],
+   "bleed_rect": [
+    63.5,
+    414.5,
+    303,
+    23.5
+   ],
+   "safe_rect": [
+    71.5,
+    422.5,
+    287,
+    7.5
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [
+  {
+   "name": "glue_flap",
+   "bbox": [
+    0,
+    67.5,
+    15.0,
+    300.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [],
+ "cut_length_mm": 2482.86,
+ "crease_length_mm": 2600.0,
+ "notes": [
+  "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+ ],
+ "tool": {
+  "script": "tools/dieline.py",
+  "called_from": "f4/build.py",
+  "template": "carton",
+  "W": 300,
+  "H": 300,
+  "D": 50,
+  "windows": [],
+  "hang": null
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "job_id": "toys/clickle-lab-grabber",
+ "title": "Build a grabber",
+ "board": "construction",
+ "status": "ready",
+ "worker": "F2",
+ "template": "carton",
+ "package_format": "carton",
+ "package_mm": [
+  242.0,
+  330.0,
+  227.0
+ ],
+ "dieline": {
+  "template": "carton",
+  "params": {
+   "W": 242.0,
+   "H": 330.0,
+   "D": 227.0,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 108.9,
+   "window": null,
+   "hang": null
+  },
+  "units": "mm",
+  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+  "viewBox": [
+   -15.0,
+   -15.0,
+   983.0,
+   933.75
+  ],
+  "bleed": 3,
+  "safe": 5,
+  "panels": [
+   {
+    "name": "left",
+    "label": "LEFT",
+    "face": "left",
+    "rot": 0,
+    "rect": [
+     15.0,
+     267.0,
+     227.0,
+     330.0
+    ],
+    "bleed_rect": [
+     12.0,
+     264.0,
+     233.0,
+     336.0
+    ],
+    "safe_rect": [
+     20.0,
+     272.0,
+     217.0,
+     320.0
+    ]
+   },
+   {
+    "name": "front",
+    "label": "FRONT",
+    "face": "front",
+    "rot": 0,
+    "rect": [
+     242.0,
+     267.0,
+     242.0,
+     330.0
+    ],
+    "bleed_rect": [
+     239.0,
+     264.0,
+     248.0,
+     336.0
+    ],
+    "safe_rect": [
+     247.0,
+     272.0,
+     232.0,
+     320.0
+    ]
+   },
+   {
+    "name": "right",
+    "label": "RIGHT",
+    "face": "right",
+    "rot": 0,
+    "rect": [
+     484.0,
+     267.0,
+     227.0,
+     330.0
+    ],
+    "bleed_rect": [
+     481.0,
+     264.0,
+     233.0,
+     336.0
+    ],
+    "safe_rect": [
+     489.0,
+     272.0,
+     217.0,
+     320.0
+    ]
+   },
+   {
+    "name": "back",
+    "label": "BACK",
+    "face": "back",
+    "rot": 0,
+    "rect": [
+     711.0,
+     267.0,
+     242.0,
+     330.0
+    ],
+    "bleed_rect": [
+     708.0,
+     264.0,
+     248.0,
+     336.0
+    ],
+    "safe_rect": [
+     716.0,
+     272.0,
+     232.0,
+     320.0
+    ]
+   },
+   {
+    "name": "top",
+    "label": "TOP",
+    "face": "top",
+    "rot": 180,
+    "rect": [
+     711.0,
+     40.0,
+     242.0,
+     227.0
+    ],
+    "bleed_rect": [
+     708.0,
+     37.0,
+     248.0,
+     233.0
+    ],
+    "safe_rect": [
+     716.0,
+     45.0,
+     232.0,
+     217.0
+    ]
+   },
+   {
+    "name": "tuck_top",
+    "label": "TUCK",
+    "face": null,
+    "rot": 180,
+    "rect": [
+     712.5,
+     0.0,
+     239.0,
+     40.0
+    ],
+    "bleed_rect": [
+     709.5,
+     -3.0,
+     245.0,
+     46.0
+    ],
+    "safe_rect": [
+     717.5,
+     5.0,
+     229.0,
+     30.0
+    ]
+   },
+   {
+    "name": "bottom",
+    "label": "BOTTOM",
+    "face": "bottom",
+    "rot": 0,
+    "rect": [
+     242.0,
+     597.0,
+     242.0,
+     227.0
+    ],
+    "bleed_rect": [
+     239.0,
+     594.0,
+     248.0,
+     233.0
+    ],
+    "safe_rect": [
+     247.0,
+     602.0,
+     232.0,
+     217.0
+    ]
+   },
+   {
+    "name": "tuck_bottom",
+    "label": "TUCK",
+    "face": null,
+    "rot": 0,
+    "rect": [
+     243.5,
+     824.0,
+     239.0,
+     40.0
+    ],
+    "bleed_rect": [
+     240.5,
+     821.0,
+     245.0,
+     46.0
+    ],
+    "safe_rect": [
+     248.5,
+     829.0,
+     229.0,
+     30.0
+    ]
+   }
+  ],
+  "windows": [],
+  "glue": [
+   {
+    "name": "glue_flap",
+    "bbox": [
+     0,
+     267.0,
+     15.0,
+     330.0
+    ]
+   }
+  ],
+  "hang": [],
+  "guides": [],
+  "cut_length_mm": 4267.4,
+  "crease_length_mm": 3196.0,
+  "notes": [
+   "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  ],
+  "tool": {
+   "script": "tools/dieline.py",
+   "call": "carton(242.0,330.0,227.0, window=None)"
+  }
+ },
+ "window_spec": null,
+ "front": {
+  "source": "face.png",
+  "fit": "contain",
+  "mode": "front",
+  "flood": "#67565d"
+ },
+ "dominant_colour": "#67565d",
+ "edge_colour": "#67565d",
+ "faces": [
+  {
+   "file": "face.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+   "sha256": "0deb5e47d8a428d1d3f09e0c71a86be14b3150047775988ba83d82a874ee5320",
+   "px": [
+    630,
+    725
+   ],
+   "role": "front"
+  },
+  {
+   "file": "face-2.png",
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face-2.png",
+   "sha256": "5438bc610bd99c56adbdbcdcc070a3b0b3d612619045c8573c844915c65b3fbf",
+   "px": [
+    592,
+    138
+   ],
+   "role": "detail"
+  }
+ ],
+ "type_svg": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/type.svg",
+  "sha256": "09be2aaa7a505e40c4234fdeaa0aa616e9d1f52535a520a6d48cfdc3faeb2d37",
+  "embedded": "inline editable SVG (live <text>), ids prefixed per instance"
+ },
+ "study_mark": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg",
+  "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+ },
+ "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+ "outputs": {
+  "flat.svg": "layered, face PNGs linked by relative path",
+  "flat.png": "983 px wide, 1 px/mm",
+  "atlas.png": [
+   2048,
+   2048
+  ]
+ },
+ "tools": [
+  "tools/dieline.py (imported)",
+  "tools/flat_to_texture.py",
+  "scratch f2/flat.py"
+ ],
+ "flags": []
+}

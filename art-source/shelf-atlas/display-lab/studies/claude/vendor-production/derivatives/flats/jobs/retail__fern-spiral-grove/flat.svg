@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1405.00mm" height="845.75mm" viewBox="-15.00 -15.00 1405.00 845.75">
+<title>retail/fern-spiral-grove</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1405.00" height="845.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="92.00,751.00 94.57,679.99 96.93,683.05 65.75,727.00 13.05,727.00 12.02,669.36 -3.00,655.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 692.05,105.00 693.05,49.00 745.75,49.00 776.93,92.95 774.57,96.01 772.00,24.98 773.50,24.99 773.50,22.25 773.97,17.44 775.42,12.67 777.77,8.28 780.93,4.43 784.78,1.27 789.17,-1.08 793.94,-2.53 798.75,-3.00 1351.25,-3.00 1356.06,-2.53 1360.83,-1.08 1365.22,1.27 1369.07,4.43 1372.23,8.28 1374.58,12.67 1376.03,17.44 1376.50,22.25 1376.50,25.00 1378.00,25.00 1378.00,671.00 777.95,671.00 776.95,727.00 724.25,727.00 693.07,683.05 695.43,679.99 698.00,751.00 696.50,751.00 696.50,753.75 696.03,758.56 694.58,763.33 692.23,767.72 689.07,771.57 685.22,774.73 680.83,777.08 676.06,778.53 671.25,779.00 118.75,779.00 113.94,778.53 109.17,777.08 104.78,774.73 100.93,771.57 97.77,767.72 95.42,763.33 93.97,758.56 93.50,753.75 93.50,751.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.7025"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-left"><rect x="-43.00" y="-283.00" width="86.00" height="566.00"/></clipPath><clipPath id="clip-front"><rect x="-303.00" y="-283.00" width="606.00" height="566.00"/></clipPath><clipPath id="clip-right"><rect x="-43.00" y="-283.00" width="86.00" height="566.00"/></clipPath><clipPath id="clip-back"><rect x="-303.00" y="-283.00" width="606.00" height="566.00"/></clipPath><clipPath id="clip-top"><rect x="-303.00" y="-43.00" width="606.00" height="86.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-301.50" y="-17.00" width="603.00" height="34.00"/></clipPath><clipPath id="clip-bottom"><rect x="-303.00" y="-43.00" width="606.00" height="86.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-301.50" y="-17.00" width="603.00" height="34.00"/></clipPath></defs>
+<g id="art-left" transform="translate(55.00 388.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-43.00" y="-283.00" width="86.00" height="566.00" fill="#534025"/><g transform="rotate(-90 0.00 0.00)"><svg x="-70.36" y="-28.00" width="140.72" height="56.00" viewBox="0 0 461.88 183.81" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i132-glowcurl-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="700" x="230.94" y="103.34" text-anchor="middle" xml:space="preserve">Glowcurl</text>
+<text id="i132-glowcurl-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="8" x="230.94" y="138.78" text-anchor="middle" xml:space="preserve">WALL PUZZLE</text>
+</defs>
+<rect id="i132-badge" x="5.5" y="5.5" width="450.88" height="172.81" rx="6" fill="#c9a77c" stroke="#8d6b45" stroke-width="3" stroke-linejoin="round"/>
+<g id="i132-glowcurl-line-1-layers"><use xlink:href="#i132-glowcurl-line-1" fill="#3e3226"/></g>
+<g id="i132-glowcurl-line-2-layers"><use xlink:href="#i132-glowcurl-line-2" fill="#5c8a3a"/></g>
+</svg></g></g>
+<g id="art-front" transform="translate(395.00 388.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-303.00" y="-283.00" width="606.00" height="566.00" fill="#482711"/><image xlink:href="../../../faces/retail__fern-spiral-grove/face.png" x="-277.60" y="-257.60" width="555.20" height="515.20" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-right" transform="translate(735.00 388.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-43.00" y="-283.00" width="86.00" height="566.00" fill="#534025"/><g transform="rotate(-90 0.00 0.00)"><svg x="-70.36" y="-28.00" width="140.72" height="56.00" viewBox="0 0 461.88 183.81" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i133-glowcurl-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="700" x="230.94" y="103.34" text-anchor="middle" xml:space="preserve">Glowcurl</text>
+<text id="i133-glowcurl-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="8" x="230.94" y="138.78" text-anchor="middle" xml:space="preserve">WALL PUZZLE</text>
+</defs>
+<rect id="i133-badge" x="5.5" y="5.5" width="450.88" height="172.81" rx="6" fill="#c9a77c" stroke="#8d6b45" stroke-width="3" stroke-linejoin="round"/>
+<g id="i133-glowcurl-line-1-layers"><use xlink:href="#i133-glowcurl-line-1" fill="#3e3226"/></g>
+<g id="i133-glowcurl-line-2-layers"><use xlink:href="#i133-glowcurl-line-2" fill="#5c8a3a"/></g>
+</svg></g></g>
+<g id="art-back" transform="translate(1075.00 388.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-303.00" y="-283.00" width="606.00" height="566.00" fill="#534025"/><svg x="-124.38" y="-275.00" width="248.77" height="99.00" viewBox="0 0 461.88 183.81" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i134-glowcurl-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="700" x="230.94" y="103.34" text-anchor="middle" xml:space="preserve">Glowcurl</text>
+<text id="i134-glowcurl-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="8" x="230.94" y="138.78" text-anchor="middle" xml:space="preserve">WALL PUZZLE</text>
+</defs>
+<rect id="i134-badge" x="5.5" y="5.5" width="450.88" height="172.81" rx="6" fill="#c9a77c" stroke="#8d6b45" stroke-width="3" stroke-linejoin="round"/>
+<g id="i134-glowcurl-line-1-layers"><use xlink:href="#i134-glowcurl-line-1" fill="#3e3226"/></g>
+<g id="i134-glowcurl-line-2-layers"><use xlink:href="#i134-glowcurl-line-2" fill="#5c8a3a"/></g>
+</svg><image xlink:href="../../../faces/retail__fern-spiral-grove/face-2.png" x="-295.00" y="-154.00" width="590.00" height="209.00" preserveAspectRatio="xMidYMid meet"/><text id="blurb-134" x="0" y="102.06" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:30.56px;fill:#f6f1e4">{{BLURB}}</text><svg x="-182.90" y="213.39" width="365.80" height="61.61" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i135-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i135-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i135-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i135-study-mark-line-1-layers"><use xlink:href="#i135-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i135-study-mark-line-2-layers"><use xlink:href="#i135-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g>
+<g id="art-top" transform="translate(1075.00 68.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-303.00" y="-43.00" width="606.00" height="86.00" fill="#534025"/><image xlink:href="../../../faces/retail__fern-spiral-grove/face-3.png" x="-296.80" y="-36.80" width="593.60" height="73.60" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-tuck_top" transform="translate(1075.00 14.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-301.50" y="-17.00" width="603.00" height="34.00" fill="#534025"/></g>
+<g id="art-bottom" transform="translate(395.00 708.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-303.00" y="-43.00" width="606.00" height="86.00" fill="#534025"/><svg x="-39.58" y="-15.75" width="79.15" height="31.50" viewBox="0 0 461.88 183.81" preserveAspectRatio="xMidYMid meet" overflow="visible">
+
+
+<defs>
+<text id="i136-glowcurl-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="700" x="230.94" y="103.34" text-anchor="middle" xml:space="preserve">Glowcurl</text>
+<text id="i136-glowcurl-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="32" font-weight="500" letter-spacing="8" x="230.94" y="138.78" text-anchor="middle" xml:space="preserve">WALL PUZZLE</text>
+</defs>
+<rect id="i136-badge" x="5.5" y="5.5" width="450.88" height="172.81" rx="6" fill="#c9a77c" stroke="#8d6b45" stroke-width="3" stroke-linejoin="round"/>
+<g id="i136-glowcurl-line-1-layers"><use xlink:href="#i136-glowcurl-line-1" fill="#3e3226"/></g>
+<g id="i136-glowcurl-line-2-layers"><use xlink:href="#i136-glowcurl-line-2" fill="#5c8a3a"/></g>
+</svg></g>
+<g id="art-tuck_bottom" transform="translate(395.00 762.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-301.50" y="-17.00" width="603.00" height="34.00" fill="#534025"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="113.00" width="70.00" height="550.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="100.00" y="113.00" width="590.00" height="550.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="700.00" y="113.00" width="70.00" height="550.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="780.00" y="113.00" width="590.00" height="550.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="780.00" y="33.00" width="590.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="781.50" y="5.00" width="587.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="100.00" y="673.00" width="590.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+  <rect x="101.50" y="753.00" width="587.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.843;stroke-dasharray:4.215 4.215"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,121.50 15.00,108.00 15.00,668.00 0.00,654.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.843" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M695.00,748.00 L95.00,748.00 M775.00,28.00 L1375.00,28.00 M95.00,668.00 L15.00,668.00 L15.00,108.00 L95.00,108.00 L95.00,668.00 L695.00,668.00 L695.00,108.00 L1375.00,108.00 M775.00,108.00 L775.00,668.00 L695.00,668.00" style="fill:none;stroke:#00a651;stroke-width:1.405;stroke-dasharray:11.24 5.62"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M95.00,748.00 L95.00,668.00 L94.00,682.00 L64.20,724.00 L16.00,724.00 L15.00,668.00 L0.00,654.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L695.00,108.00 L696.00,52.00 L744.20,52.00 L774.00,94.00 L775.00,108.00 L775.00,28.00 L776.50,28.01 L776.50,22.40 L776.93,18.03 L778.21,13.83 L780.28,9.96 L783.06,6.56 L786.46,3.78 L790.33,1.71 L794.53,0.43 L798.90,0.00 L1351.10,0.00 L1355.47,0.43 L1359.67,1.71 L1363.54,3.78 L1366.94,6.56 L1369.72,9.96 L1371.79,13.83 L1373.07,18.03 L1373.50,22.40 L1373.50,28.00 L1375.00,28.00 L1375.00,668.00 L775.00,668.00 L774.00,724.00 L725.80,724.00 L696.00,682.00 L695.00,668.00 L695.00,748.00 L693.50,748.00 L693.50,753.60 L693.07,757.97 L691.79,762.17 L689.72,766.04 L686.94,769.44 L683.54,772.22 L679.67,774.29 L675.47,775.57 L671.10,776.00 L118.90,776.00 L114.53,775.57 L110.33,774.29 L106.46,772.22 L103.06,769.44 L100.28,766.04 L98.21,762.17 L96.93,757.97 L96.50,753.60 L96.50,748.00 L95.00,748.00 M775.00,28.00 L776.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:1.405"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="804.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/fern-spiral-grove</text>
+  <text x="-11.00" y="815.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=600.0 H=560.0 D=80.0 glue=15.0 tuck=28.0 dust=56.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="826.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

@@ -1,0 +1,213 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__zipzap-camp-goods-foldout/dieline.json",
+   "commit": null,
+   "sha256": "412ae98c1a4888796abeb0718b894c31b11303e7b43963a865ef3865fc31fadb"
+  },
+  {
+   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__zipzap-camp-goods-foldout-flat-hi.png",
+   "commit": null,
+   "sha256": "6c37a9336bafefaecf6882e18f2093b73d1615ac70e5e945c9cce369ffd15e4c"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__zipzap-camp-goods-foldout/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "3e43a0e88fbc28a68e2395eed5005ef684d5ab28f955173afbadece818979e00",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.6808,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.681 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "left": {
+   "rect_px": [
+    8,
+    8,
+    504,
+    672
+   ],
+   "size_mm": [
+    300,
+    400
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.25,
+    0.332031
+   ],
+   "uv_gl": [
+    0.003906,
+    0.667969,
+    0.25,
+    0.996094
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    528,
+    8,
+    1008,
+    672
+   ],
+   "size_mm": [
+    600,
+    400
+   ],
+   "uv": [
+    0.257812,
+    0.003906,
+    0.75,
+    0.332031
+   ],
+   "uv_gl": [
+    0.257812,
+    0.667969,
+    0.75,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    8,
+    696,
+    504,
+    672
+   ],
+   "size_mm": [
+    300,
+    400
+   ],
+   "uv": [
+    0.003906,
+    0.339844,
+    0.25,
+    0.667969
+   ],
+   "uv_gl": [
+    0.003906,
+    0.332031,
+    0.25,
+    0.660156
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    528,
+    696,
+    1008,
+    672
+   ],
+   "size_mm": [
+    600,
+    400
+   ],
+   "uv": [
+    0.257812,
+    0.339844,
+    0.75,
+    0.667969
+   ],
+   "uv_gl": [
+    0.257812,
+    0.332031,
+    0.75,
+    0.660156
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "top": {
+   "rect_px": [
+    8,
+    1384,
+    1008,
+    504
+   ],
+   "size_mm": [
+    600,
+    300
+   ],
+   "uv": [
+    0.003906,
+    0.675781,
+    0.496094,
+    0.921875
+   ],
+   "uv_gl": [
+    0.003906,
+    0.078125,
+    0.496094,
+    0.324219
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    1032,
+    1384,
+    1008,
+    504
+   ],
+   "size_mm": [
+    600,
+    300
+   ],
+   "uv": [
+    0.503906,
+    0.675781,
+    0.996094,
+    0.921875
+   ],
+   "uv_gl": [
+    0.503906,
+    0.078125,
+    0.996094,
+    0.324219
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "carton",
+  "params": {
+   "W": 600,
+   "H": 400,
+   "D": 300,
+   "glue": 15.0,
+   "tuck": 40.0,
+   "dust": 210.0,
+   "window": null,
+   "hang": null
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__zipzap-camp-goods-foldout/dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__zipzap-camp-goods-foldout-flat-hi.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__zipzap-camp-goods-foldout/atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:16:41Z"
+ }
+}

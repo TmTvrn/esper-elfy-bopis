@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="765.00mm" height="531.75mm" viewBox="-15.00 -15.00 765.00 531.75">
+<title>toys/doodlevolt-stroke-kit · </title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="765.00" height="531.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="72.00,444.00 74.43,392.99 76.91,392.57 53.46,426.00 13.07,426.00 12.03,382.36 -3.00,368.84 -3.00,93.16 12.12,79.55 13.09,69.43 36.54,36.00 76.93,36.00 77.93,78.00 372.07,78.00 373.07,36.00 413.46,36.00 436.91,69.43 434.43,69.01 432.00,17.98 433.50,17.99 433.50,16.65 433.87,12.93 434.99,9.22 436.82,5.79 439.29,2.79 442.29,0.32 445.72,-1.51 449.43,-2.63 453.15,-3.00 716.85,-3.00 720.57,-2.63 724.28,-1.51 727.71,0.32 730.71,2.79 733.18,5.79 735.01,9.22 736.13,12.93 736.50,16.65 736.50,18.00 738.00,18.00 738.00,384.00 437.93,384.00 436.93,426.00 396.54,426.00 373.09,392.57 375.57,392.99 378.00,444.00 376.50,444.00 376.50,445.35 376.13,449.07 375.01,452.78 373.18,456.21 370.71,459.21 367.71,461.68 364.28,463.51 360.57,464.63 356.85,465.00 93.15,465.00 89.43,464.63 85.72,463.51 82.29,461.68 79.29,459.21 76.82,456.21 74.99,452.78 73.87,449.07 73.50,445.35 73.50,444.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3825"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <g id="art-left"><rect x="15.00" y="81.00" width="60.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="45.00" y="231.00" transform="rotate(0 45.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:7.20px;fill:#6b5a43">LEFT</text><text x="45.00" y="237.48" transform="rotate(0 45.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.88px;fill:#8c7a60">60.0 × 300.0</text></g>
+  <g id="art-front"><rect x="75.00" y="81.00" width="300.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="225.00" y="231.00" transform="rotate(0 225.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:36.00px;fill:#6b5a43">FRONT</text><text x="225.00" y="263.40" transform="rotate(0 225.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:14.40px;fill:#8c7a60">300.0 × 300.0</text></g>
+  <g id="art-right"><rect x="375.00" y="81.00" width="60.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="405.00" y="231.00" transform="rotate(0 405.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:7.20px;fill:#6b5a43">RIGHT</text><text x="405.00" y="237.48" transform="rotate(0 405.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.88px;fill:#8c7a60">60.0 × 300.0</text></g>
+  <g id="art-back"><rect x="435.00" y="81.00" width="300.00" height="300.00" style="fill:#f3ead7;stroke:none"/><text x="585.00" y="231.00" transform="rotate(0 585.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:36.00px;fill:#6b5a43">BACK</text><text x="585.00" y="263.40" transform="rotate(0 585.00 231.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:14.40px;fill:#8c7a60">300.0 × 300.0</text></g>
+  <g id="art-top"><rect x="435.00" y="21.00" width="300.00" height="60.00" style="fill:#f3ead7;stroke:none"/><text x="585.00" y="51.00" transform="rotate(180 585.00 51.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:7.20px;fill:#6b5a43">TOP</text><text x="585.00" y="57.48" transform="rotate(180 585.00 51.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.88px;fill:#8c7a60">300.0 × 60.0</text></g>
+  <g id="art-tuck_top"><rect x="436.50" y="0.00" width="297.00" height="21.00" style="fill:#f3ead7;stroke:none"/><text x="585.00" y="10.50" transform="rotate(180 585.00 10.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:2.52px;fill:#6b5a43">TUCK</text><text x="585.00" y="12.77" transform="rotate(180 585.00 10.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.01px;fill:#8c7a60">297.0 × 21.0</text></g>
+  <g id="art-bottom"><rect x="75.00" y="381.00" width="300.00" height="60.00" style="fill:#f3ead7;stroke:none"/><text x="225.00" y="411.00" transform="rotate(0 225.00 411.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:7.20px;fill:#6b5a43">BOTTOM</text><text x="225.00" y="417.48" transform="rotate(0 225.00 411.00)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:2.88px;fill:#8c7a60">300.0 × 60.0</text></g>
+  <g id="art-tuck_bottom"><rect x="76.50" y="441.00" width="297.00" height="21.00" style="fill:#f3ead7;stroke:none"/><text x="225.00" y="451.50" transform="rotate(0 225.00 451.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-weight:700;font-size:2.52px;fill:#6b5a43">TUCK</text><text x="225.00" y="453.77" transform="rotate(0 225.00 451.50)" text-anchor="middle" dominant-baseline="middle" style="font-family:sans-serif;font-size:1.01px;fill:#8c7a60">297.0 × 21.0</text></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="86.00" width="50.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="80.00" y="86.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="380.00" y="86.00" width="50.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="440.00" y="86.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="440.00" y="26.00" width="290.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="441.50" y="5.00" width="287.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="80.00" y="386.00" width="290.00" height="50.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+  <rect x="81.50" y="446.00" width="287.00" height="11.00" style="fill:none;stroke:#2e3192;stroke-width:0.459;stroke-dasharray:2.295 2.295"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,94.50 15.00,81.00 15.00,381.00 0.00,367.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.459" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M375.00,441.00 L75.00,441.00 M435.00,21.00 L735.00,21.00 M75.00,381.00 L15.00,381.00 L15.00,81.00 L75.00,81.00 L75.00,381.00 L375.00,381.00 L375.00,81.00 L735.00,81.00 M435.00,81.00 L435.00,381.00 L375.00,381.00" style="fill:none;stroke:#00a651;stroke-width:0.765;stroke-dasharray:6.12 3.06"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M75.00,441.00 L75.00,381.00 L74.00,391.50 L51.90,423.00 L16.00,423.00 L15.00,381.00 L0.00,367.50 L0.00,94.50 L15.00,81.00 L16.00,70.50 L38.10,39.00 L74.00,39.00 L75.00,81.00 L375.00,81.00 L376.00,39.00 L411.90,39.00 L434.00,70.50 L435.00,81.00 L435.00,21.00 L436.50,21.01 L436.50,16.80 L436.82,13.52 L437.78,10.37 L439.33,7.47 L441.42,4.92 L443.97,2.83 L446.87,1.28 L450.02,0.32 L453.30,0.00 L716.70,0.00 L719.98,0.32 L723.13,1.28 L726.03,2.83 L728.58,4.92 L730.67,7.47 L732.22,10.37 L733.18,13.52 L733.50,16.80 L733.50,21.00 L735.00,21.00 L735.00,381.00 L435.00,381.00 L434.00,423.00 L398.10,423.00 L376.00,391.50 L375.00,381.00 L375.00,441.00 L373.50,441.00 L373.50,445.20 L373.18,448.48 L372.22,451.63 L370.67,454.53 L368.58,457.08 L366.03,459.17 L363.13,460.72 L359.98,461.68 L356.70,462.00 L93.30,462.00 L90.02,461.68 L86.87,460.72 L83.97,459.17 L81.42,457.08 L79.33,454.53 L77.78,451.63 L76.82,448.48 L76.50,445.20 L76.50,441.00 L75.00,441.00 M435.00,21.00 L436.50,21.00" style="fill:none;stroke:#e4002b;stroke-width:0.765"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="490.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/doodlevolt-stroke-kit · </text>
+  <text x="-11.00" y="501.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=300 H=300 D=60 glue=15.0 tuck=21.0 dust=42.0 window=None hang=None · mm</text>
+  <text x="-11.00" y="512.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 5 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>
