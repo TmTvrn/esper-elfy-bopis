@@ -6,6 +6,7 @@ import {lanes,till} from './checkout.js'
 import {shopperFlow,avoidShoppers} from './shopper-route.js'
 import {makeShopper} from './star-shoppers.js'
 import {browsing} from './browsing.js'
+import {cartShadows} from './cart-shadows.js'
 import {part,bake} from './wonder.js'
 
 const {atan2,hypot,min,max,abs}=Math
@@ -75,9 +76,11 @@ export function starPostTraffic(scene,reduced,track){
   const flow=shopperFlow()
   const clerks=lanes.map(lane=>postFold(scene,lane))
   const registers=lanes.map(lane=>register(root,lane))
+  const carts=[...aisles.groups]
   const visitors=flow.carts.map(c=>{
     const group=makeShopper(c.kind)
     root.add(group)
+    carts.push(group)
     const gift=group.userData.gift,rest=gift.position.clone()
     const base=-gift.geometry.boundingBox.min.y
     return alpha=>{
@@ -92,6 +95,7 @@ export function starPostTraffic(scene,reduced,track){
       transfer(gift,rest,base,y,c.path.lane.side,1-c.service/c.total)
     }
   })
+  const shadows=cartShadows(root,carts)
   let enabled=false
   return {
     enable(value){
@@ -112,6 +116,7 @@ export function starPostTraffic(scene,reduced,track){
       if(!enabled)return
       aisles.draw(flow.time)
       visitors.forEach(pose=>pose(alpha))
+      shadows()
       registers.forEach((pose,i)=>{
         const c=flow.carts.find(c=>c.service>0 && c.path.lane===lanes[i])
         pose(c,reduced)

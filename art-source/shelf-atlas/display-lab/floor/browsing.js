@@ -193,9 +193,10 @@ export function browsing(root,reduced,track){
     root.add(group)
     pose(0)
     track?.(group,14)
-    return {pose,y,carts:[{pose:{x,z,fx:sin(angle),fz:cos(angle)}}]}
+    return {group,pose,y,carts:[{pose:{x,z,fx:sin(angle),fz:cos(angle)}}]}
   })
   return {
+    groups:parties.map(p=>p.group),
     step(player){
       for(const party of parties)avoidShoppers(player,party.carts,party.y)
     },
