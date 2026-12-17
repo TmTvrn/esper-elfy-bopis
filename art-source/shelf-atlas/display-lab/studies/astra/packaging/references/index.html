@@ -29,6 +29,7 @@ figure{margin:0;display:flex;flex-direction:column;min-width:0}figure:only-child
 figcaption{font-size:13px;color:#dde0e7;margin-bottom:8px}figcaption small{letter-spacing:.02em;font-size:10px}
 figure a{background:var(--mat);display:grid;place-items:center;position:relative;flex:auto;min-height:clamp(215px,25vw,520px);border:1px solid #3a3b43;border-radius:10px;overflow:hidden;cursor:zoom-in}
 figure:only-child a{min-height:clamp(340px,38vw,760px)}
+@media(min-width:781px){#plates:has(figure:nth-child(3)) figure a{min-height:clamp(160px,26vh,410px)}}
 img{position:absolute;width:100%;height:100%;object-fit:contain}img.bad{display:none}figure a span{color:#9b9ba1;padding:1em}
 #notes{max-width:84ch;font-size:16px;color:#dddde3}p{margin:0}#idea{margin-top:10px;font-size:14px;color:#b8bbc8}#idea b{color:var(--orange);margin-right:6px}
 footer{border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}footer span{font-size:13px}
@@ -100,7 +101,7 @@ const brands = [
 {"id":"gloss-garage","name":"Gloss Garage","files":[["logo","attached"],["scene","named"]],"notes":["Service graphics","Use the chrome badge and strong stripes for a local product or service beyond car detailing."]},
 {"id":"gunkworks","name":"Gunkworks","files":[["logo","attached"],["scene","attached"]],"notes":["Gloop Lab","Keep the Gunkworks logo in the green goo section. Refine the boxed experiment kit. Preserve the numbered plate, fluid-filled letters and hoses.","Let the integrated letter machinery carry the front. Move the loose part inventory to the back."]},
 {"id":"hazard-berry","name":"Hazard Berry","files":[["logo","attached"],["scene-accessories","attached"],["scene-jar","attached"],["scene","companion"]],"notes":["Collectibles","Transform the berry name and familiar fruit into a local equivalent. Study the small lidded jar, clip-on figure, stickers and accessories as a set. Keep the hot pink and violet lettering wrapped in caution tape."]},
-{"id":"jelly-milk","name":"Jelly Milk","files":[["scene-cup","attached"],["scene-menu","attached"]],"notes":["Burger counter","Add Jelly Milk to the proposed burger restaurant’s side menu. Consider an A-frame sandwich board beside the line for its front register.","Try the glossy multicolor “Jelly” and cream splash “Milk” above one large cup on the board. Keep the compact cream mark for the small menu, where the first scene shows the drink and pudding choices clearly."]},
+{"id":"jelly-milk","name":"Jelly Milk","files":[["scene-cup","attached"],["scene-menu","attached"]],"notes":["Burger counter","Add Jelly Milk to the proposed burger restaurant’s side menu. Consider an A-frame sandwich board beside the line for its front register.","Try the glossy multicolor “Jelly” and cream splash “Milk” above one large cup on the board. Keep the compact cream mark for the small menu alongside a drink and pudding."]},
 {"id":"kiln-and-line","name":"Kiln & Line","files":[["logo","attached"],["scene","companion"]]},
 {"id":"loopie","name":"Loopie","files":[["logo","attached"],["scene","companion"]]},
 {"id":"lumina-dental","name":"Lumina Dental","files":[["logo","attached"]],"notes":["Split Grins","Study the luminous blue-to-peach tooth and thin orbit for the tooth monsters. Drop the dental practice identity.","Test a translucent enamel finish and gold orbit with the same silhouette, type size and toy clearance as the Coral study."]},
@@ -172,7 +173,7 @@ function show(b) {
   for (const el of nav.children) {
     if (b && el.hash === '#'+b.id) {
       el.setAttribute('aria-current','true');
-      el.scrollIntoView({block:'nearest'});
+      if (el.offsetTop-nav.scrollTop< nav.offsetTop || el.offsetTop+el.offsetHeight-nav.scrollTop > nav.offsetTop+nav.clientHeight) nav.scrollTop=el.offsetTop-nav.offsetTop-nav.clientHeight/2;
     } else el.removeAttribute('aria-current');
   }
   $('#back').disabled = $('#forward').disabled = list.length < 2;
@@ -184,7 +185,7 @@ function show(b) {
     const cap = node('figcaption',title);
     cap.append(node('small',origin+' ↗'));
     const link = document.createElement('a');
-    link.href = b.id+'/'+stem+'.png';
+    link.href = b.id+'/'+b.id+'-'+stem+'.png';
     link.target = '_blank';
     link.rel = 'noopener';
     const image = new Image();

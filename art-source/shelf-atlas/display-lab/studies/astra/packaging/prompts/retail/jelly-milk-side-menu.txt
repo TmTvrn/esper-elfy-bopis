@@ -2,8 +2,8 @@ Jelly Milk • Side menu • Draft
 Companion to the burger queue board. The simplified mark and two item labels are working choices.
 
 References
-../../references/jelly-milk/scene-menu.png
-../../references/jelly-milk/scene-cup.png
+../../references/jelly-milk/jelly-milk-scene-menu.png
+../../references/jelly-milk/jelly-milk-scene-cup.png
 
 Prompt
 Create one wide 3:2 side-menu panel for a plant burger counter. Output the flat printed artwork, seen squarely, with no fixture, people or surrounding restaurant. It needs to read in a small space next to a much larger burger menu.

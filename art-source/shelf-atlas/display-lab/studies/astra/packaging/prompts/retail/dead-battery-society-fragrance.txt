@@ -2,8 +2,8 @@ Dead Battery Society • Fragrance poster • Draft
 The pose and layered outfit are the priority. The new anatomy is a casting study.
 
 References
-../../references/dead-battery-society/logo.png
-../../references/dead-battery-society/scene.png
+../../references/dead-battery-society/dead-battery-society-logo.png
+../../references/dead-battery-society/dead-battery-society-scene.png
 ../../../../../casting/refs/prism_heddle.jpg
 ../../../../../casting/refs/drip_harpist.jpg
 

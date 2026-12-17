@@ -2,9 +2,9 @@ SipZip • In-use display • Draft
 The new nonhuman model, adapted sunglasses and bottle grip are casting and product studies.
 
 References
-../../references/sipzip/logo.png
-../../references/sipzip/scene-bottles.png
-../../references/sipzip/scene.png
+../../references/sipzip/sipzip-logo.png
+../../references/sipzip/sipzip-scene-bottles.png
+../../references/sipzip/sipzip-scene.png
 ../../../../../casting/refs/bubble_wisp.jpg
 
 Prompt

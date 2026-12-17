@@ -2,8 +2,8 @@ Odd Orchid • Clothing department header • Draft
 The knitwear, poses and framing come from the apparel scene. These two local models are a casting proposal.
 
 References
-../../references/odd-orchid/logo.png
-../../references/odd-orchid/scene-apparel.png
+../../references/odd-orchid/odd-orchid-logo.png
+../../references/odd-orchid/odd-orchid-scene-apparel.png
 ../../../../../casting/refs/vitreel.jpg
 ../../../../../casting/refs/bubble_wisp.jpg
 

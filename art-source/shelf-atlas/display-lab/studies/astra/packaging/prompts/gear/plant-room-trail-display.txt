@@ -1,0 +1,11 @@
+References
+../../references/plant-room/plant-room-scene.png
+../../references/zipzap-camp-goods/zipzap-camp-goods-scene.png
+
+Study
+Proposed visual link between the plant toys and the camping and hiking range. The second reference is for outdoor textiles.
+
+Prompt
+Create one vertical 4:5 poster for “The Plant Room” in a toy store on another world. Carry over the first reference’s dark evergreen paper, thin brass arch, warm terracotta floor and soft light from one side. Put an extraordinary living plant at the center of the arch. Three hollow, flattened green bands rise out of one low clay pot and fold back into themselves at different heights. Their inner surfaces hold translucent amber beads of collected mist in little evenly spaced cups. Show a single bead about to fall into the next cup. One young loop is just pushing through the dark growing medium. Keep an unmistakable open space inside each loop. Avoid Earth leaves, blossoms, bark, ferns and animal faces.
+
+At the base, show a small molded play version with three soft interlocking loops. A cropped indigo trail pack enters at lower right carrying a sewn patch of the very same three-loop silhouette, using the thick thread and rugged canvas of the second reference. Scuff the clay, let the toy show its fine molding seam, and catch small highlights in the gathered mist. The specimen should dominate the two secondary objects. Set “The Plant Room” in refined warm ivory serif lettering above the arch. One clear title, no other wording, no humans, no web interface or physical poster frame.

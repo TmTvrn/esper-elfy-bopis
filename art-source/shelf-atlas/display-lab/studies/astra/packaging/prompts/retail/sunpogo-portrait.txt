@@ -2,8 +2,8 @@ Sunpogo • Portrait and layout study • Draft
 Preserve the mood-mist model’s gesture and graphic design independently of the drink concept. This is a casting study with no product placement assigned.
 
 References
-../../references/sunpogo/scene-mist.png
-../../references/sunpogo/scene-home.png
+../../references/sunpogo/sunpogo-scene-mist.png
+../../references/sunpogo/sunpogo-scene-home.png
 ../../../../../casting/refs/bubble_wisp.jpg
 
 Prompt
