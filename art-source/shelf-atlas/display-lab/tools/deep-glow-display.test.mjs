@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {readFileSync} from 'node:fs'
-import feature,{clasp,deck,deepBank,minerals,products,stage} from '../floor/deep-glow-feature.js'
+import feature,{clasp,deck,deepBank,minerals,products,reserve,stage} from '../floor/deep-glow-feature.js'
 import {stationWalls} from '../floor/station-walls.js'
 import {basket,shelfPitch,shopTarget} from '../floor/shop.js'
 import {buildFloor} from '../floor/plan.js'
@@ -34,6 +34,30 @@ function near(actual,value,tolerance=.01){
 function blocked(unit,x,y){
   return new Raycaster(new Vector3(x,y,9),new Vector3(0,0,-1),0,14).intersectObject(unit).length>0
 }
+
+test('each lidded case and spine sits on the upper shelf below the Cave Creatures sign',()=>{
+  const {unit,get,cart}=setup()
+  const upper=unit('Deep Glow • sealed stock')
+  const print=get('Deep Glow • sealed stock').children[0]
+  const {position}=print.geometry.attributes
+  const y=reserve[0].bottom
+  const bounds=new Box3().setFromObject(upper)
+  assert(bounds.min.z>=775)
+  assert(bounds.max.z<1300)
+  assert(bounds.max.y+deck<2332)
+  assert.equal(position.count,4*4*4)
+  for(let j=0;j<4;j++){
+    const {p,face,spine,z}=reserve[j],first=j*16
+    assert.equal(p,minerals[j])
+    assert(Math.abs(face-spine)>165+102)
+    near((position.getX(first)+position.getX(first+1))/2,face)
+    near((position.getX(first+8)+position.getX(first+9))/2,spine)
+    near(position.getX(first+1)-position.getX(first),position.getY(first+2)-position.getY(first))
+    assert(position.getY(first)>y)
+    assert(position.getZ(first)>z)
+    assert.equal(cart.available(p.id),3)
+  }
+})
 
 test('the counter rests on the four scoop dividers clear of the stone bins and original prints',()=>{
   const {scene}=setup(),bounds=new Box3().setFromObject(scene)

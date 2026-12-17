@@ -30,6 +30,8 @@ const rooms = [
   ['rainfilm', 'The Rain Catcher', 'Walk under the silent two-sided film above the water aisle. Reduced motion shows the still poster.'],
   ['boatyard', 'Blueberry Current', 'Squeeze the air bulb to sail. Look for six boxed and hanging toys on either side of the pool.'],
   ['pondpals', 'Pond Pals', 'Pick up the figure to see it close up, or take a boxed set from the price rail. Each little drop counts one set.'],
+  ['deepglow', 'Deep Glow', 'Crack the geode to unfold the turquoise fan. The folded Plume Shard pin hangs beside the four boxed residents.'],
+  ['gunkworks', 'Gunkworks', 'Press the Bubblepox pump and stir the cup. Look for both pieces through the window of each take-home kit.'],
   ['grins', 'The Split Grins collection', 'Read all six secret instructions under the windows. A claim card at each price rail pairs a boxed figure with its print.'],
   ['goowells', 'Sludge Wink', 'Try the lime and pink wells on the demo deck. A row of sealed kits sits behind the samples.'],
   ['canal', 'Canal Races', 'Start with the red lever. Press the matching button to back a skiff before the second gate opens.'],

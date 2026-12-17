@@ -16,7 +16,7 @@ const pivot=new CylinderGeometry(1,1,1,10).rotateX(PI/2),jewel=new OctahedronGeo
 
 // Millimetres from the center of the sorting wing, relative to the new
 // shelf. Both rows of legs sit on the bin dividers, clear of the scoops.
-function hardware(root,material,art){
+function hardware(root,material,art,portable){
   const g=new Group()
   part(g,cube,indigo,0,-18,1192,2624,36,696)
   part(g,cube,ink,0,-38,1541,2624,76,26)
@@ -37,6 +37,21 @@ function hardware(root,material,art){
   part(g,cube,ink,x,179,1247,26,358,24)
   part(g,pivot,silver,x,353,1355,3.2,3.2,251)
   part(g,pivot,gold,x,353,1481,4,4,8)
+  // In the portable viewer the plinth separates from the shelf.
+  // Keep the normal floor on one static draw.
+  if(portable){
+    const mount=new Group()
+    plinth(mount)
+    const stand=bake(mount,material)
+    stand.name='Deep Glow • plinth'
+    root.add(stand)
+  }else plinth(g)
+  const rack=bake(g,material)
+  rack.name='Deep Glow • sorting rail'
+  root.add(rack,new Mesh(panels(),art))
+}
+
+function plinth(g){
   for(const [y,h,r,d,tint] of [[6,12,357,294,ink],[14,4,354,294,gold],[23,14,348,281,indigo],
     [31,2,344,274,gold],[32.5,1,332,263,ink]])
     part(g,base,tint,stage.u*1000,y,1187,r,h,d)
@@ -49,9 +64,6 @@ function hardware(root,material,art){
     const a=i*.176
     part(g,jewel,i%2?ice:gold,center+299*sin(a),34,1187+230*cos(a),6,2,i%2?8:14).rotation.y=a
   }
-  const rack=bake(g,material)
-  rack.name='Deep Glow • sorting rail'
-  root.add(rack,new Mesh(panels(),art))
 }
 
 // Slip a thin extension over the stock row behind the opening geode.
@@ -153,6 +165,7 @@ function halfRock(side,material){
 function mechanism(root,material,bus,still){
   const rig=new Group(),left=halfRock(-1,material),right=halfRock(1,material)
   const {sample,roseCut,spread}=samplePin(material)
+  rig.name='Deep Glow • sliding geode'
   rig.position.x=stage.u*1000
   sample.scale.setScalar(3.44)
   const column=new Group()
@@ -227,15 +240,15 @@ function mechanism(root,material,bus,still){
   return {tick,play}
 }
 
-export default function deepGlow({scene,track,bus,shop,reduced,cameras,art=printRun(),backstock=true}){
+export default function deepGlow({scene,track,bus,shop,reduced,cameras,art=printRun(),portable=false}){
   const root=new Group()
   const material=new MeshPhongMaterial({vertexColors:true,shininess:39,specular:0x586179})
   root.name='Deep Glow • Crack the geode'
   root.position.set(deepBank.x,deck/1000,deepBank.z)
   root.rotation.y=deepBank.yaw
   root.scale.setScalar(.001)
-  hardware(root,material,art)
-  if(backstock)upper(root,material,art)
+  hardware(root,material,art,portable)
+  if(!portable)upper(root,material,art)
   const show=stockroom(root,material,art)
   const {tick,play}=mechanism(root,material,bus,reduced||cameras?.fixed)
   const slots=[...deepBank.slots,{...stage,demo:play}]

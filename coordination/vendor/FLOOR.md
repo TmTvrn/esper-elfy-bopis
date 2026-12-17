@@ -33,6 +33,8 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ## Sail a model, take a set
 
+[Unbox Blueberry Current and play the five-sail challenge](boatyard/README.md).
+
 [Visit the boatyard](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=boatyard). Aim at the violet sail and press **E**. A squeeze sends the little boat across the pool. The next squeeze sends it back. Rings, a tide maze, a boxed racer, targets, a water blaster and splash stencils share the same shelf.
 
 ![Blueberry Current and the six water toys](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/boatyard.webp)
@@ -55,6 +57,12 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ![Calyx Orbit jewelry with a loose specimen and open window cartons](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cradle.webp)
 
+## Crack a geode
+
+[Visit Deep Glow](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=deepglow). Start with the loose geode. The two halves slide apart, then the Plume Shard cloak pin opens into a fan. The folded version hangs on the right. Look for a matching pair of spines and paintings above each of the four mineral cases.
+
+![The Plume Shard display surrounded by Gazestone, Quakebelly, Corona and Sulkstone](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/deepglow.webp)
+
 ## Read six messages
 
 [Visit the Split Grins wall](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=grins) and try the ticket rails. Find Hushlurk, Mab Milktooth and Tallowgob on the top row. Mirebelly, Madame Devoura and Gorehusk live downstairs. Each $24 claim pairs a boxed copy with a square print. The lit teeth tell you how many tickets remain.
@@ -67,6 +75,12 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 
 ![The twin wells next to the sealed kits](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/goowells.webp)
 
+## Bottle a batch
+
+[Find Gunkworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gunkworks) at the foot of the Squish Press. Aim at the loose Bubblepox pump, then the cup. The four $19 kits come off the adjacent shelf, revealing the poster behind the last row.
+
+![Bubblepox and the cup in front of two windowed packs](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gunkworks.webp)
+
 ## A closer look at the toys
 
 - [The latest hand-shaped casts](sculpt-review/second-tray.md) include Dewdrop Minnow, Kettle Sen and Countess Carbuncle.
@@ -75,9 +89,11 @@ Across the aisle, [the suspended sign](http://127.0.0.1:5199/art-source/shelf-at
 - [Four mineral creatures and two Gloop Lab figures](sculpt-review/miniatures.md) have new casts with the original poses, stock locations and fallbacks.
 - [Every shelf model](roster/inventory.tsv) has a record of the closest available source, placements, cast and remaining work. The [shortlist](roster/next.md) excludes active claims. Check the team thread before taking a batch.
 
+See [Tallowgob at three stages](sculpt-review/neon-05/package.webp) and the [Pilot Mite canopy](sculpt-review/neon-04/README.md). The [offline viewer](turntable/README.md) compares each installed cast against its source.
+
 ## What follows
 
 1. Bring the remaining food and snack packs to shared shelves. Keep aisles open around the demo trays.
-2. Fit the Deep Glow gift boxes and the larger Gunkworks pump kit. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
+2. Compare the remaining peg cards to the boxed samples and flag any overlap at both eye heights. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
 3. Continue through the largest remaining toy casts and the busiest islands. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
 4. Walk the busiest path from arrival through the toy biomes, snack counter and checkout. Recheck cart turns and passing space alongside moving customers. Follow a separate shipment from receiving to the shelf.
