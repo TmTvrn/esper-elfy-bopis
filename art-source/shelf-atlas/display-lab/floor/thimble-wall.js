@@ -182,7 +182,7 @@ function build({box,put,ball,logo,figure,label,art}){
     }
   }
   const [x,y]=crossing(.334)
-  figure('petal_piper',x,y+.039,1.189,.907,-.326)
+  figure('petal_piper',x,y+.041,1.189,.907,-.326)
   terrace(1.401,3.824,1.181,.959)
   figure('peony',1.401,3.841,.982,1.373,-.293)
   figure('amber_spile',-2.534,1.906,1.074,1.107,.209)

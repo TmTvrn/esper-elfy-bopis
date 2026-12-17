@@ -398,7 +398,9 @@ function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
   for(let i=0;i<3;i++){
     const x=-.468+i*.806,z=.64+.105*Math.cos(3*i),rise=.071+i*i*.084
     disk(x,h+.062,z,.279,.045,.244,blue)
-    disk(x,h+.105+.5*rise,z,.032,.097+rise,.032,sky)
+    // The blue flight cradle catches the forward keel on both casts.
+    disk(x,h+.059+.5*rise,z,.032,rise,.032,sky)
+    disk(x,h+.065+rise,z+.069,.206,.012,.281,sky)
     figure('chromadrift',x,h+.071+rise,z,.51,.265-i*.129)
   }
   const x=-1.481
@@ -412,7 +414,10 @@ function airfield({rack,hero,box,bead,disk,ball,logo,figure}){
   airMail({box,disk,bead,logo})
   for(const s of [-1,1]){
     bead(x+s*.271,3.523,-.258,.566,.211,.482,paper)
-    disk(x+s*.227,4.43,.145,.017,.93,.017,ink)
+    // Stagger the two hangers to follow the swept wings at this angle.
+    const mount=x+(s<0 ? -.115 : .105)
+    box(mount,4.857,.139,.045,.02,.152,ink)
+    disk(mount,4.4975,s<0 ? .095 : .185,.017,.699,.017,ink)
   }
   box(-.137,4.901,.139,3.337,.068,.079,blue)
   figure('chromadrift',x,3.627,.166,1.09,.193)

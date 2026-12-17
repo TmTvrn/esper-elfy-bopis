@@ -239,7 +239,8 @@ export function robotShop(kit){
   pad(.673,1.308,.341,.738,.032,.505,aqua)
   figure('verdigris',.673,1.325,.378,.804,-.28)
   box(-.327,2.663,.332,2.868,.093,.582,iron)
-  box(-.545,2.39,.287,2.365,.487,.451,red)
+  // Match the lower border to the ink panel and leave room for Pilot Mite's dome.
+  box(-.545,2.395,.287,2.365,.477,.451,red)
   box(-.54,2.394,.532,2.224,.445,.057,ink)
   logo('botwall',-.54,2.404,.593,1.962,.574)
   stripe(.852,2.521,.559,gold)
