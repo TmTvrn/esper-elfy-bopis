@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="630mm" height="100mm" viewBox="0 0 630 100">
+<title>retail/nutricoven-embercup shelf sign 630 x 100 mm</title>
+<rect id="sign" x="0" y="0" width="630" height="100" fill="#1d2430"/>
+<image id="mark" href="../../../../faces/retail__nutricoven-embercup/mark.png" xlink:href="../../../../faces/retail__nutricoven-embercup/mark.png" x="9.97" y="20.31" width="228.60" height="59.38" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="244.57" y="67.50" font-family="Inter Display" font-weight="800" font-size="48.107" fill="#fbf5e8">EMBERCUP</text>
+<rect id="price-zone" x="524" y="4.0" width="102" height="92" rx="3" fill="none" stroke="#9aa3ad" stroke-width="1.2" stroke-dasharray="5 3"><title>price zone: left empty, prices stay separate</title></rect>
+</svg>
