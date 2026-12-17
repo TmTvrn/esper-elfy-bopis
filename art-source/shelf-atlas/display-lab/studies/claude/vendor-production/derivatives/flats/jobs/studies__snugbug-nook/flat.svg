@@ -1,70 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="368.00mm" height="946.00mm" viewBox="-15.00 -15.00 368.00 946.00">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="368.00mm" height="946.00mm" viewBox="-15.00 -15.00 368.00 946.00">
 <title>studies/snugbug-nook flat · studies/snugbug-nook · </title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="368.00" height="946.00" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="368.00" height="946.00" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="-2.88,884.37 -3.00,883.15 -3.00,871.70 -1.83,871.00 -3.00,870.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 334.15,-3.00 335.37,-2.88 336.68,-2.48 337.90,-1.83 338.96,-0.96 339.83,0.10 340.48,1.32 340.88,2.63 341.00,3.85 341.00,15.30 339.83,16.00 341.00,16.70 341.00,870.30 339.83,871.00 341.00,871.70 341.00,883.15 340.88,884.37 340.48,885.68 339.83,886.90 338.96,887.96 337.90,888.83 336.68,889.48 335.37,889.88 334.15,890.00 3.85,890.00 2.63,889.88 1.32,889.48 0.10,888.83 -0.96,887.96 -1.83,886.90 -2.48,885.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.473"/>
+  <polygon points="-2.88,884.37 -3.00,883.15 -3.00,871.70 -1.83,871.00 -3.00,870.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 334.15,-3.00 335.37,-2.88 336.68,-2.48 337.90,-1.83 338.96,-0.96 339.83,0.10 340.48,1.32 340.88,2.63 341.00,3.85 341.00,15.30 339.83,16.00 341.00,16.70 341.00,870.30 339.83,871.00 341.00,871.70 341.00,883.15 340.88,884.37 340.48,885.68 339.83,886.90 338.96,887.96 337.90,888.83 336.68,889.48 335.37,889.88 334.15,890.00 3.85,890.00 2.63,889.88 1.32,889.48 0.10,888.83 -0.96,887.96 -1.83,886.90 -2.48,885.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.473" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<clipPath id="clip-front"><rect x="-3" y="-3.0" width="344" height="336"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(169.00 165.00) rotate(0) translate(-169.00 -165.00)"><rect x="-3" y="-3" width="344" height="336" fill="#d4ccbe"/><image href="../../../faces/studies__snugbug-nook/face.png" xlink:href="../../../faces/studies__snugbug-nook/face.png" x="0.00" y="55.94" width="338.00" height="218.13" preserveAspectRatio="none"/></g></g>
-<clipPath id="clip-bottom"><rect x="-3" y="327" width="344" height="233.0"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(169.00 443.50) rotate(0) translate(-169.00 -113.50)"><rect x="-3" y="-3" width="344" height="233.0" fill="#d4ccbe"/><svg x="84.50" y="60.18" width="169.00" height="106.64" viewBox="49.60 36.59 523.17 330.11">
+<clipPath id="clip-front"><rect x="-3" y="-3.0" width="344" height="336" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(169.00 165.00) rotate(0) translate(-169.00 -165.00)"><rect x="-3" y="-3" width="344" height="336" fill="#d4ccbe" /><image href="../../../faces/studies__snugbug-nook/face.png" xlink:href="../../../faces/studies__snugbug-nook/face.png" x="0.00" y="55.94" width="338.00" height="218.13" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-bottom"><rect x="-3" y="327" width="344" height="233.0" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(169.00 443.50) rotate(0) translate(-169.00 -113.50)"><rect x="-3" y="-3" width="344" height="233.0" fill="#d4ccbe" /></g></g>
+<clipPath id="clip-back"><rect x="-3" y="554.0" width="344" height="336" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(169.00 722.00) rotate(180) translate(-169.00 -165.00)"><rect x="-3" y="-3" width="344" height="336" fill="#d4ccbe" /><image href="../../../faces/studies__snugbug-nook/face-2.png" xlink:href="../../../faces/studies__snugbug-nook/face-2.png" x="5.00" y="120.67" width="328.00" height="62.25" preserveAspectRatio="none" /></g></g>
+<g id="copy-back" transform="translate(169.00 722.00) rotate(180)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-73.92" y="67.20" width="147.85" height="27.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="133.3" text-anchor="middle" xml:space="preserve">Snugbug</text>
-<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="298.21" text-anchor="middle" xml:space="preserve">Home</text>
-<text id="bottom-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="700" x="312.22" y="360.8" text-anchor="middle" xml:space="preserve">Pillow Forts</text>
+<text id="bc311-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc311-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-
-<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#283c74" stroke="#283c74" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#6c8a52" stroke="#6c8a52" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="bottom-type-type-line-3-layers"><use xlink:href="#bottom-type-type-line-3" fill="#c9a23a" stroke="#c9a23a" stroke-width="2" stroke-linejoin="round"/></g>
-</svg></g></g>
-<clipPath id="clip-back"><rect x="-3" y="554.0" width="344" height="336"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(169.00 722.00) rotate(180) translate(-169.00 -165.00)"><rect x="-3" y="-3" width="344" height="336" fill="#d4ccbe"/><image href="../../../faces/studies__snugbug-nook/face-2.png" xlink:href="../../../faces/studies__snugbug-nook/face-2.png" x="5.00" y="120.67" width="328.00" height="62.25" preserveAspectRatio="none"/><svg x="120.66" y="5.00" width="96.67" height="61.00" viewBox="49.60 36.59 523.17 330.11">
+<rect id="bc311-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc311-study-mark-line-1-layers"><use xlink:href="#bc311-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc311-study-mark-line-2-layers"><use xlink:href="#bc311-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="51.37 30.56 522.23 342.18" x="-73.26" y="-148.70" width="146.51" height="96.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__snugbug-nook/type.svg">
 
 
 <defs>
-<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="133.3" text-anchor="middle" xml:space="preserve">Snugbug</text>
-<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="298.21" text-anchor="middle" xml:space="preserve">Home</text>
-<text id="back-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52" font-weight="700" x="312.22" y="360.8" text-anchor="middle" xml:space="preserve">Pillow Forts</text>
+<text id="bc312-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="133.3" text-anchor="middle" xml:space="preserve">Snugbug</text>
+<text id="bc312-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" x="312.22" y="298.21" text-anchor="middle" xml:space="preserve">Home</text>
+<text id="bc312-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="52" font-weight="700" x="312.22" y="360.8" text-anchor="middle" xml:space="preserve">Pillow Forts</text>
 </defs>
 
-<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#283c74" stroke="#283c74" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#6c8a52" stroke="#6c8a52" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="back-type-type-line-3-layers"><use xlink:href="#back-type-type-line-3" fill="#c9a23a" stroke="#c9a23a" stroke-width="2" stroke-linejoin="round"/></g>
-</svg><text id="back-blurb" x="169.00" y="257.40" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:14.85px;fill:#141414">{{BLURB}}</text><svg x="109.00" y="302.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
-
-
-<defs>
-<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
-</defs>
-<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
-<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-</g>
+<g id="bc312-type-line-1-layers"><use xlink:href="#bc312-type-line-1" fill="#283c74" stroke="#283c74" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc312-type-line-2-layers"><use xlink:href="#bc312-type-line-2" fill="#6c8a52" stroke="#6c8a52" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc312-type-line-3-layers"><use xlink:href="#bc312-type-line-3" fill="#c9a23a" stroke="#c9a23a" stroke-width="2" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="31.65" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.27" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Three pocket nap cushions, nested and</tspan><tspan x="0.00" dy="15.34">ready. Build a little fort and peek over</tspan><tspan x="0.00" dy="15.34">the top.</tspan></text></g><g id="copy-bottom" transform="translate(169.00 443.50) rotate(0)" data-role="back_copy gusset"><text x="0.00" y="55.22" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.90" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 338×330×227 game mm</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="328.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838"/>
-  <rect x="5.00" y="335.00" width="328.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838"/>
-  <rect x="5.00" y="562.00" width="328.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838"/>
+  <rect x="5.00" y="5.00" width="328.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838" />
+  <rect x="5.00" y="335.00" width="328.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838" />
+  <rect x="5.00" y="562.00" width="328.00" height="320.00" style="fill:none;stroke:#2e3192;stroke-width:0.5676;stroke-dasharray:2.838 2.838" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,0.00 338.00,0.00 338.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="top_seal"/>
-  <polygon points="0.00,877.00 338.00,877.00 338.00,887.00 0.00,887.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="top_seal"/>
-  <polygon points="0.00,10.00 8.00,10.00 8.00,330.00 0.00,330.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_left"/>
-  <polygon points="330.00,10.00 338.00,10.00 338.00,330.00 330.00,330.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_right"/>
-  <polygon points="0.00,557.00 8.00,557.00 8.00,877.00 0.00,877.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_left_back"/>
-  <polygon points="330.00,557.00 338.00,557.00 338.00,877.00 330.00,877.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_right_back"/>
-  <polygon points="0.00,261.90 8.00,261.90 102.15,443.50 8.00,625.10 0.00,625.10" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="gusset_seal"/>
-  <polygon points="338.00,261.90 330.00,261.90 235.85,443.50 330.00,625.10 338.00,625.10" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="gusset_seal"/>
+  <polygon points="0.00,0.00 338.00,0.00 338.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="top_seal" />
+  <polygon points="0.00,877.00 338.00,877.00 338.00,887.00 0.00,887.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="top_seal" />
+  <polygon points="0.00,10.00 8.00,10.00 8.00,330.00 0.00,330.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_left" />
+  <polygon points="330.00,10.00 338.00,10.00 338.00,330.00 330.00,330.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_right" />
+  <polygon points="0.00,557.00 8.00,557.00 8.00,877.00 0.00,877.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_left_back" />
+  <polygon points="330.00,557.00 338.00,557.00 338.00,877.00 330.00,877.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="side_seal_right_back" />
+  <polygon points="0.00,261.90 8.00,261.90 102.15,443.50 8.00,625.10 0.00,625.10" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="gusset_seal" />
+  <polygon points="338.00,261.90 330.00,261.90 235.85,443.50 330.00,625.10 338.00,625.10" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.5676" data-name="gusset_seal" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M0.00,443.50 L338.00,443.50 M338.00,557.00 L0.00,557.00 M338.00,330.00 L0.00,330.00" style="fill:none;stroke:#00a651;stroke-width:0.946;stroke-dasharray:7.568 3.784"/>
+  <path d="M0.00,443.50 L338.00,443.50 M338.00,557.00 L0.00,557.00 M338.00,330.00 L0.00,330.00" style="fill:none;stroke:#00a651;stroke-width:0.946;stroke-dasharray:7.568 3.784" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M0.08,883.78 L0.00,883.00 L0.00,873.40 L4.00,871.00 L0.00,868.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L334.00,0.00 L334.78,0.08 L335.53,0.30 L336.22,0.67 L336.83,1.17 L337.33,1.78 L337.70,2.47 L337.92,3.22 L338.00,4.00 L338.00,13.60 L334.00,16.00 L338.00,18.40 L338.00,868.60 L334.00,871.00 L338.00,873.40 L338.00,883.00 L337.92,883.78 L337.70,884.53 L337.33,885.22 L336.83,885.83 L336.22,886.33 L335.53,886.70 L334.78,886.92 L334.00,887.00 L4.00,887.00 L3.22,886.92 L2.47,886.70 L1.78,886.33 L1.17,885.83 L0.67,885.22 L0.30,884.53 L0.08,883.78" style="fill:none;stroke:#e4002b;stroke-width:0.946"/>
+  <path d="M0.08,883.78 L0.00,883.00 L0.00,873.40 L4.00,871.00 L0.00,868.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L334.00,0.00 L334.78,0.08 L335.53,0.30 L336.22,0.67 L336.83,1.17 L337.33,1.78 L337.70,2.47 L337.92,3.22 L338.00,4.00 L338.00,13.60 L334.00,16.00 L338.00,18.40 L338.00,868.60 L334.00,871.00 L338.00,873.40 L338.00,883.00 L337.92,883.78 L337.70,884.53 L337.33,885.22 L336.83,885.83 L336.22,886.33 L335.53,886.70 L334.78,886.92 L334.00,887.00 L4.00,887.00 L3.22,886.92 L2.47,886.70 L1.78,886.33 L1.17,885.83 L0.67,885.22 L0.30,884.53 L0.08,883.78" style="fill:none;stroke:#e4002b;stroke-width:0.946" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
@@ -73,7 +61,7 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
-  <polyline points="4.00,16.00 334.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.946;stroke-dasharray:11.352 5.676"/>
+  <polyline points="4.00,16.00 334.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.946;stroke-dasharray:11.352 5.676" />
   <text x="135.20" y="14.50" style="font-family:sans-serif;font-size:8.45px;fill:#4b2c69">tear line</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">

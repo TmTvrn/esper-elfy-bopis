@@ -61,5 +61,68 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Two soft lamps, two warm pools of light. Set one by each pillow and let them glow together.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 428×533×300 game mm",
+  "report": {
+   "job_id": "gear/bloblight-lamp-pair",
+   "template": "carton",
+   "removed": 26,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 290
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 418
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 418
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 418
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 1.5572,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

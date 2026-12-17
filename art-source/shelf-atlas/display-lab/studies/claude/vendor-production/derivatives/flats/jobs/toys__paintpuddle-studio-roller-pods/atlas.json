@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/dieline.json",
-   "commit": null,
-   "sha256": "8c5d422fbb036ebdaf9169632f1f5750b7f24ce2ad8242a83e19bb869288da0d"
+   "sha256": "8c5d422fbb036ebdaf9169632f1f5750b7f24ce2ad8242a83e19bb869288da0d",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__paintpuddle-studio-roller-pods-flat-hi.png",
-   "commit": null,
-   "sha256": "45d551261237178bc4da3ca3ef75bbe49e8e180fa20fd56affb4ebe24e81a05a"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/flat.svg",
+   "sha256": "01f68008ad3fbc863243c52e297800254eb562f38a0da43f34ca1c23ab029e68",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__paintpuddle-studio-roller-pods/face.png",
+   "sha256": "0b7f147342bec9658050297f5349c2475cfaa9a17506b49512c6494085457cf7",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "3c78ee32d55a979d7d8fbf5767f9956fa8ba5b05a12d44838b9f9c3018de9db9",
+  "sha256": "f00a6fc1e72caa4369a514a97c103f517dfd8a87add0afeefdff2a21d08c8ca9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.3475,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__paintpuddle-studio-roller-pods-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:57Z"
- }
+  "made": "2026-12-17T20:39:27Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

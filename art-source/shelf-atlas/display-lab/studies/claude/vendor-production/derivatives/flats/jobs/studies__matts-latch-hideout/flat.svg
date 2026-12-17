@@ -1,58 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="945.00mm" height="749.75mm" viewBox="-15.00 -15.00 945.00 749.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="945.00mm" height="749.75mm" viewBox="-15.00 -15.00 945.00 749.75">
 <title>studies/matts-latch-hideout · Latch pocket hideout</title>
 <defs><symbol id="brand-type" viewBox="0 0 499.93 227.17" overflow="visible">
-<!-- latch-pocket-hideout · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="brand-type-latch-pocket-hideout-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
-<text id="brand-type-latch-pocket-hideout-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+<text id="brand-type-latch-pocket-hideout-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="brand-type-latch-pocket-hideout-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
 </defs>
-<rect id="brand-type-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round"/>
-<g id="brand-type-latch-pocket-hideout-line-1-layers"><use xlink:href="#brand-type-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#brand-type-latch-pocket-hideout-line-1" fill="#d7262b"/></g>
-<g id="brand-type-latch-pocket-hideout-line-2-layers"><use xlink:href="#brand-type-latch-pocket-hideout-line-2" fill="#f2f2ee"/></g>
+<rect id="brand-type-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round" />
+<g id="brand-type-latch-pocket-hideout-line-1-layers"><use xlink:href="#brand-type-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#brand-type-latch-pocket-hideout-line-1" fill="#d7262b" /></g>
+<g id="brand-type-latch-pocket-hideout-line-2-layers"><use xlink:href="#brand-type-latch-pocket-hideout-line-2" fill="#f2f2ee" /></g>
 </symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
-<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
-<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
-</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="306.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="945.00" height="749.75" fill="#ffffff"/>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="306.000" height="306.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="945.00" height="749.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,493.00 617.97,493.00 616.97,598.00 521.21,598.00 463.04,517.27 465.23,502.00 468.00,643.00 466.50,643.00 466.50,648.15 465.84,654.83 463.85,661.40 460.61,667.45 456.26,672.76 450.95,677.11 444.90,680.35 438.33,682.34 431.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4725"/>
+  <polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,493.00 617.97,493.00 616.97,598.00 521.21,598.00 463.04,517.27 465.23,502.00 468.00,643.00 466.50,643.00 466.50,648.15 465.84,654.83 463.85,661.40 460.61,667.45 456.26,672.76 450.95,677.11 444.90,680.35 438.33,682.34 431.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.4725" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<g id="flood"><polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,493.00 617.97,493.00 616.97,598.00 521.21,598.00 463.04,517.27 465.23,502.00 468.00,643.00 466.50,643.00 466.50,648.15 465.84,654.83 463.85,661.40 460.61,667.45 456.26,672.76 450.95,677.11 444.90,680.35 438.33,682.34 431.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" fill="#292121"/></g>
-<g id="art-front-1" transform="translate(315.000,340.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="306.000" fill="#292121"/><image href="../../../faces/studies__matts-latch-hideout/face.png" xlink:href="../../../faces/studies__matts-latch-hideout/face.png" x="45.942" y="15.000" width="214.117" height="276.000" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right-2" transform="translate(540.000,340.000) rotate(0) translate(-78.000,-153.000)"><use href="#brand-type" xlink:href="#brand-type" x="-116.000" y="-52.711" width="232.000" height="105.422" transform="translate(78.000,153.000) rotate(-90)"/></g>
-<g id="art-left-3" transform="translate(90.000,340.000) rotate(0) translate(-78.000,-153.000)"><use href="#brand-type" xlink:href="#brand-type" x="-116.000" y="-52.711" width="232.000" height="105.422" transform="translate(78.000,153.000) rotate(-90)"/></g>
-<g id="art-top-4" transform="translate(765.000,115.000) rotate(180) translate(-153.000,-78.000)"><use href="#brand-type" xlink:href="#brand-type" x="45.166" y="29.000" width="215.667" height="98.000"/></g>
-<g id="art-back-5" transform="translate(765.000,340.000) rotate(0) translate(-153.000,-153.000)"><image href="../../../faces/studies__matts-latch-hideout/face-2.png" xlink:href="../../../faces/studies__matts-latch-hideout/face-2.png" x="89.426" y="19.600" width="127.149" height="162.400" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-back-6" transform="translate(765.000,340.000) rotate(0) translate(-153.000,-153.000)"><text id="blurb" x="153.000" y="208.100" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.00" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="93.000" y="275.789" width="120.000" height="20.211"/></g>
-</g>
+<g id="flood"><polygon points="162.00,643.00 164.77,502.00 166.96,517.27 108.79,598.00 13.03,598.00 12.01,491.35 -3.00,477.84 -3.00,202.16 12.05,188.62 13.04,162.73 71.21,82.00 166.97,82.00 167.97,187.00 462.03,187.00 463.03,82.00 558.79,82.00 616.96,162.73 614.77,178.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 881.65,-3.00 888.33,-2.34 894.90,-0.35 900.95,2.89 906.26,7.24 910.61,12.55 913.85,18.60 915.84,25.17 916.50,31.85 916.50,37.00 918.00,37.00 918.00,493.00 617.97,493.00 616.97,598.00 521.21,598.00 463.04,517.27 465.23,502.00 468.00,643.00 466.50,643.00 466.50,648.15 465.84,654.83 463.85,661.40 460.61,667.45 456.26,672.76 450.95,677.11 444.90,680.35 438.33,682.34 431.65,683.00 198.35,683.00 191.67,682.34 185.10,680.35 179.05,677.11 173.74,672.76 169.39,667.45 166.15,661.40 164.16,654.83 163.50,648.15 163.50,643.00" fill="#292121" /></g>
+<g id="art-front-1" transform="translate(315.000,340.000) rotate(0) translate(-153.000,-153.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="306.000" height="306.000" fill="#292121" /><image href="../../../faces/studies__matts-latch-hideout/face.png" xlink:href="../../../faces/studies__matts-latch-hideout/face.png" x="45.942" y="15.000" width="214.117" height="276.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right-2" transform="translate(540.000,340.000) rotate(0) translate(-78.000,-153.000)" />
+<g id="art-left-3" transform="translate(90.000,340.000) rotate(0) translate(-78.000,-153.000)" />
+<g id="art-top-4" transform="translate(765.000,115.000) rotate(180) translate(-153.000,-78.000)" />
+<g id="art-back-5" transform="translate(765.000,340.000) rotate(0) translate(-153.000,-153.000)"><image href="../../../faces/studies__matts-latch-hideout/face-2.png" xlink:href="../../../faces/studies__matts-latch-hideout/face-2.png" x="89.426" y="19.600" width="127.149" height="162.400" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back-6" transform="translate(765.000,340.000) rotate(0) translate(-153.000,-153.000)" />
+<g id="copy-right" transform="translate(540.00 340.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-3.92 -3.92 507.78 234.90" x="-116.00" y="-53.66" width="232.00" height="107.32" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__matts-latch-hideout/type.svg">
+
+
+<defs>
+<text id="bc299-latch-pocket-hideout-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="bc299-latch-pocket-hideout-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+</defs>
+<rect id="bc299-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round" />
+<g id="bc299-latch-pocket-hideout-line-1-layers"><use xlink:href="#bc299-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc299-latch-pocket-hideout-line-1" fill="#d7262b" /></g>
+<g id="bc299-latch-pocket-hideout-line-2-layers"><use xlink:href="#bc299-latch-pocket-hideout-line-2" fill="#f2f2ee" /></g>
+</svg></g></g><g id="copy-top" transform="translate(765.00 115.00) rotate(180)" data-role="back_copy top"><svg viewBox="-3.92 -3.92 507.78 234.90" x="-105.92" y="-49.00" width="211.84" height="98.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__matts-latch-hideout/type.svg">
+
+
+<defs>
+<text id="bc300-latch-pocket-hideout-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="bc300-latch-pocket-hideout-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+</defs>
+<rect id="bc300-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round" />
+<g id="bc300-latch-pocket-hideout-line-1-layers"><use xlink:href="#bc300-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc300-latch-pocket-hideout-line-1" fill="#d7262b" /></g>
+<g id="bc300-latch-pocket-hideout-line-2-layers"><use xlink:href="#bc300-latch-pocket-hideout-line-2" fill="#f2f2ee" /></g>
+</svg></g><g id="copy-bottom" transform="translate(315.00 565.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-3.92 -3.92 507.78 234.90" x="-83.22" y="-65.10" width="166.45" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__matts-latch-hideout/type.svg">
+
+
+<defs>
+<text id="bc301-latch-pocket-hideout-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="bc301-latch-pocket-hideout-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+</defs>
+<rect id="bc301-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round" />
+<g id="bc301-latch-pocket-hideout-line-1-layers"><use xlink:href="#bc301-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc301-latch-pocket-hideout-line-1" fill="#d7262b" /></g>
+<g id="bc301-latch-pocket-hideout-line-2-layers"><use xlink:href="#bc301-latch-pocket-hideout-line-2" fill="#f2f2ee" /></g>
+</svg><text x="0.00" y="62.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×300×150 game mm</tspan></text></g><g id="copy-back" transform="translate(765.00 340.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc302-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc302-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc302-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc302-study-mark-line-1-layers"><use xlink:href="#bc302-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc302-study-mark-line-2-layers"><use xlink:href="#bc302-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-3.92 -3.92 507.78 234.90" x="-75.23" y="34.85" width="150.45" height="69.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/studies__matts-latch-hideout/type.svg">
+
+
+<defs>
+<text id="bc303-latch-pocket-hideout-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="bc303-latch-pocket-hideout-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+</defs>
+<rect id="bc303-badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round" />
+<g id="bc303-latch-pocket-hideout-line-1-layers"><use xlink:href="#bc303-latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc303-latch-pocket-hideout-line-1" fill="#d7262b" /></g>
+<g id="bc303-latch-pocket-hideout-line-2-layers"><use xlink:href="#bc303-latch-pocket-hideout-line-2" fill="#f2f2ee" /></g>
+</svg><text x="0.00" y="115.56" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.95" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Flip the latch and the little house opens into a stage. Close it up and carry it anywhere.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="170.00" y="195.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="470.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="620.00" y="195.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="620.00" y="45.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="621.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="170.00" y="495.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
-  <rect x="171.50" y="645.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835"/>
+  <rect x="20.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="170.00" y="195.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="470.00" y="195.00" width="140.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="620.00" y="195.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="620.00" y="45.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="621.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="170.00" y="495.00" width="290.00" height="140.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
+  <rect x="171.50" y="645.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.567;stroke-dasharray:2.835 2.835" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,203.50 15.00,190.00 15.00,490.00 0.00,476.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.567" data-name="glue_flap"/>
+  <polygon points="0.00,203.50 15.00,190.00 15.00,490.00 0.00,476.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.567" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M465.00,640.00 L165.00,640.00 M615.00,40.00 L915.00,40.00 M165.00,490.00 L15.00,490.00 L15.00,190.00 L165.00,190.00 L165.00,490.00 L465.00,490.00 L465.00,190.00 L915.00,190.00 M615.00,190.00 L615.00,490.00 L465.00,490.00" style="fill:none;stroke:#00a651;stroke-width:0.945;stroke-dasharray:7.56 3.78"/>
+  <path d="M465.00,640.00 L165.00,640.00 M615.00,40.00 L915.00,40.00 M165.00,490.00 L15.00,490.00 L15.00,190.00 L165.00,190.00 L165.00,490.00 L465.00,490.00 L465.00,190.00 L915.00,190.00 M615.00,190.00 L615.00,490.00 L465.00,490.00" style="fill:none;stroke:#00a651;stroke-width:0.945;stroke-dasharray:7.56 3.78" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M165.00,640.00 L165.00,490.00 L164.00,516.25 L107.25,595.00 L16.00,595.00 L15.00,490.00 L0.00,476.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L465.00,190.00 L466.00,85.00 L557.25,85.00 L614.00,163.75 L615.00,190.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L881.50,0.00 L887.74,0.61 L893.75,2.44 L899.28,5.39 L904.13,9.37 L908.11,14.22 L911.06,19.75 L912.89,25.76 L913.50,32.00 L913.50,40.00 L915.00,40.00 L915.00,490.00 L615.00,490.00 L614.00,595.00 L522.75,595.00 L466.00,516.25 L465.00,490.00 L465.00,640.00 L463.50,640.00 L463.50,648.00 L462.89,654.24 L461.06,660.25 L458.11,665.78 L454.13,670.63 L449.28,674.61 L443.75,677.56 L437.74,679.39 L431.50,680.00 L198.50,680.00 L192.26,679.39 L186.25,677.56 L180.72,674.61 L175.87,670.63 L171.89,665.78 L168.94,660.25 L167.11,654.24 L166.50,648.00 L166.50,640.00 L165.00,640.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.945"/>
+  <path d="M165.00,640.00 L165.00,490.00 L164.00,516.25 L107.25,595.00 L16.00,595.00 L15.00,490.00 L0.00,476.50 L0.00,203.50 L15.00,190.00 L16.00,163.75 L72.75,85.00 L164.00,85.00 L165.00,190.00 L465.00,190.00 L466.00,85.00 L557.25,85.00 L614.00,163.75 L615.00,190.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L881.50,0.00 L887.74,0.61 L893.75,2.44 L899.28,5.39 L904.13,9.37 L908.11,14.22 L911.06,19.75 L912.89,25.76 L913.50,32.00 L913.50,40.00 L915.00,40.00 L915.00,490.00 L615.00,490.00 L614.00,595.00 L522.75,595.00 L466.00,516.25 L465.00,490.00 L465.00,640.00 L463.50,640.00 L463.50,648.00 L462.89,654.24 L461.06,660.25 L458.11,665.78 L454.13,670.63 L449.28,674.61 L443.75,677.56 L437.74,679.39 L431.50,680.00 L198.50,680.00 L192.26,679.39 L186.25,677.56 L180.72,674.61 L175.87,670.63 L171.89,665.78 L168.94,660.25 L167.11,654.24 L166.50,648.00 L166.50,640.00 L165.00,640.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:0.945" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

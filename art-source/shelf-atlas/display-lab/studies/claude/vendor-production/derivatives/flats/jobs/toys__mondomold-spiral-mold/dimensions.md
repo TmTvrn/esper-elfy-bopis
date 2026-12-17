@@ -1,21 +1,19 @@
 # Spiral press: dimensioned flat
 
-`toys/mondomold-spiral-mold` · carton **300 × 300 × 150 mm** (W × H × D, game mm) · template `carton` · `dieline.py carton --w 300 --h 300 --d 150`
+`toys/mondomold-spiral-mold` · tub **300 × 200 × 300 mm** (W × H × D, game mm) · template `label` · `dieline.py label --dia 300 --h 160`
 
-All coordinates are in the flat's SVG space: mm, origin top-left, y down. Bleed 3.0 mm, safe inset 5.0 mm. Cut 3798 mm, crease 3000 mm. ViewBox `-15 -15 945 749.75`.
+All coordinates are in the flat's SVG space: mm, origin top-left, y down. Bleed 3.0 mm, safe inset 5.0 mm. Cut 2221 mm, crease 0 mm. ViewBox `-15 -15 1306.48 341`.
 
 ## Panels
 
 | panel | face | rot | rect x, y, w, h | bleed rect | safe rect |
 |---|---|---|---|---|---|
-| left | left | 0 | 15, 190, 150, 300 | 12, 187, 156, 306 | 20, 195, 140, 290 |
-| front | front | 0 | 165, 190, 300, 300 | 162, 187, 306, 306 | 170, 195, 290, 290 |
-| right | right | 0 | 465, 190, 150, 300 | 462, 187, 156, 306 | 470, 195, 140, 290 |
-| back | back | 0 | 615, 190, 300, 300 | 612, 187, 306, 306 | 620, 195, 290, 290 |
-| top | top | 180 | 615, 40, 300, 150 | 612, 37, 306, 156 | 620, 45, 290, 140 |
-| tuck_top | - | 180 | 616.5, 0, 297, 40 | 613.5, -3, 303, 46 | 621.5, 5, 287, 30 |
-| bottom | bottom | 0 | 165, 490, 300, 150 | 162, 487, 306, 156 | 170, 495, 290, 140 |
-| tuck_bottom | - | 0 | 166.5, 640, 297, 40 | 163.5, 637, 303, 46 | 171.5, 645, 287, 30 |
+| back_a | back | 0 | 0, 0, 117.81, 160 | -3, -3, 123.81, 166 | 5, 5, 107.81, 150 |
+| left | left | 0 | 117.81, 0, 235.62, 160 | 114.81, -3, 241.62, 166 | 122.81, 5, 225.62, 150 |
+| front | front | 0 | 353.43, 0, 235.62, 160 | 350.43, -3, 241.62, 166 | 358.43, 5, 225.62, 150 |
+| right | right | 0 | 589.05, 0, 235.62, 160 | 586.05, -3, 241.62, 166 | 594.05, 5, 225.62, 150 |
+| back_b | back | 0 | 824.67, 0, 117.81, 160 | 821.67, -3, 123.81, 166 | 829.67, 5, 107.81, 150 |
+| top | top | 0 | 970.48, 0, 300, 300 | 967.48, -3, 306, 306 | 975.48, 5, 290, 290 |
 
 `rot` is the clockwise turn applied to upright art on the flat; the atlas undoes it.
 
@@ -25,15 +23,14 @@ None.
 
 ## Atlas
 
-`atlas.png` 2048 × 2048 RGBA, 2.668 px/mm on every face, 8 px gutters. `uv` has v down (glTF, three.js flipY=false); `uv_gl` has v up.
+`atlas.png` 2048 × 2048 RGBA, 3.228 px/mm on every face, 8 px gutters. `uv` has v down (glTF, three.js flipY=false); `uv_gl` has v up.
 
 | face | BoxGeometry group | size mm | rect px x, y, w, h | uv u0, v0, u1, v1 | uv_gl | alpha hole |
 |---|---|---|---|---|---|---|
-| right | 0 | 150, 300 | 1240, 8, 400, 800 | 0.60547, 0.00391, 0.80078, 0.39453 | 0.60547, 0.60547, 0.80078, 0.99609 | no |
-| left | 1 | 150, 300 | 8, 8, 400, 800 | 0.00391, 0.00391, 0.19922, 0.39453 | 0.00391, 0.60547, 0.19922, 0.99609 | no |
-| top | 2 | 300, 150 | 824, 824, 800, 400 | 0.40234, 0.40234, 0.79297, 0.59766 | 0.40234, 0.40234, 0.79297, 0.59766 | no |
-| bottom | 3 | 300, 150 | 8, 1640, 800, 400 | 0.00391, 0.80078, 0.39453, 0.99609 | 0.00391, 0.00391, 0.39453, 0.19922 | no |
-| front | 4 | 300, 300 | 424, 8, 800, 800 | 0.20703, 0.00391, 0.59766, 0.39453 | 0.20703, 0.60547, 0.59766, 0.99609 | no |
-| back | 5 | 300, 300 | 8, 824, 800, 800 | 0.00391, 0.40234, 0.39453, 0.79297 | 0.00391, 0.20703, 0.39453, 0.59766 | no |
+| right | 0 | 235.62, 160 | 8, 1524, 761, 516 | 0.00391, 0.74414, 0.37549, 0.99609 | 0.00391, 0.00391, 0.37549, 0.25586 | no |
+| left | 1 | 235.62, 160 | 8, 992, 761, 516 | 0.00391, 0.48438, 0.37549, 0.73633 | 0.00391, 0.26367, 0.37549, 0.51562 | no |
+| top | 2 | 300, 300 | 8, 8, 968, 968 | 0.00391, 0.00391, 0.47656, 0.47656 | 0.00391, 0.52344, 0.47656, 0.99609 | no |
+| front | 4 | 235.62, 160 | 785, 992, 761, 516 | 0.3833, 0.48438, 0.75488, 0.73633 | 0.3833, 0.26367, 0.75488, 0.51562 | no |
+| back | 5 | 235.62, 160 | 992, 8, 761, 516 | 0.48438, 0.00391, 0.85596, 0.25586 | 0.48438, 0.74414, 0.85596, 0.99609 | no |
 
-Front art: letterbox on #dfd4c6, 0.4444 mm per face px. Sources and sha256 are in `flat.json`.
+Front art: cylinder unwrap 366.5 mm arc centred on FRONT, 0.5902 mm per face px. Sources and sha256 are in `flat.json`.

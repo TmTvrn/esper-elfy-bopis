@@ -1,105 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1245.00mm" height="1199.75mm" viewBox="-15.00 -15.00 1245.00 1199.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1245.00mm" height="1199.75mm" viewBox="-15.00 -15.00 1245.00 1199.75">
 <title>gear/plant-room-trail-display</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1245.00" height="1199.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1245.00" height="1199.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="312.00,1093.00 314.82,802.00 316.97,824.76 242.28,928.00 13.02,928.00 12.01,791.34 -3.00,777.84 -3.00,352.16 12.04,338.63 13.03,305.24 87.72,202.00 316.98,202.00 317.98,337.00 612.02,337.00 613.02,202.00 842.28,202.00 916.97,305.24 914.82,328.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1181.65,-3.00 1188.33,-2.34 1194.90,-0.35 1200.95,2.89 1206.26,7.24 1210.61,12.55 1213.85,18.60 1215.84,25.17 1216.50,31.85 1216.50,37.00 1218.00,37.00 1218.00,793.00 917.98,793.00 916.98,928.00 687.72,928.00 613.03,824.76 615.18,802.00 618.00,1093.00 616.50,1093.00 616.50,1098.15 615.84,1104.83 613.85,1111.40 610.61,1117.45 606.26,1122.76 600.95,1127.11 594.90,1130.35 588.33,1132.34 581.65,1133.00 348.35,1133.00 341.67,1132.34 335.10,1130.35 329.05,1127.11 323.74,1122.76 319.39,1117.45 316.15,1111.40 314.16,1104.83 313.50,1098.15 313.50,1093.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6225"/>
+  <polygon points="312.00,1093.00 314.82,802.00 316.97,824.76 242.28,928.00 13.02,928.00 12.01,791.34 -3.00,777.84 -3.00,352.16 12.04,338.63 13.03,305.24 87.72,202.00 316.98,202.00 317.98,337.00 612.02,337.00 613.02,202.00 842.28,202.00 916.97,305.24 914.82,328.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1181.65,-3.00 1188.33,-2.34 1194.90,-0.35 1200.95,2.89 1206.26,7.24 1210.61,12.55 1213.85,18.60 1215.84,25.17 1216.50,31.85 1216.50,37.00 1218.00,37.00 1218.00,793.00 917.98,793.00 916.98,928.00 687.72,928.00 613.03,824.76 615.18,802.00 618.00,1093.00 616.50,1093.00 616.50,1098.15 615.84,1104.83 613.85,1111.40 610.61,1117.45 606.26,1122.76 600.95,1127.11 594.90,1130.35 588.33,1132.34 581.65,1133.00 348.35,1133.00 341.67,1132.34 335.10,1130.35 329.05,1127.11 323.74,1122.76 319.39,1117.45 316.15,1111.40 314.16,1104.83 313.50,1098.15 313.50,1093.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6225" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-153.00" y="-228.00" width="306.00" height="456.00"/></clipPath><clipPath id="clip-front"><rect x="-153.00" y="-228.00" width="306.00" height="456.00"/></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-228.00" width="306.00" height="456.00"/></clipPath><clipPath id="clip-back"><rect x="-153.00" y="-228.00" width="306.00" height="456.00"/></clipPath><clipPath id="clip-top"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-151.50" y="-23.00" width="303.00" height="46.00"/></clipPath><clipPath id="clip-bottom"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-151.50" y="-23.00" width="303.00" height="46.00"/></clipPath></defs>
-<g id="art-left" transform="translate(165.00 565.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22"/><svg x="-116.00" y="-45.06" width="232.00" height="90.13" viewBox="0 0 601.61 233.72" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" /></clipPath><clipPath id="clip-front"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" /></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" /></clipPath><clipPath id="clip-back"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" /></clipPath><clipPath id="clip-top"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(165.00 565.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22" /></g>
+<g id="art-front" transform="translate(465.00 565.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#25302a" /><image xlink:href="../../../faces/gear__plant-room-trail-display/face.png" x="-138.00" y="-213.00" width="276.00" height="426.00" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(765.00 565.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22" /></g>
+<g id="art-back" transform="translate(1065.00 565.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22" /><image xlink:href="../../../faces/gear__plant-room-trail-display/face-2.png" x="-145.00" y="-123.54" width="290.00" height="167.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-top" transform="translate(1065.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#242c22" /></g>
+<g id="art-tuck_top" transform="translate(1065.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#242c22" /></g>
+<g id="art-bottom" transform="translate(465.00 940.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#242c22" /></g>
+<g id="art-tuck_bottom" transform="translate(465.00 1110.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#242c22" /></g>
+<g id="copy-right" transform="translate(765.00 565.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-12.02 -12.02 625.65 257.67" x="-123.25" y="-50.76" width="246.50" height="101.52" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__plant-room-trail-display/type.svg">
 
 
 <defs>
-<text id="i55-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
-<text id="i55-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
+<text id="bc109-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
+<text id="bc109-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
 </defs>
-<rect id="i55-artboard" width="601.61" height="233.72" fill="#1f3127"/>
+<rect id="bc109-artboard" width="601.61" height="233.72" fill="#1f3127" />
 
-<g id="i55-type-line-1-layers"><use xlink:href="#i55-type-line-1" fill="#efe3c8"/></g>
-<g id="i55-type-line-2-layers"><use xlink:href="#i55-type-line-2" fill="#efe3c8"/></g>
-</svg></g>
-<g id="art-front" transform="translate(465.00 565.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#25302a"/><image xlink:href="../../../faces/gear__plant-room-trail-display/face.png" x="-138.00" y="-213.00" width="276.00" height="426.00" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(765.00 565.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22"/><svg x="-116.00" y="-45.06" width="232.00" height="90.13" viewBox="0 0 601.61 233.72" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc109-type-line-1-layers"><use xlink:href="#bc109-type-line-1" fill="#efe3c8" /></g>
+<g id="bc109-type-line-2-layers"><use xlink:href="#bc109-type-line-2" fill="#efe3c8" /></g>
+</svg></g><g id="copy-top" transform="translate(1065.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="-12.02 -12.02 625.65 257.67" x="-116.00" y="-47.77" width="232.00" height="95.55" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__plant-room-trail-display/type.svg">
 
 
 <defs>
-<text id="i56-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
-<text id="i56-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
+<text id="bc110-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
+<text id="bc110-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
 </defs>
-<rect id="i56-artboard" width="601.61" height="233.72" fill="#1f3127"/>
+<rect id="bc110-artboard" width="601.61" height="233.72" fill="#1f3127" />
 
-<g id="i56-type-line-1-layers"><use xlink:href="#i56-type-line-1" fill="#efe3c8"/></g>
-<g id="i56-type-line-2-layers"><use xlink:href="#i56-type-line-2" fill="#efe3c8"/></g>
-</svg></g>
-<g id="art-back" transform="translate(1065.00 565.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-153.00" y="-228.00" width="306.00" height="456.00" fill="#242c22"/><svg x="-101.50" y="-220.00" width="203.00" height="78.86" viewBox="0 0 601.61 233.72" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc110-type-line-1-layers"><use xlink:href="#bc110-type-line-1" fill="#efe3c8" /></g>
+<g id="bc110-type-line-2-layers"><use xlink:href="#bc110-type-line-2" fill="#efe3c8" /></g>
+</svg></g><g id="copy-bottom" transform="translate(465.00 940.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-12.02 -12.02 625.65 257.67" x="-101.50" y="-96.90" width="203.00" height="83.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__plant-room-trail-display/type.svg">
 
 
 <defs>
-<text id="i57-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
-<text id="i57-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
+<text id="bc111-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
+<text id="bc111-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
 </defs>
-<rect id="i57-artboard" width="601.61" height="233.72" fill="#1f3127"/>
+<rect id="bc111-artboard" width="601.61" height="233.72" fill="#1f3127" />
 
-<g id="i57-type-line-1-layers"><use xlink:href="#i57-type-line-1" fill="#efe3c8"/></g>
-<g id="i57-type-line-2-layers"><use xlink:href="#i57-type-line-2" fill="#efe3c8"/></g>
-</svg><image xlink:href="../../../faces/gear__plant-room-trail-display/face-2.png" x="-145.00" y="-123.54" width="290.00" height="167.20" preserveAspectRatio="xMidYMid meet"/><text id="blurb-57" x="0" y="77.58" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:20.71px;fill:#f6f1e4">{{BLURB}}</text><svg x="-89.90" y="189.72" width="179.80" height="30.28" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc111-type-line-1-layers"><use xlink:href="#bc111-type-line-1" fill="#efe3c8" /></g>
+<g id="bc111-type-line-2-layers"><use xlink:href="#bc111-type-line-2" fill="#efe3c8" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×450×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1065.00 565.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-79.75" y="189.66" width="159.50" height="29.34" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i58-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i58-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc112-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc112-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i58-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i58-study-mark-line-1-layers"><use xlink:href="#i58-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i58-study-mark-line-2-layers"><use xlink:href="#i58-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(1065.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#242c22"/><svg x="-116.00" y="-45.06" width="232.00" height="90.13" viewBox="0 0 601.61 233.72" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc112-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc112-study-mark-line-1-layers"><use xlink:href="#bc112-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc112-study-mark-line-2-layers"><use xlink:href="#bc112-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-12.02 -12.02 625.65 257.67" x="-99.57" y="51.76" width="199.13" height="82.01" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__plant-room-trail-display/type.svg">
 
 
 <defs>
-<text id="i59-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
-<text id="i59-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
+<text id="bc113-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
+<text id="bc113-type-line-2" font-family="'Caladea', 'Georgia', serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
 </defs>
-<rect id="i59-artboard" width="601.61" height="233.72" fill="#1f3127"/>
+<rect id="bc113-artboard" width="601.61" height="233.72" fill="#1f3127" />
 
-<g id="i59-type-line-1-layers"><use xlink:href="#i59-type-line-1" fill="#efe3c8"/></g>
-<g id="i59-type-line-2-layers"><use xlink:href="#i59-type-line-2" fill="#efe3c8"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(1065.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#242c22"/></g>
-<g id="art-bottom" transform="translate(465.00 940.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#242c22"/><svg x="-116.00" y="-45.06" width="232.00" height="90.13" viewBox="0 0 601.61 233.72" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i60-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="56" font-weight="400" font-style="italic" x="300.81" y="71.35" text-anchor="middle" xml:space="preserve">The</text>
-<text id="i60-type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="110" font-weight="400" letter-spacing="-1.1" x="300.81" y="186.52" text-anchor="middle" xml:space="preserve">Plant Room.</text>
-</defs>
-<rect id="i60-artboard" width="601.61" height="233.72" fill="#1f3127"/>
-
-<g id="i60-type-line-1-layers"><use xlink:href="#i60-type-line-1" fill="#efe3c8"/></g>
-<g id="i60-type-line-2-layers"><use xlink:href="#i60-type-line-2" fill="#efe3c8"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(465.00 1110.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#242c22"/></g>
-</g>
+<g id="bc113-type-line-1-layers"><use xlink:href="#bc113-type-line-1" fill="#efe3c8" /></g>
+<g id="bc113-type-line-2-layers"><use xlink:href="#bc113-type-line-2" fill="#efe3c8" /></g>
+</svg><text x="0.00" y="-183.12" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Spot this looping specimen in The Plant</tspan><tspan x="0.00" dy="13.94">Room, then find the same shape stitched on</tspan><tspan x="0.00" dy="13.94">a trail patch.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="320.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="620.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="920.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="920.00" y="45.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="921.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="320.00" y="795.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="321.50" y="1095.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
+  <rect x="20.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="320.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="620.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="920.00" y="345.00" width="290.00" height="440.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="920.00" y="45.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="921.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="320.00" y="795.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="321.50" y="1095.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,353.50 15.00,340.00 15.00,790.00 0.00,776.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.747" data-name="glue_flap"/>
+  <polygon points="0.00,353.50 15.00,340.00 15.00,790.00 0.00,776.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.747" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M615.00,1090.00 L315.00,1090.00 M915.00,40.00 L1215.00,40.00 M315.00,790.00 L15.00,790.00 L15.00,340.00 L315.00,340.00 L315.00,790.00 L615.00,790.00 L615.00,340.00 L1215.00,340.00 M915.00,340.00 L915.00,790.00 L615.00,790.00" style="fill:none;stroke:#00a651;stroke-width:1.245;stroke-dasharray:9.96 4.98"/>
+  <path d="M615.00,1090.00 L315.00,1090.00 M915.00,40.00 L1215.00,40.00 M315.00,790.00 L15.00,790.00 L15.00,340.00 L315.00,340.00 L315.00,790.00 L615.00,790.00 L615.00,340.00 L1215.00,340.00 M915.00,340.00 L915.00,790.00 L615.00,790.00" style="fill:none;stroke:#00a651;stroke-width:1.245;stroke-dasharray:9.96 4.98" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M315.00,1090.00 L315.00,790.00 L314.00,823.75 L240.75,925.00 L16.00,925.00 L15.00,790.00 L0.00,776.50 L0.00,353.50 L15.00,340.00 L16.00,306.25 L89.25,205.00 L314.00,205.00 L315.00,340.00 L615.00,340.00 L616.00,205.00 L840.75,205.00 L914.00,306.25 L915.00,340.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1181.50,0.00 L1187.74,0.61 L1193.75,2.44 L1199.28,5.39 L1204.13,9.37 L1208.11,14.22 L1211.06,19.75 L1212.89,25.76 L1213.50,32.00 L1213.50,40.00 L1215.00,40.00 L1215.00,790.00 L915.00,790.00 L914.00,925.00 L689.25,925.00 L616.00,823.75 L615.00,790.00 L615.00,1090.00 L613.50,1090.00 L613.50,1098.00 L612.89,1104.24 L611.06,1110.25 L608.11,1115.78 L604.13,1120.63 L599.28,1124.61 L593.75,1127.56 L587.74,1129.39 L581.50,1130.00 L348.50,1130.00 L342.26,1129.39 L336.25,1127.56 L330.72,1124.61 L325.87,1120.63 L321.89,1115.78 L318.94,1110.25 L317.11,1104.24 L316.50,1098.00 L316.50,1090.00 L315.00,1090.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.245"/>
+  <path d="M315.00,1090.00 L315.00,790.00 L314.00,823.75 L240.75,925.00 L16.00,925.00 L15.00,790.00 L0.00,776.50 L0.00,353.50 L15.00,340.00 L16.00,306.25 L89.25,205.00 L314.00,205.00 L315.00,340.00 L615.00,340.00 L616.00,205.00 L840.75,205.00 L914.00,306.25 L915.00,340.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1181.50,0.00 L1187.74,0.61 L1193.75,2.44 L1199.28,5.39 L1204.13,9.37 L1208.11,14.22 L1211.06,19.75 L1212.89,25.76 L1213.50,32.00 L1213.50,40.00 L1215.00,40.00 L1215.00,790.00 L915.00,790.00 L914.00,925.00 L689.25,925.00 L616.00,823.75 L615.00,790.00 L615.00,1090.00 L613.50,1090.00 L613.50,1098.00 L612.89,1104.24 L611.06,1110.25 L608.11,1115.78 L604.13,1120.63 L599.28,1124.61 L593.75,1127.56 L587.74,1129.39 L581.50,1130.00 L348.50,1130.00 L342.26,1129.39 L336.25,1127.56 L330.72,1124.61 L325.87,1120.63 L321.89,1115.78 L318.94,1110.25 L317.11,1104.24 L316.50,1098.00 L316.50,1090.00 L315.00,1090.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.245" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

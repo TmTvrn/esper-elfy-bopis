@@ -54,5 +54,68 @@
  "notes": [
   "front: lettering band above the face (name kept out of the lower third)"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Look through the two amber shells until the flame lines up. A lantern that glows without a fire.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×450×300 game mm",
+  "report": {
+   "job_id": "retail/ember-glass-grove",
+   "template": "carton",
+   "removed": 31,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.2217,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ember-glass-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

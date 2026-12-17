@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/dieline.json",
-   "commit": null,
-   "sha256": "5784660b7015eb0e0edc9ae2cd77d9f3f83441c99797e2f502ad6d0d22c9fc38"
+   "sha256": "5784660b7015eb0e0edc9ae2cd77d9f3f83441c99797e2f502ad6d0d22c9fc38",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__daytide-scent-pair/art.png",
-   "commit": null,
-   "sha256": "1670c7e49b061f5115e697c29e651a6f43ce30a4835502bba14e530b704bc30e"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/flat.svg",
+   "sha256": "c4fa72e5242437192311e848195d6bf73ee34a80a18dba5257972cd7f6b1d9c5",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__daytide-scent-pair/face.png",
+   "sha256": "233b8e0e9fea1a35275a1b59083909de9e37f4a4a5cf0e13cb64ec37e158cd4e",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "c72aff79fd8ccdcba8b39bd1d018bebbc7effba2a41b962841b216557bec24f1",
+  "sha256": "8d14e348fd1a29fa80b0ab2273f7c21a7a957e8f2ba0a2db4886372b34ce009f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 5.0425,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__daytide-scent-pair/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:30Z"
- }
+  "made": "2026-12-17T20:36:04Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__daytide-scent-pair --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

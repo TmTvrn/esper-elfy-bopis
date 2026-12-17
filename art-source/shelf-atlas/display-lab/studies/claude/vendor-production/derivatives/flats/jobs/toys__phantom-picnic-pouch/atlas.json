@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/dieline.json",
-   "commit": null,
-   "sha256": "4a106b5eb464356f864ef0337b013a32b6173f61f96c03461745b0625de9c76d"
+   "sha256": "4a106b5eb464356f864ef0337b013a32b6173f61f96c03461745b0625de9c76d",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__phantom-picnic-pouch-flat-hi.png",
-   "commit": null,
-   "sha256": "7d140a1f6be994ff17727b9187ccaf5492a57d870cb9ee585cb714d187810104"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/flat.svg",
+   "sha256": "2f910caeec557600dfcc26032dd5733b45575797872f1f540799851bdbbf967e",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face-2.png",
+   "sha256": "b0753cb4bb5bf700295b2b336b640c8c5afe488611b4f66346a333260d097d3d",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__phantom-picnic-pouch/face.png",
+   "sha256": "9101dc237dcedec112c747e474747f364cbab307f8d667f070c0e1eda2ce5a62",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a7659efb75b41726e80e90f855bbb41d42b56909b74a7af16373800d08024d66",
+  "sha256": "3bf4383fabc23bc6215eb38c4b84164e25b5874134414d11543c85a2fbb27e2c",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.666,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/dieline.json",
+   "derivatives/flats/jobs/toys__phantom-picnic-pouch/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__phantom-picnic-pouch-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch/atlas.png",
+   "derivatives/flats/jobs/toys__phantom-picnic-pouch/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:25Z"
- }
+  "made": "2026-12-17T20:42:47Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__phantom-picnic-pouch --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

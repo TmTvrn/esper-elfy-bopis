@@ -374,9 +374,9 @@
    "--window-r",
    "30",
    "--title",
-   "toys/mutation-station-letter-kit \u00b7 Build the A",
+   "toys/mutation-station-letter-kit · Build the A",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat-dieline.svg"
   ]
  }
 }

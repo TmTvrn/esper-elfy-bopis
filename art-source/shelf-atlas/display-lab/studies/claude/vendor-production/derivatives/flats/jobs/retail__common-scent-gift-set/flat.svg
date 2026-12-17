@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="320.74mm" height="131.05mm" viewBox="-15.00 -15.00 320.74 131.05">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="320.74mm" height="131.05mm" viewBox="-15.00 -15.00 320.74 131.05">
 <title>retail/common-scent-gift-set</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="320.74" height="131.05" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="320.74" height="131.05" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="293.74,78.00 -3.00,78.00 -3.00,-3.00 293.74,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="293.74,78.00 -3.00,78.00 -3.00,-3.00 293.74,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-back_a"><rect x="-20.67" y="-40.50" width="41.34" height="81.00"/></clipPath><clipPath id="clip-left"><rect x="-38.34" y="-40.50" width="76.69" height="81.00"/></clipPath><clipPath id="clip-front"><rect x="-38.34" y="-40.50" width="76.69" height="81.00"/></clipPath><clipPath id="clip-right"><rect x="-38.34" y="-40.50" width="76.69" height="81.00"/></clipPath><clipPath id="clip-back_b"><rect x="-20.67" y="-40.50" width="41.34" height="81.00"/></clipPath></defs>
-<g id="art-back_a" transform="translate(17.67 37.50) rotate(0)" clip-path="url(#clip-back_a)"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" fill="#291a21"/></g>
-<g id="art-left" transform="translate(70.69 37.50) rotate(0)" clip-path="url(#clip-left)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#291a21"/></g>
-<g id="art-front" transform="translate(141.38 37.50) rotate(0)" clip-path="url(#clip-front)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#281919"/><image xlink:href="../../../faces/retail__common-scent-gift-set/face.png" x="-32.52" y="-34.67" width="65.03" height="69.34" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(212.06 37.50) rotate(0)" clip-path="url(#clip-right)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#291a21"/><image xlink:href="../../../faces/retail__common-scent-gift-set/face-2.png" x="-30.34" y="-32.50" width="60.69" height="24.70" preserveAspectRatio="xMidYMid meet"/><text id="blurb-178" x="0" y="-2.24" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:3.61px;fill:#f6f1e4">{{BLURB}}</text><svg x="-18.81" y="26.16" width="37.63" height="6.34" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-back_a"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" /></clipPath><clipPath id="clip-left"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" /></clipPath><clipPath id="clip-front"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" /></clipPath><clipPath id="clip-right"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" /></clipPath><clipPath id="clip-back_b"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" /></clipPath></defs>
+<g id="art-back_a" transform="translate(17.67 37.50) rotate(0)" clip-path="url(#clip-back_a)"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" fill="#291a21" /></g>
+<g id="art-left" transform="translate(70.69 37.50) rotate(0)" clip-path="url(#clip-left)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#291a21" /></g>
+<g id="art-front" transform="translate(141.38 37.50) rotate(0)" clip-path="url(#clip-front)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#281919" /><image xlink:href="../../../faces/retail__common-scent-gift-set/face.png" x="-32.52" y="-34.67" width="65.03" height="69.34" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(212.06 37.50) rotate(0)" clip-path="url(#clip-right)"><rect x="-38.34" y="-40.50" width="76.69" height="81.00" fill="#291a21" /><image xlink:href="../../../faces/retail__common-scent-gift-set/face-2.png" x="-30.34" y="-32.50" width="60.69" height="24.70" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back_b" transform="translate(265.07 37.50) rotate(0)" clip-path="url(#clip-back_b)"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" fill="#291a21" /></g>
+<g id="copy-right" transform="translate(212.06 37.50) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-15.02" y="22.45" width="30.03" height="5.53" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i179-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i179-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc168-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc168-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i179-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i179-study-mark-line-1-layers"><use xlink:href="#i179-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i179-study-mark-line-2-layers"><use xlink:href="#i179-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-back_b" transform="translate(265.07 37.50) rotate(0)" clip-path="url(#clip-back_b)"><rect x="-20.67" y="-40.50" width="41.34" height="81.00" fill="#291a21"/></g>
-</g>
+<rect id="bc168-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc168-study-mark-line-1-layers"><use xlink:href="#bc168-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc168-study-mark-line-2-layers"><use xlink:href="#bc168-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="30.73" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 90×150×90 game mm</tspan></text><text x="0.00" y="7.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.40" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Amber and stone, set in a quiet arch. A</tspan><tspan x="0.00" dy="3.00">gift that waits to be opened.</tspan></text></g><g id="copy-left" transform="translate(70.69 37.50) rotate(0)" data-role="back_copy spine" /></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="25.34" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="40.34" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="111.03" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="181.71" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="252.40" y="5.00" width="25.34" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="5.00" width="25.34" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="40.34" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="111.03" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="181.71" y="5.00" width="60.69" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="252.40" y="5.00" width="25.34" height="65.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="282.74,0.00 290.74,0.00 290.74,75.00 282.74,75.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+  <polygon points="282.74,0.00 290.74,0.00 290.74,75.00 282.74,75.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M290.74,75.00 L0.00,75.00 L0.00,0.00 L290.74,0.00 L290.74,75.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M290.74,75.00 L0.00,75.00 L0.00,0.00 L290.74,0.00 L290.74,75.00" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
@@ -47,10 +47,10 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
-  <polyline points="35.34,0.00 35.34,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="106.03,0.00 106.03,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="176.71,0.00 176.71,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="247.40,0.00 247.40,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="35.34,0.00 35.34,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="106.03,0.00 106.03,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="176.71,0.00 176.71,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="247.40,0.00 247.40,75.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
   <text x="-11.00" y="101.14" style="font-family:sans-serif;font-size:4.36px;fill:#333">retail/common-scent-gift-set</text>

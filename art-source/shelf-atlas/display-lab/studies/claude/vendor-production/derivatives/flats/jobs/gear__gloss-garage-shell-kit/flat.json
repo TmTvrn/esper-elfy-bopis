@@ -318,5 +318,45 @@
  "flags": [
   "window-approx-G",
   "atlas-window-filled"
- ]
+ ],
+ "copy": {
+  "blurb": "Clip the glide shells onto your deck and roll out shining. Swap them over whenever you like.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 220×300×40 game mm",
+  "report": {
+   "job_id": "gear/gloss-garage-shell-kit",
+   "template": "blister",
+   "removed": 14,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "bubble",
+      "hang"
+     ],
+     "column_mm": 210.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 4.5841,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__gloss-garage-shell-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

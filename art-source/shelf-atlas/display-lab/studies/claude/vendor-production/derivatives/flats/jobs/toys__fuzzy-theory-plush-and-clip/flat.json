@@ -61,5 +61,67 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "One curious friend in two sizes: a big plush for home and a pocket twin to clip on your bag.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 329×330×227 game mm",
+  "report": {
+   "job_id": "toys/fuzzy-theory-plush-and-clip",
+   "template": "carton",
+   "removed": 31,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 217
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 319
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 319
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 319
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.2561,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzzy-theory-plush-and-clip --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

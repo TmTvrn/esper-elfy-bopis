@@ -4,20 +4,43 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/dieline.json",
-   "commit": null,
-   "sha256": "7e30a130f53208a056b5e1fe44340a6c84b1595ea623344ecc3dc2ca6428adeb"
+   "sha256": "7e30a130f53208a056b5e1fe44340a6c84b1595ea623344ecc3dc2ca6428adeb",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__fern-spiral-grove/art.png",
-   "commit": null,
-   "sha256": "0ce7caef46d78a1aa5cec9dc2b7f1345f6ab830700443b7c95334da4f1e1cfc9"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/flat.svg",
+   "sha256": "59a9f63c2e20062c57b0bf1e887ca002630aa4cc5426cab9be3dcae0f380646a",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-2.png",
+   "sha256": "42a68ba9a06f6f6ca54c36314c4554b503c4ec33c79957bfb670acc3046a019e",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face-3.png",
+   "sha256": "392261a95bbcbc37766986636d7b2d24658e8a43a94c246f20638076c6aaba38",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fern-spiral-grove/face.png",
+   "sha256": "a079920ed102437d286e9812bb992325cae684bada74cbf2ca21df25e5b756be",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "8d94ae5af789818bbcf2f10988e646ecf9bdda334b9565a708fe1b0387f370f7",
+  "sha256": "1cdde642753e6fcee136ac7904f7e039804424ff5232d750c5b0532169ff3e2f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.667,
@@ -200,14 +223,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__fern-spiral-grove/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:19Z"
- }
+  "made": "2026-12-17T20:36:20Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__fern-spiral-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

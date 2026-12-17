@@ -44,5 +44,66 @@
  "notes": [
   "front: lettering band above the face (name kept out of the lower third)"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Wind the vase and race two seed pods up the spiral rails. The first to open pops the checkered flag.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×400×160 game mm",
+  "report": {
+   "job_id": "retail/tulip-turbo-seed-race",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 150.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.2217,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

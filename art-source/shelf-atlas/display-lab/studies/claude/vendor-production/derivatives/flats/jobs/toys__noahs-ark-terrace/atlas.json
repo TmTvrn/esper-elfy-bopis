@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/dieline.json",
-   "commit": null,
-   "sha256": "dbf804ec3c3011c8b1253913e3397f2ba192a63fe82b37e16c8e60b1fdccfef0"
+   "sha256": "dbf804ec3c3011c8b1253913e3397f2ba192a63fe82b37e16c8e60b1fdccfef0",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__noahs-ark-terrace/art.png",
-   "commit": null,
-   "sha256": "5e4aae81fb49601f916df62e71127439a6b7c3a07299e82f272f7ae2a911ae6e"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/flat.svg",
+   "sha256": "4682f207dca93e6cb13262d6200d723485dda6f97bc348de83c9dd6dfbc30466",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__noahs-ark-terrace/face.png",
+   "sha256": "da63da979cadf7c5902adbd4a26f17b4320f46080b3e40c2a2a1f9dfe4f73e1a",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "fad1486152bed047f57786ab88acb86eca8ce6746461c357cc715c0748d33fcf",
+  "sha256": "5edc5f799b47abf621b5b831210d41b0f8dc41186c2c4e5f4130cb5bcb8ce7c2",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.3817,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__noahs-ark-terrace/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:44Z"
- }
+  "made": "2026-12-17T20:39:10Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noahs-ark-terrace --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

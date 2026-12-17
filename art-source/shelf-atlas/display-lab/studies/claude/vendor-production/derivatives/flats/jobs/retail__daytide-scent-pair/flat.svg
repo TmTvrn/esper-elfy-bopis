@@ -1,100 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="625.00mm" height="432.75mm" viewBox="-15.00 -15.00 625.00 432.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="625.00mm" height="432.75mm" viewBox="-15.00 -15.00 625.00 432.75">
 <title>retail/daytide-scent-pair</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="625.00" height="432.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="625.00" height="432.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="102.00,334.50 104.62,253.49 106.94,258.29 71.90,307.50 13.05,307.50 12.02,242.96 -3.00,230.94 -3.00,132.06 12.09,119.99 13.06,104.71 48.10,55.50 106.95,55.50 107.95,118.50 302.05,118.50 303.05,55.50 361.90,55.50 396.94,104.71 394.62,109.51 392.00,28.48 393.50,28.49 393.50,25.05 394.03,19.70 395.63,14.40 398.24,9.52 401.75,5.25 406.02,1.74 410.90,-0.87 416.20,-2.47 421.55,-3.00 568.45,-3.00 573.80,-2.47 579.10,-0.87 583.98,1.74 588.25,5.25 591.76,9.52 594.37,14.40 595.97,19.70 596.50,25.05 596.50,28.50 598.00,28.50 598.00,244.50 397.95,244.50 396.95,307.50 338.10,307.50 303.06,258.29 305.38,253.49 308.00,334.50 306.50,334.50 306.50,337.95 305.97,343.30 304.37,348.60 301.76,353.48 298.25,357.75 293.98,361.26 289.10,363.87 283.80,365.47 278.45,366.00 131.55,366.00 126.20,365.47 120.90,363.87 116.02,361.26 111.75,357.75 108.24,353.48 105.63,348.60 104.03,343.30 103.50,337.95 103.50,334.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3125"/>
+  <polygon points="102.00,334.50 104.62,253.49 106.94,258.29 71.90,307.50 13.05,307.50 12.02,242.96 -3.00,230.94 -3.00,132.06 12.09,119.99 13.06,104.71 48.10,55.50 106.95,55.50 107.95,118.50 302.05,118.50 303.05,55.50 361.90,55.50 396.94,104.71 394.62,109.51 392.00,28.48 393.50,28.49 393.50,25.05 394.03,19.70 395.63,14.40 398.24,9.52 401.75,5.25 406.02,1.74 410.90,-0.87 416.20,-2.47 421.55,-3.00 568.45,-3.00 573.80,-2.47 579.10,-0.87 583.98,1.74 588.25,5.25 591.76,9.52 594.37,14.40 595.97,19.70 596.50,25.05 596.50,28.50 598.00,28.50 598.00,244.50 397.95,244.50 396.95,307.50 338.10,307.50 303.06,258.29 305.38,253.49 308.00,334.50 306.50,334.50 306.50,337.95 305.97,343.30 304.37,348.60 301.76,353.48 298.25,357.75 293.98,361.26 289.10,363.87 283.80,365.47 278.45,366.00 131.55,366.00 126.20,365.47 120.90,363.87 116.02,361.26 111.75,357.75 108.24,353.48 105.63,348.60 104.03,343.30 103.50,337.95 103.50,334.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3125" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-48.00" y="-63.00" width="96.00" height="126.00"/></clipPath><clipPath id="clip-front"><rect x="-103.00" y="-63.00" width="206.00" height="126.00"/></clipPath><clipPath id="clip-right"><rect x="-48.00" y="-63.00" width="96.00" height="126.00"/></clipPath><clipPath id="clip-back"><rect x="-103.00" y="-63.00" width="206.00" height="126.00"/></clipPath><clipPath id="clip-top"><rect x="-103.00" y="-48.00" width="206.00" height="96.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-101.50" y="-18.75" width="203.00" height="37.50"/></clipPath><clipPath id="clip-bottom"><rect x="-103.00" y="-48.00" width="206.00" height="96.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-101.50" y="-18.75" width="203.00" height="37.50"/></clipPath></defs>
-<g id="art-left" transform="translate(60.00 181.50) rotate(0)" clip-path="url(#clip-left)"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" fill="#daaf83"/><svg x="-32.00" y="-10.03" width="64.00" height="20.06" viewBox="0 0 551.85 172.95" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" /></clipPath><clipPath id="clip-front"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" /></clipPath><clipPath id="clip-right"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" /></clipPath><clipPath id="clip-back"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" /></clipPath><clipPath id="clip-top"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" /></clipPath><clipPath id="clip-bottom"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" /></clipPath></defs>
+<g id="art-left" transform="translate(60.00 181.50) rotate(0)" clip-path="url(#clip-left)"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" fill="#daaf83" /></g>
+<g id="art-front" transform="translate(205.00 181.50) rotate(0)" clip-path="url(#clip-front)"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" fill="#a97a50" /><image xlink:href="../../../faces/retail__daytide-scent-pair/face.png" x="-95.20" y="-55.20" width="190.40" height="110.40" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(350.00 181.50) rotate(0)" clip-path="url(#clip-right)"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" fill="#daaf83" /></g>
+<g id="art-back" transform="translate(495.00 181.50) rotate(0)" clip-path="url(#clip-back)"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" fill="#daaf83" /></g>
+<g id="art-top" transform="translate(495.00 76.50) rotate(180)" clip-path="url(#clip-top)"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" fill="#daaf83" /></g>
+<g id="art-tuck_top" transform="translate(495.00 15.75) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" fill="#daaf83" /></g>
+<g id="art-bottom" transform="translate(205.00 286.50) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" fill="#daaf83" /></g>
+<g id="art-tuck_bottom" transform="translate(205.00 347.25) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" fill="#daaf83" /></g>
+<g id="copy-right" transform="translate(350.00 181.50) rotate(0)" data-role="back_copy spine"><svg viewBox="-7.20 -7.20 566.25 187.32" x="-34.00" y="-11.25" width="68.00" height="22.49" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__daytide-scent-pair/type.svg">
 
 
 <defs>
-<text id="i164-daytide-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
-<text id="i164-daytide-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
+<text id="bc169-daytide-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
+<text id="bc169-daytide-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
 </defs>
-<rect id="i164-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round"/>
-<g id="i164-daytide-line-1-layers"><use xlink:href="#i164-daytide-line-1" fill="#123a4a"/></g>
-<g id="i164-daytide-line-2-layers"><use xlink:href="#i164-daytide-line-2" fill="#123a4a"/></g>
-</svg></g>
-<g id="art-front" transform="translate(205.00 181.50) rotate(0)" clip-path="url(#clip-front)"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" fill="#a97a50"/><image xlink:href="../../../faces/retail__daytide-scent-pair/face.png" x="-95.20" y="-55.20" width="190.40" height="110.40" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(350.00 181.50) rotate(0)" clip-path="url(#clip-right)"><rect x="-48.00" y="-63.00" width="96.00" height="126.00" fill="#daaf83"/><svg x="-32.00" y="-10.03" width="64.00" height="20.06" viewBox="0 0 551.85 172.95" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc169-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round" />
+<g id="bc169-daytide-line-1-layers"><use xlink:href="#bc169-daytide-line-1" fill="#123a4a" /></g>
+<g id="bc169-daytide-line-2-layers"><use xlink:href="#bc169-daytide-line-2" fill="#123a4a" /></g>
+</svg></g><g id="copy-top" transform="translate(495.00 76.50) rotate(180)" data-role="back_copy top"><svg viewBox="-7.20 -7.20 566.25 187.32" x="-76.00" y="-25.14" width="152.00" height="50.28" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__daytide-scent-pair/type.svg">
 
 
 <defs>
-<text id="i165-daytide-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
-<text id="i165-daytide-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
+<text id="bc170-daytide-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
+<text id="bc170-daytide-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
 </defs>
-<rect id="i165-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round"/>
-<g id="i165-daytide-line-1-layers"><use xlink:href="#i165-daytide-line-1" fill="#123a4a"/></g>
-<g id="i165-daytide-line-2-layers"><use xlink:href="#i165-daytide-line-2" fill="#123a4a"/></g>
-</svg></g>
-<g id="art-back" transform="translate(495.00 181.50) rotate(0)" clip-path="url(#clip-back)"><rect x="-103.00" y="-63.00" width="206.00" height="126.00" fill="#daaf83"/><svg x="-31.59" y="-55.00" width="63.18" height="19.80" viewBox="0 0 551.85 172.95" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc170-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round" />
+<g id="bc170-daytide-line-1-layers"><use xlink:href="#bc170-daytide-line-1" fill="#123a4a" /></g>
+<g id="bc170-daytide-line-2-layers"><use xlink:href="#bc170-daytide-line-2" fill="#123a4a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(205.00 286.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="-7.20 -7.20 566.25 187.32" x="-66.50" y="-37.20" width="133.00" height="44.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__daytide-scent-pair/type.svg">
 
 
 <defs>
-<text id="i166-daytide-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
-<text id="i166-daytide-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
+<text id="bc171-daytide-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
+<text id="bc171-daytide-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
 </defs>
-<rect id="i166-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round"/>
-<g id="i166-daytide-line-1-layers"><use xlink:href="#i166-daytide-line-1" fill="#123a4a"/></g>
-<g id="i166-daytide-line-2-layers"><use xlink:href="#i166-daytide-line-2" fill="#123a4a"/></g>
-</svg><text id="blurb-166" x="0" y="-24.69" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:6.11px;fill:#1b1b1b">{{BLURB}}</text><svg x="-39.19" y="41.80" width="78.38" height="13.20" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc171-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round" />
+<g id="bc171-daytide-line-1-layers"><use xlink:href="#bc171-daytide-line-1" fill="#123a4a" /></g>
+<g id="bc171-daytide-line-2-layers"><use xlink:href="#bc171-daytide-line-2" fill="#123a4a" /></g>
+</svg><text x="0.00" y="34.93" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.22" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 200×120×90 game mm</tspan></text></g><g id="copy-back" transform="translate(495.00 181.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-25.41" y="44.65" width="50.82" height="9.35" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i167-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i167-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc172-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc172-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i167-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i167-study-mark-line-1-layers"><use xlink:href="#i167-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i167-study-mark-line-2-layers"><use xlink:href="#i167-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(495.00 76.50) rotate(180)" clip-path="url(#clip-top)"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" fill="#daaf83"/><svg x="-57.43" y="-18.00" width="114.87" height="36.00" viewBox="0 0 551.85 172.95" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc172-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc172-study-mark-line-1-layers"><use xlink:href="#bc172-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc172-study-mark-line-2-layers"><use xlink:href="#bc172-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-7.20 -7.20 566.25 187.32" x="-39.90" y="-53.35" width="79.81" height="26.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__daytide-scent-pair/type.svg">
 
 
 <defs>
-<text id="i168-daytide-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
-<text id="i168-daytide-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
+<text id="bc173-daytide-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
+<text id="bc173-daytide-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
 </defs>
-<rect id="i168-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round"/>
-<g id="i168-daytide-line-1-layers"><use xlink:href="#i168-daytide-line-1" fill="#123a4a"/></g>
-<g id="i168-daytide-line-2-layers"><use xlink:href="#i168-daytide-line-2" fill="#123a4a"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(495.00 15.75) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" fill="#daaf83"/></g>
-<g id="art-bottom" transform="translate(205.00 286.50) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-103.00" y="-48.00" width="206.00" height="96.00" fill="#daaf83"/><svg x="-57.43" y="-18.00" width="114.87" height="36.00" viewBox="0 0 551.85 172.95" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i169-daytide-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="88" font-weight="400" letter-spacing="26.4" x="275.92" y="91.7" text-anchor="middle" xml:space="preserve">DAYTIDE</text>
-<text id="i169-daytide-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="36" font-weight="400" letter-spacing="1.44" x="275.92" y="129.39" text-anchor="middle" xml:space="preserve">Twin scents</text>
-</defs>
-<rect id="i169-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round"/>
-<g id="i169-daytide-line-1-layers"><use xlink:href="#i169-daytide-line-1" fill="#123a4a"/></g>
-<g id="i169-daytide-line-2-layers"><use xlink:href="#i169-daytide-line-2" fill="#123a4a"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(205.00 347.25) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-101.50" y="-18.75" width="203.00" height="37.50" fill="#daaf83"/></g>
-</g>
+<rect id="bc173-badge" x="5" y="5" width="541.85" height="162.95" rx="4" fill="#c99a62" stroke="#a77a46" stroke-width="2" stroke-linejoin="round" />
+<g id="bc173-daytide-line-1-layers"><use xlink:href="#bc173-daytide-line-1" fill="#123a4a" /></g>
+<g id="bc173-daytide-line-2-layers"><use xlink:href="#bc173-daytide-line-2" fill="#123a4a" /></g>
+</svg><text x="0.00" y="2.73" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.31" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Two travel scents in a woven linen case.</tspan><tspan x="0.00" dy="9.13">One for the morning, one for the long</tspan><tspan x="0.00" dy="9.13">afternoon.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="126.50" width="80.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="110.00" y="126.50" width="190.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="310.00" y="126.50" width="80.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="400.00" y="126.50" width="190.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="400.00" y="36.50" width="190.00" height="80.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="401.50" y="5.00" width="187.00" height="21.50" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="110.00" y="246.50" width="190.00" height="80.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
-  <rect x="111.50" y="336.50" width="187.00" height="21.50" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875"/>
+  <rect x="20.00" y="126.50" width="80.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="110.00" y="126.50" width="190.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="310.00" y="126.50" width="80.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="400.00" y="126.50" width="190.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="400.00" y="36.50" width="190.00" height="80.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="401.50" y="5.00" width="187.00" height="21.50" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="110.00" y="246.50" width="190.00" height="80.00" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
+  <rect x="111.50" y="336.50" width="187.00" height="21.50" style="fill:none;stroke:#2e3192;stroke-width:0.375;stroke-dasharray:1.875 1.875" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,133.50 15.00,121.50 15.00,241.50 0.00,229.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.375" data-name="glue_flap"/>
+  <polygon points="0.00,133.50 15.00,121.50 15.00,241.50 0.00,229.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.375" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M305.00,331.50 L105.00,331.50 M395.00,31.50 L595.00,31.50 M105.00,241.50 L15.00,241.50 L15.00,121.50 L105.00,121.50 L105.00,241.50 L305.00,241.50 L305.00,121.50 L595.00,121.50 M395.00,121.50 L395.00,241.50 L305.00,241.50" style="fill:none;stroke:#00a651;stroke-width:0.625;stroke-dasharray:5 2.5"/>
+  <path d="M305.00,331.50 L105.00,331.50 M395.00,31.50 L595.00,31.50 M105.00,241.50 L15.00,241.50 L15.00,121.50 L105.00,121.50 L105.00,241.50 L305.00,241.50 L305.00,121.50 L595.00,121.50 M395.00,121.50 L395.00,241.50 L305.00,241.50" style="fill:none;stroke:#00a651;stroke-width:0.625;stroke-dasharray:5 2.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M105.00,331.50 L105.00,241.50 L104.00,257.25 L70.35,304.50 L16.00,304.50 L15.00,241.50 L0.00,229.50 L0.00,133.50 L15.00,121.50 L16.00,105.75 L49.65,58.50 L104.00,58.50 L105.00,121.50 L305.00,121.50 L306.00,58.50 L360.35,58.50 L394.00,105.75 L395.00,121.50 L395.00,31.50 L396.50,31.51 L396.50,25.20 L396.98,20.28 L398.42,15.56 L400.75,11.20 L403.88,7.38 L407.70,4.25 L412.06,1.92 L416.78,0.48 L421.70,0.00 L568.30,0.00 L573.22,0.48 L577.94,1.92 L582.30,4.25 L586.12,7.38 L589.25,11.20 L591.58,15.56 L593.02,20.28 L593.50,25.20 L593.50,31.50 L595.00,31.50 L595.00,241.50 L395.00,241.50 L394.00,304.50 L339.65,304.50 L306.00,257.25 L305.00,241.50 L305.00,331.50 L303.50,331.50 L303.50,337.80 L303.02,342.72 L301.58,347.44 L299.25,351.80 L296.12,355.62 L292.30,358.75 L287.94,361.08 L283.22,362.52 L278.30,363.00 L131.70,363.00 L126.78,362.52 L122.06,361.08 L117.70,358.75 L113.88,355.62 L110.75,351.80 L108.42,347.44 L106.98,342.72 L106.50,337.80 L106.50,331.50 L105.00,331.50 M395.00,31.50 L396.50,31.50" style="fill:none;stroke:#e4002b;stroke-width:0.625"/>
+  <path d="M105.00,331.50 L105.00,241.50 L104.00,257.25 L70.35,304.50 L16.00,304.50 L15.00,241.50 L0.00,229.50 L0.00,133.50 L15.00,121.50 L16.00,105.75 L49.65,58.50 L104.00,58.50 L105.00,121.50 L305.00,121.50 L306.00,58.50 L360.35,58.50 L394.00,105.75 L395.00,121.50 L395.00,31.50 L396.50,31.51 L396.50,25.20 L396.98,20.28 L398.42,15.56 L400.75,11.20 L403.88,7.38 L407.70,4.25 L412.06,1.92 L416.78,0.48 L421.70,0.00 L568.30,0.00 L573.22,0.48 L577.94,1.92 L582.30,4.25 L586.12,7.38 L589.25,11.20 L591.58,15.56 L593.02,20.28 L593.50,25.20 L593.50,31.50 L595.00,31.50 L595.00,241.50 L395.00,241.50 L394.00,304.50 L339.65,304.50 L306.00,257.25 L305.00,241.50 L305.00,331.50 L303.50,331.50 L303.50,337.80 L303.02,342.72 L301.58,347.44 L299.25,351.80 L296.12,355.62 L292.30,358.75 L287.94,361.08 L283.22,362.52 L278.30,363.00 L131.70,363.00 L126.78,362.52 L122.06,361.08 L117.70,358.75 L113.88,355.62 L110.75,351.80 L108.42,347.44 L106.98,342.72 L106.50,337.80 L106.50,331.50 L105.00,331.50 M395.00,31.50 L396.50,31.50" style="fill:none;stroke:#e4002b;stroke-width:0.625" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

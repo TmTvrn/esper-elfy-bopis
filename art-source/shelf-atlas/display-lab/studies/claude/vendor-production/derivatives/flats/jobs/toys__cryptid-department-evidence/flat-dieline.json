@@ -244,9 +244,9 @@
    "--d",
    "150",
    "--title",
-   "toys/cryptid-department-evidence \u00b7 A case of missing footprints",
+   "toys/cryptid-department-evidence · A case of missing footprints",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat-dieline.svg"
   ]
  }
 }

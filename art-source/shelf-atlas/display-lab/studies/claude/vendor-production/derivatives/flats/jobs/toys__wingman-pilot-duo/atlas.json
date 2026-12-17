@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.json",
-   "commit": null,
-   "sha256": "0a360427eedc77bda0dc45cae3b964a942aa7fddf5f802e6cfe3e429dac211b3"
+   "sha256": "0a360427eedc77bda0dc45cae3b964a942aa7fddf5f802e6cfe3e429dac211b3",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat.svg",
+   "sha256": "cad60206d75b381de0b011b37c16690f3c1f704c59a029cafc18fe378da48b17",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png",
+   "sha256": "89c3569ed103a55cc6bac79603257579f0c730779d56cb75fbee27f8dedb2433",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "4a3cfe7d598d3a3aab070c95bcd4747a55fa22df775d51c682ad45d7a8512a89",
+  "sha256": "f4c9ba690fb0eeb2683fb8366b81fb240b3793ee2fe74835b1b99c533f3d8877",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.6277,
@@ -72,7 +90,7 @@
     0.496094
    ],
    "box_group": 5,
-   "has_alpha_hole": true
+   "has_alpha_hole": false
   }
  },
  "source_dieline": {
@@ -88,15 +106,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__wingman-pilot-duo-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:33Z"
+  "made": "2026-12-17T20:40:15Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

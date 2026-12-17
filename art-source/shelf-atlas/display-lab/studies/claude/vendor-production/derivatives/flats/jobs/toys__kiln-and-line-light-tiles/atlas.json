@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/dieline.json",
-   "commit": null,
-   "sha256": "ab7d4288cef9a084ec29324545cde3f419aa3d9e3a33719dee18fcf2094e3c73"
+   "sha256": "ab7d4288cef9a084ec29324545cde3f419aa3d9e3a33719dee18fcf2094e3c73",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__kiln-and-line-light-tiles-flat-hi.png",
-   "commit": null,
-   "sha256": "2eaf763162cf8c0ae32f3a1b298251bab6b7ec98405c9fe4d4f9570f2ecf22ca"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/flat.svg",
+   "sha256": "67b9db7abb054883f9a3d0e72447278a20186233b1229132c93b8ae6ab1a01a8",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__kiln-and-line-light-tiles/face.png",
+   "sha256": "966aa7bebf30498533d44241e0dbacfed43c88113b2f5dcb35933d8ecc7b8404",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "e771ed6632dbc80d7808cb456ea0241be163ca3267d848afd2b21cdaa587bf04",
+  "sha256": "f357857bdee47c25ff79b179aaebfde3a69bd005fdbd0b8f7a0143269a559cd2",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.9417,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__kiln-and-line-light-tiles-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:55Z"
- }
+  "made": "2026-12-17T20:38:35Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

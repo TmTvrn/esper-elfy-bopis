@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-dl-atlas.json",
-   "commit": null,
-   "sha256": "d1f6c7b688a020123d5cc3eb5c01f7c003f041b79bc68a9e83390dad61b63e12"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-art.png",
-   "commit": null,
-   "sha256": "84c1c885f1f9106bf813d3b059a3459b0b734615f93af2427719852f975b0d69"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.svg",
+   "sha256": "c09ab319033a8701f3a93047fafb36d911786b1fe84f717679bf6167dfe42e99",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__asphalt-jelly-splat-course/face.png",
+   "sha256": "2f529a4ed0bb9491020ee6c9c46b8450b3a5e57ad7e9c2d8833f6be9fd64c5c9",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "9b7343049ac01f7c41221380f7e343d7127b9c60f96ebfe16ae6bc3e5d530310",
+  "sha256": "e25b049438210bbcb42b33abc644e92a07d78c655638373910ce87b6bd572e1e",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.6018,
@@ -93,16 +105,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__asphalt-jelly-splat-course-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:11Z"
+  "made": "2026-12-17T20:34:10Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/dieline.json",
-   "commit": null,
-   "sha256": "6b406ad85eea7a60c8090ae852f173a52ca3bd63b72ef08055c75c5a206915c8"
+   "sha256": "6b406ad85eea7a60c8090ae852f173a52ca3bd63b72ef08055c75c5a206915c8",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sewer-mermaid-valve-mist/art.png",
-   "commit": null,
-   "sha256": "3ed480d35c064e0f5f4823c072eab8693f23076a20b6ebc9631c246731e3ed75"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/flat.svg",
+   "sha256": "4e6548588444121ad646c0b9796820c9da982a719c7692a2794f777d9a6d8556",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face-2.png",
+   "sha256": "1386293db2ac72c4b02f139e30b33c5e505b9976d46a1db756269f01f34d5922",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sewer-mermaid-valve-mist/face.png",
+   "sha256": "379c90337d1089d77236f2a5afc67a1bed864d5b9fc5558740d6d2a3aa33659a",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "3e9afc99207daa32b6b68d6e3665f057d3e734bc9751e6493f333e180a3d86b9",
+  "sha256": "5e832643b2b441fd42c7b7d008d0463be519cdf296a0d7b7de252798cdb81a0c",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 12.6062,
@@ -145,14 +163,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__sewer-mermaid-valve-mist/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:38Z"
- }
+  "made": "2026-12-17T20:36:35Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sewer-mermaid-valve-mist --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -46,12 +46,55 @@
   "y0_mm": 9.6
  },
  "flags": [],
- "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
  "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
  "atlas": "atlas.png",
  "atlas_size": [
   2048,
   2048
  ],
- "atlas_px_per_mm": 8.4031
+ "atlas_px_per_mm": 8.4031,
+ "copy": {
+  "blurb": "Four small discoveries live among the Swamp Club letters. How many can you find?",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 120×160×40 game mm",
+  "report": {
+   "job_id": "toys/swamp-club-local-life",
+   "template": "pouch",
+   "removed": 4,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 101.0
+    },
+    "bottom": {
+     "role": "gusset",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 45.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__swamp-club-local-life --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

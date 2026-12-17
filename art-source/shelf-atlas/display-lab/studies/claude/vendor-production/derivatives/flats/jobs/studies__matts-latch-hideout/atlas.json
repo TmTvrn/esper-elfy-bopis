@@ -4,15 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat-dieline.json",
-   "commit": null,
-   "sha256": "8bc91f13a3d3922c820ec6dcbd5de0d22bd7dfc66711c7fd11feb290a171ac48"
+   "sha256": "8bc91f13a3d3922c820ec6dcbd5de0d22bd7dfc66711c7fd11feb290a171ac48",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat.svg",
+   "sha256": "fd0ea26b09e344b12b66390e99e2c2e93b095ebb361a8a9b4dadebdc6ab9fb7f",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face-2.png",
+   "sha256": "285f807f9938df7055aac3433769320e4f21b78d1fbd5447dcf6711614b15837",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__matts-latch-hideout/face.png",
+   "sha256": "07f1b2f8ca9b5806c50adaa6b2b2cf33042838227a1aee07110bad258dd1563a",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "4fc53461eaac8ae03f9b583151c4c947e590581e87cf19a18ede5e78522f3271",
+  "sha256": "b22394c091de3af1543008249aa875f2ddd9a3c28fc4ec60c4779ce80ed115dd",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.6683,
@@ -195,15 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-studies__matts-latch-hideout-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:35Z"
+  "made": "2026-12-17T20:37:32Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__matts-latch-hideout --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

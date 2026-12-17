@@ -1,89 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="745.00mm" height="504.75mm" viewBox="-15.00 -15.00 745.00 504.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="745.00mm" height="504.75mm" viewBox="-15.00 -15.00 745.00 504.75">
 <title>retail/think-drip-makers flat · retail/think-drip-makers · </title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="745.00" height="504.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="745.00" height="504.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="62.00,420.50 64.32,379.48 66.89,377.34 47.32,405.50 13.08,405.50 12.04,368.87 -3.00,355.34 -3.00,79.66 12.15,66.03 13.11,57.66 32.68,29.50 66.92,29.50 67.92,64.50 362.08,64.50 363.08,29.50 397.32,29.50 416.89,57.66 414.32,55.52 412.00,14.48 413.50,14.49 413.50,13.85 413.81,10.68 414.78,7.49 416.35,4.55 418.47,1.97 421.05,-0.15 423.99,-1.72 427.18,-2.69 430.35,-3.00 699.65,-3.00 702.82,-2.69 706.01,-1.72 708.95,-0.15 711.53,1.97 713.65,4.55 715.22,7.49 716.19,10.68 716.50,13.85 716.50,14.50 718.00,14.50 718.00,370.50 417.92,370.50 416.92,405.50 382.68,405.50 363.11,377.34 365.68,379.48 368.00,420.50 366.50,420.50 366.50,421.15 366.19,424.32 365.22,427.51 363.65,430.45 361.53,433.03 358.95,435.15 356.01,436.72 352.82,437.69 349.65,438.00 80.35,438.00 77.18,437.69 73.99,436.72 71.05,435.15 68.47,433.03 66.35,430.45 64.78,427.51 63.81,424.32 63.50,421.15 63.50,420.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3725"/>
+  <polygon points="62.00,420.50 64.32,379.48 66.89,377.34 47.32,405.50 13.08,405.50 12.04,368.87 -3.00,355.34 -3.00,79.66 12.15,66.03 13.11,57.66 32.68,29.50 66.92,29.50 67.92,64.50 362.08,64.50 363.08,29.50 397.32,29.50 416.89,57.66 414.32,55.52 412.00,14.48 413.50,14.49 413.50,13.85 413.81,10.68 414.78,7.49 416.35,4.55 418.47,1.97 421.05,-0.15 423.99,-1.72 427.18,-2.69 430.35,-3.00 699.65,-3.00 702.82,-2.69 706.01,-1.72 708.95,-0.15 711.53,1.97 713.65,4.55 715.22,7.49 716.19,10.68 716.50,13.85 716.50,14.50 718.00,14.50 718.00,370.50 417.92,370.50 416.92,405.50 382.68,405.50 363.11,377.34 365.68,379.48 368.00,420.50 366.50,420.50 366.50,421.15 366.19,424.32 365.22,427.51 363.65,430.45 361.53,433.03 358.95,435.15 356.01,436.72 352.82,437.69 349.65,438.00 80.35,438.00 77.18,437.69 73.99,436.72 71.05,435.15 68.47,433.03 66.35,430.45 64.78,427.51 63.81,424.32 63.50,421.15 63.50,420.50" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3725" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<clipPath id="clip-left"><rect x="12.0" y="64.5" width="56" height="306"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(40.00 217.50) rotate(0) translate(-25.00 -150.00)"><rect x="-3" y="-3" width="56" height="306" fill="#e7e6e1"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="1.39" y="0.00" width="225.23" height="40.00" viewBox="27.04 214.90 141.54 25.14">
+<clipPath id="clip-left"><rect x="12.0" y="64.5" width="56" height="306" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(40.00 217.50) rotate(0) translate(-25.00 -150.00)"><rect x="-3" y="-3" width="56" height="306" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-front"><rect x="62.0" y="64.5" width="306" height="306" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(215.00 217.50) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#e7e6e1" /><image href="../../../faces/retail__think-drip-makers/face.png" xlink:href="../../../faces/retail__think-drip-makers/face.png" x="68.81" y="0.00" width="162.37" height="300.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="362.0" y="64.5" width="56" height="306" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(390.00 217.50) rotate(0) translate(-25.00 -150.00)"><rect x="-3" y="-3" width="56" height="306" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-back"><rect x="412.0" y="64.5" width="306" height="306" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(565.00 217.50) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-top"><rect x="412.0" y="14.5" width="306" height="56" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(565.00 42.50) rotate(180) translate(-150.00 -25.00)"><rect x="-3" y="-3" width="306" height="56" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="413.5" y="-3.0" width="303" height="23.5" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(565.00 8.75) rotate(180) translate(-148.50 -8.75)"><rect x="-3" y="-3" width="303" height="23.5" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-bottom"><rect x="62.0" y="364.5" width="306" height="56" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(215.00 392.50) rotate(0) translate(-150.00 -25.00)"><rect x="-3" y="-3" width="306" height="56" fill="#e7e6e1" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="63.5" y="414.5" width="303" height="23.5" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(215.00 426.25) rotate(0) translate(-148.50 -8.75)"><rect x="-3" y="-3" width="303" height="23.5" fill="#e7e6e1" /></g></g>
+<g id="copy-right" transform="translate(390.00 217.50) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="28.38 216.23 138.87 22.47" x="-98.90" y="-16.00" width="197.80" height="32.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__think-drip-makers/type.svg">
 
 
 <defs>
-<text id="left-type-type-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
+<text id="bc231-type-line-1" font-family="'Inter', system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
 </defs>
 
-<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#232323"/></g>
-</svg></g></g></g>
-<clipPath id="clip-front"><rect x="62.0" y="64.5" width="306" height="306"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(215.00 217.50) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#e7e6e1"/><image href="../../../faces/retail__think-drip-makers/face.png" xlink:href="../../../faces/retail__think-drip-makers/face.png" x="68.81" y="0.00" width="162.37" height="300.00" preserveAspectRatio="none"/></g></g>
-<clipPath id="clip-right"><rect x="362.0" y="64.5" width="56" height="306"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(390.00 217.50) rotate(0) translate(-25.00 -150.00)"><rect x="-3" y="-3" width="56" height="306" fill="#e7e6e1"/><g transform="translate(5.00 264.00) rotate(-90)"><svg x="1.39" y="0.00" width="225.23" height="40.00" viewBox="27.04 214.90 141.54 25.14">
+<g id="bc231-type-line-1-layers"><use xlink:href="#bc231-type-line-1" fill="#232323" /></g>
+</svg></g></g><g id="copy-top" transform="translate(565.00 42.50) rotate(180)" data-role="back_copy top"><svg viewBox="28.38 216.23 138.87 22.47" x="-86.54" y="-14.00" width="173.08" height="28.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__think-drip-makers/type.svg">
 
 
 <defs>
-<text id="right-type-type-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
+<text id="bc232-type-line-1" font-family="'Inter', system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
 </defs>
 
-<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#232323"/></g>
-</svg></g></g></g>
-<clipPath id="clip-back"><rect x="412.0" y="64.5" width="306" height="306"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(565.00 217.50) rotate(0) translate(-150.00 -150.00)"><rect x="-3" y="-3" width="306" height="306" fill="#e7e6e1"/><svg x="5.00" y="24.25" width="290.00" height="51.50" viewBox="27.04 214.90 141.54 25.14">
+<g id="bc232-type-line-1-layers"><use xlink:href="#bc232-type-line-1" fill="#232323" /></g>
+</svg></g><g id="copy-bottom" transform="translate(215.00 392.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="28.38 216.23 138.87 22.47" x="-67.99" y="-18.60" width="135.99" height="22.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__think-drip-makers/type.svg">
 
 
 <defs>
-<text id="back-type-type-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
+<text id="bc233-type-line-1" font-family="'Inter', system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
 </defs>
 
-<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#232323"/></g>
-</svg><text id="back-blurb" x="150.00" y="234.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:13.50px;fill:#141414">{{BLURB}}</text><svg x="90.00" y="272.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+<g id="bc233-type-line-1-layers"><use xlink:href="#bc233-type-line-1" fill="#232323" /></g>
+</svg><text x="0.00" y="16.57" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.86" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×300×50 game mm</tspan></text></g><g id="copy-back" transform="translate(565.00 217.50) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc234-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc234-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
-<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-<clipPath id="clip-top"><rect x="412.0" y="14.5" width="306" height="56"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(565.00 42.50) rotate(180) translate(-150.00 -25.00)"><rect x="-3" y="-3" width="306" height="56" fill="#e7e6e1"/><svg x="51.46" y="7.50" width="197.07" height="35.00" viewBox="27.04 214.90 141.54 25.14">
+<rect id="bc234-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc234-study-mark-line-1-layers"><use xlink:href="#bc234-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc234-study-mark-line-2-layers"><use xlink:href="#bc234-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="28.38 216.23 138.87 22.47" x="-101.50" y="-140.65" width="203.00" height="32.84" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__think-drip-makers/type.svg">
 
 
 <defs>
-<text id="top-type-type-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
+<text id="bc235-type-line-1" font-family="'Inter', system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
 </defs>
 
-<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#232323"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_top"><rect x="413.5" y="-3.0" width="303" height="23.5"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(565.00 8.75) rotate(180) translate(-148.50 -8.75)"><rect x="-3" y="-3" width="303" height="23.5" fill="#e7e6e1"/></g></g>
-<clipPath id="clip-bottom"><rect x="62.0" y="364.5" width="306" height="56"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(215.00 392.50) rotate(0) translate(-150.00 -25.00)"><rect x="-3" y="-3" width="306" height="56" fill="#e7e6e1"/><svg x="79.62" y="12.50" width="140.77" height="25.00" viewBox="27.04 214.90 141.54 25.14">
-
-
-<defs>
-<text id="bottom-type-type-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="23.38" font-weight="600" letter-spacing="0.23" x="98" y="236" text-anchor="middle" xml:space="preserve">THINK DRIP</text>
-</defs>
-
-<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#232323"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_bottom"><rect x="63.5" y="414.5" width="303" height="23.5"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(215.00 426.25) rotate(0) translate(-148.50 -8.75)"><rect x="-3" y="-3" width="303" height="23.5" fill="#e7e6e1"/></g></g>
-</g>
+<g id="bc235-type-line-1-layers"><use xlink:href="#bc235-type-line-1" fill="#232323" /></g>
+</svg><text x="0.00" y="-2.65" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Slide off the sleeve and roll one glossy</tspan><tspan x="0.00" dy="13.94">ink bead through the circuit maze to the</tspan><tspan x="0.00" dy="13.94">centre.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="72.50" width="40.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="70.00" y="72.50" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="370.00" y="72.50" width="40.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="420.00" y="72.50" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="420.00" y="22.50" width="290.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="421.50" y="5.00" width="287.00" height="7.50" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="70.00" y="372.50" width="290.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
-  <rect x="71.50" y="422.50" width="287.00" height="7.50" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235"/>
+  <rect x="20.00" y="72.50" width="40.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="70.00" y="72.50" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="370.00" y="72.50" width="40.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="420.00" y="72.50" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="420.00" y="22.50" width="290.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="421.50" y="5.00" width="287.00" height="7.50" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="70.00" y="372.50" width="290.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
+  <rect x="71.50" y="422.50" width="287.00" height="7.50" style="fill:none;stroke:#2e3192;stroke-width:0.447;stroke-dasharray:2.235 2.235" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,81.00 15.00,67.50 15.00,367.50 0.00,354.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.447" data-name="glue_flap"/>
+  <polygon points="0.00,81.00 15.00,67.50 15.00,367.50 0.00,354.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.447" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M365.00,417.50 L65.00,417.50 M415.00,17.50 L715.00,17.50 M65.00,367.50 L15.00,367.50 L15.00,67.50 L65.00,67.50 L65.00,367.50 L365.00,367.50 L365.00,67.50 L715.00,67.50 M415.00,67.50 L415.00,367.50 L365.00,367.50" style="fill:none;stroke:#00a651;stroke-width:0.745;stroke-dasharray:5.96 2.98"/>
+  <path d="M365.00,417.50 L65.00,417.50 M415.00,17.50 L715.00,17.50 M65.00,367.50 L15.00,367.50 L15.00,67.50 L65.00,67.50 L65.00,367.50 L365.00,367.50 L365.00,67.50 L715.00,67.50 M415.00,67.50 L415.00,367.50 L365.00,367.50" style="fill:none;stroke:#00a651;stroke-width:0.745;stroke-dasharray:5.96 2.98" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M65.00,417.50 L65.00,367.50 L64.00,376.25 L45.75,402.50 L16.00,402.50 L15.00,367.50 L0.00,354.00 L0.00,81.00 L15.00,67.50 L16.00,58.75 L34.25,32.50 L64.00,32.50 L65.00,67.50 L365.00,67.50 L366.00,32.50 L395.75,32.50 L414.00,58.75 L415.00,67.50 L415.00,17.50 L416.50,17.51 L416.50,14.00 L416.77,11.27 L417.57,8.64 L418.86,6.22 L420.60,4.10 L422.72,2.36 L425.14,1.07 L427.77,0.27 L430.50,0.00 L699.50,0.00 L702.23,0.27 L704.86,1.07 L707.28,2.36 L709.40,4.10 L711.14,6.22 L712.43,8.64 L713.23,11.27 L713.50,14.00 L713.50,17.50 L715.00,17.50 L715.00,367.50 L415.00,367.50 L414.00,402.50 L384.25,402.50 L366.00,376.25 L365.00,367.50 L365.00,417.50 L363.50,417.50 L363.50,421.00 L363.23,423.73 L362.43,426.36 L361.14,428.78 L359.40,430.90 L357.28,432.64 L354.86,433.93 L352.23,434.73 L349.50,435.00 L80.50,435.00 L77.77,434.73 L75.14,433.93 L72.72,432.64 L70.60,430.90 L68.86,428.78 L67.57,426.36 L66.77,423.73 L66.50,421.00 L66.50,417.50 L65.00,417.50 M415.00,17.50 L416.50,17.50" style="fill:none;stroke:#e4002b;stroke-width:0.745"/>
+  <path d="M65.00,417.50 L65.00,367.50 L64.00,376.25 L45.75,402.50 L16.00,402.50 L15.00,367.50 L0.00,354.00 L0.00,81.00 L15.00,67.50 L16.00,58.75 L34.25,32.50 L64.00,32.50 L65.00,67.50 L365.00,67.50 L366.00,32.50 L395.75,32.50 L414.00,58.75 L415.00,67.50 L415.00,17.50 L416.50,17.51 L416.50,14.00 L416.77,11.27 L417.57,8.64 L418.86,6.22 L420.60,4.10 L422.72,2.36 L425.14,1.07 L427.77,0.27 L430.50,0.00 L699.50,0.00 L702.23,0.27 L704.86,1.07 L707.28,2.36 L709.40,4.10 L711.14,6.22 L712.43,8.64 L713.23,11.27 L713.50,14.00 L713.50,17.50 L715.00,17.50 L715.00,367.50 L415.00,367.50 L414.00,402.50 L384.25,402.50 L366.00,376.25 L365.00,367.50 L365.00,417.50 L363.50,417.50 L363.50,421.00 L363.23,423.73 L362.43,426.36 L361.14,428.78 L359.40,430.90 L357.28,432.64 L354.86,433.93 L352.23,434.73 L349.50,435.00 L80.50,435.00 L77.77,434.73 L75.14,433.93 L72.72,432.64 L70.60,430.90 L68.86,428.78 L67.57,426.36 L66.77,423.73 L66.50,421.00 L66.50,417.50 L65.00,417.50 M415.00,17.50 L416.50,17.50" style="fill:none;stroke:#e4002b;stroke-width:0.745" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/dieline.json",
-   "commit": null,
-   "sha256": "ffabb01f1ccf8a2a292466c70d93700ce054be925f2981af3977091fc4d0ed1f"
+   "sha256": "ffabb01f1ccf8a2a292466c70d93700ce054be925f2981af3977091fc4d0ed1f",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__campoodle-nesting-flask-flat-hi.png",
-   "commit": null,
-   "sha256": "2078afb85fc58fcb72dcb21fabf63c7d6c72d1f93f44fd94a598c40a5ca87e04"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/flat.svg",
+   "sha256": "e2f88058860082d20e18d6b9e57adb501c8fa90d93712f24016a07f5b374209b",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__campoodle-nesting-flask/face.png",
+   "sha256": "923b6546569ab851006db0815f07adb3153971b1e3a54573b10346434823bde7",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a1da11ee0359959219f76da489bf989b106121c2bd35534bb9d8e88695d8e05c",
+  "sha256": "13dd18a60e64205692b5e1adf21be93fe01b5aba5047eb59ceb40fb25f877556",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.5841,
@@ -93,14 +106,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__campoodle-nesting-flask-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:36Z"
- }
+  "made": "2026-12-17T20:34:39Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__campoodle-nesting-flask --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

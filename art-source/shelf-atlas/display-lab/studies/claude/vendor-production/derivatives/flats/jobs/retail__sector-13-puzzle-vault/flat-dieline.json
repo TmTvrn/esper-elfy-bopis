@@ -244,9 +244,9 @@
    "--d",
    "120",
    "--title",
-   "retail/sector-13-puzzle-vault \u00b7 Vault 13",
+   "retail/sector-13-puzzle-vault · Vault 13",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sector-13-puzzle-vault/flat-dieline.svg"
   ]
  }
 }

@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="320.74mm" height="136.05mm" viewBox="-15.00 -15.00 320.74 136.05">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="320.74mm" height="136.05mm" viewBox="-15.00 -15.00 320.74 136.05">
 <title>retail/sewer-mermaid-valve-mist</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="320.74" height="136.05" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="320.74" height="136.05" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="293.74,83.00 -3.00,83.00 -3.00,-3.00 293.74,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="293.74,83.00 -3.00,83.00 -3.00,-3.00 293.74,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-back_a"><rect x="-20.67" y="-43.00" width="41.34" height="86.00"/></clipPath><clipPath id="clip-left"><rect x="-38.34" y="-43.00" width="76.69" height="86.00"/></clipPath><clipPath id="clip-front"><rect x="-38.34" y="-43.00" width="76.69" height="86.00"/></clipPath><clipPath id="clip-right"><rect x="-38.34" y="-43.00" width="76.69" height="86.00"/></clipPath><clipPath id="clip-back_b"><rect x="-20.67" y="-43.00" width="41.34" height="86.00"/></clipPath></defs>
-<g id="art-back_a" transform="translate(17.67 40.00) rotate(0)" clip-path="url(#clip-back_a)"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" fill="#162423"/></g>
-<g id="art-left" transform="translate(70.69 40.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#162423"/><svg x="-24.28" y="-6.81" width="48.55" height="13.62" viewBox="0 0 656.83 184.31" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-back_a"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" /></clipPath><clipPath id="clip-left"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" /></clipPath><clipPath id="clip-front"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" /></clipPath><clipPath id="clip-right"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" /></clipPath><clipPath id="clip-back_b"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" /></clipPath></defs>
+<g id="art-back_a" transform="translate(17.67 40.00) rotate(0)" clip-path="url(#clip-back_a)"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" fill="#162423" /></g>
+<g id="art-left" transform="translate(70.69 40.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#162423" /></g>
+<g id="art-front" transform="translate(141.38 40.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#22252d" /><svg x="-25.79" y="-33.26" width="51.59" height="14.48" viewBox="0 0 656.83 184.31" preserveAspectRatio="xMidYMid meet" overflow="visible">
 
 
 <defs>
-<text id="i184-drainlight-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
+<text id="i185-drainlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
 </defs>
 
-<g id="i184-drainlight-line-1-layers"><use xlink:href="#i184-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i184-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round"/></g>
-</svg></g>
-<g id="art-front" transform="translate(141.38 40.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#22252d"/><svg x="-25.79" y="-33.26" width="51.59" height="14.48" viewBox="0 0 656.83 184.31" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="i185-drainlight-line-1-layers"><use xlink:href="#i185-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#i185-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><image xlink:href="../../../faces/retail__sewer-mermaid-valve-mist/face.png" x="-32.52" y="-14.87" width="65.03" height="52.04" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(212.06 40.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#162423" /><image xlink:href="../../../faces/retail__sewer-mermaid-valve-mist/face-2.png" x="-30.34" y="-20.28" width="60.69" height="26.60" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back_b" transform="translate(265.07 40.00) rotate(0)" clip-path="url(#clip-back_b)"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" fill="#162423" /></g>
+<g id="copy-right" transform="translate(212.06 40.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-16.17" y="24.53" width="32.34" height="5.95" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i185-drainlight-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
+<text id="bc215-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc215-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-
-<g id="i185-drainlight-line-1-layers"><use xlink:href="#i185-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i185-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round"/></g>
-</svg><image xlink:href="../../../faces/retail__sewer-mermaid-valve-mist/face.png" x="-32.52" y="-14.87" width="65.03" height="52.04" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(212.06 40.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-38.34" y="-43.00" width="76.69" height="86.00" fill="#162423"/><svg x="-21.24" y="-35.00" width="42.48" height="11.92" viewBox="0 0 656.83 184.31" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc215-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc215-study-mark-line-1-layers"><use xlink:href="#bc215-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc215-study-mark-line-2-layers"><use xlink:href="#bc215-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="33.23" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 90×160×90 game mm</tspan></text><svg viewBox="39.25 11.33 578.34 160.70" x="-20.20" y="8.87" width="40.39" height="11.22" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sewer-mermaid-valve-mist/type.svg">
 
 
 <defs>
-<text id="i186-drainlight-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
+<text id="bc216-drainlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
 </defs>
 
-<g id="i186-drainlight-line-1-layers"><use xlink:href="#i186-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round"/><use xlink:href="#i186-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round"/></g>
-</svg><image xlink:href="../../../faces/retail__sewer-mermaid-valve-mist/face-2.png" x="-30.34" y="-20.28" width="60.69" height="26.60" preserveAspectRatio="xMidYMid meet"/><text id="blurb-186" x="0" y="12.31" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:3.89px;fill:#f6f1e4">{{BLURB}}</text><svg x="-18.81" y="28.66" width="37.63" height="6.34" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc216-drainlight-line-1-layers"><use xlink:href="#bc216-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc216-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="-30.67" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.40" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Turn the little orange valve and a fine</tspan><tspan x="0.00" dy="3.00">Drainlight mist drifts out. Pipe dreams,</tspan><tspan x="0.00" dy="3.00">bottled.</tspan></text></g><g id="copy-left" transform="translate(70.69 40.00) rotate(0)" data-role="back_copy spine"><svg viewBox="39.25 11.33 578.34 160.70" x="-25.79" y="-7.17" width="51.59" height="14.33" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sewer-mermaid-valve-mist/type.svg">
 
 
 <defs>
-<text id="i187-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i187-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc217-drainlight-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="116" font-weight="800" font-style="italic" x="328.41" y="122.39" text-anchor="middle" xml:space="preserve">Drainlight</text>
 </defs>
-<rect id="i187-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i187-study-mark-line-1-layers"><use xlink:href="#i187-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i187-study-mark-line-2-layers"><use xlink:href="#i187-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-back_b" transform="translate(265.07 40.00) rotate(0)" clip-path="url(#clip-back_b)"><rect x="-20.67" y="-43.00" width="41.34" height="86.00" fill="#162423"/></g>
-</g>
+
+<g id="bc217-drainlight-line-1-layers"><use xlink:href="#bc217-drainlight-line-1" fill="#0b4a44" stroke="#0b4a44" stroke-width="28" stroke-linejoin="round" /><use xlink:href="#bc217-drainlight-line-1" fill="#2fd6b8" stroke="#2fd6b8" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="25.34" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="40.34" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="111.03" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="181.71" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="252.40" y="5.00" width="25.34" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="5.00" width="25.34" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="40.34" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="111.03" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="181.71" y="5.00" width="60.69" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="252.40" y="5.00" width="25.34" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="282.74,0.00 290.74,0.00 290.74,80.00 282.74,80.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+  <polygon points="282.74,0.00 290.74,0.00 290.74,80.00 282.74,80.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M290.74,80.00 L0.00,80.00 L0.00,0.00 L290.74,0.00 L290.74,80.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M290.74,80.00 L0.00,80.00 L0.00,0.00 L290.74,0.00 L290.74,80.00" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
@@ -71,10 +71,10 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
-  <polyline points="35.34,0.00 35.34,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="106.03,0.00 106.03,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="176.71,0.00 176.71,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
-  <polyline points="247.40,0.00 247.40,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="35.34,0.00 35.34,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="106.03,0.00 106.03,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="176.71,0.00 176.71,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="247.40,0.00 247.40,80.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
   <text x="-11.00" y="106.14" style="font-family:sans-serif;font-size:4.36px;fill:#333">retail/sewer-mermaid-valve-mist</text>

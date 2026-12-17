@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/dieline.json",
-   "commit": null,
-   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4"
+   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__soft-apocalypse-blocks-flat-hi.png",
-   "commit": null,
-   "sha256": "494870ba07f0e190f82fea4948c47b878705e6a85d44b2256b388d5d61e42ccf"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/flat.svg",
+   "sha256": "7efc6fb1ac950838e78640e105b6b5cdcc7e9445c2e474d374ccaaba290a6f3e",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__soft-apocalypse-blocks/face.png",
+   "sha256": "ecb646ba9893ebb75e885b7baf0d22bc091457c6ffcbe0854516b8e7273cc232",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "fbb2d43feb52777b46f6917fbb737b9a6514e3bf462aa261a05e8d2eaf276ae8",
+  "sha256": "143b80c813305150e29201a9fff03534e3c5c7dcdad264b3992127ab57b1a169",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5983,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__soft-apocalypse-blocks-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:36Z"
- }
+  "made": "2026-12-17T20:40:07Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__soft-apocalypse-blocks --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

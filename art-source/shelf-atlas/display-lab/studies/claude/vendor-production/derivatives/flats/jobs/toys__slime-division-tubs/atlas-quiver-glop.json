@@ -4,15 +4,15 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat-quiver-glop-dieline.json",
-   "commit": null,
-   "sha256": "634f597cf39c626359c08c66c25b8ef00202abdaea16de7d4558d25b2b382750"
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43",
+   "sha256": "720d811a0c7f6f71e90c58ed6739761bb856f2e1c57162278e9010c1ca7f58c6"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/atlas-quiver-glop.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "80d134c99c9a6fb5e64b990f370ac04538f2a9f69ecf02f6226067840a4c9595",
+  "sha256": "a85cdafe07bfd7ef86d66fdc93562018e7b2dac577e6621bfd321a18cfca413c",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.295,
@@ -166,15 +166,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat-quiver-glop-dieline.json",
+   "derivatives/flats/jobs/toys__slime-division-tubs/flat-quiver-glop-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__slime-division-tubs-flat-quiver-glop.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs/atlas-quiver-glop.png",
+   "derivatives/flats/jobs/toys__slime-division-tubs/atlas-quiver-glop.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:22Z"
+  "made": "2026-12-17T20:42:23Z"
  },
- "art_note": "Art raster rendered from flat-quiver-glop.svg (art layer only, linked face PNGs) at 3.81 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 3.81 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__slime-division-tubs --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

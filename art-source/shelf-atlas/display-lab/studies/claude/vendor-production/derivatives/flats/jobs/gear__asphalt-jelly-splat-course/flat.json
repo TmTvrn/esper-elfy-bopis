@@ -160,5 +160,44 @@
   "tools/flat_to_texture.py",
   "scratch f2/flat.py"
  ],
- "flags": []
+ "flags": [],
+ "copy": {
+  "blurb": "Peel up the course, splat it down somewhere new and race again. The track goes wherever the jelly lands.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×280×30 game mm",
+  "report": {
+   "job_id": "gear/asphalt-jelly-splat-course",
+   "template": "blister",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "hang"
+     ],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.6018,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__asphalt-jelly-splat-course --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

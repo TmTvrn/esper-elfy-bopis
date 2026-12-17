@@ -244,9 +244,9 @@
    "--d",
    "80",
    "--title",
-   "toys/crush-protocol-heart-lock \u00b7 Heart lock",
+   "toys/crush-protocol-heart-lock · Heart lock",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.svg"
   ]
  }
 }

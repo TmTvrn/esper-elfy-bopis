@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/dieline.json",
-   "commit": null,
-   "sha256": "fac563f47ac171e86c9cf8679c7e51c6343aa37b0d3dcdd749d8b9b2ebe47ff4"
+   "sha256": "fac563f47ac171e86c9cf8679c7e51c6343aa37b0d3dcdd749d8b9b2ebe47ff4",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__juanitos-furrow/art.png",
-   "commit": null,
-   "sha256": "02589765b018e54cfd650a304aeab64b9e470cb09886296fe0eb2e6eb7ef37ab"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/flat.svg",
+   "sha256": "5fd4887a4ccb50a685374fc1c23aca1395aac10cb1eb93c15bb4c3e2974e8d33",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__juanitos-furrow/face.png",
+   "sha256": "ce94275d05297a2aebce8241f185bb3bcebff54dedfca04dcb0601be963f986c",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "c1707048eb42056a3ff4af6b678294db3da854cc774ba420a3ac33e0dae8e1c8",
+  "sha256": "68ea4c887db863e71c9890efad32810bbdb287b726efe26d3d496f7776724c96",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.4012,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__juanitos-furrow/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:41Z"
- }
+  "made": "2026-12-17T20:38:33Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__juanitos-furrow --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/dieline.json",
-   "commit": null,
-   "sha256": "431278ba8b3fed9efd2660e1d57cbbc2443bd78e6ad864c20d0ba66b39f7a9e9"
+   "sha256": "431278ba8b3fed9efd2660e1d57cbbc2443bd78e6ad864c20d0ba66b39f7a9e9",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__lunar-vine-grove/art.png",
-   "commit": null,
-   "sha256": "19c030c680598932cf9fc13d3fcf46d43a1f61168453e841ebab3656084f4dac"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/flat.svg",
+   "sha256": "226d97ccedd4966161fb410ee65217dabe4f23805b3e1b355e4462dd723903ad",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__lunar-vine-grove/face.png",
+   "sha256": "c9c00901ba94ca7c99369542ef1764cf3d5ab2ef201117b0020c3f2b5dd97812",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "f13492b4b5490aa64d32f122bdba99ed09874baa471a64cacc4b81c190a71d24",
+  "sha256": "20c933b3a1eb0393bb22d77b718cd02bd3fdbd4f5f4516a56ffe494b20690aaa",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2217,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__lunar-vine-grove/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:24Z"
- }
+  "made": "2026-12-17T20:36:27Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__lunar-vine-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

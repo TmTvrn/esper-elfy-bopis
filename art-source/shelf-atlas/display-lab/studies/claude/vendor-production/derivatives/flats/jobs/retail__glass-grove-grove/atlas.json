@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/dieline.json",
-   "commit": null,
-   "sha256": "1bd8294315108525e0eea351d25edec20ca49c6c0ce392e7d5c7ad03bc21f53c"
+   "sha256": "1bd8294315108525e0eea351d25edec20ca49c6c0ce392e7d5c7ad03bc21f53c",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__glass-grove-grove/art.png",
-   "commit": null,
-   "sha256": "c62419ba24c48a582bd3d467d4c2f7329d1ea2b2e4a7041e2d1c05a32a41f19d"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/flat.svg",
+   "sha256": "d0c5253e2120bff57cbebc4824290aa947930376eaf6c993816f893c0e7a4a49",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__glass-grove-grove/face.png",
+   "sha256": "dd791d341116347e6e7751ef177b6c91f82c171b0365aa0cec8b73722dd57857",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "fc0b0f052a91e403ec20f24dc86d9944f87005a21f2898cc93a0f5244f6f42b5",
+  "sha256": "bfed06338327caa1b24255a8a7358ced49ed81c0f9230d7d44a745e7619769f9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.8336,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__glass-grove-grove/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:22Z"
- }
+  "made": "2026-12-17T20:36:24Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__glass-grove-grove --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

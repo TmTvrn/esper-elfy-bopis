@@ -1,272 +1,237 @@
 {
- "template": "blister",
+ "template": "label",
  "params": {
-  "W": 250.0,
-  "H": 330.0,
-  "bubble_depth": 40.0,
-  "flange": 8.0,
-  "hang": "tab"
+  "circumference": 785.4,
+  "H": 220.0,
+  "dia": 250.0,
+  "overlap": 8.0,
+  "shape": "rect"
  },
  "units": "mm",
  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
  "viewBox": [
   -15.0,
-  -51.0,
-  580.0,
-  435.75
+  -15.0,
+  1099.4,
+  291.0
  ],
  "bleed": 3.0,
  "safe": 5.0,
  "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    98.17,
+    220.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    104.17,
+    226.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    88.17,
+    210.0
+   ]
+  },
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    98.17,
+    0,
+    196.35,
+    220.0
+   ],
+   "bleed_rect": [
+    95.17,
+    -3.0,
+    202.35,
+    226.0
+   ],
+   "safe_rect": [
+    103.17,
+    5.0,
+    186.35,
+    210.0
+   ]
+  },
   {
    "name": "front",
    "label": "FRONT",
    "face": "front",
    "rot": 0,
    "rect": [
+    294.52,
     0,
-    0,
-    250.0,
-    330.0
+    196.35,
+    220.0
    ],
    "bleed_rect": [
+    291.52,
     -3.0,
-    -3.0,
-    256.0,
-    336.0
+    202.35,
+    226.0
    ],
    "safe_rect": [
+    299.52,
     5.0,
-    5.0,
-    240.0,
-    320.0
+    186.35,
+    210.0
    ]
   },
   {
-   "name": "back",
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    490.87,
+    0,
+    196.35,
+    220.0
+   ],
+   "bleed_rect": [
+    487.87,
+    -3.0,
+    202.35,
+    226.0
+   ],
+   "safe_rect": [
+    495.87,
+    5.0,
+    186.35,
+    210.0
+   ]
+  },
+  {
+   "name": "back_b",
    "label": "BACK",
    "face": "back",
    "rot": 0,
    "rect": [
-    300.0,
+    687.22,
     0,
-    250.0,
-    330.0
+    98.17,
+    220.0
    ],
    "bleed_rect": [
-    297.0,
+    684.22,
     -3.0,
-    256.0,
-    336.0
+    104.17,
+    226.0
    ],
    "safe_rect": [
-    305.0,
+    692.22,
     5.0,
-    240.0,
-    320.0
+    88.17,
+    210.0
    ]
-  }
- ],
- "windows": [
+  },
   {
-   "panel": "front",
-   "shape": "bubble",
-   "kind": "die-cut",
-   "bbox": [
-    45.0,
-    138.6,
-    160.0,
-    171.6
+   "name": "top",
+   "label": "TOP (lid)",
+   "face": "top",
+   "rot": 0,
+   "rect": [
+    813.4,
+    0,
+    250,
+    250
    ],
-   "points": [
-    [
-     195.4,
-     138.6
-    ],
-    [
-     197.88,
-     138.93
-    ],
-    [
-     200.2,
-     139.89
-    ],
-    [
-     202.19,
-     141.41
-    ],
-    [
-     203.71,
-     143.4
-    ],
-    [
-     204.67,
-     145.72
-    ],
-    [
-     205.0,
-     148.2
-    ],
-    [
-     205.0,
-     300.6
-    ],
-    [
-     204.67,
-     303.08
-    ],
-    [
-     203.71,
-     305.4
-    ],
-    [
-     202.19,
-     307.39
-    ],
-    [
-     200.2,
-     308.91
-    ],
-    [
-     197.88,
-     309.87
-    ],
-    [
-     195.4,
-     310.2
-    ],
-    [
-     54.6,
-     310.2
-    ],
-    [
-     52.12,
-     309.87
-    ],
-    [
-     49.8,
-     308.91
-    ],
-    [
-     47.81,
-     307.39
-    ],
-    [
-     46.29,
-     305.4
-    ],
-    [
-     45.33,
-     303.08
-    ],
-    [
-     45.0,
-     300.6
-    ],
-    [
-     45.0,
-     148.2
-    ],
-    [
-     45.33,
-     145.72
-    ],
-    [
-     46.29,
-     143.4
-    ],
-    [
-     47.81,
-     141.41
-    ],
-    [
-     49.8,
-     139.89
-    ],
-    [
-     52.12,
-     138.93
-    ],
-    [
-     54.6,
-     138.6
-    ]
+   "bleed_rect": [
+    810.4,
+    -3.0,
+    256.0,
+    256.0
+   ],
+   "safe_rect": [
+    818.4,
+    5,
+    240,
+    240
    ]
   }
  ],
+ "windows": [],
  "glue": [
   {
-   "name": "heat_seal_flange",
+   "name": "overlap",
    "bbox": [
-    37.0,
-    130.6,
-    176.0,
-    187.6
+    785.4,
+    0,
+    8.0,
+    220.0
    ]
   }
  ],
- "hang": [
-  {
-   "name": "euro_slot",
-   "bbox": [
-    109.0,
-    -25.2,
-    32.0,
-    11.7
-   ]
-  },
-  {
-   "name": "euro_slot_back",
-   "bbox": [
-    409.0,
-    -25.2,
-    32.0,
-    11.7
-   ]
-  }
- ],
+ "hang": [],
  "guides": [
   {
-   "name": "formed_bubble_plan",
+   "name": "quadrant",
    "bbox": [
-    45.0,
-    138.6,
-    160.0,
-    171.6
+    98.17,
+    0,
+    0.0,
+    220.0
    ]
   },
   {
-   "name": "bubble_through_back",
+   "name": "quadrant",
    "bbox": [
-    345.0,
-    138.6,
-    160.0,
-    171.6
+    294.52,
+    0,
+    0.0,
+    220.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    490.87,
+    0,
+    0.0,
+    220.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    687.22,
+    0,
+    0.0,
+    220.0
    ]
   }
  ],
- "cut_length_mm": 3199.44,
+ "cut_length_mm": 2026.8,
  "crease_length_mm": 0,
  "notes": [
-  "BACK is the reverse print side of the same card, shown beside FRONT as seen from behind.",
-  "The card hole matches the bubble plan; the flange ring (glue layer) is the heat-seal area on the card front."
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start.",
+  "F1: TOP (lid) disc added beside the label by the flat builder; its square rect is the texture face."
  ],
  "tool": {
   "script": "tools/dieline.py",
   "argv": [
-   "blister",
-   "--w",
+   "label",
+   "--dia",
    "250",
    "--h",
-   "330",
-   "--bubble",
-   "64x52%@50,68",
-   "--depth",
-   "40",
+   "220",
    "--title",
-   "toys/hazard-berry-charm-set \u00b7 Hazard Pulse",
+   "toys/hazard-berry-charm-set · Hazard Pulse",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.svg"
   ]
  }
 }

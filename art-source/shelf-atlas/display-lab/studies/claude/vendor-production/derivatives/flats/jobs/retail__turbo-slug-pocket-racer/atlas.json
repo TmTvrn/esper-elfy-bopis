@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-dl-atlas.json",
-   "commit": null,
-   "sha256": "3bc9bf1c5170c4a40308e7bdf9ecfec548565ed3f4d81c0368fbb56597ca32de"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-art.png",
-   "commit": null,
-   "sha256": "90fa52e507b9fd0e7da18f4e16af7d64ab8f2b174b2acff276ccf3fed81494db"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.svg",
+   "sha256": "e7ab0b1ffaf6e71fa8ea08c0aefb2f6319dc297149899f3d080067725b6feb97",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/face.png",
+   "sha256": "cf85efaf2b6c85dca6ec966b266fc1f9f909c7290ef3e6be8f8a52fe9c5308a5",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "8bfc5bc2a52ce5469590c8e30253f9c2dc4c96fe1fcfede6061ec43133283598",
+  "sha256": "b8030938fe6a204ccb162b349503fb58675691cd011243dde8ad28d8c7b3684f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.078,
@@ -77,7 +89,7 @@
     0.996094
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__turbo-slug-pocket-racer-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:13Z"
+  "made": "2026-12-17T20:37:01Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__turbo-slug-pocket-racer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

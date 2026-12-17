@@ -3,21 +3,38 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__clickle-lab-grabber-dl-atlas.json",
-   "commit": null,
-   "sha256": "3fb4660326b46b8e01f003f6632f9ff87494190d4d9fcfa68ce9cf4ffa249b6b"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__clickle-lab-grabber-art.png",
-   "commit": null,
-   "sha256": "2997beeaddb5bdbe55a50eb5277189bb4bc9eb93dfc8e0d22f3e2f815aa3f3b5"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.svg",
+   "sha256": "fa108b517e14783aaedb1f7e32ac2ec15d4fa9eb1faf275dc3561959a0a2b072",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face-2.png",
+   "sha256": "5438bc610bd99c56adbdbcdcc070a3b0b3d612619045c8573c844915c65b3fbf",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/face.png",
+   "sha256": "0deb5e47d8a428d1d3f09e0c71a86be14b3150047775988ba83d82a874ee5320",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "5b6ee12b9777c71886e572bbb4310cb0818d9a1c0ab2f34d554b9ed1a0d7f484",
+  "sha256": "27cb8f7c94b454083f36cd305b826a7ab06f88351d3256b6f7869c466870c88a",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.7541,
@@ -200,16 +217,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__clickle-lab-grabber-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__clickle-lab-grabber-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:05Z"
+  "made": "2026-12-17T20:38:03Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber/flat.json",
- "art_flat": "rendered from flat.svg art layer at 2.60 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__clickle-lab-grabber --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

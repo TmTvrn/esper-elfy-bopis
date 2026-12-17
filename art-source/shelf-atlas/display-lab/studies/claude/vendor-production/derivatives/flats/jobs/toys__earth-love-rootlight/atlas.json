@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/dieline.json",
-   "commit": null,
-   "sha256": "831832c6282f2bdd6c11294f058ce51467ba52fa0269e64d5506f6ad9bcbc3f9"
+   "sha256": "831832c6282f2bdd6c11294f058ce51467ba52fa0269e64d5506f6ad9bcbc3f9",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__earth-love-rootlight/art.png",
-   "commit": null,
-   "sha256": "e26f7c660f780b7e61dc89a11382829623936c9c5acbffb0833e866c5bf339c0"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/flat.svg",
+   "sha256": "3d8c32a71b25598e7301d4c0a18d2ccb2f1d010fe6a64dd46fc876507ebb8dd0",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__earth-love-rootlight/face.png",
+   "sha256": "4fbfbb971b7c5f41b312fb3ded5af4ecc1a2b2f754f08c407ccbedb057e8c2f0",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "2d77ec83d8305fbac5e8b0b06ccd3e759e92717841f07ccb9eea8c160c697276",
+  "sha256": "6e8614552ea7048cfd6a55b20ba80396eb0f7abfbd3ce8bf02167760626fd5f1",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2736,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__earth-love-rootlight/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:39Z"
- }
+  "made": "2026-12-17T20:38:12Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__earth-love-rootlight --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

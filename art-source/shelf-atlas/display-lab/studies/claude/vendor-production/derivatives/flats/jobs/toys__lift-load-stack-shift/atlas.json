@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lift-load-stack-shift-dl-atlas.json",
-   "commit": null,
-   "sha256": "42fd39e676e5d350d1c14d163ea4eb4bacfd489c1576ee7af9db75cc92380a13"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lift-load-stack-shift-art.png",
-   "commit": null,
-   "sha256": "841d7557f6272b9c28d8dccc88ec4011caa9047d98e60c85da5529cf8d20d055"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.svg",
+   "sha256": "8d16d4f62b5a8649a8a9e99da65e6adc0cb0c2f8bd792c13a7e1d20d42f0a52a",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/face.png",
+   "sha256": "f432856d0f47ee0ad27e0457819f433cfc7d1a7d9e00a5a13649131f542365a7",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "2c9fc7f6ba3f784c0c7d87a0ee33b85db0b5631e3b52164ec7e6fa69cbab963a",
+  "sha256": "ff45df52380fea1cf2ae6f906ba3aa1e941befc9114ff3add3e4aadd26be9c0b",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0847,
@@ -77,7 +89,7 @@
     0.996094
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lift-load-stack-shift-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__lift-load-stack-shift-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:58Z"
+  "made": "2026-12-17T20:38:39Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift/flat.json",
- "art_flat": "rendered from flat.svg art layer at 1.55 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lift-load-stack-shift --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

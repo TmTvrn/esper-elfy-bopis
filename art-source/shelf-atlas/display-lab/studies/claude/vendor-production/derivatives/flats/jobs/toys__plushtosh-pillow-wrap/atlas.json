@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/dieline.json",
-   "commit": null,
-   "sha256": "6d25921ed8d71f03cccb61423c6a1a2fa77fbb1b91664773c011610f07294cf4"
+   "sha256": "6d25921ed8d71f03cccb61423c6a1a2fa77fbb1b91664773c011610f07294cf4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__plushtosh-pillow-wrap-flat-hi.png",
-   "commit": null,
-   "sha256": "ab6e9bfc5d61207ecb7552daafe29a44498d9d3132284a01fa6111b819579718"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/flat.svg",
+   "sha256": "3b492b05c4eb03699ceffa5c0612aa0d062e35942d78bc94ca12a73682d5bea1",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face-2.png",
+   "sha256": "60ed4fb5d39e01b0af3176e4298c01513fd7f1b9b63b128a9d47d2ebb228d85f",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__plushtosh-pillow-wrap/face.png",
+   "sha256": "991d477541177c0414893f3b341b4db46827984f8db09ec5498b4f8acc0a6345",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "606d018db3c5096ac2258c46a164ba6190c14e512b855e6da99dc4cb9fa89c36",
+  "sha256": "fa735ef02291b04df76cf2ae29836031b458171d44ff210755e5d479b74c9652",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.9837,
@@ -120,14 +138,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__plushtosh-pillow-wrap-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:28Z"
- }
+  "made": "2026-12-17T20:39:39Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__plushtosh-pillow-wrap --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

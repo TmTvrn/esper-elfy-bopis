@@ -264,9 +264,9 @@
    "--depth",
    "30",
    "--title",
-   "toys/wingman-pilot-duo \u00b7 Wingman pilots",
+   "toys/wingman-pilot-duo · Wingman pilots",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__wingman-pilot-duo/flat-dieline.svg"
   ]
  }
 }

@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
-   "commit": null,
-   "sha256": "21b209428593726ded5edb46f5e775d5909c85285b9e478ddd212552dae68a6b"
+   "sha256": "21b209428593726ded5edb46f5e775d5909c85285b9e478ddd212552dae68a6b",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__mudberry-garden-club-clay-letters/art.png",
-   "commit": null,
-   "sha256": "9836284e101d1ecbaceab3953cdbaa2f3bc45964c64bf388a5cc7611541196d0"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/flat.svg",
+   "sha256": "30e6a06c05b10437256bb4bc2ae66ce9e53de68a707eb3ab404519541aeef77e",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__mudberry-garden-club-clay-letters/face.png",
+   "sha256": "2aa90edb6e211c99b54222070b31d2d5cbd4d487b6559ffe8b8fc9dd6d29a28c",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "73541c546730f154cb5cd90a8ade4625941e455eb73e03d21ec9f30b5cb8fef1",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "506475581d8199476153e671e60e590078bbd5fc5b3bbf407929f6181d7862be",
+  "sha256": "1bfef47ff745ac3715822e08e565920e9fda2a648c9d9eaad2ab2180db827c3f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.8014,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__mudberry-garden-club-clay-letters/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:08Z"
- }
+  "made": "2026-12-17T20:35:15Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__mudberry-garden-club-clay-letters --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

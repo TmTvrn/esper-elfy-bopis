@@ -55,7 +55,7 @@
  "flags": [
   "front-is-face-2"
  ],
- "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
  "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
  "atlas": "atlas.png",
  "atlas_size": [
@@ -63,5 +63,48 @@
   2048
  ],
  "atlas_px_per_mm": 7.7577,
- "front_note": "face.png is the blister-card comparison; the plan format is a pouch, so FRONT carries face-2.png (the foil pouch) and the blister card goes on BACK."
+ "front_note": "face.png is the blister-card comparison; the plan format is a pouch, so FRONT carries face-2.png (the foil pouch) and the blister card goes on BACK.",
+ "copy": {
+  "blurb": "Who is coming to the Parasite Picnic? Open the pack and find out.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 130×181×25 game mm",
+  "report": {
+   "job_id": "toys/parasite-picnic-pack-comparison",
+   "template": "pouch",
+   "removed": 3,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "blurb"
+     ],
+     "avoided": [
+      "image",
+      "seam/glue"
+     ],
+     "column_mm": 111.0
+    },
+    "bottom": {
+     "role": "gusset",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 82.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

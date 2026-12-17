@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/dieline.json",
-   "commit": null,
-   "sha256": "faf03095d06a9dfe5fcd78ffeb9552e10f025b4a3b00fee81cffbae87f2ce609"
+   "sha256": "faf03095d06a9dfe5fcd78ffeb9552e10f025b4a3b00fee81cffbae87f2ce609",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__hanson-field-cart/art.png",
-   "commit": null,
-   "sha256": "6caac2a01cd694a7b3d6a76704b4dc0569f34dbaa9ea8519f8eece8e3754bc77"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/flat.svg",
+   "sha256": "e184785b3295cd12c708031e159fd998fb9ec0be9c662ab34aec3d08fc4af8eb",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__hanson-field-cart/face.png",
+   "sha256": "03b09090850c941a7fd13595c55975edc41f1c357684fbad822007f65d201ab9",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "3350d3d8b3f7f6f40e112f507605ebceeeae77e156255982a82d800e36365b97",
+  "sha256": "3604038c28942738e805f45a3e594fe9e3aaec56acc099257e7afd9d18f3f792",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.354,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__hanson-field-cart/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:06Z"
- }
+  "made": "2026-12-17T20:35:09Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__hanson-field-cart --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/dieline.json",
-   "commit": null,
-   "sha256": "5ef9d122d5b85ba6c2e91aa03840403c8c5df9e4f4be910789d3759513786535"
+   "sha256": "5ef9d122d5b85ba6c2e91aa03840403c8c5df9e4f4be910789d3759513786535",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__velvet-chainsaw-scent-trio/art.png",
-   "commit": null,
-   "sha256": "5ee168c8b09031140e62c3ae97e87b574e5122673013f13db9bdc313213d927d"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/flat.svg",
+   "sha256": "b2f60800bf68203c744b4ae2e475aeba04e55e20fc2ad89c157413650591cd49",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face-2.png",
+   "sha256": "0c589d7936318d8cb8b98fb1acc59ac0a32eb0ccdec2a838cced9f53f54e1451",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-chainsaw-scent-trio/face.png",
+   "sha256": "4ec4edab8cede2ee1bf15ef592efcfbd6490ad1aa2b2016bc5cce64adc3d8e8f",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a33c26539ecaf716ee7ac6ab9c262c72f927848e0762abaa24c9f72e8ffdfb78",
+  "sha256": "649638f5cb76346597b97c9547833b20b15ad0b979ad8f1ec3070f31294cf076",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.2021,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__velvet-chainsaw-scent-trio/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:41Z"
- }
+  "made": "2026-12-17T20:37:03Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__velvet-chainsaw-scent-trio --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/dieline.json",
-   "commit": null,
-   "sha256": "d636c8a635f24aac141cfc1bf0f4fd02b7982b10dfdd15cda7e1f39ebd782b55"
+   "sha256": "d636c8a635f24aac141cfc1bf0f4fd02b7982b10dfdd15cda7e1f39ebd782b55",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__yard-solutions-turning-tree/art.png",
-   "commit": null,
-   "sha256": "d35a66872bdb4a98e0d540824bf420aa63c8601a9c66c59c8180f4335fdbd5f4"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/flat.svg",
+   "sha256": "1aa2f8a56101d2a8ff4ffa845d962687727e3017eb3d4ddf01a5d58d36b95f1c",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__yard-solutions-turning-tree/face.png",
+   "sha256": "1b15d0e1040b9bb98a2f56751cd88b05d4180cbdd11aa538a5a413791fbbb006",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a326989f6fa0ffecff196e2e5b3b9d03a456689302f6c0c4b8370e06d6988b62",
+  "sha256": "a02bde567b718a5e9e457fe53c40ac5cead3286777128cd73eed72bc995fabf9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.8187,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__yard-solutions-turning-tree/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:37Z"
- }
+  "made": "2026-12-17T20:35:48Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__yard-solutions-turning-tree --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }
