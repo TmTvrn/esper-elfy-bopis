@@ -74,3 +74,40 @@ Placement: L1, x -16.8, z 29.35, ry 0 (`jawbox-site.js:6-10`). The solid is x -1
   - (a) Hide or retexture `Stock_SplitGrins_Boxes`. Cartons for Arcwick, Lachrymose or Gristlegun add no repeat.
   - (b) Move the stage 0.6 m toward Pocket Pixels (z 28.75). That leaves 2.24 m behind and widens the front strip to 4.69 m for both audiences, then the jawbox-site circuit has to be rerun. I tested z 28.75 only at x -15.9..-12.1, which passed 293/294.
   - (c) Or keep z and move the Jawbox stop to about 2.6 m from the lip, so it falls outside the Consoles zone.
+
+## Tested move (dd5a7ae, scratch worktree `scratchpad/jawwt`)
+Pick: **A**, move the stage 0.6 m south. The diff is `coordination/claude/round-3/jawbox.patch` and is not applied to any branch.
+
+| | Live dd5a7ae (z 29.35) | **A: stage z 28.75** | B: stop 2.6 m from the lip |
+|---|---|---|---|
+| Corner gap to Consoles / tightest gap | 2.23 m | 2.54 m. The tightest gap is now behind the stage: 2.24 m to Pocket Pixels | 2.23 m |
+| Front strip (lip to Collectors) | 4.09 m | **4.69 m** | 4.09 m |
+| Head-on distance at the stop | 3.67 m | 3.67 m (the stop moves with the stage) | 2.60 m |
+| `node --test tools/*.test.mjs` | — | **362/363** | 361/363. `jawbox-site` "full marquee and base" fails: "clipped at eye 0.95" |
+| recheck route,timed,family vs baseline-d9d0ba8 | — | no regressions | no regressions |
+| shopperFlow | — | 22 services, lanes 10/12 | same |
+
+Notes on the table **[V]**:
+- The one suite failure in A, and the second failure in B, is the `023.jpg` failure that was already there.
+- recheck shows "no regressions" with 0 changed rows that actually ran; every printed row is a group outside `--only`. Values: plannerPath 223.156 m, race 44 s, threeStop 18.483 s, every family row passes, shopperFlow services180 = 22 (lanes 10/12). `route.B1r.cart` −0.059 against the column fails in the baseline too.
+- The shopperFlow circuits are on L0, so the L1 stage cannot reach them.
+
+**Stopped family with cart.** I used footprints from `walk-cart-test.md`: four 0.50 m visitors in a row at the stop, plus the family cart (1.531 × 0.809 m, 2.03 m long with the pusher) and a 0.40 × 0.55 m case. A store cart passes if it has a lane of at least 0.80 m (0.60 m wide plus 0.10 m each side) **[V]** (`jaw/famfit.mjs`).
+- **A**:
+  - Cart parked in front of the family: the family fits, a cart passes on the stage side in a 2.61 m lane, and the far-side lane is 0.77 m (no).
+  - Cart parked behind: it overlaps the Collectors corner.
+- **B**: both arrangements fit.
+  - Cart in front: lanes of 1.54 m on the stage side and 1.24 m on the far side, so a cart passes on either side.
+  - Cart behind: 2.35 m on the stage side and 0.43 m on the far side.
+  - But the stop is too close to frame the 4.543 m stage at cart eye. That breaks the framing test, and its passing lane runs through the audience's sightline.
+- **Both**: the stop stays inside the 09 Consoles and 20 Collectors department zones, because `x = jawbox.x` holds it 0.2 m inside x ≤ −16.60. Fixing that needs an x offset as well **[V/P]**.
+
+**Why A.** It is the only variant that passes the whole suite. It gives 0.6 m more to the strip shared with the Court of Fools audience and leaves the corner at 2.54 m. A cart still passes a stopped family on the stage side.
+
+**What the patch changes** (beyond `jawbox-site.js` z 28.75):
+- It derives the `thirdVoice` view in `play.js` from `jawbox`; the old view hard-coded z 31.5 / 29.92.
+- It makes the circuit in `jawbox-site.test` relative to `jawbox.z`. The legs are unchanged: z − 1 and z + 2.53.
+
+**Renders at cart eye** from (−12.6, 34.4): before, port 5211, `r3/jawbox-move-before.png`; after, port 5212, `r3/jawbox-move-after.png`. The jawwt server is stopped.
+
+**Cartons to retexture (not done).** GLB node `Stock_SplitGrins_Boxes`: 4 cartons in bay index 2, both tiers, using UV tile `carton_grins` (0.506–0.994 × 0.006–0.430) of `M_Jawbox_TheaterAndStock_base` (Neon `build_jawbox_theater_r2.py:116-124, 1113-1118`). `Stock_Cabinet13_Boxes` can stay.
