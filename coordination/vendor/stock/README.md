@@ -2,7 +2,7 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**83 products · 264 units · $2,918 in play money.** The guide covers 18 stops and 35 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**87 products · 274 units · $3,134 in play money.** The guide covers 19 stops and 40 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
@@ -33,11 +33,12 @@ Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a pr
 | [Cabinet 13 • The curio counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) | 5 | 19 | $314 | 3 | [curio-feature.js](../../../art-source/shelf-atlas/display-lab/floor/curio-feature.js) · [curio-live.js](../../../art-source/shelf-atlas/display-lab/floor/curio-live.js) |
 | [Pocket Arcade • Heart lock & Night Sweep](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketduo) | 2 | 7 | $166 | 3 | [pocket-feature.js](../../../art-source/shelf-atlas/display-lab/floor/pocket-feature.js) · [pocket-live.js](../../../art-source/shelf-atlas/display-lab/floor/pocket-live.js) |
 
-## The Attic · 3 products · 6 units
+## The Attic · 7 products · 16 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) | 3 | 6 | $164 | 4 | [lockworks-feature.js](../../../art-source/shelf-atlas/display-lab/floor/lockworks-feature.js) · [lockworks-live.js](../../../art-source/shelf-atlas/display-lab/floor/lockworks-live.js) |
+| [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) | 4 | 10 | $216 | 5 | [updraft-feature.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-feature.js) · [updraft-live.js](../../../art-source/shelf-atlas/display-lab/floor/updraft-live.js) |
 
 ## Shared stock
 
@@ -63,6 +64,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 - [Deep Glow • Crack the geode](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=deepglow) · Crack the geode
 - [Cabinet 13 • The curio counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=curiopacks) · Slide drop 1 of 3 / Twist to uncoil Hazard Pulse / Slide the card into Rotten Glitch
 - [Puzzle Palace • Three little locks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=lockworks) · Slide open the workshop / 01  ·  Turn left dial to 1 / 01  ·  Turn right dial to 3 / Turn to the ribbon arch
+- [Moon Buddies • Flight toys](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft) · Turn wheel  ·  red seed selected / Lift red seed  ·  1 of 3 / Roll the rock into Cloud Stack / Toss a hoop onto the star / Loop the Wingman pilots
 - [Gloop Lab • Sludge Wink](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=goowells) · Pop the wet ooze / Pour the dry beads
 - [Goo Crew • Gunkworks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=gunkworks) · Pump the goo / Stir the goo
 - [Gloop Lab • Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker) · Snap on a crest / Press a spiral / Catch a dew drop
@@ -72,7 +74,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 
 [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) has 2 lanes (01 EXPRESS, 02 FAMILY). You can also pay for the whole basket at [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox). The [registers](../../../art-source/shelf-atlas/display-lab/floor/checkout.js) and free samples add no stock.
 
-In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 40 products link to 28 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
+In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 44 products link to 32 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
 
 ## Refresh
 

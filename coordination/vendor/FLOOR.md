@@ -31,7 +31,7 @@ Each drink costs $2. Try taking both bottles from one lane, putting one back and
 
 [Face the sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats). The gold tickets operate the samples. **Roll** drops a sour ribbon from the Zoomchews pupil, **Open** lifts the truffle lid and **Spin** lines up the flame. Try **Twist** to see a lid seal break along its printed spiral. **Pour** drizzles the little carton.
 
-Dark tickets mark eight take-home snacks. Chimepuff biscuits ride the train next to Zoomchews and Sunbraid. Star Popcorn shares the lowest tray with a row of Sunspill and a pair of Curlcrop jars. Four Sweet Mycelia cartons and two Sparktwist jars ride above. All 31 units together cost $77 in play money.
+Dark tickets mark eight take-home snacks. Chimepuff biscuits ride the train next to Zoomchews and Sunbraid. Star Popcorn shares the lowest tray with a row of Sunspill and a pair of Curlcrop jars. Four Sweet Mycelia cartons and two Sparktwist jars ride above. All 31 units together cost $77 in play money. [See a four-product receipt](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/treats-paid.webp).
 
 ![Five working samples among boxed chocolates, pastries and candy](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/treats.webp)
 
@@ -62,6 +62,12 @@ At [Little Inventors](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/f
 ![The working models and the twenty-one matching kits](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gearbench.webp)
 
 [The same shelf seen from the cart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/gearbench-low.webp)
+
+## Send a seed into orbit
+
+At [Moon Buddies](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=updraft), **Turn** selects the seed and **Lift** launches it. **Roll** sends a meteor down a chute. Try **Toss** on the bellows and **Loop** to bring two pilots past each other. A pair of the blister cards costs $18. The cards move together at checkout.
+
+![Four flight toys mounted over the take-home stock](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/updraft.webp)
 
 ## Try five samples in two aisles
 

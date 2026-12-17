@@ -49,6 +49,7 @@ const rooms = [
   ['curiopacks','Cabinet 13','Spring a claw, complete a pixel heart and compare a mystery pouch with the same toy in a clear blister.'],
   ['lockworks','Three little locks','Open the shutter, dial 13 on the striped wheels, then turn a stone arch into a forest.'],
   ['gearbench','Little Inventors','Try the tipper, grab a ball, lift the beam and unfold a mechanic’s van at the pegboard.'],
+  ['updraft','Moon Buddies','Choose a seed, lift it up the spiral and send both pilots around the loop.'],
   ['tasting','The tasting counter','Look for the nectar collector with three wings. Its clear reservoir inspired the little amber jars below.'],
   ['listening','The listening table','The violet tip writes a note. The pearl tip lifts it away. Listen for the tone as the satellite reaches each lit petal.'],
   ['solweft','The reading nook','Find the sunrise across the cushion seam. Step sideways until the three rings of the Glowcurl puzzle line up.'],
