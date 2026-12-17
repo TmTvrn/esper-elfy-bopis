@@ -233,6 +233,15 @@ function versus({box,figure,disk}){
     box(u,y,z-.024,.186,.095,.045,ink)
     for(let i=0;i<3;i++)box(u,y+.026*i-.026,z,.049+.058*i,.027,.022,i===2?gold:cherry)
   }
+  // The same stepped insert slips out of the pack and into the stand.
+  // Pale mint separates the navy gloves from the purple gamepad.
+  function insert(x,y,z){
+    for(const [v,w,h] of [[.084,.34,.168],[.201,.558,.066],[.35,.748,.232],[.491,.626,.05]]){
+      box(x,y+v,z,w,h,.027,'#a1f6e9')
+    }
+    for(const s of [-1,1])for(let i=0;i<3;i++)
+      box(x+s*(.151+.075*i),y+.114+.061*i,z+.016,.038,.036,.014,mint)
+  }
   // The fighters step out of the two screens onto their score bars.
   // Keep the controller's silhouette clear behind the little consoles.
   for(const side of [-1,1]){
@@ -244,6 +253,8 @@ function versus({box,figure,disk}){
     // Match Vertex Bruiser's triangular chest to its collector carton.
     if(side<0)figure('cram_yearn',x,1.812,.814,.537,.336)
     else {
+      box(x,1.866,.582,.169,.11,.032,jade)
+      insert(x,1.921,.582)
       for(const [h,d,t] of [[1.828,.514,plum],[1.851,.46,mint]])
         disk(x,h,.799,d,.032,.41,t)
       figure('vertex_bruiser',x,1.867,.821,.552,-.343)
@@ -262,6 +273,7 @@ function versus({box,figure,disk}){
     box(x,y,.93,.898,.084,.683,ink)
     for(let i=-2;i<=2;i++)box(x+i*.149,y,1.279,.119,.036,.021,i%2?pink:sky)
   }
+  insert(x,h+.084,.667)
   figure('vertex_bruiser',x,h+.084,.97,.619,-.185)
   badge(x,h+.044,1.308)
   disk(x,h+.891,.938,.592,.049,.592,plum)
