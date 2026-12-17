@@ -17,6 +17,19 @@ const rainfilm=lab+'prints/motion/sipzip.webm'
 vendorFiles.add(rainfilm)
 vendorFiles.add(vendorPrint('goowells-kit'))
 vendorFiles.add(vendorPrint('gunkworks-kit'))
+vendorFiles.add(vendorPrint('monster-maker'))
+const toyFace=(toy,plate='face')=>vendorFiles.add(lab+
+  'studies/claude/vendor-production/derivatives/game/faces/toys__'+toy+'/'+plate+'-512.webp')
+for(const toy of ['crush-protocol-heart-lock','ghoul-patrol-searchlight']){
+  toyFace(toy)
+  toyFace(toy,'mark')
+}
+for(const toy of ['parasite-picnic-pack-comparison','rotten-cherry-arcade-mystery-pack']){
+  toyFace(toy)
+  toyFace(toy,'face-2')
+}
+toyFace('cryptid-department-evidence')
+toyFace('hazard-berry-charm-set')
 vendorFiles.add(vendorPrint('tide-stock'))
 vendorFiles.add(lab+'studies/claude/vendor-production/derivatives/game/faces/retail__plume-shard-makers/face-512.webp')
 vendorFiles.add(study('vendor-art/structural/crystal-cradle/crystal-cradle-front.webp'))

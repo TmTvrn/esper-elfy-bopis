@@ -1,6 +1,7 @@
 // Scene 020. The tipped flask feeds the mixing bench. The results range
 // from the little clip-on specimens to a monster outgrowing its bell jar.
 import {gooSteps} from './goowells-feature.js'
+import {makerShelf} from './monster-feature.js'
 
 const {PI:pi,sin,cos}=Math, half=pi/2
 const black='#180f32', plum='#361954', grape='#59269a', violet='#9264e8'
@@ -52,7 +53,8 @@ function gloopLab({put,box,ball,label,art,logo}) {
   // A cartoon bell jar. Narrow highlights describe curved glass while the
   // middle stays completely open, including the view of the shelf lip.
   const cx=-4.209
-  stock(cx,.164,1.322,3.765,.579,[4,4,4,4])
+  stock(-5.618,.164,1.322,.943,.579,[4])
+  makerShelf({box,put,label})
   stock(cx,.852,1.29,3.765,.468,[5,5,1,1,1,2,2,3,3,3])
   deck(cx,1.547,1.493,3.829,.197,black)
   sign('MONSTER  MAKER',cx,1.447,1.504,2.685,.175,black,mint)

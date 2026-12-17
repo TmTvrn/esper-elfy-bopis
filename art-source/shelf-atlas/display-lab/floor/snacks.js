@@ -1,3 +1,4 @@
+import { coldShelves,fridge } from './cooler-feature.js'
 import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
 
@@ -47,55 +48,8 @@ export function snacks({box,ball,put,label,solid,prop}) {
     block(0,y,.557,4.118,h,.855,c)
   }
 
-  // Open-front milk-glass cooler, with a second row of stock on the lower shelves.
-  const cold=-1.492
+  coldShelves({block,sign,part},fridge-center)
   const flavors=[teal,berry,grape,honey]
-  // The front row repeats the diamond on the chocolate cuffs. Keep
-  // the existing SimReady back stock where the cooler has a second row.
-  function coolerPack(id,x,y,w,h,c){
-    const z=.744
-    if(id==='drink'){
-      block(x,y+h*.425,z,w,h*.85,w,c)
-      for(const k of [-1,1])block(x,y+h*.91,z+k*w*.242,w,h*.241,w*.074,c,k*1.06)
-      block(x,y+h,z,w,.014,.014,cream)
-    }else{
-      const bottle=id==='bottle'
-      const rim=(v,width,t,color)=>part('rod',x,y+v*h,z,w*width,t*h,w*width,color)
-      rim(bottle?.349:.5,1,bottle?.698:.98,c)
-      rim(.04,1.017,.045,mint)
-      if(bottle){
-        part('bead',x,y+h*.693,z,w,h*.278,w,c)
-        rim(.852,.446,.204,c)
-        rim(.962,.581,.076,cream)
-      }else rim(.957,1.03,.086,cream)
-    }
-    const v=y+h*(id==='bottle'?.358:.446)
-    block(x,v,z+w*.48,w*.715,.073,.019,ink)
-    part('gem',x,v,z+w*.56,.059,.094,.022,id==='drink'?gold:cream)
-  }
-  block(cold,1.247,.319,.915,1.539,.077,blue)
-  for(const k of [-1,1]) {
-    const x=cold+k*.419
-    block(x,1.227,.599,.077,1.492,.612,teal)
-    block(x,1.207,.909,.046,1.413,.03,frost)
-  }
-  for(const [i,[id,count,w,h,y]] of [
-    ['bottle',4,.133,.307,.481],['drink',4,.135,.258,.861],
-    ['can',5,.113,.208,1.206],['bottle',4,.133,.301,1.508]
-  ].entries()) {
-    if(i) {
-      block(cold,y-.025,.579,.773,.05,.572,mint)
-      block(cold,y-.027,.866,.773,.028,.016,frost)
-    }
-    const step=.745/count
-    for(let j=0;j<count;j++){
-      const x=cold+(j-(count-1)/2)*step
-      if(i!==3)stock(id,x,y,.553,w,h,w,(j%3-1)*.057)
-      coolerPack(id,x,y,w,h,flavors[(i+j)%flavors.length])
-    }
-  }
-  block(cold,1.9,.594,.912,.165,.655,teal)
-  sign('DRINKS  $2',cold,1.902,.928,.902,.152,ink,frost)
 
   // A tray of popcorn, a train of Chimepuff biscuits and cuffed bars.
   const rack=-.183
