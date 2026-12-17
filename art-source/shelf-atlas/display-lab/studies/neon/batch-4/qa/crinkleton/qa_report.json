@@ -1,0 +1,496 @@
+{
+  "asset": "crinkleton_b4",
+  "model": "crinkleton",
+  "gallery_id": 107,
+  "zone": "Catch Me",
+  "glb_path": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/crinkleton_b4.glb",
+  "glb_size_bytes": 4236920,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-4/crinkleton/crinkleton_b4.glb",
+      "  3116 triangles, 4174 positions, 4174 normals, 4174 UV0",
+      "  Mesh-local XYZ [-0.418892, 0, -0.188598] to [0.418892, 1, 0.188598], size [0.837784, 1, 0.377196]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "gltf_binary_parse": {
+    "scene_count": 1,
+    "node_count": 1,
+    "mesh_count": 1,
+    "camera_count": 0,
+    "extensions_used": [],
+    "root_node_name": "crinkleton",
+    "root_node_extras": {
+      "model": "crinkleton",
+      "study": "neon-batch-4"
+    },
+    "root_node_identity_transform": true,
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "materials": [
+      {
+        "name": "M_Crinkleton_B4",
+        "alphaMode_explicit": null,
+        "alphaMode_effective": "OPAQUE",
+        "doubleSided": true,
+        "has_baseColorTexture": true,
+        "has_metallicRoughnessTexture": true,
+        "has_normalTexture": true,
+        "has_occlusionTexture": true,
+        "has_emissiveTexture": true,
+        "emissiveFactor": [
+          0.3400000035762787,
+          0.3400000035762787,
+          0.3400000035762787
+        ]
+      }
+    ],
+    "alpha_modes_effective": [
+      "OPAQUE"
+    ],
+    "embedded_images": [
+      {
+        "index": 0,
+        "name": "crinkleton_b4_emissive",
+        "mimeType": "image/png",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1024,
+        "height": 1024,
+        "compressed_bytes": 198088,
+        "vram_rgba8_bytes": 4194304,
+        "vram_rgba8_mb": 4.0,
+        "vram_rgba8_mipmapped_mb": 5.3333
+      },
+      {
+        "index": 1,
+        "name": "crinkleton_b4_normal",
+        "mimeType": "image/png",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1024,
+        "height": 1024,
+        "compressed_bytes": 982127,
+        "vram_rgba8_bytes": 4194304,
+        "vram_rgba8_mb": 4.0,
+        "vram_rgba8_mipmapped_mb": 5.3333
+      },
+      {
+        "index": 2,
+        "name": "crinkleton_b4_orm",
+        "mimeType": "image/png",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1024,
+        "height": 1024,
+        "compressed_bytes": 1428941,
+        "vram_rgba8_bytes": 4194304,
+        "vram_rgba8_mb": 4.0,
+        "vram_rgba8_mipmapped_mb": 5.3333
+      },
+      {
+        "index": 3,
+        "name": "crinkleton_b4_albedo",
+        "mimeType": "image/png",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1024,
+        "height": 1024,
+        "compressed_bytes": 1473437,
+        "vram_rgba8_bytes": 4194304,
+        "vram_rgba8_mb": 4.0,
+        "vram_rgba8_mipmapped_mb": 5.3333
+      }
+    ],
+    "total_embedded_png_kb": 3986.91,
+    "total_uncompressed_vram_rgba8_mb": 16.0,
+    "total_mipmapped_vram_rgba8_mb": 21.3332
+  },
+  "b4_geometry_topology_uv_audit": {
+    "triangles": 3116,
+    "raw_vertices": 4174,
+    "raw_connected_shells": 739,
+    "raw_connected_shells_vertex": 576,
+    "welded_1e5_vertices": 1598,
+    "welded_1e5_triangles": 3116,
+    "welded_1e5_connected_shells": 20,
+    "welded_1e5_connected_shells_vertex": 20,
+    "welded_non_manifold_edges": 0,
+    "welded_strict_nm_gt2_plus_flip": 0,
+    "welded_nm_count_gt2": 0,
+    "welded_nm_orientation_flip": 0,
+    "welded_boundary_edges": 0,
+    "welded_wire_edges": 0,
+    "welded_degenerate_faces": 0,
+    "welded_loose_verts": 0,
+    "welded_inward_normal_shells": 0,
+    "min_shell_signed_volume": 8.7347e-05,
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0,
+    "same_shell_coplanar": 0,
+    "same_shell_total_strict": 0,
+    "self_x_examples": [],
+    "shell_contact_components": 1,
+    "max_shell_gap_m": 0.0,
+    "bbox_min_blender_xyz": [
+      -0.418892,
+      -0.188598,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.418892,
+      0.188598,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.837784,
+      0.377196,
+      1.0
+    ],
+    "max_extent": 1.0,
+    "normals": {
+      "opposing_mean_vn": 0,
+      "opposing_any_corner": 0,
+      "min_dot_mean_vn_gn": 0.92399,
+      "min_dot_corner_vn_gn": 0.66574,
+      "mean_dot_mean_vn_gn": 0.99138
+    },
+    "uv": {
+      "uv_min": [
+        0.015,
+        0.015
+      ],
+      "uv_max": [
+        0.985,
+        0.985
+      ],
+      "out_of_bounds_uvs": 0,
+      "zero_area_uv_tris": 0,
+      "uv_candidate_pairs_tested": 1361,
+      "exact_uv_intersections_gt_1e10": 0,
+      "max_uv_overlap_area": 0.0
+    }
+  },
+  "facing_albedo_verification": {
+    "green_eye_tri_count": 81,
+    "red_tip_tri_count": 177,
+    "green_eyes_mean_xyz_blender": [
+      -0.0129,
+      -0.1518,
+      0.6383
+    ],
+    "green_eyes_mean_normal_y_blender": -0.2734,
+    "facing_minus_y_blender": true,
+    "red_tips_mean_z_blender": 0.9343,
+    "red_tips_max_z_blender": 0.9985
+  },
+  "original_collectibles_glb_audit": {
+    "triangles": 3560,
+    "raw_vertices": 5264,
+    "raw_connected_shells": 1349,
+    "raw_connected_shells_vertex": 603,
+    "welded_1e5_vertices": 1934,
+    "welded_1e5_triangles": 3560,
+    "welded_1e5_connected_shells": 54,
+    "welded_1e5_connected_shells_vertex": 23,
+    "welded_non_manifold_edges": 278,
+    "welded_strict_nm_gt2_plus_flip": 477,
+    "welded_nm_count_gt2": 0,
+    "welded_nm_orientation_flip": 477,
+    "welded_boundary_edges": 278,
+    "welded_wire_edges": 0,
+    "welded_degenerate_faces": 0,
+    "welded_loose_verts": 0,
+    "welded_inward_normal_shells": 20,
+    "min_shell_signed_volume": -0.002057769,
+    "same_shell_non_adj": 188,
+    "same_shell_shared1v": 71,
+    "same_shell_coplanar": 1,
+    "same_shell_total_strict": 260,
+    "self_x_examples": [
+      [
+        "non_adj",
+        0,
+        194,
+        234,
+        0
+      ],
+      [
+        "shared1v",
+        0,
+        194,
+        236,
+        1
+      ],
+      [
+        "non_adj",
+        0,
+        194,
+        237,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        234,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        236,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        237,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        913,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        914,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        915,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        916,
+        0
+      ]
+    ],
+    "shell_contact_components": 1,
+    "max_shell_gap_m": 0.0,
+    "bbox_min_blender_xyz": [
+      -0.418163,
+      -0.196774,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.418163,
+      0.196774,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.836325,
+      0.393548,
+      1.0
+    ],
+    "max_extent": 1.0,
+    "normals": {},
+    "uv": {},
+    "uv_layers": 0
+  },
+  "original_blend_audit": {
+    "triangles": 3560,
+    "raw_vertices": 5264,
+    "raw_connected_shells": 1349,
+    "raw_connected_shells_vertex": 603,
+    "welded_1e5_vertices": 1934,
+    "welded_1e5_triangles": 3560,
+    "welded_1e5_connected_shells": 54,
+    "welded_1e5_connected_shells_vertex": 23,
+    "welded_non_manifold_edges": 278,
+    "welded_strict_nm_gt2_plus_flip": 477,
+    "welded_nm_count_gt2": 0,
+    "welded_nm_orientation_flip": 477,
+    "welded_boundary_edges": 278,
+    "welded_wire_edges": 0,
+    "welded_degenerate_faces": 0,
+    "welded_loose_verts": 0,
+    "welded_inward_normal_shells": 20,
+    "min_shell_signed_volume": -0.002057769,
+    "same_shell_non_adj": 188,
+    "same_shell_shared1v": 71,
+    "same_shell_coplanar": 1,
+    "same_shell_total_strict": 260,
+    "self_x_examples": [
+      [
+        "non_adj",
+        0,
+        194,
+        234,
+        0
+      ],
+      [
+        "shared1v",
+        0,
+        194,
+        236,
+        1
+      ],
+      [
+        "non_adj",
+        0,
+        194,
+        237,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        234,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        236,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        196,
+        237,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        913,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        914,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        915,
+        0
+      ],
+      [
+        "non_adj",
+        0,
+        202,
+        916,
+        0
+      ]
+    ],
+    "shell_contact_components": 1,
+    "max_shell_gap_m": 0.0,
+    "bbox_min_blender_xyz": [
+      -0.418163,
+      -0.196774,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.418163,
+      0.196774,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.836325,
+      0.393548,
+      1.0
+    ],
+    "max_extent": 1.0,
+    "normals": {},
+    "uv": {},
+    "object_names": [
+      "crinkleton"
+    ],
+    "uv_layers": 0
+  },
+  "scale_comparison_vs_live_pack": {
+    "orig_dims_blender_xyz": [
+      0.836325,
+      0.393548,
+      1.0
+    ],
+    "b4_dims_blender_xyz": [
+      0.837784,
+      0.377196,
+      1.0
+    ],
+    "delta_xyz": [
+      0.001459,
+      -0.016352,
+      0.0
+    ],
+    "orig_z_min": 0.0,
+    "b4_z_min": 0.0,
+    "orig_max_extent": 1.0,
+    "b4_max_extent": 1.0
+  },
+  "worker_metrics_reconciliation": {
+    "discrepancy_count": 0,
+    "discrepancies": [],
+    "original_comparison_notes": [
+      {
+        "field": "comparison_vs_original.original_strict_self_crossings",
+        "worker": 258,
+        "independent_qa_edge_shells_exact": 260,
+        "independent_qa_breakdown": {
+          "non_adj": 188,
+          "shared1v": 71,
+          "coplanar": 1
+        },
+        "note": "Both confirm severe original self-intersection (258 worker vs 260 exact incl. 1 coplanar & eps=1e-9 boundary touch) reduced to 0 in B4."
+      }
+    ]
+  },
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "root_node_name_exact_crinkleton": true,
+    "extras_model_exact_crinkleton": true,
+    "alpha_mode_opaque": true,
+    "raw_normals_opposing_mean_zero": true,
+    "raw_normals_opposing_corner_zero": true,
+    "welded_NM_zero": true,
+    "welded_B_zero": true,
+    "welded_W_zero": true,
+    "welded_degenerate_zero": true,
+    "welded_loose_verts_zero": true,
+    "welded_inverted_shells_zero": true,
+    "shell_contact_components_eq_1": true,
+    "max_shell_gap_eq_0": true,
+    "same_shell_non_adj_zero": true,
+    "same_shell_shared1v_zero": true,
+    "same_shell_coplanar_zero": true,
+    "exact_uv_overlap_zero": true,
+    "oob_uvs_zero": true,
+    "zero_area_uv_tris_zero": true,
+    "origin_zero": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "facing_minus_y_blender": true,
+    "no_extra_environment_props": true,
+    "worker_metrics_reconciled_zero_discrepancies": true
+  },
+  "all_numeric_gates_passed": true
+}
