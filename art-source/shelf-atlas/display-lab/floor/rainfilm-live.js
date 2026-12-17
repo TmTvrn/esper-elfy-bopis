@@ -91,8 +91,8 @@ export function cinema(material){
 // One silent decoder feeds both faces. Avoid loading any frames when the
 // player cannot see the sign or has requested still art. A blocked codec
 // or missing optional media leaves the original printed poster in place.
-export function filmPlayer({clip,still,material,texture,regatta=false}){
-  const first=new URL('../prints/motion/sipzip.webm',import.meta.url).href
+export function filmPlayer({clip,still,material,texture,regatta=false,
+  first=new URL('../prints/motion/sipzip.webm',import.meta.url).href}){
   const second=new URL('../prints/motion/blueberry.webm',import.meta.url).href
   clip.loop=!regatta
   let attempted=false,live=false,failed=false,sequence=0
@@ -153,25 +153,25 @@ export function filmPlayer({clip,still,material,texture,regatta=false}){
   }
 }
 
-export default function rainfilm({scene,track,cameras,reduced,controls}){
-  const still=new TextureLoader().load(new URL('../prints/vendors/rain-sign.webp',import.meta.url).href)
+// Each screen belongs to a single floor. Distant screens use their print
+// until the visitor reaches that level and can see the frame.
+export function projector({scene,track,cameras,reduced,controls},
+  {paint,frame,installed,inView,first,regatta=false}){
+  const still=new TextureLoader().load(paint)
   still.colorSpace=SRGBColorSpace
   const material=new MeshBasicMaterial({map:still,toneMapped:false})
-  const sign=cinema(material)
+  const sign=frame(material)
   scene.add(sign)
   track(sign,28,.02)
-  // The first culling pass decides whether the screen is actually on camera.
   sign.visible=false
-  const installed=document.querySelector('meta[name="lab-rainfilm"]')
-  if(reduced||!installed)return
+  if(reduced||!document.querySelector('meta[name="'+installed+'"]'))return
   const clip=document.createElement('video')
   if(!clip.canPlayType('video/webm; codecs="vp9"'))return
   clip.preload='none'
   clip.muted=clip.defaultMuted=clip.playsInline=true
   const texture=new VideoTexture(clip)
   texture.colorSpace=SRGBColorSpace
-  const regatta=!!document.querySelector('meta[name="lab-sailfilm"]')
-  const tick=filmPlayer({clip,still,material,texture,regatta})
+  const tick=filmPlayer({clip,still,material,texture,regatta,first})
   const eye=new Vector3()
   const pause=()=>tick(false)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
@@ -179,6 +179,15 @@ export default function rainfilm({scene,track,cameras,reduced,controls}){
   return ()=>{
     if(document.hidden||!sign.visible||(!cameras.fixed&&!controls.active)||cameras.active===cameras.overview)return pause()
     cameras.active.getWorldPosition(eye)
-    tick(eye.y<5&&Math.abs(eye.z-z)>.38&&eye.distanceToSquared(sign.position)<17**2)
+    tick(inView(eye)&&eye.distanceToSquared(sign.position)<17**2)
   }
+}
+
+export default function rainfilm(ctx){
+  return projector(ctx,{
+    paint:new URL('../prints/vendors/rain-sign.webp',import.meta.url).href,
+    installed:'lab-rainfilm',frame:cinema,
+    regatta:!ctx.reduced&&!!document.querySelector('meta[name="lab-sailfilm"]'),
+    inView:eye=>eye.y<5&&Math.abs(eye.z-z)>.38
+  })
 }

@@ -22,6 +22,7 @@ const rooms = [
   ['milktooth','Cabinet 13','Sidestep to find a third shoe behind Mab in the folded window carton.'],
   ['zipper','Soft Apocalypse','Press E to squeeze the letters. Listen for four different answers.'],
   ['pitlane','Veyr Twin Circuit','Step to either side of the Veyr to boost the racer in that eye.'],
+  ['moonfilm','Moonmilk balcony cinema','Little Dipper pours a night shake on the double-sided screen over the picnic rail.'],
   ['moonmilk','Moonmilk','Pour a night shake and look for a strip of stars unfolding from the sleeve.'],
   ['foodline','Sprout Riot','Stack a plant burger under the clipped menu, twist the Cinderpip tin and shake the Jelly Milk cup.'],
   ['pour','Café in the Loop','Choose a Melt House flavor, pour blue coffee and carry away a hollow-handled cup.'],

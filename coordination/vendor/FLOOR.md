@@ -167,6 +167,12 @@ Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shel
 
 ![Tilt the board, clip the guards around both ends and lift the scooter off the ground.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/glidebay.webp)
 
+## Watch five stars lift from a sleeve
+
+[Visit Moonmilk balcony cinema](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonfilm). Walk along the Loop from either end of the counter. [Five stars rise from the illustrated sleeve](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonfilm-sky.webp) and settle in the night sky. The [sixteen-second film](moonmilk/README.md#a-sky-in-every-sleeve) pauses when you leave the balcony. The print stays in place for visitors who prefer reduced motion.
+
+![Little Dipper pours a night shake on the double-sided screen over the picnic rail.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonfilm.webp)
+
 ## Follow a pocket constellation
 
 [Visit Moonmilk](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonmilk). Press E on Little Dipper to pour. Look for the [star chart](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/moonmilk-chart.webp) on the cup. In the [portable version](moonmilk/README.md), each constellation plays its own tune. The four other samples have their own secrets, including a spoon folded into a flower.

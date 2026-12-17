@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {readFileSync} from 'node:fs'
 import {setImmediate} from 'node:timers/promises'
+import {theatre} from '../floor/moonfilm-feature.js'
 import {marquee} from '../floor/rainfilm-feature.js'
 import {STEP} from '../floor/curve.js'
 
@@ -10,6 +11,7 @@ const url=new URL('../../../../game/node_modules/three/build/three.module.js',im
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
 const {Box3,MeshBasicMaterial,Vector3}=await import('three')
 const {cinema,filmPlayer}=await import('../floor/rainfilm-live.js')
+const {lounge,inView}=await import('../floor/moonfilm-live.js')
 hooks.deregister()
 
 test('the two fronts share one silent reel, face opposite traffic and leave clear headroom',()=>{
@@ -29,14 +31,14 @@ test('the two fronts share one silent reel, face opposite traffic and leave clea
   assert.equal(frame.children.length,3)
 })
 
-function screening(regatta=false){
+function screening(regatta=false,first){
   const play=[],clip=Object.assign(new EventTarget(),{
     pauses:0,pause(){this.pauses++},
     play(){return new Promise((resolve,reject)=>play.push({resolve,reject}))}
   })
   const still={},texture={},material=new MeshBasicMaterial()
   material.map=still
-  const tick=filmPlayer({clip,still,material,texture,regatta})
+  const tick=filmPlayer({clip,still,material,texture,regatta,first})
   return {tick,play,clip,still,texture,material}
 }
 test('load once on first view and use the correct color conversion for each texture',()=>{
@@ -132,4 +134,41 @@ test('a missing second film leaves the original running',async()=>{
   const clipBytes=readFileSync(new URL('../prints/motion/blueberry.webm',import.meta.url))
   assert.equal(clipBytes.readUInt32BE(0),0x1a45dfa3)
   assert(clipBytes.includes('V_VP9'))
+})
+
+test('four moons suspend a silent two-sided film between the picnic table and the night counter',()=>{
+  const sign=lounge(new MeshBasicMaterial())
+  const b=new Box3().setFromObject(sign)
+  assert.ok(b.min.y>STEP+2.62)
+  assert.ok(Math.abs(b.max.y-(2*STEP-.4775))<.001)
+  assert.ok(b.min.z>2.05&&b.max.z<5.93)
+  const a=sign.getObjectByName('Moonmilk • Western screen')
+  const c=sign.getObjectByName('Moonmilk • Eastern screen')
+  assert.equal(a.material,c.material)
+  assert.equal(a.geometry,c.geometry)
+  assert.ok(Math.abs(a.geometry.parameters.width/a.geometry.parameters.height-8/5)<1e-9)
+  assert.ok(a.getWorldDirection(new Vector3()).x<-.9999)
+  assert.ok(c.getWorldDirection(new Vector3()).x>.9999)
+  for(const y of [1.65,2*STEP+1.65,STEP+.97,STEP+1.65]){
+    for(const d of [-1,1])assert.equal(inView({x:theatre.x+d*2,y}),y>STEP&&y<STEP*2)
+    assert.equal(inView({x:theatre.x,y}),false)
+  }
+})
+
+test('the balcony has its own print and a single Moonmilk loop, independent of the water aisle',()=>{
+  const film=new URL('../prints/motion/moonmilk.webm',import.meta.url)
+  assert.ok(readFileSync(film).includes('V_VP9'))
+  const card=readFileSync(new URL('../prints/vendors/moon-sign.webp',import.meta.url))
+  assert.equal(card.toString('ascii',8,12),'WEBP')
+  const {tick,clip,still,material,texture}=screening(false,film.href)
+  tick(false)
+  assert.equal(clip.src,undefined)
+  tick(true)
+  assert.equal(clip.loop,true)
+  assert.equal(clip.src,film.href)
+  clip.dispatchEvent(new Event('playing'))
+  assert.equal(material.map,texture)
+  clip.dispatchEvent(new Event('error'))
+  assert.equal(material.map,still)
+  assert.equal(clip.src,film.href)
 })
