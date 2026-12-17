@@ -2,6 +2,7 @@
 // Dimensions here are millimetres. In the lab a cast spans one unit, stands
 // on y=0 and faces +Z. The original cast stays in scenery/loop.glb.
 import { BufferGeometry, Color, Float32BufferAttribute, ShapeUtils, Vector2, Vector3 } from 'three'
+import { bellCast } from './bell-cast.js'
 
 const {sin,cos,PI}=Math
 const butter=0xffcf87,cream=0xffe8b3,apricot=0xff9a5e,ruby=0xc32635
@@ -205,5 +206,7 @@ export function drippet(){
 // The selector belongs to this study so render and aiming tests use the
 // identical cast while the source loader keeps its full original pack.
 export function castGeometry(toy,original=false){
-  return toy.userData.model==='wax_wailer'&&!original?drippet():toy.geometry
+  if(original)return toy.geometry
+  if(toy.userData.model==='bell_crawler')return bellCast()
+  return toy.userData.model==='wax_wailer'?drippet():toy.geometry
 }

@@ -53,10 +53,10 @@ test('face has a solid surface through the eyes, nose and mouth from three angle
   }
 })
 
-test('original mode returns the imported mesh and the study touches only Drippet',()=>{
+test('original mode returns the imported mesh and Skewshade retains its packed cast',()=>{
   const toy={userData:{model:'wax_wailer'},geometry:{}}
   assert.equal(castGeometry(toy,true),toy.geometry)
   assert.equal(castGeometry(toy).index.count,g.index.count)
-  toy.userData.model='bell_crawler'
+  toy.userData.model='stripe_grinner'
   assert.equal(castGeometry(toy),toy.geometry)
 })

@@ -69,7 +69,7 @@ function show(row,changes){
       '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon'))
     detail.append(compare)
   }
-  if(id==='wax_wailer')detail.append(link('Compare with the original cast','../floor/?visit=witching&toy=wax_wailer&cast=original'))
+  if(id==='wax_wailer'||id==='bell_crawler')detail.append(link('Compare with the original cast','../floor/?visit=witching&toy='+id+'&cast=original'))
 }
 function start({ledger,roster,substitutions,summary}){
   const byId=new Map(ledger.map(r=>[r.id,r]))
