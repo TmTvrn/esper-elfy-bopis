@@ -21,6 +21,26 @@ The Family queue runs beside an old column. We borrowed two shelves on it. Twent
 
 The [shelf geometry](../../art-source/shelf-atlas/display-lab/floor/post-packs.js), [catalog](../../art-source/shelf-atlas/display-lab/floor/post-stock.js) and [print builder](../../art-source/shelf-atlas/display-lab/tools/post-print.mjs) use the same product IDs. The [checkout tests](../../art-source/shelf-atlas/display-lab/tools/post-shop.test.mjs) cover both eye heights, register placement, quantity limits, returns, payment, receipts and exact restoration of the mesh.
 
+## Find a drink on Snack Express
+
+[Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.
+
+Each drink costs $2. Try taking both bottles from one lane, putting one back and switching to cart height. The next bottle comes forward. Five brands and 34 drinks share the space to the left of the popcorn.
+
+![The four shelves on the left of the dining car](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cooler.webp)
+
+## Try five samples in two aisles
+
+At [Pocket Arcade](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pocketduo), repeat the three beats on the pink pads. A missed beat replays the signal. Aim at the green dial next door and press **E** to sweep the room for a wisp. The boxed heart lock is $22 and the boxed light is $26.
+
+![Heart Lock and Night Sweep with their cartons](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pocketduo.webp)
+
+Down at [Monster Maker](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=monstermaker), aim at the **A** to attach a crest, press the spiral to change the dough and catch a droplet on each of four waiting creatures. The label below each sample describes the action. The matching carton, tub and pouches cost $30 together.
+
+![Three experiments and the matching packages in a single bay](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/monstermaker.webp)
+
+[After Hours](showroom/README.md) also brings the SipZip film and a selection of working toys to a standalone file you can take with you.
+
 ## Catch the rain
 
 ![The SipZip character and three bottle colors on the water wall](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sipzip.webp)

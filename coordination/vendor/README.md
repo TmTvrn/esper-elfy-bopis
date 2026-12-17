@@ -10,6 +10,10 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 **[Shared shelves at checkout](../../docs/bopis-floor-plan-revisions.md#shared-shelves-at-checkout)** · Plan one-off products among related brands. A prompt named “kiosk” does not commit the floor team to building one.
 
+## After Hours
+
+[Build the offline collection](showroom/README.md) for a phone or computer. Watch the SipZip film, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and film.
+
 ## Take the Stamp Rally
 
 [Play the picture hunt](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/rally/) or [enter the 3D route](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pitlane&rally=1). Forty-two pictures, fourteen clues, one printable souvenir sheet. Choose Explore store, then G or Shift G to move through the fourteen scenes. The [guide](rally/README.md) covers the offline edition.
