@@ -131,7 +131,24 @@ function tireProfile() {
   for (let i = 1; i < 80; i++) hole.lineTo(3.62 * cos(tau * i / 80), -3.62 * sin(tau * i / 80))
   hole.closePath()
   shape.holes.push(hole)
-  return relief(shape, 0.43, 0.065, 1)
+  return shape
+}
+
+// Trace the die-cut edge itself, including the valleys between the teeth.
+// Use the same curve subdivision as the tire extrusion. The second face
+// comes from the rotor's paired bake rather than another draw call.
+function pinstripe(profile) {
+  const positions = [], indices = []
+  for (const p of profile.getPoints(1)) {
+    const n = positions.length / 3
+    positions.push(p.x, p.y, 0, p.x * .982, p.y * .982, 0)
+    if (n) indices.push(n - 2, n, n - 1, n - 1, n, n + 1)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+  return geometry
 }
 
 function spoke() {
@@ -146,11 +163,14 @@ function spoke() {
 
 function rotor() {
   const g = new Group()
-  part(g, tireProfile(), tire, 0, 0, 0.625)
+  const profile = tireProfile()
+  part(g, relief(profile, 0.43, 0.065, 1), tire, 0, 0, 0.625)
+  part(g, pinstripe(profile), 0xc39cff, 0, 0, 0.915)
   const rib = spoke(), pin = new CylinderGeometry(1, 1, 1, 12).rotateX(half)
   for (let i = 0; i < count; i++) {
     const a = tau * i / count
-    part(g, rib, cherry, 0, 0, 0.59).rotation.z = a
+    part(g, rib, berry, 0, 0, 0.59).rotation.z = a
+    part(g, rib, cherry, 0, 0, 0.627, 1, 0.84, 0.92).rotation.z = a
     const x = cos(a) * track, y = sin(a) * track
     part(g, pin, berry, x, y, 0.85, 0.315, 0.315, 0.25)
     part(g, pin, gold, x, y, 1, 0.22, 0.22, 0.17)
@@ -184,7 +204,7 @@ function medallion() {
   part(g, button, petrol, 0, 0, 1.01, 1.095, 1.095, 0.13)
   for (let i = 0; i < 8; i++) {
     const a = (i + 0.5) * tau / 8
-    part(g, bead, mint, 0.92 * cos(a), 0.92 * sin(a), 1.08, 0.063)
+    part(g, button, gold, 0.92 * cos(a), 0.92 * sin(a), 1.088, 0.113, 0.113, 0.06)
   }
   part(g, relief(jewel(4, 0.32), 0.1, 0.02), mint, 0, 0, 1.1, 0.94).rotation.z = Math.PI / 4
   part(g, relief(jewel(4, 0.38), 0.13, 0.055), gold, 0, 0, 1.24, 0.92)
@@ -241,11 +261,36 @@ function passenger(i) {
   return g
 }
 
-function lights(wheel) {
+const wrap = (x, n) => ((x % n) + n) % n
+function ease(t) {
+  const u = Math.max(0, Math.min(1, t))
+  return u * u * (3 - 2 * u)
+}
+
+// The eight riders bring their colors to the compass. A pair of waves
+// meets above each rider as it reaches noon. One more jewel lights up.
+// Everything follows the axle angle, even on a seek or a dropped frame.
+function lights(wheel, cap) {
   const lamps = new InstancedMesh(bead, new MeshBasicMaterial(), 96)
   const stars = new InstancedMesh(new ShapeGeometry(jewel(4, 0.26)), new MeshBasicMaterial({ color: 0xfff4ab }), 32)
+  const jewels = new InstancedMesh(pip, new MeshBasicMaterial(), count * 2)
+  jewels.name = 'Passenger colors'
+  lamps.name = 'Rim lights'
+  stars.name = 'Tread stars'
   wheel.add(lamps, stars)
+  cap.add(jewels)
   const o = new Object3D(), bright = new Color(0xfffdd5), dim = new Color(0xffac2c), blend = new Color()
+  const aqua = new Color(0x73fff1), unlit = new Color(0x352850)
+  const paint = paints.map(([body]) => new Color(body))
+  for (let i = 0; i < count; i++) {
+    const a = half + (0.5 - i) * tau / count
+    o.scale.set(.089, .089, .056)
+    for (const face of [0, 1]) {
+      o.position.set(.92 * cos(a), .92 * sin(a), face ? -1.12 : 1.12)
+      o.updateMatrix()
+      jewels.setMatrixAt(i + face * count, o.matrix)
+    }
+  }
   for (let i = 0; i < lamps.count; i++) {
     const a = i * tau / 48
     o.position.set(4.193 * cos(a), 4.193 * sin(a), i < 48 ? 0.902 : -0.902)
@@ -253,18 +298,36 @@ function lights(wheel) {
     o.updateMatrix()
     lamps.setMatrixAt(i, o.matrix)
   }
-  return t => {
+  return (t, angle) => {
+    const beat = (angle - half) * count / tau
+    const phase = wrap(beat, count), nearest = Math.round(beat)
+    const rider = wrap(-nearest, count), dt = beat - nearest
+    const fade = 1 - ease((phase - 7.64) / .36)
+    for (let i = 0; i < count; i++) {
+      const age = phase - i
+      const color = paint[wrap(-i, count)]
+      blend.copy(unlit).lerp(color, ease(age / .12) * fade)
+      blend.lerp(bright, .48 * ease(age / .07) * (1 - ease((age - .07) / .17)))
+      jewels.setColorAt(i, blend)
+      jewels.setColorAt(i + count, blend)
+    }
+    jewels.instanceColor.needsUpdate = true
+    const radius = 12 * (1 - ease((dt + .47) / .47))
+    const strength = ease((dt + .5) / .14) * (1 - ease((dt - .035) / .19))
     for (let i = 0; i < 48; i++) {
       const wave = 0.5 + 0.5 * cos(i * tau / 12 - t * 2.7)
-      blend.copy(dim).lerp(bright, wave * wave)
+      const distance = Math.abs(wrap(i - 6 * rider + 24, 48) - 24)
+      const crest = 1 - ease(Math.abs(distance - radius) / 3.5)
+      blend.copy(dim).lerp(bright, .35 * wave * wave).lerp(aqua, strength * crest)
       lamps.setColorAt(i, blend)
       lamps.setColorAt(i + 48, blend)
     }
     lamps.instanceColor.needsUpdate = true
     for (let i = 0; i < stars.count; i++) {
       const a = i * tau / 16
-      const s = 0.17 + 0.066 * sin(5 * a + t * 2.9)
-      o.position.set(4.875 * cos(a), 4.875 * sin(a), i < 16 ? 0.91 : -0.91)
+      const flourish = i % 16 === 2 * rider ? 1 - ease(Math.abs(dt) / .24) : 0
+      const s = .167 + .031 * sin(5 * a + t * 2.9) + .082 * flourish
+      o.position.set(4.875 * cos(a), 4.875 * sin(a), i < 16 ? 0.929 : -0.929)
       o.rotation.set(0, i < 16 ? 0 : Math.PI, 0.12 * sin(3 * a + t * 1.3))
       o.scale.set(s * 0.8, s * 1.28, 1)
       o.updateMatrix()
@@ -291,15 +354,18 @@ export function addWonder(scene, x, z) {
     wheel.add(pod)
     return pod
   })
-  const sparkle = lights(wheel)
-  function update(seconds) {
+  const sparkle = lights(wheel, cap)
+  function update(seconds, reducedMotion = false) {
+    // Hold the finished compass just after the eighth crest.
+    if (reducedMotion) seconds = 6
+
     const angle = seconds * (tau / 54) + 0.185
     wheel.rotation.z = angle
     for (let i = 0; i < count; i++) {
       const sway = sin(1.46 * seconds + 2 * i * tau / count) * 0.042
       pods[i].rotation.z = -angle + sway
     }
-    sparkle(seconds)
+    sparkle(seconds, angle)
   }
   update(0)
   return update

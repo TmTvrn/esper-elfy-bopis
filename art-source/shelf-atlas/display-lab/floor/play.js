@@ -220,7 +220,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       }
     }
     for(const pose of moving)pose(time)
-    wheel(time); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
+    wheel(time,reduced); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
     lantern(...ride.pose(cameras.fixed?p:player,alpha))
@@ -424,6 +424,7 @@ const views = {
   signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
+  compass:{from:[0,STEP+1.62,24.2],to:[0,6.52,20]},
   lookout:{from:[0,STEP+1.62,25.51],to:[0,STEP+1.26,20]},
   bend:{base:bend.y,from:[bend.x,bend.y+1.62,bend.z],to:[1.83,6.97,24.52]},
   sweep:{from:[.34,STEP+1.62,30.38],to:[0,STEP+1.55,21.85]},
