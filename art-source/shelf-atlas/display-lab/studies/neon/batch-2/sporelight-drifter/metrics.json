@@ -1,0 +1,82 @@
+{
+  "asset": "sporelight_drifter_b2 (sporelight_drifter)",
+  "model": "sporelight_drifter",
+  "study": "neon-batch-2",
+  "material": "M_SporelightDrifter_B2",
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "embedded_images": 4,
+  "source_measured_from": "reimported_sporelight_drifter_b2.glb",
+  "triangles": 2436,
+  "raw_gltf_vertices": 1690,
+  "position_welded_vertices": 1234,
+  "raw_components": 30,
+  "position_welded_shells": 8,
+  "floating_shells": 0,
+  "duplicate_faces": 0,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02,
+    0.02
+  ],
+  "uv_bounds_max": [
+    0.98,
+    0.975
+  ],
+  "opposing_normal_faces": 0,
+  "any_single_vn_opposing_faces": 0,
+  "min_dot_unit_mean_vn_gn": 0.907244,
+  "min_corner_vn_dot_gn": 0.635612,
+  "mean_dot_unit_mean_vn_gn": 0.991432,
+  "bbox_min_blender_xyz": [
+    -0.29897,
+    -0.25261,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.29897,
+    0.25261,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.59794,
+    0.50522,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/sporelight-drifter/sporelight_drifter_b2.glb",
+    "  2436 triangles, 1690 positions, 1690 normals, 1690 UV0",
+    "  Mesh-local XYZ [-0.298968, 0, -0.252609] to [0.298968, 1, 0.252609], size [0.597936, 1, 0.505218]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ],
+  "comparison_vs_original": {
+    "original_raw_triangles": 5329,
+    "original_unique_triangles": 3486,
+    "original_dup_percent": 34.6,
+    "original_floating_shells": 1,
+    "original_dimensions_xyz": [
+      0.5935,
+      0.51696,
+      1.0
+    ],
+    "triangle_reduction_vs_raw_pct": 54.3
+  }
+}

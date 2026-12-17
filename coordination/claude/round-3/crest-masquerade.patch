@@ -1,0 +1,36 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/attic-walls.js b/art-source/shelf-atlas/display-lab/floor/attic-walls.js
+index 348816c..4dcee3c 100644
+--- a/art-source/shelf-atlas/display-lab/floor/attic-walls.js
++++ b/art-source/shelf-atlas/display-lab/floor/attic-walls.js
+@@ -281,18 +281,25 @@ function dressingRoom(api) {
+     sets.forEach((row,i)=>stock(api,row,x,.232+i*.825,2.332,.655,1.478,c))
+     wardrobe(api,x,side)
+     label(side<0?'STAR CAPES':'MOON MASKS',x,2.636,1.613,0,2.264,.348,base,ivory)
+-    // A two-tone masquerade crest floats between the turrets.
++    // A fan of folded jewel lancets after Vitreel (Gallery): upright,
++    // faceted glass in gold leading, read as glasswork rather than a face.
+     for(const k of [-1,1]) {
+-      put('gem',x+k*.563,4.853,1.235,1.231,.932,.428,c,0,0,k*.42)
+-      put('rod',x+k*.398,4.792,1.471,.53,.092,.491,gold,half)
+-      put('rod',x+k*.398,4.792,1.535,.37,.097,.314,ink,half)
+-      ball(x+k*.358,4.839,1.604,.126,pearl)
+       const tower=x+1.003*k
+       put('rod',tower,5.564,.843,.429,.612,.429,ivory)
+       put('spire',tower,6.361,.843,.624,1.047,.624,c)
+       ball(tower,6.958,.843,.169,gold)
+     }
+-    put('gem',x,4.889,1.443,.442,.97,.318,gold)
++    for(const [u,h,a,glass] of [[-.66,.7,.34,ice],[-.35,.9,.17,c],[0,1.05,0,blush],[.35,.9,-.17,c],[.66,.7,-.34,ice]]){
++      const v=4.38+h/2, z=1.27+(u?0:.04)
++      put('gem',x+u,v,z,.4,h+.1,.34,gold,0,0,a)
++      put('gem',x+u,v,z+.05,.3,h-.04,.28,glass,0,0,a)
++      put('gem',x+u-Math.sin(a)*h*.12,v+Math.cos(a)*h*.12,z+.1,.12,h*.42,.2,pearl,0,0,a)
++      // Cross leading, not a central quill, so no lancet reads as a feather.
++      for(const t of [-.2,.16]){
++        const w=.3*(1-Math.abs(t)*1.6)
++        put('rod',x+u-Math.sin(a)*h*t,v+Math.cos(a)*h*t,z+.16,.024,w,.024,gold,0,0,a+half)
++      }
++    }
+     put('spire',x,5.841,.798,2.359,1.101,1.258,base)
+     for(let j=-5;j<=5;j++) ball(x+j*.215,5.233,1.614,.082,pearl)
+   }

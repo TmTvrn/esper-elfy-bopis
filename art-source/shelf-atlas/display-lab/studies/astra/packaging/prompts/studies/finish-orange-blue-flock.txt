@@ -1,0 +1,10 @@
+References
+../../references/fuzzy-theory/fuzzy-theory-scene-clip.png
+../../references/fuzzy-theory/fuzzy-theory-scene-plush.png
+../../references/steven-casteel/steven-casteel-orange-blue-flock.png
+
+Study
+Fuzzy Theory · Orange and cobalt flock study. Optional detail pass after the base design is chosen. Supply that design first.
+
+Prompt
+Make one close product detail for Fuzzy Theory. Match the approved design’s silhouette, lettering, camera and scale. Let two matching clips meet at one soft seam like the two interlocking plush shapes. Keep the pile short and dense. Take the orange and cobalt flock finish from the last image only. Let the surface catch a broad key light and a thin rim light. Show the junction with the adjoining material so that thickness and surface treatment are visible. Keep the rest of the design unchanged. Omit the designer’s name, initials, sample background, new copy and all web graphics.

@@ -1,0 +1,5 @@
+# Internal third-party research is never part of an exported game tree.
+research export-ignore
+research/** export-ignore
+display-lab export-ignore
+display-lab/** export-ignore

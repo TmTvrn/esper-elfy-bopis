@@ -1,0 +1,199 @@
+{
+  "asset": "orbit_raver_b5",
+  "model": "orbit_raver",
+  "study": "neon-batch-5",
+  "gallery_id": 72,
+  "display_name": "Lux Tripwire",
+  "source_of_metrics": "fresh_raw_glb_parse_and_neon_preflight",
+  "gltf_root_node_name": "orbit_raver",
+  "extras": {
+    "model": "orbit_raver",
+    "study": "neon-batch-5",
+    "expected_assemblies": 2,
+    "replaces_transparent_shell": true,
+    "replaces_shell_id": "orbit_raver_shell"
+  },
+  "expected_assemblies": 2,
+  "replaces_transparent_shell": true,
+  "replaces_shell_id": "orbit_raver_shell",
+  "triangles": 4212,
+  "raw_gltf_vertices": 3122,
+  "welded_1e5_vertices": 2210,
+  "welded_1e5_connected_shells": 52,
+  "materials": 1,
+  "material_names": [
+    "M_OrbitRaver_B5"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.485904,
+    -0.200972,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.485904,
+    0.200972,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.971809,
+    0.401944,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.748491,
+    "min_dot_corner": 0.393022,
+    "degenerate_faces": 0
+  },
+  "welded_topology": {
+    "welded_verts": 2210,
+    "welded_shells": 52,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "assemblies": {
+    "contact_components": 2,
+    "expected_assemblies": 2
+  },
+  "assembly_breakdown": [
+    {
+      "shell_count": 49,
+      "welded_shell_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "triangles": 4092,
+      "bbox_min_blender_xyz": [
+        -0.4859,
+        -0.20097,
+        0.0
+      ],
+      "bbox_max_blender_xyz": [
+        0.4859,
+        0.20097,
+        1.0
+      ],
+      "assembly_index": 0,
+      "role": "main_figure_outer_laser_triangle_and_3_orbs (grounded on bottom-left orb Z=0.0; left hand resting on bottom-right orb)"
+    },
+    {
+      "shell_count": 3,
+      "welded_shell_ids": [
+        6,
+        7,
+        40
+      ],
+      "triangles": 120,
+      "bbox_min_blender_xyz": [
+        -0.32497,
+        0.01232,
+        0.13806
+      ],
+      "bbox_max_blender_xyz": [
+        0.24234,
+        0.13281,
+        0.51637
+      ],
+      "assembly_index": 1,
+      "role": "inner_floating_neon_pink_laser_triangle (designed concentric floating separation)"
+    }
+  ],
+  "comparison_vs_original": {
+    "original_source": "collectibles.glb / /tmp/orbit_raver_original.blend (orbit_raver + orbit_raver_shell)",
+    "original_triangles": 4526,
+    "new_triangles": 4212,
+    "original_bbox_size_blender_xyz": [
+      0.96175,
+      0.42228,
+      1.0
+    ],
+    "new_bbox_size_blender_xyz": [
+      0.971809,
+      0.401944,
+      1.0
+    ]
+  }
+}

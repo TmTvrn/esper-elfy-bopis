@@ -2,32 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOPIS Gray Box</title>
-<style>
-  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
-  canvas { display: block; width: 100%; height: 100%; }
-  #hud {
-    position: fixed; left: 16px; top: 12px; color: #fff; white-space: pre; pointer-events: none;
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 6px #000;
-  }
-  #start {
-    position: fixed; inset: 0; display: grid; place-items: center; cursor: pointer;
-    background: rgba(0, 0, 0, 0.55); color: #fff; text-align: center;
-  }
-  #start.hidden { display: none; }
-  #start b { display: block; font-size: 22px; margin-bottom: 10px; }
-  #start span { display: block; color: #ccc; }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esper Elfy · BOPIS</title>
+<link rel="stylesheet" href="./src/ui/game.css">
 </head>
 <body>
-<canvas id="view"></canvas>
-<div id="hud"></div>
-<div id="start"><div>
-  <b>Click to walk the store</b>
-  <span>WASD or arrows move · Shift run · Tab top-down view</span>
-  <span>T stopwatch · Esc free the mouse</span>
-</div></div>
+<canvas id="view" tabindex="-1" aria-label="BOPIS toy store"></canvas>
+<div id="hud" hidden></div>
+<div id="mouse-help" role="status" hidden></div>
+<aside id="order" hidden>
+  <div class="ticket">
+    <img src="./src/assets/flashfold.webp" alt="">
+    <div><small>4471 &nbsp; / &nbsp; Tumbo</small><strong>Flashfold ◆</strong><span id="task"></span></div>
+  </div>
+  <div id="clock"></div>
+  <div id="sight"></div>
+  <div id="notice" role="status"></div>
+  <div id="guide"><i id="arrow">↑</i><b id="direction"></b></div>
+  <div id="keys"></div>
+</aside>
+<main id="start">
+  <section>
+    <div class="copy">
+      <small class="brand">✦ &nbsp; Esper Elfy</small>
+      <h1 aria-label="BOPIS"><span>B</span><span>O</span><span>P</span><span>I</span><span>S</span></h1>
+      <h2 id="headline">Last one on the shelf!</h2>
+      <p id="brief" aria-live="polite">Tumbo ordered the diamond edition. Beat the other shopper to the display or check the stockroom, then deliver to bay 03.</p>
+      <div class="actions">
+        <button id="begin" disabled>Loading…</button>
+        <button id="browse">Explore store</button>
+      </div>
+      <label id="option"><input type="checkbox" id="relaxed"> Practice without timers or competition</label>
+    </div>
+    <div class="hero">
+      <img src="./src/assets/flashfold.webp" alt="Flashfold pull-back fire engine">
+      <b>◆ &nbsp; ORDER #4471</b>
+    </div>
+  </section>
+  <button id="fullscreen" type="button" hidden>Full screen</button>
+  <footer><span><b>WASD</b> Move</span><span><b>Mouse / ← →</b> Look</span><span><b>Shift</b> Run</span><span><b>E</b> Scan</span><span><b>Tab</b> Map</span><span><b>M</b> Sound</span><span><b>Esc</b> Pause</span></footer>
+</main>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

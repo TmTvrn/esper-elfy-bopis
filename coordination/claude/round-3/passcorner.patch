@@ -1,0 +1,20 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/shopper-route.js b/art-source/shelf-atlas/display-lab/floor/shopper-route.js
+index 2cf66cc..5561eef 100644
+--- a/art-source/shelf-atlas/display-lab/floor/shopper-route.js
++++ b/art-source/shelf-atlas/display-lab/floor/shopper-route.js
+@@ -124,11 +124,13 @@ function roomFor(cart,carts,player){
+ // pedestrian. At the inner corner of a waiting cart, slide the blocked
+ // part of a forward step along the bumper into this clear strip. Never
+ // steer a stationary visitor, a sideways step or a head-on encounter.
++// A near-forward step still counts: mouse or stick steering adds a small
++// sideways drift (up to 0.3 x the forward stride) to most strides.
+ // The whole strip, including the side step, is checked against the shell.
+-const walkEdge=.75
++const walkEdge=.75, steerTolerance=.3
+ function passCorner(p,carts){
+   const stride=abs(p.z-p.prevZ)
+-  if(!stride||abs(p.x-p.prevX)>1e-6||abs(p.x)>walkEdge||p.z< -28||p.z>11)return false
++  if(!stride||abs(p.x-p.prevX)>steerTolerance*stride||abs(p.x)>walkEdge||p.z< -28||p.z>11)return false
+   const x=p.prevX-Math.sign(p.prevX)*min(stride,abs(p.prevX))
+   const clears=carts.every(({pose})=>space(pose,x,p.prevZ)>=min(-.045,space(pose,p.prevX,p.prevZ)))
+   if(!clears||x===p.prevX)return false

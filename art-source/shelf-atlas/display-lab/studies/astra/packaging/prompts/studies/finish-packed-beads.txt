@@ -1,0 +1,10 @@
+References
+../../references/foamline/foamline-logo.png
+../../references/foamline/foamline-scene.png
+../../references/steven-casteel/steven-casteel-packed-beads.png
+
+Study
+FOAMLINE · Packed microbeads study. Optional detail pass after the base design is chosen. Supply that design first.
+
+Prompt
+Make one close product detail for FOAMLINE. Match the approved design’s silhouette, lettering, camera and scale. Show a section of the track with two color bands of foam beads under a tight clear skin. Take the packed microbeads finish from the last image only. Let the surface catch a broad key light and a thin rim light. Show the junction with the adjoining material so that thickness and surface treatment are visible. Keep the rest of the design unchanged. Omit the designer’s name, initials, sample background, new copy and all web graphics.

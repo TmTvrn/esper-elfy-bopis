@@ -1,0 +1,87 @@
+{
+  "asset": "spout_tortoise_b3_v2 (Galltank v2 Polish)",
+  "model": "spout_tortoise",
+  "root_node_name": "spout_tortoise",
+  "study": "neon-batch-3-polish-v2",
+  "material": "M_SpoutTortoise_B3_V2",
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "embedded_images": 4,
+  "source_measured_from": "reimported_spout_tortoise_b3_v2.glb",
+  "triangles": 3824,
+  "raw_gltf_vertices": 6587,
+  "position_welded_vertices": 1960,
+  "raw_components": 1402,
+  "position_welded_shells": 25,
+  "shell_contact_components": 1,
+  "max_shell_gap_m": 0.0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "duplicate_faces": 0,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.015,
+    0.015
+  ],
+  "uv_bounds_max": [
+    0.985,
+    0.985
+  ],
+  "opposing_mean_vn": 0,
+  "opposing_any_corner": 0,
+  "min_dot_unit_mean_vn_gn": 0.946193,
+  "min_corner_vn_dot_gn": 0.77936,
+  "mean_dot_unit_mean_vn_gn": 0.996055,
+  "bbox_min_blender_xyz": [
+    -0.44238,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.44238,
+    0.5,
+    0.90692
+  ],
+  "dimensions_blender_xyz": [
+    0.88477,
+    1.0,
+    0.90692
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb",
+    "  3824 triangles, 6587 positions, 6587 normals, 6587 UV0",
+    "  Mesh-local XYZ [-0.442383, 0, -0.5] to [0.442383, 0.906919, 0.5], size [0.884766, 0.906919, 1]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ],
+  "comparison_vs_original": {
+    "original_raw_triangles": 29340,
+    "original_unique_triangles": 14670,
+    "original_dup_percent": 50.0,
+    "original_shells": 55,
+    "original_dimensions_xyz": [
+      0.88382,
+      1.0,
+      0.92355
+    ],
+    "triangle_reduction_vs_raw_pct": 87.0,
+    "triangle_reduction_vs_unique_pct": 73.9
+  }
+}

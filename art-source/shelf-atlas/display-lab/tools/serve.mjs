@@ -1,0 +1,126 @@
+// Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
+// Serve only the viewer, its photo references and the installed Three modules on loopback.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {stageFile} from '../floor/jawbox-site.js'
+import {cabinetCasts,batch2,batch3,gallery,polished,approved} from '../floor/cabinet-casts.js'
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
+const lab = 'art-source/shelf-atlas/display-lab/'
+const photos = 'art-source/shelf-atlas/research/photos/'
+const study=file=>lab+'studies/neon/'+file
+const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
+for(const series of [batch2,batch3,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
+cabinetFiles.add(study(stageFile))
+const allow = [
+  /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
+  /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
+  /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
+  /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
+  /^art-source\/shelf-atlas\/display-lab\/(?:(?:catalog|staging)\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/\d\d\.webp|scenery\/[a-z]+\.glb)$/,
+  /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
+  /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
+  /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,
+  /^art-source\/shelf-atlas\/pack-study\/(?:2k|cutouts|study-02\/\d\d)\/\d{3}-\d\d\.png$/,
+  /^game\/src\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|webp)$/,
+  /^game\/data\/layout\/(?:areas\/)?[\w-]+\.(?:js|json)$/,
+  /^game\/node_modules\/three\/build\/three\.(?:core|module)\.js$/,
+]
+// Serve the game's existing menu and HUD with the private entry module.
+// The public entry point has no import or URL pointing back at this folder.
+function floorPage(html) {
+  // The numbered reference photos are local-only. List just those IDs
+  // so a fresh checkout can open any tour without requesting missing art.
+  const dir=path.join(root,'art-source/shelf-atlas/media/scenes')
+  const scenes=fs.existsSync(dir) ? fs.readdirSync(dir,{withFileTypes:true})
+    .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
+    .map(entry=>entry.name.slice(0,3)) : []
+  function installed(file){
+    const name=path.join(root,study(file))
+    // A Git LFS pointer is a short text file, even when it ends in .glb.
+    try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
+    catch {return false}
+  }
+  const toys=Object.keys(approved).filter(id=>installed(approved[id]))
+  const pair=Object.values(cabinetCasts.neon3).every(installed)
+  return html.replace('<head>', `<head>
+    <base href="/game/">
+    <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
+    ${installed(stageFile)?'<meta name="lab-jawbox" content="installed">':''}
+    <meta name="lab-toys" content="${toys.join(',')}">
+    <meta name="lab-scenes" content="${scenes.join(',')}">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/${lab}floor/floor.css">
+    <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)
+    .replace('src="/src/main.js"', `src="/${lab}floor/play.js"`)
+    .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
+}
+const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
+// Build only on the first guide request. Other pages still work when
+// the optional casting study is absent or the placements need review.
+let homes
+async function castingGuide(){
+  const rosterFile=path.join(root,lab,'casting/roster.tsv')
+  if(fs.realpathSync(rosterFile)!==rosterFile)throw Error('Invalid roster path')
+  const {casting}=await import('./casting.mjs')
+  const {toyHomes}=await import('./toy-homes.mjs')
+  const roster=casting()
+  const {summary,ledger,substitutions}=toyHomes(roster)
+  return Buffer.from(JSON.stringify({summary,ledger,substitutions,roster}))
+}
+
+const port = +process.argv[2] || 5199
+http.createServer(async (req, res) => {
+  function miss() { res.writeHead(404); res.end('not found') }
+  if (!['GET', 'HEAD'].includes(req.method) || !['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host)) return miss()
+  let rel
+  try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
+  catch { return miss() }
+  if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
+  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
+  if (rel === lab + 'casting/homes.json') {
+    if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('Content-Type', types['.json'])
+    try {
+      const body=await (homes ??= castingGuide())
+      res.setHeader('Content-Length', body.length)
+      return res.end(req.method==='HEAD' ? undefined : body)
+    } catch (error) {
+      homes=undefined
+      console.error('Casting guide unavailable',error)
+      res.writeHead(500)
+      return res.end('{"error":"Casting guide unavailable"}')
+    }
+  }
+  const floor = rel === lab + 'floor/'
+  const archive=rel==='art-source/shelf-atlas/research/index.html'
+  if (floor) rel = 'game/index.html'
+  else if (!cabinetFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+  const file = path.join(root, rel)
+  try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  // Cast packs get rebuilt between reviews. Validate the file on refresh
+  // and stream large meshes directly, including their exact byte length.
+  if (rel.endsWith('.glb')) {
+    const info=fs.statSync(file)
+    const tag='"'+info.size+'-'+Math.round(info.mtimeMs)+'"'
+    res.setHeader('cache-control','private, no-cache')
+    res.setHeader('etag',tag)
+    if (req.headers['if-none-match']===tag) { res.writeHead(304); return res.end() }
+    res.writeHead(200,{'content-type':'model/gltf-binary','content-length':info.size})
+    if(req.method==='HEAD')return res.end()
+    const stream=fs.createReadStream(file)
+    stream.on('error',()=>res.destroy())
+    res.on('close',()=>stream.destroy())
+    return stream.pipe(res)
+  }
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404); return res.end('not found') }
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': /\.(webp|png|jpg)$/.test(file) ? 'private, max-age=300' : 'no-cache' })
+    if (archive) return res.end(data.toString('utf8').replace('href="../index.html"', 'href="../display-lab/floor/"')
+      .replace('href="../pack-study/index.html">Original designs', 'href="../display-lab/catalog/">Other concept crops'))
+    res.end(floor ? floorPage(data.toString('utf8')) : data)
+  })
+}).listen(port, '127.0.0.1', () => console.log(`Display Lab: http://127.0.0.1:${port}/art-source/shelf-atlas/display-lab/`))

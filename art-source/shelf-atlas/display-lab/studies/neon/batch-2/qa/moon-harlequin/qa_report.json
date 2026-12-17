@@ -1,0 +1,253 @@
+{
+  "qa_worker": "Neon Batch-2 Independent QA Worker #1",
+  "model_id": "moon_harlequin",
+  "display_name": "Lullabane",
+  "glb_path": "art-source/shelf-atlas/display-lab/studies/neon/batch-2/moon-harlequin/moon_harlequin_b2.glb",
+  "technical_verdict": "PASS",
+  "gates": {
+    "check_sculpt_exit_0": true,
+    "single_material": true,
+    "four_1024_images": true,
+    "extras_model_exact": true,
+    "max_extent_1_0": true,
+    "z_min_0_0": true,
+    "origin_0_0_0": true,
+    "nm_0": true,
+    "b_0": true,
+    "w_0": true,
+    "degenerate_faces_0": true,
+    "loose_verts_0": true,
+    "inverted_shells_0": true,
+    "exact_uv_intersections_0": true,
+    "zero_area_uv_tris_0": true,
+    "oob_uvs_0": true,
+    "opposing_mean_vn_0": true,
+    "opposing_any_corner_0": true,
+    "live_pack_glass_false": true,
+    "prior_studies_live_packs_untouched": true,
+    "metrics_json_reconciled": true
+  },
+  "metrics_reconciliation_discrepancies": [],
+  "check_sculpt": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/moon-harlequin/moon_harlequin_b2.glb",
+      "  4156 triangles, 3332 positions, 3332 normals, 3332 UV0",
+      "  Mesh-local XYZ [-0.386597, 0, -0.264649] to [0.386597, 1, 0.264649], size [0.773194, 1, 0.529298]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ],
+    "stderr": []
+  },
+  "raw_glb": {
+    "glb_bytes": 900752,
+    "triangles": 4156,
+    "raw_gltf_vertices": 3332,
+    "materials_count": 1,
+    "materials": [
+      {
+        "name": "M_MoonHarlequin_B2",
+        "baseColorImage": 3,
+        "metallicRoughnessImage": 2,
+        "normalImage": 1,
+        "occlusionImage": 2,
+        "emissiveImage": 0,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "doubleSided": true,
+        "alphaMode": "OPAQUE"
+      }
+    ],
+    "embedded_images_count": 4,
+    "embedded_images": [
+      {
+        "index": 0,
+        "name": "moon_harlequin_b2_emissive",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 12901
+      },
+      {
+        "index": 1,
+        "name": "moon_harlequin_b2_normal",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 268330
+      },
+      {
+        "index": 2,
+        "name": "moon_harlequin_b2_orm",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 209096
+      },
+      {
+        "index": 3,
+        "name": "moon_harlequin_b2_albedo",
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 276799
+      }
+    ],
+    "all_images_1024x1024_png": true,
+    "node_extras": [
+      {
+        "name": "moon_harlequin",
+        "mesh": 0,
+        "extras": {
+          "model": "moon_harlequin",
+          "study": "neon-batch-2"
+        }
+      }
+    ],
+    "extras_model": "moon_harlequin",
+    "extras_model_matches": true
+  },
+  "reimported_blender_topology": {
+    "object_name": "moon_harlequin",
+    "materials": 1,
+    "material_names": [
+      "M_MoonHarlequin_B2"
+    ],
+    "uv_layers": 1,
+    "raw_gltf_vertices_reimport": 3332,
+    "triangles_reimport": 4156,
+    "raw_components": 156,
+    "position_welded_vertices": 2144,
+    "position_welded_triangles": 4156,
+    "position_welded_shells": 34,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "inverted_shells": 0,
+    "min_shell_signed_vol": 3.0809e-06,
+    "bbox_min_blender_xyz": [
+      -0.3866,
+      -0.26465,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.3866,
+      0.26465,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.77319,
+      0.5293,
+      1.0
+    ],
+    "max_extent": 1.0,
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "exact_uv_audit": {
+    "uv_tris_checked": 4156,
+    "aabb_candidate_pairs_tested": 2316,
+    "exact_uv_intersections": 0,
+    "max_overlap_area": 0.0,
+    "sample_overlaps": [],
+    "zero_area_uv_tris": 0,
+    "min_tri_uv_area": 4.610441919794539e-06,
+    "oob_uvs": 0,
+    "uv_bounds_min": [
+      0.01025,
+      0.01221
+    ],
+    "uv_bounds_max": [
+      0.98779,
+      0.98184
+    ]
+  },
+  "raw_gltf_normal_audit": {
+    "triangles_checked": 4156,
+    "zero_geo_area_tris": 0,
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_unit_mean_vn_gn": 0.84508,
+    "min_dot_unnorm_mean_vn_gn": 0.77344,
+    "min_dot_corner_vn_gn": 0.52534
+  },
+  "original_pack_mesh": {
+    "mesh_objects": 1,
+    "raw_triangles": 11364,
+    "unique_triangles": 11361,
+    "welded_shells": 55,
+    "bbox_min_blender_xyz": [
+      -0.39091,
+      -0.27927,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.39091,
+      0.27927,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.78182,
+      0.55855,
+      1.0
+    ]
+  },
+  "dimension_delta_vs_original_xyz": [
+    -0.00863,
+    -0.02925,
+    0.0
+  ],
+  "triangle_reduction_pct_vs_live_pack_raw": 63.43,
+  "triangle_reduction_pct_vs_orig_unique": 63.42,
+  "live_pack_check": {
+    "pack": "art-source/shelf-atlas/display-lab/scenery/attic.glb",
+    "node_found": true,
+    "live_pack_raw_triangles": 11364,
+    "node_extras": {
+      "model": "moon_harlequin",
+      "baked": true,
+      "glass": false
+    },
+    "glass": false,
+    "paired_shell_node_exists": false
+  },
+  "git_untouched_check": {
+    "git_status_lines": [
+      "?? art-source/shelf-atlas/display-lab/studies/neon/batch-2/"
+    ],
+    "changes_outside_batch2": [],
+    "prior_studies_and_live_packs_untouched": true
+  },
+  "visual_qa": {
+    "sheets": [
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/moon-harlequin/moon_harlequin_4views_compare.png",
+      "art-source/shelf-atlas/display-lab/studies/neon/batch-2/qa/moon-harlequin/moon_harlequin_ref_closeup_cart.png"
+    ],
+    "visual_verdict": "PASS_WITH_WARN",
+    "overall_verdict": "PASS",
+    "highlights": [
+      "Eliminates original pitch-black hollow skirt underside and back-of-head double-face artifact; back (180 deg) is clean sculpted midnight blue.",
+      "Sturdy striped jester arms, gloves, and legs hold clear silhouette thickness in Rec.709 Grayscale at 2.26 m hero scale from BOPIS cart height (Z=0.95 m, 75 deg vFOV, 2.0 m stop).",
+      "Crescent moon face, heavy-lidded eye, cheek spiral, cream scalloped collar, starry skirt swirls, and 8 glowing golden hem bells read cleanly with zero shading defects."
+    ],
+    "notes": [
+      "Art-direction WARN (non-blocking): Batch-2 uses a twin-tailed jester cap (2 curled horns + bells) and uniform royal-blue skirt with cream collar vs. the single curled cap tail and muted indigo/parchment stitched patchwork skirt in casting/refs/moon_harlequin.jpg and original attic.glb."
+    ]
+  },
+  "overall_verdict": "PASS"
+}

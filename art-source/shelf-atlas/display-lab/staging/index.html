@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickup room · BOPIS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="room.css">
+<script defer src="model.js"></script>
+<script defer src="room.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand" aria-label="BOPIS"><i>B</i><i>O</i><i>P</i><i>I</i><i>S</i></div>
+    <span class="division">Drive-up pickup</span>
+    <span class="study">Workflow study</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Pickup room</h1>
+      <p>Choose a sample order and a moment in its trip to the curb.</p>
+    </div>
+    <div id="orders" role="group" aria-label="Sample order"></div>
+  </section>
+  <nav aria-label="Order timeline">
+    <button id="prev" aria-label="Previous moment"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="steps"></div>
+    <button id="next" aria-label="Next moment"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <div class="study-area">
+    <figure>
+      <svg id="room" viewBox="0 0 900 556" role="img" aria-labelledby="sceneTitle sceneDesc">
+        <title id="sceneTitle">The staging aisle</title>
+        <desc id="sceneDesc">Chilled and frozen cabinets face the dry shelves and the oversize bay. A packing bench and orange carryout cart flank a clear lane to the pickup doors.</desc>
+        <defs>
+          <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d2e4ed"/><stop offset=".6" stop-color="#fff3d7"/></linearGradient>
+          <linearGradient id="tiles" x2="0" y2="1"><stop stop-color="#a8b7cc"/><stop offset="1" stop-color="#e6e9ef"/></linearGradient>
+          <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#70d6f3"/><stop offset="1" stop-color="#fff7b6"/></linearGradient>
+          <linearGradient id="steel" x2="1" y2=".2"><stop stop-color="#94aac6"/><stop offset=".36" stop-color="#e1edf5"/><stop offset=".7" stop-color="#cddeeb"/><stop offset="1" stop-color="#879fb9"/></linearGradient>
+          <linearGradient id="kraft" x2="0" y2="1"><stop stop-color="#ffe0a0"/><stop offset="1" stop-color="#e69a58"/></linearGradient>
+          <pattern id="bars" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6M3 0v6M6 0v6" stroke="#243049" stroke-width="1.4"/><path d="M7 0v6" stroke="#243049" stroke-width="2"/></pattern>
+          <pattern id="perfs" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#131d42" opacity=".4"/></pattern>
+          <g id="star"><path d="M0 -15Q2 -2 13 0Q2 2 0 15Q-2 2 -13 0Q-2 -2 0 -15" fill="currentColor"/></g>
+          <g id="flake" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path id="stem" d="M0 -15V15M-5 -11L0 -7L5 -11M-5 11L0 7L5 11" fill="none"/>
+            <use href="#stem" transform="rotate(60)"/><use href="#stem" transform="rotate(-60)"/>
+          </g>
+          <g id="window">
+            <rect x="-2" y="-2" width="76" height="92" rx="16" fill="#102853"/>
+            <rect x="2" y="2" width="68" height="84" rx="13" fill="url(#glass)"/>
+            <path d="M2 62L32 27L70 71V82H3" fill="#896bc6"/>
+            <path d="M18 43L32 27L49 47L37 41L30 46L27 40Z" fill="#fff2de"/>
+            <path d="M2 72L19 53L38 76L70 52V76Q70 86 58 86H14Q2 86 2 76Z" fill="#414692"/>
+            <path d="M29 3H46L4 52V31ZM53 3H60L3 70V62Z" fill="#fff" opacity=".34"/>
+          </g>
+        </defs>
+        <!-- The outside doors and lane stay fixed when the order changes. -->
+        <path fill="url(#wall)" d="M0 0H900V556H0Z"/>
+        <path fill="#88aec5" d="M0 0H900L642 71H258Z"/>
+        <path fill="#c1d4e1" d="M126 0H772L636 67H264Z"/>
+        <path fill="#fbffff" d="M300 0H600L571 17H329ZM362 34H538L520 46H380Z"/>
+        <path fill="#335679" d="M0 0L266 65H634L900 0V20L634 75H266L0 20Z"/>
+        <path fill="#fff" d="M244 81H656V88H244Z"/>
+        <path fill="#f57653" d="M210 162H690V176H210Z"/>
+        <path fill="#ffbf46" d="M210 178H690V190H210Z"/>
+        <path fill="#0e998e" d="M210 192H690V217H210Z"/>
+        <path fill="#717d9b" d="M256 306H644V329H256Z"/>
+        <path fill="url(#tiles)" d="M0 320H900V556H0Z"/>
+        <path d="M0 342H900M0 378H900M0 434H900M0 512H900M312 320L-82 556M372 320L155 556M425 320L356 556M475 320L544 556M528 320L745 556M588 320L982 556" stroke="#96a3b9" stroke-width="2" opacity=".65"/>
+        <path d="M372 322H528L620 556H280Z" fill="#72afa9"/>
+        <path d="M379 324L302 556M521 324L598 556" stroke="#fff0a0" stroke-width="6" stroke-dasharray="16 9"/>
+        <path fill="#d5f1cd" d="M450 439L504 478H473L480 511H420L427 478H396ZM450 404L492 431H475L450 416L425 431H408Z"/>
+        <rect x="337" y="135" width="226" height="190" rx="11" fill="#15254c"/>
+        <path d="M344 142H556V320H344Z" fill="#268a88"/>
+        <path d="M350 145H550V247H350Z" fill="#3fbbaa"/>
+        <use href="#window" x="362" y="152"/><use href="#window" x="466" y="152"/>
+        <path d="M347 256H553M450 141V320" stroke="#173c58" stroke-width="6"/>
+        <path d="M362 256H434M466 256H538" stroke="#fbd053" stroke-width="10" stroke-linecap="round"/>
+        <path fill="url(#steel)" d="M349 293H444V318H349ZM456 293H551V318H456Z"/>
+        <rect x="354" y="89" width="192" height="39" rx="8" fill="#18274d"/>
+        <path d="M369 110L379 100L389 110M379 101V118" stroke="#ffce4b" stroke-width="4" fill="none"/>
+        <text x="462" y="116" font-size="21" fill="#fff6da" letter-spacing="2">CURBSIDE</text>
+        <path d="M0 310L292 314L330 380L119 527H0ZM900 310L608 314L570 380L781 527H900Z" fill="#2f3c66" opacity=".18"/>
+        <g id="stock"></g>
+      </svg>
+      <figcaption aria-live="polite" aria-atomic="true" id="caption"></figcaption>
+    </figure>
+    <aside aria-label="Employee handheld">
+      <div class="device">
+        <div class="screen">
+          <div class="status"><span>BO<span>PIS</span> &nbsp; / &nbsp; CREW</span>
+            <svg width="42" height="13" viewBox="0 0 42 13" fill="currentColor" aria-hidden="true"><path d="M1 12V9H4V12ZM6 12V6H9V12ZM11 12V3H14V12ZM16 12V0H19V12Z"/><rect x="24" y="2" width="15" height="9" fill="none" stroke="currentColor" rx="2"/><path d="M26 4H36V9H26ZM40 5H42V8H40Z"/></svg>
+          </div>
+          <div id="handheld"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <details>
+    <summary>Order history <span id="history-label"></span></summary>
+    <p>Sample records include a label read before its location and a bag from another order. Rejected reads leave the count unchanged.</p>
+    <ol id="history"></ol>
+  </details>
+  <footer><span>Example data only</span><span>Other orders stay on the shelves for comparison.</span></footer>
+</main>
+</body>
+</html>

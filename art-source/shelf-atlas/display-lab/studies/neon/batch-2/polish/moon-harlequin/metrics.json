@@ -1,0 +1,94 @@
+{
+  "asset": "moon_harlequin_b2_refmatch",
+  "model": "moon_harlequin",
+  "study": "neon-batch-2",
+  "source_of_metrics": "reimported_glb",
+  "triangles": 3992,
+  "raw_gltf_vertices": 3169,
+  "raw_gltf_connected_shells": 149,
+  "welded_1e5_vertices": 2058,
+  "welded_1e5_triangles": 3992,
+  "welded_1e5_connected_shells": 32,
+  "materials": 1,
+  "material_names": [
+    "M_MoonHarlequin_B2"
+  ],
+  "embedded_images": 4,
+  "gltf_node_extras": [
+    {
+      "model": "moon_harlequin",
+      "study": "neon-batch-2"
+    }
+  ],
+  "uv_layers": 1,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.38426,
+    -0.25967,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.38426,
+    0.25967,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.76853,
+    0.51934,
+    1.0
+  ],
+  "max_extent": 1.0,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_non_manifold_edges": 0,
+  "welded_boundary_edges": 0,
+  "welded_wire_edges": 0,
+  "welded_degenerate_faces": 0,
+  "welded_loose_verts": 0,
+  "welded_inward_normal_shells": 0,
+  "uv_min": [
+    0.01025,
+    0.01816
+  ],
+  "uv_max": [
+    0.98779,
+    0.98779
+  ],
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "out_of_bounds_uvs": 0,
+  "uv_candidate_pairs_tested": 37024,
+  "opposing_normal_faces": 0,
+  "opposing_any_corner_faces": 0,
+  "min_dot_mean_vn_gn": 0.84946,
+  "min_dot_corner_vn_gn": 0.61093,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb",
+      "  3992 triangles, 3169 positions, 3169 normals, 3169 UV0",
+      "  Mesh-local XYZ [-0.384263, 0, -0.25967] to [0.384263, 1, 0.25967], size [0.768527, 1, 0.51934]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 11364,
+    "new_triangles": 3992,
+    "triangle_reduction_pct": 64.87,
+    "original_shells": 55,
+    "new_welded_shells": 32,
+    "original_bbox_size_blender_xyz": [
+      0.78182,
+      0.55855,
+      1.0
+    ],
+    "new_bbox_size_blender_xyz": [
+      0.76853,
+      0.51934,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+:root { --ink:#20193b; --paper:#fff5dc; --gold:#ffcf59; --mint:#7af2cd; font:16px/1.45 system-ui,sans-serif; color:var(--paper); background:var(--ink) }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; overflow:hidden }
+canvas { display:block; width:100vw; height:100dvh }
+#view:focus { outline:none }
+#fullscreen { position:absolute; top:1rem; right:1rem; padding:.48em 1em; font-size:.84rem }
+#mouse-help { position:fixed; top:1rem; left:50%; transform:translateX(-50%); color:var(--paper); background:var(--ink); box-shadow:0 3px 12px #100a2440; border-radius:15px; padding:.65rem 1rem; font-size:.87rem; font-weight:650; text-align:center; width:max-content; max-width:min(90vw,27rem); pointer-events:none; z-index:5 }
+@media (max-width:1150px) { #mouse-help { top:7rem } }
+body:has(#start[hidden]) #view:focus { cursor:none }
+#start { position:fixed; inset:0; overflow:auto; display:flex; flex-direction:column; padding:4vh 6vw;
+  background:radial-gradient(#9988ff17 1.3px,transparent 1.6px) 0 0/17px 17px,radial-gradient(ellipse at 77% 48%,#45357c,#20193b 62%) }
+section { width:min(100%,1100px); margin:auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; padding:2rem 0 }
+small { display:block; color:var(--mint); font:800 .78rem ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase }
+.brand { font:bold clamp(16px,2vw,23px) system-ui,sans-serif; letter-spacing:.17em }
+h1 { display:flex; font:1000 clamp(66px,10.4vw,132px)/1 system-ui,sans-serif; letter-spacing:-.05em; margin:.04em 0 .26em -.035em }
+h1 span { transform:rotate(-4deg); color:#ff6558; text-shadow:0 .055em 0 color-mix(in srgb,currentColor 54%,#160e2c),0 .09em .05em #100a24 }
+h1 span:nth-child(even) { transform:rotate(4deg); color:var(--gold) }
+h1 span:nth-child(3) { color:#50d290 }
+h1 span:nth-child(4) { color:#749cff }
+h1 span:last-child { color:#ff77b9 }
+h2 { font-size:clamp(24px,3.3vw,40px); line-height:1.1; margin:0; letter-spacing:-.045em }
+p { max-width:42ch; font-size:clamp(16px,1.5vw,20px); color:#e0daef; margin:.7em 0 1.5em; text-wrap:pretty }
+.actions,footer,label { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+button { font:800 1rem system-ui,sans-serif; padding:.88em 1.45em; border-radius:40px; cursor:pointer; border:2px solid #998bbb; color:inherit; background:var(--ink) }
+#begin { border-color:var(--gold); background:var(--gold); color:var(--ink); box-shadow:0 4px #cb712c }
+button:hover { filter:brightness(1.1); transform:translateY(-2px) }
+button:focus-visible,input:focus-visible { outline:3px solid var(--mint); outline-offset:5px }
+label { gap:9px; margin-top:1.4rem; font-size:.9rem; color:#dfd7ef; cursor:pointer }
+input { accent-color:var(--mint); margin:0; width:17px; height:17px }
+.hero { position:relative; isolation:isolate; text-align:center }
+.hero::before { content:""; position:absolute; inset:3% 4% 7%; border-radius:50%; z-index:-1; background:repeating-conic-gradient(#81f2d0 0 11deg,#63d8be 11deg 22deg); box-shadow:0 0 0 9px var(--ink),0 0 0 12px #9886f574 }
+.hero img { display:block; width:100%; filter:drop-shadow(0 18px 5px #24124766); transform:rotate(-5deg) }
+.hero b { display:inline-block; background:var(--gold); color:var(--ink); letter-spacing:.08em; padding:.6em 1.3em; border:4px solid; border-radius:32px; transform:rotate(-5deg); font:900 clamp(14px,1.6vw,20px) ui-monospace,monospace }
+footer { margin:0 auto; justify-content:center; color:#c7bbdf; font-size:14px; gap:10px 24px }
+footer b { margin-right:4px; color:var(--paper) }
+#hud { position:fixed; left:16px; top:12px; white-space:pre; font:14px/1.4 ui-monospace,monospace; text-shadow:0 1px 4px black; background:#100a24b5; padding:8px; pointer-events:none }
+#order { position:fixed; inset:0; pointer-events:none; font-weight:650 }
+.ticket,#clock,#guide,#notice,#keys { position:absolute; border-radius:16px; background:#20193bf5; padding:12px 18px; box-shadow:0 3px 10px #11082230 }
+.ticket,#guide { display:flex; align-items:center; gap:14px }
+.ticket { top:18px; left:18px; padding-left:12px }
+.ticket img { width:70px; border-radius:12px; background:var(--paper); padding:3px }
+.ticket strong { display:block; font-size:1.32rem }
+#task { font-size:.92rem; color:var(--gold) }
+#clock { right:18px; top:18px; font-variant-numeric:tabular-nums }
+#keys { right:18px; bottom:18px; font-size:13px; padding:8px 13px }
+#sight,#notice,#guide { position:absolute; left:50%; transform:translateX(-50%); text-align:center }
+#sight { top:50%; width:9px; height:9px; border-radius:50%; border:2px solid var(--ink); background:white; transform:translate(-50%,-50%); box-shadow:0 0 0 1px white }
+#notice { bottom:21%; background:var(--paper); color:var(--ink) }
+#notice:empty,#clock:empty { display:none }
+#guide { bottom:9%; border:2px solid var(--mint) }
+#guide.ready { background:var(--gold); color:var(--ink); border-color:var(--ink) }
+#arrow { display:inline-block; font:900 26px/1 system-ui; color:var(--mint) }
+@media(max-width:760px) {
+  section { grid-template-columns:1fr; max-width:440px; gap:1.3rem; padding:1rem 0 2rem }
+  .hero { grid-row:1; width:min(55vw,26vh); justify-self:center }
+  .hero b,#keys,.ticket img { display:none }
+  .ticket,#clock { top:6px; padding:9px; font-size:.85rem }
+  .ticket { left:6px } #clock { right:6px }
+  #guide,#notice { width:max-content; max-width:92vw; font-size:.9rem }
+  #notice { bottom:25% }
+  button { padding:.75em 1.1em }
+}

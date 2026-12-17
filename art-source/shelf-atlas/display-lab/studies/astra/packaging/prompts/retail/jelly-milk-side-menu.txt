@@ -1,0 +1,14 @@
+Jelly Milk • Side menu • Draft
+Companion to the burger queue board. Use the standalone logo as the source for the smaller mark. The item labels and local fruit designs are working choices.
+
+References
+../../references/jelly-milk/jelly-milk-logo.png
+../../references/jelly-milk/jelly-milk-scene-menu.png
+../../references/jelly-milk/jelly-milk-scene-cup.png
+
+Prompt
+Create one wide 3:2 side-menu panel for a plant burger counter. Output the flat printed artwork, seen squarely, with no fixture, people or surrounding restaurant. It needs to read in a small space next to a much larger burger menu.
+
+Center the standalone “Jellymilk” mark in a solid plum header. Preserve its rounded contours, twin tall l stems and sweeping y. Keep “Jelly” jewel-clear pink, amber, violet, pink and turquoise in sequence, and “milk” opaque cream. Retain the pink heart and gold star. In the same spots as the cherry and strawberry, substitute two local fruits, a hollow ruby coil and a coral pod with three floating gold seeds. At this small size simplify the reflections and peripheral bubbles so the letter openings stay clear. Below, show two clearly separated choices at a consistent three-quarter angle. On the left show the signature clear domed cup, lavender straw, narrow teal band, pale pink milk and translucent coral jelly cubes with golden jelly stars. On the right show a matching low fluted cup of silky golden pudding with one glossy coral jelly heart set in the top. Show the rims, bases and believable contact shadows of both. Make the drink taller and the pudding broader so the pair is identifiable by silhouette alone.
+
+A single sweeping seam divides two soft fields of pale apricot and light turquoise. Set “Jelly Drink” and “Pudding Cup” directly beneath their own products in bold dark plum type. Keep these labels and the brand name as the only words. Do not invent prices, toppings lists, menu controls, people, recognizable Earth fruit or a second logo. Keep both items and their labels away from the crop.

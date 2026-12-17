@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Chimepuff Picnic — Terrace Dining Crest (Editable Sign Study · Round 3)
+  =======================================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of chimepuff-picnic-plate.jpg; NOT upscaled)
+  Safe inner warm-berry/espresso enameled cartouche zone:
+    x = 304..1040 (cx = 672, w = 736), y = 406..536 at center (cy = 471, h = 130)
+    (Clears the top Chimepuff pleated steam-belly brass base cap and lower curved brass ribbon)
+
+  HOW TO EDIT TEXT:
+  1. Station title: edit the text inside <text id="sign-title"> below.
+  2. Color swaps:   update stops in #creamButterFill (default carved warm cream-butter
+                    #FFFDF2 -> #FFF5D1 -> #F5DA9A -> #E5BD6E) or adjust the warm bakery-brass
+                    bevel (#B97E34) in #carvedDiningTitle.
+     All carved cream-butter bevels, bakery-brass relief steps, deep berry-espresso outlines,
+     and top specular highlights are applied dynamically via SVG <filter>, so editing a single
+     <text> node updates the full dimensional lettering finish automatically.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Chimepuff Picnic — Terrace Dining Crest</title>
+  <desc id="svgDesc">Sculpted 1990s flagship toy-store terrace dining crest on flat neutral gray ground featuring non-Earth local Chimepuff mechanics: a glossy cream-porcelain and mint-jade accordion-pleated steam-belly vessel topped by three staggered brushed-brass musical organ whistle steam pipes releasing curling warm cream-and-mint steam puffs and tiny steam rings, framed by bakery-brass moldings, scalloped cream-porcelain pleated trim, flanking warm frosted-amber picnic-lantern globes, and a lower royal-violet Wonder Wheel pin, framing bold live editable warm cream-butter lettering CHIMEPUFF PICNIC on deep warm-berry espresso enamel.</desc>
+
+  <defs>
+    <!-- Warm carved cream-butter gradient harmonizing with glazed porcelain trim & frosted amber lanterns -->
+    <linearGradient id="creamButterFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="36%" stop-color="#FFF5D1"/>
+      <stop offset="76%" stop-color="#F5DA9A"/>
+      <stop offset="100%" stop-color="#E5BD6E"/>
+    </linearGradient>
+
+    <!-- Subtle warm-berry enamel sheen inside the dark plum cartouche (seamless zero-edge fade) -->
+    <radialGradient id="berryEnamelSheen" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#4A244E" stop-opacity="0.24"/>
+      <stop offset="62%" stop-color="#301836" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#28142E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Carved cream-butter & warm bakery-brass dimensional dining lettering filter -->
+    <filter id="carvedDiningTitle" x="-10%" y="-28%" width="120%" height="180%" color-interpolation-filters="sRGB">
+      <!-- Subtle warm butter-lantern glow -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.8" result="warmBlur"/>
+      <feFlood flood-color="#FFF1C2" flood-opacity="0.16" result="warmColor"/>
+      <feComposite in="warmColor" in2="warmBlur" operator="in" result="softGlow"/>
+
+      <!-- Deep espresso-plum drop shadow grounding letters onto glossy enamel -->
+      <feDropShadow dx="0" dy="6.5" stdDeviation="3.8" flood-color="#120616" flood-opacity="0.90" result="deepShadow"/>
+
+      <!-- Deep espresso-ink 3D extrusion -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="inkDilate"/>
+      <feOffset in="inkDilate" dx="1.8" dy="4.8" result="inkShift"/>
+      <feFlood flood-color="#1A0A20" flood-opacity="1" result="inkFlood"/>
+      <feComposite in="inkFlood" in2="inkShift" operator="in" result="inkExtrude"/>
+
+      <!-- Warm bakery-brass carved bevel step -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="brassDilate"/>
+      <feOffset in="brassDilate" dx="1.0" dy="2.5" result="brassShift"/>
+      <feFlood flood-color="#B97E34" flood-opacity="0.92" result="brassFlood"/>
+      <feComposite in="brassFlood" in2="brassShift" operator="in" result="brassBevel"/>
+
+      <!-- Crisp dark berry-espresso key outline around every glyph -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="keyDilate"/>
+      <feFlood flood-color="#1C0B22" flood-opacity="1" result="keyFlood"/>
+      <feComposite in="keyFlood" in2="keyDilate" operator="in" result="keyOutline"/>
+
+      <!-- Crisp warm-cream top-edge specular highlight -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="topBlur"/>
+      <feOffset in="topBlur" dx="0" dy="-1.4" result="topShift"/>
+      <feComposite in="SourceAlpha" in2="topShift" operator="out" result="specMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.74" result="specFlood"/>
+      <feComposite in="specFlood" in2="specMask" operator="in" result="topHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="softGlow"/>
+        <feMergeNode in="deepShadow"/>
+        <feMergeNode in="inkExtrude"/>
+        <feMergeNode in="brassBevel"/>
+        <feMergeNode in="keyOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="topHighlight"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Raw unmodified sculptural Chimepuff Picnic crest plate (1344 x 756 native) -->
+  <image id="emblem-plate"
+         href="chimepuff-picnic-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Subtle berry enamel sheen & bakery-brass dining flourishes (clear of brass cap & ribbon) -->
+  <g id="dining-ornaments" aria-hidden="true">
+    <ellipse cx="672" cy="468" rx="345" ry="64" fill="url(#berryEnamelSheen)"/>
+
+    <!-- Upper flanking hairline rules clearing the top-center Chimepuff brass cap -->
+    <g opacity="0.72">
+      <line x1="364" y1="414" x2="584" y2="414" stroke="#E0B462" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="760" y1="414" x2="980" y2="414" stroke="#E0B462" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="596" cy="414" r="2.6" fill="#AFF6DF"/>
+      <circle cx="748" cy="414" r="2.6" fill="#AFF6DF"/>
+
+      <!-- Lower gentle hairline rule above the curved brass ribbon -->
+      <line x1="376" y1="518" x2="646" y2="518" stroke="#E0B462" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="698" y1="518" x2="968" y2="518" stroke="#E0B462" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Tiny warm-cream steam-chord diamond pip -->
+      <path d="M 672 510 L 676 518 L 672 526 L 668 518 Z" fill="#FFF2C6"/>
+      <circle cx="655" cy="518" r="2.4" fill="#CA9CFF"/>
+      <circle cx="689" cy="518" r="2.4" fill="#CA9CFF"/>
+    </g>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (edit text directly here!) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: bold carved warm cream-butter serif lettering inside blank plum cartouche -->
+    <text id="sign-title"
+          x="672" y="491"
+          text-anchor="middle"
+          font-family="'Liberation Serif', 'Bitstream Charter', 'DejaVu Serif', Georgia, serif"
+          font-size="69"
+          font-weight="700"
+          letter-spacing="0.5"
+          fill="url(#creamButterFill)"
+          stroke="#1C0B22"
+          stroke-width="2.5"
+          paint-order="stroke fill"
+          filter="url(#carvedDiningTitle)">CHIMEPUFF PICNIC</text>
+  </g>
+</svg>

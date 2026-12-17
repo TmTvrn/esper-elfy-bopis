@@ -1,0 +1,194 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {registerHooks} from 'node:module'
+import {readFileSync} from 'node:fs'
+import * as T from '../../../../game/node_modules/three/build/three.module.js'
+import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {casting} from './casting.mjs'
+import {batchMesh,checkMesh} from './batch-mesh.mjs'
+import {buildFloor} from '../floor/plan.js'
+import {packs} from '../floor/cast-packs.js'
+import {batch2,polished,batch3,gallery} from '../floor/cabinet-casts.js'
+import {tour} from '../floor/tour.js'
+import {cartEye} from '../floor/shot-framing.js'
+import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
+const hook=registerHooks({resolve(id,ctx,next){
+  if(id==='three')return {url:new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href,shortCircuit:true}
+  return next(id,ctx)
+}})
+const {createAim}=await import('../floor/figure-aim.js')
+const {castGeometry}=await import('../floor/drippet.js')
+hook.deregister()
+
+const editions=[['pilot',batch2],['revised',polished],['third group',batch3],['gallery',gallery]]
+const ids=Object.keys({...batch2,...batch3,...gallery})
+const {accents,bays,extras,decorate}=buildFloor()
+const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
+const displays=[...bays,...extras]
+const aims=editions.map(()=>createAim(extras))
+function placement(p){
+  return new T.Matrix4().makeRotationY(p.ry).scale(new T.Vector3().setScalar(p.size)).setPosition(p.x,p.y,p.z)
+}
+function register(model,geometry,doubleSided=false,targets=aims){
+  const items=byModel.get(model)
+  if(!items?.length)return
+  const material=new T.MeshBasicMaterial({side:doubleSided?T.DoubleSide:T.FrontSide})
+  const mesh=new T.InstancedMesh(geometry,material,items.length)
+  items.forEach((p,i)=>mesh.setMatrixAt(i,placement(p)))
+  for(const target of targets)target.register(mesh,model,items)
+}
+
+// The incoming GLBs are only read as data. The loader is used exclusively
+// for the installed reference packs and competing figures in the aisle.
+const originals=new Map()
+for(const pack of packs){
+  const b=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
+  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
+  for(const mesh of scene.children){
+    const {model,baked}=mesh.userData
+    if(ids.includes(model)){
+      assert.ok(baked&&!mesh.userData.glass&&!originals.has(model),model)
+      originals.set(model,mesh.geometry)
+    }else if(baked)register(model,castGeometry(mesh))
+  }
+}
+
+// Match the close-up solids in hall.js and local carton transforms in
+// lab/geometry.js. Cull by bounds first, then measure to the actual faces.
+const shapes={
+  box:new T.BoxGeometry(),rod:new T.CylinderGeometry(.5,.5,1,12),
+  bead:new T.SphereGeometry(.5,12,8),bulb:new T.SphereGeometry(.5,8,5),
+  spire:new T.CylinderGeometry(.04,.5,1,12),gem:new T.OctahedronGeometry(.5)
+}
+const parts=[]
+function put(type,x,y,z,w,h,d,color,rx=0,ry=0,rz=0){
+  parts.push({type,center:new T.Vector3(x,y,z),scale:new T.Vector3(w,h,d),rotation:new T.Euler(rx,ry,rz,'YXZ')})
+}
+decorate({put,box:(...args)=>put('box',...args),ball:(x,y,z,r,c)=>put('bulb',x,y,z,r,r,r,c),label(){}})
+for(const b of displays){
+  const c=Math.cos(b.ry),s=Math.sin(b.ry)
+  for(const p of b.prims)if(['box','pack','card'].includes(p.kind)){
+    put('box',b.x+c*p.x+s*p.z,b.y+p.y+p.h/2,b.z-s*p.x+c*p.z,p.w,p.h,p.d||.004,null,p.rx,b.ry+p.ry,p.rz)
+  }
+}
+function clearances(geometry,p){
+  const matrix=placement(p),pos=geometry.attributes.position
+  const points=Array.from({length:pos.count},(_,i)=>new T.Vector3().fromBufferAttribute(pos,i).applyMatrix4(matrix))
+  const bounds=new T.Box3().setFromPoints(points)
+  assert.ok(Math.abs(bounds.min.y-p.y)<.001,'base offset')
+  const nearby=[],q=new T.Vector3(),range=.1
+  for(const {type,center,scale,rotation} of parts){
+    if(bounds.distanceToPoint(center)>scale.length()/2+range)continue
+    const m=new T.Matrix4().makeRotationFromEuler(rotation).scale(scale).setPosition(center)
+    const shape=shapes[type]
+    if(!shape.boundingBox)shape.computeBoundingBox()
+    const box=shape.boundingBox.clone().applyMatrix4(m)
+    const candidates=points.filter(v=>box.distanceToPoint(v)<range)
+    if(!candidates.length)continue
+    const pos=shape.attributes.position,idx=shape.index?.array,faces=[]
+    const point=i=>new T.Vector3().fromBufferAttribute(pos,idx?idx[i]:i).applyMatrix4(m)
+    for(let i=0;i<(idx?.length??pos.count);i+=3){
+      const face=new T.Triangle(point(i),point(i+1),point(i+2))
+      faces.push({face,plane:face.getPlane(new T.Plane())})
+    }
+    // Every shape here is convex. Negative distance means an embedded
+    // vertex, with magnitude equal to the shortest route out of the solid.
+    let distance=range
+    for(const v of candidates){
+      if(box.distanceToPoint(v)>Math.max(0,distance))continue
+      let depth=-Infinity,nearest=Infinity
+      for(const {face,plane} of faces){
+        depth=Math.max(depth,plane.distanceToPoint(v))
+        nearest=Math.min(nearest,face.closestPointToPoint(v,q).distanceToSquared(v))
+      }
+      distance=Math.min(distance,depth<=0?depth:Math.sqrt(nearest))
+    }
+    if(distance<range)nearby.push({distance,type,center:center.toArray()})
+  }
+  return nearby.sort((a,b)=>a.distance-b.distance)
+}
+
+// The portrait revisions deliberately correct several flattened or
+// truncated silhouettes. Lock the new proportions and still run the
+// physical clearances against every original and replacement below.
+const portraitBounds={
+  cone_tusker:[.591,.779,1],ranger_gecko:[1,.949,.726],
+  thornwail:[1,.927,.546],vitreel:[.578,1,.256]
+}
+const sizes=g=>{
+  g.computeBoundingBox()
+  return g.boundingBox.getSize(new T.Vector3()).toArray()
+}
+for(const [i,[name,edition]] of editions.entries()){
+  const aim=aims[i],label=name+' '
+  const studies=new Map()
+  for(const id of ids){
+    if(!Object.hasOwn(edition,id)){
+      register(id,originals.get(id),false,[aim])
+      continue
+    }
+    const path='../studies/neon/'+edition[id]
+    const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
+      {emissive:!['ranger_gecko','stripe_grinner','thornwail'].includes(id)})
+    const geometry=new T.BufferGeometry().setIndex(model.indices)
+    geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
+    register(id,geometry,model.doubleSided,[aim])
+    studies.set(id,{model,geometry})
+  }
+
+  for(const [id,{model,geometry}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
+    const stats=checkMesh(model)
+    const source=originals.get(id)
+    const oldTris=(source.index?.count??source.attributes.position.count)/3
+    // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
+    // shards and an iris. Cap this specific study at its reviewed cost.
+    if(edition===gallery&&id==='vitreel')assert.ok(stats.triangles<=3016)
+    else assert.ok(stats.triangles<oldTris)
+    const size=sizes(geometry),old=sizes(source)
+    assert.ok(Math.abs(Math.max(...size)-1)<.001)
+    const target=edition===gallery&&portraitBounds[id]
+    if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
+    else assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
+    const center=geometry.boundingBox.getCenter(new T.Vector3())
+    assert.ok(Math.hypot(center.x,center.z)<.001)
+    t.diagnostic(oldTris+' → '+stats.triangles+' triangles, '+stats.welded+' welded vertices, '+stats.shells+' shells, minimum corner dot '+stats.minDot.toFixed(3))
+    const gaps=[]
+    for(const p of byModel.get(id)){
+      // Check both sides of the comparison. Some characters hover so an
+      // empty neighbourhood is legal. Small positive values are plinth gaps.
+      for(const [name,g] of [['study',geometry],['packed',source]]){
+        const [near]=clearances(g,p)
+        if(!near)continue
+        assert.ok(near.distance>=-1e-6,id+' '+name+' at '+p.display+' touches '+JSON.stringify(near))
+        if(name==='study')gaps.push((near.distance*1000).toFixed(1))
+      }
+    }
+    t.diagnostic('nearest fixture gaps in mm, within 100 mm — '+gaps.join(', '))
+  })
+
+  test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
+    const roster=casting()
+    for(const id of Object.keys(edition)){
+      const {sites}=roster.find(r=>r.id===id)
+      assert.ok(sites.length,id)
+      for(const {key} of sites){
+        const stop=tour.find(v=>v.key===key)
+        const shots=[]
+        for(const eye of [PLAYER.eyeHeight,cartEye]){
+          const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
+          const view=aim.focus(stop,id,eye,visible)
+          assert.ok(view,id+' at '+key+' with eye '+eye)
+          assert.ok(Math.abs(view.pitch)<=PLAYER.maxPitch)
+          const hit=aim.hit({...stop,...view},eye)
+          assert.equal(hit?.model,id)
+          assert.equal(hit.miss,0)
+          const offset=Math.acos(Math.cos(view.yaw-hit.placement.ry))
+          assert.ok(offset<Math.PI/2,'back of '+id+' faces '+key)
+          shots.push(eye+' m eye, '+hit.distance.toFixed(2)+' m reach, '+Math.round(offset*180/Math.PI)+'° off axis')
+        }
+        t.diagnostic(id+' at '+key+' — '+shots.join(' / '))
+      }
+    }
+  })
+}

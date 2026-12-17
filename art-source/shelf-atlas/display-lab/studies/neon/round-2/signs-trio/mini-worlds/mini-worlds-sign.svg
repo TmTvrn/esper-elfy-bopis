@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mini Worlds — Glowing Roofline (Editable Sign Study)
+  ====================================================
+  Canvas: 1344 x 756 px (native 16:9 resolution of mini-worlds-plate.jpg; NOT upscaled)
+  Safe deep twilight fascia zone: x=276..1066 (cx=671, w=790), y=432..620 (arch y=396..654, cy=526)
+
+  HOW TO EDIT TEXT:
+  1. Department title: edit the text inside <text id="sign-title"> below.
+  2. Color swaps:      update stops in #titleFill (default warm antique-ivory #FFF7E2 -> #FFE7B8)
+                       or #storybookGold (warm honey gold #FFCE39 -> #FFF3C4).
+     All molded twilight-plum ink outlines, warm bronze bevel extrusions, and lantern-lit specular
+     highlights are applied via SVG filter (#storybookTitle), so editing <text> updates everything.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1344" height="756" viewBox="0 0 1344 756"
+     role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Mini Worlds — Glowing Roofline Department Sign</title>
+  <desc id="svgDesc">Sculpted 1990s miniature-dollhouse fascia signboard crowned by three pitched scalloped gables in dollhouse coral-red and lagoon-teal shingles with warm honey-lit circular attic windows, a brass weathervane topped by a glowing violet star jewel, and symmetrical dangling porch-light lanterns, featuring bold editable antique-ivory storybook lettering MINI WORLDS over deep twilight plum-teal.</desc>
+
+  <defs>
+    <!-- Warm antique-ivory to honey-champagne vertical gradient for carved storybook serif lettering -->
+    <linearGradient id="titleFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="38%" stop-color="#FFF7E2"/>
+      <stop offset="78%" stop-color="#FFE7B8"/>
+      <stop offset="100%" stop-color="#EBC37E"/>
+    </linearGradient>
+
+    <!-- Warm honey-gold gradient for delicate arched storybook filigree -->
+    <linearGradient id="storybookGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BD672F" stop-opacity="0.14"/>
+      <stop offset="20%" stop-color="#FFCE39" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFF3C4" stop-opacity="0.98"/>
+      <stop offset="80%" stop-color="#FFCE39" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#BD672F" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Soft twilight recess behind text to deepen contrast inside the signboard -->
+    <radialGradient id="fasciaSeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#111C2A" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#111C2A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111C2A" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Carved storybook signboard filter: twilight ink outline + warm bronze bevel + honey glow -->
+    <filter id="storybookTitle" x="-8%" y="-25%" width="116%" height="170%" color-interpolation-filters="sRGB">
+      <!-- Subtle warm lantern bloom -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6.0" result="warmBlur"/>
+      <feFlood flood-color="#FFF3C4" flood-opacity="0.18" result="warmFlood"/>
+      <feComposite in="warmFlood" in2="warmBlur" operator="in" result="lanternBloom"/>
+
+      <!-- Deep cast shadow onto twilight signboard -->
+      <feDropShadow dx="0" dy="7" stdDeviation="4.8" flood-color="#09111B" flood-opacity="0.92" result="castShadow"/>
+
+      <!-- Carved lower bevel extrusion in deep twilight-plum ink -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="extrudeAlpha"/>
+      <feOffset in="extrudeAlpha" dx="0" dy="4.2" result="extrudeShift"/>
+      <feFlood flood-color="#111926" flood-opacity="1" result="inkFlood"/>
+      <feComposite in="inkFlood" in2="extrudeShift" operator="in" result="extrudeBlock"/>
+
+      <!-- Warm bronze-gold lower lip glint -->
+      <feOffset in="SourceAlpha" dx="0" dy="2.2" result="bronzeShift"/>
+      <feFlood flood-color="#BD672F" flood-opacity="0.65" result="bronzeFlood"/>
+      <feComposite in="bronzeFlood" in2="bronzeShift" operator="in" result="bronzeRim"/>
+
+      <!-- Crisp twilight ink outline around every serif glyph -->
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="keyAlpha"/>
+      <feFlood flood-color="#141F2E" flood-opacity="0.98" result="keyFlood"/>
+      <feComposite in="keyFlood" in2="keyAlpha" operator="in" result="inkOutline"/>
+
+      <!-- Warm cream specular rim on top edge -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.0" result="blurTop"/>
+      <feOffset in="blurTop" dx="0" dy="-1.6" result="topShift"/>
+      <feComposite in="SourceAlpha" in2="topShift" operator="out" result="specMask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.62" result="specFlood"/>
+      <feComposite in="specFlood" in2="specMask" operator="in" result="innerHighlight"/>
+
+      <feMerge>
+        <feMergeNode in="lanternBloom"/>
+        <feMergeNode in="castShadow"/>
+        <feMergeNode in="extrudeBlock"/>
+        <feMergeNode in="bronzeRim"/>
+        <feMergeNode in="inkOutline"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="innerHighlight"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- LAYER 1: Raw unmodified sculptural emblem plate (1344 x 756 native) -->
+  <image id="emblem-plate"
+         href="mini-worlds-plate.jpg"
+         x="0" y="0" width="1344" height="756"
+         preserveAspectRatio="none"/>
+
+  <!-- LAYER 2: Gentle arched storybook gold filigree & star finial echoes inside fascia -->
+  <g id="fascia-ornaments" aria-hidden="true">
+    <ellipse cx="671" cy="526" rx="355" ry="86" fill="url(#fasciaSeat)"/>
+    <!-- Delicate arched crown & lower scrollwork echoing the signboard silhouette -->
+    <path d="M 555 446 Q 671 426 787 446" fill="none" stroke="url(#storybookGold)" stroke-width="2.2" opacity="0.82"/>
+    <path d="M 555 606 Q 671 626 787 606" fill="none" stroke="url(#storybookGold)" stroke-width="2.2" opacity="0.82"/>
+    <!-- Tiny 4-point storybook stars echoing the violet weathervane finial -->
+    <polygon points="671,425 674.5,432.5 682,436 674.5,439.5 671,447 667.5,439.5 660,436 667.5,432.5"
+             fill="#FFF3C4" stroke="#111926" stroke-width="1"/>
+    <polygon points="671,605 674.5,612.5 682,616 674.5,619.5 671,627 667.5,619.5 660,616 667.5,612.5"
+             fill="#CA9CFF" stroke="#111926" stroke-width="1"/>
+  </g>
+
+  <!-- LAYER 3: LIVE EDITABLE TYPOGRAPHY (edit text directly here!) -->
+  <g id="editable-typography">
+    <!-- EDITABLE MAIN TITLE: large bold antique-ivory carved storybook lettering inside x=276..1066 -->
+    <text id="sign-title"
+          x="671" y="558"
+          text-anchor="middle"
+          font-family="'Bitstream Charter', 'Liberation Serif', 'DejaVu Serif', Georgia, serif"
+          font-size="94"
+          font-weight="700"
+          letter-spacing="4.2"
+          fill="url(#titleFill)"
+          stroke="#111926"
+          stroke-width="2.8"
+          paint-order="stroke fill"
+          filter="url(#storybookTitle)">MINI WORLDS</text>
+  </g>
+</svg>

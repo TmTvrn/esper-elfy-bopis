@@ -1,0 +1,61 @@
+Title
+- Luna Line — Elevated Air-Shuttle Transit Crest (Non-Earth Local-Life Sign Study · Round 3)
+
+Location & scope
+- Branch: `neon/wonder-pilot`
+- Path: `art-source/shelf-atlas/display-lab/studies/neon/round-3/signs-local-life/luna-line/`
+- Non-runtime art, local-life emblem, typography & cart-eye readability study (zero edits to live signs, runtime code, or other studies).
+
+Save-Sparky local-life grounding & zero-Earth-animal compliance
+- Grounded in `origin/codex/wonder-shift:art-source/shelf-atlas/display-lab/casting/local-life.md` ("At Luna Line, follow the tip of the spiral above the passenger cabin. Veyro breathes air through the curl. As the chamber swells, its pressure needle tilts and the three outlets vent in sequence. The four taut moorings keep the cabin at the platform.") and `floor/luna-line.js` / `floor/arrival.js`.
+- STRICT ZERO-EARTH-ANIMAL AUDIT: Visually inspected on both `luna-line-plate.jpg` and `luna-line-preview.png` — ZERO birds, owls, cats, rabbits, dogs, bears, fish, ears, paws, wings, beaks, feathers, eyes, or faces anywhere. Every sculpted creature trait is pure Save-Sparky non-Earth Veyro mechanics:
+  - Sculpted translucent pearlescent moon-ivory and soft royal-violet ribbed breathing spiral air-chamber curl crowning the top center of the crest.
+  - Circular brushed-brass pressure-gauge dial with geometric brass tick notches (ZERO digits/letters) and a single bold tilted golden pressure needle nestled beside the spiral.
+  - Brushed lunar-brass riveted station rings braced by four taut diagonal golden mooring-cable anchor brackets with brass turnbuckles gripping all four corners.
+  - Three glowing aqua-mint (`#7AF2CD`) sequential circular pneumatic air-vent nozzles tucked cleanly into the lower bezel, anchored at bottom center by a faceted royal-violet Wonder Wheel 4-point star jewel (`#7540BC` / `#CA9CFF`).
+- Strictly ZERO generated text, letters, numbers, dial digits, or words anywhere inside the raw plate.
+
+Generation provenance & resolution honesty (per docs/production.html)
+- Tool / Model: Antigravity built-in `generate_image` tool (`AspectRatio: "16:9"`, `ImageName: "luna_line_plate"`).
+- Native resolution: 1344 x 756 px (16:9, 300 DPI).
+- Raw file integrity: SHA-256 `066d9e5d18a99efbb1a784646f9e7d4121d1a3b717aede773996bc74b8065349` (byte-identical unmodified raw `generate_image` output).
+- Zero artificial upscaling: `luna-line-plate.jpg` and `luna-line-preview.png` are preserved strictly at native 1344 x 756 resolution (0x upscale).
+- Isolation: Flat solid neutral #808080 orthographic studio ground (sampled corner RGB 128.0, 128.0, 127.9), zero perspective skew, zero cast shadows on the gray ground.
+- Verbatim generation prompt (exact string passed to `generate_image`):
+  "1990s flagship toy store sculpted dimensional elevated air-shuttle transit station crest, front-facing perfectly level orthographic view with zero perspective skew on a flat solid neutral #808080 mid-gray background, NO TEXT, NO LETTERS, NO NUMBERS, NO DIGITS, NO WORDS, NO FACES, NO EYES, NO BIRDS, NO OWLS, NO CATS, NO RABBITS, NO DOGS, NO BEARS, NO FISH, NO EARS, NO PAWS, NO WINGS, NO BEAKS, NO FEATHERS, NO EARTH ANIMALS anywhere. Distinctive bespoke dimensional silhouette (NOT a plain rectangle): center features a wide, generous, smooth, uniformly dark midnight-astronomy navy (#101A3B) enameled cartouche plate intentionally left completely blank, smooth, and empty inside for later typography overlay, framed by chunky brushed lunar-brass riveted circular-arch station rings and four taut diagonal golden mooring-cable anchor brackets with brass turnbuckles gripping the four corners of the frame. Crowning the top center of the crest is Veyro's signature non-Earth local-life emblem: a sculpted translucent pearlescent moon-ivory and soft royal-violet nautilus-like ribbed breathing spiral air-chamber curl (pure luminous glass-porcelain ribbed pneumatic coil with NO eyes and NO face) nestled beside a crisp circular brushed-brass pressure-gauge dial featuring geometric brass tick notches (NO numbers or letters on dial) and a single bold tilted golden pressure needle. Tucked cleanly into the lower brushed-brass bezel sill underneath the cartouche are three distinct glowing aqua-mint (#7AF2CD) sequential circular pneumatic air-vent nozzles with brass collars, anchored at bottom center by a faceted royal-violet Wonder Wheel 4-point star jewel (#7540BC / #CA9CFF). Collectible handcrafted painted resin, pearlescent porcelain, brushed lunar brass, and glowing aqua-mint glass flagship toy-store transit signage quality, crisp studio highlights, unmistakable silhouette readable from across a concourse, centered horizontally with generous flat #808080 neutral gray margin all around, zero cast shadows on the gray background, zero watermarks."
+
+Physical mounting scale & viewing-angle spec (grounded in floor/arrival.js & floor/luna-line.js + 0.95 m cart-eye / 75 deg vFOV / 1080p)
+- Active crest silhouette in native plate: 924 x 632 px (bbox x=210..1133, y=66..697).
+- Proposed physical mounting footprint: 2.35 m W x 1.61 m H active crest (full 16:9 canvas span = 3.42 m W x 1.92 m H; grounded in `floor/arrival.js` elevated Luna Line gondola gantry & boarding arch).
+- Mounting elevation: center Y = 3.40 m above boarding platform deck (lower Wonder Wheel star jewel sill Y = 2.59 m, clearing passengers & cart sightlines).
+- Downward tilt pitch: -12 deg toward the arrival forecourt & concourse crossing.
+- 8.0 m concourse approach (3D dist = 8.37 m, sightline elevation = +17.0 deg, face incidence = 5.0 deg):
+  - Projected 1080p size (f = 703.74 px): full plate 288 x 162 px; active crest 198 px W; title cap height = 15.8 px (8.8 px at 160 px reference width).
+- 2.0 m boarding-platform stop (3D dist = 3.16 m, sightline elevation = +50.8 deg, face incidence = 38.8 deg):
+  - Projected 1080p size: full plate 761 x 428 px; active crest 523 px W; title cap height = 41.9 px (26.4 px at 480x270 stop reference).
+
+Editable text instructions
+- Open `luna-line-sign.svg` in any text editor, Inkscape, Illustrator, or Figma.
+- Station title: edit `<text id="sign-title">` (currently `LUNA LINE`). Safe inner dark midnight-astronomy navy enameled zone is `x=335..1009` (`cx=672`, `w=674`), `y=298..454` (`cy=376`, `h=156`), safely clearing the top Veyro spiral & pressure dial, side riveted lunar-brass rings, and lower aqua-mint air-vent bezel.
+- Color swaps: edit `<linearGradient id="moonIvoryFill">` stops or the brushed lunar-brass bevel (`#B8924C`) inside `<filter id="carvedTransitTitle">`. All carved extrusions, lunar-brass bevel steps, deep midnight-navy ink outlines, and top moon-white highlights update dynamically when `<text>` wording changes.
+- Re-render preview at native 1:1 resolution:
+  /usr/bin/google-chrome --headless=new --disable-gpu --no-sandbox --window-size=1344,756 --hide-scrollbars --force-device-scale-factor=1 --screenshot=luna-line-preview.png "file://$(pwd)/luna-line-sign.svg"
+
+Typography & palette swatches (grounded in floor/luna-line.js & floor/arrival.js)
+- Title font stack:           'Liberation Sans', 'DejaVu Sans', Arial, sans-serif (700 bold, 104 px, +4.2 tracking; measured rendered cap height = 74 px, word width = 573 px, bbox x=385..957, y=342..415)
+- Sampled enamel BG (mean):   #151F3A (RGB 21, 31, 58)
+- Sampled enamel BG (p90):    #1B2641 (RGB 27, 38, 65)
+- Carved moon-ivory fill:     #FFFFFF -> #F6F8FF -> #DFE8FF -> #C5D4F6
+- Brushed lunar-brass bevel:  #B8924C / #D9B76F
+- Sequential aqua-mint vents: #7AF2CD
+- Wonder Wheel violet jewel:  #7540BC / #CA9CFF
+
+WCAG 2.2 contrast verification (sampled raw blank midnight-navy enamel x=355..988, y=310..444)
+- Primary fill (#F6F8FF) vs mean BG (#151F3A):        15.42:1 (PASS AAA >= 7:1; exceeds >= 13:1 target)
+- Primary fill (#F6F8FF) vs brightest p90 (#1B2641):  14.13:1 (PASS AAA >= 7:1; exceeds >= 13:1 target)
+- Lower ivory fill (#DFE8FF) vs mean BG (#151F3A):    13.34:1 (PASS AAA >= 7:1; exceeds >= 13:1 target)
+- Lower ivory fill (#DFE8FF) vs brightest p90:        12.23:1 (PASS AAA)
+- Verified legible in both full color and Rec.709 grayscale at native 1:1, 2 m stop (480x270), and 8 m approach on `../local_life_signs_qa.png`.
+
+License & rights
+- Wholly original concept study created for the Esper Elfy BOPIS Wonder Wheel pilot. No third-party IP, licensed characters, Earth-animal silhouettes, or real-world brand marks. Keep this provenance note paired with the image assets outside any CC0-only bundle until generated-asset release rights are signed off (per docs/production.html).

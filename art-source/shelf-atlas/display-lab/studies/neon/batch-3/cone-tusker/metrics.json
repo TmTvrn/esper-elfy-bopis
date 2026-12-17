@@ -1,0 +1,80 @@
+{
+  "asset": "cone_tusker_b3 (Lodecone)",
+  "model": "cone_tusker",
+  "study": "neon-batch-3",
+  "material": "M_ConeTusker_B3",
+  "materials": 1,
+  "uv_layers": 1,
+  "embedded_images": 4,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "source_measured_from": "reimported_cone_tusker_b3.glb",
+  "triangles": 3344,
+  "raw_gltf_vertices": 4014,
+  "position_welded_vertices": 1814,
+  "raw_components": 531,
+  "position_welded_shells": 71,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02423,
+    0.01845
+  ],
+  "uv_bounds_max": [
+    0.96401,
+    0.96614
+  ],
+  "opposing_normal_faces": 0,
+  "any_corner_opposing_faces": 0,
+  "min_unit_mean_vn_dot_gn": 0.89398,
+  "min_corner_vn_dot_gn": 0.24934,
+  "bbox_min_blender_xyz": [
+    -0.2127,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.2127,
+    0.5,
+    0.39812
+  ],
+  "dimensions_blender_xyz": [
+    0.42539,
+    1.0,
+    0.39812
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "comparison_vs_original": {
+    "original_raw_glb_triangles": 14020,
+    "original_unique_triangles": 6813,
+    "original_duplicate_pct": 51.4,
+    "original_shells": 32,
+    "original_dimensions_xyz": [
+      0.42726,
+      1.0,
+      0.37843
+    ],
+    "triangle_reduction_vs_raw_pct": 76.15,
+    "triangle_reduction_vs_unique_pct": 50.92
+  },
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker/cone_tusker_b3.glb",
+    "  3344 triangles, 4014 positions, 4014 normals, 4014 UV0",
+    "  Mesh-local XYZ [-0.212696, 0, -0.5] to [0.212696, 0.398117, 0.5], size [0.425392, 0.398117, 1]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ]
+}

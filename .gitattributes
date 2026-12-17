@@ -7,3 +7,12 @@
 *.ogg   filter=lfs diff=lfs merge=lfs -text
 *.glb   filter=lfs diff=lfs merge=lfs -text
 *.fbx   filter=lfs diff=lfs merge=lfs -text
+
+# A full private clone keeps the source art and internal work. Source archives
+# omit them. The public game ships only the contents of game/dist.
+/art-source export-ignore
+/art-source/** export-ignore
+/research export-ignore
+/research/** export-ignore
+/coordination export-ignore
+/coordination/** export-ignore

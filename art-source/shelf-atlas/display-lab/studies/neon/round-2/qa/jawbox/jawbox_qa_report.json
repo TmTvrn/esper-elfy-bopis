@@ -1,0 +1,1057 @@
+{
+  "audit": "Neon Round-2 Independent QA \u2014 Jawbox Theater & Sign Study (Checkpoint 2)",
+  "glb_audits": {
+    "animated": {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2.glb",
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2.glb\n  32840 triangles, 62780 positions, 62780 normals, 62780 UV0\n  Mesh-local XYZ [-1.9, 0, -0.256] to [1.9, 4.542844, 1.478], size [3.8, 4.542844, 1.734]\n  10 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 512\u00d7512, normal \u2192 #0 image/png 512\u00d7512, baseColor \u2192 #4 image/png 1024\u00d7512, metallicRoughness \u2192 #5 image/png 512\u00d7256, normal \u2192 #3 image/png 512\u00d7256, baseColor \u2192 #8 image/png 1024\u00d71024, metallicRoughness \u2192 #9 image/png 512\u00d7512, normal \u2192 #7 image/png 512\u00d7512, emissive \u2192 #6 image/png 512\u00d7512",
+        "stderr": ""
+      },
+      "raw_gltf": {
+        "file_size_bytes": 3975712,
+        "sha256": "6c70f10aa00bb800e808110910b0ef531c3c02e225b8a7fffddbfd56703e7129",
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0",
+          "extras": {
+            "displayConcept": "Jawbox Theater Round 2 (Freestanding Showcase)",
+            "reducedMotionFallback": "jawbox_theater_r2_open.glb"
+          }
+        },
+        "material_count": 3,
+        "material_names": [
+          "M_Jawbox_ArchTrim",
+          "M_Jawbox_MarqueeSign",
+          "M_Jawbox_TheaterAndStock"
+        ],
+        "animation_names": [
+          "JawShutters_Cycle"
+        ],
+        "raw_gltf_triangles": 32840,
+        "raw_gltf_vertices": 62780,
+        "embedded_image_count": 10,
+        "embedded_images": [
+          {
+            "index": 0,
+            "name": "M_Jawbox_ArchTrim_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 233910,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 1,
+            "name": "M_Jawbox_ArchTrim_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 418857,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 2,
+            "name": "M_Jawbox_ArchTrim_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 124646,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 3,
+            "name": "M_Jawbox_MarqueeSign_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 160341,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 4,
+            "name": "M_Jawbox_MarqueeSign_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 512,
+            "byte_length": 589895,
+            "rgba8_mipmap_mib": 2.6667
+          },
+          {
+            "index": 5,
+            "name": "M_Jawbox_MarqueeSign_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 61591,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 6,
+            "name": "M_Jawbox_TheaterAndStock_emi",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 18650,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 7,
+            "name": "M_Jawbox_TheaterAndStock_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 50689,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 8,
+            "name": "M_Jawbox_TheaterAndStock_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 61367,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 9,
+            "name": "M_Jawbox_TheaterAndStock_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 10748,
+            "rgba8_mipmap_mib": 1.3333
+          }
+        ],
+        "estimated_vram_rgba8_mipmaps_mib": 21.3333
+      },
+      "reimported": {
+        "mesh_object_count": 40,
+        "triangles": 32840,
+        "blender_raw_vertices": 62780,
+        "welded_vertices_per_mesh_sum_1e5": 17096,
+        "welded_vertices_global_1e5": 17096,
+        "topology": {
+          "NM": 0,
+          "B": 0,
+          "W": 0,
+          "degenerate_faces": 0,
+          "total_shells": 338,
+          "inverted_shells": 0,
+          "total_uv_tris": 32840,
+          "zero_area_uv_tris": 0,
+          "oob_uvs": 0,
+          "issues": [],
+          "passed": true
+        },
+        "world_bounds": {
+          "blender_min_xyz": [
+            -1.9,
+            -1.478,
+            -0.0
+          ],
+          "blender_max_xyz": [
+            1.9,
+            0.0,
+            4.54284
+          ],
+          "size_xyz_m": [
+            3.8,
+            1.478,
+            4.54284
+          ],
+          "gltf_max_depth_m": 1.478,
+          "gltf_min_depth_m": -0.0
+        },
+        "shutters_world_bounds": {
+          "blender_min_xyz": [
+            -1.025,
+            -1.1136,
+            1.853
+          ],
+          "blender_max_xyz": [
+            1.025,
+            -0.96,
+            3.451
+          ],
+          "size_xyz_m": [
+            2.05,
+            0.1536,
+            1.598
+          ],
+          "gltf_max_depth_m": 1.1136,
+          "gltf_min_depth_m": 0.96
+        },
+        "shutter_x_span_m": 2.05
+      },
+      "budgets_passed": true
+    },
+    "open": {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_open.glb",
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_open.glb\n  32840 triangles, 62780 positions, 62780 normals, 62780 UV0\n  Mesh-local XYZ [-1.9, 0, -0.256] to [1.9, 4.542844, 1.478], size [3.8, 4.542844, 1.734]\n  10 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 512\u00d7512, normal \u2192 #0 image/png 512\u00d7512, baseColor \u2192 #4 image/png 1024\u00d7512, metallicRoughness \u2192 #5 image/png 512\u00d7256, normal \u2192 #3 image/png 512\u00d7256, baseColor \u2192 #8 image/png 1024\u00d71024, metallicRoughness \u2192 #9 image/png 512\u00d7512, normal \u2192 #7 image/png 512\u00d7512, emissive \u2192 #6 image/png 512\u00d7512",
+        "stderr": ""
+      },
+      "raw_gltf": {
+        "file_size_bytes": 3969740,
+        "sha256": "cba1bb0c0baabb141bcf962eec91fdd073f34e92deba8db92b5ab986b829b3b4",
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0",
+          "extras": {
+            "displayConcept": "Jawbox Theater Round 2 (Freestanding Showcase)",
+            "pose": "open",
+            "prefersReducedMotionDefault": true,
+            "defaultPose": "prefers-reduced-motion"
+          }
+        },
+        "material_count": 3,
+        "material_names": [
+          "M_Jawbox_ArchTrim",
+          "M_Jawbox_MarqueeSign",
+          "M_Jawbox_TheaterAndStock"
+        ],
+        "animation_names": [],
+        "raw_gltf_triangles": 32840,
+        "raw_gltf_vertices": 62780,
+        "embedded_image_count": 10,
+        "embedded_images": [
+          {
+            "index": 0,
+            "name": "M_Jawbox_ArchTrim_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 233910,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 1,
+            "name": "M_Jawbox_ArchTrim_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 418857,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 2,
+            "name": "M_Jawbox_ArchTrim_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 124646,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 3,
+            "name": "M_Jawbox_MarqueeSign_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 160341,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 4,
+            "name": "M_Jawbox_MarqueeSign_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 512,
+            "byte_length": 589895,
+            "rgba8_mipmap_mib": 2.6667
+          },
+          {
+            "index": 5,
+            "name": "M_Jawbox_MarqueeSign_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 61591,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 6,
+            "name": "M_Jawbox_TheaterAndStock_emi",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 18650,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 7,
+            "name": "M_Jawbox_TheaterAndStock_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 50689,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 8,
+            "name": "M_Jawbox_TheaterAndStock_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 61367,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 9,
+            "name": "M_Jawbox_TheaterAndStock_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 10748,
+            "rgba8_mipmap_mib": 1.3333
+          }
+        ],
+        "estimated_vram_rgba8_mipmaps_mib": 21.3333
+      },
+      "reimported": {
+        "mesh_object_count": 40,
+        "triangles": 32840,
+        "blender_raw_vertices": 62780,
+        "welded_vertices_per_mesh_sum_1e5": 17096,
+        "welded_vertices_global_1e5": 17096,
+        "topology": {
+          "NM": 0,
+          "B": 0,
+          "W": 0,
+          "degenerate_faces": 0,
+          "total_shells": 338,
+          "inverted_shells": 0,
+          "total_uv_tris": 32840,
+          "zero_area_uv_tris": 0,
+          "oob_uvs": 0,
+          "issues": [],
+          "passed": true
+        },
+        "world_bounds": {
+          "blender_min_xyz": [
+            -1.9,
+            -1.478,
+            -0.0
+          ],
+          "blender_max_xyz": [
+            1.9,
+            0.0,
+            4.54284
+          ],
+          "size_xyz_m": [
+            3.8,
+            1.478,
+            4.54284
+          ],
+          "gltf_max_depth_m": 1.478,
+          "gltf_min_depth_m": -0.0
+        },
+        "shutters_world_bounds": {
+          "blender_min_xyz": [
+            -1.785,
+            -1.0836,
+            1.853
+          ],
+          "blender_max_xyz": [
+            1.785,
+            -0.93,
+            3.451
+          ],
+          "size_xyz_m": [
+            3.57,
+            0.1536,
+            1.598
+          ],
+          "gltf_max_depth_m": 1.0836,
+          "gltf_min_depth_m": 0.93
+        },
+        "shutter_x_span_m": 3.57
+      },
+      "budgets_passed": true
+    },
+    "closed": {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_closed.glb",
+      "check_sculpt": {
+        "exit_code": 0,
+        "passed": true,
+        "stdout": "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/round-2/jawbox-theater/jawbox_theater_r2_closed.glb\n  32840 triangles, 62780 positions, 62780 normals, 62780 UV0\n  Mesh-local XYZ [-1.9, 0, -0.256] to [1.9, 4.542844, 1.478], size [3.8, 4.542844, 1.734]\n  10 embedded images baseColor \u2192 #1 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 512\u00d7512, normal \u2192 #0 image/png 512\u00d7512, baseColor \u2192 #4 image/png 1024\u00d7512, metallicRoughness \u2192 #5 image/png 512\u00d7256, normal \u2192 #3 image/png 512\u00d7256, baseColor \u2192 #8 image/png 1024\u00d71024, metallicRoughness \u2192 #9 image/png 512\u00d7512, normal \u2192 #7 image/png 512\u00d7512, emissive \u2192 #6 image/png 512\u00d7512",
+        "stderr": ""
+      },
+      "raw_gltf": {
+        "file_size_bytes": 3969528,
+        "sha256": "66693b4e31b55aaa6501cc96ef3d9c929b4e7c84ce3b0d0ff2eacdf26f13e137",
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0",
+          "extras": {
+            "displayConcept": "Jawbox Theater Round 2 (Freestanding Showcase)",
+            "pose": "closed",
+            "prefersReducedMotionDefault": false
+          }
+        },
+        "material_count": 3,
+        "material_names": [
+          "M_Jawbox_ArchTrim",
+          "M_Jawbox_MarqueeSign",
+          "M_Jawbox_TheaterAndStock"
+        ],
+        "animation_names": [],
+        "raw_gltf_triangles": 32840,
+        "raw_gltf_vertices": 62780,
+        "embedded_image_count": 10,
+        "embedded_images": [
+          {
+            "index": 0,
+            "name": "M_Jawbox_ArchTrim_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 233910,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 1,
+            "name": "M_Jawbox_ArchTrim_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 418857,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 2,
+            "name": "M_Jawbox_ArchTrim_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 124646,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 3,
+            "name": "M_Jawbox_MarqueeSign_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 160341,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 4,
+            "name": "M_Jawbox_MarqueeSign_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 512,
+            "byte_length": 589895,
+            "rgba8_mipmap_mib": 2.6667
+          },
+          {
+            "index": 5,
+            "name": "M_Jawbox_MarqueeSign_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 256,
+            "byte_length": 61591,
+            "rgba8_mipmap_mib": 0.6667
+          },
+          {
+            "index": 6,
+            "name": "M_Jawbox_TheaterAndStock_emi",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 18650,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 7,
+            "name": "M_Jawbox_TheaterAndStock_nrm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 50689,
+            "rgba8_mipmap_mib": 1.3333
+          },
+          {
+            "index": 8,
+            "name": "M_Jawbox_TheaterAndStock_base",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 1024,
+            "height": 1024,
+            "byte_length": 61367,
+            "rgba8_mipmap_mib": 5.3333
+          },
+          {
+            "index": 9,
+            "name": "M_Jawbox_TheaterAndStock_orm",
+            "mimeType": "image/png",
+            "decoded_format": "PNG",
+            "mode": "RGB",
+            "width": 512,
+            "height": 512,
+            "byte_length": 10748,
+            "rgba8_mipmap_mib": 1.3333
+          }
+        ],
+        "estimated_vram_rgba8_mipmaps_mib": 21.3333
+      },
+      "reimported": {
+        "mesh_object_count": 40,
+        "triangles": 32840,
+        "blender_raw_vertices": 62780,
+        "welded_vertices_per_mesh_sum_1e5": 17096,
+        "welded_vertices_global_1e5": 17096,
+        "topology": {
+          "NM": 0,
+          "B": 0,
+          "W": 0,
+          "degenerate_faces": 0,
+          "total_shells": 338,
+          "inverted_shells": 0,
+          "total_uv_tris": 32840,
+          "zero_area_uv_tris": 0,
+          "oob_uvs": 0,
+          "issues": [],
+          "passed": true
+        },
+        "world_bounds": {
+          "blender_min_xyz": [
+            -1.9,
+            -1.478,
+            -0.0
+          ],
+          "blender_max_xyz": [
+            1.9,
+            0.0,
+            4.54284
+          ],
+          "size_xyz_m": [
+            3.8,
+            1.478,
+            4.54284
+          ],
+          "gltf_max_depth_m": 1.478,
+          "gltf_min_depth_m": -0.0
+        },
+        "shutters_world_bounds": {
+          "blender_min_xyz": [
+            -1.025,
+            -1.1136,
+            1.853
+          ],
+          "blender_max_xyz": [
+            1.025,
+            -0.96,
+            3.451
+          ],
+          "size_xyz_m": [
+            2.05,
+            0.1536,
+            1.598
+          ],
+          "gltf_max_depth_m": 1.1136,
+          "gltf_min_depth_m": 0.96
+        },
+        "shutter_x_span_m": 2.05
+      },
+      "budgets_passed": true
+    }
+  },
+  "open_vs_closed_verification": {
+    "open_sha256": "cba1bb0c0baabb141bcf962eec91fdd073f34e92deba8db92b5ab986b829b3b4",
+    "closed_sha256": "66693b4e31b55aaa6501cc96ef3d9c929b4e7c84ce3b0d0ff2eacdf26f13e137",
+    "distinct_sha256": true,
+    "closed_shutter_x_span_m": 2.05,
+    "open_shutter_x_span_m": 3.57,
+    "shutter_x_span_delta_m": 1.52,
+    "distinct_shutter_span": true,
+    "open_asset_extras": {
+      "displayConcept": "Jawbox Theater Round 2 (Freestanding Showcase)",
+      "pose": "open",
+      "prefersReducedMotionDefault": true,
+      "defaultPose": "prefers-reduced-motion"
+    },
+    "prefersReducedMotionDefault_true": true,
+    "passed": true
+  },
+  "penetration_and_sweep_audit": {
+    "frames_checked": [
+      1,
+      10,
+      20,
+      30,
+      35,
+      45,
+      50,
+      65,
+      80,
+      95,
+      110,
+      120
+    ],
+    "per_frame": {
+      "frame_1": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.05,
+        "shutter_front_depth_m": 1.1136,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_10": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.05,
+        "shutter_front_depth_m": 1.1136,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_20": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.05,
+        "shutter_front_depth_m": 1.1136,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_30": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.44407,
+        "shutter_front_depth_m": 1.10582,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_35": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.81,
+        "shutter_front_depth_m": 1.0986,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_45": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 3.45741,
+        "shutter_front_depth_m": 1.08582,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_50": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 3.57,
+        "shutter_front_depth_m": 1.0836,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_65": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 3.57,
+        "shutter_front_depth_m": 1.0836,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_80": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 3.57,
+        "shutter_front_depth_m": 1.0836,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_95": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.81,
+        "shutter_front_depth_m": 1.0986,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_110": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.05,
+        "shutter_front_depth_m": 1.1136,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      },
+      "frame_120": {
+        "shutter_left_vs_right_overlaps": 0,
+        "shutters_vs_carcass_plinth_brass_columns_overlaps": 0,
+        "brass_columns_marquee_vs_carcass_plinth_pediment_overlaps": 0,
+        "brass_plus_rail_vs_chassis_overlaps": 0,
+        "shutter_x_span_m": 2.05,
+        "shutter_front_depth_m": 1.1136,
+        "full_display_max_depth_m": 1.478,
+        "overlap_details": []
+      }
+    },
+    "total_overlapping_pairs_across_all_12_frames": 0,
+    "shutter_x_span_min_m": 2.05,
+    "shutter_x_span_max_m": 3.57,
+    "shutter_travel_delta_m": 1.52,
+    "max_depth_m": 1.478,
+    "bay_depth_limit_m": 1.52,
+    "depth_cap_target_m": 1.48,
+    "walkway_intrusion_m": 0.0,
+    "max_shutter_front_depth_m": 1.1136,
+    "closed_frame_1_clearances_mm": {
+      "left_teeth_to_right_gum_mm": 25.0,
+      "right_teeth_to_left_gum_mm": 25.92,
+      "left_teeth_to_right_teeth_mm": 18.61,
+      "brass_hardware_to_carcass_mm": 2.0,
+      "brass_hardware_to_plinth_mm": 2.0,
+      "columns_brass_to_carcass_mm": 4.0,
+      "columns_brass_to_plinth_mm": 5.0,
+      "marquee_frame_to_pediment_mm": 4.0
+    },
+    "cart_eye_095m_occlusion_raycast": {
+      "Marquee_SignPlaque": {
+        "dist_2.0m": {
+          "camera_pos_blender": [
+            0.0,
+            -3.478,
+            0.95
+          ],
+          "samples_tested": 72,
+          "occluded_samples": 0,
+          "occlusion_pct": 0.0
+        },
+        "dist_8.0m": {
+          "camera_pos_blender": [
+            0.0,
+            -9.478,
+            0.95
+          ],
+          "samples_tested": 72,
+          "occluded_samples": 0,
+          "occlusion_pct": 0.0
+        }
+      },
+      "StageApron_RailPlate": {
+        "dist_2.0m": {
+          "camera_pos_blender": [
+            0.0,
+            -3.478,
+            0.95
+          ],
+          "samples_tested": 72,
+          "occluded_samples": 0,
+          "occlusion_pct": 0.0
+        },
+        "dist_8.0m": {
+          "camera_pos_blender": [
+            0.0,
+            -9.478,
+            0.95
+          ],
+          "samples_tested": 72,
+          "occluded_samples": 0,
+          "occlusion_pct": 0.0
+        }
+      }
+    },
+    "passed": true
+  },
+  "sign_and_projection_audit": {
+    "native_plate_px": [
+      1344,
+      756
+    ],
+    "preview_png_px": [
+      1344,
+      756
+    ],
+    "rail_png_px": [
+      1024,
+      128
+    ],
+    "native_1344x756_verified": true,
+    "sign_svg": {
+      "valid_xml": true,
+      "width": "1344",
+      "height": "756",
+      "viewBox": "0 0 1344 756",
+      "live_text_elements": [
+        {
+          "id": "sign-title",
+          "text": "JAWBOX THEATER",
+          "font_size": "96"
+        }
+      ]
+    },
+    "rail_svg": {
+      "valid_xml": true,
+      "width": "1024",
+      "height": "128",
+      "viewBox": "0 0 1024 128",
+      "live_text_elements": [
+        {
+          "id": "rail-subtitle",
+          "text": "CABINET 13 \u00b7 LIVE MINIATURE STAGE",
+          "font_size": "60"
+        }
+      ]
+    },
+    "live_editable_text_verified": true,
+    "verbatim_prompt_present_in_txt": true,
+    "wcag_22_contrast": {
+      "top_marquee_ivory_vs_sampled_velvet_mean": {
+        "fg_hex": "#FFF3DC",
+        "bg_rgb_mean": [
+          72.9,
+          16.6,
+          42.9
+        ],
+        "contrast_ratio": 13.7,
+        "wcag_22_aaa_pass": true
+      },
+      "top_marquee_ivory_vs_sampled_velvet_p90": {
+        "fg_hex": "#FFF3DC",
+        "bg_rgb_p90": [
+          89.0,
+          24.0,
+          57.0
+        ],
+        "contrast_ratio": 11.83,
+        "wcag_22_aaa_pass": true
+      },
+      "rail_plate_ivory_vs_bg_mid": {
+        "fg_hex": "#FFF3DC",
+        "bg_hex": "#150F27",
+        "contrast_ratio": 16.92,
+        "wcag_22_aaa_pass": true
+      },
+      "rail_plate_ivory_vs_bg_top": {
+        "fg_hex": "#FFF3DC",
+        "bg_hex": "#22133A",
+        "contrast_ratio": 15.63,
+        "wcag_22_aaa_pass": true
+      }
+    },
+    "wcag_22_all_aaa": true,
+    "projection_1080p_75vfov_095m": {
+      "camera_spec": {
+        "width": 1920,
+        "height": 1080,
+        "vfov_deg": 75.0,
+        "f_y_px": 703.742,
+        "cart_eye_z_m": 0.95
+      },
+      "top_marquee": {
+        "front_center_blender": [
+          0.0,
+          -1.3875,
+          4.1311
+        ],
+        "slant_height_m": 0.778,
+        "pitch_downward_deg": 10.0,
+        "preview_measured_cap_height_px": 64,
+        "embedded_glb_tex_cap_height_px": 63,
+        "embedded_glb_tex_height_px": 512,
+        "physical_cap_height_mm": 95.73,
+        "distances": {
+          "2.0m": {
+            "distance_from_lip_m": 2.0,
+            "camera_blender_xyz": [
+              0.0,
+              -3.478,
+              0.95
+            ],
+            "elevation_deg": 56.69,
+            "inside_level_75deg_vfov": false,
+            "projected_cap_height_level_px": 40.25,
+            "projected_cap_height_aimed_px": 12.14
+          },
+          "3.5m": {
+            "distance_from_lip_m": 3.5,
+            "camera_blender_xyz": [
+              0.0,
+              -4.978,
+              0.95
+            ],
+            "elevation_deg": 41.54,
+            "inside_level_75deg_vfov": false,
+            "projected_cap_height_level_px": 21.37,
+            "projected_cap_height_aimed_px": 11.97
+          },
+          "4.5m": {
+            "distance_from_lip_m": 4.5,
+            "camera_blender_xyz": [
+              0.0,
+              -5.978,
+              0.95
+            ],
+            "elevation_deg": 34.72,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 16.22,
+            "projected_cap_height_aimed_px": 10.96
+          },
+          "8.0m": {
+            "distance_from_lip_m": 8.0,
+            "camera_blender_xyz": [
+              0.0,
+              -9.478,
+              0.95
+            ],
+            "elevation_deg": 21.46,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 8.77,
+            "projected_cap_height_aimed_px": 7.59
+          }
+        }
+      },
+      "eye_height_rail_plate": {
+        "front_center_blender": [
+          0.0,
+          -1.478,
+          1.762
+        ],
+        "width_m": 1.6,
+        "height_m": 0.2,
+        "png_measured_cap_height_px": 41,
+        "png_height_px": 128,
+        "physical_cap_height_mm": 64.06,
+        "distances": {
+          "2.0m": {
+            "distance_from_lip_m": 2.0,
+            "camera_blender_xyz": [
+              0.0,
+              -3.478,
+              0.95
+            ],
+            "elevation_deg": 22.1,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 22.54,
+            "projected_cap_height_aimed_px": 19.35
+          },
+          "3.5m": {
+            "distance_from_lip_m": 3.5,
+            "camera_blender_xyz": [
+              0.0,
+              -4.978,
+              0.95
+            ],
+            "elevation_deg": 13.06,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 12.88,
+            "projected_cap_height_aimed_px": 12.22
+          },
+          "4.5m": {
+            "distance_from_lip_m": 4.5,
+            "camera_blender_xyz": [
+              0.0,
+              -5.978,
+              0.95
+            ],
+            "elevation_deg": 10.23,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 10.02,
+            "projected_cap_height_aimed_px": 9.7
+          },
+          "8.0m": {
+            "distance_from_lip_m": 8.0,
+            "camera_blender_xyz": [
+              0.0,
+              -9.478,
+              0.95
+            ],
+            "elevation_deg": 5.8,
+            "inside_level_75deg_vfov": true,
+            "projected_cap_height_level_px": 5.64,
+            "projected_cap_height_aimed_px": 5.58
+          }
+        }
+      }
+    },
+    "passed": true
+  },
+  "overall_technical_status": "PASS"
+}

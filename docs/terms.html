@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms · Esper Elfy BOPIS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcf59" d="M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0"/><circle cx="26" cy="5" r="3" fill="#fa7465"/></svg> Esper Elfy <span>/ BOPIS</span></a>
+  <nav aria-label="Design guide">
+    <a href="index.html">Game</a>
+    <a href="art.html">Art direction</a>
+    <a href="production.html">Production</a>
+    <a href="terms.html" aria-current="page">Terms</a>
+  </nav>
+</header>
+<main>
+<div class="intro">
+  <p class="eyebrow">Reference &nbsp; / &nbsp; 344 original terms + 28 additions</p>
+  <h1>What earns its place?</h1>
+  <p>Use the basics. Test an idea against a visible problem. Save the rest for later or skip it for this game. These recommendations help choose a technique for a specific job.</p>
+  <p class="note">The pasted list has 345 entries across 17 topics. “Cloud Shadows” appears twice. The <a href="https://www.teapawt.org/mrlnonai">indexed copy</a> also ends with Render Graph. No further installment was verified. The BOPIS additions are ours.</p>
+</div>
+<form class="filters" id="filters" role="search">
+  <div class="toolbar">
+    <input type="search" id="query" placeholder="Search terms or problems" aria-label="Search terms or problems">
+    <select id="topic" aria-label="Topic">
+      <option value="">All topics</option>
+      <option>BOPIS additions</option>
+      <option>Lighting</option>
+      <option>Shadows &amp; Occlusion</option>
+      <option>Reflections</option>
+      <option>Ray Tracing &amp; Path Tracing</option>
+      <option>Materials &amp; Surfaces</option>
+      <option>Geometry &amp; Detail</option>
+      <option>Atmosphere &amp; Sky</option>
+      <option>Water</option>
+      <option>Foliage &amp; Nature</option>
+      <option>Post-Processing &amp; Camera</option>
+      <option>Anti-Aliasing &amp; Upscaling</option>
+      <option>Animation &amp; Characters</option>
+      <option>VFX &amp; Physics</option>
+      <option>Game Feel</option>
+      <option>Audio</option>
+      <option>World Building</option>
+      <option>Performance</option>
+    </select>
+    <button type="reset">Reset</button>
+  </div>
+  <div class="toolbar">
+    <label><input type="radio" name="verdict" value="All" checked><span>All</span></label>
+    <label><input type="radio" name="verdict" value="Use"><span>Use</span></label>
+    <label><input type="radio" name="verdict" value="Test"><span>Test</span></label>
+    <label><input type="radio" name="verdict" value="Later"><span>Later</span></label>
+    <label><input type="radio" name="verdict" value="Skip"><span>Skip</span></label>
+    <output id="count" aria-live="polite"></output>
+  </div>
+</form>
+<noscript>Enable JavaScript to filter the reference, or read the <a href="terms.js">grouped list</a>.</noscript>
+<div id="matches"></div>
+</main>
+<footer>Esper Elfy BOPIS · Design guide <time datetime="2026-12-14">14 Dec 2026</time></footer>
+<script src="terms.js"></script>
+</body>
+</html>

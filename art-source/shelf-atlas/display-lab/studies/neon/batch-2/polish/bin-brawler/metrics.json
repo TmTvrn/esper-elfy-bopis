@@ -1,0 +1,83 @@
+{
+  "asset": "bin_brawler_b2_refmatch (Crushbin)",
+  "model": "bin_brawler",
+  "study": "neon-batch-2",
+  "material": "M_BinBrawler_B2",
+  "materials": 1,
+  "uv_layers": 1,
+  "embedded_images": 4,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "source_measured_from": "reimported_bin_brawler_b2_refmatch.glb",
+  "triangles": 3524,
+  "raw_gltf_vertices": 4935,
+  "position_welded_vertices": 1856,
+  "raw_components": 805,
+  "position_welded_shells": 49,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "coplanar_opposite_normal_overlaps_lt_2mm": 0,
+  "lid_cheek_near_coplanar_overlaps_lt_2mm": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.0228,
+    0.0228
+  ],
+  "uv_bounds_max": [
+    0.9772,
+    0.9772
+  ],
+  "opposing_normal_faces": 0,
+  "any_corner_opposing_faces": 0,
+  "min_unit_mean_vn_dot_gn": 0.92096,
+  "min_corner_vn_dot_gn": 0.70785,
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.26991,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.26991,
+    0.8248
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.53982,
+    0.8248
+  ],
+  "max_extent": 1.0,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "comparison_vs_original": {
+    "original_raw_glb_triangles": 19560,
+    "original_unique_triangles": 9720,
+    "original_duplicate_pct": 50.3,
+    "original_shells": 75,
+    "original_dimensions_xyz": [
+      1.0,
+      0.53798,
+      0.82095
+    ],
+    "triangle_reduction_vs_raw_pct": 81.98,
+    "triangle_reduction_vs_unique_pct": 63.74
+  },
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb",
+    "  3524 triangles, 4935 positions, 4935 normals, 4935 UV0",
+    "  Mesh-local XYZ [-0.5, 0, -0.269911] to [0.5, 0.824797, 0.269911], size [1, 0.824797, 0.539823]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ]
+}

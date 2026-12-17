@@ -1,0 +1,82 @@
+{
+  "mab_milktooth": {
+    "blender_object": "mab_milktooth",
+    "vertices": 7766,
+    "unique_positions": 3673,
+    "triangles": 7024,
+    "polygons": 7024,
+    "materials": 1,
+    "uv_layers": 0,
+    "color_attributes": [
+      "Color"
+    ],
+    "has_custom_normals": false,
+    "bbox_min_blender_xyz": [
+      -0.41115,
+      -0.15094,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.41115,
+      0.15094,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.82229,
+      0.30189,
+      1.0
+    ],
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "non_manifold_edges": 7568,
+    "boundary_edges": 7568,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "connected_components": 618,
+    "faces_dot_inward_vs_centroid": 2987
+  },
+  "seam_stalker": {
+    "blender_object": "seam_stalker",
+    "vertices": 1522,
+    "unique_positions": 579,
+    "triangles": 815,
+    "polygons": 815,
+    "materials": 1,
+    "uv_layers": 0,
+    "color_attributes": [
+      "Color"
+    ],
+    "has_custom_normals": false,
+    "bbox_min_blender_xyz": [
+      -0.43522,
+      -0.30503,
+      0.0
+    ],
+    "bbox_max_blender_xyz": [
+      0.43522,
+      0.30503,
+      1.0
+    ],
+    "dimensions_blender_xyz": [
+      0.87045,
+      0.61006,
+      1.0
+    ],
+    "origin_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "non_manifold_edges": 1637,
+    "boundary_edges": 1637,
+    "wire_edges": 0,
+    "degenerate_faces": 0,
+    "loose_verts": 0,
+    "connected_components": 314,
+    "faces_dot_inward_vs_centroid": 406
+  }
+}

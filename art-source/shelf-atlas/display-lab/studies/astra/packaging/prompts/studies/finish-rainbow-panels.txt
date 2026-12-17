@@ -1,0 +1,9 @@
+References
+../../references/mutation-station/mutation-station-scene.png
+../../references/steven-casteel/steven-casteel-rainbow-panels.png
+
+Study
+Mutation Station · Rainbow mechanical panels study. Optional detail pass after the base design is chosen. Supply that design first.
+
+Prompt
+Make one close product detail for Mutation Station. Match the approved design’s silhouette, lettering, camera and scale. Split the enamel plates along joints where the character pieces snap together. Repeat the same seams in the lettering. Take the rainbow mechanical panels finish from the last image only. Let the surface catch a broad key light and a thin rim light. Show the junction with the adjoining material so that thickness and surface treatment are visible. Keep the rest of the design unchanged. Omit the designer’s name, initials, sample background, new copy and all web graphics.

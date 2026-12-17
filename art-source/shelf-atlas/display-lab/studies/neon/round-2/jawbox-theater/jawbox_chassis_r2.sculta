@@ -1,0 +1,147 @@
+# Jawbox Theater Round 2 — Procedural Architectural Chassis (Sculta 0.4.7, Z-up meters)
+# =====================================================================================
+# Coordinate convention (Z-up in Sculta & Blender -> Y-up in glTF):
+#   X in [-1.900, +1.900] m  (Width = 3.800 m, centered at X = 0)
+#   Y in [-1.480,  0.000] m  (Depth = 1.480 m <= 1.520 m bay limit;
+#                             Y = 0.000 finished rear wall -> glTF Z = 0.000;
+#                             Y = -1.480 shopper-facing lip -> glTF Z = +1.480)
+#   Z in [ 0.000, +4.540] m  (Height = 4.540 m <= 4.550 m; Z = 0 floor -> glTF Y = 0)
+#
+# Round-2 Engineering Guarantees:
+#   - Every adjacent part pair has >= 2.0 mm positive clearance (0.00 mm penetration!).
+#   - Freestanding architectural finish on all 4 sides (recessed CSG back & side coffers).
+#   - Split stage-deck lip trim framing the eye-height stage apron rail plate (X in [-0.80, +0.80]).
+#   - Recessed internal shutter pocket slot at Y in [-1.150, -0.850], Z in [1.822, 3.482].
+
+units("m")
+
+# --- 1. Freestanding Lower Retail Stock Plinth (Z = 0.000..1.800, Y = -1.450..0.000) ---
+_back_wall_lower = box(3.80, 0.16, 1.80, at=(0, -0.08, 0.90))
+_toe_plinth      = box(3.80, 1.45, 0.18, at=(0, -0.725, 0.09))
+_mid_shelf       = box(3.76, 1.41, 0.08, at=(0, -0.705, 0.94))
+_stage_deck      = box(3.80, 1.45, 0.14, at=(0, -0.725, 1.73))
+
+# Four lower structural divider walls (Y in [-1.29, -0.16], clearing front brass columns at Y=-1.36!)
+_div_l_out = box(0.08, 1.13, 1.48, at=(-1.84, -0.725, 0.92))
+_div_l_in  = box(0.06, 1.13, 1.48, at=(-0.61, -0.725, 0.92))
+_div_r_in  = box(0.06, 1.13, 1.48, at=( 0.61, -0.725, 0.92))
+_div_r_out = box(0.08, 1.13, 1.48, at=( 1.84, -0.725, 0.92))
+
+# Freestanding rear architectural wainscoting coffers (cut 30 mm into rear face Y = -0.03..0.00)
+_rear_coffer_l0 = box(0.96, 0.06, 1.32, at=(-1.20, 0.00, 0.92))
+_rear_coffer_c0 = box(0.96, 0.06, 1.32, at=( 0.00, 0.00, 0.92))
+_rear_coffer_r0 = box(0.96, 0.06, 1.32, at=( 1.20, 0.00, 0.92))
+
+# Freestanding outer side recessed panels on lower outer dividers
+_side_coffer_l0 = box(0.04, 0.84, 1.18, at=(-1.88, -0.72, 0.92))
+_side_coffer_r0 = box(0.04, 0.84, 1.18, at=( 1.88, -0.72, 0.92))
+
+lower_plinth = (
+    _back_wall_lower
+    | add(_toe_plinth)
+    | add(_mid_shelf)
+    | add(_stage_deck)
+    | add(_div_l_out)
+    | add(_div_l_in)
+    | add(_div_r_in)
+    | add(_div_r_out)
+    | cut(_rear_coffer_l0)
+    | cut(_rear_coffer_c0)
+    | cut(_rear_coffer_r0)
+    | cut(_side_coffer_l0)
+    | cut(_side_coffer_r0)
+    | mat("CabinetBody_Plum", color=(0.208, 0.067, 0.224), roughness=0.52)
+    | unwrap(angle=45, margin=0.01)
+)
+
+# --- 2. Freestanding Upper Theater Carcass (Z = 1.802..3.742 -> +2.0 mm above lower_plinth!) ---
+# Outer carcass front sits cleanly at Y = -1.200 (clearing upper pilasters at Y <= -1.205!)
+_upper_mass = box(3.80, 1.20, 1.82, at=(0, -0.60, 2.712))
+
+# CSG cut 1: Central miniature theater diorama cavity (X in [-1.03, +1.03], Y in [-1.24, -0.16], Z in [1.832, 3.452])
+_stage_cavity = box(2.06, 1.08, 1.62, at=(0, -0.70, 2.642))
+
+# CSG cut 2: Recessed shutter pocket slot (X in [-1.84, +1.84], Y in [-1.150, -0.850], Z in [1.822, 3.482])
+_pocket_slot = box(3.68, 0.30, 1.66, at=(0, -1.00, 2.652))
+
+# CSG cut 3: Curved arched top of proscenium opening
+_proscenium_arch_cut = cyl(0.92, 1.12, segs=32, axis=y, at=(0, -0.70, 3.00))
+
+# Freestanding rear & side architectural coffers on upper carcass (strictly clearing pocket slot!)
+_rear_coffer_l1 = box(0.96, 0.06, 1.40, at=(-1.20, 0.00, 2.712))
+_rear_coffer_c1 = box(0.96, 0.06, 1.40, at=( 0.00, 0.00, 2.712))
+_rear_coffer_r1 = box(0.96, 0.06, 1.40, at=( 1.20, 0.00, 2.712))
+_side_coffer_l1 = box(0.05, 0.80, 1.32, at=(-1.90, -0.58, 2.712))
+_side_coffer_r1 = box(0.05, 0.80, 1.32, at=( 1.90, -0.58, 2.712))
+
+# Stepped upper theater cornice moulding (Z = 3.622..3.742)
+_cornice_low  = box(3.80, 1.30, 0.06, at=(0, -0.65, 3.652))
+_cornice_high = box(3.64, 1.24, 0.06, at=(0, -0.62, 3.712))
+
+theater_carcass = (
+    _upper_mass
+    | cut(_stage_cavity)
+    | cut(_pocket_slot)
+    | cut(_proscenium_arch_cut)
+    | cut(_rear_coffer_l1)
+    | cut(_rear_coffer_c1)
+    | cut(_rear_coffer_r1)
+    | cut(_side_coffer_l1)
+    | cut(_side_coffer_r1)
+    | add(_cornice_low)
+    | add(_cornice_high)
+    | mat("CabinetBody_Blackberry", color=(0.082, 0.059, 0.153), roughness=0.45)
+    | unwrap(angle=45, margin=0.01)
+)
+
+# --- 3. Upper Gothic Pediment & Marquee Backing Plinth (Z = 3.744..4.540 -> +2.0 mm above cornice!) ---
+_pediment_trim = box(2.68, 0.28, 0.056, at=(0, -1.08, 3.772))
+_marquee_back  = box(2.24, 0.22, 0.600, at=(0, -1.07, 4.100))
+_pediment_cut  = box(1.40, 0.60, 0.600, at=(0, -1.07, 3.500))
+_pediment_arch = cyl(0.58, 0.20, segs=32, axis=y, at=(0, -1.07, 3.800)) | cut(_pediment_cut)
+_finial_stem   = cyl(0.048, 0.09, segs=20, axis=z, at=(0, -1.07, 4.440))
+_finial_orb    = sphere(0.050, segs=20, rings=12, at=(0, -1.07, 4.490))
+
+marquee_pediment = (
+    _pediment_trim
+    | add(_marquee_back)
+    | add(_pediment_arch)
+    | add(_finial_stem)
+    | add(_finial_orb)
+    | mat("CabinetTrim_Brass", color=(0.60, 0.325, 0.157), metallic=0.78, roughness=0.34)
+    | unwrap(angle=45, margin=0.01)
+)
+
+# --- 4. Non-Penetrating Recessed Shutter Guide Rails & Shelf Lip Trims (+2.0 mm clearance everywhere!) ---
+# Guide rails sit strictly inside pocket slot Z=[1.822..3.482] with +2.0 mm air gap to carcass
+_lower_rail = box(3.64, 0.070, 0.022, at=(0, -1.00, 1.835))
+_upper_rail = box(3.64, 0.070, 0.022, at=(0, -1.00, 3.469))
+
+# Front shelf lip trims sit strictly IN FRONT OF lower_plinth (Y=-1.478..-1.452 vs plinth Y=-1.450!)
+_front_lip_trim_0  = box(3.80, 0.026, 0.042, at=( 0.00, -1.465, 0.159))
+_front_lip_trim_1  = box(3.76, 0.026, 0.024, at=( 0.00, -1.425, 0.968))
+# Split stage-deck lip bars flanking the central 1.60 m eye-height rail plate (X in [-0.80, +0.80])
+_front_lip_trim_2l = box(1.08, 0.026, 0.096, at=(-1.36, -1.465, 1.730))
+_front_lip_trim_2r = box(1.08, 0.026, 0.096, at=( 1.36, -1.465, 1.730))
+
+brass_hardware = (
+    _lower_rail
+    | add(_upper_rail)
+    | add(_front_lip_trim_0)
+    | add(_front_lip_trim_1)
+    | add(_front_lip_trim_2l)
+    | add(_front_lip_trim_2r)
+    | mat("CabinetTrim_Gold", color=(0.937, 0.710, 0.333), metallic=0.88, roughness=0.26)
+    | unwrap(angle=45, margin=0.01)
+)
+
+# --- 5. Stage Apron Circular Showcase Turntable Collar (Z = 1.836..1.886 -> +4.0 mm above stage floor!) ---
+_turntable_ring = cyl(0.29, 0.050, segs=36, axis=z, at=(0, -0.49, 1.861))
+_turntable_well = cyl(0.23, 0.036, segs=36, axis=z, at=(0, -0.49, 1.872))
+
+stage_collar = (
+    _turntable_ring
+    | cut(_turntable_well)
+    | mat("CabinetTrim_Gold", color=(0.937, 0.710, 0.333), metallic=0.88, roughness=0.26)
+    | unwrap(angle=45, margin=0.01)
+)

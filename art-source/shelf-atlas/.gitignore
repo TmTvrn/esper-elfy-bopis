@@ -1,0 +1,5 @@
+media/
+*.csv
+
+!research/*.csv
+!research/photos/*/manifest.csv

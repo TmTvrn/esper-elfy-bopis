@@ -1,0 +1,103 @@
+area,folder,package_id,license,usd_entry,bytes,files
+Receiving,barrier_gate_safetyDock_a02,simready.hf.nvidia.simready-assets.barrier_gate_safetyDock_a02.2026.10.08_220314232141,CC-BY-4.0,simready_usd/sm_barrier_gate_safetyDock_a02_01.usd,8285907,29
+Receiving,pallet_a01,simready.hf.nvidia.simready-assets.pallet_a01.2026.10.09_143330045639,CC-BY-4.0,simready_usd/sm_pallet_a01_01.usd,13152361,26
+Receiving,palletJack_heavyDuty_a01,simready.hf.nvidia.simready-assets.palletJack_heavyDuty_a01.2026.10.09_143317633703,CC-BY-4.0,simready_usd/sm_palletJack_heavyDuty_a01_01.usd,24027880,27
+Receiving,vehicle_forklift_blue_c01,simready.hf.nvidia.simready-assets.vehicle_forklift_blue_c01.2026.10.10_195514578086,CC-BY-4.0,simready_usd/sm_vehicle_forklift_blue_c01_01.usd,104610825,64
+Receiving,rail_corner_a01,simready.hf.nvidia.simready-assets.rail_corner_a01.2026.10.09_153953628132,CC-BY-4.0,simready_usd/sm_rail_corner_a01_01.usd,7849834,24
+Receiving,rail_guard_a09,simready.hf.nvidia.simready-assets.rail_guard_a09.2026.10.09_153957752765,CC-BY-4.0,simready_usd/sm_rail_guard_a09_01.usd,11649020,26
+Receiving,pallet_assembly_a02,simready.hf.nvidia.simready-assets.pallet_assembly_a02.2026.10.09_143334446393,CC-BY-4.0,simready_usd/sm_pallet_assembly_a02_01.usd,50482226,33
+Receiving,crate_plywood_a04,simready.hf.nvidia.simready-assets.crate_plywood_a04.2026.10.09_002947960734,CC-BY-4.0,simready_usd/sm_crate_plywood_a04_01.usd,29509476,30
+Stockroom,rack_bulk_storage_a03,simready.hf.nvidia.simready-assets.rack_bulk_storage_a03.2026.10.09_152501255130,CC-BY-4.0,simready_usd/sm_rack_bulk_storage_a03_01.usd,47719923,26
+Stockroom,box_cardboard_a01,simready.hf.nvidia.simready-assets.box_cardboard_a01.2026.10.08_223649139513,CC-BY-4.0,simready_usd/sm_box_cardboard_a01_01.usd,9098473,24
+Stockroom,ladder_step_rolling_a01,simready.hf.nvidia.simready-assets.ladder_step_rolling_a01.2026.10.09_063437990568,CC-BY-4.0,simready_usd/sm_ladder_step_rolling_a01_01.usd,40084585,35
+Stockroom,rack_composition_l03,simready.hf.nvidia.simready-assets.rack_composition_l03.2026.10.09_231500898521,CC-BY-4.0,simready_usd/sm_rack_composition_l03_01.usd,578182377,74
+Stockroom,rack_composition_l04,simready.hf.nvidia.simready-assets.rack_composition_l04.2026.10.09_153333149221,CC-BY-4.0,simready_usd/sm_rack_composition_l04_01.usd,418131568,45
+Stockroom,ladder_rolling_yellow_a02,simready.hf.nvidia.simready-assets.ladder_rolling_yellow_a02.2026.10.09_063358486913,CC-BY-4.0,simready_usd/sm_ladder_rolling_yellow_a02_01.usd,26789953,32
+Stockroom,storage_shelf_basic_c01,simready.hf.nvidia.simready-assets.storage_shelf_basic_c01.2026.10.09_171959069460,CC-BY-4.0,simready_usd/sm_storage_shelf_basic_c01_01.usd,115433169,30
+Stockroom,box_cardboard_open_a01,simready.hf.nvidia.simready-assets.box_cardboard_open_a01.2026.10.09_202002310748,CC-BY-4.0,simready_usd/sm_box_cardboard_open_a01_01.usd,28680298,30
+Stockroom,box_cardboard_large_a02,simready.hf.nvidia.simready-assets.box_cardboard_large_a02.2026.10.09_201944397331,CC-BY-4.0,simready_usd/sm_box_cardboard_large_a02_01.usd,49314175,38
+Stockroom,box_cardboard_folded_brown_a01,simready.hf.nvidia.simready-assets.box_cardboard_folded_brown_a01.2026.10.09_204626685693,CC-BY-4.0,simready_usd/sm_box_cardboard_folded_brown_a01_01.usd,5957324,27
+Stockroom,box_flat_a01,simready.hf.nvidia.simready-assets.box_flat_a01.2026.10.09_203528875983,CC-BY-4.0,simready_usd/sm_box_flat_a01_01.usd,6144194,27
+Stockroom,box_cube_a01,simready.hf.nvidia.simready-assets.box_cube_a01.2026.10.09_203502654887,CC-BY-4.0,simready_usd/sm_box_cube_a01_01.usd,6256447,27
+Stockroom,box_long_a01,simready.hf.nvidia.simready-assets.box_long_a01.2026.10.09_203702829941,CC-BY-4.0,simready_usd/sm_box_long_a01_01.usd,6222333,27
+Order staging,storage_shelf_basic_a01,simready.hf.nvidia.simready-assets.storage_shelf_basic_a01.2026.10.09_171950089564,CC-BY-4.0,simready_usd/sm_storage_shelf_basic_a01_01.usd,101464117,24
+Order staging,container_orange_c04,simready.hf.nvidia.simready-assets.container_orange_c04.2026.10.09_001345994035,CC-BY-4.0,simready_usd/sm_container_orange_c04_01.usd,6274692,26
+Order staging,computer_scanner_barcode_a01,simready.hf.nvidia.simready-assets.computer_scanner_barcode_a01.2026.10.09_203843324429,CC-BY-4.0,simready_usd/sm_computer_scanner_barcode_a01_01.usd,9664435,24
+Order staging,cart_mobile_a01,simready.hf.nvidia.simready-assets.cart_mobile_a01.2026.10.08_231733885272,CC-BY-4.0,simready_usd/sm_cart_mobile_a01_01.usd,275315752,44
+Order staging,crate_blue_a01,simready.hf.nvidia.simready-assets.crate_blue_a01.2026.10.09_002909388412,CC-BY-4.0,simready_usd/sm_crate_blue_a01_01.usd,6085515,24
+Order staging,crate_green_a02,simready.hf.nvidia.simready-assets.crate_green_a02.2026.10.09_002933969265,CC-BY-4.0,simready_usd/sm_crate_green_a02_01.usd,15231541,24
+Order staging,crate_gray_a08,simready.hf.nvidia.simready-assets.crate_gray_a08.2026.10.09_002919703137,CC-BY-4.0,simready_usd/sm_crate_gray_a08_01.usd,5097227,24
+Order staging,container_black_c04,simready.hf.nvidia.simready-assets.container_black_c04.2026.10.09_000757679516,CC-BY-4.0,simready_usd/sm_container_black_c04_01.usd,3806555,24
+Order staging,equipment_angle_bin_cart_d01,simready.hf.nvidia.simready-assets.equipment_angle_bin_cart_d01.2026.10.09_022104863687,CC-BY-4.0,simready_usd/sm_equipment_angle_bin_cart_d01_01.usd,530086022,51
+Order staging,cart_luggage_platform_a01,simready.hf.nvidia.simready-assets.cart_luggage_platform_a01.2026.10.08_231301882182,CC-BY-4.0,simready_usd/sm_cart_luggage_platform_a01_01.usd,31396771,31
+Order staging,cart_mobile_b01,simready.hf.nvidia.simready-assets.cart_mobile_b01.2026.10.08_231738293762,CC-BY-4.0,simready_usd/sm_cart_mobile_b01_01.usd,191907870,35
+Order staging,computer_scanner_barcode_b01,simready.hf.nvidia.simready-assets.computer_scanner_barcode_b01.2026.10.09_203848108343,CC-BY-4.0,simready_usd/sm_computer_scanner_barcode_b01_01.usd,7256229,24
+Order staging,computer_scanner_barcode_c01,simready.hf.nvidia.simready-assets.computer_scanner_barcode_c01.2026.10.09_203853041940,CC-BY-4.0,simready_usd/sm_computer_scanner_barcode_c01_01.usd,7328375,24
+Order staging,computer_scanner_barcode_d01,simready.hf.nvidia.simready-assets.computer_scanner_barcode_d01.2026.10.09_203857790603,CC-BY-4.0,simready_usd/sm_computer_scanner_barcode_d01_01.usd,6780271,24
+Order staging,computer_scanner_barcode_e01,simready.hf.nvidia.simready-assets.computer_scanner_barcode_e01.2026.10.08_233809020879,CC-BY-4.0,simready_usd/sm_computer_scanner_barcode_e01_01.usd,6780751,24
+Order staging,paperbag_a01,simready.hf.nvidia.simready-assets.paperbag_a01.2026.10.09_144723873420,CC-BY-4.0,simready_usd/sm_paperbag_a01_01.usda,31127491,31
+Order staging,misc_basket_plastic_a01,simready.hf.nvidia.simready-assets.misc_basket_plastic_a01.2026.10.09_065502723115,CC-BY-4.0,simready_usd/sm_misc_basket_plastic_a01_01.usd,67872063,24
+Order staging,storage_basket_plastic_mini_a01,simready.hf.nvidia.simready-assets.storage_basket_plastic_mini_a01.2026.10.09_171600610069,CC-BY-4.0,simready_usd/sm_storage_basket_plastic_mini_a01_01.usd,60488580,24
+HR and offices,desk_a01,simready.hf.nvidia.simready-assets.desk_a01.2026.10.09_004641265661,CC-BY-4.0,simready_usd/sm_desk_a01_01.usd,127549672,30
+HR and offices,chair_office_amf_black_a01,simready.hf.nvidia.simready-assets.chair_office_amf_black_a01.2026.10.09_203814173080,CC-BY-4.0,simready_usd/sm_chair_office_amf_black_a01_01.usd,22745580,29
+HR and offices,cabinet_file_a01,simready.hf.nvidia.simready-assets.cabinet_file_a01.2026.10.08_230651748368,CC-BY-4.0,simready_usd/sm_cabinet_file_a01_01.usd,116910398,30
+HR and offices,computer_printer_office_a01,simready.hf.nvidia.simready-assets.computer_printer_office_a01.2026.10.09_203839713814,CC-BY-4.0,simready_usd/sm_computer_printer_office_a01_01.usd,4738878,26
+HR and offices,chair_office_fabric_manager_a01,simready.hf.nvidia.simready-assets.chair_office_fabric_manager_a01.2026.10.08_232239280087,CC-BY-4.0,simready_usd/sm_chair_office_fabric_manager_a01_01.usd,33081847,34
+HR and offices,paper_stack_a01,simready.hf.nvidia.simready-assets.paper_stack_a01.2026.10.09_144707831069,CC-BY-4.0,simready_usd/sm_paper_stack_a01_01.usd,16802534,27
+HR and offices,stationery_pen_plastic_a01,simready.hf.nvidia.simready-assets.stationery_pen_plastic_a01.2026.10.09_210355661988,CC-BY-4.0,simready_usd/sm_stationery_pen_plastic_a01_01.usd,23523887,25
+HR and offices,misc_tape_dispenser_a01,simready.hf.nvidia.simready-assets.misc_tape_dispenser_a01.2026.10.09_210001025593,CC-BY-4.0,simready_usd/sm_misc_tape_dispenser_a01_01.usd,189784112,33
+HR and offices,magazines_stack_a01,simready.hf.nvidia.simready-assets.magazines_stack_a01.2026.10.09_064641198031,CC-BY-4.0,simready_usd/sm_magazines_stack_a01_01.usd,36853173,33
+Shared workstation,computer_desktop_tower_a01,simready.hf.nvidia.simready-assets.computer_desktop_tower_a01.2026.10.09_203820874063,CC-BY-4.0,simready_usd/sm_computer_desktop_tower_a01_01.usd,57602167,53
+Shared workstation,computer_monitor_office_a01,simready.hf.nvidia.simready-assets.computer_monitor_office_a01.2026.10.09_203830439655,CC-BY-4.0,simready_usd/sm_computer_monitor_office_a01_01.usd,9646686,35
+Shared workstation,computer_keyboard_a01,simready.hf.nvidia.simready-assets.computer_keyboard_a01.2026.10.09_203825228362,CC-BY-4.0,simready_usd/sm_computer_keyboard_a01_01.usd,8047546,24
+Shared workstation,computer_mouse_office_b01,simready.hf.nvidia.simready-assets.computer_mouse_office_b01.2026.10.08_233725687549,CC-BY-4.0,simready_usd/sm_computer_mouse_office_b01_01.usd,7263403,31
+Shared workstation,monitor_a01,simready.hf.nvidia.simready-assets.monitor_a01.2026.10.09_070102745819,CC-BY-4.0,simready_usd/sm_monitor_a01_01.usd,300916465,36
+Shared workstation,cart_computer_a01,simready.hf.nvidia.simready-assets.cart_computer_a01.2026.10.08_231214915633,CC-BY-4.0,simready_usd/sm_cart_computer_a01_01.usd,34103767,40
+Break room,machine_vending_snacksDrinks_a01,simready.hf.nvidia.simready-assets.machine_vending_snacksDrinks_a01.2026.10.09_065229078805,CC-BY-4.0,simready_usd/sm_machine_vending_snacksDrinks_a01_01.usd,448076671,54
+Break room,water_cooler_a01,simready.hf.nvidia.simready-assets.water_cooler_a01.2026.10.09_211223056703,CC-BY-4.0,simready_usd/sm_water_cooler_a01_01.usd,32754842,49
+Break room,fixture_counter_a01,simready.hf.nvidia.simready-assets.fixture_counter_a01.2026.10.10_185802539552,CC-BY-4.0,simready_usd/sm_fixture_counter_a01_01.usd,208282943,36
+Break room,fixture_sink_basin_a01,simready.hf.nvidia.simready-assets.fixture_sink_basin_a01.2026.10.09_032922576491,CC-BY-4.0,simready_usd/sm_fixture_sink_basin_a01_01.usd,234215194,30
+Break room,appliance_toaster_a01,simready.hf.nvidia.simready-assets.appliance_toaster_a01.2026.10.13_180535304265,CC-BY-4.0,simready_usd/sm_appliance_toaster_a01_01.usd,18932367,24
+Break room,dishware_mug_coffee_a01,simready.hf.nvidia.simready-assets.dishware_mug_coffee_a01.2026.10.09_005715571964,CC-BY-4.0,simready_usd/sm_dishware_mug_coffee_a01_01.usd,28614062,24
+Break room,bin_waste_a01,simready.hf.nvidia.simready-assets.bin_waste_a01.2026.10.10_004650961533,CC-BY-4.0,simready_usd/sm_bin_waste_a01_01.usd,133150077,30
+Break room,facilitySystem_beverageStation_breakArea_a01,simready.hf.nvidia.simready-assets.facilitySystem_beverageStation_breakArea_a01.2026.10.09_031434694579,CC-BY-4.0,simready_usd/sm_facilitySystem_beverageStation_breakArea_a01_01.usd,235021114,29
+Break room,facilitySystem_kitchenette_module_a01,simready.hf.nvidia.simready-assets.facilitySystem_kitchenette_module_a01.2026.10.09_032721291971,CC-BY-4.0,simready_usd/sm_facilitySystem_kitchenette_module_a01_01.usd,905822575,47
+Break room,fixture_faucet_singleLever_a01,simready.hf.nvidia.simready-assets.fixture_faucet_singleLever_a01.2026.10.09_032456178954,CC-BY-4.0,simready_usd/sm_fixture_faucet_singleLever_a01_01.usd,174178834,33
+Break room,furniture_table_coffee_low_a01,simready.hf.nvidia.simready-assets.furniture_table_coffee_low_a01.2026.10.09_050900432739,CC-BY-4.0,simready_usd/sm_furniture_table_coffee_low_a01_01.usd,249681583,30
+Break room,stool_mobile_padded_vinyl_a01,simready.hf.nvidia.simready-assets.stool_mobile_padded_vinyl_a01.2026.10.10_190606647269,CC-BY-4.0,simready_usd/sm_stool_mobile_padded_vinyl_a01_01.usd,28015608,37
+Break room,dishware_cup_paper_stacked_a01,simready.hf.nvidia.simready-assets.dishware_cup_paper_stacked_a01.2026.10.09_005653708246,CC-BY-4.0,simready_usd/sm_dishware_cup_paper_stacked_a01_01.usd,3924198,24
+Break room,dishware_plastic_tray_a01,simready.hf.nvidia.simready-assets.dishware_plastic_tray_a01.2026.10.09_005735977745,CC-BY-4.0,simready_usd/sm_dishware_plastic_tray_a01_01.usd,25557973,23
+Break room,kitchenware_kettle_a01,simready.hf.nvidia.simready-assets.kitchenware_kettle_a01.2026.10.09_061425481068,CC-BY-4.0,simready_usd/sm_kitchenware_kettle_a01_01.usd,7936615,24
+Checkout,computer_terminal_pos_c01,simready.hf.nvidia.simready-assets.computer_terminal_pos_c01.2026.10.08_233912883188,CC-BY-4.0,simready_usd/sm_computer_terminal_pos_c01_01.usd,57424383,29
+Checkout,digitalSystem_infoKiosk_vertical_a01,simready.hf.nvidia.simready-assets.digitalSystem_infoKiosk_vertical_a01.2026.10.09_005640671915,CC-BY-4.0,simready_usd/sm_digitalSystem_infoKiosk_vertical_a01_01.usd,32270162,25
+Checkout,digitalSystem_touchTerminal_standing_a01,simready.hf.nvidia.simready-assets.digitalSystem_touchTerminal_standing_a01.2026.10.09_005645633098,CC-BY-4.0,simready_usd/sm_digitalSystem_touchTerminal_standing_a01_01.usd,127618932,32
+Maintenance,sign_wetFloor_a01,simready.hf.nvidia.simready-assets.sign_wetFloor_a01.2026.10.09_165055293476,CC-BY-4.0,simready_usd/sm_sign_wetFloor_a01_01.usd,65057265,27
+Maintenance,bucket_mop_yellow_b01,simready.hf.nvidia.simready-assets.bucket_mop_yellow_b01.2026.10.08_230629185851,CC-BY-4.0,simready_usd/sm_bucket_mop_yellow_b01_01.usd,12684372,26
+Maintenance,cleaning_caddy_a01,simready.hf.nvidia.simready-assets.cleaning_caddy_a01.2026.10.08_233158945579,CC-BY-4.0,simready_usd/sm_cleaning_caddy_a01_01.usd,55609156,24
+Maintenance,cleaning_cloth_a01,simready.hf.nvidia.simready-assets.cleaning_cloth_a01.2026.10.08_233202537596,CC-BY-4.0,simready_usd/sm_cleaning_cloth_a01_01.usd,51550931,24
+Maintenance,cleaning_soapDispenser_a01,simready.hf.nvidia.simready-assets.cleaning_soapDispenser_a01.2026.10.09_230130152728,CC-BY-4.0,simready_usd/sm_cleaning_soapDispenser_a01_01.usd,25607325,24
+Maintenance,appliance_handDryer_automatic_b01,simready.hf.nvidia.simready-assets.appliance_handDryer_automatic_b01.2026.10.08_213931011406,CC-BY-4.0,simready_usd/sm_appliance_handDryer_automatic_b01_01.usd,566854968,47
+Maintenance,container_recycle_blue_wheeled_a01,simready.hf.nvidia.simready-assets.container_recycle_blue_wheeled_a01.2026.10.09_001415453584,CC-BY-4.0,simready_usd/sm_container_recycle_blue_wheeled_a01_01.usd,16069943,33
+Maintenance,climate_shopFan_pedestal_a01,simready.hf.nvidia.simready-assets.climate_shopFan_pedestal_a01.2026.10.08_233721924121,CC-BY-4.0,simready_usd/sm_climate_shopFan_pedestal_a01_01.usd,57864032,24
+Maintenance,safety_firstAidKit_box_plastic_a01,simready.hf.nvidia.simready-assets.safety_firstAidKit_box_plastic_a01.2026.10.09_155241226155,CC-BY-4.0,simready_usd/sm_safety_firstAidKit_box_plastic_a01_01.usd,171635257,33
+Maintenance,trashCan_domed_blue_b01,simready.hf.nvidia.simready-assets.trashCan_domed_blue_b01.2026.10.09_181632364631,CC-BY-4.0,simready_usd/sm_trashCan_domed_blue_b01_01.usd,3746237,23
+Packaging and food,food_produce_apple_b01,simready.hf.nvidia.simready-assets.food_produce_apple_b01.2026.10.09_043543978879,CC-BY-4.0,simready_usd/sm_food_produce_apple_b01_01.usd,775926,24
+Packaging and food,food_produce_banana_a01,simready.hf.nvidia.simready-assets.food_produce_banana_a01.2026.10.09_043718532595,CC-BY-4.0,simready_usd/sm_food_produce_banana_a01_01.usd,1207391,24
+Packaging and food,food_produce_mushroom_a01,simready.hf.nvidia.simready-assets.food_produce_mushroom_a01.2026.10.09_045412535105,CC-BY-4.0,simready_usd/sm_food_produce_mushroom_a01_01.usd,1093037,24
+Packaging and food,food_beverage_boxedDrink_a01,simready.hf.nvidia.simready-assets.food_beverage_boxedDrink_a01.2026.10.09_034030906943,CC-BY-4.0,simready_usd/sm_food_beverage_boxedDrink_a01_01.usd,1825082,24
+Packaging and food,food_beverage_can_b01,simready.hf.nvidia.simready-assets.food_beverage_can_b01.2026.10.09_034154027631,CC-BY-4.0,simready_usd/sm_food_beverage_can_b01_01.usd,851263,24
+Packaging and food,food_beverage_coffeeCup_a01,simready.hf.nvidia.simready-assets.food_beverage_coffeeCup_a01.2026.10.09_034906675297,CC-BY-4.0,simready_usd/sm_food_beverage_coffeeCup_a01_01.usd,2268968,24
+Packaging and food,food_beverage_bottledDrink_a01,simready.hf.nvidia.simready-assets.food_beverage_bottledDrink_a01.2026.10.09_033554948869,CC-BY-4.0,simready_usd/sm_food_beverage_bottledDrink_a01_01.usd,2434205,24
+Packaging and food,food_processed_chocolate_a01,simready.hf.nvidia.simready-assets.food_processed_chocolate_a01.2026.10.09_042728686488,CC-BY-4.0,simready_usd/sm_food_processed_chocolate_a01_01.usd,2876650,24
+Packaging and food,food_processed_chips_a01,simready.hf.nvidia.simready-assets.food_processed_chips_a01.2026.10.09_042624048037,CC-BY-4.0,simready_usd/sm_food_processed_chips_a01_01.usd,676418,24
+Packaging and food,food_processed_boxedFood_a01,simready.hf.nvidia.simready-assets.food_processed_boxedFood_a01.2026.10.09_041520170004,CC-BY-4.0,simready_usd/sm_food_processed_boxedFood_a01_01.usd,931202,24
+Packaging and food,food_processed_boxedCereal_j01,simready.hf.nvidia.simready-assets.food_processed_boxedCereal_j01.2026.10.21_092944020891,CC-BY-4.0,simready_usd/sm_food_processed_boxedCereal_j01_01.usda,2035503,31
+Display studies,toy_marble_a01,simready.hf.nvidia.simready-assets.toy_marble_a01.2026.10.09_181503027958,CC-BY-4.0,simready_usd/sm_toy_marble_a01_01.usd,17082362,22
+Display studies,toy_marble_a02,simready.hf.nvidia.simready-assets.toy_marble_a02.2026.10.09_181506504378,CC-BY-4.0,simready_usd/sm_toy_marble_a02_01.usd,17081958,22
+Display studies,toy_marble_a03,simready.hf.nvidia.simready-assets.toy_marble_a03.2026.10.09_181510102346,CC-BY-4.0,simready_usd/sm_toy_marble_a03_01.usd,17082375,22
+Display studies,misc_toy_pongPaddle_bat_a01,simready.hf.nvidia.simready-assets.misc_toy_pongPaddle_bat_a01.2026.10.10_191422984604,CC-BY-4.0,simready_usd/sm_misc_toy_pongPaddle_bat_a01_01.usd,83539986,24
+Display studies,misc_toy_pongPaddle_ball_a02,simready.hf.nvidia.simready-assets.misc_toy_pongPaddle_ball_a02.2026.10.10_190128086437,CC-BY-4.0,simready_usd/sm_misc_toy_pongPaddle_ball_a02_01.usd,81258863,24
+Display studies,paint_supplies_brush_a01,simready.hf.nvidia.simready-assets.paint_supplies_brush_a01.2026.10.09_142640399344,CC-BY-4.0,simready_usd/sm_paint_supplies_brush_a01_01.usd,64922679,27
+Display studies,paint_container_jar_violet_a01,simready.hf.nvidia.simready-assets.paint_container_jar_violet_a01.2026.10.09_142553939907,CC-BY-4.0,simready_usd/sm_paint_container_jar_violet_a01_01.usd,9550770,24
+Display studies,stationary_pastel_mint_a01,simready.hf.nvidia.simready-assets.stationary_pastel_mint_a01.2026.10.09_165647402257,CC-BY-4.0,simready_usd/sm_stationary_pastel_mint_a01_01.usd,12297401,24
+Display studies,stationery_marker_thin_blue_a01,simready.hf.nvidia.simready-assets.stationery_marker_thin_blue_a01.2026.10.09_165817037770,CC-BY-4.0,simready_usd/sm_stationery_marker_thin_blue_a01_01.usd,41807753,24

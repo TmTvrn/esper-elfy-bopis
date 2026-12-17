@@ -1,0 +1,12 @@
+References
+../../references/fix-flow/fix-flow-logo.png
+../../references/fix-flow/fix-flow-scene.png
+../../references/patchbay/patchbay-scene.png
+
+Study
+Proposed companion to the Patchbay synth. “Fix & Flow” and “ECHO MIX” are working product copy.
+
+Prompt
+Create a single photoreal tabletop packaging study in a square frame. Design a palm-sized sound effects controller for an alien toy synthesizer. Translate the hardware badge in the first reference and the large panel at lower right in the second into the physical toy. Keep the softly rounded brushed-steel face with a black left inset. Place three small blue light bars and one large knurled silver dial on the left. At right set a recessed black meter with three blue and two orange bars beside a circular amber power switch. Trace a luminous blue wave from the upper edge past the dial, curling into orange along the lower right. The dial mixes the two colors. Give the controller a short, flexible lead ending in one chunky snap plug that fits the third reference’s sound sockets.
+
+Seal the device and neatly coiled cable in a close-fitting clear formed blister on a charcoal hanging card. Echo the wave in the die-cut shoulder. Keep the first logo’s bold italic graphite “Fix”, orange ampersand and cobalt blue “Flow” with a thin silver edge above the window. Drop the appliance repair subtitle. Set “ECHO MIX” in compact silver capitals below the window. Keep the whole card in view, almost head-on with just enough side light to see the depth of the shell and the dial. Keep glare off the meter. No tools, appliances, service slogans, human hands, additional copy or web interface.

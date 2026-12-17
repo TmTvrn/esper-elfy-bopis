@@ -1,0 +1,77 @@
+# Animal words in visible store text · Display Lab d9d0ba8
+
+Claude reviewer, round 3, read-only. Follows [packaging-animals.md](packaging-animals.md). Tags: **[V]** verified by script, **[J]** judgement.
+
+## Method [V]
+- `r3/texts.mjs` walks `buildFloor()`: every `text` prim on the 47 bays, 206 extras and the other plan groups. That is 2,973 strings, all `label` prims: shelf tickets, price strips, bay cards and wall headers. Bay 07's card swap from `shelfAddress()` already shows in that output.
+- Static strings: I scanned every quoted string in `floor/*.js`, `lab/*.js`, `displays/*.js` and `casting/*.js`. That covers department signs, hall and island text, tour and visit names, the directory, HUD help and the shopper names.
+- Earth-animal words: species, plush terms (teddy, bunny, puppy), dinosaurs, fossils and coral. `animal` alone was left out (see the last section). False positives were removed: "PC mouse", "Mouse / IJKL" in HUD help, the `coral` colour keys in `department-signs.js`, "Husky Models" (a brand) and "John Bull" (a person).
+- Size [J]: tickets are 0.052 m tall. With the floor's 75° vertical FOV at 1280×720, that is about **16 px at 1.5 m and 8 px at 3 m** from a cart. Most tickets can only be read up close.
+- **Result: 258 label hits, 232 distinct strings.** 13 come from archival photos, 24 from real brands, 17 from fixed display text, 136 are lab descriptions of generic toys and 68 are invented product names. No department, bay, island, tour, visit, directory or HUD name contains an Earth-animal word. Hall signs, tour names (`floor/tour.js`) and the department list (`floor/plan.js:37`) are clean.
+
+## Larger signs and fixed text (the most legible) [V]
+| Text | Where (file:line) | Fixture | Height · approx px at 3 m | Origin |
+|---|---|---|---|---|
+| TURTLES | displays/01.js:90 | bay01 Action Figures header, L1 | 0.13 m · 20 px | archival TMNT card |
+| Dinosaur Museum Set | department-signs.js:64–65, pickup-route.js:35 (displays/17.js:87 original) | bay17 Try Me card, L0, pickup stop | 0.148 m · 23 px | archival (Larami 1987, `08-touch/003`) |
+| CORAL HABITAT | abyss-wall.js:226 | extra 37 Abyss Club, L1 | 0.141 m · 22 px | invented (Abyss Club `001-03`) |
+| SWAN LAKE · Swan Lake $24.99 · NEW: Swan Lake Barbie | displays/06.js:85,86,103,208 | bay06 Fashion Dolls, L2 | 0.09/0.045/0.07 m | archival (Barbie of Swan Lake) |
+| Teddy Ruxpin $69.99 · Starring Teddy Ruxpin · Huggy Bear $19.99 | displays/18.js:32,33,86,115,125,147,148 | bay18 Plush Theater, L2 | 0.045–0.08 m · 7–12 px | archival |
+| Oshare na Pony "Milky" ¥1800 / $9.99 | displays/07.js:105 | bay07 Mini Worlds price strip, L2 | 0.038 m | archival |
+| Plush moose | displays/17.js:127 | bay17 Try Me, L0 | 0.07 m | lab description |
+| BAGGED MINI BEARS 5.00 | displays/19.js:170 | bay19 Pocket Toys, L2 | 0.035 m | lab text |
+| Pecking chicken \| China 1970s \| $12.00 | displays/20.js:140 | bay20 Collectors, L1 | 0.03 m | archival tin toy |
+| Collect every pony · Ponies, lockets & dolls… | department-signs.js:38–39, displays/07.js:60–61 | bay07 | **not shown** (replaced by "Build a tiny street") | key strings only |
+
+## A · Archival or branded product names: flag only, keep the name [V lines / J swap]
+Interim rule: keep these names. Swap the package where packaging-animals.md has a cell.
+- **Research photos** (catalog.js kind `research`): Teddy Ruxpin, Huggy Bear (catalog.js:207–210, bay18 and bay40 tickets) → archival, keep private. Polly's Pony Show compact (:102–103, bay46 c6/c8) → swap `research-05-dolls-31-2` / `026-02`. Mouse Trap (:11, bay44), Beetle, the Game of (:24, bay44), Doggie Doo (:51, bay44) → swap to clean Game Night cells, e.g. `047-14` Battleship. TMNT (:56, bay01/36) and Machine Man Dolphin (:121–122, bay33; the toy is an LCD game) → keep.
+- **Real-brand extracts** (kind `real`): Jurassic World tickets on bays 38/39 ("Tyrannosaurus Rex" :745/:808, "Small green/gray dinosaur" :749–750, "Horned/Green plated dinosaur" :770–771, "Dinosaur group" :773, "Large dinosaur set" :774, "Small dinosaurs" :809, "Brown T. rex" :903, "Gray dinosaur" :904) → swap to Odd Squad robots (`054-02`, `056-01`, `064-03..06`). Horses and riders (:1496, bay37), Jellycat · turtle (:848), Ty · golden dog (:1010), Care Bears · bin (:1016), Webkinz · dogs (:1017), Lotso bears (:1482), Good Night, Gorilla (:776), Hungry Hungry Hippos (:959), Spider-Man figures (:894; a superhero) → keep the names. Swap the plush ones only with the plush-sheet plan.
+
+## B · Lab descriptions of generic toys (136 tickets) [V]
+These are plain descriptions of the photographed toy ("Brown teddy bear"), produced by `shelfName()` in `floor/stacks.js` from catalog titles. They are accurate while the package shows that animal. **Proposal [J]:** change the ticket only together with the package swap and write it from the substitute's catalog title. A descriptive ticket on its own adds nothing to rename. By bay (ticket `source`:catalog.js line):
+- bay 29 (2): Block giraffe `080-05`:1279; Titanosaurus Model `122-01`:1476
+- bay 31 Bubbleworks (3): Rubber duck `061-03`:1122; Yellow rubber duck `061-03`:1122; Inflatable dinosaur `130-12`:1517
+- bay 32 Wind-up Wonders (2): Fox puppet `009-08`:335; Smiling giraffe box `071-03`:1208
+- bay 34 Pocket Pixels (1): PC mouse `058-08`:1097
+- bay 35 Hero Hall (1): Cave spider `002-06`:234
+- bay 37 Adventure Club (4): Green dinosaur `013-09`:391; Pastel bear trio `090-03`:1321; Orange puppy companion `112-07`:1415; Dark rabbit companion `121-04`:1472
+- bay 38 Vinyl Vault (3): Fossil replicas `012-09`:379; Green T. rex `018-11`:458; Dinosaurs `021-05`:505
+- bay 39 Odd Squad (1): Green dinosaur `013-09`:391
+- bay 40 Cuddle Corner (28): Bear `09-plu`:210; Orange octopus `001-09`:224; Blue octopus `001-10`:225; Horned dinosaur plush `002-10`:238; Giraffe plush `003-14`:255; Ladybug plush `005-10`:288; Puppy plush `008-06`:323; Fox `009-08`:335; Mammoth plush `012-10`:380; Green dinosaur plush `013-09`:391; Green dinosaur `013-09`:391; Elephant plush `015-10`:416; Lion plush `015-11`:417; Monkey plush `015-12`:418; Floppy dog plush `016-12`:432; Dog plush `016-12`:432; Husky plush `017-09`:441; Penguin plush `017-10`:442; Brown puppy plush `023-13`:547; Sloth `025-08`:568; Panda `025-09`:569; Brown dog `025-10`:570; Pink cat `025-11`:571; Bunny `025-19`:579; Owl `025-21`:581; Rabbit plush `026-07`:590; Brown and white dog `027-13`:611; Black bear `029-12`:639
+- bay 41 Fluff Parade (26): Giraffe plush `003-14`:255; Green dinosaur plush `013-09`:391; Green dinosaur `013-09`:391; Monkey plush `015-12`:418; Penguin plush `017-10`:442; Brown puppy `023-13`:547; Brown puppy plush `023-13`:547; Brown dog `025-10`:570; Gray rabbit `029-14`:641; Brown monkey `033-19`:715; Brown and white puppy `034-16`:734; Green dinosaur chair `040-09`:846; Yellow turtle `040-12`:849; Blue turtle `040-13`:850; Pink turtle `040-14`:851; Spotted giraffe plush `042-19`:885; Oversized ribbon bear `048-01`:1008; Oversized floppy puppy `048-02`:1009; Spotted cat plush `048-06`:1013; Pink bear `048-07`:1014; Tan teddy bear `049-10`:1035; Black-eared puppy `050-11`:1050; Brown teddy with ribbon `050-12`:1051; White bears `050-13`:1052; Toothy green dinosaur `054-06`:1060; Teddy with red bow tie `054-07`:1061
+- bay 42 Soft Friends (31): Dinosaur plush `002-10`:238; Giraffe `003-14`:255; Green dinosaur plush `013-09`:391; Elephant `015-03`:409; Panda `025-09`:569; Teddy bears `030-13`:654; Tan teddy `049-10`:1035; Brown teddy `050-12`:1051; Teddy with red bow `054-07`:1061; Unicorn plush `054-10`:1064; Blue-capped teddy bear `054-11`:1065; Brown teddy bear `057-03`:1082; Round white cat `059-01`:1100; Blue penguin `059-02`:1101; Brown bear head `059-03`:1102; Pastel bunny assortment `059-04`:1103; Tan teddy bears `061-04`:1123; Pink teddy bears `061-05`:1124; Ribboned teddy bear `064-13`:1154; Rabbit assortment `064-17`:1158; Pastel teddy assortment `065-01`:1163; Small flying teddy `066-01`:1165; Pink rabbit `067-16`:1181; Floppy pink rabbit `073-02`:1219; Cream rabbit `073-04`:1221; Owl plush `076-13`:1254; Blue dinosaur plush `079-03`:1261; Panda plush `079-04`:1262; Stuffed Friend rabbit `083-05`:1291; Whale plush `083-06`:1292; Oversized brown teddy bear `086-01`:1297
+- bay 43 Pocket Pals (29): Giraffe plush `003-14`:255; Puppy plush `008-06`:323; Green dinosaur `013-09`:391; Penguin plush `017-10`:442; Spotted giraffe `042-19`:885; Brown teddy bear `057-03`:1082; Pink rabbit `067-16`:1181; Panda plush `079-04`:1262; Red-bow teddy bear `094-02`:1330; Blue and violet teddy bears `096-01`:1345; Small pink and lavender bears `096-02`:1346; Brown teddy bears `096-03`:1347; Small teddy bear `098-01`:1352; Red teddy bear `100-06`:1358; White teddy bear `100-07`:1359; Large brown teddy `104-04`:1373; Blue elephant `104-07`:1376; Octopus plush `105-02`:1380; Octopus Plush `105-02`:1380; Floppy brown bow bunny `106-02`:1383; Gray rabbit plush `107-03`:1388; Teddy bear family `108-10`:1399; Brown red-bow bear `110-04`:1408; Pink rabbit plush `112-09`:1417; Lavender bunny `119-12`:1454; Pastel teddy bears `119-15`:1457; Cart teddy `120-08`:1467; Brown bears `131-06`:1528; Brown teddy with red bow `133-09`:1544
+- bay 45 Puzzle Palace (1): Boxed dinosaur game `119-08`:1450
+- bay 46 Dress Circle (2): Rabbit figurines `026-08`:591; Fox figure `026-09`:592
+- bay 47 (2): Bunny bag charm `090-04`:1322; White rabbit bag charm `121-06`:1474
+
+## C · Invented product names: proposed originals [J]
+These names sit on concept-art packages. The vocabulary comes only from roster or Gallery names (`casting/roster.tsv`, `casting/refs/`). For the same reason, these vocabulary names are avoided: The Lucky Bull, Dewdrop Minnow, Foxfire, Copycat Mirro and Vitreel ("eel"). A rename only helps once the art is swapped too.
+| Now (source · catalog.js) | Fixture | Proposal | Vocabulary |
+|---|---|---|---|
+| Balancing Elephant `015-03`:409 · Elephant | bay32, Pocket Circus, bay42 | Balancing Stumbleshanks | Pocket Circus roster |
+| Fox puppet · Dream Big unicorn box `110-01`:1405 · Smiling giraffe box | bay32 | Slyburrow puppet · Dream Big Opaline box · Smiling Trunkle box | Afterlight, Prism Play, Puzzle Palace |
+| Folded elephant `021-07`:507 · Folded triceratops `021-06`:506 · Folded long-necked dinosaur `021-19`:519 | bay28 Marble Falls (Fold City) | Folded Trunkle · Folded Quillbreach · Folded Longsight | roster; avoids the Folds |
+| Golden Leaf Beetle `005-02`:280 · Ladybug set `005-09`:287 | bay27, Little Wild | Golden Leaf Glim · Puffclock set | Little Wild roster |
+| Moon Bear `055-07`:1074 · Rocket Pup Pup `055-08`:1075 · Happy Hamster `055-04`:1071 | bay36 Tiny Titans | Moon Orbitot · Rocket Voltkin · Happy Grinlump | Moon Buddies, Tiny Titans, Odd Squad |
+| Dino Quest `049-12`:1037 · Dino Pals `055-02`:1069 · Robo Rex `019-14`:474 | bays 39/29/38 | Quake Quest · Quake Pals · Robo Rustgnaw | Quakebelly, Rustgnaw (Deep Glow) |
+| Sky Pups `112-04`:1412 · Meow Better cat `112-06`:1414 · Crowned duck `119-02`:1444 | bay37 Adventure Club | Sky Chromadrift · Hum Better Nod Corker · Crowned Puddle | Skypost, Oddle, Splashworks |
+| Luna Bear `074-01`:1232 · Moon Cat `118-01`:1435 · Lullaby Bunny `118-02`:1436 · Sleepy Finch `118-04`:1438 · Cozy Bear `112-03`:1411 · Velvet Rabbit `076-03`:1244 | bays 42/43 | Luna Selene · Moon Nebula · Lullaby Dozer · Sleepy Fleece Cumula · Cozy Gloamstitch · Lumi Velvet | Moon Buddies, Cuddle Corner, Soft Studio |
+| Frog/Panda/Shark/Pink rabbit/Orange dog/Magenta cat/Lilac cat/Lilac rabbit-hood creature `073-06..14`:1223–1231 | bay42 | Swellcap-, Capblade-, Lodecone-, Truffle Dot-hood creature… | Moss & Moon |
+| Glowing-eyed bear `059-08`:1107 · Torn one-eyed rabbit `059-07`:1106 · Horned teddy assortment `065-02`:1164 · Jumbo whale `073-01`:1218 | bay42 | Glowing-eyed Gloamstitch · Torn one-eyed Patchgrowl · Horned Strawhollow assortment · Jumbo Old Fathom | Soft Studio, Abyss Club |
+| Robot kitten `120-05`:1464 · Visor rabbit bot `070-10`:1196 · Panda/Rabbit pet `070-08/09`:1194–1195 · Teal/Dark spiked dinosaur pet `070-06/07`:1192–1193 · Black cat familiar `075-02`:1238 | bay39 Odd Squad | Robot Voltkin · Visor Stalkeye bot · Grinlump/Boggleflop pet · Quillbreach pet · Smudgehex familiar | Tiny Titans, Little Wild, Odd Squad, Afterlight |
+| Owl mask `036-04`:758 · Green cat mask `036-07`:761 · Fox hood `036-09`:763 · Unicorn hood `036-10`:764 · Fox mask `036-15`:769 · Cross-eyed cat charm `121-07`:1475 | bays 46/47 Otherself | Foresight mask · Chandelurk mask · Sidelong hood · Opaline hood · Slyburrow mask · Cross-eyed Hexgrin charm | Puzzle Palace, Otherself Manor, Prism Play |
+| Wind-Up Manta Ray `001-01`:216 · Luminous jellyfish `001-06`:221 · Articulated shark `001-07`:222 · Coral Habitat `001-03`:218 | bay38, extra 37 Abyss Club | Wind-Up Driftbell · Luminous Polyp Bell · Articulated Old Fathom · Wrack Habitat | Abyss Club roster |
+| Polar bear and explorer `017-05`:437 · Penguin family `017-06`:438 | bay35, Frostbound | Rimebellow and explorer · Frostine family | Frostbound roster |
+| Bone & Stone: T-Rex Skeleton :372 · Ammonite Dig Kit :373 · Triceratops Skeleton Kit :374 · Dinosaur Skeletons :376 · Mammoth set :378 · Fossil Excavation/Collection :371/:377 | bay38 | Quakebelly Skeleton · Vug Dig Kit · Sulkstone Skeleton Kit · Deepvein Skeletons · Dame Clast set · Geode Excavation Kit | Deep Glow roster |
+| Rotor duck `120-06`:1465 · The Golden Duck `094-01`:1329 · Hovering bear `120-07`:1466 | bays 26/31 | Rotor Puddle · The Golden Puddle · Hovering Dozer | Splashworks, Cuddle Corner |
+| Green star dinosaur `131-04`:1526 · Pink unicorn `131-05`:1527 · Dream Pals unicorn `106-01`:1382 | bays 42/43 | Green star Quillbreach · Pink Opaline · Dream Pals Opaline | |
+Soft terms with no species: Animal Parade (`015-07`), Woodland Animals (`025-03`), Animal Beats (`003-02/07`) and Animal Rescue Helicopter (`034-04`). These read as Earth-animal framing. Possible replacements: Festival Herald Parade, Woodland Wanderers, Pocket Orchestra Beats, Rescue Crew Helicopter [J].
+
+## Local-life names against the roster [V]
+- Checked 454 roster names (`casting/roster.tsv`), model IDs, the 1622 catalog titles and `casting/refs/*.jpg`. **There are no exact or prefix collisions** for Pellune, Vellu, Folds, Tirri, Rill, Veyro, Twill, Liloon, Sapwell, Chimepuff or Lockstep.
+- **Near collision: Lumae** (star-shoppers.js:390, Star Post L1) against roster **Lumen** (`lumen`, Afterlight L2) and **Lumen Dabb** (Deep Glow, `mineral-case.js`), plus **Lumi Velvet** (Soft Studio). All are glow creatures, so the names are easy to confuse. Consider renaming one of them.
+- **Folds** (checkout.js) against the **Fold City** brand and its "Folded …" origami tickets on bay 28. Same paper theme, so the overlap is mild. That is one more reason to rename those tickets as above.
+- **Rill** is only the pickup recipient ("Delivered to Rill!", pickup.js:85). It does not clash with the model ID `frill_gulper` (roster name Mirebelly). **Pip** (Pocket Orchestra) is close to **Pipkin Wisp**. **Ollo** is both catalog `172-01` and the store mascot, which is consistent. **Moplurk** is an existing roster name that local-life.md refers to on purpose.
+- The roster itself contains one Earth-animal name, **The Lucky Bull** (roster.tsv:432, Studio Arcade). **Dewdrop Minnow** (:315) is a fish name. Flag both for the naming decision.

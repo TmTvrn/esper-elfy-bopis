@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Grins · Carton fit</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#d5ff7d;--ink:#13111f;--text:#f5f0fa;--soft:#c2b9d1;--line:#494159;--pink:#ff9bb8}
+body{background:var(--ink);color:var(--text);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1240px;margin:auto;padding:28px clamp(16px,4vw,48px)}
+header,nav,.bar,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(30px,4vw,54px);line-height:1.1;letter-spacing:-.05em}
+h2{font-size:24px;letter-spacing:-.04em}
+small,figcaption,.label{display:block;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--soft)}
+small{color:var(--lime);margin-bottom:6px}
+button,select,.file{font:inherit;color:inherit;background:#272137;border:1px solid #564b69;padding:9px 14px;border-radius:7px;cursor:pointer;text-align:left}
+button:hover,.file:hover,select:hover{border-color:var(--lime)}
+button[aria-pressed=true],.cta{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:650}
+button:focus-visible,.file:focus-within,select:focus-visible{outline:3px solid #fda6df;outline-offset:2px}
+nav{margin:22px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+nav button{font-size:14px;line-height:1.2;padding:8px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;height:100%}
+nav img{width:42px;height:42px;border-radius:4px}
+.grid{display:grid;grid-template-columns: .83fr 1fr 1fr;gap:20px;align-items:start;margin:16px 0}
+figure{min-width:0}
+figcaption{padding:8px 0 10px}
+#portrait,.diagram{display:block;width:100%;border:1px solid var(--line);border-radius:10px}
+#portrait{aspect-ratio:1;object-fit:contain}
+.diagram{background:#211c31}
+.diagram svg{display:block;width:100%;height:auto}
+p{color:var(--soft);font-size:14px}
+.bar{align-items:end}
+.controls{border-block:1px solid var(--line);padding:16px 0;margin:12px 0}
+label{display:block}
+output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--lime)}
+input[type=range]{width:min(240px,100%);accent-color:var(--lime);display:block;margin:8px 0 0}
+#status{font-weight:650;font-variant-numeric:tabular-nums}
+#upload{width:1px;opacity:0;position:absolute}
+#dimensions{margin-top:10px;font:14px/1.6 ui-monospace,monospace}
+#artStatus{margin-top:8px;color:var(--pink)}
+#model{font-size:14px;margin-top:3px}
+@media(max-width:920px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}.photo{grid-column:1/-1;display:grid;grid-template-columns:98px 1fr;align-items:center;gap:16px}.photo figcaption{display:none}}
+@media(max-width:560px){nav{grid-template-columns:1fr 1fr}.grid{gap:8px}nav button{font-size:13px}figcaption{font-size:10px}.controls{display:grid}button,select,.file{font-size:14px}main{padding-top:14px}}
+</style>
+<main>
+<header><div><small>Esper Elfy &nbsp; / &nbsp; Cabinet 13</small><h1>Split Grins</h1></div><div><span class="label">Packaging study</span>Figure clearance · game mm</div></header>
+<p id="setup">Build the offline tool from the Display Lab directory with <code>node studies/astra-kit/measure.mjs --html &gt; /tmp/grins.html</code>. Open the generated file.</p>
+<section hidden id="studio">
+<nav aria-label="Choose a figure"></nav>
+<div class="bar"><div><h2 id="name"></h2><p id="model"></p></div>
+<label><span class="label">Figure edition</span><select id="edition"></select></label></div>
+<div class="grid">
+<figure class="photo"><figcaption>Gallery · original</figcaption><img id="portrait" alt=""><p id="dimensions"></p></figure>
+<figure><figcaption>Front · card outline</figcaption><div id="front" class="diagram"></div></figure>
+<figure><figcaption>Side · aisle →</figcaption><div id="side" class="diagram"></div></figure>
+</div>
+<div class="controls">
+<label>Cover offset &nbsp; <output for="offset"></output><input id="offset" type="range" min="-130" max="70" step="1" value="0"></label>
+<div><div id="status" role="status"></div><p>Measured from the nearest point on the figure.</p></div>
+<button id="reset">Reset cover</button>
+</div>
+<div class="bar">
+<label class="file">Try front art…<input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="clear" hidden>Remove art</button>
+<button id="save" class="cta">Save front guide · SVG</button>
+</div>
+<p id="artStatus"></p>
+<p>The solid shape shows the figure in its shelf pose. The outline encloses it. The dashed line marks the carton front. Slide the solid line to check a flat cover above the base. The convex outlines bridge gaps between limbs. Check the actual shell, base lip and hardware in 3D before choosing a shape.</p>
+<p>Art stays on this device and fits the card without cropping. The SVG contains only the card, base line and figure guide at game scale.</p>
+</section>
+</main>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+const get=id=>document.getElementById(id)
+const data=get('data').textContent.trim()
+if(data.startsWith('{'))run(JSON.parse(data))
+function run({rows,toys}){
+  get('setup').hidden=true
+  get('studio').hidden=false
+  let id='mab_milktooth',art='',current
+  const nav=document.querySelector('nav')
+  const select=get('edition'),slider=get('offset')
+  const buttons=new Map()
+  for(const key of Object.keys(toys).sort((a,b)=>rows.find(r=>r.id===b).height-rows.find(r=>r.id===a).height)){
+    const button=document.createElement('button'),img=new Image()
+    img.src=toys[key].src
+    img.alt=''
+    button.append(img,toys[key].name)
+    button.onclick=()=>choose(key)
+    nav.append(button)
+    buttons.set(key,button)
+  }
+  function choose(key){
+    id=key
+    const {src,name,gallery}=toys[id]
+    get('portrait').src=src
+    get('portrait').alt=name
+    get('name').textContent=name
+    buttons.forEach((button,k)=>button.setAttribute('aria-pressed',String(k===id)))
+    select.replaceChildren()
+    for(const row of rows.filter(r=>r.id===id))
+      select.add(new Option(row.edition==='original'?'Original':'Neon · round 3',row.edition))
+    select.selectedIndex=select.options.length-1
+    select.disabled=select.options.length===1
+    get('model').textContent='Gallery '+gallery+'   /   '+id
+    draw()
+  }
+  function guides(row,side,exporting=false){
+    const {width:w,height:h,base}=row
+    const left=side?-602:-w/2,right=side?8:w/2
+    const shape=side?row.side:row.front
+    const projection=side?row.profile:row.face
+    const outline=exporting?'#49266b':'#d5ff7d'
+    const plate=art&&!side&&!exporting?'<image x="'+left+'" y="0" width="'+w+'" height="'+h+'" href="'+art+'"/>':''
+    return plate+'<g transform="translate(0 '+h+') scale(1 -1)" stroke="'+(exporting?'#13111f':'#c0b4d1')+'" stroke-width="3" fill="none">'+
+      '<rect x="'+left+'" width="'+(right-left)+'" height="'+h+'"/>'+
+      '<path d="M'+left+' '+base+'H'+right+'" stroke-dasharray="8 6"/>'+
+      '<path class="figure" fill="'+outline+'" stroke="none" fill-opacity=".62" shape-rendering="crispEdges" d="'+projection+'"/>'+
+      '<polygon points="'+shape.join(' ')+'" fill="'+outline+'" fill-opacity="0.18" stroke="'+outline+'" stroke-width="4"/></g>'
+  }
+  function draw(){
+    current=rows.find(r=>r.id===id&&r.edition===select.value)
+    const {width:w,height:h,base,min,max}=current
+    const offset=Number(slider.value),gap=offset-max[2],color=gap<=0?'#ff9bb8':'#79e3ff'
+    const size=max.map((x,i)=>Math.round(x-min[i])).join(' × ')
+    get('dimensions').innerHTML=(h>700?'Upper':'Lower')+' shelf<br>Card '+w+' × '+h+'<br>Figure '+size+'<br>Base '+base+' high'
+    const start=(x,label)=>'<svg viewBox="'+x+' -20 740 780" role="img" aria-label="'+label+'"><defs><pattern id="grid'+x+'" width="50" height="50" patternUnits="userSpaceOnUse"><circle r="2" cx="4" cy="4" fill="#635477"/></pattern></defs><rect x="'+x+'" y="-20" width="740" height="780" fill="url(#grid'+x+')"/>'
+    get('front').innerHTML=start(-370,'Front view')+guides(current,false)+'</svg>'
+    get('side').innerHTML=start(-645,'Side view')+guides(current,true)+
+      '<path d="M0 0V'+h+'" stroke="#f2d6ff" stroke-width="3" stroke-dasharray="9 8"/>'+
+      '<path d="M'+offset+' 0V'+(h-base)+'" stroke="'+color+'" stroke-width="6"/></svg>'
+    document.querySelector('output').textContent=(offset>0?'+':'')+offset+' mm'
+    get('status').textContent=Math.abs(gap).toFixed(1)+' mm '+(gap<0?'overlap':gap===0?'contact':'clearance')
+    get('status').style.color=color
+  }
+  slider.oninput=select.onchange=draw
+  get('reset').onclick=()=>{slider.value=0;draw()}
+  get('clear').onclick=()=>{
+    URL.revokeObjectURL(art)
+    art=get('upload').value=get('artStatus').textContent=''
+    get('clear').hidden=true
+    draw()
+  }
+  get('upload').onchange=async e=>{
+    const file=e.target.files[0]
+    if(!file)return
+    const image=new Image(),url=URL.createObjectURL(file)
+    image.src=url
+    try{
+      await image.decode()
+      URL.revokeObjectURL(art)
+      art=url
+      get('clear').hidden=false
+      get('artStatus').textContent=file.name+' · '+image.width+' × '+image.height+' px'
+      draw()
+    }catch{
+      URL.revokeObjectURL(url)
+      get('artStatus').textContent='Choose a readable PNG, WebP or JPEG.'
+    }
+  }
+  get('save').onclick=()=>{
+    const {width:w,height:h,edition}=current
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="'+(-w/2)+' 0 '+w+' '+h+'">'+guides(current,false,true)+'</svg>'
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
+    a.download=id+'-'+edition+'-guide.svg'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  }
+  choose(id)
+}
+</script>
+</html>

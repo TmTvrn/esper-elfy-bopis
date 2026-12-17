@@ -3,73 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Production Plan · BOPIS Design Bible</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/bible.css">
+<title>Production · Esper Elfy BOPIS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
 </head>
-<body data-page="production">
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcf59" d="M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0"/><circle cx="26" cy="5" r="3" fill="#fa7465"/></svg> Esper Elfy <span>/ BOPIS</span></a>
+  <nav aria-label="Design guide">
+    <a href="index.html">Game</a>
+    <a href="art.html">Art direction</a>
+    <a href="production.html" aria-current="page">Production</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
 <main>
-
-  <div class="summary">
-    <p class="label">Summary</p>
-    <ul>
-      <li>Phase: pre-production.</li>
-      <li>No separate vertical slice: we build the whole game.</li>
-      <li>Now: answering the open questions.</li>
-      <li>Done: a first cube gray box, playable in the browser. Next: walk it, adjust it, then draw the floor plan from it.</li>
-    </ul>
+<div class="intro">
+  <p class="eyebrow">Production &nbsp; / &nbsp; Working method</p>
+  <h1>Prove one shelf.</h1>
+  <p class="lead">Build one fixture, two lookalike boxes and one expressive shopper. Remove the last unit. Check the lighting, the stock count and the player’s next move.</p>
+</div>
+<section id="team">
+  <p class="eyebrow">Who owns what</p>
+  <div class="three">
+    <div><h2>Antigravity · Neon</h2>Give Neon the largest batches of low-poly cleanup. Split geometry, UVs and materials, display concepts and independent inspection among workers. Use Sculta for rigid parts and headless Blender for finishing. Use Nano Banana 3 for original signs and reference art. Request native 2K when available.</div>
+    <div><h2>Claude · Opus 5.5</h2>Ask Claude Code for an independent review. Divide toy placement, visitor flow, staff logistics and color among reviewers. Check package variants, character continuity and rights. Bring back one report with the shopper’s view of each problem.</div>
+    <div><h2>Codex · GPT-6.3 Astra</h2>Own the brief, gameplay, integration and final visual pass. Use Astra subagents for focused tests and hard modeling fixes. Compare the result with the original in the store. Use ChatGPT Images for alternate concepts and artwork.</div>
   </div>
-
-  <section class="sec" id="milestones">
-    <div class="sec-head"><h2>Milestones</h2><span class="chip chip--ref">Industry standard</span></div>
-    <ol class="miles">
-      <li class="done"><b>Concept</b><span>The idea and its hooks</span></li>
-      <li class="now"><b>Pre-production</b><span>Bible, decisions, floor plan</span><em>Current</em></li>
-      <li><b>Prototype</b><span>The cube gray box</span></li>
-      <li><b>Production</b><span>Build the whole game</span></li>
-      <li><b>Alpha</b><span>Every feature in</span></li>
-      <li><b>Beta</b><span>All content in</span></li>
-      <li><b>Release candidate</b><span>Bug fixes only</span></li>
-      <li><b>Launch</b><span>Week One ships</span></li>
-    </ol>
-    <div class="refs"><a class="ref" href="decisions.html#D-078">D-078</a><a class="ref" href="decisions.html#D-096">D-096</a></div>
-  </section>
-
-  <section class="sec" id="tasks">
-    <div class="sec-head"><h2>Tasks</h2></div>
-    <div class="board" id="board"></div>
-  </section>
-
-  <section class="sec" id="product-tracker">
-    <div class="sec-head"><h2>Product tracker</h2><span class="chip chip--proposed">Proposed</span></div>
-    <div class="tracker-bar">0 of about 3,000 products</div>
-    <div class="stages"><span>Listed</span><span>Art</span><span>Model</span><span>In engine</span><span>Final</span></div>
-  </section>
-
-  <section class="sec" id="risks">
-    <div class="sec-head"><h2>Risks</h2></div>
-    <p class="sec-lede">The hardest parts of what we’ve decided. Plans for each are still open.</p>
-    <div class="grid">
-      <article class="card"><p class="src">Scope</p><h3>A lot of game</h3><p>3,000 products, a whole-store simulation, and a full week of real-time shifts.</p></article>
-      <article class="card"><p class="src">Pacing</p><h3>Eight real hours</h3><p>Each shift needs a rhythm of rushes and quiet stretches.</p></article>
-      <article class="card"><p class="src">Performance</p><h3>Thousands of items and a full staff</h3><p>All on screen and simulated at a steady frame rate.</p></article>
-      <article class="card"><p class="src">Readability</p><h3>One item among thousands</h3><p>Finding things has to be hard at first and learnable over time.</p></article>
-    </div>
-  </section>
-
-  <section class="sec" id="production-questions">
-    <div class="sec-head"><h2>Production questions</h2><span class="chip chip--open">Open</span></div>
-    <div class="slots" data-section="production"></div>
-  </section>
-
+  <p><b>One integration owner.</b> Keep parallel work in the cloud. On the 8 GB M2, check one integrated change at a time for pacing and frame times. A cloud capture can show a blocked sign. Only a run on the Mac can establish performance there.</p>
+</section>
+<details id="models">
+  <summary>Model access &amp; usage limits</summary>
+  <p><b>Check the session.</b> The names above are the preferred assignments. Codex ran <code>gpt-6.3-astra</code> subagents and Claude reported <code>claude-opus-5-5</code>. Antigravity accepted the Neon assignment but could not see the underlying model ID. The earlier <a href="#cloud">Sculta trial</a> used Gemini 4 Neon Medium. Record the current model ID when visible. Flag an unavailable model or an unconfirmed variant before relying on its capabilities.</p>
+  <p><b>Check the image file.</b> The Antigravity pilot reported 1344 × 756 from its built-in image tool. A 2K option in another interface does not guarantee 2K in a cloud task. Record the tool, model if visible, original pixel dimensions and any resizing. Preserve the original prompt and keep lettering editable.</p>
+  <p><b>Choose where to spend the next run.</b> Start with one pair of toys. Let Neon repeat a successful cleanup, Opus challenge the design, and Astra fix remaining defects. Give parallel agents different files or read-only questions. Each lead combines the results and checks them before expanding the batch.</p>
+  <p><b>Check the right meter.</b> Codex Pro, Claude and Antigravity show separate allowances. Antigravity distinguishes Gemini from its Claude and GPT pool, with weekly and five-hour windows. Check whether each meter shows usage or remaining capacity. Percentages do not convert directly to tokens. Save a checkpoint before a limit and resume from its commit. Keep account details private.</p>
+</details>
+<details id="handoff">
+  <summary>How to join a cloud task &amp; hand it off</summary>
+  <p><b>1. Read the brief.</b> The <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1">Wonder Wheel thread</a> links the team. Read the <a href="https://github.com/TmTvrn/esper-elfy-bopis/blob/codex/wonder-review/coordination/brief.md">first assignment</a> and <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796785129">round two assignments</a>, then check for later comments. For new work, fetch <code>origin/main</code> and start a separate branch from the agreed commit. See the <a href="../coordination/main-integration.md">integration record</a> before revisiting a historical branch.</p>
+  <p><b>2. Claim a task.</b> Give the role, model, base SHA, working branch, permitted paths, a mockup and one measurable test. Check that Git LFS supplies actual assets. The first round used <code>neon/wonder-pilot</code>, <code>claude/wonder-review</code> and <code>codex/wonder-review</code>. If the host assigns another branch, post its exact name. Without Issues access, put the update in <code>coordination/&lt;role&gt;.md</code> on your branch.</p>
+  <p><b>3. Check in while active.</b> Check at each handoff. While someone is waiting, have one low-effort watcher (Astra on Low for Codex) read the issue and compare remote branch tips every two minutes. During independent builds, allow 10–15 minutes between checks. Report changes, blockers and handoffs only. The watcher runs inside an active session where timers are available. An issue comment cannot restart a stopped session. On resume, read replies and compare remote commits with the last checkpoint before continuing. Use the signed-in app or existing Git connection. Keep tokens out of chat and Git.</p>
+  <p><b>4. Prove the change.</b> Push small checkpoints. Share the commit, changed paths, tests run, failures, untested cases and next decision. For a model, send editable source, GLB, dimensions, triangle and material counts, four views and a close-up. Include matching before and after shots at cart height in color and grayscale. Check silhouette, face, seams, pivot and clearance. The integration owner reviews the pilot before scaling up.</p>
+  <p><b>First handoff.</b> Four Claude reviewers covered casting, circulation, staff logistics and color in <a href="https://github.com/TmTvrn/esper-elfy-bopis/tree/e8dfdce/coordination/claude">e8dfdce</a>. Antigravity split its <a href="https://github.com/TmTvrn/esper-elfy-bopis/tree/1359258/art-source/shelf-atlas/display-lab/studies/neon">1359258 pilot</a> among four workers for Mab, Hushlurk, the display and independent QA. Codex checked the two GLBs in the <a href="https://github.com/TmTvrn/esper-elfy-bopis/pull/8">combined walkthrough</a>. Keep <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796695941">measured revision requests</a> with the original commit so another team can reproduce them.</p>
+  <p><b>Run the comparison.</b> Use the integrated private checkout for the walkthrough. Start the Display Lab server, open <code>casting/</code> and search by name or Gallery number. Compare <b>Inspect</b> with <b>Inspect the Neon study</b> for Mab and Hushlurk. Check the actual in-game materials, pickup and turn controls. Count unique faces and submitted triangles separately. A raster check can miss narrow UV overlaps. Compare the first pair at the same 0.95 m cart eye and field of view before expanding a batch.</p>
+  <p><b>Example · Mab Milktooth.</b> Can a shopper tell which line she belongs to before reading the box? Check the large stage and boxed copy together at <code>?shot=cabinet</code>. Then try <code>?visit=cabinet&amp;toy=mab_milktooth</code> in Explore store and inspect the figure. Follow the <a href="../art-source/shelf-atlas/display-lab/README.md">private Display Lab instructions</a>.</p>
+</details>
+<details id="sparky">
+  <summary>Save Sparky · finding editable toy sources</summary>
+  <p>Look up the model ID in the <a href="../art-source/shelf-atlas/display-lab/casting/roster.tsv">casting roster</a>. The first 361 entries have Gallery JPEGs under <code>casting/refs/</code>. The 93 boss and companion entries have no matching Gallery JPEG. For placements, run <code>node tools/casting.mjs --json</code> from the Display Lab. Distinguish a stage sample beside its box from the same toy appearing in unrelated departments.</p>
+  <p>Mab Milktooth (<code>mab_milktooth</code>) and Hushlurk (<code>seam_stalker</code>) have procedural sources in the sibling <a href="https://github.com/TmTvrn/esper-elfy-save-sparky/tree/1dd77aad23fea1ed9ddec803657d06332779880f/tools/art/gallery">Save Sparky gallery at 1dd77aad</a>. Read the matching <code>_draw.mjs</code> and <code>_poses.mjs</code> files. The lab’s <a href="../art-source/shelf-atlas/display-lab/tools/sparky.mjs">cast tool</a> captures geometry before projection. Access varies by project. Codex could read both sources during the pilot. Antigravity reported HTTP 403. If the sibling repo is unavailable, flag it and compare a copy from <code>scenery/loop.glb</code> with the reference. Mark inferred details and preserve the original.</p>
+</details>
+<details id="cloud">
+  <summary>Verified cloud test · Sculta → Blender</summary>
+  <p><b>Passed on 14 December 2026.</b> Gemini 4 Neon Medium ran <a href="https://github.com/wrong-nebula/sculta">Sculta</a> (formerly Forma) in an isolated Antigravity cloud VM without a project. It is a procedural solid modeler. Use it for racks, cases and machine bodies. Keep Blender for shading, rigging and animation.</p>
+  <p>A 1 × 0.4 × 0.05 m shelf with a 10 cm diameter through-hole yielded 144 triangles, valid normals and zero boundary edges after welding. The default export lacked UVs. Explicit <code>unwrap()</code> produced 158 exported vertices and one UV layer. A headless Blender import preserved all dimensions and triangles. The VM had no Blender executable. An isolated Python 3.13 environment with <a href="https://pypi.org/project/bpy/">bpy</a> 5.3.1 worked.</p>
+  <pre aria-label="Repeat in an empty cloud workspace">npm init -y
+npm install --save-exact sculta-3d@0.4.7
+echo 'shelf = box(1, 0.4, 0.05) | cut(cyl(0.05, 0.1, segs=32)) | unwrap()' &gt; shelf.sculta
+./node_modules/.bin/sculta eval --json --out shelf.glb shelf.sculta
+uv venv --python 3.13 .venv
+uv pip install --python .venv/bin/python bpy==5.3.1
+.venv/bin/python - &lt;&lt;'PY'
+import bpy
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath='shelf.glb')
+obj, = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+obj.data.calc_loop_triangles()
+print(tuple(obj.dimensions), len(obj.data.loop_triangles), len(obj.data.uv_layers))
+PY</pre>
+  <p>One geometry test establishes compatibility. Check UV overlap, seams, shading, normals, pivot and collision on a real part. For machines, take <a href="https://github.com/apekshik/anymachine">AnyMachine’s</a> approach of joint references, moving parts on real axes and a second pass against renders. Supply our own views and skip the paid generation steps.</p>
+</details>
+<details id="pipeline">
+  <summary>Art workflow · logos, organics &amp; generated textures</summary>
+  <p><b>Start with a camera test.</b> Compare a shared concept prompt in ChatGPT and Nano Banana when exploring. Use Nano Banana for production references. Request one centered, grounded subject filling about 86% of a square, neutral light, flat #808080, no horizon or contact shadow. Keep transparency for packaging layers. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google’s launch notes</a> distinguish native 2K from larger upscales.</p>
+  <p><b>Reserve credits for difficult organic shapes.</b> The Ollo trial in Chrome used AI Studio → Meshy Smart Topology T3 Preview, triangles, pose and texture off → separate Texture with image input, Meshy 7, 2K PBR. It cost 10 + 10 credits. Confirm the face field again at submission. It changed in the trial. See <a href="../art-source/ollo/README.md">prompt and run log</a>. This was a test of the pipeline. Release rights, deformation and visual approval remain open.</p>
+  <p><b>For a hand-painted hero</b> try front, back and sides with locked cameras, white backgrounds and flat light. Paint the front, condition each remaining clay view on it, project with the original cameras and mask occluded faces. Add top and detail views only for gaps. Bake one atlas, inspect seams in motion and author roughness separately. Expand to 13 views only if justified.</p>
+  <p><b>Reject fused joints.</b> Separate parts, rebuild loops where the mesh bends, test extreme poses and compare a turntable. Treat automatic retopology claims as unverified. Skip <a href="https://github.com/scenario-labs/blender-plugin">Scenario</a> and other authenticated generation plugins in this browser-only workflow.</p>
+</details>
+<details id="assets">
+  <summary>Asset sources · what can travel with the game</summary>
+  <p><b>Before importing</b> record creator, exact source and version, original license evidence, edits, attribution, commercial use and source redistribution separately. Track generated outputs too. Keep third-party exceptions separate from a future CC0 bundle.</p>
+  <p><b>CC0 candidates.</b> Use <a href="https://mint.gg/free-3d-models">Mint’s free models</a> for scale props, <a href="https://polyhaven.com/license">Poly Haven assets</a> for lighting references, <a href="https://docs.ambientcg.com/license/">ambientCG</a> for restrained floor and metal detail and <a href="https://kenney.nl/assets/interface-sounds">Kenney Interface Sounds</a> for feedback tests. Check each download. Keep website previews out. <a href="https://github.com/kanaworksai-hue/sozai-search-mcp">Sozai</a> is a mixed-license index. Filter for redistribution, then verify upstream scale and terms.</p>
+  <p><b>Attribution required.</b> All 102 local NVIDIA packages declare <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The private store uses 25 of them in staging, Snack Express and the crew and freight wing. <a href="../art-source/shelf-atlas/display-lab/scenery/operations.md">Credits and conversion</a>. Replace Earth food and packaging. <a href="../NVIDIA-inventory.md">Conversion caveats</a> · <a href="../art-source/nvidia.csv">Asset inventory</a></p>
+</details>
+<details id="animation">
+  <summary>Motion &amp; sound · what to try first</summary>
+  <p><b>Shoppers.</b> Try one walk, stop, glance, reach and carry with the free CC0 selection from <a href="https://quaternius.com/packs/universalanimationlibrary.html">Quaternius</a>. Check feet, hand contact, turning radius and loop seams on one unusual biped. Add hand IK only for a visible miss. For a display, use one original loop with a delayed bell wobble. Vary phases across copies.</p>
+  <p><b>For unusual motions</b> browse <a href="https://huggingface.co/datasets/codepawl/cmu-mocap-glb">CMU GLBs</a> with <code>retarget_ok</code> and inspect the source. The motion terms are separate from the CC0 rig. Exclude raw <a href="https://community.adobe.com/questions-696/mixamo-faq-licensing-royalties-ownership-eula-and-tos-589400?lang=en">Mixamo clips</a> from redistribution.</p>
+  <p><b>Defer generated motion.</b> <a href="https://github.com/NVlabs/motionbricks">NVIDIA MotionBricks</a> can fill poses. Its supplied motion samples have evaluation terms. The normal GPU path and the separate <a href="https://github.com/NVlabs/motionbricks/blob/main/docs/onnx_inference.md">ONNX option</a> need validation for our rigs. Skip the paid add-on. <a href="https://github.com/patch-gg/anymove">AnyMove</a> training needs CUDA and generating paired views can require fal credentials.</p>
+  <p><b>Sound.</b> Make the scanner and check-in instantly recognizable. Let wheel rhythm follow speed, rattles follow load and footsteps change by surface. Duck the band for arrivals. A toy’s spatial melody can lead you around a corner. Use <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/8375/designing_sound.zip/index.html">Designing Sound</a> and <a href="https://tsugi-studio.com/web/en/products-gamesynth.html">GameSynth</a> as synthesis references. Render original variations offline.</p>
+</details>
+<details id="playtest">
+  <summary>Order 4471 · What to watch</summary>
+  <p><b>Does the player recognize check-in?</b> <a href="https://www.safeway.com/shop/lp/curbside-pickup.html">Safeway</a> asks customers to report arrival at a marked stall. Our first test makes Tumbo arrive immediately after staging. Separate those events next and see if players can say when the clock started.</p>
+  <p><b>Can the shelf teach the route?</b> Try hiding the dots for returning players. Show the tall sign from the entrance, then reveal the two marks up close. Compare time to shelf and wrong turns. <a href="https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399">CEDEC landmark notes, unofficial translation</a></p>
+  <p><b>Do people stop by choice?</b> Watch who stops at a working demo and how long they stay. Compare practice with a timed shift. A <a href="https://doi.org/10.1002/sce.3730790503">museum study</a> separates those measures. Timed pickers may behave differently.</p>
+  <p><b>Can a muted player recover?</b> Try the wrong box and lose the race. The shape, shelf card and ticket must communicate what happened. See <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">XAG 103</a>. Practice is a design choice. <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/116">XAG 116</a> addresses time limits outside core gameplay.</p>
+</details>
+<details id="performance">
+  <summary>Rendering · budget the busiest view</summary>
+  <p><b>Base layout.</b> The 80 × 60 m walkable blockout has 5,714 fixture boxes, 17,035 product boxes, 285 solids and 500 stock locations. The layout check finds zero fixture overlaps. Order mode adds one solid display. Route tests walk the player through both pickup outcomes. Cart clearance still needs testing.</p>
+  <p><b>Runtime art.</b> The shelf, menu and ticket share a 720 px WebP derived from <a href="../art-source/toy-tests/FLASHFOLD_ChatGPT.png">the transparent FLASHFOLD test</a>. Keep the full originals and <a href="../art-source/toy-tests/prompts.txt">prompts</a> outside the game bundle. The shopper and Tumbo use procedural geometry. Five scanner cues use Web Audio.</p>
+  <p><b>Measure before optimizing.</b> Target 60 fps, about 16.7 ms per frame. Replay entrance, aisle, shelf and staging with identical movement, resolution and seed. Compare WebGPU and <code>?renderer=webgl</code> on the M2. Log cold hitches separately, then warmed median, p95 and p99 frame times, CPU and GPU time where available, draw calls, texture memory and visible instances. Save before and after frames. No measured frame rate yet.</p>
+  <p><a href="https://threejs.org/docs/pages/WebGPURenderer.html">WebGPU with WebGL 2 fallback</a> handles drawing. Shopper logic still runs where we put it. Test a <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers">worker</a> if pathfinding blocks the main thread. Keep inventory authoritative when objects leave view.</p>
+  <p><b>Geometry.</b> All 11 product groups in the 20 m <a href="https://threejs.org/docs/pages/InstancedMesh.html">instancing</a> grid pass the entrance frustum test. Compare aisle-sized groups for fewer hidden boxes versus more draws. Keep simple cartons solid. Reduce detail by screen size on complex demos. Test tightly cropped impostors only for distant noninteractive clutter. Check side views, overdraw and visible gaps. Save multi-view strip impostors for a measured need.</p>
+  <p><b>Textures.</b> Ollo’s 3.45 MiB file has 1,768 triangles. Three 2K RGBA8 maps with <a href="https://threejs.org/manual/pages/textures.html">full mip chains</a> would occupy about 64 MiB per unique set. At 512², about 4 MiB. Keep the master, compare reductions in play and share atlases with padded edges. Test KTX2 on both backends.</p>
+  <p><b>Lighting.</b> Bake the shell and permanent fixtures. Use vertex tints on broad gradients, lightmaps where vertices are sparse and a simple moving contact shadow. Leave removable products out of the bake. Test probes only if characters look detached. Study <a href="https://afterlight-piscine-des-ormes.openai.chatgpt.site/">Afterlight</a> for light quality. Defer custom path tracing, dynamic GI, volumetrics, body-camera effects and automatic exposure.</p>
+</details>
+<details>
+  <summary>Code boundaries &amp; stock checks</summary>
+  <p>Keep layout in data, geometry in the world builder, stock changes in simulation and visuals in the renderer. One stock transaction decides who gets the last box. A visual instance can disappear without changing stock. Test the race, save and reload, then hand off once.</p>
+</details>
 </main>
-<script src="data/manifest.js"></script>
-<script src="data/decisions.js"></script>
-<script src="data/questions.js"></script>
-<script src="data/backlog.js"></script>
-<script src="data/craft.js"></script>
-<script src="assets/bible.js"></script>
+<footer>Esper Elfy BOPIS · Design guide <time datetime="2026-12-17">17 Dec 2026</time></footer>
+
 </body>
 </html>

@@ -1,0 +1,57 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/jawbox-site.js b/art-source/shelf-atlas/display-lab/floor/jawbox-site.js
+index 11c7e56..354c43d 100644
+--- a/art-source/shelf-atlas/display-lab/floor/jawbox-site.js
++++ b/art-source/shelf-atlas/display-lab/floor/jawbox-site.js
+@@ -5,7 +5,7 @@ import { STEP } from './curve.js'
+ // Cabinet 13's Court of Fools, just beyond the end of the Loop runner.
+ export const jawbox = {
+   key:'jawbox', name:'Cabinet 13 • Jawbox Theater', ref:44,
+-  level:1, x:-16.8, y:STEP, z:29.35, ry:0, scale:1,
++  level:1, x:-16.8, y:STEP, z:28.75, ry:0, scale:1,
+   width:3.8, height:4.543, depth:1.478
+ }
+ 
+diff --git a/art-source/shelf-atlas/display-lab/floor/play.js b/art-source/shelf-atlas/display-lab/floor/play.js
+index f51dd5c..a26abac 100644
+--- a/art-source/shelf-atlas/display-lab/floor/play.js
++++ b/art-source/shelf-atlas/display-lab/floor/play.js
+@@ -1,6 +1,7 @@
+ import { presentStock } from './presentation.js'
+ import { picnicSong } from './picnic-song.js'
+ import { addJawbox } from './jawbox.js'
++import { jawbox } from './jawbox-site.js'
+ import { visitorHelp } from './visitor-help.js'
+ import { starPostTraffic } from './shopper-parade.js'
+ import { lunaLine } from './luna-line.js'
+@@ -551,7 +552,7 @@ if(atCart){
+     to[1]-=drop
+   }
+ }
+-if(views.jawbox)views.thirdVoice={from:[-16.8,8,31.5],to:[-16.8,8.04,29.92]}
++if(views.jawbox)views.thirdVoice={from:[jawbox.x,8,jawbox.z+2.15],to:[jawbox.x,8.04,jawbox.z+.57]}
+ 
+ async function play(){
+   if(['hatchwood','pickup'].includes(query.get('shot'))) await Promise.all([document.querySelector('.hero img').decode(),otherArt.decode()])
+diff --git a/art-source/shelf-atlas/display-lab/tools/jawbox-site.test.mjs b/art-source/shelf-atlas/display-lab/tools/jawbox-site.test.mjs
+index dc1836e..f98aa41 100644
+--- a/art-source/shelf-atlas/display-lab/tools/jawbox-site.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/jawbox-site.test.mjs
+@@ -56,7 +56,8 @@ test('visitors can see the full marquee and base from the same cart and adult st
+ 
+ test('a loaded cart can pivot anywhere on the four-sided circuit and at the viewing stop',()=>{
+   const radius=Math.hypot(.35,.6)
+-  const path=[[-19.66,28.35],[-13.9,28.35],[-13.9,31.88],[-19.66,31.88],[-19.66,28.35]]
++  // Legs 1 m behind and just over 1 m in front of the case.
++  const path=[[-19.66,jawbox.z-1],[-13.9,jawbox.z-1],[-13.9,jawbox.z+2.53],[-19.66,jawbox.z+2.53],[-19.66,jawbox.z-1]]
+   function clear([x,z],[X,Z]){
+     for(const s of loop){
+       const dx=Math.max(0,s.minX-Math.max(x,X),Math.min(x,X)-s.maxX)
+@@ -65,7 +66,7 @@ test('a loaded cart can pivot anywhere on the four-sided circuit and at the view
+     }
+   }
+   for(let i=1;i<path.length;i++)clear(path[i-1],path[i])
+-  clear([stop.x,31.88],[stop.x,stop.z])
++  clear([stop.x,jawbox.z+2.53],[stop.x,stop.z])
+ })
+ 
+ test('Teeth after dark walks from Split Grins through Jawbox to the Court of Fools',()=>{

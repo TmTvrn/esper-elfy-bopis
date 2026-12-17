@@ -1,0 +1,41 @@
+* { box-sizing:border-box }
+:root { --ink:#251e41; --gold:#ffcf59; --mint:#77e2c5; --line:#cac6d0; font:16px/1.45 system-ui,sans-serif; color:var(--ink); background:#faf7ef }
+body { margin:0 }
+main { width:min(1420px,92%); margin:0 auto }
+header,nav { display:flex; gap:14px; align-items:center; flex-wrap:wrap }
+header { font-weight:750; padding:1rem 0; border-bottom:2px solid }
+.brand { display:flex; padding:3px 11px 5px; border-radius:9px; background:var(--ink); color:var(--gold); font-size:1.25rem }
+.brand b { transform:rotate(-5deg); font-weight:1000 }
+.brand b:nth-child(even) { transform:rotate(4deg) }
+.brand b:first-child { color:#ff8676 }
+.brand b:nth-child(3) { color:var(--mint) }
+.brand b:nth-child(4) { color:#94baff }
+.brand b:last-child { color:#ff8abe }
+a { color:inherit; text-underline-offset:.2em }
+header a { margin-left:auto }
+h1 { font-size:clamp(2.4rem,5vw,4.6rem); letter-spacing:-.06em; margin:2.25rem 0 .55rem; line-height:1.05 }
+p { margin:0 0 1.6rem; max-width:66ch }
+form { display:grid; grid-template-columns:1.5fr 1fr 1fr auto; gap:12px; align-items:end; padding:16px; background:var(--ink); color:white; border-radius:16px }
+label { min-width:0; font:700 .8rem system-ui,sans-serif }
+input,select,button { padding:.5rem .8rem; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; height:2.7rem; font:500 .95rem system-ui,sans-serif }
+input,select { display:block; width:100%; margin-top:6px }
+button,select { cursor:pointer }
+button { font-weight:700 }
+button[type=reset] { background:var(--gold); border-color:transparent }
+button:disabled { opacity:.48; cursor:default }
+button:enabled:hover, a.card:hover { border-color:var(--ink); box-shadow:0 2px 0 var(--ink) }
+:focus-visible { outline:3px solid #009883; outline-offset:3px }
+#missing { margin-top:1rem; padding:10px 14px; background:#ffedbd }
+nav { padding:1.5rem 0 1rem; gap:8px }
+#count { margin-right:auto; font-weight:700 }
+#cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,194px),1fr)); gap:16px }
+.card { text-decoration:none; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fff; padding-bottom:14px; overflow-wrap:anywhere }
+.card div { aspect-ratio:4/3; position:relative; background:#ede9e0 }
+img { width:100%; height:100%; object-fit:contain; position:absolute }
+code { position:absolute; top:8px; left:8px; padding:4px 6px; color:white; background:#251e41ee; border-radius:5px; font-weight:700 }
+.card > :not(div) { margin-inline:14px }
+.reason { font-size:.69rem; font-weight:850; color:#704092; text-transform:uppercase; letter-spacing:.07em; margin-block:12px 4px }
+strong { line-height:1.23 }
+small { margin-top:6px; color:#555064 }
+footer { padding:2rem 0 }
+@media(max-width:720px) { form { grid-template-columns:1fr 1fr } nav span { width:100% } header { font-size:.85rem } }

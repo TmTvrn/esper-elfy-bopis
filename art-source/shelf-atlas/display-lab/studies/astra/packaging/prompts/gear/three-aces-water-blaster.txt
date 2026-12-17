@@ -1,0 +1,12 @@
+References
+../../references/three-aces/three-aces-logo-jets.png
+../../references/three-aces/three-aces-logo-spades.png
+../../references/three-aces/three-aces-scene.jpg
+
+Study
+Proposed “3 Aces Splash” water toy. “Triple Spray” is working copy. Its companion target game is in three-aces-splash-targets.txt.
+
+Prompt
+Make a single landscape 2:1 package front for an exuberant pump-action water toy. Translate the first emblem’s three fountains into a chunky rotating spray head with three bright round outlets. Two side outlets splay outward from a slightly higher central one. Freeze three distinct fans of sunlit water against the deep cobalt field of the third image. Give the toy a translucent turquoise bubble tank with a visible tilted waterline, an oversized orange refill cap, a lime ribbed sliding pump and a thick blue loop handle. Use rounded, unmistakably playful molded forms. Show the complete toy from a low three-quarter angle, handle at lower right and water sweeping left.
+
+Place the second reference’s green, taller blue and red spade crests in that order on the side of the tank. Keep a crisp white A on each. Mirror those colors on the three nozzle collars. Give the bottom left a tightly fitted navy badge with beveled white “3 ACES”, lime “SPLASH” and a small silver “TRIPLE SPRAY”. Keep the lettering clear of the spray. The toy should read even when the package is small. Output the print artwork only. No realistic firearm shapes, tactical details, people, licensed brands, grass, service copy, performance claims, contact details or web controls.

@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="825" viewBox="0 0 682 825" font-family="sans-serif" font-size="10">
+<rect width="100%" height="100%" fill="#fbf6ea"/>
+<rect x="0.0" y="517.0" width="682.0" height="132.0" fill="#d9d5e4"/>
+<rect x="310.5" y="517.0" width="60.9" height="132.0" fill="#bfe3df"/>
+<rect x="393.0" y="558.9" width="43.3" height="66.9" fill="#e9dcae" stroke="#b08b2e"/>
+<text x="401.5" y="594.0" font-size="9">BAY 03</text>
+<rect x="440.3" y="558.9" width="43.3" height="66.9" fill="#e9dcae" stroke="#b08b2e"/>
+<text x="448.8" y="594.0" font-size="9">BAY 06</text>
+<rect x="627.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="583.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="539.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="495.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="231.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="187.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="143.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="99.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="55.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="11.8" y="560.7" width="42.5" height="63.3" fill="none" stroke="#999" stroke-width=".6"/>
+<rect x="365.5" y="547.6" width="11.0" height="10.8" fill="#555"/>
+<rect x="305.5" y="547.6" width="11.0" height="10.8" fill="#555"/>
+<text x="314.6" y="641.3" font-size="9">centre walk (no marked crossing of drive aisle, z −9.9…−21.7)</text>
+<text x="11.0" y="534.6" font-size="9">SIDEWALK z −3.06…0</text>
+<rect x="11.0" y="11.0" width="660.0" height="506.0" fill="#fffdf6" stroke="#333" stroke-width="2"/>
+<rect x="317.4" y="513.7" width="47.3" height="6.6" fill="#fbf6ea" stroke="none"/>
+<text x="320.1" y="528.0" font-weight="bold">DOOR 4.3 m</text>
+<rect x="668.8" y="446.6" width="4.4" height="37.4" fill="#fbf6ea"/>
+<text x="599.5" y="460.9" font-size="8">crew door → holding</text>
+<rect x="222.2" y="231.0" width="237.6" height="220.0" fill="#efe8ff" stroke="#7d51af" stroke-dasharray="6 3"/>
+<text x="226.6" y="224.4" fill="#4b326e">atrium opening x ±10.8, z 6–26 (levels.js:32)</text>
+<rect x="222.2" y="231.0" width="36.3" height="220.0" fill="#ddd" fill-opacity=".5" stroke="#999"/>
+<rect x="423.5" y="231.0" width="36.3" height="220.0" fill="#ddd" fill-opacity=".5" stroke="#999"/>
+<rect x="306.4" y="101.8" width="69.3" height="34.1" fill="#e7e0cf" stroke="none"/>
+<rect x="202.5" y="505.8" width="46.0" height="9.9" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="263.6" y="146.1" width="38.2" height="28.4" fill="#e7e0cf" stroke="none"/>
+<rect x="380.2" y="146.1" width="38.2" height="28.4" fill="#e7e0cf" stroke="none"/>
+<rect x="90.5" y="259.0" width="29.3" height="29.3" fill="#e7e0cf" stroke="none"/>
+<rect x="118.0" y="286.7" width="8.8" height="8.8" fill="#e7e0cf" stroke="none"/>
+<rect x="118.0" y="251.8" width="8.8" height="8.8" fill="#e7e0cf" stroke="none"/>
+<rect x="586.0" y="276.5" width="38.9" height="37.6" fill="#e7e0cf" stroke="none"/>
+<rect x="593.8" y="308.7" width="23.2" height="9.0" fill="#e7e0cf" stroke="none"/>
+<rect x="593.8" y="273.1" width="23.2" height="9.0" fill="#e7e0cf" stroke="none"/>
+<rect x="278.9" y="269.5" width="124.3" height="55.0" fill="none" stroke="#c33" stroke-dasharray="3 2"/>
+<rect x="110.6" y="489.0" width="20.9" height="19.2" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="366.3" y="416.8" width="12.3" height="15.2" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="456.2" y="447.4" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="456.2" y="374.8" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="456.2" y="300.0" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="456.2" y="227.4" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="218.6" y="447.4" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="218.6" y="374.8" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="218.6" y="300.0" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="218.6" y="227.4" width="7.3" height="7.3" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="394.9" y="505.0" width="86.9" height="12.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="491.1" y="485.2" width="40.7" height="31.8" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="107.0" y="421.5" width="19.0" height="67.8" fill="#e7e0cf" stroke="none"/>
+<rect x="90.1" y="329.7" width="40.4" height="45.2" fill="#e7e0cf" stroke="none"/>
+<rect x="90.1" y="312.8" width="50.8" height="16.9" fill="#e7e0cf" stroke="none"/>
+<rect x="90.1" y="307.1" width="40.4" height="5.6" fill="#e7e0cf" stroke="none"/>
+<rect x="111.5" y="219.2" width="67.8" height="19.2" fill="#e7e0cf" stroke="none"/>
+<rect x="92.3" y="149.2" width="26.9" height="5.6" fill="#e7e0cf" stroke="none"/>
+<rect x="92.3" y="98.4" width="22.8" height="50.8" fill="#e7e0cf" stroke="none"/>
+<rect x="92.3" y="87.1" width="29.1" height="11.3" fill="#e7e0cf" stroke="none"/>
+<rect x="560.1" y="411.6" width="19.2" height="67.8" fill="#e7e0cf" stroke="none"/>
+<rect x="549.1" y="323.1" width="37.4" height="11.3" fill="#e7e0cf" stroke="none"/>
+<rect x="551.1" y="334.4" width="35.4" height="45.2" fill="#e7e0cf" stroke="none"/>
+<rect x="549.1" y="379.5" width="37.4" height="11.3" fill="#e7e0cf" stroke="none"/>
+<rect x="532.6" y="221.4" width="67.8" height="19.2" fill="#e7e0cf" stroke="none"/>
+<rect x="532.6" y="105.6" width="67.8" height="20.5" fill="#e7e0cf" stroke="none"/>
+<rect x="145.6" y="96.0" width="67.8" height="19.0" fill="#e7e0cf" stroke="none"/>
+<rect x="225.1" y="76.2" width="16.9" height="44.6" fill="#e7e0cf" stroke="none"/>
+<rect x="242.0" y="76.2" width="28.2" height="46.6" fill="#e7e0cf" stroke="none"/>
+<rect x="270.2" y="76.2" width="11.3" height="48.2" fill="#e7e0cf" stroke="none"/>
+<rect x="281.5" y="76.2" width="5.6" height="44.3" fill="#e7e0cf" stroke="none"/>
+<rect x="287.2" y="76.2" width="5.6" height="44.3" fill="#e7e0cf" stroke="none"/>
+<rect x="307.1" y="20.1" width="67.8" height="19.0" fill="#e7e0cf" stroke="none"/>
+<rect x="383.0" y="81.1" width="56.5" height="20.4" fill="#e7e0cf" stroke="none"/>
+<rect x="439.5" y="81.1" width="11.3" height="23.8" fill="#e7e0cf" stroke="none"/>
+<rect x="461.1" y="101.5" width="67.8" height="19.0" fill="#e7e0cf" stroke="none"/>
+<rect x="11.0" y="412.9" width="35.3" height="16.9" fill="#e7e0cf" stroke="none"/>
+<rect x="11.0" y="379.1" width="40.4" height="33.9" fill="#e7e0cf" stroke="none"/>
+<rect x="11.0" y="373.4" width="38.7" height="5.6" fill="#e7e0cf" stroke="none"/>
+<rect x="11.0" y="362.1" width="35.3" height="11.3" fill="#e7e0cf" stroke="none"/>
+<rect x="635.7" y="345.6" width="33.7" height="5.6" fill="#e7e0cf" stroke="none"/>
+<rect x="625.2" y="351.3" width="44.1" height="16.9" fill="#e7e0cf" stroke="none"/>
+<rect x="635.7" y="368.2" width="33.7" height="45.2" fill="#e7e0cf" stroke="none"/>
+<rect x="11.0" y="164.1" width="20.5" height="67.8" fill="#e7e0cf" stroke="none"/>
+<rect x="373.0" y="433.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="375.9" y="436.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="378.8" y="439.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="381.8" y="442.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="384.7" y="445.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="387.6" y="448.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="390.5" y="451.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="393.4" y="454.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="396.3" y="457.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="272.3" y="457.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="275.2" y="454.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="278.1" y="451.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="281.0" y="448.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="283.9" y="445.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="286.8" y="442.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="289.7" y="439.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="292.6" y="436.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="295.6" y="433.8" width="13.4" height="13.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="267.6" y="379.7" width="11.3" height="24.9" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="297.5" y="379.7" width="11.3" height="24.9" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="376.8" y="363.3" width="19.3" height="18.1" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="396.1" y="368.8" width="19.1" height="12.4" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="167.4" y="391.1" width="40.1" height="18.0" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="163.8" y="400.3" width="17.9" height="19.1" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="178.4" y="403.6" width="27.0" height="20.7" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="487.0" y="375.7" width="30.7" height="31.9" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="476.8" y="392.5" width="17.8" height="18.7" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="171.9" y="282.6" width="35.5" height="25.4" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="164.7" y="277.8" width="11.5" height="20.9" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="479.0" y="286.6" width="11.9" height="20.8" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="490.9" y="284.9" width="26.5" height="24.6" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="25.4" y="11.2" width="68.0" height="16.0" fill="#e7e0cf" stroke="none"/>
+<rect x="651.0" y="123.1" width="18.1" height="123.8" fill="#e7e0cf" stroke="none"/>
+<rect x="11.2" y="23.0" width="18.1" height="136.6" fill="#e7e0cf" stroke="none"/>
+<rect x="447.7" y="11.2" width="138.6" height="18.2" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="95.7" y="11.2" width="138.6" height="18.2" fill="#c9b48a" stroke="#7a6230" stroke-width=".5"/>
+<rect x="656.8" y="247.8" width="12.3" height="93.8" fill="#e7e0cf" stroke="none"/>
+<rect x="11.2" y="434.0" width="18.1" height="76.4" fill="#e7e0cf" stroke="none"/>
+<rect x="588.6" y="11.2" width="68.0" height="18.2" fill="#e7e0cf" stroke="none"/>
+<rect x="11.2" y="236.3" width="18.1" height="121.3" fill="#e7e0cf" stroke="none"/>
+<rect x="377.4" y="11.2" width="68.0" height="18.2" fill="#e7e0cf" stroke="none"/>
+<rect x="236.6" y="11.2" width="68.0" height="18.2" fill="#e7e0cf" stroke="none"/>
+<rect x="657.9" y="91.2" width="11.2" height="31.2" fill="#e7e0cf" stroke="none"/>
+<rect x="64.0" y="297.4" width="15.2" height="36.7" fill="#e7e0cf" stroke="none"/>
+<rect x="227.5" y="52.0" width="36.1" height="14.1" fill="#e7e0cf" stroke="none"/>
+<rect x="104.4" y="415.5" width="20.7" height="6.1" fill="#e7e0cf" stroke="none"/>
+<rect x="108.8" y="374.9" width="20.7" height="6.0" fill="#e7e0cf" stroke="none"/>
+<rect x="105.5" y="216.6" width="6.1" height="20.7" fill="#e7e0cf" stroke="none"/>
+<rect x="179.3" y="225.5" width="3.0" height="11.8" fill="#e7e0cf" stroke="none"/>
+<rect x="98.6" y="154.9" width="15.5" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="98.6" y="84.1" width="15.5" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="561.3" y="408.6" width="11.8" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="561.3" y="479.4" width="11.8" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="552.1" y="317.0" width="20.7" height="6.0" fill="#e7e0cf" stroke="none"/>
+<rect x="552.1" y="390.8" width="22.7" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="526.6" y="218.8" width="6.1" height="20.7" fill="#e7e0cf" stroke="none"/>
+<rect x="600.4" y="227.7" width="3.0" height="11.8" fill="#e7e0cf" stroke="none"/>
+<rect x="600.4" y="104.4" width="6.1" height="20.7" fill="#e7e0cf" stroke="none"/>
+<rect x="142.7" y="102.3" width="3.0" height="11.8" fill="#e7e0cf" stroke="none"/>
+<rect x="380.0" y="87.4" width="3.0" height="13.1" fill="#e7e0cf" stroke="none"/>
+<rect x="450.8" y="87.4" width="3.0" height="13.1" fill="#e7e0cf" stroke="none"/>
+<rect x="458.1" y="107.8" width="3.0" height="11.8" fill="#e7e0cf" stroke="none"/>
+<rect x="636.7" y="413.4" width="22.7" height="3.0" fill="#e7e0cf" stroke="none"/>
+<rect x="657.8" y="416.9" width="11.8" height="26.5" fill="#e7e0cf" stroke="none"/>
+<text x="288.2" y="410.3" font-size="8" fill="#5a4520">Alpine Express</text>
+<text x="377.3" y="356.4" font-size="8" fill="#5a4520">Ink Parade</text>
+<text x="312.4" y="426.8" font-size="8" fill="#5a4520">Bolt Crew V</text>
+<text x="358.6" y="411.4" font-size="8" fill="#5a4520">Ollo</text>
+<text x="203.5" y="499.4" font-size="8" fill="#5a4520">Snack Express</text>
+<text x="398.2" y="499.4" font-size="8" fill="#5a4520">Pick-up counter</text>
+<text x="492.8" y="479.6" font-size="8" fill="#5a4520">Stage 03</text>
+<text x="165.0" y="430.1" font-size="8" fill="#5a4520">Ladder Track</text>
+<text x="165.0" y="270.6" font-size="8" fill="#5a4520">Skypost</text>
+<text x="477.4" y="270.6" font-size="8" fill="#5a4520">Gloop Lab</text>
+<text x="475.2" y="415.8" font-size="8" fill="#5a4520">Cozy Construct</text>
+<rect x="282.1" y="273.7" width="117.7" height="46.6" fill="#f9c8cf" fill-opacity=".6" stroke="#c33"/>
+<text x="288.2" y="292.6" font-size="8" fill="#8a1b2b">WHEEL (swept)</text>
+<circle cx="411.0" cy="440.0" r="3" fill="#e0a000"/>
+<circle cx="411.8" cy="404.3" r="3" fill="#e0a000"/>
+<circle cx="408.9" cy="368.5" r="3" fill="#e0a000"/>
+<circle cx="408.7" cy="332.8" r="3" fill="#e0a000"/>
+<circle cx="412.6" cy="297.0" r="3" fill="#e0a000"/>
+<circle cx="409.2" cy="261.3" r="3" fill="#e0a000"/>
+<circle cx="274.3" cy="440.0" r="3" fill="#e0a000"/>
+<circle cx="272.2" cy="404.3" r="3" fill="#e0a000"/>
+<circle cx="270.8" cy="368.5" r="3" fill="#e0a000"/>
+<circle cx="273.0" cy="332.8" r="3" fill="#e0a000"/>
+<circle cx="269.4" cy="297.0" r="3" fill="#e0a000"/>
+<circle cx="269.7" cy="261.3" r="3" fill="#e0a000"/>
+<text x="413.6" y="246.4" font-size="8" fill="#a07000">● hanging sweets</text>
+<circle cx="341.0" cy="341.0" r="107.8" fill="none" stroke="#e8701a" stroke-width="1.5"/>
+<circle cx="341.0" cy="341.0" r="72.6" fill="none" stroke="#e8701a" stroke-width="1.5"/>
+<circle cx="341.0" cy="341.0" r="90.2" fill="none" stroke="#e8701a" stroke-dasharray="4 4"/>
+<rect x="282.1" y="317.7" width="117.7" height="46.6" fill="none" stroke="#e8701a" stroke-dasharray="2 2"/>
+<text x="402.6" y="370.7" font-size="8" fill="#b5520c">A: wheel moved to z 16</text>
+<polyline points="310.1,425.8 302.9,422.7 295.9,419.1 289.3,414.9 283.0,410.1 277.2,404.8 271.9,399.0 267.1,392.7 262.9,386.1 259.3,379.1 256.2,371.9 253.9,364.3 252.2,356.7 251.1,348.9 250.8,341.0 251.1,333.1 252.2,325.3 253.9,317.7 256.2,310.1 259.3,302.9 262.9,295.9 267.1,289.3 271.9,283.0 277.2,277.2 283.0,271.9 289.3,267.1 295.9,262.9 302.9,259.3 310.1,256.2 317.7,253.9 325.3,252.2 333.1,251.1 341.0,250.8 348.9,251.1 356.7,252.2 364.3,253.9 371.9,256.2 379.1,259.3 386.1,262.9 392.7,267.1 399.0,271.9 404.8,277.2 410.1,283.0 414.9,289.3 419.1,295.9 422.7,302.9 425.8,310.1 428.1,317.7 429.8,325.3 430.9,333.1 431.2,341.0 430.9,348.9 429.8,356.7 428.1,364.3 425.8,371.9 422.7,379.1 419.1,386.1 414.9,392.7 410.1,399.0 404.8,404.8 399.0,410.1 392.7,414.9 386.1,419.1 379.1,422.7 371.9,425.8 364.3,428.1 356.7,429.8 348.9,430.9 341.0,431.2 333.1,430.9 325.3,429.8 317.7,428.1 310.1,425.8" fill="none" stroke="#e8701a" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="318.4" y="403.0" font-size="8" fill="#b5520c">A start / pull-outs</text>
+<text x="288.2" y="392.7" fill="#d00" font-weight="bold" font-size="9">✕</text>
+<text x="291.5" y="448.8" fill="#d00" font-weight="bold" font-size="9">✕</text>
+<text x="294.8" y="277.2" fill="#d00" font-weight="bold" font-size="9">✕</text>
+<text x="387.2" y="277.2" fill="#d00" font-weight="bold" font-size="9">✕</text>
+<rect x="222.2" y="248.6" width="36.3" height="202.4" fill="#1b7f5a" fill-opacity=".18" stroke="#1b7f5a"/>
+<rect x="222.2" y="231.0" width="36.3" height="17.6" fill="#1b7f5a" fill-opacity=".4" stroke="#1b7f5a"/>
+<rect x="222.2" y="451.0" width="36.3" height="17.6" fill="#1b7f5a" fill-opacity=".4" stroke="#1b7f5a"/>
+<polyline points="231.3,447.7 231.3,251.9" stroke="#1b7f5a" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="249.4,251.9 249.4,447.7" stroke="#1b7f5a" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="222.2" y="341.4" width="36.3" height="16.7" fill="#1b7f5a" fill-opacity=".35" stroke="none"/>
+<text x="223.3" y="239.3" font-size="7" fill="#fff">turn landing</text>
+<text x="224.4" y="334.4" font-size="8" fill="#1b7f5a" font-weight="bold">B east: ground→Loop</text>
+<rect x="423.5" y="248.6" width="36.3" height="202.4" fill="#1f5fa8" fill-opacity=".18" stroke="#1f5fa8"/>
+<rect x="423.5" y="231.0" width="36.3" height="17.6" fill="#1f5fa8" fill-opacity=".4" stroke="#1f5fa8"/>
+<rect x="423.5" y="451.0" width="36.3" height="17.6" fill="#1f5fa8" fill-opacity=".4" stroke="#1f5fa8"/>
+<polyline points="450.7,447.7 450.7,251.9" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="432.6,251.9 432.6,447.7" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="423.5" y="341.4" width="36.3" height="16.7" fill="#1f5fa8" fill-opacity=".35" stroke="none"/>
+<text x="424.6" y="239.3" font-size="7" fill="#fff">turn landing</text>
+<text x="425.7" y="334.4" font-size="8" fill="#1f5fa8" font-weight="bold">B west: Loop→Attic</text>
+<text x="223.3" y="463.1" font-size="7">turn ldg @+2.7 m</text>
+<rect x="261.8" y="485.1" width="30.8" height="28.6" fill="none" stroke="#7d51af" stroke-dasharray="3 2"/>
+<text x="265.1" y="502.7" font-size="8" fill="#4b326e">L-wall</text>
+<rect x="259.6" y="422.4" width="23.1" height="25.3" fill="#7d51af" fill-opacity=".85"/>
+<text x="260.7" y="437.8" font-size="9" fill="#fff" font-weight="bold">L-B</text>
+<polyline points="240.4,451.0 240.4,286.0 240.4,286.0 240.9,279.3 242.7,272.8 245.5,266.8 249.4,261.3 254.1,256.5 259.6,252.7 265.7,249.8 272.2,248.1 278.9,247.5 319.0,247.5" fill="none" stroke="#c2185b" stroke-width="2" stroke-dasharray="7 3"/>
+<polyline points="441.6,451.0 441.6,286.0 441.6,286.0 441.1,279.3 439.3,272.8 436.5,266.8 432.6,261.3 427.9,256.5 422.4,252.7 416.3,249.8 409.8,248.1 403.1,247.5 363.0,247.5" fill="none" stroke="#c2185b" stroke-width="2" stroke-dasharray="7 3"/>
+<polyline points="363.0,247.5 319.0,247.5" fill="none" stroke="#c2185b" stroke-width="4"/>
+<text x="320.1" y="238.7" font-size="7" fill="#c2185b">U flat overlook</text>
+<rect x="132.0" y="466.4" width="63.8" height="48.4" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+<text x="133.1" y="488.4" font-size="8" fill="#c0392b">REGISTERS</text>
+<rect x="132.0" y="425.7" width="63.8" height="40.7" fill="#c0392b" fill-opacity=".08" stroke="#c0392b" stroke-dasharray="3 2"/>
+<text x="133.1" y="444.4" font-size="8" fill="#c0392b">queue</text>
+<rect x="202.9" y="488.4" width="45.1" height="16.5" fill="none" stroke="#008080" stroke-dasharray="2 2"/>
+<text x="203.5" y="484.5" font-size="7" fill="#006060">strollers + water</text>
+<rect x="341.0" y="473.0" width="23.6" height="42.4" fill="#ffcc33" fill-opacity=".35"/>
+<text x="342.1" y="468.6" font-size="7">cart lane</text>
+<polyline points="209.0,591.8 209.0,533.5 313.5,533.5 327.8,511.5 324.5,429.0 291.5,413.6 271.1,414.7" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 3"/>
+<circle cx="209.0" cy="591.8" r="6" fill="#000"/>
+<text x="209.0" y="591.8" dy="3" text-anchor="middle" fill="#fff" font-size="8">1</text>
+<circle cx="313.5" cy="533.5" r="6" fill="#000"/>
+<text x="313.5" y="533.5" dy="3" text-anchor="middle" fill="#fff" font-size="8">2</text>
+<circle cx="327.8" cy="511.5" r="6" fill="#000"/>
+<text x="327.8" y="511.5" dy="3" text-anchor="middle" fill="#fff" font-size="8">3</text>
+<circle cx="271.1" cy="414.7" r="6" fill="#000"/>
+<text x="271.1" y="414.7" dy="3" text-anchor="middle" fill="#fff" font-size="8">4</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>
+<text x="8" y="674" font-size="10">Ground plan (y = 0), drawn like the in-game directory: +x LEFT, +z (into the store) UP. 1 m = 11 px.</text>
+<text x="8" y="688" font-size="10">Solids from buildFloor() at 7cace75; wheel envelope from wonder.js vertices; routes sampled numerically.</text>
+<text x="8" y="702" font-size="10">ORANGE ring = Route A, Codex helix: centre (0,16), r 8.2, w 3.2. As written 10.48% centreline, 13.0% inner edge.</text>
+<text x="8" y="716" font-size="10">  It collides with the wheel at z 20, Alpine Express, Bolt Crew and 7 hanging sweets (red crosses).</text>
+<text x="8" y="730" font-size="10">GREEN / BLUE = Route B, switchback in the existing ramp lanes: 2 x 1.65 m sub-lanes, 8 runs x 8.44 m at 8.0%,</text>
+<text x="8" y="744" font-size="10">  0.675 m rise per run, 1.525 m landings. East lane ground to Loop, west lane Loop to Attic. Arrows = up.</text>
+<text x="8" y="758" font-size="10">MAGENTA dashed = Codex curved U (1f4b870): 22.4% on the centreline, about 37% on the inner edge of the curve. Not accessible.</text>
+<text x="8" y="772" font-size="10">PURPLE = lift L-B (atrium glass, through-car); L-wall alternative dashed. RED = register bank and queue (free).</text>
+<text x="8" y="786" font-size="10">Black dashed = family trace, steps 1-4 (car, sidewalk, door, lift L-B) (see visitor-flow.md). Amenities, routes and lift are PROPOSALS;</text>
+<text x="8" y="800" font-size="10">  existing geometry is VERIFIED against the code.</text>
+</svg>

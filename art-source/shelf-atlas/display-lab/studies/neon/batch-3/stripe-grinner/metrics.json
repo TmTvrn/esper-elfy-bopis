@@ -1,0 +1,101 @@
+{
+  "asset": "stripe_grinner_b3",
+  "model": "stripe_grinner",
+  "study": "neon-batch-3",
+  "source_of_metrics": "reimported_glb",
+  "triangles": 2020,
+  "raw_gltf_vertices": 1651,
+  "raw_gltf_connected_shells": 96,
+  "welded_1e5_vertices": 1038,
+  "welded_1e5_triangles": 2020,
+  "welded_1e5_connected_shells": 14,
+  "materials": 1,
+  "material_names": [
+    "M_StripeGrinner_B3"
+  ],
+  "embedded_images": 3,
+  "gltf_node_extras": [
+    {
+      "model": "stripe_grinner",
+      "study": "neon-batch-3"
+    }
+  ],
+  "uv_layers": 1,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.32664,
+    -0.27671,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.32664,
+    0.27671,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.65329,
+    0.55343,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_non_manifold_edges": 0,
+  "welded_boundary_edges": 0,
+  "welded_wire_edges": 0,
+  "welded_degenerate_faces": 0,
+  "welded_loose_verts": 0,
+  "welded_inward_normal_shells": 0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "shell_contact_components": 1,
+  "max_shell_gap_m": 0.0,
+  "uv_min": [
+    0.02,
+    0.025
+  ],
+  "uv_max": [
+    0.98,
+    0.975
+  ],
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "out_of_bounds_uvs": 0,
+  "uv_candidate_pairs_tested": 20036,
+  "opposing_normal_faces": 0,
+  "opposing_any_corner_faces": 0,
+  "min_dot_mean_vn_gn": 0.83524,
+  "min_dot_corner_vn_gn": 0.62234,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/stripe-grinner/stripe_grinner_b3.glb",
+      "  2020 triangles, 1651 positions, 1651 normals, 1651 UV0",
+      "  Mesh-local XYZ [-0.326644, 0, -0.276714] to [0.326644, 1, 0.276714], size [0.653288, 1, 0.553427]",
+      "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 15874,
+    "original_unique_triangles": 7937,
+    "new_triangles": 2020,
+    "triangle_reduction_vs_raw_pct": 87.27,
+    "triangle_reduction_vs_unique_pct": 74.55,
+    "original_shells": 15,
+    "new_welded_shells": 14,
+    "original_uv_layers": 0,
+    "new_uv_layers": 1,
+    "original_bbox_size_blender_xyz": [
+      0.64992,
+      0.54574,
+      1.0
+    ],
+    "new_bbox_size_blender_xyz": [
+      0.65329,
+      0.55343,
+      1.0
+    ]
+  }
+}

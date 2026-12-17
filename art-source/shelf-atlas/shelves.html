@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf trials · BOPIS</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f7f5ee; color: #182538; font: 16px/1.45 system-ui, sans-serif }
+  main { max-width: 1170px; margin: auto; padding: clamp(16px,4vw,48px) }
+  a { color: inherit; text-underline-offset: .2em }
+  header, nav, .action, figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem }
+  header, figcaption { font-weight: 750; font-size: .88rem }
+  header { border-bottom: 2px solid; padding-bottom: 12px }
+  header strong { letter-spacing: .14em }
+  header strong::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-right: .55em; background: #ff623e; vertical-align: -.12em }
+  h1 { margin: .45em 0; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -.055em }
+  nav { justify-content: start; margin-bottom: 22px }
+  nav a, button { font: 700 .92rem system-ui; border-radius: 6px; padding: .7em 1em; cursor: pointer }
+  nav a { border: 1px solid #18253855; text-decoration: none }
+  nav a:hover { border-color: currentColor }
+  nav a[aria-current] { color: white; background: #182538; border-color: #182538 }
+  :focus-visible { outline: 3px solid #1765ce; outline-offset: 3px }
+  section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,3vw,32px) }
+  figure { margin: 0; min-width: 0 }
+  figcaption { min-height: 2.6rem; border-top: 1px solid #18253842 }
+  figcaption span { font-weight: 500 }
+  figure > svg { display: block; width: 100%; background: #182538; border-radius: 6px }
+  p { margin: .75rem 0 0; max-width: 56ch }
+  .action { border-top: 1px solid #18253842; margin-top: 1.4rem; padding: 1rem 0 }
+  button { color: #101822; background: #ff623e; border: 0; padding: .95em 1.5em }
+  button:hover { background: #ff8363 }
+  small { color: #495567 }
+  #missing:not([hidden]) { display: block; margin-bottom: 1rem }
+  .picked #target, svg.unavailable, .action[hidden] { display: none }
+  @media (max-width: 730px) {
+    section { grid-template-columns: 1fr }
+    nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px }
+    nav a { text-align: center; padding-inline: .3em }
+    nav a:last-child { grid-column: 1 / -1 }
+    figure > svg { max-height: 46vh }
+    .action { margin-top: .75rem }
+  }
+</style>
+<main>
+  <header><strong>BOPIS</strong><a href="gallery.html">All extractions ↗</a><a href="index.html">← Shelf atlas</a></header>
+  <h1>Shelf trials</h1>
+  <nav aria-label="Choose a shelf">
+    <a href="#47">Board games</a><a href="#46">Car pegs</a><a href="#118">Plush pairs</a><a href="#121">Limited edition</a><a href="#35">Open trays</a>
+  </nav>
+  <small id="missing" role="status" hidden>Some images are unavailable. The full trials need the local shelf atlas media folder.</small>
+  <section>
+    <figure>
+      <figcaption>Concept art <a id="scene"></a></figcaption>
+      <svg id="source" role="img" viewBox="0 0 600 400"></svg>
+      <p id="observed"></p>
+    </figure>
+    <figure>
+      <figcaption>Front view <span id="count"></span></figcaption>
+      <svg id="shelf" role="img" viewBox="0 0 600 400"></svg>
+      <p id="trial"></p>
+    </figure>
+  </section>
+  <div class="action" id="action">
+    <strong id="status" aria-live="polite"></strong>
+    <button id="pick" type="button"></button>
+  </div>
+  <small>Private reference study. The front views reuse pieces of the concept art. Spacing and repetitions are estimates.</small>
+</main>
+<script src="data.js"></script>
+<script>
+  const get = id => document.getElementById(id)
+  const studies = {
+    47: {
+      size: [1536,1024], area: '5,7 453,191 459,349 631,330 631,90 815,63 828,558 714,563 714,697 467,797 5,845', draw: games, pick: 'Mouse Trap',
+      observed: 'Thirteen readable cartons in two stacks, an assembled Mouse Trap in a clear case, then Bop It! mounted above Simon. Partial packages at the edges are in the gallery.',
+      trial: 'Take the boxed game. Its assembled display stays in place, as do the two electronic games on the tower.',
+      count: '13 cartons + 3 demos', gap: '12 cartons · all 3 demos remain'
+    },
+    46: {
+      size: [1536,1024], area: '146,124 739,356 747,675 113,960', draw: pegs, pick: 'one car',
+      observed: 'Five rows of blue blister cards hang above much wider track sets. The small cars line up along the bottoms of the cards.',
+      trial: 'Four card faces repeat across twelve hooks per row. Pick the last car on one hook and look for the bare peg among its neighbors.',
+      count: '5 rows × 12 hooks', gap: '59 occupied hooks · 1 bare peg'
+    },
+    118: {
+      size: [1672,941], area: '3,300 367,318 375,683 3,740', draw: plush, pick: 'Pocket Dragon',
+      observed: 'Moon Cat and Lullaby Bunny sit above Pocket Dragon and Sleepy Finch. The smaller finch perches on books.',
+      trial: 'Every companion keeps its own shelf ticket. Take the dragon and see if the ticket alone tells you what belongs there.',
+      count: '2 tiers × 2 companions', gap: '3 companions · 4 tickets'
+    },
+    121: {
+      size: [1672,941], area: '571,341 1182,329 1204,889 565,890', draw: limited, pick: 'N.E.O',
+      observed: 'A single limited-edition robot stands above three smaller Starhop cartons. Its price and purchase limit sit on the shelf edge.',
+      trial: 'Give the last robot a shelf of its own. After the pick, the price strip stays in place above the three smaller boxes.',
+      count: '1 robot + 3 cartons', gap: 'N.E.O sold out · 3 Starhop cartons'
+    },
+    35: {
+      size: [1536,1024], area: '5,312 98,312 98,185 373,282 376,665 5,803', draw: trays, pick: 'the T. rex tray',
+      observed: 'The T. rex projects above a low cardboard lip. The open front leaves the figure within reach. The art doesn’t show how the toy is fastened.',
+      trial: 'Leave room above the open jaws so a shopper can lift the whole tray over the shelf edge. Fit three rows of smaller figures alongside the two large ones.',
+      count: '2 large trays + 6 small', gap: '1 large tray · 6 small trays'
+    }
+  }
+  const rect = (x,y,w,h,fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`
+  const label = (x,y,text,fill='#182538',size=15) =>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="750" fill="${fill}">${text}</text>`
+  const rail = (x,y,w) => rect(x,y,w,7,'#9eacbc') + rect(x,y,w,2,'#e8e9e2')
+  let study, source
+
+  // Rectify each angled face inside its actual JPEG crop. Coordinates are in source pixels.
+  function face(index, x,y,w,h, [left,top,width,height,rise=0], target=false) {
+    const item = source.items[index]
+    const [cx,cy,cw,ch] = item.extent.map((v,i) => v * study.size[i%2] / 100)
+    return `<svg ${target ? 'id="target"' : ''} x="${x}" y="${y}" width="${w}" height="${h}"
+      viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" overflow="hidden">
+      <title>${item.name.replaceAll('&','&amp;').replaceAll('<','&lt;')}</title>
+      <image href="${item.crop}" x="${cx-left}" y="${cy-top}" width="${cw}" height="${ch}"
+        transform="matrix(1 ${-rise/width} 0 1 0 0)" preserveAspectRatio="none"/>
+    </svg>`
+  }
+
+  function games() {
+    // Source order follows the two visible stacks. Index 10 is the separate demo.
+    const stacks = [
+      [[0,2,20,242,98,100],[1,1,148,248,92,78],[2,1,277,233,69,49],[3,1,373,248,69,22],
+       [4,1,454,251,75,9],[5,1,543,255,83,-10],[6,1,668,255,113,-41]],
+      [[7,268,133,173,90,69],[8,274,244,168,93,47],[9,276,361,181,102,25],
+       [11,275,491,185,102,-1],[12,283,616,177,80,-22],[13,287,718,174,83,-42]]
+    ]
+    let svg = ''
+    stacks.forEach((stack,c) => {
+      const step = 366 / stack.length
+      stack.forEach(([i,...bounds],r) => {
+        const x = 8+c*167, y = 17+r*step
+        svg += rect(x,y,162,step-3,'#0c1420') + face(i,x,y,162,step-4,bounds,i===9)
+        svg += rect(x,y+step-3,162,2,'#8092a5')
+      })
+    })
+    return svg + label(411,99,'TRY ME','#ffd980',17)
+      + face(10,343,115,137,206,[465,353,237,341,-10]) + rail(342,321,139)
+      + rect(485,13,110,373,'#0c1420')
+      + face(14,488,17,104,173,[638,92,170,254,-18]) + rail(486,190,108)
+      + face(15,488,202,104,174,[710,367,110,183,-3]) + rail(486,376,108)
+  }
+
+  function pegs() {
+    const cards = [[148,142,41,78,11],[201,163,35,74,9],[253,186,33,69,7],[297,206,29,62,6]]
+    let svg = ''
+    for (let r=0; r<5; r++) for (let c=0; c<12; c++) {
+      const x=21+c*47, y=11+r*58
+      svg += face(0,x,y,39,54,cards[(c+3*r)%4], r===2 && c===5)
+      svg += rect(x+15,y+1,9,5,'#0b1019') + rect(x+17,y-1,5,5,'#c8d3da')
+    }
+    return svg + rail(12,300,576) + face(3,20,311,231,75,[167,726,293,79,-31]) +
+      face(4,260,311,148,75,[507,671,108,61,-10]) + face(4,417,311,148,75,[507,671,108,61,-10])
+  }
+
+  function plush() {
+    let svg = rect(90,10,420,382,'#75472d')
+    const poses = [[17,315,172,173],[216,325,145,155],[51,530,143,161],[208,534,141,142]]
+    poses.forEach((bounds,i) => {
+      const x=101+(i%2)*201, y=i<2 ? 20 : 209
+      const [w,h] = i===3 ? [144,146] : [159,160]
+      svg += rect(x,y,197,165,'#43281e') + face(i,x+(197-w)/2,y+164-h,w,h,bounds,i===2)
+      svg += rect(x,y+164,197,9,'#ca8a51') + rect(x+17,y+145,163,31,'#ffe9be')
+      svg += label(x+98,y+166,source.items[i].name+'  ·  '+[24,24,28,20][i])
+    })
+    return svg
+  }
+
+  function limited() {
+    let svg = rect(22,12,556,219,'#101823') + face(0,203,14,194,216,[708,353,244,272,-10],true)
+    svg += rail(22,230,556) + rect(22,237,556,33,'#efece1') + label(300,259,'¥12,800     /     ONE PER CUSTOMER')
+    for (let i=0; i<3; i++) svg += face(2,59+i*163,279,156,107,[769,736,192,145])
+    return svg + rail(22,386,556)
+  }
+
+  function trays() {
+    let svg = rect(36,10,241,373,'#101823') + rect(287,10,277,373,'#101823')
+    svg += face(10,52,23,209,165,[1,317,233,205,-4],true) + rail(36,188,241)
+    svg += face(11,52,212,209,167,[3,600,236,168,-46]) + rail(36,379,241)
+    const small = [[12,99,194,105,117],[13,289,254,81,100,8],
+      [14,241,386,68,63,5],[15,264,607,65,78,-21]]
+    for (let r=0; r<3; r++) {
+      const y=16+r*127
+      for (let c=0; c<2; c++) {
+        const [i,...bounds] = small[[0,1,2,3,1,0][r*2+c]]
+        svg += face(i,305+c*126,y+9,115,100,bounds)
+      }
+      svg += rail(287,y+109,277)
+    }
+    return svg
+  }
+
+  function stock(picked) {
+    get('shelf').classList.toggle('picked',picked)
+    get('status').textContent = picked ? study.gap : 'Fully stocked'
+    get('pick').textContent = (picked ? 'Restock ' : 'Pick ') + study.pick
+  }
+  function display() {
+    const id = Number(location.hash.slice(1)) || Number(new URLSearchParams(location.search).get('scene'))
+    const key = studies[id] ? id : 47
+    study = studies[key]
+    source = window.ATLAS.find(s => Number(s.id)===key)
+    get('missing').hidden = true
+    get('action').hidden = false
+    for (const id of ['source','shelf']) get(id).classList.remove('unavailable')
+    document.querySelectorAll('nav a').forEach(a => {
+      if (a.hash==='#'+key) a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    })
+    get('scene').textContent = 'All '+source.items.length+' extractions ↗'
+    get('scene').href = key===47 ? 'board-games.html' : 'gallery.html?scene='+key
+    for (const prop of ['observed','trial','count']) get(prop).textContent = study[prop]
+    get('source').setAttribute('aria-label',study.observed)
+    get('source').innerHTML = `<svg width="600" height="400" viewBox="0 0 ${study.size.join(' ')}">
+      <image href="${source.file}" width="100%" height="100%"/>
+      <polygon points="${study.area}" fill="none" stroke="#ff623e" stroke-width="7"/></svg>`
+    get('shelf').setAttribute('aria-label',study.trial)
+    get('shelf').innerHTML = study.draw()
+    stock(false)
+  }
+  document.addEventListener('error', e => {
+    if (e.target.localName !== 'image') return
+    const panel = e.target.closest('#source, #shelf')
+    if (!panel) return
+    panel.classList.add('unavailable')
+    get('missing').hidden = false
+    if (panel.id === 'shelf') get('action').hidden = true
+  }, true)
+  get('pick').onclick = () => stock(!get('shelf').classList.contains('picked'))
+  window.addEventListener('hashchange',display)
+  display()
+</script>
+</html>
