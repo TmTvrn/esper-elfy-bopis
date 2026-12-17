@@ -1,3 +1,4 @@
+import { picnicCrest } from './picnic-crest.js'
 import { chimepuff,steamRing } from './chimepuff.js'
 import { picnicLane } from './picnic-lane.js'
 import { firstChord,tastingPlate,pipes } from './picnic-family.js'
@@ -154,21 +155,5 @@ export function terrace(api){
   for(let i=0;i<2;i++)servingTray(-.475,.994+i*.037,.986)
   box(0,2.108,.7,2.32,.177,.955,night)
   for(let i=-5;i<=5;i++)oval(i*.205,2.031,1.07,.244,.212,.216,i%2?milk:red)
-  box(0,2.35,.8,2.32,.39,.179,plum)
-  sign('CHIMEPUFF PICNIC',0,2.353,.894,2.19,.338,plum)
-  // A geyser well over the serving car supplies the whistle. Follow
-  // the steam from the pipes up past the rim and across the window.
-  rod(0,2.587,.71,1.329,.09,.797,leaf)
-  rod(0,2.641,.71,1.253,.028,.792,sun)
-  chimepuff(put,0,2.656,.71,1.071)
-  for(const [x,y,r] of [[-.47,3.856,.141],[.022,4.034,.119],[.092,4.227,.183],[.443,3.757,.124]]){
-    steamRing(put,x,y,.71,r,milk)
-  }
-  // The notes travel across the sill in the same rising and falling line.
-  for(const s of sides)for(let i=0;i<3;i++){
-    const x=s*(.731+i*.181),y=3.322-i*.126,c=i%2?milk:sun
-    oval(x,y,.689,.149,.096,.104,c,0,0,.358)
-    box(x+.051,y+.094,.689,.026,.195,.043,c)
-    oval(x+.091,y+.173,.689,.098,.054,.059,c,0,0,-.465)
-  }
+  picnicCrest(put,sign)
 }
