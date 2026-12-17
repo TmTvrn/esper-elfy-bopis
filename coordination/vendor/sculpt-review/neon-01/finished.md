@@ -44,3 +44,7 @@ From `art-source/shelf-atlas/display-lab`, run `node --test tools/{vendor-sculpt
 ![Rimefang and Cindermaw at the live Frostfire endcap, with the pickup prompt on Rimefang](frostfire-floor.webp)
 
 At the twenty-five figure milestone, Chromium verified 54 placement records across five installation modes. The full installation and the vendor comparison each requested 25 sculpts once. Simulated metadata for Mercurial, Snorkmaw and one new Cabinet file fetched four, including the previous matched pair. Empty metadata and the packed comparison fetched zero. The moving Snorkmaw used the same geometry and material as both stationary copies. No requests failed.
+
+At all eight static visits, pressing **E** opened the expected figure. Its front view and the quarter turn with **.** matched the corresponding 640 × 640 hand renders byte for byte. These sixteen checks include both Mercurial stops.
+
+Continue to [Periscout through Orbitot](../neon-02/) and [Groundkeep through Pluvia Grey](../neon-03/).

@@ -144,6 +144,13 @@ const vendorBounds={
   porthole_golem:[.896,1,.771],jelly_ballerina:[1,.971,.680],jet_knuckle:[.883,1,.328],
   pipkin_wisp:[.798,1,.552],clown_stack:[.832,1,.223],rain_belle:[.637,1,.442]
 }
+// Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
+// into the figures. Check the supporting discs as well as the decoration.
+const supports={
+  porthole_golem:{size:1.446,gap:.025},
+  jet_knuckle:{size:.912,gap:.005},
+  frost_puff:{size:1.294,gap:.035}
+}
 const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
@@ -212,6 +219,11 @@ for(const [i,[name,edition]] of editions.entries()){
       // empty neighbourhood is legal. Small positive values are plinth gaps.
       for(const [name,g] of [['study',geometry],['packed',source]]){
         const nearby=clearances(g,p)
+        if(edition===approved&&p.size===supports[id]?.size){
+          assert.equal(nearby[0]?.type,'rod',id+' missing support')
+          assert.ok(Math.abs(nearby[0].distance)<1e-6,id+' floats above support')
+          assert.ok(nearby.slice(1).every(n=>n.distance>supports[id].gap),id+' blocked by decoration')
+        }
         for(const near of nearby){
           if(near.distance>=-1e-6)continue
           // Hushlurk seats its claws in the dark plinth cap, 1.5 mm on
