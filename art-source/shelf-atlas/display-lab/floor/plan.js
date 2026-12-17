@@ -40,7 +40,9 @@ const titles = [
   ...stacks.map(s => s.title),
 ]
 export const SPAWN = { spawn: [0, 0, 1.6], facing_degrees: 180 }
-export const ollo = { x: -2.86, z: 8.42 }
+// At the west edge of the compass, halfway between the rear tip of the
+// wheel bar and Ink Parade. A cart can turn on either side of the bell.
+export const ollo = { x: -3.2, z: 9.8 }
 // Step beyond Brickworks, Noise Parade and the Starline gondola when
 // framing the opposite bay. Explicit walking targets stay on the centerline.
 const approach = { '03':3.37, '14':3.38, '19':3.06 }
@@ -123,7 +125,10 @@ export function buildFloor() {
   })
   solid('Wonder Wheel',-5.65,5.65,17.5,22.5,0,12.5)
   solid('Speedway',19.05,20.95,.8,2.55,0,2.5)
-  solid('Ollo',ollo.x-.56,ollo.x+.56,ollo.z-.69,ollo.z+.69,0,2.2)
+  // The broad feet swing round to face visitors and rock when rung.
+  // Their swept radius is .88 m at rest and up to 1.05 m in the bounce.
+  const swing=1.05
+  solid('Ollo',ollo.x-swing,ollo.x+swing,ollo.z-swing,ollo.z+swing,0,2.2)
 
   for (const x of [-10.8,10.8]) for (const z of [6,12.6,19.4,26])
     solid('Column',x-.33,x+.33,z-.33,z+.33)

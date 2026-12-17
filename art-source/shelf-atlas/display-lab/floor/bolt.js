@@ -1,11 +1,66 @@
 // Scene 023. The wheel workshop and crane robot face each other across
 // the entrance. Local +Z is the printed face, +X runs along each shelf.
+import {shaft} from './lift-shaft.js'
+
 const pi=Math.PI, gold='#ffbb14', light='#ffe485', ink='#181932', tire='#222234'
 const dark='#303245', silver='#a4b6c4', ivory='#fff6da', blue='#50deef', orange='#e46525'
 
-export function boltCrew({fixture,solid,details,source,accents}) {
+// A pair of punched tickets hangs from the outer lip of the Loop. The
+// gaps between the two tickets and the two displays frame the Wonder Wheel.
+function junction({put,label}){
+  const grape='#643699',navy='#21173f',paper='#fff4cc',brass='#ffbe49'
+  const y=4.15,z=5.13
   for(const side of [-1,1]){
-    const x=4.58*side, z=5.88, ry=-side*(pi-.8), c=Math.cos(ry), s=Math.sin(ry)
+    const x=1.612*side
+    put('box',x,y,z,1.526,.488,.114,navy)
+    for(const k of [-1,1]){
+      const hook=x+k*.512
+      put('rod',hook,4.637,z,.043,.545,.043,brass)
+      put('rod',hook,4.85,z,.088,.118,.088,navy)
+      put('box',x,y+k*.207,z,1.526,.031,.132,brass)
+      for(let i=-1;i<=1;i++)put('bulb',x+k*.692,y+i*.108,z-.059,.048,.048,.048,brass)
+    }
+    label(side<0?'CHECKOUT':'LANTERN LIFT',x,y,z-.066,pi,1.315,.335,navy,paper)
+    // Pin the arrow on the outer end. A traveller looking into the shop
+    // sees checkout on their right (−X) and the lift on their left (+X).
+    const pin=x+side*1.015
+    for(const [d,col,depth] of [[.425,brass,.14],[.371,grape,.153]]){
+      put('box',pin,y,z,d,d,depth,col,0,0,pi/4)
+    }
+    put('box',pin,y,z-.081,.261,.054,.014,paper,0,0,side*pi/4)
+    put('box',pin,y+.09,z-.083,.21,.055,.014,paper)
+    put('box',pin+side*.085,y,z-.085,.055,.22,.014,paper)
+
+    // Enamel echoes on the compass carpet. The lift door is around the
+    // back of the crane, a little deeper into the hall than the till turn.
+    // Follow a shallow 1:3 diagonal before turning out, leaving room
+    // for the whole cart to round the end of the wheel bar.
+    const start=5.35,turn=side<0?8.01:9.38
+    const marks=[
+      [.97,start,Math.atan(1/3)],
+      [.97+(turn-start)/3,turn,pi/2],
+      // Reach the queue entrance via the bypass, or turn into the cabin.
+      side<0?[6.3,turn,0]:[shaft.x,turn,pi]
+    ]
+    for(const [u,v,a] of marks){
+      put('rod',u*side,.003,v,.674,.006,.674,brass)
+      put('rod',u*side,.008,v,.613,.005,.613,grape)
+      const angle=side*a
+      for(const k of [-1,1]){
+        const dx=.116*k,dz=.049
+        put('box',u*side+dx*Math.cos(angle)+dz*Math.sin(angle),.014,v-dx*Math.sin(angle)+dz*Math.cos(angle),
+          .346,.006,.095,paper,0,angle+k*.779)
+      }
+    }
+  }
+}
+
+export function boltCrew({fixture,solid,details,source,accents}) {
+  details.push(junction)
+  for(const side of [-1,1]){
+    // Open the two wings towards the door so the back corners don't
+    // pinch the cross aisle. Preserve the centres of both toy displays.
+    const x=4.58*side, z=5.88, ry=-side*(pi-Math.atan(.5)), c=Math.cos(ry), s=Math.sin(ry)
     const X=(u,v)=>x+u*c+v*s, Z=(u,v)=>z-u*s+v*c
     const {face}=fixture(22,x,z,0,ry,'Bolt Crew')
     // Two rows of four kits below the robot. One deep shelf under the
@@ -15,9 +70,12 @@ export function boltCrew({fixture,solid,details,source,accents}) {
       face(u,.18+j*.724,.553,.836,.661,.36,0,'kit',p)
       face(-u,.18+j*.724,-.553,.836,.661,.36,pi,'kit',p)
     }
-    for(let i=-4;i<=4;i++){
-      const u=i*.38
-      solid('Bolt Crew',X(u,0)-.61,X(u,0)+.61,Z(u,0)-.59,Z(u,0)+.59,0,4.6)
+    // Project twelve short slices of the widest ledge into the room.
+    const width=3.69,depth=1.24,slices=12,run=width/slices
+    const dx=(run*Math.abs(c)+depth*Math.abs(s))/2, dz=(run*Math.abs(s)+depth*Math.abs(c))/2
+    for(let i=0;i<slices;i++){
+      const u=(i+.5)*run-width/2
+      solid('Bolt Crew',X(u,0)-dx,X(u,0)+dx,Z(u,0)-dz,Z(u,0)+dz,0,4.6)
     }
 
     if(side<0)for(const k of [-1,1]){
@@ -67,9 +125,9 @@ export function boltCrew({fixture,solid,details,source,accents}) {
       }
       const ledge=(y,col=gold)=>{
         box(0,y,0,3.67,.09,1.22,ink)
-        box(0,y,0,3.69,.046,1.24,col)
+        box(0,y,0,width,.046,depth,col)
       }
-      box(0,.067,0,3.69,.13,1.2,ink)
+      box(0,.067,0,width,.13,1.2,ink)
       box(0,.86,0,3.58,1.52,.1,dark)
       ledge(.142);ledge(.866)
       const strip=(y,text)=>{
