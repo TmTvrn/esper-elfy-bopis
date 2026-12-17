@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="393.00mm" height="235.66mm" viewBox="-15.00 -15.00 393.00 235.66">
+<title>retail/sporesip-nectar · Sporesip · cloud fizz</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="393.00" height="235.66" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="366.00,178.10 -3.00,178.10 -3.00,-3.00 366.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<g id="flood"><polygon points="366.00,178.10 -3.00,178.10 -3.00,-3.00 366.00,-3.00" fill="#8fd0ea" /></g>
+<defs><clipPath id="clip-wrap"><rect x="-3.000" y="-3.000" width="360.990" height="181.100" /></clipPath></defs>
+<g id="art-wrap" clip-path="url(#clip-wrap)"><image href="../../../faces/retail__sporesip-nectar/face.png" xlink:href="../../../faces/retail__sporesip-nectar/face.png" x="116.356" y="0.007" width="122.278" height="175.086" preserveAspectRatio="none" /></g>
+<g id="copy-right" transform="translate(266.25 87.55) rotate(0)" data-role="back_copy back+prov"><g transform="translate(6.63 0)"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-18.01" y="71.40" width="36.02" height="6.63" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc1-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc1-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc1-study-mark-line-1-layers"><use xlink:href="#bc1-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc1-study-mark-line-2-layers"><use xlink:href="#bc1-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="80.78" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 113×208×113 game mm</tspan></text><svg viewBox="65.45 38.63 568.71 157.69" x="-22.92" y="-80.07" width="45.84" height="12.71" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sporesip-nectar/type.svg">
+
+
+<defs>
+<text id="bc2-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" letter-spacing="-1.4" x="349.81" y="154.86" text-anchor="middle" xml:space="preserve">sporesip</text>
+</defs>
+
+<g id="bc2-type-line-1-layers"><use xlink:href="#bc2-type-line-1" fill="#1d1612" stroke="#1d1612" stroke-width="4" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="0.87" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.52" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">A cloud of fizz in every can. Find the</tspan><tspan x="0.00" dy="3.15">little cup's other moods on the five</tspan><tspan x="0.00" dy="3.15">bottles.</tspan></text></g></g><g id="copy-left" transform="translate(88.75 87.55) rotate(0)" data-role="back_copy spine"><g transform="translate(-6.63 0)"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="65.45 38.63 568.71 157.69" x="-66.04" y="-18.31" width="132.08" height="36.62" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sporesip-nectar/type.svg">
+
+
+<defs>
+<text id="bc3-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="140" font-weight="900" letter-spacing="-1.4" x="349.81" y="154.86" text-anchor="middle" xml:space="preserve">sporesip</text>
+</defs>
+
+<g id="bc3-type-line-1-layers"><use xlink:href="#bc3-type-line-1" fill="#1d1612" stroke="#1d1612" stroke-width="4" stroke-linejoin="round" /></g>
+</svg></g></g></g></g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="34.37" height="165.10" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="49.37" y="5.00" width="78.75" height="165.10" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="138.12" y="5.00" width="78.75" height="165.10" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="226.87" y="5.00" width="78.75" height="165.10" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="315.62" y="5.00" width="34.37" height="165.10" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="355.00,0.00 363.00,0.00 363.00,175.10 355.00,175.10" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M363.00,175.10 L0.00,175.10 L0.00,0.00 L363.00,0.00 L363.00,175.10" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="44.37,0.00 44.37,175.10" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="133.12,0.00 133.12,175.10" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="221.87,0.00 221.87,175.10" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+  <polyline points="310.62,0.00 310.62,175.10" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="203.23" style="font-family:sans-serif;font-size:5.37px;fill:#333">retail/sporesip-nectar · Sporesip · cloud fizz</text>
+  <text x="-11.00" y="209.95" style="font-family:sans-serif;font-size:5.37px;fill:#333">circumference=355.0 H=175.1 dia=113.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="216.66" style="font-family:sans-serif;font-size:5.37px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>

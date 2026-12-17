@@ -1,0 +1,15 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "fill": "#1d1612",
+ "round": 4,
+ "lines": [
+  {
+   "text": "sporesip",
+   "case": "lower",
+   "size": 140,
+   "tracking": -0.01
+  }
+ ],
+ "name": "type"
+}

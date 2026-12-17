@@ -1,0 +1,19 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "fill": "#7a1530",
+ "round": 3,
+ "outline": {
+  "color": "#f6e7c8",
+  "width": 5
+ },
+ "lines": [
+  {
+   "text": "Spark Twist",
+   "case": "upper",
+   "size": 130,
+   "tracking": 0.0
+  }
+ ],
+ "name": "type"
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "toys/fuzzy-theory-plush-and-clip",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small.png",
+  "output_px": [
+    512,
+    300
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Fuzzy Theory",
+  "reason": "Mark was the yellow clip twin only; the brand never shows at one facing.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small-spec.json",
+  "spec_sha256": "ae34c1c3ba5eee883edf2c0988dcd348b3dc53e964a3fee21580c5f6722956f9",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    26,
+    255
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "2878fd9e9d141dfa8e9f7d6f425a6b87224b08f55c14f6a0bbba1d0f04cdcb47"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__fuzzy-theory-plush-and-clip/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "b8c81f50931a24739adf781380c972ee52dfa94d682b99f0aaf35f46ce478750"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

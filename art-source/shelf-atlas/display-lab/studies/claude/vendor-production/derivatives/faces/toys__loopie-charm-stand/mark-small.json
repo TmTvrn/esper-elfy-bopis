@@ -1,0 +1,41 @@
+{
+  "job_id": "toys/loopie-charm-stand",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small.png",
+  "output_px": [
+    512,
+    205
+  ],
+  "alpha": true,
+  "kind": "mark-small: simplified high-contrast lockup for one-facing shelf size",
+  "brand": "Loopie",
+  "reason": "Translucent pink tube script has almost no gray contrast.",
+  "status": "ready",
+  "worker": "review-soft",
+  "tool": "tools/lettering.py build + cairosvg render of mark-small-outlined.svg at 512 px wide",
+  "script": "tools/workers/review-soft/fix_marks.py",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small-spec.json",
+  "spec_sha256": "cacdf614051e43619e7ed8f790aff3d8916447a5ad7bb71f404b1e86d97cd52a",
+  "svg": [
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small-live.svg",
+    "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark-small-outlined.svg"
+  ],
+  "gray_spread_L": [
+    27,
+    255
+  ],
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/face.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "e7487acc4a5207262f9c7d3d664084878fcebc20225f0f75381ede7fc81dbe99"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png",
+      "branch": "claude/vendor-production",
+      "commit": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+      "sha256": "20a4bf05879c8aaa9a317cc5179b0e7080d6534b1b59bcd2a45f5e6f4a948eb7"
+    }
+  ],
+  "notes": "face.png and mark.png are unchanged; use mark-small.png where the mark is shown below about 120 px wide (peg headers, shelf talkers, hang tags)."
+}

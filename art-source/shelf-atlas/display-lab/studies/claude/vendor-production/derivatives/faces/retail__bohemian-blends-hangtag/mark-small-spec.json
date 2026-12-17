@@ -1,0 +1,43 @@
+{
+  "name": "mark-small",
+  "badge": {
+    "shape": "tag",
+    "fill": "#d8351c"
+  },
+  "lines": [
+    {
+      "text": "BOHEMIAN",
+      "size": 104,
+      "fill": "#ffd760",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "upper",
+      "outline": {
+        "color": "#5a1230",
+        "width": 6
+      }
+    },
+    {
+      "text": "BLENDS",
+      "size": 104,
+      "fill": "#ffd760",
+      "font": "Caladea",
+      "weight": 700,
+      "case": "upper",
+      "outline": {
+        "color": "#5a1230",
+        "width": 6
+      }
+    }
+  ],
+  "mark_lines": 2,
+  "source": {
+    "board": null,
+    "proposed_use": "Bohemian Blends",
+    "notes": "Simplified high-contrast shelf lockup. Mark was an opaque square crop of the spiral with no name and no transparency.",
+    "files": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/face.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bohemian-blends-hangtag/mark.png"
+    ]
+  }
+}
