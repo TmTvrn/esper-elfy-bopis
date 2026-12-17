@@ -1,0 +1,217 @@
+{
+  "status": "ready",
+  "figure": "Hushlurk",
+  "figure_id": "seam_stalker",
+  "row": "upper",
+  "units": "game mm",
+  "coords": "box = [x, y, w, h] in the panel's own frame (origin top-left of the panel rect, y down); sheet_box = the same in the dieline SVG user units",
+  "cart_height_check": "see ../proof.png",
+  "packaging": {
+    "window-carton": {
+      "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-window-carton.json",
+      "dieline_sha256": "4782632787112f31f6dc4a95a8b0c03249d26da610a65fbc57c7dd07e392f1da",
+      "panel_size": {
+        "front": [
+          658.67,
+          735.0
+        ],
+        "left": [
+          310,
+          735.0
+        ],
+        "back": [
+          658.67,
+          735.0
+        ]
+      },
+      "items": [
+        {
+          "element": "split-grins mark (Astra, referenced)",
+          "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+          "panel": "front",
+          "box": [
+            197.78,
+            10.0,
+            263.11,
+            74.0
+          ],
+          "sheet_box": [
+            522.78,
+            360.0,
+            263.11,
+            74.0
+          ]
+        },
+        {
+          "element": "front name plate",
+          "file": "hushlurk/hushlurk-name-outlined.svg",
+          "panel": "front",
+          "box": [
+            125.2,
+            620.0,
+            408.27,
+            105.0
+          ],
+          "sheet_box": [
+            450.2,
+            970.0,
+            408.27,
+            105.0
+          ]
+        },
+        {
+          "element": "side line",
+          "file": "hushlurk/hushlurk-side-outlined.svg",
+          "panel": "left",
+          "rot": -90,
+          "box": [
+            123.0,
+            275.17,
+            64.0,
+            304.66
+          ],
+          "note": "box is the footprint on the panel; the artwork is rotated -90 deg (reads bottom to top)",
+          "sheet_box": [
+            138.0,
+            625.17,
+            64.0,
+            304.66
+          ]
+        },
+        {
+          "element": "side line",
+          "file": "hushlurk/hushlurk-side-outlined.svg",
+          "panel": "right",
+          "rot": -90,
+          "box": [
+            123.0,
+            275.17,
+            64.0,
+            304.66
+          ],
+          "note": "box is the footprint on the panel; the artwork is rotated -90 deg (reads bottom to top)",
+          "sheet_box": [
+            1106.67,
+            625.17,
+            64.0,
+            304.66
+          ]
+        },
+        {
+          "element": "back panel: name + {{BLURB}}",
+          "file": "hushlurk/hushlurk-back-live.svg",
+          "panel": "back",
+          "box": [
+            40.0,
+            66.63,
+            578.67,
+            206.74
+          ],
+          "blurb_area": [
+            50,
+            330,
+            558.67,
+            340
+          ],
+          "note": "blurb_area is the reserved text frame for the wrapped {{BLURB}} copy below the plate",
+          "sheet_box": [
+            1333.67,
+            416.63,
+            578.67,
+            206.74
+          ]
+        }
+      ]
+    },
+    "blister-card": {
+      "panel_size": {
+        "front": [
+          658.67,
+          735.0
+        ],
+        "back": [
+          658.67,
+          735.0
+        ]
+      },
+      "items": [
+        {
+          "element": "split-grins mark (Astra, referenced)",
+          "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+          "panel": "front",
+          "box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ],
+          "sheet_box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ]
+        },
+        {
+          "element": "front name plate",
+          "file": "hushlurk/hushlurk-name-outlined.svg",
+          "panel": "front",
+          "box": [
+            96.04,
+            605.0,
+            466.59,
+            120.0
+          ],
+          "sheet_box": [
+            96.04,
+            605.0,
+            466.59,
+            120.0
+          ]
+        },
+        {
+          "element": "side line (header strip on the back, blister cards have no side panel)",
+          "file": "hushlurk/hushlurk-side-outlined.svg",
+          "panel": "back",
+          "box": [
+            219.85,
+            33.5,
+            218.98,
+            46
+          ],
+          "sheet_box": [
+            977.56,
+            33.5,
+            218.98,
+            46
+          ]
+        },
+        {
+          "element": "back panel: name + {{BLURB}}",
+          "file": "hushlurk/hushlurk-back-live.svg",
+          "panel": "back",
+          "box": [
+            40.0,
+            105.13,
+            578.67,
+            206.74
+          ],
+          "blurb_area": [
+            50,
+            343.5,
+            558.67,
+            351.5
+          ],
+          "sheet_box": [
+            797.71,
+            105.13,
+            578.67,
+            206.74
+          ]
+        }
+      ],
+      "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/hushlurk-blister-card.json",
+      "dieline_sha256": "84bdaa6e3e6c82daea1cae45edb0651941007b451392485d780e87e477705308"
+    }
+  }
+}

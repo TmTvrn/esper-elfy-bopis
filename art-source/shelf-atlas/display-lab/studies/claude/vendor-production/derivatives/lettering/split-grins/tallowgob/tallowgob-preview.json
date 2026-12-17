@@ -1,0 +1,30 @@
+{
+  "status": "ready",
+  "kind": "composite preview",
+  "figure": "Tallowgob",
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/tallowgob/tallowgob-preview.png",
+    "width": 1457,
+    "height": 1743,
+    "px_per_mm": 0.75
+  },
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
+      "sha256": "435f146d63e3c0ffec00da7ffb73d55e72f7eaa7e9cc9cc5178cef6e805c854e"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-blister-card.json",
+      "sha256": "d63523813848a4219ae13859bf1c8bae896a8d80cd89ec8944db28482a34bfce"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.webp",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "c64042d0fcfba730e92ff824a529f1f18513e7e14dfcbe29aa15e3332cd35776",
+      "use": "referenced for preview only, not copied"
+    }
+  ],
+  "note": "Plum tint on printable panels is a preview aid only.",
+  "tool": "scratchpad w15/grins_type.py",
+  "repo_head": "74458d436c53867a576920217dc0cd87d0210b78"
+}

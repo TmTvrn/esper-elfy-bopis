@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 738.51 236.47" width="738.51" height="236.47">
+<!-- tallowgob-back · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "tallowgob-back", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 400, "italic": false, "file": "Inter-Regular.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="tallowgob-back-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="900" letter-spacing="2.88" x="369.25" y="113.84" text-anchor="middle" xml:space="preserve">TALLOWGOB</text>
+<text id="tallowgob-back-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="40" font-weight="400" x="369.25" y="180.95" text-anchor="middle" xml:space="preserve">{{BLURB}}</text>
+</defs>
+<rect id="badge" x="10" y="10" width="718.51" height="216.47" rx="18" fill="#211028" stroke="#f6bb52" stroke-width="4" stroke-linejoin="round"/>
+<g id="tallowgob-back-line-1-layers"><use xlink:href="#tallowgob-back-line-1" fill="#421531" stroke="#421531" stroke-width="20" stroke-linejoin="round"/><use xlink:href="#tallowgob-back-line-1" fill="#ff3d64" stroke="#ff3d64" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="tallowgob-back-line-2-layers"><use xlink:href="#tallowgob-back-line-2" fill="#fff5dc"/></g>
+</svg>

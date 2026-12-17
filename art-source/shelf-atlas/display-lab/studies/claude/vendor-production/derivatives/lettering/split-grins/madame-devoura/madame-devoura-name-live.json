@@ -1,0 +1,78 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/split-grins/madame-devoura/madame-devoura-name-live.svg",
+  "output_size": [
+    1347.85,
+    209.7
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "MADAME DEVOURA"
+  ],
+  "spec": {
+    "name": "madame-devoura-name",
+    "source": {
+      "board": "cabinet",
+      "figure": "Madame Devoura",
+      "palette_source": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+      "palette_source_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "notes": "Figure name only, no claims. Colours sampled from the Split Grins enamel (coral lacquer, gilt edge, plum). The Split Grins mark itself is Astra's and is not redrawn here.",
+      "role": "front name plate"
+    },
+    "badge": {
+      "shape": "pill",
+      "fill": "#211028",
+      "stroke": "#f6bb52",
+      "stroke_width": 6
+    },
+    "padding": 30,
+    "lines": [
+      {
+        "text": "Madame Devoura",
+        "font": "Inter Display",
+        "weight": 900,
+        "size": 120,
+        "tracking": 0.03,
+        "case": "upper",
+        "fill": "#ff3d64",
+        "round": 5,
+        "outline": {
+          "color": "#421531",
+          "width": 10
+        },
+        "shadow": {
+          "type": "drop",
+          "dx": 0,
+          "dy": 6,
+          "color": "#9c1237"
+        },
+        "fit": 1500
+      }
+    ]
+  },
+  "spec_sha256": "fc4973f31aaea1e37b76e56481e853a48579e8dda3d4239b64d5dc987f285d08",
+  "sources": [],
+  "proposed_use": null,
+  "board": "cabinet",
+  "prompt": null,
+  "notes": "Figure name only, no claims. Colours sampled from the Split Grins enamel (coral lacquer, gilt edge, plum). The Split Grins mark itself is Astra's and is not redrawn here.",
+  "palette_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+    "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+    "sha256": "4f0cd169183f8eff6cd98a0254e6092ad0ba39df534b4ba61d7385aa2e23ca3f"
+  }
+}

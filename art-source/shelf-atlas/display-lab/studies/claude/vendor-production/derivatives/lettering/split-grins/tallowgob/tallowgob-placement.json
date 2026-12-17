@@ -1,0 +1,217 @@
+{
+  "status": "ready",
+  "figure": "Tallowgob",
+  "figure_id": "apron_ghoul",
+  "row": "upper",
+  "units": "game mm",
+  "coords": "box = [x, y, w, h] in the panel's own frame (origin top-left of the panel rect, y down); sheet_box = the same in the dieline SVG user units",
+  "cart_height_check": "see ../proof.png",
+  "packaging": {
+    "window-carton": {
+      "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
+      "dieline_sha256": "435f146d63e3c0ffec00da7ffb73d55e72f7eaa7e9cc9cc5178cef6e805c854e",
+      "panel_size": {
+        "front": [
+          658.67,
+          735.0
+        ],
+        "left": [
+          290,
+          735.0
+        ],
+        "back": [
+          658.67,
+          735.0
+        ]
+      },
+      "items": [
+        {
+          "element": "split-grins mark (Astra, referenced)",
+          "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+          "panel": "front",
+          "box": [
+            197.78,
+            10.0,
+            263.11,
+            74.0
+          ],
+          "sheet_box": [
+            502.78,
+            340.0,
+            263.11,
+            74.0
+          ]
+        },
+        {
+          "element": "front name plate",
+          "file": "tallowgob/tallowgob-name-outlined.svg",
+          "panel": "front",
+          "box": [
+            101.22,
+            620.0,
+            456.22,
+            105.0
+          ],
+          "sheet_box": [
+            406.22,
+            950.0,
+            456.22,
+            105.0
+          ]
+        },
+        {
+          "element": "side line",
+          "file": "tallowgob/tallowgob-side-outlined.svg",
+          "panel": "left",
+          "rot": -90,
+          "box": [
+            113.0,
+            255.65,
+            64.0,
+            343.69
+          ],
+          "note": "box is the footprint on the panel; the artwork is rotated -90 deg (reads bottom to top)",
+          "sheet_box": [
+            128.0,
+            585.65,
+            64.0,
+            343.69
+          ]
+        },
+        {
+          "element": "side line",
+          "file": "tallowgob/tallowgob-side-outlined.svg",
+          "panel": "right",
+          "rot": -90,
+          "box": [
+            113.0,
+            255.65,
+            64.0,
+            343.69
+          ],
+          "note": "box is the footprint on the panel; the artwork is rotated -90 deg (reads bottom to top)",
+          "sheet_box": [
+            1076.67,
+            585.65,
+            64.0,
+            343.69
+          ]
+        },
+        {
+          "element": "back panel: name + {{BLURB}}",
+          "file": "tallowgob/tallowgob-back-live.svg",
+          "panel": "back",
+          "box": [
+            40.0,
+            77.36,
+            578.67,
+            185.29
+          ],
+          "blurb_area": [
+            50,
+            330,
+            558.67,
+            340
+          ],
+          "note": "blurb_area is the reserved text frame for the wrapped {{BLURB}} copy below the plate",
+          "sheet_box": [
+            1293.67,
+            407.36,
+            578.67,
+            185.29
+          ]
+        }
+      ]
+    },
+    "blister-card": {
+      "panel_size": {
+        "front": [
+          658.67,
+          735.0
+        ],
+        "back": [
+          658.67,
+          735.0
+        ]
+      },
+      "items": [
+        {
+          "element": "split-grins mark (Astra, referenced)",
+          "file": "art-source/shelf-atlas/display-lab/studies/astra/finishing/grins/split-grins.svg",
+          "panel": "front",
+          "box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ],
+          "sheet_box": [
+            236.0,
+            33.5,
+            186.67,
+            52.5
+          ]
+        },
+        {
+          "element": "front name plate",
+          "file": "tallowgob/tallowgob-name-outlined.svg",
+          "panel": "front",
+          "box": [
+            68.64,
+            605.0,
+            521.4,
+            120.0
+          ],
+          "sheet_box": [
+            68.64,
+            605.0,
+            521.4,
+            120.0
+          ]
+        },
+        {
+          "element": "side line (header strip on the back, blister cards have no side panel)",
+          "file": "tallowgob/tallowgob-side-outlined.svg",
+          "panel": "back",
+          "box": [
+            205.82,
+            33.5,
+            247.03,
+            46
+          ],
+          "sheet_box": [
+            963.53,
+            33.5,
+            247.03,
+            46
+          ]
+        },
+        {
+          "element": "back panel: name + {{BLURB}}",
+          "file": "tallowgob/tallowgob-back-live.svg",
+          "panel": "back",
+          "box": [
+            40.0,
+            115.86,
+            578.67,
+            185.29
+          ],
+          "blurb_area": [
+            50,
+            343.5,
+            558.67,
+            351.5
+          ],
+          "sheet_box": [
+            797.71,
+            115.86,
+            578.67,
+            185.29
+          ]
+        }
+      ],
+      "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-blister-card.json",
+      "dieline_sha256": "d63523813848a4219ae13859bf1c8bae896a8d80cd89ec8944db28482a34bfce"
+    }
+  }
+}
