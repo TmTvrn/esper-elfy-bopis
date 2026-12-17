@@ -1,0 +1,1055 @@
+{
+  "asset": "shalegrin",
+  "display_name": "Shalegrin",
+  "gallery_source": 120,
+  "collection": "Quarry",
+  "source_scenery": "scenery/station.glb",
+  "model": "shalegrin",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "shalegrin",
+  "expected_assemblies": 1,
+  "triangles": 2996,
+  "raw_gltf_vertices": 7062,
+  "welded_1e5_vertices": 1626,
+  "welded_1e5_connected_shells": 72,
+  "materials": 1,
+  "material_names": [
+    "M_Shalegrin"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "shalegrin",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.366081,
+    -0.430373,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.366081,
+    0.430373,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.732163,
+    0.860746,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1626,
+    "welded_shells": 72,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3158408,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/shalegrin/shalegrin.glb",
+      "  2996 triangles, 7062 positions, 7062 normals, 7062 UV0",
+      "  Mesh-local XYZ [-0.366081, 0, -0.430373] to [0.366081, 1, 0.430373], size [0.732163, 1, 0.860746]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_station_glb": {
+    "original_packed_triangles": 7780,
+    "new_triangles": 2996,
+    "triangle_reduction_pct": 61.49,
+    "original_dims_blender_xyz_sideways": [
+      0.7957,
+      0.7754,
+      1.0
+    ],
+    "new_dims_blender_xyz_facing_neg_y": [
+      0.732163,
+      0.860746,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "rib_ring_0",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0010231,
+      "rect": [
+        0.5167,
+        0.2735,
+        0.7526,
+        0.3669
+      ]
+    },
+    {
+      "name": "rib_ring_1",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0012575,
+      "rect": [
+        0.009,
+        0.3808,
+        0.2449,
+        0.4741
+      ]
+    },
+    {
+      "name": "rib_ring_2",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0013123,
+      "rect": [
+        0.2539,
+        0.3808,
+        0.4897,
+        0.4741
+      ]
+    },
+    {
+      "name": "rib_ring_3",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0015181,
+      "rect": [
+        0.4987,
+        0.3808,
+        0.7346,
+        0.4741
+      ]
+    },
+    {
+      "name": "rib_ring_4",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0018191,
+      "rect": [
+        0.7436,
+        0.3808,
+        0.9794,
+        0.4741
+      ]
+    },
+    {
+      "name": "rib_ring_5",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0016178,
+      "rect": [
+        0.009,
+        0.4831,
+        0.2449,
+        0.5765
+      ]
+    },
+    {
+      "name": "rib_ring_6",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0013216,
+      "rect": [
+        0.2539,
+        0.4831,
+        0.4897,
+        0.5765
+      ]
+    },
+    {
+      "name": "rib_ring_7",
+      "role": "fossil_rib",
+      "verts": 56,
+      "tris": 112,
+      "vol": 0.0010488,
+      "rect": [
+        0.4987,
+        0.4831,
+        0.7346,
+        0.5765
+      ]
+    },
+    {
+      "name": "spine_rear",
+      "role": "fossil_bone",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0005121,
+      "rect": [
+        0.5265,
+        0.6829,
+        0.6641,
+        0.7616
+      ]
+    },
+    {
+      "name": "spine_neck",
+      "role": "fossil_bone",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0007561,
+      "rect": [
+        0.3603,
+        0.6829,
+        0.5175,
+        0.7616
+      ]
+    },
+    {
+      "name": "skull_upper",
+      "role": "fossil_bone",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0141003,
+      "rect": [
+        0.009,
+        0.009,
+        0.3628,
+        0.2645
+      ]
+    },
+    {
+      "name": "brow_ridge_L",
+      "role": "fossil_bone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003731,
+      "rect": [
+        0.5789,
+        0.7804,
+        0.6536,
+        0.8433
+      ]
+    },
+    {
+      "name": "eye_socket_L",
+      "role": "shadow_cavity",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0003071,
+      "rect": [
+        0.1163,
+        0.7804,
+        0.1998,
+        0.8541
+      ]
+    },
+    {
+      "name": "eye_glow_L",
+      "role": "amber_eye",
+      "verts": 16,
+      "tris": 28,
+      "vol": 4.07e-05,
+      "rect": [
+        0.2088,
+        0.7804,
+        0.2923,
+        0.8541
+      ]
+    },
+    {
+      "name": "brow_ridge_R",
+      "role": "fossil_bone",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000369,
+      "rect": [
+        0.6626,
+        0.7804,
+        0.7373,
+        0.8433
+      ]
+    },
+    {
+      "name": "eye_socket_R",
+      "role": "shadow_cavity",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0003071,
+      "rect": [
+        0.3013,
+        0.7804,
+        0.3849,
+        0.8541
+      ]
+    },
+    {
+      "name": "eye_glow_R",
+      "role": "amber_eye",
+      "verts": 16,
+      "tris": 28,
+      "vol": 4.07e-05,
+      "rect": [
+        0.3939,
+        0.7804,
+        0.4774,
+        0.8541
+      ]
+    },
+    {
+      "name": "skull_lower",
+      "role": "fossil_bone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0048212,
+      "rect": [
+        0.3718,
+        0.009,
+        0.6273,
+        0.1859
+      ]
+    },
+    {
+      "name": "jaw_throat",
+      "role": "shadow_cavity",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0023594,
+      "rect": [
+        0.4864,
+        0.7804,
+        0.5699,
+        0.8541
+      ]
+    },
+    {
+      "name": "tooth_up_0",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.34e-05,
+      "rect": [
+        0.7622,
+        0.868,
+        0.8192,
+        0.9191
+      ]
+    },
+    {
+      "name": "tooth_up_1",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.39e-05,
+      "rect": [
+        0.8282,
+        0.868,
+        0.8852,
+        0.9191
+      ]
+    },
+    {
+      "name": "tooth_up_2",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.43e-05,
+      "rect": [
+        0.8942,
+        0.868,
+        0.9512,
+        0.9191
+      ]
+    },
+    {
+      "name": "tooth_up_3",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.47e-05,
+      "rect": [
+        0.009,
+        0.9399,
+        0.066,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_4",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.48e-05,
+      "rect": [
+        0.075,
+        0.9399,
+        0.132,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_5",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.48e-05,
+      "rect": [
+        0.141,
+        0.9399,
+        0.198,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_6",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.47e-05,
+      "rect": [
+        0.207,
+        0.9399,
+        0.264,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_7",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.43e-05,
+      "rect": [
+        0.273,
+        0.9399,
+        0.33,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_8",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.39e-05,
+      "rect": [
+        0.339,
+        0.9399,
+        0.396,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_up_9",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.34e-05,
+      "rect": [
+        0.405,
+        0.9399,
+        0.462,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_0",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.15e-05,
+      "rect": [
+        0.471,
+        0.9399,
+        0.528,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_1",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.2e-05,
+      "rect": [
+        0.537,
+        0.9399,
+        0.594,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_2",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.24e-05,
+      "rect": [
+        0.603,
+        0.9399,
+        0.66,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_3",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.26e-05,
+      "rect": [
+        0.669,
+        0.9399,
+        0.726,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_4",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.26e-05,
+      "rect": [
+        0.735,
+        0.9399,
+        0.792,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_5",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.24e-05,
+      "rect": [
+        0.801,
+        0.9399,
+        0.858,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_6",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.2e-05,
+      "rect": [
+        0.867,
+        0.9399,
+        0.924,
+        0.991
+      ]
+    },
+    {
+      "name": "tooth_lo_7",
+      "role": "tooth",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.15e-05,
+      "rect": [
+        0.933,
+        0.9399,
+        0.99,
+        0.991
+      ]
+    },
+    {
+      "name": "crest_plate_0",
+      "role": "fossil_crest",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004108,
+      "rect": [
+        0.7436,
+        0.4831,
+        0.8615,
+        0.5716
+      ]
+    },
+    {
+      "name": "crest_plate_1",
+      "role": "fossil_crest",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0005913,
+      "rect": [
+        0.8705,
+        0.4831,
+        0.9884,
+        0.5716
+      ]
+    },
+    {
+      "name": "crest_plate_2",
+      "role": "fossil_crest",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004917,
+      "rect": [
+        0.009,
+        0.5855,
+        0.1269,
+        0.6739
+      ]
+    },
+    {
+      "name": "crest_plate_3",
+      "role": "fossil_crest",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003923,
+      "rect": [
+        0.1359,
+        0.5855,
+        0.2539,
+        0.6739
+      ]
+    },
+    {
+      "name": "crest_plate_4",
+      "role": "fossil_crest",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003107,
+      "rect": [
+        0.2629,
+        0.5855,
+        0.3808,
+        0.6739
+      ]
+    },
+    {
+      "name": "leg_upper_FL",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0012926,
+      "rect": [
+        0.3898,
+        0.5855,
+        0.4979,
+        0.6739
+      ]
+    },
+    {
+      "name": "leg_lower_FL",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0012523,
+      "rect": [
+        0.5069,
+        0.5855,
+        0.615,
+        0.6739
+      ]
+    },
+    {
+      "name": "paw_pad_FL",
+      "role": "fossil_bone",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007486,
+      "rect": [
+        0.6731,
+        0.6829,
+        0.7714,
+        0.7616
+      ]
+    },
+    {
+      "name": "toe_FL_0",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.7463,
+        0.7804,
+        0.821,
+        0.8433
+      ]
+    },
+    {
+      "name": "toe_FL_1",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.83,
+        0.7804,
+        0.9047,
+        0.8433
+      ]
+    },
+    {
+      "name": "toe_FL_2",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.9137,
+        0.7804,
+        0.9884,
+        0.8433
+      ]
+    },
+    {
+      "name": "leg_upper_FR",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0012926,
+      "rect": [
+        0.624,
+        0.5855,
+        0.7321,
+        0.6739
+      ]
+    },
+    {
+      "name": "leg_lower_FR",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0012523,
+      "rect": [
+        0.7411,
+        0.5855,
+        0.8492,
+        0.6739
+      ]
+    },
+    {
+      "name": "paw_pad_FR",
+      "role": "fossil_bone",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007486,
+      "rect": [
+        0.7804,
+        0.6829,
+        0.8787,
+        0.7616
+      ]
+    },
+    {
+      "name": "toe_FR_0",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.009,
+        0.868,
+        0.0837,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_FR_1",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.0927,
+        0.868,
+        0.1674,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_FR_2",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.1764,
+        0.868,
+        0.2511,
+        0.9309
+      ]
+    },
+    {
+      "name": "leg_upper_BL",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0009328,
+      "rect": [
+        0.8582,
+        0.5855,
+        0.9663,
+        0.6739
+      ]
+    },
+    {
+      "name": "leg_lower_BL",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0011029,
+      "rect": [
+        0.009,
+        0.6829,
+        0.1171,
+        0.7714
+      ]
+    },
+    {
+      "name": "paw_pad_BL",
+      "role": "fossil_bone",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007486,
+      "rect": [
+        0.8877,
+        0.6829,
+        0.9859,
+        0.7616
+      ]
+    },
+    {
+      "name": "toe_BL_0",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.2601,
+        0.868,
+        0.3347,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_BL_1",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.3437,
+        0.868,
+        0.4184,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_BL_2",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.4274,
+        0.868,
+        0.5021,
+        0.9309
+      ]
+    },
+    {
+      "name": "leg_upper_BR",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0009328,
+      "rect": [
+        0.1261,
+        0.6829,
+        0.2342,
+        0.7714
+      ]
+    },
+    {
+      "name": "leg_lower_BR",
+      "role": "fossil_bone",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0011029,
+      "rect": [
+        0.2432,
+        0.6829,
+        0.3513,
+        0.7714
+      ]
+    },
+    {
+      "name": "paw_pad_BR",
+      "role": "fossil_bone",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0007486,
+      "rect": [
+        0.009,
+        0.7804,
+        0.1073,
+        0.859
+      ]
+    },
+    {
+      "name": "toe_BR_0",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.5111,
+        0.868,
+        0.5858,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_BR_1",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.5948,
+        0.868,
+        0.6695,
+        0.9309
+      ]
+    },
+    {
+      "name": "toe_BR_2",
+      "role": "fossil_bone",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001082,
+      "rect": [
+        0.6785,
+        0.868,
+        0.7532,
+        0.9309
+      ]
+    },
+    {
+      "name": "rock_back_tail",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0032901,
+      "rect": [
+        0.6363,
+        0.009,
+        0.8132,
+        0.1564
+      ]
+    },
+    {
+      "name": "rock_neck_mane",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.001524,
+      "rect": [
+        0.8222,
+        0.009,
+        0.9696,
+        0.1269
+      ]
+    },
+    {
+      "name": "rock_ankle_FL",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007397,
+      "rect": [
+        0.009,
+        0.2735,
+        0.1269,
+        0.3718
+      ]
+    },
+    {
+      "name": "rock_ankle_FR",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007391,
+      "rect": [
+        0.1359,
+        0.2735,
+        0.2539,
+        0.3718
+      ]
+    },
+    {
+      "name": "rock_ankle_BL",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007597,
+      "rect": [
+        0.2629,
+        0.2735,
+        0.3808,
+        0.3718
+      ]
+    },
+    {
+      "name": "rock_ankle_BR",
+      "role": "quarry_rock",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007599,
+      "rect": [
+        0.3898,
+        0.2735,
+        0.5077,
+        0.3718
+      ]
+    }
+  ]
+}
