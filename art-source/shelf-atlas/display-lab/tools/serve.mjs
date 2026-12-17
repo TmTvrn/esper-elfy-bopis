@@ -21,8 +21,15 @@ const allow = [
 // Serve the game's existing menu and HUD with the private entry module.
 // The public entry point has no import or URL pointing back at this folder.
 function floorPage(html) {
+  // The numbered reference photos are local-only. List just those IDs
+  // so a fresh checkout can open any tour without requesting missing art.
+  const dir=path.join(root,'art-source/shelf-atlas/media/scenes')
+  const scenes=fs.existsSync(dir) ? fs.readdirSync(dir,{withFileTypes:true})
+    .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
+    .map(entry=>entry.name.slice(0,3)) : []
   return html.replace('<head>', `<head>
     <base href="/game/">
+    <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
     <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)

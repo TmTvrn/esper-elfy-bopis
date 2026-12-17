@@ -55,17 +55,25 @@ for(const [path,title] of [['../../research/index.html','Collector archive'],['.
   links.append(a)
 }
 byId('start').append(links)
+const sceneIds=new Set(document.querySelector('meta[name="lab-scenes"]')?.content.split(','))
+function scenePhoto(stop) {
+  const id=String(stop.ref).padStart(3,'0')
+  return sceneIds.has(id) ? new URL('../../media/scenes/'+id+'.jpg',import.meta.url) : null
+}
 if(destination){
+  const photo=scenePhoto(destination)
   byId('start').classList.add('visitor')
   byId('headline').textContent=destination.name
-  byId('brief').textContent='Explore store starts here on '+levels[destination.level].name+'. Aim at a figure and press E to inspect it. Press G for the next display or H for the concept art.'
+  byId('brief').textContent='Explore store starts here on '+levels[destination.level].name+'. Aim at a figure and press E to inspect it. Press G for the next display.'+(photo?' Press H for concept art.':'')
   if(route.includes(visitIndex)){
     byId('brief').textContent='Explore store starts the '+keys.length+'-stop walk. Press G to advance, Shift G to go back and E to inspect a toy. The number keys leave this walk.'
   }
   document.querySelector('.hero b').textContent='✦   '+(route.includes(visitIndex)?collection:levels[destination.level].name).toUpperCase()
-  const hero=document.querySelector('.hero img')
-  hero.src=new URL('../../media/scenes/'+String(destination.ref).padStart(3,'0')+'.jpg',import.meta.url)
-  hero.alt=destination.name+' inspiration'
+  if(photo){
+    const hero=document.querySelector('.hero img')
+    hero.src=photo
+    hero.alt=destination.name+' inspiration'
+  }
 }
 if(visitRoom) {
   byId('start').classList.add('visitor')
@@ -288,9 +296,15 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   document.body.append(ref)
   function showRef(){
     const s=showcases[Math.max(0,display)], id=String(s.ref).padStart(3,'0')
-    ref.firstChild.src=new URL('../../media/scenes/'+id+'.jpg',import.meta.url)
-    ref.firstChild.alt=s.name+' reference'
-    ref.lastChild.textContent=id+'   /   '+s.name+'    ·    H Close'
+    const photo=scenePhoto(s)
+    const image=ref.firstChild
+    image.hidden=!photo
+    if(photo){
+      image.src=photo
+      image.alt=s.name+' reference'
+    }else image.removeAttribute('src')
+    const caption=photo?s.name:'Reference unavailable on this device'
+    ref.lastChild.textContent=id+'   /   '+caption+'    ·    H Close'
   }
   function lookAtDisplay(index) {
     display=index
