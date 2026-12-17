@@ -96,7 +96,7 @@ export function addParade({ box, ball, put, label, solid, logo, figure }) {
   }
   // The equalizer climbs into a grinning LED toy above the piano.
   drum(keys-.526,3.567,32.074,1.121,.116,grape)
-  figure('scoreblaze',keys-.526,3.625,32.074,1.302,pi+.178)
+  figure('scoreblaze',keys-.526,3.625,32.074,1.302,pi+.178,'synth')
 
   const band=-5.3
   const top=cabinet(band,false)
@@ -107,7 +107,7 @@ export function addParade({ box, ball, put, label, solid, logo, figure }) {
       const x=band+(i-(n-1)/2)*.598, paint=colors[(i+2*row)%5]
       drum(x,y+.054,z,.421,.11,blue)
       if(!row && (i===1||i===3)){
-        figure('scoreblaze',x,y+.11,z,.545,pi+(i-2)*.162)
+        figure('scoreblaze',x,y+.11,z,.545,pi+(i-2)*.162,'orchestra')
         continue
       }
       put('spire',x,y+.261,z,.461,.393,.461,paint)

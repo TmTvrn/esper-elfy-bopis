@@ -1,5 +1,5 @@
 import {Box3, DoubleSide, Matrix4, Ray, Vector3} from 'three'
-import {STEP} from './levels.js'
+import {levels,STEP} from './levels.js'
 import {shelfScreens} from './visibility.js'
 
 import {canInspect} from './pickable.js'
@@ -45,7 +45,10 @@ export function createAim(extras=[]){
       const bounds=g.boundingBox.clone().applyMatrix4(matrix)
       const center=bounds.getCenter(new Vector3())
       const display=fixtures.get(placement.display)
-      const level=display?.level??Math.max(0,Math.floor((matrix.elements[13]+.001)/STEP))
+      // The pitched roof leaves room above a normal floor's height.
+      // The bobbin's upper pair still belongs to the Attic.
+      const deck=Math.floor((matrix.elements[13]+.001)/STEP)
+      const level=display?.level??Math.min(levels.length-1,Math.max(0,deck))
       // Characters can face one another. Use the aisle side of the
       // whole installation when available, even for side-on figures.
       const front=display?.ry??placement.ry??Math.atan2(matrix.elements[8],matrix.elements[10])
@@ -71,15 +74,17 @@ export function createAim(extras=[]){
   // few nearby rays before falling back to the ordinary overview.
   function focus(stop,id,eye,canSee=()=>true){
     const model=id==='amethyst_crawler'?'shardling':id
-    const copies=[]
-    for(const {placement,center,scale} of models.get(model)??[]){
+    const copies=[],origin=new Vector3(stop.x,stop.y+eye,stop.z)
+    for(const {placement,center,scale,bounds,limit} of models.get(model)??[]){
       const mount=fixtures.get(placement.display)
       const assigned=placement.reverse||placement.stop
       if(assigned ? assigned!==stop.key :
         mount&&(mount.title!==stop.name||mount.level!==stop.level))continue
+      // Match the reticle's surface reach when the center is high
+      // overhead. The final ray still needs to hit a visible triangle.
+      if(bounds.distanceToPoint(origin)>limit)continue
       const x=stop.x-center.x,z=stop.z-center.z,y=center.y-stop.y-eye
       const d=Math.hypot(x,z)
-      if(d>10 || Math.abs(y)>5)continue
       const yaw=Math.atan2(x,z),pitch=Math.atan2(y,d)
       if(Math.cos(yaw-stop.yaw)<.5)continue
       copies.push({yaw,pitch,span:scale/Math.hypot(d,y)})

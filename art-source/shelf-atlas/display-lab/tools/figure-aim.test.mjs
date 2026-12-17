@@ -121,7 +121,7 @@ test('turning across a grid boundary still finds a precisely aimed miniature',()
 })
 
 test('packed geometry, registered against the live store layout',async t=>{
-  const {accents,extras,bays}=buildFloor(),aim=createAim(extras),loader=new GLTFLoader()
+  const {accents,extras,bays,world}=buildFloor(),aim=createAim(extras),loader=new GLTFLoader()
   const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
   const models=new Set(),samples=[]
   const add=(id,geometry,name=id)=>{
@@ -153,13 +153,39 @@ test('packed geometry, registered against the live store layout',async t=>{
   // the visitor an inspectable copy, including behind the two islands.
   const displays=[...bays,...extras],roster=casting()
   const stops=new Map(tour.map(t=>[t.key,t]))
+  const parade=roster.find(r=>r.id==='scoreblaze').sites
+  assert.equal(parade.find(s=>s.key==='orchestra')?.pickable,2)
+  assert.equal(parade.find(s=>s.key==='synth')?.pickable,1)
+  // See the rear passenger and the far side of the bobbin from their
+  // aisles. At the book carousel step closer to the side pocket light.
+  const approaches=new Map()
+  for(const [key,x,z,yaw] of [
+    ['plush',-4.25,35.35,.216],
+    ['studio',27.25,21.98,Math.PI/2],
+    ['island-bookhouse',13.08,5.54,stops.get('island-bookhouse').yaw]
+  ]){
+    const stop=stops.get(key)
+    assert.ok(!world.solids.some(s=>s.minY<stop.y+1.8&&s.maxY>stop.y+.01&&
+      s.minX<x+.35&&s.maxX>x-.35&&s.minZ<z+.35&&s.maxZ>z-.35),key+' side approach')
+    approaches.set(key,{...stop,x,z,yaw})
+  }
   // A high, distant figure can fall just outside the reach of the lower
   // eye. Check each location at both heights, even for a multi-stop toy.
   for(const eye of [cartEye,1.65]){
     const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
     const unreachable=[]
     for(const r of roster)for(const s of r.sites){
-      if(!aim.focus(stops.get(s.key),r.id,eye,visible))unreachable.push([r.id,s.key])
+      const copies=byModel.get(r.id==='amethyst_crawler'?'shardling':r.id)??[]
+      const seen=new Set()
+      function inspect(stop){
+        for(const p of copies){
+          if(!seen.has(p)&&aim.focus(stop,r.id,eye,(pose,h)=>h.placement===p&&visible(pose,h)))seen.add(p)
+        }
+      }
+      inspect(stops.get(s.key))
+      if(!seen.size)unreachable.push([r.id,s.key])
+      if(approaches.has(s.key))inspect(approaches.get(s.key))
+      assert.equal(seen.size,s.pickable,[r.id,s.key,eye].join(' '))
     }
     // This one copy moves with the lift. Its standing twin is at Rampart.
     assert.deepEqual(unreachable,[['hazard_ogre','lift']],'eye at '+eye+' m')
