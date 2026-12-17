@@ -69,7 +69,7 @@ function show(row,changes){
       '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon'))
     detail.append(compare)
   }
-  if(['wax_wailer','bell_crawler','peony'].includes(id)){
+  if(['wax_wailer','bell_crawler','peony','brack'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }
