@@ -6,6 +6,8 @@
 
 [Visitor tests and Claude review](visit-review.md) cover the toy placements, shop facilities, road and air arrivals and which choices still need review. Start with [the team guide](https://github.com/TmTvrn/esper-elfy-bopis/pull/2), then compare [the placement experiment](https://github.com/TmTvrn/esper-elfy-bopis/pull/3) with [the visitor experiment](https://github.com/TmTvrn/esper-elfy-bopis/pull/4). The visitor branch includes the placement changes.
 
+[Lantern Lift experiment](https://github.com/TmTvrn/esper-elfy-bopis/pull/5) adds a working ride in Explore on top of the visitor branch. [Mesh handoff checks](mesh-review.md) give the original triangle counts and instructions for an independent review.
+
 ## First review notes
 
 - [Five repeated toy concepts](casting-review.md) and the [initial Cabinet 13 audit](casting.md). The first shopper view showed both scales of Mab under Cabinet 13. The prototype moves both into Split Grins.
