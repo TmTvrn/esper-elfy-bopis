@@ -19,8 +19,9 @@ function check(relativeFile,id,primary){
   const record=JSON.parse(readFileSync(file.replace(/\.[^.]+$/,'.json'),'utf8'))
   const bytes=readFileSync(file)
   assert(!bytes.subarray(0,40).toString().includes('git-lfs.github.com'), 'Pull LFS for '+relativeFile)
-  if(/\/mark-small(?:-live\.svg|-outlined\.svg|\.png)$/.test(relativeFile)){
-    // The live and outlined variants inherit the job from the signed
+  const namedMark=relativeFile.endsWith('/mark-small.png')
+  if(/\/mark-small-(?:live|outlined)\.svg$/.test(relativeFile)||(namedMark&&record.spec)){
+    // The live and outlined variants inherit the job from the matching
     // raster record. Verify both references instead of trusting a folder.
     const folder=id.replace('/','__')+'/'
     const stamp=JSON.parse(readFileSync(path(folder+'mark-small.json'),'utf8'))
@@ -33,7 +34,11 @@ function check(relativeFile,id,primary){
       for(const s of record.sources)assert.equal(s.sha256,digest(readFileSync(resolve(root,s.path))),s.path)
     }
     if(relativeFile.endsWith('.png')||record.job_id!=null)assert.equal(record.job_id,id,relativeFile)
-  }else assert.equal(record.job_id,id,relativeFile)
+  }else{
+    assert.equal(record.job_id,id,relativeFile)
+    // A hand-drawn miniature can also come directly from the master.
+    if(namedMark)assert(record.master_sha256,relativeFile)
+  }
   // Header, pollinator and textile emblem share the same basename
   // for vector and raster. One metadata file identifies the pair.
   const same=record.output===base+relativeFile
