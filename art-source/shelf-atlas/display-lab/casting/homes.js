@@ -71,7 +71,7 @@ function show(row,changes){
       '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon3'))
     detail.append(compare)
   }
-  if(['wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
+  if(['magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }

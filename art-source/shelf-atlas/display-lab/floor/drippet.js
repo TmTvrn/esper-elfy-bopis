@@ -5,6 +5,7 @@ import { BufferGeometry, Color, Float32BufferAttribute, ShapeUtils, Vector2, Vec
 import { bellCast } from './bell-cast.js'
 import { peonyCast } from './peony-cast.js'
 import { brackCast } from './brack-cast.js'
+import { scoriaCast } from './scoria-cast.js'
 
 const {sin,cos,PI}=Math
 const butter=0xffcf87,cream=0xffe8b3,apricot=0xff9a5e,ruby=0xc32635
@@ -212,5 +213,6 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='bell_crawler')return bellCast()
   if(toy.userData.model==='peony')return peonyCast()
   if(toy.userData.model==='brack')return brackCast()
+  if(toy.userData.model==='magma_ladler')return scoriaCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
 }
