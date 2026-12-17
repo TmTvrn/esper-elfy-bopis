@@ -3,7 +3,7 @@
 // Every check is a named row {name, metric, pass, detail}. With --baseline,
 // only rows whose metric or pass state changed are printed, and the process
 // exits 1 when a row fails that passed (or did not exist) in the baseline.
-// Groups: route, entrance, yield, standoff, roundtrip, freight, family, timed, stock
+// Groups: route, entrance, yield, standoff, roundtrip, freight, family, timed, stock, guide
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
@@ -94,6 +94,16 @@ export async function recheck(ROOT,{only}={}){
     }
   }
   if(want('standoff')){
+    // Hold W with realistic steering noise on the strafe axis: a constant
+    // drift, a slow weave, and per-frame jitter (seeded, deterministic).
+    let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647
+    const noise={drift:t=>.03,weave:t=>.06*Math.sin(2*Math.PI*.5*t),jitter:()=>.08*(2*rnd()-1)}
+    for(const [kind,fn] of Object.entries(noise))for(const warm of [60,180])for(const x0 of [.45,.5,.55,.6]){
+      seed=7;const flow=warmed(warm),{player,intent,move}=walker(x0,11);intent.z=-1;let t=0
+      for(;t<40*60&&player.z>-2;t++){intent.x=fn(t/60);player.yaw=0;move.fixedUpdate(1/60);avoidShoppers(player,flow.carts);flow.step(1/60,player)}
+      const ok=player.z<=-2
+      row(`standoff.noise.${kind}.w${warm}.x${x0}`,ok?t/60:-1,ok,ok?'':'stuck at '+[r2(player.x),r2(player.z)])
+    }
     // Same walk with pursuit steering (small sideways corrections each step).
     for(const x0 of [.5,.55,.6]){const r=walkPoints(warmed(180),[[x0,11],[x0,-2]],40)
       row(`standoff.steered.w180.x${x0}`,r.ok?r.t:-1,r.ok,r.ok?'':'stuck at '+r.at)}
@@ -153,6 +163,59 @@ export async function recheck(ROOT,{only}={}){
     const windowOnly=report.ledger.filter(l=>[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
     row('stock.windowOnlyCount',windowOnly.length,true,'figures shown only in windows (review list)')
     for(const l of windowOnly)row('stock.windowOnly.'+l.id,1,false,'only at '+l.home.key+'; no retail display')
+  }
+  if(want('lane01')){
+    // Walk lane 01 against its flow: from the front cross aisle north along the
+    // painted Express inlay (or the straight lane line) to the queue head, with
+    // live carts. Static clearance for the same line is route B1r.
+    const { lanes }=await import(L+'checkout.js'),E=lanes[0].x
+    let paint=null
+    try{const {expressInlay}=await import(L+'express-inlay.js'),rods=[],boxes=[],c=(y,w)=>Math.abs(y-.013)<1e-6&&Math.abs(w-1.094)<1e-6
+      expressInlay({put:(t,x,y,z,w)=>{if(t==='rod'&&c(y,w))rods.push([x,z])},box:(x,y,z,w)=>{if(c(y,w))boxes.push([x,z])}},lanes[0])
+      if(rods.length)paint=[[2*boxes[0][0]-rods[0][0],2*boxes[0][1]-rods[0][1]],...rods]}catch{}
+    const up=[[(paint?paint.at(-1)[0]:E),3.2],...(paint?[...paint].reverse():[]),[E,11.5]]
+    for(const warm of [60,180]){const r=walkPoints(warmed(warm),up,60)
+      row(`lane01.reverse.w${warm}`,r.ok?r.t:-1,r.ok,(paint?'painted':'straight')+(r.ok?'':' stuck at '+r.at+' (head-on with exiting carts)'))}
+    const f=shopperFlow();for(let t=0;t<180*60;t++)f.step(1/60)
+    const stand=[E-.86,6.48] // on the moving carts' lane 01 exit (x -12.16) in every build
+    const hold=shopperFlow();for(let t=0;t<180*60;t++)hold.step(1/60,t>600?{x:stand[0],z:stand[1],y:0}:undefined)
+    row('lane01.standingOnExit.services',services(hold),true,'informational: direct obstruction of the cart exit at '+stand.map(r2)+' (stopping is by design)')
+  }
+  if(want('liftpass')){
+    // Luna family cart (arrival-links.js basket: 1.531 x 0.809 base) plus a
+    // pusher disc r0.25 behind the handle; a visitor with a carry-on: player
+    // square (0.50) plus a 0.40 x 0.55 case trailing 0.15 m behind. Widths
+    // across travel: cart 0.81, luggage 0.50. Lengths: cart+pusher 2.03, luggage 1.20.
+    const { shaft }=await import(L+'lift-shaft.js')
+    const cartW=.809,cartL=1.531+.5,lugW=2*PLAYER.halfWidth,lugL=.5+.15+.55
+    const band=l=>world.solids.filter(s=>s.maxY>l*5.4+.05&&s.minY<l*5.4+1.8)
+    const freeX=(sol,z0,z1,x)=>{let lo=-99,hi=99;for(const s of sol)if(s.minZ<z1&&s.maxZ>z0){if(s.maxX<=x)lo=Math.max(lo,s.maxX);else if(s.minX>=x)hi=Math.min(hi,s.minX);else return [x,x]}return [lo,hi]}
+    const cabW=shaft.right-shaft.left-.38,cabD=2.0
+    row('liftpass.cab.cartInline',cabD-cartL,cabD-cartL>=0,'cab depth minus cart+pusher length; negative: pusher must stand beside')
+    row('liftpass.cab.cartAndLuggage',cabW-(cartW+lugW),cabW-(cartW+lugW)>=0,'cab width minus cart and luggage side by side')
+    for(const level of [0,1,2]){
+      const sol=band(level),out=level?-1:1,door=level?6.0:8.54
+      const [a,b]=freeX(sol,Math.min(door,door-out*.12),Math.max(door,door-out*.12),shaft.x),mouth=b-a // inside the jambs
+      // Depth of the landing straight out of the door, then its free width there.
+      let depth=99;for(const s of sol)if(s.minX<b&&s.maxX>a){const d=out>0?s.minZ-door:door-s.maxZ;if(d>=0&&d<depth)depth=d}
+      depth=Math.min(depth,level?door-.12:99)
+      const zm=door+out*Math.min(depth,2)/2,[wa,wb]=freeX(sol,zm-.01,zm+.01,shaft.x)
+      const gapDoor=(mouth-cartW-lugW)/3, gapLanding=(Math.min(depth,6)-cartW-lugW)/3
+      row(`liftpass.L${level+1}.doorway`,gapDoor,gapDoor>=.05,`mouth ${r2(mouth)} m; equal gaps if both pass in the door`)
+      row(`liftpass.L${level+1}.landing`,gapLanding,gapLanding>=.15,`landing ${r2(depth)} m deep x ${r2(wb-wa)} m wide; side-by-side gaps passing along it`)
+    }
+  }
+  if(want('guide')){
+    // Walk the planner's own route with live Star Post traffic from 60 phases
+    // (20..256 s). A stall is no progress to the next waypoint within 20 s.
+    const plan=floorPlanner(world)
+    for(const [name,[ax,az],[bx,bz]] of [['doorToPickup',[0,1.6],[-8.85,2]],['doorToCheckout',[0,1.6],[-9.6,13.68]],
+      ['doorToLift',[0,1.6],[6.35,9.47]],['pickupToDoor',[-8.85,1.5],[0,-1.5]]]){
+      const pts=[[ax,az],...plan({x:ax,y:0,z:az},{x:bx,y:0,z:bz}).map(p=>[p.x,p.z])]
+      let stalls=0,at=''
+      for(let i=0;i<60;i++){const r=walkPoints(warmed(20+4*i),pts,20);if(!r.ok){stalls++;at=at||r.at.join(',')}}
+      row(`guide.${name}.stalls`,stalls,stalls===0,stalls?'of 60 phases; first at '+at:'60 traffic phases')
+    }
   }
   return rows
 }

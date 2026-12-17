@@ -131,3 +131,18 @@ In a scratch copy of 45480f9 with the patch applied:
 - Checkout, shopper-route, shopper-service, curve, lift-access, front-doors and arrival-links tests: 41/41 pass.
 - shopperFlow: 22 services (10/12).
 - Order 4472 planner path: 223.16 m. Three-stop pickup: 18.48 s.
+
+## Lane 01 at d9d0ba8: painted jog (81109ec) against our till move
+
+| Margin (m) | Straight line, 45480f9 | Painted jog, d9d0ba8 | Till move, our patch |
+|---|---|---|---|
+| Shopper / cart against the front column on the exit | −0.08 / −0.13 | **0.77 / 0.73** | 0.32 / 0.27 |
+| Cart at the lane entry turn (z 11.5) | 0.09 (column) | 0.09 (column) | 0.20 (Cozy) |
+| Shopper against the till | 0.35 | 0.35 | 0.35 |
+| Walk along the lane | Stalls | Completes | Completes |
+
+**Verdict:** the jog is enough. It resolves the block with a wider exit margin than the till move, so **our till-move patch is no longer needed**.
+
+The remaining tight point is the cart's entry turn into lane 01 under the north column: 0.09 m forward, −0.06 m in reverse with our conservative pivot model. If wanted (P), mark an entry from the west, the way the moving carts arrive (x −12 down to z 12.02). That needs no geometry change.
+
+The Alpine Express move (b7bb46e) is kept, so that patch is now in the build.

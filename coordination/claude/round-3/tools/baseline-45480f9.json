@@ -1,7 +1,7 @@
 {
  "root": "shift6",
  "sha": "45480f9",
- "seconds": 43.42,
+ "seconds": 56.12,
  "rows": [
   {
    "name": "route.A1.shopper",
@@ -56,6 +56,24 @@
    "metric": 1,
    "pass": false,
    "detail": "stalled at -11.301,6.581"
+  },
+  {
+   "name": "route.B1r.shopper",
+   "metric": -0.08,
+   "pass": false,
+   "detail": "(-11.3,5.52, L1) vs Column"
+  },
+  {
+   "name": "route.B1r.cart",
+   "metric": -0.13,
+   "pass": false,
+   "detail": "(-11.3,5.02, L1) vs Column"
+  },
+  {
+   "name": "route.B1r.walk",
+   "metric": 1,
+   "pass": false,
+   "detail": "stalled at -11.303,5.419"
   },
   {
    "name": "route.B1b.shopper",
@@ -772,6 +790,150 @@
    "detail": ""
   },
   {
+   "name": "standoff.noise.drift.w60.x0.45",
+   "metric": 14.233,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.5",
+   "metric": 13.717,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.55",
+   "metric": 13.2,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w60.x0.6",
+   "metric": 12.683,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.45",
+   "metric": 15.067,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.5",
+   "metric": 14.55,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.55",
+   "metric": 14.033,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.drift.w180.x0.6",
+   "metric": 13.517,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.45",
+   "metric": 4.233,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,-0.41"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.45",
+   "metric": 5.067,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.5",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.5,2.3"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.55,2.3"
+  },
+  {
+   "name": "standoff.noise.weave.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.6,2.3"
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.45",
+   "metric": 4.533,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.5",
+   "metric": 7.917,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.62,-0.41"
+  },
+  {
+   "name": "standoff.noise.jitter.w60.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.67,-0.41"
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.45",
+   "metric": 5.367,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.5",
+   "metric": 8.75,
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.55",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.62,2.3"
+  },
+  {
+   "name": "standoff.noise.jitter.w180.x0.6",
+   "metric": -1,
+   "pass": false,
+   "detail": "stuck at 0.67,2.3"
+  },
+  {
    "name": "standoff.steered.w180.x0.5",
    "metric": 7.667,
    "pass": true,
@@ -1268,6 +1430,72 @@
    "metric": 1,
    "pass": false,
    "detail": "only at front38; no retail display"
+  },
+  {
+   "name": "lane01.reverse.w60",
+   "metric": -1,
+   "pass": false,
+   "detail": "straight stuck at -11.3,5.42 (head-on with exiting carts)"
+  },
+  {
+   "name": "lane01.reverse.w180",
+   "metric": -1,
+   "pass": false,
+   "detail": "straight stuck at -11.3,5.42 (head-on with exiting carts)"
+  },
+  {
+   "name": "lane01.standingOnExit.services",
+   "metric": 14,
+   "pass": true,
+   "detail": "informational: direct obstruction of the cart exit at -12.16,6.48 (stopping is by design)"
+  },
+  {
+   "name": "liftpass.cab.cartInline",
+   "metric": -0.031,
+   "pass": false,
+   "detail": "cab depth minus cart+pusher length; negative: pusher must stand beside"
+  },
+  {
+   "name": "liftpass.cab.cartAndLuggage",
+   "metric": 0.411,
+   "pass": true,
+   "detail": "cab width minus cart and luggage side by side"
+  },
+  {
+   "name": "liftpass.L1.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L1.landing",
+   "metric": 0.124,
+   "pass": false,
+   "detail": "landing 1.68 m deep x 9.88 m wide; side-by-side gaps passing along it"
+  },
+  {
+   "name": "liftpass.L2.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L2.landing",
+   "metric": 1.524,
+   "pass": true,
+   "detail": "landing 5.88 m deep x 38.68 m wide; side-by-side gaps passing along it"
+  },
+  {
+   "name": "liftpass.L3.doorway",
+   "metric": 0.097,
+   "pass": true,
+   "detail": "mouth 1.6 m; equal gaps if both pass in the door"
+  },
+  {
+   "name": "liftpass.L3.landing",
+   "metric": 1.524,
+   "pass": true,
+   "detail": "landing 5.88 m deep x 38.78 m wide; side-by-side gaps passing along it"
   }
  ]
 }

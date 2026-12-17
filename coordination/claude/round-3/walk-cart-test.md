@@ -129,3 +129,50 @@ Running 45480f9 against the eba82d8 baseline reproduces what we reported:
 - 5 REGRESSION rows: new window-only figures `cinderling`, `smoulderjaw`, `storm_imp` (8b5af29) and `meridian_ask`, `plumb_deepwell` (a5c9094).
 
 Rerunning 45480f9 against its own baseline reports "no changes", so the runner is deterministic.
+
+## d9d0ba8: painted Express jog, reverse lane 01, Lantern Lift passing, steering noise
+
+**Lane 01 source.** route-sweep now follows the painted Express inlay whenever the build has `floor/express-inlay.js` (81109ec). Its 12 joints aren't exported, so the script captures the inlay's centre ribbon through the kit API. Otherwise it falls back to the straight `lanes[0].x` line. The route name reports which source was used.
+
+**Lane 01 on d9d0ba8 (painted path):**
+
+| Route | Result |
+|---|---|
+| B1 (forward) | **Passes.** Shopper 0.35 m (against the till), cart 0.09 m (at the entry turn under the north column, z 12.27). The column on the exit clears by 0.77 m for the shopper and 0.73 m for the cart. The walk along the paint completes. |
+| B1r (reverse, entering from the exit side, south to north) | Shopper 0.35 m. Cart **−0.06 m** at the final turn east under the north column (conservative pivot model), and −0.01 m against the till on the reverse curve. |
+| B1r with live carts | Passes after a 60 s warm-up (3.3 s). After 180 s it sticks head-on at (−11.41, 7.74) with the exiting carts. |
+| B2 (lane 02) | Unchanged: shopper 0.35 m, cart 0.10 m. |
+
+So entering lane 01 against the paint works on foot but not with a cart.
+
+**Family station cart and a visitor with luggage at the Lantern Lift.** Assumed footprints (P):
+- **Family cart:** the Luna Line cart from `arrival-links.js` `basket()`, 1.531 × 0.809 m, plus a pusher (r 0.25) behind the handle. Total length 2.03 m.
+- **Visitor with luggage:** the player square (0.50 m) plus a 0.40 × 0.55 m case trailing 0.15 m behind. Total length 1.20 m.
+
+| Where | Clearance (V) | Must either wait? |
+|---|---|---|
+| Car | Cart and pusher in line need 2.03 m; the car is 2.00 m deep (−0.03), so the pusher must stand beside the cart. Cart, pusher and luggage side by side would need 1.81 m against 1.72 m of width. | **Yes:** one party per trip |
+| Door (all floors, 1.60 m mouth) | Side by side leaves 0.10 m per gap | Yes in practice: one waits at the door |
+| 01 landing, 2.68 m deep (after b7bb46e) | 0.46 m per gap when passing side by side (0.12 m at 1.68 m) | No |
+| 02 and 03 balconies, 5.88 m deep | 1.52 m per gap | No |
+
+**Steering noise at the entrance (x 0.45–0.6, holding W):**
+
+| Steering | Result |
+|---|---|
+| Constant drift (0.03 strafe) | Passes, slowly: 13–15 s |
+| Slow weave (±0.06 at 0.5 Hz) | Sticks for x ≥ 0.5 |
+| Per-frame jitter (±0.08) | Sticks for x ≥ 0.55 |
+
+It's an **edge case**: only the strip that overlaps the inbound cart lane's edge (x ≥ 0.53) sticks. Natural steering does trigger it, though. **Fix (P):** let `passCorner` accept a near-forward step, for example |dx| ≤ 0.3 × stride, instead of requiring exactly zero sideways motion.
+
+**New recheck groups:**
+- `lane01`: reverse walk with live carts, plus an informational row for a visitor standing on the cart exit.
+- `liftpass`: car, door and landing passing gaps.
+- `standoff.noise.*`
+
+route-sweep gains a **B1r** route.
+
+**Baselines:** `baseline-d9d0ba8.json`, `baseline-45480f9.json` and `baseline-eba82d8.json`, all regenerated with the same set of rows (about 45–50 s each). Comparing d9d0ba8 with 45480f9:
+- **FIXED:** B1 (shopper, cart and walk), B1r walk, lane 01 reverse after 60 s, and the 01 landing passing gap (0.12 → 0.46).
+- **Changed:** A2 and C cart 0.14 → 0.20 (Alpine move); window-only figures 27 → 29.

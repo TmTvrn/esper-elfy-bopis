@@ -20,6 +20,19 @@ const { shaft } = await import(L+'lift-shaft.js')
 const { freightShaft, inFreightCar } = await import(L+'freight.js')
 const { lanes } = await import(L+'checkout.js')
 const E=lanes[0].x, F=lanes[1].x // express and family lane centres, from the build
+// Lane 01 exit: follow the painted Express inlay when the build has one
+// (floor/express-inlay.js, 81109ec). Its joints are not exported, so
+// capture the centre ribbon (width 1.094 at y .013) through the kit API.
+let paint=null
+try{
+  const {expressInlay}=await import(L+'express-inlay.js'), rods=[], boxes=[]
+  const centre=(y,w)=>Math.abs(y-.013)<1e-6&&Math.abs(w-1.094)<1e-6
+  expressInlay({put:(t,x,y,z,w)=>{if(t==='rod'&&centre(y,w))rods.push([x,z])},
+    box:(x,y,z,w)=>{if(centre(y,w))boxes.push([x,z])}},lanes[0])
+  if(rods.length&&boxes.length)paint=[[2*boxes[0][0]-rods[0][0],2*boxes[0][1]-rods[0][1]],...rods]
+}catch{}
+const lane01=paint?[...paint,[paint.at(-1)[0],3.2]]:[[E,3.2]]
+const lane01Source=paint?'painted inlay, '+paint.length+' joints':'straight lane line x '+Math.round(E*100)/100
 const { world } = buildFloor()
 
 // ---- Footprints (metres). P is the pivot that stays on the polyline. ----
@@ -46,8 +59,10 @@ const ROUTES=[
   {id:'A2',name:'Snack Express -> Lantern Lift 01 -> 02 terrace',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[10.86,3.0],[10.86,2.2],[0,2.2],[0,9.38],[6.35,9.38],lantern],ride:'lantern'},
     {level:1,pts:[lantern,[6.35,4.6],[-0.2,4.6]]}]},
-  {id:'B1',name:'Entrance -> checkout lane 01 (straight lane line, x '+E+') -> doors',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11.5],[E,11.5],[E,3.2],[-1,3.2],[0,-1.6]]}]},
+  {id:'B1',name:'Entrance -> checkout lane 01 ('+lane01Source+') -> doors',vehicles:['shopper','cart'],legs:[
+    {level:0,pts:[[0,-1.6],[0,11.5],[E,11.5],...lane01,[-1,3.2],[0,-1.6]]}]},
+  {id:'B1r',name:'Lane 01 entered from the exit side, south to north ('+lane01Source+')',vehicles:['shopper','cart'],legs:[
+    {level:0,pts:[[-1,3.2],...[...lane01].reverse(),[E,11.5],[0,11.5]]}]},
   {id:'B1b',name:'Entrance -> lane 01 with jog west of the column -> pickup bypass',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[0,-1.6],[0,11.5],[E,11.5],[E,7.6],[E-.45,7.0],[E-.45,3.2],[-8.85,2.0]]}]},
   {id:'B2',name:'Entrance -> checkout lane 02 -> pickup counter',vehicles:['shopper','cart'],legs:[
@@ -199,7 +214,7 @@ for(let route of ROUTES){
   res.drive=drive(route)
   results.push(res)
 }
-  return {root:ROOT,nudges,results,VEHICLES}
+  return {root:ROOT,nudges,results,VEHICLES,lane01Source}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
