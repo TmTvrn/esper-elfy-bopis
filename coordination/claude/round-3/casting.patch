@@ -11,19 +11,20 @@ index 9326ad7..2165581 100644
    }
  }
  
-diff --git a/art-source/shelf-atlas/display-lab/floor/construction-shelves.js b/art-source/shelf-atlas/display-lab/floor/construction-shelves.js
-index fa2ee7a..8601e8e 100644
---- a/art-source/shelf-atlas/display-lab/floor/construction-shelves.js
-+++ b/art-source/shelf-atlas/display-lab/floor/construction-shelves.js
-@@ -99,7 +99,7 @@ export function liftCrew(kit){
-         const a=PI/2+i*.489,b=a+.489
-         bar(u+.126*cos(a),1.008+.126*sin(a),u+.126*cos(b),1.008+.126*sin(b),.421,.064,yellow,.106)
-       }
--    }else figure('arc_welder',u,.824,.4,.531,-.113)
-+    }else figure('shalegrin',u,.824,.4,.531,-.113)
-     for(const s of [-1,1])box(u+s*.418,1.22,.337,.032,.971,.347,c)
+diff --git a/art-source/shelf-atlas/display-lab/floor/bubbles-retail.js b/art-source/shelf-atlas/display-lab/floor/bubbles-retail.js
+index 92cd61d..566c2a6 100644
+--- a/art-source/shelf-atlas/display-lab/floor/bubbles-retail.js
++++ b/art-source/shelf-atlas/display-lab/floor/bubbles-retail.js
+@@ -53,7 +53,8 @@ export function bubbleRetail(api){
+     box(x,1.017,.617,.705,.14,.902,c)
+     for(const k of [-1,1])box(x+.329*k,1.266,.706,.039,.408,.672,shell)
+     box(x,1.104,1.044,.697,.113,.063,c)
+-    figure('tidebauble',x,1.087,.756,.534,(2-j)*.087)
++    // The last shell holds Spume, the foam half of window 1, from the same Bubbleworks line.
++    figure(j===4?'spume':'tidebauble',x,1.087,.756,.534,(2-j)*.087)
    }
-   box(1.459,1.765,.334,2.836,.042,.47,white)
+   box(0,1.79,.586,8.361,.212,.988,tide)
+   label('DREAM  IN  BUBBLES',1.515,1.792,1.095,0,3.017,.177,tide,ink)
 diff --git a/art-source/shelf-atlas/display-lab/floor/electro-fronts.js b/art-source/shelf-atlas/display-lab/floor/electro-fronts.js
 index ec381dc..dbed604 100644
 --- a/art-source/shelf-atlas/display-lab/floor/electro-fronts.js
@@ -52,6 +53,19 @@ index d653803..727cbef 100644
    ['hushblade',violet,pink,.531,-.033],
    ['grimhood',wine,gold,.516,-.197],
    ['proctor_ashlar',blue,mint,.409,-.051],
+diff --git a/art-source/shelf-atlas/display-lab/floor/islands.js b/art-source/shelf-atlas/display-lab/floor/islands.js
+index 6df66c4..db7098d 100644
+--- a/art-source/shelf-atlas/display-lab/floor/islands.js
++++ b/art-source/shelf-atlas/display-lab/floor/islands.js
+@@ -168,7 +168,7 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
+       disk(u,y+.174,.53,.259,.164,.259,wood)
+       disk(u,y+.312,.53,.115,.122,.115,wood)
+       disk(u,y+.393,.53,.204,.056,.204,inks[j])
+-    }else figure('gloaming_daub',u,y+.083,.531,.396,(1-j)*.18)
++    }else figure(j?'chrome_splat':'gloaming_daub',u,y+.083,.531,.396,(1-j)*.18)
+     disk(u,3.449,.153,.48,.507,.48,inks[j],0,0,half)
+     for(let k=0;k<3;k++){
+       const x=u+(k-1)*.142, drip=.13+.066*((k+j*2)%3)
 diff --git a/art-source/shelf-atlas/display-lab/floor/plush.js b/art-source/shelf-atlas/display-lab/floor/plush.js
 index 8ba2edc..79f16f3 100644
 --- a/art-source/shelf-atlas/display-lab/floor/plush.js
@@ -66,16 +80,18 @@ index 8ba2edc..79f16f3 100644
    label('EDDY SPIRAL',cx,floor+.33,cz-1.045,pi,1.226,.219,milk,ocean)
    for(let i=0;i<12;i++){
 diff --git a/art-source/shelf-atlas/display-lab/floor/rail-shelf.js b/art-source/shelf-atlas/display-lab/floor/rail-shelf.js
-index 47faa9a..1691040 100644
+index 47faa9a..84ea010 100644
 --- a/art-source/shelf-atlas/display-lab/floor/rail-shelf.js
 +++ b/art-source/shelf-atlas/display-lab/floor/rail-shelf.js
-@@ -125,8 +125,9 @@ export function railRally({put,box,label,figure,logo,ball,art}){
+@@ -125,8 +125,10 @@ export function railRally({put,box,label,figure,logo,ball,art}){
    box(post+.042,face+.024,.513,.106,.015,.012,ink,0,0,.524)
    disc(post,face,.526,.037,red)
  
-+  // The explorer's carton rides with the Adventure Club lantern.
-   const stock=['016-07','016-03','van','lantern_jackal','016-02','016-01',
+-  const stock=['016-07','016-03','van','lantern_jackal','016-02','016-01',
 -    'ouroboros_engine_3d','076-08','016-04','088-02']
++  // The explorer's carton rides with the Adventure Club lantern, and the
++  // Brickworks mortar worker from window 27 shares the department 27 row.
++  const stock=['016-07','016-03','van','lantern_jackal','016-02','silt_mender',
 +    'ouroboros_engine_3d','076-08','meridian_ask','088-02']
    for(const [i,id] of stock.entries()){
      const x=(i-4.5)*.581,z=.614-(i%3)*.045
@@ -95,10 +111,16 @@ index 660d8a3..892fd6c 100644
    for(let i=0;i<5;i++)button(1.614+i*.476,4.077,1.621,.374,thread[i%4])
    for(let i=0;i<9;i++)put('rod',4.533,4.766+i*.127,1.142,i===0||i===8?1.198:.959,.127,1.014,i===0||i===8?cream:rose)
 diff --git a/art-source/shelf-atlas/display-lab/floor/station-walls.js b/art-source/shelf-atlas/display-lab/floor/station-walls.js
-index 5c47562..c608650 100644
+index 5c47562..6480532 100644
 --- a/art-source/shelf-atlas/display-lab/floor/station-walls.js
 +++ b/art-source/shelf-atlas/display-lab/floor/station-walls.js
-@@ -56,7 +56,7 @@ function geode(api) {
+@@ -51,12 +51,12 @@ function geode(api) {
+   for(let j=0;j<3;j++) row(cx,.136+.575*j,.894,2.73,.472,j===0?[2,4,3,2,3]:[1,1,1,1,1])
+   box(cx,1.851,.713,2.786,.242,1.396,ink)
+   box(cx,1.979,.713,2.808,.052,1.408,amethyst)
+-  sign('SHARDLING',cx,1.858,1.424,1.694,.207,midnight,lemon)
++  sign('SHARDLING  ·  DAME CLAST',cx,1.858,1.424,1.694,.207,midnight,lemon)
+   // The large Shardling is the prototype. Smaller ones on either side
    // make the same amber eyes and purple silhouette visible at toy scale.
    api.figure('shardling',cx,2.006,1.194,1.609,.235)
    for(const s of [-1,1]){
@@ -121,19 +143,19 @@ index 4039ba7..2b570d3 100644
      // A rosette above each rope pair, with a star and a sun where the
      // bows are tied. Warm bulbs stop short of the original centre title.
 diff --git a/art-source/shelf-atlas/display-lab/floor/titans-wall.js b/art-source/shelf-atlas/display-lab/floor/titans-wall.js
-index 11d308b..13121e3 100644
+index 11d308b..e258e0f 100644
 --- a/art-source/shelf-atlas/display-lab/floor/titans-wall.js
 +++ b/art-source/shelf-atlas/display-lab/floor/titans-wall.js
-@@ -60,7 +60,8 @@ function arena({box,put,ball,art,label,figure,logo}){
-     print(k?12:11,x,1.053,.639,.491,.474)
-     box(x,.826,.977,.567,.121,.721,k?cherry:azure)
-     box(x,.825,1.342,.289,.038,.026,paper)
--    figure(champs[k],x,.887,1.068,k ? .492 : .427,(3.5-j)*.069)
-+    // The last carton holds the Power punch fighter from window 36.
-+    figure(j===7?'knuckle_vesper':champs[k],x,.887,1.068,k ? .492 : .427,(3.5-j)*.069)
+@@ -105,7 +105,8 @@ function arena({box,put,ball,art,label,figure,logo}){
+     rail(club,y,z+.196,1.826,orange)
+     for(let i=-1;i<=1;i++){
+       const k=(i+1+j)%2,x=club+i*.524
+-      figure(champs[k],x,y,z,k ? .42 : .381,.394+i*.054)
++      // The Power punch fighter from window 36 cheers from the top row.
++      figure(i===0&&j===2?'knuckle_vesper':champs[k],x,y,z,k ? .42 : .381,.394+i*.054)
+     }
    }
- 
-   // Raised show ring. Side ropes leave the nearest edge open so both
+   sign('FAN CLUB',club,1.741,1.497,1.756,.166,royal,paper)
 diff --git a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js b/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
 index 35653de..b1b4348 100644
 --- a/art-source/shelf-atlas/display-lab/floor/vinyl-walls.js
@@ -176,20 +198,22 @@ index f366f07..7a5a36b 100644
  export function casting(){
    const roster=readFileSync(actors,'utf8').trimEnd().split('\n').slice(1).map(line=>{
 diff --git a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
-index 09eeab8..76cf74e 100644
+index 7a95e4a..cb109b8 100644
 --- a/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
 +++ b/art-source/shelf-atlas/display-lab/tools/casting.test.mjs
-@@ -67,14 +67,14 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
+@@ -66,15 +66,15 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
+ 
  for(const [id,homes,front,neighbor] of [
    ['scrivenfang',{fold:1,front14:1},'island-crayons','blot'],
-   ['silt_mender',{front27:1},'island-fort','kintsuga'],
+-  ['silt_mender',{front27:1},'island-fort','kintsuga'],
 -  ['knuckle_vesper',{front36:1},'island-gamepad','cram_yearn'],
++  ['silt_mender',{rally:1,front27:1},'island-fort','kintsuga'],
 +  ['knuckle_vesper',{titans:1,front36:1},'island-gamepad','cram_yearn'],
    ['vertex_bruiser',{'island-gamepad':2},'replay','grin_sack'],
    ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','scrivenfang'],
-   ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
--  ['slate_porter',{quarry:1},'lift','arc_welder'],
-+  ['slate_porter',{quarry:1},'lift','shalegrin'],
+-  ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
++  ['tidebauble',{tide:5,front31:1},'front11','pipkin_wisp'],
+   ['slate_porter',{quarry:1},'lift','dream_physician'],
    ['quakewright_3d',{quarry:1,front22:1},'lift','hazard_ogre'],
    ['globbo_prime',{titans:10,games:1},'caps','dispensary_kiosk'],
 -  ['snickerling',{circus:5,tricks:2,front43:1},'caps','dispensary_kiosk']
@@ -197,6 +221,19 @@ index 09eeab8..76cf74e 100644
  ]){
    test(`${id} keeps its home displays and ${neighbor} stays at ${front}`,()=>{
      const sites=model=>rows.find(r=>r.id===model).sites
+diff --git a/art-source/shelf-atlas/display-lab/tools/foam-arcade.test.mjs b/art-source/shelf-atlas/display-lab/tools/foam-arcade.test.mjs
+index 98cba68..bd7cfea 100644
+--- a/art-source/shelf-atlas/display-lab/tools/foam-arcade.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/foam-arcade.test.mjs
+@@ -35,7 +35,7 @@ const bar=sample(addBubbles),tray=sample(bubbleEnd),battle=sample(glitchEnd)
+ test('the canal, foam and coin figures keep their homes and all three displays keep pickable toys',()=>{
+   const rows=casting()
+   const sites=id=>rows.find(r=>r.id===id).sites
+-  for(const [id,homes] of [['dewdrop_minnow',{splash:4,splashAisle:1}],['spume',{front1:1}],['chrome_splat',{front34:1}]]){
++  for(const [id,homes] of [['dewdrop_minnow',{splash:4,splashAisle:1}],['spume',{front1:1,tide:1}],['chrome_splat',{front34:1,'island-crayons':1}]]){
+     assert.deepEqual(Object.fromEntries(sites(id).map(s=>[s.key,s.pickable])),homes)
+   }
+   for(const [show,key,models,logos] of [
 diff --git a/art-source/shelf-atlas/display-lab/tools/forge-choir-lamps.test.mjs b/art-source/shelf-atlas/display-lab/tools/forge-choir-lamps.test.mjs
 index fb7b875..6d4740b 100644
 --- a/art-source/shelf-atlas/display-lab/tools/forge-choir-lamps.test.mjs
@@ -213,19 +250,6 @@ index fb7b875..6d4740b 100644
    }
    assert.deepEqual(forge.cast.slice(0,4).map(f=>f.id),['arc_welder','ash_cartographer_3d','scrollforge','magma_ladler'])
    assert.ok(choir.cast.some(f=>f.id==='encore'))
-diff --git a/art-source/shelf-atlas/display-lab/tools/maker-stories.test.mjs b/art-source/shelf-atlas/display-lab/tools/maker-stories.test.mjs
-index c65045b..c45d8fc 100644
---- a/art-source/shelf-atlas/display-lab/tools/maker-stories.test.mjs
-+++ b/art-source/shelf-atlas/display-lab/tools/maker-stories.test.mjs
-@@ -22,7 +22,7 @@ test('maker windows preview the actual sets and retain a standing, inspectable t
-     ['front14','scrivenfang','fold'],
-     ['front21','stock_still','optics'],
-     ['front22','quakewright_3d','quarry'],
--    ['lift','arc_welder','forge']
-+    ['lift','shalegrin','quarry']
-   ]){
-     const samples=at(key).filter(a=>a.model&&!a.motion)
-     assert.ok(samples.some(a=>a.model===id),key)
 diff --git a/art-source/shelf-atlas/display-lab/tools/pearl-palace.test.mjs b/art-source/shelf-atlas/display-lab/tools/pearl-palace.test.mjs
 index 30252ae..fbad855 100644
 --- a/art-source/shelf-atlas/display-lab/tools/pearl-palace.test.mjs
@@ -296,15 +320,14 @@ index 82c3226..487aabb 100644
    assert.deepEqual(sites('orbitot'),['moonport','plush'])
    assert.ok(sites('tidebauble').includes('front31'))
 diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
-index ec8855b..f2a0506 100644
+index ec8855b..879f3b9 100644
 --- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
 +++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
-@@ -8,6 +8,13 @@ import {casting,totals} from './casting.mjs'
+@@ -8,18 +8,24 @@ import {casting,totals} from './casting.mjs'
  // Start with the one-home review, then account for changed displays,
  // compound toys and secondary appearances that do not offer separate stock.
  const choices={
 +  // Window recasts from each window's own department (casting patch).
-+  shalegrin:['quarry','The quarry digger also works the Bolt Crew lift.'],
 +  stringfellow:['marionettes','Shadow Show strings the flying act in its own department.'],
 +  redline_lurker:['glitch','Pocket Arcade lends a video-game boss to the living bookends.'],
 +  keening_slab:['glitch','The Pocket Pixels speaker tower stands as the second bookend.'],
@@ -313,7 +336,12 @@ index ec8855b..f2a0506 100644
    stumbleshanks:['circus','The hat act demonstrates the Pocket Circus figure and its matching carton.'],
    stock_still:['optics','The weather apparatus previews the optical range at Prism Play.'],
    ash_cartographer_3d:['forge','The survey crew previews the Sky Forge building set.'],
-@@ -19,7 +26,7 @@ const choices={
+   tracewalker:['signal','The copper circuit board previews its Signal Club set on the wired controller.'],
+   ion_gremlin_3d:['signal','The controller previews the goggle-eyed gremlin from Signal Club.'],
+-  chrome_splat:['front34','The chrome splash reads as a coin in Coin chase.'],
++  chrome_splat:['island-crayons','Ink Parade sells the chrome splash on its swatch strip. Coin chase previews it as a coin.'],
+   gauge_boiler:['invent','The boiler and pressure gauge belong beside the Steam lab kits.'],
+   hazard_ogre:['rampart','Keep the inspectable boxed Snorkmaw and standing sample. The moving crane load cannot be picked up.'],
    moon_harlequin:['afterlight','The crescent jester is the large Night Lights sample.'],
    dome_mech:['robotShop','The cockpit belongs beside the complete robot kits.'],
    clown_stack:['circus','The stacked balancing act belongs in the circus ring.'],
@@ -322,7 +350,7 @@ index ec8855b..f2a0506 100644
    bubble_wisp:['bubbles','Hoop tricks demonstrates the same Bubbleform line.'],
    arc_welder:['forge','The sparks illustrate the forge tools.'],
    drip_harpist:['splash','Splashworks has the full set. Keep the harp hardware at the window.'],
-@@ -36,16 +43,16 @@ const choices={
+@@ -36,16 +42,16 @@ const choices={
    globbo_prime:['titans','The purple spiked champion anchors the bleachers. Game Night uses the little copy as a pawn.'],
    sporelight_drifter:['island-bookhouse','The two faces of the storybook share a cast. The glowing hood fits bedtime reading.'],
    crinkleton:['island-clawbox','The rear prize lane belongs to the same claw case. Fold City now has a pendulum.'],
@@ -342,7 +370,7 @@ index ec8855b..f2a0506 100644
    snickerling:['circus','The mirror act is another performance by the same circus cast.'],
    bubblepox:['goo','The slime sample belongs beside the goo kits.'],
    scrivenfang:['fold','The folded-paper body explains the building material.'],
-@@ -65,22 +72,22 @@ const choices={
+@@ -65,26 +71,26 @@ const choices={
    nod_corker:['oddle','The two boxed night lights at the Oddle nursery match the flask in the department 40 window.'],
    mendmoss:['oddle','Oddle sells the pair. The fort uses Mendmoss as the lookout on a fitted cushion.'],
    encore:['choir','The ribbon dancer belongs in Cloud Choir.'],
@@ -359,7 +387,8 @@ index ec8855b..f2a0506 100644
 +  knuckle_vesper:['titans','Tiny Titans boxes the fighter at the end of the champion row. Power punch previews it.'],
 +  dame_clast:['geode','Deep Glow sells the shard beside the Shardling prototype. Crystal couriers previews it.'],
    mitt_bolide:['sports','The small court demonstrates the Orbit League catcher.'],
-   silt_mender:['front27','The brick press needs its mortar worker.'],
+-  silt_mender:['front27','The brick press needs its mortar worker.'],
++  silt_mender:['rally','The department 27 row boxes the mortar worker. The brick press window previews it.'],
    gloaming_daub:['island-crayons','The palette window previews the printing press.'],
 -  lumi_velvet:['front41','The drum float names Lumi.'],
 +  lumi_velvet:['patchwork','Soft Studio sells the Lumi plush. The drum float window previews it.'],
@@ -371,36 +400,40 @@ index ec8855b..f2a0506 100644
    selene:['afterlight','The crescent head fits the night lights.'],
    papier:['afterlight','The lantern suits Night Lights.'],
    verdigris:['robotShop','The docking window previews the workshop.'],
-@@ -98,12 +105,13 @@ const choices={
+-  spume:['front1','The foam half of the fire and foam pair balances Cinderling.'],
++  spume:['tide','Bubbleform stocks the foam sprite in its last shell. Fire and foam previews the pair.'],
+   cerebrax_3d:['trial','Provisional. Time Trial stocks three copies but Brainstorm also fits. No Gallery JPEG. Review both.'],
+   pilot_quib_3d:['front24','The orbital game shows the whole pilot. The tiny cockpit copy is part of a robot.'],
+   quakewright_3d:['quarry','The quake theme and stone porter belong together at the quarry.'],
+@@ -98,12 +104,13 @@ const choices={
  // These associations are deliberate. Department IDs alone conflate
  // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
  const related={
 -  oddle:['front40'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
 -  invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35'],
 -  motor:['front25','front3'],patchwork:['studio'],'island-bookhouse':['story-end'],
-+  oddle:['front40'],titans:['front36'],vinyl:['front38'],starline:['front24'],rally:['front37'],
-+  marionettes:['front18'],glitch:['front10'],choir:['front43'],garden:['front43'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22','lift'],
+-  'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],
++  oddle:['front40'],titans:['front36'],vinyl:['front38'],starline:['front24'],rally:['front37','front27'],
++  marionettes:['front18'],glitch:['front10'],choir:['front43'],garden:['front43'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
 +  invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35','front1','front26'],
 +  motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
-   'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31'],
++  'island-clawbox':['prize-acts'],moonport:['plush'],synth:['front17'],tide:['front31','front1'],
    front8:['island-harp','charms'],bit:['front33'],circus:['tricks'],runway:['front6'],robotShop:['front5'],
 -  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15']
-+  'island-windup':['front32'],minerals:['front2'],geode:['front2'],splash:['splashAisle'],'island-crayons':['front15']
++  'island-windup':['front32'],minerals:['front2'],geode:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
  }
  const special={
    'pipkin_wisp/kiosk':'winner','scoreblaze/kiosk':'winner','voltkin/kiosk':'winner',
-@@ -112,7 +120,13 @@ const special={
+@@ -112,7 +119,11 @@ const special={
    'tolling_hollow_small_3d/orchestraKits':'instrument part',
    'busling/island-claw':'track demonstration','garden_sentry/island-hatch':'hatchling',
    'mendmoss/island-drums':'lookout','lustre_wane/island-drums':'gatekeeper',
 -  'cerebrax_3d/front35':'undecided window'
 +  'cerebrax_3d/front35':'undecided window',
 +  // Declared guests: each keeps its shelf home and plays a role here.
-+  'chrome_splat/glitch':'boss opponent','pipkin_wisp/front11':'pixel pet',
-+  'collarvent/crane':'crane rider','static_prefect/crane':'crane rider',
-+  'dewdrop_minnow/bubbles':'wand demonstration','lady_gloss_3d/vanity':'mirror assembly',
-+  'dispensary_kiosk/front19':'own-line window','sillage/charms':'own roster line',
-+  'spume/bubble-tricks':'own roster line'
++  'pipkin_wisp/front11':'pixel pet',
++  'lady_gloss_3d/vanity':'mirror assembly',
++  'dispensary_kiosk/front19':'own-line window','sillage/charms':'own roster line'
  }
  
  // This pilot log is separate from the proposed assignments. Check the
