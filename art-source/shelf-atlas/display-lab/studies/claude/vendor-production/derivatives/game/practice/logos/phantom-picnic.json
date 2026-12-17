@@ -1,0 +1,116 @@
+{
+  "name": "phantom-picnic",
+  "title": "Phantom Picnic",
+  "kind": "logo",
+  "status": "practice",
+  "release": false,
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/phantom-picnic/phantom-picnic-logo.png",
+    "commit": "dda32e6eee90c58c2af260105272c381dfda730c",
+    "sha256": "7e79524eb10b26343198653e566bc5e2515fd1e1df5c07c15d8c7affbb03de3b",
+    "bytes": 3012860,
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "e1d27879dd14a4d7a3056b9482572b1fc123bead",
+    "made": "2026-12-17T18:25:51Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 40,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-40",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "phantom-picnic.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 272486,
+      "sha256": "e83d257abfba86e74335392d997b0b848af3b185f74bf357160c14480bffccc2",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        171,
+        1024,
+        681
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.833008
+      ],
+      "aspect_h_over_w": 0.665039
+    },
+    {
+      "file": "phantom-picnic.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1121234,
+      "sha256": "87352124867f3c3f1fa2b2a1c1467e182600ce6a3b32b7d5d77b430cbd8c076b",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        171,
+        1024,
+        681
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.833008
+      ],
+      "aspect_h_over_w": 0.665039
+    },
+    {
+      "file": "phantom-picnic-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 85866,
+      "sha256": "ccfbfb8fe388b8e8609bd4b083252f4fbfbc1935af826737b91e3bc8eb99753c",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        86,
+        512,
+        340
+      ],
+      "uv": [
+        0.0,
+        0.167969,
+        1.0,
+        0.832031
+      ],
+      "aspect_h_over_w": 0.664062
+    }
+  ],
+  "trim_box_px": [
+    11,
+    8,
+    1516,
+    1008
+  ],
+  "note": "Practice derivative from an archival reference. Pipeline proof only; not for release."
+}

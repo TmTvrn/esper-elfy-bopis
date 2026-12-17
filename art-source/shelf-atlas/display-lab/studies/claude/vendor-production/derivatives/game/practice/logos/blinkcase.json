@@ -1,0 +1,116 @@
+{
+  "name": "blinkcase",
+  "title": "Blinkcase",
+  "kind": "logo",
+  "status": "practice",
+  "release": false,
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/blinkcase/blinkcase-logo.png",
+    "commit": "dda32e6eee90c58c2af260105272c381dfda730c",
+    "sha256": "fdc248322f6075bd988e3f863a561b8d411d3bc0a67cf96bfafd59ce06a367c0",
+    "bytes": 1471754,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "e1d27879dd14a4d7a3056b9482572b1fc123bead",
+    "made": "2026-12-17T18:25:53Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "blinkcase.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 179436,
+      "sha256": "db96fa8b36cce63547b63aa498b1cb73fb90755d3931e6ce5169976c7164c899",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        67,
+        1024,
+        377
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.869141
+      ],
+      "aspect_h_over_w": 0.368164
+    },
+    {
+      "file": "blinkcase.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 687927,
+      "sha256": "1bfd06342b000d412233ee4e6019b857e545e7080d210547db3a6dcaf3c30b07",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        67,
+        1024,
+        377
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.869141
+      ],
+      "aspect_h_over_w": 0.368164
+    },
+    {
+      "file": "blinkcase-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 64392,
+      "sha256": "539439a29bfb90e53e1c0ab24b85770ca6e2c6cead66c87fc142b9969ad13637",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        33,
+        512,
+        189
+      ],
+      "uv": [
+        0.0,
+        0.132812,
+        1.0,
+        0.871094
+      ],
+      "aspect_h_over_w": 0.369141
+    }
+  ],
+  "trim_box_px": [
+    2,
+    147,
+    1670,
+    615
+  ],
+  "note": "Practice derivative from an archival reference. Pipeline proof only; not for release."
+}
