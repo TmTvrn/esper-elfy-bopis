@@ -6,6 +6,11 @@ import { GLTFLoader } from '../../../../game/node_modules/three/examples/jsm/loa
 import { addBubbles } from '../floor/bubbles.js'
 import { bubbleEnd } from '../floor/wet-ends.js'
 import { glitchEnd } from '../floor/haunt-ends.js'
+import { bubbleRetail } from '../floor/bubbles-retail.js'
+import { exhibits } from '../floor/islands.js'
+import { islandCasts } from '../floor/island-casts.js'
+import { buildFloor } from '../floor/plan.js'
+import { tour } from '../floor/tour.js'
 import { cartEye } from '../floor/shot-framing.js'
 import { casting } from './casting.mjs'
 
@@ -15,7 +20,7 @@ const shapes={
   gem:new T.OctahedronGeometry(.5)
 }
 function sample(draw){
-  const parts=[],art=[],figures=[],logos=[],labels=[]
+  const parts=[],art=[],figures=[],logos=[],labels=[],tickets=[]
   function put(type,x,y,z,w,h,d,color,rx=0,ry=0,rz=0){
     const piece=new T.Mesh(shapes[type])
     piece.userData={color,type}
@@ -26,16 +31,19 @@ function sample(draw){
     parts.push(piece)
   }
   draw({put,box:(...a)=>put('box',...a),ball:(x,y,z,d,color)=>put('bulb',x,y,z,d,d,d,color),
-    solid(){},art:id=>art.push(id),logo:id=>logos.push(id),label:text=>labels.push(text),
+    rack:(x,z,w,d,n,dy)=>.18+n*dy,hero(){},disk:(...a)=>put('rod',...a),bead:(...a)=>put('bead',...a),
+    solid(){},art:id=>art.push(id),logo:id=>logos.push(id),
+    label(text,x,y,z,ry,w){labels.push(text);tickets.push({text,x,y,z,ry,w})},
     figure:(id,x,y,z,size,angle)=>figures.push({id,x,y,z,size,angle})})
-  return {parts,art,figures,logos,labels}
+  return {parts,art,figures,logos,labels,tickets}
 }
 const bar=sample(addBubbles),tray=sample(bubbleEnd),battle=sample(glitchEnd)
 
 test('the canal, foam and coin figures keep their homes and all three displays keep pickable toys',()=>{
   const rows=casting()
   const sites=id=>rows.find(r=>r.id===id).sites
-  for(const [id,homes] of [['dewdrop_minnow',{splash:4,splashAisle:1}],['spume',{front1:1}],['chrome_splat',{front34:1}]]){
+  for(const [id,homes] of [['dewdrop_minnow',{splash:4,splashAisle:1}],['spume',{front1:1,tide:1}],
+    ['chrome_splat',{front34:1,'island-crayons':1}]]){
     assert.deepEqual(Object.fromEntries(sites(id).map(s=>[s.key,s.pickable])),homes)
   }
   for(const [show,key,models,logos] of [
@@ -51,6 +59,62 @@ test('the canal, foam and coin figures keep their homes and all three displays k
   assert.deepEqual(tray.art,['035-01','035-02','035-03','035-05'])
   assert.deepEqual(battle.art,['030-01','030-02','030-03','030-01','030-02','030-03'])
   assert.deepEqual(battle.labels,['REDLINE','1P','2P'])
+})
+
+test('the foil swatch and the foam crest fit their stock and reveal the names and faces',async()=>{
+  const {extras}=buildFloor()
+  const inks=sample(kit=>{
+    exhibits.find(e=>e.name==='crayons').build(kit)
+    islandCasts.crayons(kit)
+  })
+  const pearls=sample(bubbleRetail)
+  const mesh=new Map()
+  for(const pack of ['loop','station','collectibles']){
+    const bytes=await readFile(new URL('../scenery/'+pack+'.glb',import.meta.url))
+    const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+    for(const m of scene.children)mesh.set(m.userData.model,m.geometry)
+  }
+  for(const [key,display,id,tag,prints] of [
+    ['island-crayons',inks,'chrome_splat','MERCURIAL',56],
+    ['tide',pearls,'spume','SPUME',29]
+  ]){
+    const stop=tour.find(t=>t.key===key)
+    const shelf=extras.find(f=>f.title===stop.name&&f.level===stop.level)
+    assert.equal(shelf.prims.filter(p=>p.source).length,prints)
+    const local=new T.Matrix4().makeRotationY(shelf.ry).setPosition(shelf.x,shelf.y,shelf.z).invert()
+    const name=display.tickets.find(t=>t.text===tag)
+    const {x,y,z,size,angle}=display.figures.find(f=>f.id===id)
+    const toy=new T.Mesh(mesh.get(id))
+    toy.position.set(x,y,z)
+    toy.rotation.y=angle
+    toy.scale.setScalar(size)
+    const bounds=new T.Box3().setFromObject(toy,true)
+    const {min,max}=bounds
+    const tray=display.parts.find(p=>p.userData.type==='box'&&
+      Math.abs(p.position.y+p.scale.y/2-min.y)<.0001&&
+      Math.abs(p.position.x-x)<.001&&p.scale.z>.2)
+    const insert=new T.Box3().setFromObject(tray)
+    assert.ok(min.x>insert.min.x&&max.x<insert.max.x,id)
+    assert.ok(min.z>insert.min.z&&max.z<name.z&&max.y<(display===inks?1.613:1.684),id)
+    const points=[bounds.getCenter(new T.Vector3())]
+    for(const t of [-.4,0,.4])points.push(new T.Vector3(name.x+t*name.w,name.y,name.z))
+    for(const eye of [cartEye,1.65]){
+      const from=new T.Vector3(stop.x,stop.y+eye,stop.z).applyMatrix4(local)
+      for(const point of points){
+        const ray=new T.Raycaster(from,point.clone().sub(from).normalize(),0,from.distanceTo(point)-.001)
+        const hit=ray.intersectObjects(display.parts,false)[0]
+        if(hit)assert.fail(id+' at '+eye+' m blocked by '+hit.object.position.toArray())
+      }
+    }
+  }
+  // The large model's shell must also clear the wall behind the wave.
+  const large=pearls.figures.find(f=>f.size>.8)
+  const hero=new T.Mesh(mesh.get(large.id))
+  hero.position.set(large.x,large.y,large.z)
+  hero.rotation.y=large.angle
+  hero.scale.setScalar(large.size)
+  const bounds=new T.Box3().setFromObject(hero,true)
+  assert.ok(bounds.min.z>.191&&bounds.max.z<1.12)
 })
 
 test('the five-note organ and Polisher fit below the lid of each scooped carton',async()=>{

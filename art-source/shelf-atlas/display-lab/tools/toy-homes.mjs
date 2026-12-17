@@ -19,7 +19,7 @@ const choices={
   ash_cartographer_3d:['forge','The survey crew previews the Sky Forge building set.'],
   tracewalker:['signal','The copper circuit board previews its Signal Club set on the wired controller.'],
   ion_gremlin_3d:['signal','The controller previews the goggle-eyed gremlin from Signal Club.'],
-  chrome_splat:['front34','The chrome splash reads as a coin in Coin chase.'],
+  chrome_splat:['island-crayons','The chrome splash from the foil print acts as a coin in Coin Chase.'],
   gauge_boiler:['invent','The boiler and pressure gauge belong beside the Steam lab kits.'],
   hazard_ogre:['rampart','Keep the inspectable boxed Snorkmaw and standing sample. The moving crane load cannot be picked up.'],
   moon_harlequin:['afterlight','The crescent jester is the large Night Lights sample.'],
@@ -90,7 +90,7 @@ const choices={
   selene:['afterlight','The crescent head fits the night lights.'],
   papier:['afterlight','The lantern suits Night Lights.'],
   verdigris:['robotShop','The docking window previews the workshop.'],
-  spume:['front1','The foam half of the fire and foam pair balances Cinderling.'],
+  spume:['tide','Spume stands on the pearl crest at Bubbleform and pairs with Cinderling in the window.'],
   cerebrax_3d:['trial','Provisional. Time Trial stocks three copies but Brainstorm also fits. No Gallery JPEG. Review both.'],
   pilot_quib_3d:['front24','The orbital game shows the whole pilot. The tiny cockpit copy is part of a robot.'],
   quakewright_3d:['quarry','The quake theme and stone porter belong together at the quarry.'],
@@ -111,9 +111,9 @@ const related={
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35','front26'],
   'island-hatch':['front1'],
   motor:['front25','front3'],patchwork:['studio','front41','front42'],'island-bookhouse':['story-end'],
-  'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31'],
+  'island-clawbox':['prize-acts'],moonport:['plush','front43'],synth:['front17','orchestra'],tide:['front31','front1'],
   front8:['island-harp','charms'],bit:['front33','front11'],circus:['tricks'],runway:['front6','front46'],robotShop:['front5'],
-  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15']
+  'island-windup':['front32'],minerals:['front2'],splash:['splashAisle'],'island-crayons':['front15','front34']
 }
 const special={
   'pipkin_wisp/kiosk':'winner','scoreblaze/kiosk':'winner','voltkin/kiosk':'winner',

@@ -51,9 +51,34 @@ export function bubbleRetail(api){
     const x=.938+j*.716,c=rims[j]
     box(x,1.359,.364,.703,.71,.112,c)
     box(x,1.017,.617,.705,.14,.902,c)
-    for(const k of [-1,1])box(x+.329*k,1.266,.706,.039,.408,.672,shell)
+    for(const k of [-1,1]){
+      // Fold down the outside cheek at the approaching corner, so the
+      // diagonal sightline to Spume clears the carton from a low cart.
+      const edge=x+.329*k
+      if(!j&&k<0){
+        box(edge,1.266,.495,.039,.408,.25,shell)
+        for(let i=0;i<4;i++){
+          const h=.305-.078*i,z=.673+i*.105
+          box(edge,1.063+h/2,z,.039,h,.106,shell)
+          ball(edge,1.063+h,z,.043,i%2?ice:rose)
+        }
+      }else box(edge,1.266,.706,.039,.408,.672,shell)
+    }
     box(x,1.104,1.044,.697,.113,.063,c)
-    figure('tidebauble',x,1.087,.756,.534,(2-j)*.087)
+    if(j===0){
+      // The foam half of Fire and Foam rides the first crest, closest
+      // to the approaching aisle. Curl a string of pearls up the card.
+      box(x,1.372,.428,.614,.542,.014,ink)
+      for(let i=0;i<7;i++){
+        const a=i*.377+.154
+        const u=x+.262*Math.cos(a),v=1.334+.258*Math.sin(a),d=.042+i*.006
+        ball(u,v,.448,d,i%2?ice:lavender)
+        ball(u-d*.15,v+d*.18,.448+d*.433,d*.246,shell)
+      }
+      box(x,1.103,.717,.594,.032,.561,ocean)
+      figure('spume',x,1.119,.725,.492,-.513)
+      label('SPUME',x,1.104,1.081,0,.499,.098,ink,shell)
+    }else figure('tidebauble',x,1.087,.756,.534,(2-j)*.087)
   }
   box(0,1.79,.586,8.361,.212,.988,tide)
   label('DREAM  IN  BUBBLES',1.515,1.792,1.095,0,3.017,.177,tide,ink)
@@ -68,6 +93,6 @@ export function bubbleRetail(api){
   // The rising plume leaves the adjacent logo visible from either aisle.
   put('rod',-2.715,2.602,.605,.939,.137,.939,shell)
   put('rod',-2.715,2.614,.605,.961,.033,.961,rose)
-  figure('tidebauble',-2.715,2.671,.602,1.019,.5)
+  figure('tidebauble',-2.715,2.6705,.654,.939,.5)
   label('TIDEBAUBLE',-2.716,1.79,1.095,0,2.048,.181,ink,ice)
 }

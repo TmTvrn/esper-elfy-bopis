@@ -169,7 +169,25 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
       disk(u,y+.174,.53,.259,.164,.259,wood)
       disk(u,y+.312,.53,.115,.122,.115,wood)
       disk(u,y+.393,.53,.204,.056,.204,inks[j])
-    }else figure('gloaming_daub',u,y+.083,.531,.396,(1-j)*.18)
+    }else{
+      // The same stamp makes a red print and a foil one. The diagonal
+      // shine on the second card follows Mercurial's silver curl.
+      const foil=j===2,silver='#c4e2f4'
+      box(u,y+.336,.297,.467,.519,.037,foil?sky:cherry)
+      box(u,y+.333,.319,.432,.482,.012,foil?ink:paper)
+      if(foil){
+        for(const [i,c] of [blue,sky,silver,pink].entries()){
+          const t=i*.043
+          box(u-.144+t,y+.493+.018*i,.331,.034,.154,.008,c,0,0,-.74)
+          box(u+.019+t,y+.146+.018*i,.331,.034,.154,.008,c,0,0,-.74)
+        }
+      }
+      box(u,y+.095,.56,.443,.024,.368,foil?silver:gold)
+      box(u,y+.114,.56,.412,.014,.337,foil?plum:berry)
+      figure(foil?'chrome_splat':'gloaming_daub',u,y+.121,.562,.396,foil?-.228:.18)
+      box(u,y+.052,.785,.493,.116,.071,foil?silver:gold)
+      label(foil?'MERCURIAL':'GLOAMING DAUB',u,y+.052,.826,0,.467,.091,ink,paper)
+    }
     disk(u,3.449,.153,.48,.507,.48,inks[j],0,0,half)
     for(let k=0;k<3;k++){
       const x=u+(k-1)*.142, drip=.13+.066*((k+j*2)%3)
@@ -199,9 +217,9 @@ function press({rack,hero,box,disk,figure,logo,bead,label,ball}){
   label('MAKE A BIGGER WORLD!',.861,2.906,.193,0,1.498,.214,paper,ink)
   logo('printshop',.861,2.507,.221,1.808,.568)
   logo('printshop',.861,2.668,.058,1.485,.518,pi)
-  // The toy standing on the roller repeats the two brush stamps below.
+  // The toy standing on the roller repeats the first brush stamp below.
   disk(.932,3.688,.153,.522,.081,.522,plum)
-  figure('gloaming_daub',.932,3.728,.153,1.281,-.17)
+  figure('gloaming_daub',.932,3.7285,.153,1.281,-.17)
 }
 
 function tread({rack,box,disk,hero,logo,figure,ball,label}){
