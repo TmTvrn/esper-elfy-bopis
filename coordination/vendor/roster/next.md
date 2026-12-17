@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 43 | 59 | 243 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 45 | 59 | 241 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 43 | 59 | 330 | 22 | 671 | 66 | 735 |
+| All | 454 | 45 | 59 | 328 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -18,9 +18,12 @@ Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies
 - Coverbreaker at [rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rampart&toy=rivet_brute) · [rivet_brute.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rivet_brute/rivet_brute.glb)
 - Gallowsprig at [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=bell_jester) · [bell_jester.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/bell_jester/bell_jester.glb)
 - Hexgrin at [decoder](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=decoder&toy=spiral_stitcher) · [spiral_stitcher.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/spiral_stitcher/spiral_stitcher.glb)
+- Lurklimb at [rally](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rally&toy=lantern_jackal) · [lantern_jackal.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lantern_jackal/lantern_jackal.glb)
 - Brimwinder Lull at [bath](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bath&toy=tide_reeler) · [tide_reeler.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tide_reeler/tide_reeler.glb) · check glass
+- Sowerby Drift at [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=spore_piper) · [spore_piper.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/spore_piper/spore_piper.glb)
 - Vintner Sour at [island-gloop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gloop&toy=gullet_chemist) · [gullet_chemist.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/gullet_chemist/gullet_chemist.glb) · check glass
 - Lather Brill at [bubbles](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bubbles&toy=bubble_wisp) · [bubble_wisp.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/bubble_wisp/bubble_wisp.glb)
+- Hairsbreadth at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=scythe_dancer) · [scythe_dancer.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/scythe_dancer/scythe_dancer.glb)
 - Argent Drover at [island-clawbox](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-clawbox&toy=mercury_juggler) · [mercury_juggler.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/mercury_juggler/mercury_juggler.glb)
 - Stave Rumble at [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=keg_bruiser) · [keg_bruiser.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/keg_bruiser/keg_bruiser.glb)
 - Rook Emberfang at [forge](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=forge&toy=cinder_imp) · [cinder_imp.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/cinder_imp/cinder_imp.glb)
@@ -46,7 +49,7 @@ Largest placements first, except for Neon’s second group, ordered by packed tr
 | gatemaw | [G279](../../../art-source/shelf-atlas/display-lab/casting/refs/gatemaw.jpg) | [vaultgame](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vaultgame&toy=gatemaw) | 1.09 | 1 | 1508 |
 | papier | [G751](../../../art-source/shelf-atlas/display-lab/casting/refs/papier.jpg) | [afterlight](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=afterlight&toy=papier) | 1.082 | 2 | 3907 |
 
-### Neon · Gallery 1–120 (21)
+### Neon · Gallery 1–120 (18)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
@@ -57,7 +60,7 @@ Largest placements first, except for Neon’s second group, ordered by packed tr
 | scrapjaw | [G72](../../../art-source/shelf-atlas/display-lab/casting/refs/scrapjaw.jpg) | [pit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=pit&toy=scrapjaw) | 0.504 | 1 | 4020 |
 | kintsuga | [G81](../../../art-source/shelf-atlas/display-lab/casting/refs/kintsuga.jpg) | [island-fort](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-fort&toy=kintsuga) | 0.494 | 1 | 2886 |
 | flesh_cabinet | [G1](../../../art-source/shelf-atlas/display-lab/casting/refs/flesh_cabinet.jpg) | [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=flesh_cabinet) | 0.475 | 1 | 3801 |
-| grin_sack | [G27](../../../art-source/shelf-atlas/display-lab/casting/refs/grin_sack.jpg) | [replay](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=replay&toy=grin_sack) | 0.474 | 1 | 7200 |
+| nightgrin | [G118](../../../art-source/shelf-atlas/display-lab/casting/refs/nightgrin.jpg) | [afterlight](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=afterlight&toy=nightgrin) | 0.466 | 1 | 5642 |
 
 ### Neon · Gallery 121–250 after the first group (21)
 

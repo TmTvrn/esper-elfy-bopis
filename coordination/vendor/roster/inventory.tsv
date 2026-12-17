@@ -37,7 +37,7 @@ cap_ronin	Capblade	35	Gallery	packed	Gallery 1-120	thimble	1	0	1	0.399	thimble=1
 rope_pudding	Swellcap	36	Gallery	packed	Gallery 1-120	stitches	1	0	1	0.449	stitches=1	casting/refs/rope_pudding.jpg	scenery/attic.glb					scenery/attic.glb	2114	0
 cone_tusker	Lodecone	37	Gallery	GLB	in use	paper	1	0	1	0.646	paper=1	casting/refs/cone_tusker.jpg	studies/neon/batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb	2846				scenery/station.glb	14020	0
 ranger_gecko	Moplurk	38	Gallery	GLB	in use	expedition	1	0	1	0.699	expedition=1	casting/refs/ranger_gecko.jpg	studies/neon/batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb	3456				scenery/attic.glb	16276	0
-lantern_jackal	Lurklimb	39	Gallery	packed	Gallery 1-120	rally	2	0	2	0.57	rally=2	casting/refs/lantern_jackal.jpg	scenery/station.glb					scenery/station.glb	3250	0
+lantern_jackal	Lurklimb	39	Gallery	packed	review study	rally	2	0	2	0.57	rally=2	casting/refs/lantern_jackal.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/lantern_jackal/lantern_jackal.glb	2402		scenery/station.glb	3250	0
 shield_hulk	Bulwark Oom	40	Gallery	packed	Gallery 1-120	island-fort	1	0	1	0.421	island-fort=1	casting/refs/shield_hulk.jpg	scenery/loop.glb					scenery/loop.glb	4077	0
 barbel_sage	Elder Nub	41	Gallery	packed	Gallery 1-120	thimble	1	0	1	0.399	thimble=1	casting/refs/barbel_sage.jpg	scenery/attic.glb					scenery/attic.glb	7389	0
 tail_twins	Gemini Rakk	42	Gallery	GLB	in use	island-gamepad	1	0	1	0.818	island-gamepad=1	casting/refs/tail_twins.jpg	studies/neon/vendor-art/sculpts/tail_twins/tail_twins.glb	3608				scenery/loop.glb	13431	0
@@ -47,7 +47,7 @@ maestro	Maestra Crescendo	45	Gallery	GLB	in use	orchestraKits	1	0	1	0.928	orches
 clown_stack	Vault and Tumble	46	Gallery	GLB	in use	circus	3	0	3	1.243	circus=3	casting/refs/clown_stack.jpg	studies/neon/vendor-art/sculpts/clown_stack/clown_stack.glb	3488				scenery/collectibles.glb	5358	0
 storm_imp	Galeherd Oss	47	Gallery	GLB	in use	heroes	1	1	2	0.837	front26=1,heroes=1	casting/refs/storm_imp.jpg	studies/neon/vendor-art/sculpts/storm_imp/storm_imp.glb	3602				scenery/station.glb	27134	0
 tide_reeler	Brimwinder Lull	48	Gallery	packed	review study	bath	1	0	1	0.776	bath=1	casting/refs/tide_reeler.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/tide_reeler/tide_reeler.glb	2958		scenery/station.glb	9336	1
-spore_piper	Sowerby Drift	49	Gallery	packed	Gallery 1-120	thimble	1	0	1	0.446	thimble=1	casting/refs/spore_piper.jpg	scenery/attic.glb					scenery/attic.glb	12323	0
+spore_piper	Sowerby Drift	49	Gallery	packed	review study	thimble	1	0	1	0.446	thimble=1	casting/refs/spore_piper.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/spore_piper/spore_piper.glb	3398		scenery/attic.glb	12323	0
 gullet_chemist	Vintner Sour	50	Gallery	packed	review study	island-gloop	1	0	1	0.779	island-gloop=1	casting/refs/gullet_chemist.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/gullet_chemist/gullet_chemist.glb	3512		scenery/station.glb	14831	1
 magma_ladler	Scoria Dipp	51	Gallery	custom	in use	forge	2	0	2	1.74	forge=2	casting/refs/magma_ladler.jpg	floor/scoria-cast.js					scenery/station.glb	10503	0
 bubble_wisp	Lather Brill	52	Gallery	packed	review study	bubbles	2	0	2	0.727	bubbles=1,bubble-tricks=1	casting/refs/bubble_wisp.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/bubble_wisp/bubble_wisp.glb	3516		scenery/station.glb	7134	0
@@ -55,7 +55,7 @@ tar_glutton	Pitch Glug	53	Gallery	packed	Gallery 1-120	goo	1	0	1	0.443	goo=1	cas
 arc_welder	Arc Welter	54	Gallery	packed	Gallery 1-120	forge	1	0	1	0.504	forge=1	casting/refs/arc_welder.jpg	scenery/station.glb					scenery/station.glb	5602	0
 drip_harpist	Drizzle Bead	55	Gallery	GLB	in use	splash	3	0	3	1.563	splash=3	casting/refs/drip_harpist.jpg	studies/neon/vendor-art/sculpts/drip_harpist/drip_harpist.glb	3132				scenery/collectibles.glb	6848	0
 petal_piper	Tally Bloom	56	Gallery	GLB	in use	thimble	2	0	2	0.907	thimble=2	casting/refs/petal_piper.jpg	studies/neon/vendor-art/sculpts/petal_piper/petal_piper.glb	3452				scenery/attic.glb	6467	0
-scythe_dancer	Hairsbreadth	57	Gallery	packed	Gallery 1-120	heroes	1	0	1	0.548	heroes=1	casting/refs/scythe_dancer.jpg	scenery/loop.glb					scenery/loop.glb	3662	0
+scythe_dancer	Hairsbreadth	57	Gallery	packed	review study	heroes	1	0	1	0.548	heroes=1	casting/refs/scythe_dancer.jpg	scenery/loop.glb		studies/neon/vendor-art/sculpts/scythe_dancer/scythe_dancer.glb	2540		scenery/loop.glb	3662	0
 plank_surveyor	Level Dawn	58	Gallery	packed	Gallery 1-120	island-crayons	1	0	1	0.418	island-crayons=1	casting/refs/plank_surveyor.jpg	scenery/station.glb					scenery/station.glb	3587	0
 galaxy_stirrer	Eddy Spiral	59	Gallery	custom	in use	starline	5	1	6	1.759	starline=5,front43=1	casting/refs/galaxy_stirrer.jpg	floor/eddy-cast.js					scenery/collectibles.glb	6266	0
 slate_porter	Batten Squall	60	Gallery	packed	Gallery 1-120	quarry	1	0	1	0.43	quarry=1	casting/refs/slate_porter.jpg	scenery/station.glb					scenery/station.glb	3262	0
@@ -115,7 +115,7 @@ tidebauble	Tidebauble	137	Gallery	packed	Gallery 121-250	tide	5	1	6	0.939	tide=5
 patinaut	Patinaut	138	Gallery	custom	in use	abyss	2	0	2	1.594	abyss=2	casting/refs/patinaut.jpg	floor/patina-cast.js					scenery/collectibles.glb	3526	0
 nacrelle	Nacrelle	144	Gallery	packed	Gallery 121-250	front8	2	1	3	0.682	island-harp=1,charms=1,front8=1	casting/refs/nacrelle.jpg	scenery/attic.glb					scenery/attic.glb	6708	0
 nebulurk	Nebulurk	148	Gallery	packed	Gallery 121-250	starline	1	1	2	0.709	starline=1,front24=1	casting/refs/nebulurk.jpg	scenery/loop.glb					scenery/loop.glb	2986	0
-springjeer	Springjeer	152	Gallery	packed	Gallery 121-250	odd	5	0	5	1.207	games=1,odd=4	casting/refs/springjeer.jpg	scenery/collectibles.glb					scenery/collectibles.glb	2800	0
+springjeer	Springjeer	152	Gallery	custom	in use	odd	5	0	5	1.207	games=1,odd=4	casting/refs/springjeer.jpg	floor/springjeer-cast.js					scenery/collectibles.glb	2800	0
 twitchbit	Twitchbit	156	Gallery	custom	in use	bit	4	1	5	1.363	bit=4,front33=1	casting/refs/twitchbit.jpg	floor/twitchbit-cast.js					scenery/collectibles.glb	3708	0
 ricketback	Ricketback	160	Gallery	packed	Gallery 121-250	ring	1	0	1	0.749	ring=1	casting/refs/ricketback.jpg	scenery/loop.glb					scenery/loop.glb	2610	0
 boggleflop	Boggleflop	162	Gallery	packed	Gallery 121-250	odd	4	0	4	1.111	odd=4	casting/refs/boggleflop.jpg	scenery/collectibles.glb					scenery/collectibles.glb	2720	0
@@ -287,7 +287,7 @@ lord_gullet	Lord Gullet	592	Gallery	packed	Gallery 251+	ring	2	0	2	0.883	ring=2	
 hush_behind	Hush-Behind	597	Gallery	GLB	in use	market	1	0	1	1.671	market=1	casting/refs/hush_behind.jpg	studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb	5108				scenery/attic.glb	15679	0
 tessel_morrow	Tessel Morrow	610	Gallery	packed	Gallery 251+	heroes	1	0	1	0.547	heroes=1	casting/refs/tessel_morrow.jpg	scenery/loop.glb					scenery/loop.glb	4912	0
 pell_gutterlight	Pell Gutterlight	611	Gallery	packed	Gallery 251+	heroes	1	0	1	0.542	heroes=1	casting/refs/pell_gutterlight.jpg	scenery/loop.glb					scenery/loop.glb	4992	0
-valet_sine	Valet Sine	629	Gallery	packed	Gallery 251+	dollhouse	2	0	2	1.194	dollhouse=2	casting/refs/valet_sine.jpg	scenery/attic.glb					scenery/attic.glb	2187	0
+valet_sine	Valet Sine	629	Gallery	custom	in use	dollhouse	2	0	2	1.194	dollhouse=2	casting/refs/valet_sine.jpg	floor/valet-sine-cast.js					scenery/attic.glb	2187	0
 hypnia_lull	Hypnia Lull	639	Gallery	packed	Gallery 251+	dollhouse	2	0	2	0.884	dollhouse=2	casting/refs/hypnia_lull.jpg	scenery/attic.glb					scenery/attic.glb	5550	1
 lady_aloft	Lady Aloft	655	Gallery	custom	in use	dollhouse	2	0	2	1.469	dollhouse=2	casting/refs/lady_aloft.jpg	floor/lady-aloft-cast.js					scenery/attic.glb	4940	0
 mira_shoal	Mira Shoal	661	Gallery	packed	Gallery 251+	charms	1	0	1	0.701	charms=1	casting/refs/mira_shoal.jpg	scenery/attic.glb					scenery/attic.glb	6789	1
