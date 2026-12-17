@@ -5,6 +5,7 @@ index.remove()
 const video=$('movie'),shelf=$('choices'),home=$('home'),room=$('room'),viewer=$('viewer')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tiles=[]
+shelf.style.setProperty('--seats',toys.length)
 let at=0,mode='browse',movieChosen=!reduced.matches,paused=reduced.matches
 const wantsFilm=()=>!at&&mode==='browse'&&movieChosen
 const image=entry=>entry.title+' on the Wonder Wheel shop floor'
@@ -81,7 +82,7 @@ function openToy(){
   const frame=document.createElement('iframe')
   frame.title=title
   frame.addEventListener('load',()=>{
-    // The eight documents are all trusted, local builds. An inner demo
+    // The exhibits are all trusted, local builds. An inner demo
     // may consume Escape to dismiss a portrait, carton or detail view.
     if(!frame.isConnected)return
     const inner=frame.contentWindow

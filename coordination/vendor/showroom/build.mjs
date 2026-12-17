@@ -1,4 +1,4 @@
-// Rebuild the eight toys from their own sources and keep each in a separate
+// Rebuild each toy from its own source and keep each in a separate
 // document. Only the chosen toy gets a WebGL context or an audio graph.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -17,6 +17,7 @@ export const program=[
   ['deepglow','deepglow','Deep Glow','Cave creatures','Crack the geode','Open the rock to unfurl a 26-blade fan. Pick a case to look inside, then flip it for the original Save Sparky painting.','#88efd7'],
   ['gunkworks','gunkworks','Gunkworks','Goo Crew','Meet Bubblepox','Open the window carton and take the tray out. A small squeeze and a stir bring a fresh batch of bubbles to life.','#d2f883'],
   ['goowells','goowells','Sludge Wink','Twin wells','Try the wells','Turn the little take-home kit. Pop the lime well and tip the pink one to see what comes out.','#ffadce'],
+  ['monster-maker','monstermaker','Monster Maker','Swamp Club','Build a rider','Snap on the blue crest, press a spiral and catch a drop. All three unlock the Hitchhiker. Pick a rider and a pair of wings for the trip.','#c5f178'],
   ['canal','canal','Canal Races','At the lock','Start a race','Pull the red lever and watch the boats. Pick a color before the second gate opens to back your favorite.','#88ddff'],
   ['pour','pour','The Daily Pour','The folding room','Fold the carton','Follow the ring cup from the printed sheet to the finished carton. Look for the artwork that wraps around each corner.','#ffcf94'],
   ['turntable','pondpals','Save Sparky','Sculpt studio','Turn the toys','Start with Dewdrop Minnow. Spin the figures, compare with the old toys or match each detail to the original square paintings.','#ccb0ff']
