@@ -148,9 +148,17 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
   ui.hidden = true
   ui.innerHTML = '<div class="reticle"></div><div class="prompt"><kbd>E</kbd><span>Inspect</span></div>' +
     '<article aria-live="polite"><div class="shelf"></div><canvas></canvas><h3></h3><div class="source"></div>' +
-    '<div class="close"><span class="rotate"><kbd> , </kbd> <kbd> . </kbd> Turn</span><kbd>E</kbd> Put back</div></article>'
+    '<div class="close"><span class="rotate"><kbd> , </kbd> <kbd> . </kbd> Turn</span><kbd>E</kbd> Put back</div>'+
+    '<div class="turn-actions" hidden><button type="button" aria-label="Turn left">↶</button>'+
+    '<button type="button" class="return">Put back</button><button type="button" aria-label="Turn right">↷</button></div></article>'+
+    '<button type="button" class="touch-scan" hidden></button>'
   document.body.append(ui)
   const menu = document.getElementById('start'), canvas = ui.querySelector('canvas')
+  const turnActions=ui.querySelector('.turn-actions'),scan=ui.querySelector('.touch-scan')
+  const [left,putBack,right]=turnActions.children
+  left.onclick=()=>turn(-1)
+  right.onclick=()=>turn(1)
+  putBack.onclick=scan.onclick=()=>bus.emit('action','scan')
   let browsing = false, opened, request, target, last, settled
   const eligible = () => browsing && controls.active && menu.hidden && cameras.active === cameras.eyes
   const ray = () => {
@@ -172,12 +180,16 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     const {x,y,z,yaw,pitch}=player
     opened={x,y,z,yaw,pitch,height:cameras.eyes.position.y,model:hit.model,angle:0}
   }
+  function turn(step){
+    if(!opened?.model||!eligible())return
+    opened.angle+=step
+    study.draw(canvas,opened.model,opened.angle)
+  }
   window.addEventListener('keydown',e=>{
     if(!opened?.model||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!eligible())return
     if(e.code!=='Comma' && e.code!=='Period')return
     e.preventDefault()
-    opened.angle+=e.code==='Comma'?-1:1
-    study.draw(canvas,opened.model,opened.angle)
+    turn(e.code==='Comma'?-1:1)
   })
   function inspect(hit) {
     if(hit.offer)return shop.scan(hit.offer)
@@ -225,7 +237,11 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
   }
 
   bus.on('start', ({ mode }) => { close(); browsing = mode === 'browse' })
-  bus.on('control:active', on => { if (!on) close() })
+  bus.on('control:active', on => {
+    if (!on) close()
+    turnActions.hidden=scan.hidden=!on||controls.pointerLook?.mode!=='touch'
+    ui.querySelector('.prompt').hidden=!scan.hidden
+  })
   bus.on('action', action => {
     if (!browsing) return
     if (action === 'toggleView') return close()
@@ -253,6 +269,10 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     target = ray()
     ui.classList.toggle('shopping',!!target?.offer)
     ui.hidden = !target
-    if(target)ui.querySelector('.prompt span').textContent=target.offer?.label??(target.model?study.describe(target).name:'Inspect')
+    if(target){
+      const name=target.model?study.describe(target).name:'Inspect'
+      ui.querySelector('.prompt span').textContent=target.offer?.label??name
+      scan.textContent=target.offer?.label??(target.model?'Inspect '+name:'Inspect package')
+    }
   } })
 }

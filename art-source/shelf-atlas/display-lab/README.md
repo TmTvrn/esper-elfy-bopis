@@ -6,6 +6,10 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 ## [Play the Wonder Wheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/)
 
+**On a phone, choose Explore store.** Use the pad to walk and drag anywhere on the scene to aim. You can do both at once. Tap the gold button to inspect a toy, run a demo or pick an item. The arrows turn a figure and **Put back** closes the card. **Toys** advances to the next display, **Tour** visits the next stop, and **Cart** lowers your view. **Pause** lets you resume or leave. The two order modes need a keyboard.
+
+Tap **Checkout** then **Snacks** for the mixed shelf. **Undo** puts the latest pick back. With items in your basket, **Register** takes you to Star Post. Tap **Pay** to spend play money, then tap the page number to flip through a long receipt. **Keep shopping** resets the stock. With an empty basket, tap **Lift**, walk through the doors and choose **Station**, **Loop** or **Attic**. The freight car has the same floor buttons.
+
 **Explore store** · **Q** visits [Star Post Checkout](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) under the upper ramp. **U** visits the [pickup room](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=holding). **X** visits [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=snacks). On foot, enter the crew door beside Tumble Yard and turn left for holding. The snack train sits at the front windows across from the ramp. Both are scenery. [NVIDIA placeholder credits and rebuild](scenery/operations.md)
 
 **[Where the toys live](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/casting/)** · Compare original Gallery references with the current floor. Search names, IDs, stops or Gallery numbers. Use **Review** for possible duplicates and **Inspect** to start beside a toy. The [casting notes](casting/README.md) cover alternatives and roles.
@@ -34,9 +38,13 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **Maestra Crescendo through Gemini Rakk** · Turn [Pilot Mite](floor/?visit=robotShop&toy=dome_mech) to see the new three-dimensional driver behind the canopy. Find [Maestra Crescendo](floor/?visit=orchestraKits&toy=maestro), [Galeherd Oss](floor/?visit=front26&toy=storm_imp), [Puffpet](floor/?visit=prism&toy=gem_grinner) and [Tally Bloom](floor/?visit=thimble&toy=petal_piper). Look under the rail for [Chromadrift](floor/?visit=island-skycity&toy=chromadrift) and compare the poses of [Brand Harrow](floor/?visit=heroes&toy=rift_brute), [Jellykeep](floor/?visit=island-gloop&toy=jellykeep) and [Gemini Rakk](floor/?visit=island-gamepad&toy=tail_twins). Use `&cast=vendor4` for [these nine source studies](floor/?visit=robotShop&toy=dome_mech&cast=vendor4).
 
+**Contessa Ballast through Clasp Umber** · [Tallowgob](floor/?visit=cabinet&toy=apron_ghoul) waves from his Split Grins carton and the stage above it. See [Contessa Ballast](floor/?visit=runway&toy=ring_matron), [Miss Venin](floor/?visit=runway&toy=viper_diva) and [Madame Aspic](floor/?visit=runway&toy=jelly_diva) on the runway. Find [Redline Lurker](floor/?visit=glitch&toy=redline_lurker), [Quiver Glop](floor/?visit=island-gloop&toy=jelly_gardener), [Wickerwight](floor/?visit=paper&toy=wickerwight), [Palmscope](floor/?visit=robotShop&toy=palm_sentinel) and [Clasp Umber](floor/?visit=marionettes&toy=grin_wraith). Use `&cast=vendor5` for the [nine source studies](floor/?visit=cabinet&toy=apron_ghoul&cast=vendor5).
+
+**Argent Drover through Lather Brill** · Catch [Argent Drover](floor/?visit=island-clawbox&toy=mercury_juggler) pouring silver at Clawbox and [Lather Brill](floor/?visit=bubble-tricks&toy=bubble_wisp) sending bubbles across the aisle. Find [Zippermaw](floor/?visit=vinyl&toy=zippermaw), [Vintner Sour](floor/?visit=island-gloop&toy=gullet_chemist), [Stave Rumble](floor/?visit=orchestraKits&toy=keg_bruiser), [Coverbreaker](floor/?visit=rampart&toy=rivet_brute) and [Brimwinder Lull](floor/?visit=bath&toy=tide_reeler). Use `&cast=vendor6` for the [seven source studies](floor/?visit=island-clawbox&toy=mercury_juggler&cast=vendor6).
+
 **Comparisons** · Add `&cast=vendor` for the [seven raw exports](floor/?visit=island-crayons&toy=chrome_splat&cast=vendor). Use `&cast=batch5` to see [the fifth group before the lab’s finishing pass](floor/?visit=runway&toy=tundra_belle&cast=batch5). The `&cast=gallery` comparison loads all eight original Gallery studies, including [Moplurk](floor/?visit=expedition&toy=ranger_gecko&cast=gallery) and [Crinkleton](floor/?visit=island-clawbox&toy=crinkleton&cast=gallery). The [first group](floor/?visit=market&toy=hush_behind&cast=batch2), [earlier cloak](floor/?visit=market&toy=hush_behind&cast=polish) and [earlier third group](floor/?visit=paper&toy=cone_tusker&cast=batch3) remain available. Use `&cast=original` for the packed figures. Explicit study comparisons require the corresponding GLBs.
 
-The [casting guide](casting/) also links to the comparisons. Run `node --test tools/{neon,cast-contacts,batch-casts,batch-five,gallery-finish,vendor-sculpts,vendor-sculpt-finish,vendor-sculpts-2,vendor-sculpt-3-finish,vendor-sculpt-4-finish}.test.mjs` in Bash from this folder to check assemblies, shelf and carton fit, partial installations and pickups at walking and cart height.
+The [casting guide](casting/) also links to the comparisons. Run `node --test tools/{neon,cast-contacts,batch-casts,batch-five,gallery-finish,vendor-sculpts,vendor-sculpt-finish,vendor-sculpts-2,vendor-sculpt-3-finish,vendor-sculpt-4-finish,vendor-sculpt-5-finish,vendor-sculpt-6-finish,grins-display}.test.mjs` in Bash from this folder to check assemblies, shelf and carton fit, partial installations and pickups at walking and cart height.
 
 **At the wheel** · Find the three eyes and clasped hands of [Thumbsquish](floor/?visit=odd&toy=thumbsquish) on two cars on each face. The lift carries [two open Twill harps](floor/?shot=liftCrest) over the spool. Upstairs the Masquerade crest has five panes of folded glass. Visit the [café clock](floor/?shot=cometClock) and the [parcel balance](floor/?shot=tare) to see the moving weights. Reduced motion holds both mechanisms in place.
 
@@ -145,6 +153,17 @@ Open the [low-memory walkthrough](http://127.0.0.1:5199/) or [full-resolution pr
 - **F** faces the display, **O** alternates angles, **H** moves to the shelf, **C** moves to cart height, **G** looks down and **R** returns to the first bay.
 
 Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=10&view=oblique) or [plush theater from the cart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/?lowmem&bay=18&view=cart&boxes). Low-memory mode limits photo textures to 512 px and loads three at a time. The preview redraws when you move, resize, switch modes or receive a texture.
+
+## Check the touch controls
+
+With the local server above running, use Node 24 and an installed Playwright and Chrome. Run these commands from the repository root. The browser check creates a **new private directory** for phone captures. Keep it outside the checkout.
+
+```sh
+node --test game/test/input.test.js art-source/shelf-atlas/display-lab/tools/touch-visit.test.mjs
+node art-source/shelf-atlas/display-lab/tools/touch-visit-check.mjs /tmp/bopis-touch-proof 5199
+```
+
+Set `CHROME_BIN` to a local Chromium executable to select a different browser build. The [touch check](tools/touch-visit-check.mjs) uses an emulated phone with real touch events. It inspects Orbitot, takes five different treats, tests the free SipZip demo, pays at Star Post, checks receipt pages in both orientations and rides the Lantern Lift. It also checks that controls remain visible, clear of one another and at least 44 CSS pixels wide and tall.
 
 ## Verify or change a bay
 

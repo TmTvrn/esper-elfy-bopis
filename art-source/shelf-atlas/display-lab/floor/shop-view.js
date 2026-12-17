@@ -31,6 +31,7 @@ export function shopView({player,cameras,bus,controls}){
     ui.classList.toggle('stamped',!!receipt)
     ui.hidden=!active()||(!receipt&&!cart.size)
     if(!receipt&&!cart.size)return
+    const touch=controls.pointerLook?.mode==='touch'
     const bill=receipt||cart.ticket()
     const title=receipt?'Star Post   /   '+receipt.lane:'My basket   ·   '+bill.count
     label('header',title)
@@ -42,16 +43,42 @@ export function shopView({player,cameras,bus,controls}){
       label('dt',(quantity>1?quantity+' × ':'')+name,lines)
       label('dd','$'+quantity*price,lines)
     }
-    if(pages>1)label('small','PgUp / PgDn     '+(page+1)+' of '+pages).className='page'
+    if(pages>1&&!touch)label('small','PgUp / PgDn     '+(page+1)+' of '+pages).className='page'
     const total=label('strong',receipt?'Total paid':'Subtotal')
     label('span','$'+bill.total,total)
     if(receipt){
       label('b','✦  PAID  ✦')
       label('small','Wonder Wheel / Ticket '+String(sequence).padStart(3,'0'))
-      label('small','E  Keep shopping')
-    }else{
-      label('small','⌫  Put one back     Q  Register')
+      if(!touch)label('small','E  Keep shopping')
+    }else if(!touch)label('small','⌫  Put one back     Q  Register')
+    if(touch&&(!receipt||pages>1)){
+      const actions=label('div','')
+      if(!receipt){
+        const undo=label('button','↶ Undo',actions)
+        undo.setAttribute('aria-label','Put last item back')
+        undo.onclick=putBack
+      }
+      if(pages>1){
+        const next=label('button',(page+1)+' / '+pages+' ›',actions)
+        next.setAttribute('aria-label','Next page, showing '+(page+1)+' of '+pages)
+        next.onclick=()=>changePage(1)
+      }
     }
+  }
+  function putBack(){
+    if(!active()||receipt||!cart.size)return
+    const last=cart.undo()
+    bus.emit('sound',[[5,0,.24,.5,1800],[0,.05,.22,.5,2200]])
+    draw(last.id)
+  }
+  function changePage(step){
+    if(!active()||(!receipt&&!cart.size))return
+    // Input can arrive before the resize callback on rotation.
+    const bill=receipt||cart.ticket()
+    pages=ticketPage(bill.lines,page,window.innerWidth,window.innerHeight).pages
+    if(pages<2)return
+    draw((page+pages+step)%pages)
+    return true
   }
   function finish(){
     receipt=null
@@ -72,7 +99,12 @@ export function shopView({player,cameras,bus,controls}){
   }
   function scan(hit){
     if(hit.type==='finish')return finish()
-    if(hit.type==='demo')return hit.demo()
+    if(hit.type==='demo'){
+      // At rest the inspector reuses its last prompt until the shop changes.
+      // A demo can advance its instructions without changing the basket.
+      version++
+      return hit.demo()
+    }
     if(hit.type==='pay'){
       const bill=cart.pay()
       if(!bill)return
@@ -85,20 +117,14 @@ export function shopView({player,cameras,bus,controls}){
   }
   window.addEventListener('resize',()=>{if(receipt||cart.size)draw()})
   window.addEventListener('keydown',e=>{
-    if((e.code==='PageUp'||e.code==='PageDown')&&active()&&(receipt||cart.size)){
-      // The first key event can land before the resize callback on rotation.
-      const bill=receipt||cart.ticket()
-      pages=ticketPage(bill.lines,page,window.innerWidth,window.innerHeight).pages
-      if(pages<2)return
-      e.preventDefault()
-      return draw((page+pages+(e.code==='PageUp'?-1:1))%pages)
+    if(e.code==='PageUp'||e.code==='PageDown'){
+      if(changePage(e.code==='PageUp'?-1:1))e.preventDefault()
+      return
     }
     if(e.code!=='Backspace'||!active()||receipt||!cart.size||e.altKey||e.ctrlKey||e.metaKey)return
     e.preventDefault()
     if(e.repeat)return
-    const last=cart.undo()
-    bus.emit('sound',[[5,0,.24,.5,1800],[0,.05,.22,.5,2200]])
-    draw(last.id)
+    putBack()
   })
   bus.on('start',({mode})=>{
     browsing=mode==='browse'

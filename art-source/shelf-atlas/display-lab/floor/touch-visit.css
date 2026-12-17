@@ -1,0 +1,99 @@
+/* Touch Explore owns the two lower corners. Leave the center of the
+   display clear for the merchandise, with a single action just below it. */
+#start #brief { margin-bottom:.6em }
+#start #touch-guide { color:var(--mint); font-size:14px; font-weight:650; margin:0 0 1.1em; max-width:42ch; justify-content:start; text-wrap:pretty }
+#start:has(#option[hidden]) #touch-guide { display:none }
+#start:not(:has(#option[hidden])) #browse { order:-1; color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
+#start:has(#option[hidden]) #begin { color:var(--ink); background:var(--mint); box-shadow:0 4px #31977f }
+#start:has(#option[hidden]) #browse { color:var(--paper); background:var(--ink); box-shadow:none }
+#start #fullscreen { min-height:44px }
+body.touch-visit {
+  --edge:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --foot:max(10px,env(safe-area-inset-bottom));
+  --top:max(8px,env(safe-area-inset-top));
+  --ticket:min(45vw,210px);
+  --pad:clamp(64px,19vw,76px);
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent
+}
+.touch-visit #view,.touch-visit .stick { touch-action:none }
+.touch-visit button { touch-action:manipulation; min-width:44px; min-height:44px }
+.touch-visit button:hover { transform:none; filter:none }
+.touch-visit button:active { filter:brightness(1.22); transform:translateY(1px) }
+#touch-visit { position:fixed; inset:0; z-index:7; pointer-events:none }
+#touch-visit button,#touch-visit .stick,#study .turn-actions button,#post-basket button { pointer-events:auto }
+#touch-visit button,#touch-visit .stick {
+  background:#20193bf2; border:1px solid #b49ce4; box-shadow:0 3px 0 #140c29a8;
+  display:grid; align-content:center; justify-items:center; gap:2px; padding:0
+}
+#touch-visit svg { width:22px; height:22px; stroke:var(--mint); fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+#touch-visit .pause { position:absolute; top:var(--top); left:var(--edge); border-radius:50% }
+#touch-visit .pause svg { stroke-width:4 }
+#touch-visit .lift-call { position:absolute; right:var(--edge); top:var(--top); font-size:12px; border-radius:14px; gap:0 }
+#touch-visit .lift-call svg { width:17px; height:17px }
+#touch-visit nav {
+  position:absolute; bottom:var(--foot); right:var(--edge);
+  width:min(354px,100vw - 2 * var(--edge) - var(--pad) - 10px);
+  display:grid; grid-template-columns:1fr 1fr 1.48fr 1fr; gap:4px
+}
+#touch-visit nav button { border-radius:14px; font-size:clamp(11px,3.3vw,14px); height:58px; font-weight:720 }
+#touch-visit .floors { grid-template-columns:repeat(3,1fr) }
+#touch-visit .floors b { color:var(--mint); font-size:17px }
+#touch-visit .floors [aria-pressed=true] b { color:var(--ink) }
+#touch-visit nav button[aria-pressed=true] { background:var(--mint); color:var(--ink) }
+#touch-visit button[aria-pressed=true] svg { stroke:var(--ink) }
+#touch-visit .stick {
+  position:absolute; left:var(--edge); bottom:var(--foot); border-radius:50%; background:#25183ec2;
+  width:var(--pad); height:var(--pad); place-items:center
+}
+#touch-visit .stick svg,#touch-visit .stick i { grid-area:1 / 1 }
+#touch-visit .stick svg { width:var(--pad); height:var(--pad); stroke-width:1; stroke:var(--paper) }
+#touch-visit .stick i { width:43%; aspect-ratio:1; border-radius:50%; background:var(--mint); box-shadow:inset 0 -3px #349989 }
+.touch-visit:has(#study[hidden]) #touch-visit::after {
+  content:''; width:6px; height:6px; border-radius:50%; background:#fff5dc; box-shadow:0 0 0 2px #281644aa;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%)
+}
+.touch-visit .floor-browse {
+  left:calc(var(--edge) + 50px); right:var(--edge); top:var(--top); bottom:auto; min-height:44px;
+  width:fit-content; max-width:calc(100vw - 2 * var(--edge) - 100px); font-size:12px
+}
+.touch-visit:has(#post-basket:not([hidden])) .floor-browse { max-width:calc(100vw - 2 * var(--edge) - var(--ticket) - 56px) }
+.touch-visit:has(#post-basket:not([hidden])) .lift-call { display:none }
+.touch-visit .visitor-keys,.touch-visit .floor-mode,.touch-visit #study .close,
+.touch-visit #study.open .touch-scan,.touch-visit #study:not(.figure) .turn-actions button:not(.return),
+.touch-visit:has(#study.open) :is(#post-basket,.floor-browse,#touch-visit) { display:none }
+.touch-visit #study .touch-scan {
+  position:absolute; pointer-events:auto; bottom:calc(var(--foot) + var(--pad) + 12px);
+  padding:8px 17px; max-width:calc(100vw - 2 * var(--edge)); background:var(--gold); color:var(--ink);
+  border:2px solid #2e1d46; font-size:14px; font-weight:820; line-height:1.2; text-wrap:balance;
+  box-shadow:0 3px 0 #281338a8
+}
+.touch-visit #study.open { pointer-events:auto }
+.touch-visit #study article { max-height:94dvh; overflow:auto; overscroll-behavior:contain }
+.touch-visit #study .turn-actions { display:flex; gap:10px; justify-content:center; margin-top:12px }
+.touch-visit #study .turn-actions button { padding:0; font-size:26px; line-height:1; color:var(--mint) }
+.touch-visit #study .turn-actions .return { font-size:15px; padding:0 16px; border-color:var(--gold); background:var(--gold); color:var(--ink) }
+.touch-visit #post-basket { width:var(--ticket); top:var(--top); right:var(--edge); font-size:clamp(11px,3vw,13px) }
+.touch-visit #post-basket > div { display:flex; gap:5px; margin:5px 6px 0 }
+.touch-visit #post-basket button { flex:1; color:var(--paper); border:none; border-radius:9px; font-size:12px; padding:0 }
+@media(orientation:landscape) and (max-height:520px) {
+  #start { padding:10px 4vw }
+  #start section { grid-template-columns:1fr auto; gap:14px; width:min(92vw,720px); max-width:none; padding:4px 0 12px }
+  #start .hero { grid-area:1/2; width:min(20vw,175px) }
+  #start h1 { font-size:48px }
+  #start h2 { font-size:22px }
+  #start p { font-size:14px; margin:.45em 0 1em }
+  #start #touch-guide { font-size:13px; margin-bottom:.8em }
+  #start .actions button,#start #pickup-start { min-height:44px; padding:0 14px }
+  #start #option { margin-top:1em }
+  #start #fullscreen { top:8px; right:8px }
+  .touch-visit #study.open article {
+    width:min(94vw,610px); display:grid; align-items:center; grid-template-columns:min(43vw,66dvh) 1fr;
+    gap:3px 12px; text-align:center
+  }
+  .touch-visit #study canvas { grid-column:1; grid-row:1/5; height:min(66dvh,43vw) }
+  .touch-visit #study :is(.shelf,.source,h3,.turn-actions) { margin:0; grid-column:2 }
+  .touch-visit:has(#post-basket:not([hidden])) #study .touch-scan {
+    left:calc((100vw - var(--ticket)) / 2); transform:translateX(-50%); max-width:calc(100vw - var(--ticket) - 32px)
+  }
+  .touch-visit #post-basket { font-size:11px }
+}

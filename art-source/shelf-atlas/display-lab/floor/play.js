@@ -1,3 +1,4 @@
+import {touchIntro,touchVisit} from './touch-visit.js'
 import {shopView} from './shop-view.js'
 import {cashier,atRegister} from './shop.js'
 import {shelfStudy} from './post-stock.js'
@@ -159,6 +160,7 @@ function describeStop(index){
   hero.alt=stop+' collector card'
 }
 if(firstStop>=0)describeStop(firstStop)
+touchIntro({destination,room:visitRoom,rally:firstStop>=0})
 const trial=document.createElement('button')
 trial.id='pickup-start'
 trial.dataset.mode='pickup'
@@ -349,10 +351,15 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
       const aboard=cargo||inCar(player)
       const atDock=Math.abs(player.x-freightShaft.x)<1.7 && Math.abs(player.z-freightShaft.z)<4
       const byLift=Math.abs(player.x-shaft.x)<1.2 && Math.abs(player.z-shaft.z)<2.6
+      const touch=controls.pointerLook.mode==='touch'
+      const floorChoice=touch?'Choose a floor':'1 The Station   ·   2 The Loop   ·   3 The Attic'
       const help=riding ? 'Look around as you ride. The doors open on arrival.'
-        : aboard ? '1 The Station   ·   2 The Loop   ·   3 The Attic   ·   Exit toward '+(cargo?'the shutters':l?'the front windows':'the wheel')
+        : aboard ? floorChoice+'   ·   Exit toward '+(cargo?'the shutters':l?'the front windows':'the wheel')
+        : touch&&atDock ? 'Walk through the shutters to choose a floor.'
+        : touch&&byLift ? 'Walk into the Lantern Lift to choose a floor.'
         : atDock ? 'Walk toward the shutter. Inside, choose 1, 2 or 3.'
-        : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.' : rallyAt>=0?'G Next   ·   Shift G Back   ·   '+rally[rallyAt].hint : shortcuts
+        : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.'
+        : rallyAt>=0 ? (touch?'Toys to advance   ·   ':'G Next   ·   Shift G Back   ·   ')+rally[rallyAt].hint : shortcuts
       if(browse.lastChild.textContent!==help)browse.lastChild.textContent=help
       const address=directoryAddress(player)
       // A tour stop can be just inside another department's pickup zone.
@@ -471,37 +478,56 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     shop.eyeChange(eyeHeight,cameras.eyes.position.y)
     spot=stop.name
   }
+  function checkoutStop(){
+    if(shop.count)return atRegister(player)?places.chill:cashier
+    const atCounter=player.y<.25&&Math.hypot(player.x-places.checkout.x,player.z-places.checkout.z)<4
+    const byShelf=Math.hypot(player.x-places.chill.x,player.z-places.chill.z)<.18
+    return atCounter&&!byShelf?places.chill:places.checkout
+  }
+  touchVisit({bus,controls,cameras,loop,navigate,cartHeight:()=>cameras.eyes.position.y===cartEye,
+    lift(){
+      if(!inCar(player)&&!inFreightCar(player))return -1
+      return currentRide().target===undefined?levelOf(player):'riding'
+    },
+    checkout(){
+      const next=checkoutStop()
+      return next===cashier?'Register':next===places.chill?'Snacks':'Checkout'
+    }
+  })
   window.addEventListener('keydown',e=>{
-    if(!controls.active||e.repeat||e.altKey||e.ctrlKey||e.metaKey) return
+    if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey)navigate(e.code,e.shiftKey)
+  })
+  function navigate(code,backward=false){
+    if(!controls.active)return
     if(exploring) {
       const ride=currentRide()
       if(ride.target!==undefined)return
       if(rallyAt>=0){
-        if(e.code==='KeyG'){
+        if(code==='KeyG'){
           ref.hidden=true
           display=-1
-          rallyAt=(rallyAt+(e.shiftKey?-1:1)+rally.length)%rally.length
+          rallyAt=(rallyAt+(backward?-1:1)+rally.length)%rally.length
           jump(places[rally[rallyAt].key])
           describeStop(rallyAt)
           return
         }
-        if(/^(Key[NFUXQO]|Digit[1-9]|BracketLeft|BracketRight)$/.test(e.code))rallyAt=-1
+        if(/^(Key[NFUXQO]|Digit[1-9]|BracketLeft|BracketRight)$/.test(code))rallyAt=-1
       }
-      if(!ticket&&(inCar(player)||inFreightCar(player))&&/^Digit[1-3]$/.test(e.code)){
+      if(!ticket&&(inCar(player)||inFreightCar(player))&&/^Digit[1-3]$/.test(code)){
         if(cameras.active!==cameras.eyes)return
         ref.hidden=true
         walking=false
         display=-1
         spot=''
-        if(!ride.begin(+e.code.at(-1)-1))toast('Already on '+levels[levelOf(player)].name)
+        if(!ride.begin(+code.at(-1)-1))toast('Already on '+levels[levelOf(player)].name)
         return
       }
-      if(e.code==='Digit0'){
+      if(code==='Digit0'){
         crowd.enable(!crowd.enabled)
         toast(crowd.enabled?'Star Post   ·   Shoppers visible':'Star Post   ·   Shoppers hidden')
         return
       }
-      if(e.code==='KeyH'){
+      if(code==='KeyH'){
         if(cameras.active!==cameras.eyes)return
         if(display<0){
           const distance=s=>Math.hypot(s.x-player.x,s.z-player.z,4*(s.y-player.y))
@@ -511,56 +537,53 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
         if(!ref.hidden)showRef()
         return
       }
-      if(['KeyG','Digit8','Digit9'].includes(e.code)){
+      if(['KeyG','Digit8','Digit9'].includes(code)){
         leaveTrain()
-        if(walking&&e.code==='KeyG'){
-          const next=(route.indexOf(display)+(e.shiftKey?-1:1)+route.length)%route.length
+        if(walking&&code==='KeyG'){
+          const next=(route.indexOf(display)+(backward?-1:1)+route.length)%route.length
           lookAtDisplay(route[next])
           return
         }
         walking=false
-        const lo=e.code==='Digit8'?wallStart:e.code==='Digit9'?islandStart:0
-        const hi=e.code==='Digit8'?islandStart:showcases.length
-        display=display<lo||display>=hi ? (e.shiftKey?hi-1:lo) : lo+(display-lo+(e.shiftKey?-1:1)+hi-lo)%(hi-lo)
+        const lo=code==='Digit8'?wallStart:code==='Digit9'?islandStart:0
+        const hi=code==='Digit8'?islandStart:showcases.length
+        display=display<lo||display>=hi ? (backward?hi-1:lo) : lo+(display-lo+(backward?-1:1)+hi-lo)%(hi-lo)
         lookAtDisplay(display)
         const exhibit=showcases[display]
         toast(exhibit.name+'   ·   '+(display+1)+' / '+showcases.length+'   ·   Atlas '+String(exhibit.ref).padStart(3,'0'))
         return
       }
-      if(/^(Key[NFUXQO]|Digit[1-7]|BracketLeft|BracketRight)$/.test(e.code)) {
+      if(/^(Key[NFUXQO]|Digit[1-7]|BracketLeft|BracketRight)$/.test(code)) {
         ref.hidden=true
         walking=false
         display=-1
       }
-      if(e.code==='Tab')ref.hidden=true
-      if(e.code==='KeyU') return jump(places.holding)
-      if(e.code==='KeyO') return jump(places.lanternLift)
-      if(e.code==='KeyQ'){
-        const atCounter=player.y<.25&&Math.hypot(player.x-places.checkout.x,player.z-places.checkout.z)<4
+      if(code==='Tab')ref.hidden=true
+      if(code==='KeyU') return jump(places.holding)
+      if(code==='KeyO') return jump(places.lanternLift)
+      if(code==='KeyQ'){
         shop.dismiss()
-        const byShelf=Math.hypot(player.x-places.chill.x,player.z-places.chill.z)<.18
-        if(shop.count)return jump(atRegister(player)?places.chill:cashier)
-        return jump(atCounter&&!byShelf?places.chill:places.checkout)
+        return jump(checkoutStop())
       }
-      if(e.code==='KeyX') return jump(places.snacks)
-      if(e.code==='KeyN') return jump(stops[(tour+1)%stops.length])
-      if(/^Digit[4-7]$/.test(e.code)) return jump([places.show,places.lot,places.crew,places.dock][Number(e.code.at(-1))-4])
-      if(e.code==='KeyF') return boardTrain()
-      if(['BracketLeft','BracketRight','Digit1','Digit2','Digit3','KeyC'].includes(e.code)) leaveTrain()
-      if(e.code==='BracketLeft') visit((current||1)-1)
-      if(e.code==='BracketRight') visit(current+1)
-      if(/^Digit[1-3]$/.test(e.code)) landing(+e.code.at(-1)-1)
-      if(e.code==='KeyC'){
+      if(code==='KeyX') return jump(places.snacks)
+      if(code==='KeyN') return jump(stops[(tour+1)%stops.length])
+      if(/^Digit[4-7]$/.test(code)) return jump([places.show,places.lot,places.crew,places.dock][Number(code.at(-1))-4])
+      if(code==='KeyF') return boardTrain()
+      if(['BracketLeft','BracketRight','Digit1','Digit2','Digit3','KeyC'].includes(code)) leaveTrain()
+      if(code==='BracketLeft') visit((current||1)-1)
+      if(code==='BracketRight') visit(current+1)
+      if(/^Digit[1-3]$/.test(code)) landing(+code.at(-1)-1)
+      if(code==='KeyC'){
         const y=cameras.eyes.position.y,next=y===eyeHeight?cartEye:eyeHeight
         shop.eyeChange(y,next)
         cameras.eyes.position.y=next
       }
     }
-    if(e.code==='KeyB') {
+    if(code==='KeyB') {
       lab.setBillboards(!lab.sprites.visible)
       toast(lab.sprites.visible?'Turning package fronts':'Solid cartons')
     }
-  })
+  }
   bus.on('control:active',active=>{
     browse.hidden=!active||!exploring
     if(!active) { ref.hidden=true; status.textContent=''; leaveTrain() }
