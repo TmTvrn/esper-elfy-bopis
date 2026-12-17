@@ -147,9 +147,17 @@ function eye(g,x,y,z,w,h,color=ink){
 // through the narrow axis of its sail. The two sizes catch different notes.
 function soundSail(head,s){
   const o=new Group()
-  o.position.set(s*9.1,9,-2)
-  o.rotation.set(s===1?-.68:-.1,s*.39,-s*(s===1?.395:.24),'YXZ')
-  if(s===1)o.scale.set(.95,.90,1)
+  // One resonator crowns the brow, the second grows across the side
+  // of the head. Their apertures and axes must read from the queue too.
+  if(s<0){
+    o.position.set(-2.6,10,-3)
+    o.rotation.set(-.15,-.09,.313,'YXZ')
+    o.scale.set(1.35,1,1)
+  }else{
+    o.position.set(8,8,-2)
+    o.rotation.set(-.38,.22,-.995,'YXZ')
+    o.scale.set(.976,.604,.88)
+  }
   head.add(o)
   const rim=new Shape()
   rim.moveTo(0,-2)
@@ -167,7 +175,7 @@ function soundSail(head,s){
   const shape=new ExtrudeGeometry(rim,{
     depth:3.9,bevelThickness:1.41,bevelSize:.8,bevelSegments:1,curveSegments:5
   }).translate(0,0,-1.95)
-  part(o,shape,coral,0,0,0)
+  part(o,shape,s<0?coral:gold,0,0,0)
   for(const face of sides){
     part(o,gem,cream,0,7,face*3,2.4,5.1,1.12)
     for(const edge of sides){
@@ -176,8 +184,9 @@ function soundSail(head,s){
     }
     part(o,gem,white,0,39.41,face*3.33,2.1,2.41,.72)
   }
-  part(o,gem,0x106f8c,0,25,0,4.8,8.1,4.83)
-  part(o,gem,aqua,0,26,0,4.87,7.16,4.91)
+  // The stones float inside the ring, edge-lit on both faces.
+  part(o,gem,0x106f8c,0,25,0,5.5,8.7,4.83)
+  part(o,gem,s<0?aqua:coral,0,26,0,4.87,7.16,4.91)
   for(const face of sides)part(o,gem,white,-.6,27,face*4.2,1.6,3.1,1)
 }
 
@@ -241,19 +250,30 @@ function vellu(g,head){
   part(head,bulb,tide,0,0,0,23,22,20)
   part(head,bulb,foam,0,-11,3,18,11,17)
   // The crest rolls back over a hollow, tapering to a free tip.
-  const crest=[[-11,9,-5,14],[-11,20,-6,11],[-5,29,-5,9],
-    [5,34,-3,7],[14,33,0,6],[19,27,3,4],[17,23,5,3]]
-  for(const [i,[x,y,z,r]] of crest.entries()){
-    part(head,bead,tide,x,y,z,r,r,r*1.38)
-    if(i){
-      const [u,h,v,R]=crest[i-1]
-      bar(head,tide,[u,h,v],[x,y,z],r)
-      bar(head,foam,[u-2,h,v+1.32*R],[x-2,y,z+1.32*r],r*.24)
-    }
-  }
-  for(const [x,y,z,r] of [[-22,34,3,4.6],[-14,43,-4,2.6],[8,46,1,3.2],[28,21,5,3],[-26,21,7,2]]){
-    part(head,bead,tide,x,y,z,r,r*1.24,r)
-    part(head,button,white,x-.3*r,y+.4*r,z+.8*r,.33*r)
+  const crest=new Shape()
+  crest.moveTo(-18,9)
+  crest.bezierCurveTo(-27,30,-9,45,9,41)
+  crest.bezierCurveTo(24,38,27,21,12,22)
+  crest.quadraticCurveTo(9,23,13,26)
+  crest.bezierCurveTo(20,34,1,38,-3,28)
+  crest.quadraticCurveTo(-6,21,4,12)
+  crest.lineTo(-18,9)
+  const curl=new ExtrudeGeometry(crest,{
+    depth:8.4,bevelSize:1.43,bevelThickness:2,bevelSegments:2,curveSegments:6
+  }).translate(0,0,-4.2)
+  part(head,curl,tide,0,0,-3)
+  // A single bright vein sweeps through the crest into its spout.
+  const vein=new Shape()
+  vein.moveTo(-16,13)
+  vein.bezierCurveTo(-23,44,17,46,19,31)
+  vein.bezierCurveTo(16,41,-17,42,-13,13)
+  vein.closePath()
+  const ridge=new ExtrudeGeometry(vein,{depth:1.9,bevelEnabled:false,curveSegments:10})
+  for(const side of sides)part(head,ridge,foam,0,0,side*6.31-3.95)
+  // Three glass beads of rain in the air above the free end.
+  for(const [x,y,z,r] of [[22,43,-1,3.5],[26,34,0,1.9],[10,49,-3,2.38]]){
+    part(head,gem,aqua,x,y,z,r,r*1.46,r)
+    part(head,button,white,x-.1*r,y+.23*r,z+.79*r,.31*r)
   }
   part(head,bulb,deep,0,2,-1,26,5,21)
   // The narrow pupil in the large lens splits as pressure rises.
