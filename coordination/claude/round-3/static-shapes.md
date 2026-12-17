@@ -44,3 +44,25 @@ Build `427fa8e` (port 5218, `shift12`), read-only. All captures are 1280×720 co
   - Item 3 is one function.
   - Items 4 and 5 are relief or geometry edits.
   - Item 6 needs logo art.
+
+## Patch: Otherself Manor masquerade crest (item 2)
+
+[`crest-masquerade.patch`](crest-masquerade.patch) is 36 lines and changes `attic-walls.js` only. It was built on `468ee0f`, and `git apply --check` is clean there. `attic-walls.js` is identical at `427fa8e`. The wheel crest (item 1) was dropped from my work because Codex is fixing it. No stock, logo or label lines change.
+
+**The change (verified).**
+- Removed: the two tilted "eye" gems, their gold and ink rings, the pearl "pupils" and the central gold "beak" gem (`attic-walls.js:284-296`).
+- Added: a fan of **five folded jewel lancets** after **Vitreel**. Heights are 0.70, 0.90, 1.05, 0.90 and 0.70 m, splayed ±0.17 and ±0.34 rad. Each lancet has:
+  - a gold frame and a glass pane in `ice`, the side colour or `blush`;
+  - a pearl facet;
+  - **two short gold leading bars across the pane**. There is deliberately no central rod, because a lancet with a quill-like centre line reads as a feather.
+- The towers, spires, pearl row, central spire base and every logo are unchanged.
+- The fan sits from 4.38 m (just above the 4.282 m shelf) to about 5.48 m, the same envelope as the old crest.
+
+**Verified with `?shot=dollhouse`**, before (5221, 468ee0f) and after (5219, patched), each at eye height 1.62 m and with `&eye=cart`, in colour and with `&look=gray`:
+- **Before:** both towers show an unmistakable **owl face** in colour and in gray: two ringed eyes with highlights, a beak and ear-like spires.
+- **After:** a cluster of faceted panes reads as **glasswork**. There are no paired round eyes, no beak and no feather quills. In gray the panes separate by value: ice is light, the side colour mid and blush mid-light.
+- The Afterlight logo, MOON MASKS and STAR CAPES labels and the light row are unchanged and unobstructed at both heights.
+
+**Tests (verified).** `node --test tools/*.test.mjs`: 473 pass, 1 fail (the usual atlas-photos test, #256). `recheck.mjs --only route,timed` against an unpatched 468ee0f baseline: **no changes**.
+
+Captures are in `/tmp/claude-0/s/188646723268/scratchpad/r12/before` and `r12/after`.
