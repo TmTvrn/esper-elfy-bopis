@@ -1,0 +1,76 @@
+{
+  "asset": "cone_tusker_b3_v2 (Lodecone v2)",
+  "model": "cone_tusker",
+  "study": "neon-batch-3-v2",
+  "material": "M_ConeTusker_B3_V2",
+  "materials": 1,
+  "uv_layers": 1,
+  "embedded_images": 4,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "source_measured_from": "reimported_cone_tusker_b3_v2.glb",
+  "triangles": 2846,
+  "raw_gltf_vertices": 4385,
+  "position_welded_vertices": 1509,
+  "raw_components": 831,
+  "position_welded_shells": 47,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "max_shell_gap_m": 0.0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.02045,
+    0.01775
+  ],
+  "uv_bounds_max": [
+    0.98811,
+    0.94744
+  ],
+  "opposing_mean_vn": 0,
+  "opposing_any_corner": 0,
+  "min_unit_mean_vn_dot_gn": 0.92298,
+  "min_corner_vn_dot_gn": 0.59976,
+  "bbox_min_blender_xyz": [
+    -0.29554,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.29554,
+    0.5,
+    0.77894
+  ],
+  "dimensions_blender_xyz": [
+    0.59109,
+    1.0,
+    0.77894
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "comparison_vs_original": {
+    "original_raw_glb_triangles": 14020,
+    "original_unique_triangles": 6813,
+    "triangle_reduction_vs_raw_pct": 79.7,
+    "triangle_reduction_vs_unique_pct": 58.23
+  },
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/cone-tusker-v2/cone_tusker_b3_v2.glb",
+    "  2846 triangles, 4385 positions, 4385 normals, 4385 UV0",
+    "  Mesh-local XYZ [-0.295543, 0, -0.5] to [0.295543, 0.778938, 0.5], size [0.591087, 0.778938, 1]",
+    "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+  ]
+}
