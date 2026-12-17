@@ -36,6 +36,8 @@ import { overchargeCast } from './overcharge-cast.js'
 import { buslingCast } from './busling-cast.js'
 import { ladyAloftCast } from './lady-aloft-cast.js'
 import { stringfellowCast } from './stringfellow-cast.js'
+import { keybratCast } from './keybrat-cast.js'
+import { stumbleshanksCast } from './stumbleshanks-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -276,6 +278,8 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='busling')return buslingCast()
   if(toy.userData.model==='lady_aloft')return ladyAloftCast()
   if(toy.userData.model==='stringfellow')return stringfellowCast()
+  if(toy.userData.model==='keybrat')return keybratCast()
+  if(toy.userData.model==='stumbleshanks')return stumbleshanksCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
