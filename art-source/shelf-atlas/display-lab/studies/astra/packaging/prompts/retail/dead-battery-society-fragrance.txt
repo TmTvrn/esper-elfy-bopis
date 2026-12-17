@@ -1,0 +1,15 @@
+Dead Battery Society • Fragrance poster • Draft
+The pose and layered outfit are the priority. The new anatomy is a casting study.
+
+References
+../../references/dead-battery-society/logo.png
+../../references/dead-battery-society/scene.png
+../../../../../casting/refs/prism_heddle.jpg
+../../../../../casting/refs/drip_harpist.jpg
+
+Prompt
+Make a single 3:2 horizontal fragrance poster for an all-ages toy store. Use the supplied Dead Battery Society scene as the precise pose and wardrobe reference. A nonhuman girl leans in from the left with both elbows braced on a counter. One palm cradles her cheek with a slight squash at the point of contact. Her eyes drift up toward the right. The other hand balances a heavy, faceted plum-pink perfume bottle just beside her face, tilted slightly clockwise, black cap with a hot pink X. Leave the front label unobstructed. Keep that daydreaming, mildly unimpressed look.
+
+Keep the acid-lime long sleeves scattered with tiny uneven black hearts and the worn black stamp near one elbow. Layer a faded plum and fuchsia sleeveless top over them. Preserve the slim beaded necklaces, small gold heart pendant, mismatched dangling jewelry and messy high knot. Make the knot from her own flexible dark filaments, with several escaped strands. Her broad ink-violet, pleated face carries a shallow arc of three amber eyes and a tiny offset mouth. Two long jointed arms end in soft three-pad grips. One folded cheek fans out gently over the supporting hand. Use the gallery studies for fine filament tension and expressive grip. Keep her original in silhouette, free of human facial anatomy, familiar animal parts or gray alien clichés.
+
+Rough torn purple gig paper meets tangerine paper behind the model. Reserve the darkest area for the bottle rim and the bright sleeves. Use the supplied “DEAD BATTERY SOCIETY” mark on the open upper left. Preserve its six batteries discharging from lime to red, the final one tipped over. Echo that mark on the bottle. No other words, third hand, shop controls, discount badges, web framing or extra product shots. Output just the finished poster face.
