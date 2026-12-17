@@ -5,7 +5,8 @@ import {castStudy} from './loft-check.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
 const painter=castStudy('gloaming_daub','collectibles')
-for(const [name,study] of [['Gloaming Daub',painter]]){
+const giant=castStudy('mountain_pell','attic')
+for(const [name,study] of [['Gloaming Daub',painter],['Mountain Pell',giant]]){
   test(name+' retains the packed origin and spans with fewer triangles and vertices',study.dimensions)
   test(name+' has closed, outward-facing shells',study.shells)
   test(name+' holds together with no folded or floating parts',()=>{
@@ -42,4 +43,27 @@ test('violet covers the eye, five drips and five brush marks above the ivory hem
   }
   const grin=painter.surface(-.05,.704)
   assert.ok(grin.color.r>.8&&grin.color.g>.7)
+})
+
+test('Pell peers through blue eyes framed by lilac flowers on opposite shoulders',()=>{
+  for(const p of [[.012,.675],[.1,.69]]){
+    const {r,g,b}=giant.surface(...p).color
+    assert.ok(b>g&&g>2*r)
+  }
+  for(const p of [[-.426,.591],[-.434,.509],[-.393,.402],[.371,.759]]){
+    const {r,g,b}=giant.surface(...p).color
+    assert.ok(r>2*g&&b>2*g)
+  }
+  const sash=giant.surface(.014,.264)
+  assert.ok(sash.color.r>5*sash.color.b)
+})
+
+test('the open palm reaches past the knee and the four curled fingers resting on it',()=>{
+  const near=[[-.263,.127],[-.191,.133],[-.121,.153],[-.045,.171]]
+  const far=[[.26,.478],[.32,.475],[.363,.482],[.423,.475]]
+  for(const p of near)assert.ok(giant.surface(...p).point.z>.37)
+  for(const p of far){
+    const depth=giant.surface(...p).point.z
+    assert.ok(depth>.23&&depth<.27)
+  }
 })

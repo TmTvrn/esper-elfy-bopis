@@ -40,6 +40,7 @@ import { keybratCast } from './keybrat-cast.js'
 import { stumbleshanksCast } from './stumbleshanks-cast.js'
 import { twitchbitCast } from './twitchbit-cast.js'
 import { gloamingDaubCast } from './gloaming-daub-cast.js'
+import { mountainPellCast } from './mountain-pell-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -284,6 +285,7 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='stumbleshanks')return stumbleshanksCast()
   if(toy.userData.model==='twitchbit')return twitchbitCast()
   if(toy.userData.model==='gloaming_daub')return gloamingDaubCast()
+  if(toy.userData.model==='mountain_pell')return mountainPellCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

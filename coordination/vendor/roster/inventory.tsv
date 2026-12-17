@@ -226,7 +226,7 @@ doctor_suture	Doctor Suture	466	Gallery	reserve	reserve		0	0	0	0		casting/refs/d
 hushblade	Hushblade	467	Gallery	packed	Gallery 121+	heroes	1	0	1	0.531	heroes=1	casting/refs/hushblade.jpg	scenery/loop.glb					scenery/loop.glb	4974	0
 aegis_maru	Aegis Maru	468	Gallery	packed	Gallery 121+	abyss	2	0	2	1.035	abyss=2	casting/refs/aegis_maru.jpg	scenery/loop.glb					scenery/loop.glb	10636	0
 lucky_sevenfold	Lucky Sevenfold	469	Gallery	packed	Gallery 121+	vaultgame	1	0	1	1.117	vaultgame=1	casting/refs/lucky_sevenfold.jpg	scenery/attic.glb					scenery/attic.glb	5584	0
-mountain_pell	Mountain Pell	470	Gallery	packed	Gallery 121+	thimble	2	0	2	1.219	thimble=2	casting/refs/mountain_pell.jpg	scenery/attic.glb					scenery/attic.glb	9120	0
+mountain_pell	Mountain Pell	470	Gallery	custom	in use	thimble	2	0	2	1.219	thimble=2	casting/refs/mountain_pell.jpg	floor/mountain-pell-cast.js					scenery/attic.glb	9120	0
 mimeograph	Mimeograph	472	Gallery	packed	Gallery 121+	curios	1	0	1	0.547	curios=1	casting/refs/mimeograph.jpg	scenery/loop.glb					scenery/loop.glb	8020	0
 ossuary_vane	Ossuary Vane	473	Gallery	packed	Gallery 121+	heroes	1	0	1	0.539	heroes=1	casting/refs/ossuary_vane.jpg	scenery/loop.glb					scenery/loop.glb	5180	0
 thunder_yob	Thunder Yob	474	Gallery	packed	Gallery 121+	choir	1	0	1	0.557	choir=1	casting/refs/thunder_yob.jpg	scenery/attic.glb					scenery/attic.glb	6823	0
