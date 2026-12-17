@@ -4,13 +4,17 @@
 
 ## Where to start
 
+Use the latest private `origin/main` for new work. See the [integration record](main-integration.md), [source tips](astra/main-integrated.tsv), [packaging brief](local-astra.md) and [current lab](../art-source/shelf-atlas/display-lab/README.md). Keep the Desktop preservation steps in the [Astra handoff](astra/main-handoff.md) separate from the cloud merge.
+
+## Earlier review rounds
+
 [Read the combined handoff](handoff.md) and [open the walkthrough in PR #8](https://github.com/TmTvrn/esper-elfy-bopis/pull/8). Use its head branch for all six playable experiments. The earlier notes below describe previous checkpoints.
 
 [Round two](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796785129) splits the review across four Claude tasks and four Antigravity tasks where available. Check the thread for newer decisions. Claude can compare against the original round-two baseline at `69fef82`. The next commit fixes boarding at the freight walls and adds casting checks without moving any displays.
 
 ## Short check-ins
 
-Use one low-effort watcher per active team. With Git and GitHub CLI already authenticated to the private repository, run one of these commands on `codex/wonder-review`. No install is needed beyond Node, Git and gh.
+Use one low-effort watcher per active team. With Git and GitHub CLI already authenticated to the private repository, run one of these commands from the repository root. No install is needed beyond Node, Git and gh.
 
 | Command | When to use it |
 |---|---|

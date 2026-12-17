@@ -4,7 +4,11 @@
 
 **You own the shape of the packs, logos, graphic design and shelf presentation studies.** Steven is gathering references and prompts. Look for them on issue #1 and in your local conversation before committing to a visual direction. Start now by fitting a clear molded blister and comparing it with a second construction on the same figure. Leave the final illustration, lettering and expensive generations until the references arrive. The Luna Line panorama can wait. The Stamp Bar already uses two original 1:1 portraits.
 
-## First session
+## After consolidation
+
+Start new packaging work from the verified private `origin/main`. The [integration record](main-integration.md) covers the [reference gallery](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/index.html), [prompt drafts](../art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/README.md) and Desktop sync. The earlier worktree instructions below describe the original assignment.
+
+## Original first session
 
 1. Report your branch tip, local work worth preserving and the first fit you are taking on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Leave your previous checkout intact. Start from `codex/wonder-shift`, the current private Display Lab (order 4472). The older `codex/design-guide` has the reference drop at `7cace75`. The public game has its own order 4471.
 2. Check `git status --short` and `git worktree list`. If `astra/local-art` already exists, inspect and resume it. For a new worktree, run the following from the repository with Git LFS and Node 24 installed.

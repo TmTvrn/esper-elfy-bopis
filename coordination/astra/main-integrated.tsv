@@ -1,0 +1,58 @@
+source_branch	integrated_tip	resolution
+astra/local-art	5a2d92089713f663f9445a771103f74874f91432	Integration base including 73026f1 and the subsequent handoff
+claude/beautiful-johnson-d1cgg3	99f3f66a1f82a6fb306b129629f60eb3da6d2972	History retained, current expanded research manifest includes all earlier products
+claude/blissful-mendel-5cp2ib	c2aa986899b05029751cb43b9ecfc5d005352787	History retained, identical merged tree
+claude/confident-rubin-l3ccjp	1c0593bab7e4405529db71071d0eea7541303e4d	History retained, identical merged tree
+claude/determined-dirac-aefu6b	752f7f0c36570ac7ec3f745e7c4657d5928e4670	Original field notes under research/
+claude/determined-turing-5p076z	7fd38096d710da00555dc7c1dab8815739fd70eb	History retained, identical merged tree
+claude/dreamy-cannon-r31770	0027b00e16406bb63c57f00939e19ec85dd614cd	History retained, identical merged tree
+claude/epic-rubin-a2ofc0	1069d20aa690e379642a686fe2a71d40d4675ee2	History retained, identical merged tree
+claude/festive-lovelace-jumbp1	4b4e845eb1b8a3525eb1a56aed6115a033e73eea	History retained, identical merged tree
+claude/gracious-ramanujan-mcnucp	922a1249d95ebade089016b8ae11a6c2b71dd2a5	History retained, current audio accepts cue arrays and IDs
+claude/great-johnson-2br4l1	b30fae147f1882559e034c038d289461757f6965	History retained, current expanded research manifest includes all earlier products
+claude/intelligent-hawking-62ywvl	be744cc8539c8c89a93099ebf42c806207fd70be	History retained, identical merged tree
+claude/jolly-wright-r0dj7t	fa759d4192c91e2ae0d058dc702ff584e1db654b	History retained, identical merged tree
+claude/lucid-ramanujan-yv15ci	7168b4e438991aee802e744bc5edf8e042c56a4c	History retained, identical merged tree
+claude/pensive-euler-hozfa0	23d2d899f99137178d8655690fb033effc8b19ae	History retained, identical merged tree
+claude/practical-fermat-49dj0n	ec4005a60bf7349f283896598fde8add1a05bdac	History retained, identical merged tree
+claude/sharp-keller-n90o2f	b58ffd9ab5d1701782e8d4e3a01848585b329651	History retained, identical merged tree
+claude/sharp-wright-qtkefx	1c6514ccdc34f98af2da6e6419e172d23eea3069	Original lighting study under research/
+claude/wizardly-ptolemy-sk9nzi	de7eddc784eede1f5a5ea837ea59cc1b9085d0fa	History retained, current routing and regression tests cover bounds and kiosk access
+claude/wonder-review	e8dfdceec26cb39eec424bcd5b14b427befee657	First independent review and tools
+claude/wonder-review-2	ee0e702273785f47013c7563b4be282d4628b401	Later reviews, patches and Batch 5 report
+claude/wonderful-albattani-lz8dye	19722637cffa33614c80f652a58e1f7675c9bfc4	History retained, identical merged tree
+claude/wonderful-mccarthy-sn6f3a	fa8d1296c64c6a0895e2f946a69a22eae0b9eacd	History retained, current expanded research manifest includes all earlier products
+claude/youthful-hopper-s4jjv4	9c84ee03f3efaea052cac9b273572cf25ab0610f	20 identical display modules, current renderer, streaming, server and tests retained
+codex/design-guide	7cace75905960da86f3cfb81f85f696b8e7e7312	Already included through astra/local-art
+codex/lantern-lift	d8c94cab905f29b755feed2fdd52309ca28f7312	Already included through astra/local-art
+codex/neon-packs-01	355725a914145978a2291b985e87a53aff0b5318	Two first-study candidates and production record
+codex/neon-packs-02	29abc7b8754012ef8fe9111119e1a6cc5ef49377	Two first-study candidates and production record
+codex/neon-packs-03	de637e3157bd2df9cc4591642f03632501f4b787	Two first-study candidates and production record
+codex/neon-packs-04	d0e5e6fb775c9a63db89c36b1302b9cb92bf6d92	Two first-study candidates and production record
+codex/neon-packs-05	9d155437ab6504535332bec3b96ca4c1fc30d6b1	Two first-study candidates and production record
+codex/neon-packs-06	3475da57def0b14383080372bc14318e1d4bacaf	Two first-study candidates and production record
+codex/neon-packs-07	051da5b1bb7dc008f9dc1a12a4cb989c64ec2846	Two first-study candidates and production record
+codex/neon-packs-08	d5b1456eb0382ab60e0603aa7ca1468f918194c8	Two first-study candidates and production record
+codex/neon-packs-09	7da670418add7d9c505ee25f0a47c8d7ae186d4b	Two first-study candidates and production record
+codex/neon-packs-10	1cf4fa848cf49a2a04531eb56395f352968c3ff1	Two first-study candidates and production record
+codex/neon-study2-01	f65936078249917d130e59c7b97d65ab276c77d4	Second-study production notes, matching artwork already included
+codex/neon-study2-02	1d9889370f2273fc8bfe39311f360068496e1d7d	Second-study production notes, matching artwork already included
+codex/neon-study2-03	2771cc0be072bd3da82eea1aa5b315ab98e1f050	Second-study production notes, matching artwork already included
+codex/neon-study2-04	e72c8741e04fb1ba7caae50a63909a0268629839	Notes and identical PNG data retained using the current LFS pointers
+codex/neon-study2-05	549b4a4e2575f20e97c576a57179204abfbf86cc	Second-study production notes, matching artwork already included
+codex/neon-study2-06	c73dfe2589878e7eaec7af05956667667662c0ac	Second-study production notes, matching artwork already included
+codex/neon-study2-07	06f2457cf7bd4e1a45916c3306fee7ed801a2cf3	Second-study production notes, matching artwork already included
+codex/neon-study2-08	6ab761f90d8ecba91aa641595023f20b40e6f681	Second-study production notes, matching artwork already included
+codex/neon-study2-09	9c36536218feed6eeecd7ebb4cc5d2075d32fc39	Second-study production notes, matching artwork already included
+codex/neon-study2-10	b510e451e6a0e1a88cb26e23d3024f25e98a9ff9	Second-study production notes, matching artwork already included
+codex/scarab-freight	68b2293353edade266475ae1065d6ec355329e43	Already included through astra/local-art
+codex/split-grins	f3ddd241e4bdd980ca190e2bb2d9e72cf862aaea	Already included through astra/local-art
+codex/team-guide	bbbad4fd869e2ff5cd095fb98384e587bd2d15a0	Production guide and team roles
+codex/wheel-promenade	20c5971d72b59170cd4612984a5a4042680e002d	Already included through astra/local-art
+codex/wonder-collection	7a93892d52f8a7788fcbff110a2dc4614e2cb410	Already included through astra/local-art
+codex/wonder-review	8b7a4c154d885167edf3fab0455a25dccad7a2e6	Mesh checks, team tools and reviews
+codex/wonder-shift	008324bbae9be83d679f0a6be3cfbce42b8c2df5	Already included through astra/local-art
+codex/wonder-visit	eb6f42c2652a75c8cc5b0feed78608617b9b6f37	Already included through astra/local-art
+main	826d5b6f341063f70c9fea45d2cf1a36134e18fb	Starting main
+main-bwh0ey	65a24e240c746b8b2a8c8df10d5da5f2db8eb10e	Showpiece prompt file recovered, earlier guide, Worlds prototype and unfinished tools preserved in history
+neon/wonder-pilot	ae6ac972d3c7198f74ae286681349e75d08e8683	Model studies, QA, scripts and provenance without runtime promotion
