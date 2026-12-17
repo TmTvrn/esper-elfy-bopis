@@ -1,0 +1,72 @@
+{
+  "name": "solghee-drop",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "product drop, tabletop",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solghee/solghee-drop.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "8ba8cb2e902fc57b6a931786c5f154c972007c02a596ffc2484de77ad1a16628",
+    "width": 1280,
+    "height": 896
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/solghee-drop.png",
+    "width": 416,
+    "height": 686,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "290,110,420,700"
+    ]
+  },
+  "report": {
+    "bbox": [
+      309,
+      127,
+      384,
+      654
+    ],
+    "background": {
+      "rgb": [
+        185,
+        150,
+        113
+      ],
+      "noise_p90": 14.46,
+      "ring_px": 14,
+      "ring_outlier_fraction": 0.111
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        290,
+        110,
+        420,
+        700
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 68,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 14.23,
+    "fringe_score": 60.24,
+    "halo_ratio": 0.172,
+    "soft_edge_ratio": 1.49,
+    "touches_border": false,
+    "confidence": 0.604
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

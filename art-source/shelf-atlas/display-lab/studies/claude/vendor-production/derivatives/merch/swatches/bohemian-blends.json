@@ -1,0 +1,93 @@
+{
+  "brand": "Bohemian Blends",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "abe629db38d37391c08f380921836a74d622903c70fd93664a308599a9dc15e3",
+      "pixels": [
+        3000,
+        3000
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/bohemian-blends.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#F46210",
+      "name": "bright orange",
+      "share": 0.084,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 1322,
+      "y": 769,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#CD2727",
+      "name": "red",
+      "share": 0.063,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 1552,
+      "y": 1699,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#9A8649",
+      "name": "amber",
+      "share": 0.02,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 1122,
+      "y": 1931,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#AAA338",
+      "name": "olive",
+      "share": 0.032,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 1228,
+      "y": 2241,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#AD1138",
+      "name": "red",
+      "share": 0.101,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 1750,
+      "y": 2338,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0F0C0E",
+      "name": "near black",
+      "share": 0.534,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bohemian-blends/bohemian-blends-hangtag.jpg",
+      "x": 2338,
+      "y": 935,
+      "sample": "5x5 median"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "brand": "Precision Finish",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "68224f566683f6a05ce5c0fc9c135290c908fa68d6e8eebd1c4367c515a96c14",
+      "pixels": [
+        1200,
+        1140
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/precision-finish.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#E1E9F3",
+      "name": "pale mist",
+      "share": 0.071,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 721,
+      "y": 586,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#E4251F",
+      "name": "red",
+      "share": 0.035,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 637,
+      "y": 736,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0042AB",
+      "name": "blue",
+      "share": 0.06,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 734,
+      "y": 298,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#A31206",
+      "name": "red",
+      "share": 0.033,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 858,
+      "y": 785,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#002065",
+      "name": "deep blue",
+      "share": 0.038,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 400,
+      "y": 393,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#050406",
+      "name": "near black",
+      "share": 0.616,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/precision-finish/precision-finish-logo.png",
+      "x": 316,
+      "y": 45,
+      "sample": "5x5 median"
+    }
+  ]
+}

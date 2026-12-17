@@ -1,0 +1,93 @@
+{
+  "brand": "Zoomkin",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "fe194304299ae0b3acbcaef5f624456da740804ce1364c5af8236b90592a11ac",
+      "pixels": [
+        2172,
+        724
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/zoomkin.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#FDA51A",
+      "name": "bright orange",
+      "share": 0.032,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 1737,
+      "y": 281,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#FC6F03",
+      "name": "bright orange",
+      "share": 0.056,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 1429,
+      "y": 365,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#FB3701",
+      "name": "bright red",
+      "share": 0.13,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 2099,
+      "y": 307,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#01BDFB",
+      "name": "bright cyan",
+      "share": 0.052,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 1038,
+      "y": 286,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0070DA",
+      "name": "blue",
+      "share": 0.15,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 616,
+      "y": 369,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#0044AC",
+      "name": "blue",
+      "share": 0.172,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+      "x": 429,
+      "y": 351,
+      "sample": "5x5 median"
+    }
+  ]
+}

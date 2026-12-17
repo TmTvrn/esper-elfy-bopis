@@ -1,0 +1,108 @@
+{
+  "brand": "Calyx Orbit",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "d74e9b7b84722b43aa024c94b34bde77909c59664ab2034cef3eb0592f7282b7",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        260,
+        220,
+        780,
+        660
+      ]
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-pin.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "23235d1ca57068af7de840a26e12750275a199c25140d41ef0aca97b5cb33318",
+      "pixels": [
+        1408,
+        768
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/calyx-orbit.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.004,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#DFDAD6",
+      "name": "ivory",
+      "share": 0.156,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png",
+      "x": 611,
+      "y": 620,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#CAA398",
+      "name": "dusty rose",
+      "share": 0.03,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png",
+      "x": 429,
+      "y": 459,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#97757F",
+      "name": "dusty rose",
+      "share": 0.063,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-pin.png",
+      "x": 1238,
+      "y": 157,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#8B432E",
+      "name": "rust",
+      "share": 0.018,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png",
+      "x": 439,
+      "y": 595,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#674850",
+      "name": "soft pink",
+      "share": 0.111,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-pin.png",
+      "x": 1196,
+      "y": 608,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#371928",
+      "name": "deep plum",
+      "share": 0.257,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/calyx-orbit/calyx-orbit-flower.png",
+      "x": 728,
+      "y": 534,
+      "sample": "5x5 median"
+    }
+  ]
+}

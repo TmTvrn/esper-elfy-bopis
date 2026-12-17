@@ -1,0 +1,65 @@
+{
+  "name": "prana-pulse-logo",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "logo, navy, hairlines",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/prana-pulse/prana-pulse-logo.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "0f8073cdbe43ea55feef14e99eb8340853484b3a89d0855ba16f8f9ea7e33cff",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/prana-pulse-logo.png",
+    "width": 1002,
+    "height": 854,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16"
+    ]
+  },
+  "report": {
+    "bbox": [
+      46,
+      191,
+      970,
+      822
+    ],
+    "background": {
+      "rgb": [
+        17,
+        27,
+        53
+      ],
+      "noise_p90": 1.61,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.01
+    },
+    "mode": "flat",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 7.81,
+    "fringe_score": 196.17,
+    "halo_ratio": 0.279,
+    "soft_edge_ratio": 1.8,
+    "touches_border": false,
+    "confidence": 0.852
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

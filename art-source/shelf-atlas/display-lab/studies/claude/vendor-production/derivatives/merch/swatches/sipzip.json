@@ -1,0 +1,93 @@
+{
+  "brand": "SipZip",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "4147dd254607c10ff73c9d592a7896d7ed4564a1f847df81dd139fc9d6a23ad8",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/sipzip.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#FEAC2B",
+      "name": "bright orange",
+      "share": 0.085,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 970,
+      "y": 671,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#36D5E4",
+      "name": "cyan",
+      "share": 0.174,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 285,
+      "y": 695,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#F86402",
+      "name": "bright orange",
+      "share": 0.103,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 530,
+      "y": 302,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#4326CE",
+      "name": "indigo",
+      "share": 0.116,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 1365,
+      "y": 649,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#E31072",
+      "name": "bright pink",
+      "share": 0.1,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 609,
+      "y": 494,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#7BC803",
+      "name": "chartreuse",
+      "share": 0.092,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png",
+      "x": 1170,
+      "y": 372,
+      "sample": "5x5 median"
+    }
+  ]
+}

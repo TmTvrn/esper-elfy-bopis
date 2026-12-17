@@ -1,0 +1,72 @@
+{
+  "name": "rootkind-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "jar, tabletop",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/rootkind/rootkind-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "f8f1260ef4490962b01e3b9e1b404fcf27b48af7aa092d110b3ccf0c7e7bff18",
+    "width": 1280,
+    "height": 896
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/rootkind-pack.png",
+    "width": 539,
+    "height": 504,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "390,120,545,590"
+    ]
+  },
+  "report": {
+    "bbox": [
+      413,
+      192,
+      507,
+      472
+    ],
+    "background": {
+      "rgb": [
+        182,
+        133,
+        77
+      ],
+      "noise_p90": 13.65,
+      "ring_px": 14,
+      "ring_outlier_fraction": 0.054
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        390,
+        120,
+        545,
+        590
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 68,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 19.17,
+    "fringe_score": 101.85,
+    "halo_ratio": 0.216,
+    "soft_edge_ratio": 1.71,
+    "touches_border": false,
+    "confidence": 0.637
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

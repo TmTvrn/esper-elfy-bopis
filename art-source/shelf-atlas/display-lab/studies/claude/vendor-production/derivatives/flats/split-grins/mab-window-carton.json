@@ -1,0 +1,514 @@
+{
+ "template": "carton",
+ "params": {
+  "W": 658.67,
+  "H": 735.0,
+  "D": 190,
+  "glue": 15.0,
+  "tuck": 40.0,
+  "dust": 133.0,
+  "window": "rect",
+  "hang": null
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  1742.34,
+  1264.75
+ ],
+ "bleed": 3,
+ "safe": 10,
+ "panels": [
+  {
+   "name": "left",
+   "label": "LEFT",
+   "face": "left",
+   "rot": 0,
+   "rect": [
+    15.0,
+    230.0,
+    190,
+    735.0
+   ],
+   "bleed_rect": [
+    12.0,
+    227.0,
+    196,
+    741.0
+   ],
+   "safe_rect": [
+    25.0,
+    240.0,
+    170,
+    715.0
+   ]
+  },
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    205.0,
+    230.0,
+    658.67,
+    735.0
+   ],
+   "bleed_rect": [
+    202.0,
+    227.0,
+    664.67,
+    741.0
+   ],
+   "safe_rect": [
+    215.0,
+    240.0,
+    638.67,
+    715.0
+   ]
+  },
+  {
+   "name": "right",
+   "label": "RIGHT",
+   "face": "right",
+   "rot": 0,
+   "rect": [
+    863.67,
+    230.0,
+    190,
+    735.0
+   ],
+   "bleed_rect": [
+    860.67,
+    227.0,
+    196,
+    741.0
+   ],
+   "safe_rect": [
+    873.67,
+    240.0,
+    170,
+    715.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    1053.67,
+    230.0,
+    658.67,
+    735.0
+   ],
+   "bleed_rect": [
+    1050.67,
+    227.0,
+    664.67,
+    741.0
+   ],
+   "safe_rect": [
+    1063.67,
+    240.0,
+    638.67,
+    715.0
+   ]
+  },
+  {
+   "name": "top",
+   "label": "TOP",
+   "face": "top",
+   "rot": 180,
+   "rect": [
+    1053.67,
+    40.0,
+    658.67,
+    190
+   ],
+   "bleed_rect": [
+    1050.67,
+    37.0,
+    664.67,
+    196
+   ],
+   "safe_rect": [
+    1063.67,
+    50.0,
+    638.67,
+    170
+   ]
+  },
+  {
+   "name": "tuck_top",
+   "label": "TUCK",
+   "face": null,
+   "rot": 180,
+   "rect": [
+    1055.17,
+    0.0,
+    655.67,
+    40.0
+   ],
+   "bleed_rect": [
+    1052.17,
+    -3.0,
+    661.67,
+    46.0
+   ],
+   "safe_rect": [
+    1065.17,
+    10.0,
+    635.67,
+    20.0
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    205.0,
+    965.0,
+    658.67,
+    190
+   ],
+   "bleed_rect": [
+    202.0,
+    962.0,
+    664.67,
+    196
+   ],
+   "safe_rect": [
+    215.0,
+    975.0,
+    638.67,
+    170
+   ]
+  },
+  {
+   "name": "tuck_bottom",
+   "label": "TUCK",
+   "face": null,
+   "rot": 0,
+   "rect": [
+    206.5,
+    1155.0,
+    655.67,
+    40.0
+   ],
+   "bleed_rect": [
+    203.5,
+    1152.0,
+    661.67,
+    46.0
+   ],
+   "safe_rect": [
+    216.5,
+    1165.0,
+    635.67,
+    20.0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "panel": "front",
+   "shape": "rrect",
+   "kind": "die-cut",
+   "bbox": [
+    310.9,
+    320.0,
+    446.86,
+    550.0
+   ],
+   "points": [
+    [
+     745.76,
+     320.0
+    ],
+    [
+     748.87,
+     320.41
+    ],
+    [
+     751.76,
+     321.61
+    ],
+    [
+     754.25,
+     323.51
+    ],
+    [
+     756.16,
+     326.0
+    ],
+    [
+     757.36,
+     328.89
+    ],
+    [
+     757.76,
+     332.0
+    ],
+    [
+     757.76,
+     858.0
+    ],
+    [
+     757.36,
+     861.11
+    ],
+    [
+     756.16,
+     864.0
+    ],
+    [
+     754.25,
+     866.49
+    ],
+    [
+     751.76,
+     868.39
+    ],
+    [
+     748.87,
+     869.59
+    ],
+    [
+     745.76,
+     870.0
+    ],
+    [
+     322.9,
+     870.0
+    ],
+    [
+     319.8,
+     869.59
+    ],
+    [
+     316.9,
+     868.39
+    ],
+    [
+     314.42,
+     866.49
+    ],
+    [
+     312.51,
+     864.0
+    ],
+    [
+     311.31,
+     861.11
+    ],
+    [
+     310.9,
+     858.0
+    ],
+    [
+     310.9,
+     332.0
+    ],
+    [
+     311.31,
+     328.89
+    ],
+    [
+     312.51,
+     326.0
+    ],
+    [
+     314.42,
+     323.51
+    ],
+    [
+     316.9,
+     321.61
+    ],
+    [
+     319.8,
+     320.41
+    ],
+    [
+     322.9,
+     320.0
+    ]
+   ]
+  }
+ ],
+ "glue": [
+  {
+   "name": "glue_flap",
+   "bbox": [
+    0,
+    230.0,
+    15.0,
+    735.0
+   ]
+  }
+ ],
+ "hang": [],
+ "guides": [
+  {
+   "name": "figure_front_hull",
+   "bbox": [
+    326.82,
+    332.0,
+    418.95,
+    510.0
+   ]
+  },
+  {
+   "name": "figure_side_hull",
+   "bbox": [
+    880.5,
+    332.0,
+    156.34,
+    510.0
+   ]
+  },
+  {
+   "name": "base_top",
+   "bbox": [
+    205.0,
+    842.0,
+    658.67,
+    0.0
+   ]
+  },
+  {
+   "name": "base_top_side",
+   "bbox": [
+    863.67,
+    842.0,
+    190.0,
+    0.0
+   ]
+  }
+ ],
+ "cut_length_mm": 8578.1,
+ "crease_length_mm": 6334.68,
+ "notes": [
+  "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board.",
+  "Figure centred front-to-back: 16.83 mm to the front panel, 16.83 mm to the back. Removable stage not drawn."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "coordination/local-astra.md",
+   "commit": "6808f62522e3c911faa73f94743b34eb0f391d8c",
+   "sha256": "da2285e53fbacfa7a92d1e1cc81cf1140ee507abc045271296bc71a6a8996367",
+   "bytes": 10691
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra-kit/measure.mjs",
+   "commit": "008324bbae9be83d679f0a6be3cfbce42b8c2df5",
+   "sha256": "709347366e5289be7bd3faed89301ef4ff8863638ceb4adeca63426bdb4f32e8",
+   "bytes": 5262
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/cabinet-wall.js",
+   "commit": "c0caff1162cf711c8c14612624b47d7f8996f8fc",
+   "sha256": "2efe42dfb239f836b3c7abc0ea555a98d3b6650ba17f5f0bf2e82cfd415b1cf5",
+   "bytes": 8046
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/scenery/loop.glb",
+   "commit": "efb90d03c40a933d9cdb89886d484529be540c6e",
+   "sha256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+   "bytes": 17231044
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/split-grins-measure.json",
+   "commit": null,
+   "sha256": "c00c613a0d4141b8cefdfa72d39e10261e09a33767c1ba231e1ff463ca59381a",
+   "bytes": 14331
+  }
+ ],
+ "figure": {
+  "id": "mab_milktooth",
+  "name": "Mab Milktooth",
+  "edition": "original",
+  "base": 123,
+  "size": 510,
+  "yaw": 0.083,
+  "min": [
+   -207.52,
+   123,
+   -272.8
+  ],
+  "max": [
+   211.43,
+   633,
+   -116.46
+  ]
+ },
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/mab-window-carton.svg",
+  "width_mm": 1742.3400000000001,
+  "height_mm": 1264.75
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "clearance": 12.0,
+   "depth_clearance": 15.0,
+   "bubble_clearance": 10.0,
+   "flange": 10.0,
+   "shell_seat": 20.0,
+   "template": "carton"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:30:50Z"
+ },
+ "cabinet13": {
+  "width": 658.67,
+  "pitch": 677.67,
+  "upper_h": 735.0,
+  "lower_h": 667.0,
+  "cap_depth": 610.0,
+  "headroom": 20.0
+ },
+ "checks": {
+  "carton": {
+   "D": 190,
+   "figure_depth": 156.34,
+   "window_rect_front_local": [
+    105.9,
+    90.0,
+    446.86,
+    550.0
+   ],
+   "window_min_clearance_to_front_hull": 12.0,
+   "window_side_border": 105.9,
+   "window_header_band": 90.0,
+   "front_panel_clearance": 16.83,
+   "back_panel_clearance": 16.83,
+   "top_clearance_inside": 102.0,
+   "side_clearance_left": 121.81,
+   "side_clearance_right": 117.9,
+   "shared_depth_note": "one upper-row die needs the deepest of the three"
+  },
+  "blister": {
+   "bubble_depth": 176.34,
+   "bubble_min_clearance_to_front_hull": 9.99,
+   "bubble_bbox_front_local": [
+    109.81,
+    92.0,
+    442.95,
+    540.0
+   ],
+   "flange_to_card_edge_min": 82.0,
+   "hang_slot_to_flange": 52.5,
+   "hang_slot_inside_outline_top": 15.2,
+   "headroom_above_carton": 20.0
+  },
+  "below_5mm": {}
+ }
+}

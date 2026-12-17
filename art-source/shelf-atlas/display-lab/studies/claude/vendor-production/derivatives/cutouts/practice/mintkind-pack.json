@@ -1,0 +1,67 @@
+{
+  "name": "mintkind-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "flat graphic, teal key",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mintkind/mintkind-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "6806b29755e631e38b9760ef3cdcce81d066763fa6cfc4776bdcd05bff337012",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/mintkind-pack.png",
+    "width": 873,
+    "height": 886,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--mode",
+      "chroma"
+    ]
+  },
+  "report": {
+    "bbox": [
+      91,
+      101,
+      841,
+      854
+    ],
+    "background": {
+      "rgb": [
+        50,
+        145,
+        129
+      ],
+      "noise_p90": 11.2,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.019
+    },
+    "mode": "chroma",
+    "mode_requested": "chroma",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "keep",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 10.14,
+    "fringe_score": 176.26,
+    "halo_ratio": 0.147,
+    "soft_edge_ratio": 1.85,
+    "touches_border": false,
+    "confidence": 0.649
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

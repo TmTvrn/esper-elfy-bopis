@@ -1,0 +1,115 @@
+{
+ "derivative": "bays.tsv",
+ "output_sha256": "8521762e1e706286fd93ba7ff38d90744960ae4cf629977dab3c540c2e8176fa",
+ "tool": "measure_bays.mjs",
+ "parameters": "none",
+ "output": "47 bays x 19 columns",
+ "source_commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/README.md",
+   "sha256": "86c0165a4909c202317107d7c79b228ceafc6e3e3e2b35733cc0898b9b9149db"
+  },
+  {
+   "path": "docs/bopis-brand-direction.md",
+   "sha256": "7ddf0f1895b2a5b9680be729e9184659cbb3a107e9bc5f287a4ea4494d92ca9c"
+  },
+  {
+   "path": "docs/bopis-floor-plan-revisions.md",
+   "sha256": "cda90e0c21b957f184a8c4ed8d6fe7687912778e25ccf8033321dd9ebc0b87e2"
+  },
+  {
+   "path": "docs/bopis-idea-checklist.md",
+   "sha256": "974e20eb24f97cb83e52fc0430098d92782ebf511c4414e252b234c7783f8b86"
+  },
+  {
+   "path": "docs/bopis-brand-notes.md",
+   "sha256": "d987a3574fdf9da03ca53a58e39b35cadb08b46baf4422e0124911fd01185a8f"
+  },
+  {
+   "path": "coordination/local-astra.md",
+   "sha256": "da2285e53fbacfa7a92d1e1cc81cf1140ee507abc045271296bc71a6a8996367"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/anchors.js",
+   "sha256": "8ba04f45d95904c1e9d27a459500ef571018bc451038a49a0d374b0e5961f2d4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/plan.js",
+   "sha256": "430a9eb3d941e4659d86a3057df157d13e1c959eda1b15dfcb6ea3656ec6d3d4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/stacks.js",
+   "sha256": "003ef4cfb88e2e588a2aa54cf2b5841467e9433c9635284310f5be897cc3832f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/stock.js",
+   "sha256": "071e1a95671b6166f91c165248b83340e963ddbb9d1f76bf8fc5b6cb730da875"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/shop-windows.js",
+   "sha256": "572c12908e2c209938d6864d2b8b395aeee55c02b60977f92b31855d005fb7e9"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/snacks.js",
+   "sha256": "b9db3644b65757d40d0c3655f2e172f2dacdc5811b3ff7338c9f91390a6e9aba"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/islands.js",
+   "sha256": "11dc1d86eae36cddb3e703ecf910ad8cab0649d7f32d76a74466109606d9a59c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/endcaps.js",
+   "sha256": "1490a767e724cc275b72b140127e34f9020e7c6ae47dc9dec03ab8f60ce0bf69"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/walls.js",
+   "sha256": "84a2e5a5e087563aa64fffcc643d8a53c414a47c08bfdb159374ded6d8141594"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/checkout.js",
+   "sha256": "0c0db35021971bf8aacb66a679a248a47d888f242f1de8520ead56a5af7cfd97"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/terrace.js",
+   "sha256": "0db1d9b03924a77f6e29ced9473584fb50a9dbe0f751c6d432cf679275c50fd1"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/bolt.js",
+   "sha256": "fee47fdf59739ab053b1feccc05b254d3796c60d31a2b3b3a93c2f86bac6588b"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/parade.js",
+   "sha256": "e98170bf8936e7f96133f18aea9405fa52a43e3e526becac30e2a9f745d55545"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/play-tables.js",
+   "sha256": "fb4bdbea9c0ecfd07945f9a6b3129568a29f6f4956a80d8a467c2fb8bbf3a695"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/lift-shaft.js",
+   "sha256": "e38f09ea88736e4b3b0241ea94ead80562b83242e32d599843a39e492dd01889"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/levels.js",
+   "sha256": "f40b074ab55ce1958dc8650b901c62a5bed30f67e90b0ecaa9d9989115008ad1"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/curve.js",
+   "sha256": "d2f91584a478237a53da7bd7aa91254f1da35dfd84caaa42c479562cedc3d70e"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/rear-shelves.js",
+   "sha256": "7810833f4f5dc81e5cfee861b100ddec4f86cc2a4ab7f56b309923114179e624"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/floor/department-signs.js",
+   "sha256": "1585494580a39b7c5f672d9065bce04dbcba11f9477e5802a040277a43db14e2"
+  }
+ ],
+ "source_dimensions": "text sources; no pixel dimensions",
+ "units": "game millimetres (floor metres x 1000); positions in floor metres",
+ "status": "practice",
+ "owner": "W8 shelf placement",
+ "note": "Placement proposals only. Floor code untouched; Astra owns the floor."
+}

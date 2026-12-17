@@ -1,0 +1,93 @@
+{
+  "brand": "Gunkworks",
+  "status": "practice",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "commit": "e24008f48592410534aa931adbf31e823b6afdbe",
+      "sha256": "466deb47dc0a2491206a785c25af91fb98395cb7dc852dbaa8207b9fc9980f75",
+      "pixels": [
+        1672,
+        941
+      ],
+      "crop": null
+    }
+  ],
+  "output": {
+    "path": "derivatives/merch/swatches/gunkworks.png",
+    "pixels": [
+      1024,
+      320
+    ]
+  },
+  "tool": {
+    "script": "derivatives/merch/make_swatches.py",
+    "params": {
+      "space": "CIE Lab (OpenCV 8-bit)",
+      "k": 10,
+      "seed": 7,
+      "max_swatches": 6,
+      "min_share": 0.015,
+      "min_delta_e": 18,
+      "flat_window": 7,
+      "sample": "5x5 median",
+      "alpha_threshold": 250
+    }
+  },
+  "swatches": [
+    {
+      "hex": "#C8EF0D",
+      "name": "bright chartreuse",
+      "share": 0.13,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 1219,
+      "y": 755,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#EC5A01",
+      "name": "bright orange",
+      "share": 0.092,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 563,
+      "y": 529,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#7C19C6",
+      "name": "violet",
+      "share": 0.078,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 1263,
+      "y": 425,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#7DB401",
+      "name": "chartreuse",
+      "share": 0.059,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 1118,
+      "y": 438,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#3D0067",
+      "name": "deep violet",
+      "share": 0.067,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 1174,
+      "y": 194,
+      "sample": "5x5 median"
+    },
+    {
+      "hex": "#040404",
+      "name": "near black",
+      "share": 0.275,
+      "file": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gunkworks/gunkworks-logo.png",
+      "x": 1218,
+      "y": 410,
+      "sample": "5x5 median"
+    }
+  ]
+}

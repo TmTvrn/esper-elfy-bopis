@@ -1,0 +1,72 @@
+{
+  "name": "ghost-cream-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "cup, tabletop",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ghost-cream/ghost-cream-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "e34af9ef673af7eacc50527f86571c29d8495884d24b07c66305a37fd4a4ff23",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/ghost-cream-pack.png",
+    "width": 418,
+    "height": 833,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16",
+      "--rect",
+      "300,130,420,850"
+    ]
+  },
+  "report": {
+    "bbox": [
+      318,
+      155,
+      386,
+      801
+    ],
+    "background": {
+      "rgb": [
+        128,
+        110,
+        114
+      ],
+      "noise_p90": 16.57,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.074
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": [
+        300,
+        130,
+        420,
+        850
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 21.67,
+    "fringe_score": 113.56,
+    "halo_ratio": 0.123,
+    "soft_edge_ratio": 1.57,
+    "touches_border": false,
+    "confidence": 0.642
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}

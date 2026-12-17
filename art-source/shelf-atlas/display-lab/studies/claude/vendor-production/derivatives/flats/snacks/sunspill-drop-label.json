@@ -1,0 +1,122 @@
+{
+ "template": "label",
+ "params": {
+  "circumference": 194.78,
+  "H": 50.0,
+  "dia": 62.0,
+  "overlap": 8.0,
+  "shape": "egg"
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -15.0,
+  224.78,
+  100.05
+ ],
+ "bleed": 3,
+ "safe": 3,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    77.39,
+    1.0,
+    40.0,
+    48.0
+   ],
+   "bleed_rect": [
+    74.39,
+    -2.0,
+    46.0,
+    54.0
+   ],
+   "safe_rect": [
+    80.39,
+    4.0,
+    34.0,
+    42.0
+   ]
+  }
+ ],
+ "windows": [],
+ "glue": [],
+ "hang": [],
+ "guides": [
+  {
+   "name": "wrap_area",
+   "bbox": [
+    0,
+    0,
+    194.78,
+    50.0
+   ]
+  },
+  {
+   "name": "front_centre",
+   "bbox": [
+    97.39,
+    0,
+    0.0,
+    50.0
+   ]
+  }
+ ],
+ "cut_length_mm": 138.66,
+ "crease_length_mm": 0,
+ "notes": [
+  "Egg sticker wraps 74 degrees of the body; keep lettering inside the safe inset."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solghee/solghee-drop.png",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "8ba8cb2e902fc57b6a931786c5f154c972007c02a596ffc2484de77ad1a16628",
+   "bytes": 1611970
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solghee-sunspill.txt",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "c89bb9e24e0593bd3025cb9fcf6e29e38cec2a5a179f7d2c46d4658adc12dd8c",
+   "bytes": 973
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/snacks/sunspill-drop-label.svg",
+  "width_mm": 224.77874452256717,
+  "height_mm": 100.04867153266045
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preset": "snacks",
+   "file": "sunspill-drop-label.svg"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:31:16Z"
+ },
+ "pack": "squeeze drop",
+ "assumed_real_mm": {
+  "height": 118,
+  "belly_diameter": 62.0,
+  "label": [
+   40,
+   48
+  ]
+ },
+ "suggested_game_scale": 2.5,
+ "assumed_game_mm": {
+  "height": 295.0,
+  "belly_diameter": 155.0,
+  "label": [
+   100.0,
+   120.0
+  ]
+ }
+}

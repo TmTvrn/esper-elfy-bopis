@@ -1,0 +1,548 @@
+{
+ "template": "pouch",
+ "params": {
+  "W": 150.0,
+  "H": 230.0,
+  "gusset": 40.0,
+  "seal": 8.0,
+  "top_seal": 10.0,
+  "loop": true
+ },
+ "units": "mm",
+ "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
+ "viewBox": [
+  -15.0,
+  -21.0,
+  180.0,
+  593.25
+ ],
+ "bleed": 3,
+ "safe": 5,
+ "panels": [
+  {
+   "name": "front",
+   "label": "FRONT",
+   "face": "front",
+   "rot": 0,
+   "rect": [
+    0,
+    0.0,
+    150.0,
+    230.0
+   ],
+   "bleed_rect": [
+    -3,
+    -3.0,
+    156.0,
+    236.0
+   ],
+   "safe_rect": [
+    5,
+    5.0,
+    140.0,
+    220.0
+   ]
+  },
+  {
+   "name": "bottom",
+   "label": "BOTTOM",
+   "face": "bottom",
+   "rot": 0,
+   "rect": [
+    0,
+    230.0,
+    150.0,
+    80.0
+   ],
+   "bleed_rect": [
+    -3,
+    227.0,
+    156.0,
+    86.0
+   ],
+   "safe_rect": [
+    5,
+    235.0,
+    140.0,
+    70.0
+   ]
+  },
+  {
+   "name": "back",
+   "label": "BACK",
+   "face": "back",
+   "rot": 180,
+   "rect": [
+    0,
+    310.0,
+    150.0,
+    230.0
+   ],
+   "bleed_rect": [
+    -3,
+    307.0,
+    156.0,
+    236.0
+   ],
+   "safe_rect": [
+    5,
+    315.0,
+    140.0,
+    220.0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "panel": "front",
+   "shape": "crescent",
+   "kind": "clear (unprinted, not cut)",
+   "bbox": [
+    28.5,
+    144.9,
+    93.0,
+    50.6
+   ],
+   "points": [
+    [
+     121.5,
+     144.9
+    ],
+    [
+     121.28,
+     149.86
+    ],
+    [
+     120.61,
+     154.77
+    ],
+    [
+     119.5,
+     159.59
+    ],
+    [
+     117.96,
+     164.26
+    ],
+    [
+     116.01,
+     168.75
+    ],
+    [
+     113.66,
+     173.01
+    ],
+    [
+     110.94,
+     177.0
+    ],
+    [
+     107.88,
+     180.68
+    ],
+    [
+     104.5,
+     184.01
+    ],
+    [
+     100.83,
+     186.97
+    ],
+    [
+     96.92,
+     189.53
+    ],
+    [
+     92.79,
+     191.65
+    ],
+    [
+     88.5,
+     193.32
+    ],
+    [
+     84.07,
+     194.53
+    ],
+    [
+     79.56,
+     195.26
+    ],
+    [
+     75.0,
+     195.5
+    ],
+    [
+     70.44,
+     195.26
+    ],
+    [
+     65.93,
+     194.53
+    ],
+    [
+     61.5,
+     193.32
+    ],
+    [
+     57.21,
+     191.65
+    ],
+    [
+     53.08,
+     189.53
+    ],
+    [
+     49.17,
+     186.97
+    ],
+    [
+     45.5,
+     184.01
+    ],
+    [
+     42.12,
+     180.68
+    ],
+    [
+     39.06,
+     177.0
+    ],
+    [
+     36.34,
+     173.01
+    ],
+    [
+     33.99,
+     168.75
+    ],
+    [
+     32.04,
+     164.26
+    ],
+    [
+     30.5,
+     159.59
+    ],
+    [
+     29.39,
+     154.77
+    ],
+    [
+     28.72,
+     149.86
+    ],
+    [
+     28.5,
+     144.9
+    ],
+    [
+     28.72,
+     146.64
+    ],
+    [
+     29.39,
+     148.36
+    ],
+    [
+     30.5,
+     150.04
+    ],
+    [
+     32.04,
+     151.68
+    ],
+    [
+     33.99,
+     153.25
+    ],
+    [
+     36.34,
+     154.74
+    ],
+    [
+     39.06,
+     156.14
+    ],
+    [
+     42.12,
+     157.42
+    ],
+    [
+     45.5,
+     158.59
+    ],
+    [
+     49.17,
+     159.63
+    ],
+    [
+     53.08,
+     160.52
+    ],
+    [
+     57.21,
+     161.26
+    ],
+    [
+     61.5,
+     161.85
+    ],
+    [
+     65.93,
+     162.27
+    ],
+    [
+     70.44,
+     162.52
+    ],
+    [
+     75.0,
+     162.61
+    ],
+    [
+     79.56,
+     162.52
+    ],
+    [
+     84.07,
+     162.27
+    ],
+    [
+     88.5,
+     161.85
+    ],
+    [
+     92.79,
+     161.26
+    ],
+    [
+     96.92,
+     160.52
+    ],
+    [
+     100.83,
+     159.63
+    ],
+    [
+     104.5,
+     158.59
+    ],
+    [
+     107.88,
+     157.42
+    ],
+    [
+     110.94,
+     156.14
+    ],
+    [
+     113.66,
+     154.74
+    ],
+    [
+     116.01,
+     153.25
+    ],
+    [
+     117.96,
+     151.68
+    ],
+    [
+     119.5,
+     150.04
+    ],
+    [
+     120.61,
+     148.36
+    ],
+    [
+     121.28,
+     146.64
+    ]
+   ]
+  }
+ ],
+ "glue": [
+  {
+   "name": "top_seal",
+   "bbox": [
+    0,
+    0.0,
+    150.0,
+    10.0
+   ]
+  },
+  {
+   "name": "top_seal",
+   "bbox": [
+    0,
+    530.0,
+    150.0,
+    10.0
+   ]
+  },
+  {
+   "name": "side_seal_left",
+   "bbox": [
+    0,
+    10.0,
+    8.0,
+    220.0
+   ]
+  },
+  {
+   "name": "side_seal_right",
+   "bbox": [
+    142.0,
+    10.0,
+    8.0,
+    220.0
+   ]
+  },
+  {
+   "name": "side_seal_left_back",
+   "bbox": [
+    0,
+    310.0,
+    8.0,
+    220.0
+   ]
+  },
+  {
+   "name": "side_seal_right_back",
+   "bbox": [
+    142.0,
+    310.0,
+    8.0,
+    220.0
+   ]
+  },
+  {
+   "name": "gusset_seal",
+   "bbox": [
+    0,
+    206.0,
+    36.0,
+    128.0
+   ]
+  },
+  {
+   "name": "gusset_seal",
+   "bbox": [
+    114.0,
+    206.0,
+    36.0,
+    128.0
+   ]
+  }
+ ],
+ "hang": [
+  {
+   "name": "eyelet",
+   "bbox": [
+    41.0,
+    20.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "name": "eyelet_back",
+   "bbox": [
+    41.0,
+    512.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "name": "eyelet",
+   "bbox": [
+    101.0,
+    20.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "name": "eyelet_back",
+   "bbox": [
+    101.0,
+    512.0,
+    8.0,
+    8.0
+   ]
+  }
+ ],
+ "guides": [
+  {
+   "name": "tear_line",
+   "bbox": [
+    4.0,
+    16.0,
+    142.0,
+    0.0
+   ]
+  },
+  {
+   "name": "carry_loop",
+   "bbox": [
+    45.0,
+    -6.0,
+    60.0,
+    30.0
+   ]
+  }
+ ],
+ "cut_length_mm": 1491.45,
+ "crease_length_mm": 450.0,
+ "notes": [
+  "The loop rises above the pouch top; leave clear space above it on the shelf.",
+  "Rollstock view: FRONT, gusset folded on its centre crease, BACK upside down. Tear notches on both sides."
+ ],
+ "status": "practice",
+ "kind": "flat dieline",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solthread/solthread-logo.png",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "6120621a23e3b03b1b54f272482b475d712e37c9e41784ee7936ff2d4fc4d613",
+   "bytes": 1931771
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solthread-sunbraid.txt",
+   "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+   "sha256": "54fa197079f10f492da1797e900587b60537a446345b05dc20abd3d9eda49791",
+   "bytes": 508
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/snacks/sunbraid-pouch.svg",
+  "width_mm": 180.0,
+  "height_mm": 593.25
+ },
+ "tool": {
+  "script": "tools/dieline.py",
+  "parameters": {
+   "preset": "snacks",
+   "file": "sunbraid-pouch.svg"
+  },
+  "repo_head": "a796f4538e499781db079672d51598add6e3e4fa",
+  "made": "2026-12-17T18:31:16Z"
+ },
+ "pack": "stand-up pouch",
+ "assumed_real_mm": {
+  "width": 150,
+  "height": 230,
+  "gusset_open": 80,
+  "loop_rise": 30
+ },
+ "suggested_game_scale": 2.5,
+ "assumed_game_mm": {
+  "width": 375.0,
+  "height": 575.0,
+  "gusset_open": 200.0,
+  "loop_rise": 75.0
+ }
+}

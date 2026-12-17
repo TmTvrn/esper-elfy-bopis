@@ -1,0 +1,65 @@
+{
+  "name": "chromabyte-pack",
+  "kind": "cutout",
+  "status": "practice",
+  "category": "pack, gray sweep",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/chromabyte/chromabyte-pack.png",
+    "commit": "f74519a73f6414c83c8cce0474e8f93a1c73f97b",
+    "sha256": "c58dda56635f59f64af75629d078bec946182bf878bf3caa6f36d67815dac622",
+    "width": 1024,
+    "height": 1024
+  },
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/cutouts/practice/chromabyte-pack.png",
+    "width": 835,
+    "height": 594,
+    "format": "PNG RGBA, straight alpha, premultiplied-safe"
+  },
+  "tool": {
+    "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/cutout.py",
+    "args": [
+      "--feather",
+      "0.7",
+      "--pad",
+      "16"
+    ]
+  },
+  "report": {
+    "bbox": [
+      127,
+      316,
+      803,
+      562
+    ],
+    "background": {
+      "rgb": [
+        152,
+        150,
+        143
+      ],
+      "noise_p90": 25.18,
+      "ring_px": 16,
+      "ring_outlier_fraction": 0.022
+    },
+    "mode": "grabcut",
+    "mode_requested": "auto",
+    "params": {
+      "feather": 0.7,
+      "pad": 16,
+      "rect": null,
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 62,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 27.61,
+    "fringe_score": 100.0,
+    "halo_ratio": 0.142,
+    "soft_edge_ratio": 1.61,
+    "touches_border": false,
+    "confidence": 0.665
+  },
+  "note": "Archival reference, practice only. Not for release; real marks stay references."
+}
