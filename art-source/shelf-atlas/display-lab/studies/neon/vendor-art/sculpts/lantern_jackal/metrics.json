@@ -1,0 +1,914 @@
+{
+  "asset": "lantern_jackal",
+  "display_name": "Lurklimb",
+  "gallery_source": 39,
+  "brand": "Rally / Adventure Club",
+  "model": "lantern_jackal",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "lantern_jackal",
+  "expected_assemblies": 1,
+  "triangles": 2402,
+  "raw_gltf_vertices": 5450,
+  "welded_1e5_vertices": 1323,
+  "welded_1e5_connected_shells": 61,
+  "materials": 1,
+  "material_names": [
+    "M_LanternJackal"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "lantern_jackal",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.396531,
+    -0.267753,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.396531,
+    0.267753,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.793063,
+    0.535506,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1323,
+    "welded_shells": 61,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.883802,
+    "min_dot_corner": 0.765561,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1615792,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lantern_jackal/lantern_jackal.glb",
+      "  2402 triangles, 5450 positions, 5450 normals, 5450 UV0",
+      "  Mesh-local XYZ [-0.396531, 0, -0.267753] to [0.396531, 1, 0.267753], size [0.793063, 1, 0.535506]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_packed": {
+    "packed_triangles": 3178,
+    "inventory_triangles": 3250,
+    "new_triangles": 2402,
+    "triangle_reduction_pct_vs_packed": 24.42,
+    "triangle_reduction_pct_vs_inventory": 26.09,
+    "packed_dims_blender_xyz": [
+      0.8849,
+      0.5879,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.793063,
+      0.535506,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_body",
+      "role": "jackal_coat",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0045758,
+      "rect": [
+        0.008,
+        0.585,
+        0.1196,
+        0.761
+      ]
+    },
+    {
+      "name": "tunic_drape",
+      "role": "burlap_tunic",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0045722,
+      "rect": [
+        0.544,
+        0.775,
+        0.78,
+        0.99
+      ]
+    },
+    {
+      "name": "tatter_front",
+      "role": "burlap_tunic",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001071,
+      "rect": [
+        0.589,
+        0.415,
+        0.66,
+        0.571
+      ]
+    },
+    {
+      "name": "tatter_left",
+      "role": "burlap_tunic",
+      "verts": 26,
+      "tris": 48,
+      "vol": 7.51e-05,
+      "rect": [
+        0.672,
+        0.415,
+        0.743,
+        0.571
+      ]
+    },
+    {
+      "name": "tatter_back",
+      "role": "burlap_tunic",
+      "verts": 26,
+      "tris": 48,
+      "vol": 8.4e-05,
+      "rect": [
+        0.755,
+        0.415,
+        0.826,
+        0.571
+      ]
+    },
+    {
+      "name": "waist_belt",
+      "role": "leather_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006415,
+      "rect": [
+        0.008,
+        0.265,
+        0.0726,
+        0.401
+      ]
+    },
+    {
+      "name": "chest_strap",
+      "role": "leather_dark",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000165,
+      "rect": [
+        0.0846,
+        0.265,
+        0.1492,
+        0.401
+      ]
+    },
+    {
+      "name": "jug_0",
+      "role": "potion_jug",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0002193,
+      "rect": [
+        0.34,
+        0.415,
+        0.411,
+        0.571
+      ]
+    },
+    {
+      "name": "jug_1",
+      "role": "potion_jug",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0001821,
+      "rect": [
+        0.423,
+        0.415,
+        0.494,
+        0.571
+      ]
+    },
+    {
+      "name": "jug_2",
+      "role": "potion_jug",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.00013,
+      "rect": [
+        0.506,
+        0.415,
+        0.577,
+        0.571
+      ]
+    },
+    {
+      "name": "neck",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007651,
+      "rect": [
+        0.8804,
+        0.585,
+        0.992,
+        0.761
+      ]
+    },
+    {
+      "name": "head_snout",
+      "role": "jackal_head",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0010816,
+      "rect": [
+        0.794,
+        0.775,
+        0.992,
+        0.99
+      ]
+    },
+    {
+      "name": "lower_jaw",
+      "role": "jackal_coat",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001607,
+      "rect": [
+        0.838,
+        0.415,
+        0.909,
+        0.571
+      ]
+    },
+    {
+      "name": "mouth_inner",
+      "role": "mouth_dark",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.02e-05,
+      "rect": [
+        0.1612,
+        0.265,
+        0.2258,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_l_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2e-06,
+      "rect": [
+        0.5443,
+        0.265,
+        0.6089,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_l_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.7e-06,
+      "rect": [
+        0.6209,
+        0.265,
+        0.6855,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_l_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3e-06,
+      "rect": [
+        0.6975,
+        0.265,
+        0.7622,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_r_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2e-06,
+      "rect": [
+        0.7742,
+        0.265,
+        0.8388,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_r_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 2.7e-06,
+      "rect": [
+        0.8508,
+        0.265,
+        0.9154,
+        0.401
+      ]
+    },
+    {
+      "name": "tooth_r_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 3e-06,
+      "rect": [
+        0.9274,
+        0.265,
+        0.992,
+        0.401
+      ]
+    },
+    {
+      "name": "ear_l",
+      "role": "jackal_ear",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001973,
+      "rect": [
+        0.1326,
+        0.585,
+        0.2442,
+        0.761
+      ]
+    },
+    {
+      "name": "ear_r",
+      "role": "jackal_ear",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001979,
+      "rect": [
+        0.2572,
+        0.585,
+        0.3689,
+        0.761
+      ]
+    },
+    {
+      "name": "tail_arch",
+      "role": "jackal_coat",
+      "verts": 79,
+      "tris": 154,
+      "vol": 0.0038054,
+      "rect": [
+        0.008,
+        0.775,
+        0.285,
+        0.99
+      ]
+    },
+    {
+      "name": "tail_collar",
+      "role": "tail_collar",
+      "verts": 29,
+      "tris": 54,
+      "vol": 7.32e-05,
+      "rect": [
+        0.921,
+        0.415,
+        0.992,
+        0.571
+      ]
+    },
+    {
+      "name": "tail_lantern",
+      "role": "tail_lantern",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0008351,
+      "rect": [
+        0.299,
+        0.775,
+        0.53,
+        0.99
+      ]
+    },
+    {
+      "name": "arm_l_up",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0007716,
+      "rect": [
+        0.3819,
+        0.585,
+        0.4935,
+        0.761
+      ]
+    },
+    {
+      "name": "arm_l_lo",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0006741,
+      "rect": [
+        0.5065,
+        0.585,
+        0.6181,
+        0.761
+      ]
+    },
+    {
+      "name": "hand_l_pad",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001449,
+      "rect": [
+        0.2378,
+        0.265,
+        0.3025,
+        0.401
+      ]
+    },
+    {
+      "name": "hand_l_dig_0",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.76e-05,
+      "rect": [
+        0.008,
+        0.135,
+        0.079,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_l_claw_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.45e-05,
+      "rect": [
+        0.008,
+        0.008,
+        0.079,
+        0.121
+      ]
+    },
+    {
+      "name": "hand_l_dig_1",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.76e-05,
+      "rect": [
+        0.091,
+        0.135,
+        0.162,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_l_claw_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.45e-05,
+      "rect": [
+        0.091,
+        0.008,
+        0.162,
+        0.121
+      ]
+    },
+    {
+      "name": "hand_l_dig_2",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.76e-05,
+      "rect": [
+        0.174,
+        0.135,
+        0.245,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_l_claw_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.45e-05,
+      "rect": [
+        0.174,
+        0.008,
+        0.245,
+        0.121
+      ]
+    },
+    {
+      "name": "arm_r_up",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0005463,
+      "rect": [
+        0.6311,
+        0.585,
+        0.7427,
+        0.761
+      ]
+    },
+    {
+      "name": "arm_r_lo",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0006022,
+      "rect": [
+        0.7557,
+        0.585,
+        0.8674,
+        0.761
+      ]
+    },
+    {
+      "name": "hand_r_pad",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001705,
+      "rect": [
+        0.3145,
+        0.265,
+        0.3791,
+        0.401
+      ]
+    },
+    {
+      "name": "hand_r_dig_0",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.93e-05,
+      "rect": [
+        0.257,
+        0.135,
+        0.328,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_r_claw_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.5e-05,
+      "rect": [
+        0.257,
+        0.008,
+        0.328,
+        0.121
+      ]
+    },
+    {
+      "name": "hand_r_dig_1",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.93e-05,
+      "rect": [
+        0.34,
+        0.135,
+        0.411,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_r_claw_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.5e-05,
+      "rect": [
+        0.34,
+        0.008,
+        0.411,
+        0.121
+      ]
+    },
+    {
+      "name": "hand_r_dig_2",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.93e-05,
+      "rect": [
+        0.423,
+        0.135,
+        0.494,
+        0.251
+      ]
+    },
+    {
+      "name": "hand_r_claw_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.5e-05,
+      "rect": [
+        0.423,
+        0.008,
+        0.494,
+        0.121
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "jackal_coat",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.000927,
+      "rect": [
+        0.008,
+        0.415,
+        0.079,
+        0.571
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0006423,
+      "rect": [
+        0.174,
+        0.415,
+        0.245,
+        0.571
+      ]
+    },
+    {
+      "name": "foot_l_pad",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001705,
+      "rect": [
+        0.3911,
+        0.265,
+        0.4557,
+        0.401
+      ]
+    },
+    {
+      "name": "foot_l_dig_0",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.61e-05,
+      "rect": [
+        0.506,
+        0.135,
+        0.577,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_l_claw_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.37e-05,
+      "rect": [
+        0.506,
+        0.008,
+        0.577,
+        0.121
+      ]
+    },
+    {
+      "name": "foot_l_dig_1",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.61e-05,
+      "rect": [
+        0.589,
+        0.135,
+        0.66,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_l_claw_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.37e-05,
+      "rect": [
+        0.589,
+        0.008,
+        0.66,
+        0.121
+      ]
+    },
+    {
+      "name": "foot_l_dig_2",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.61e-05,
+      "rect": [
+        0.672,
+        0.135,
+        0.743,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_l_claw_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.37e-05,
+      "rect": [
+        0.672,
+        0.008,
+        0.743,
+        0.121
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "jackal_coat",
+      "verts": 16,
+      "tris": 28,
+      "vol": 0.0008681,
+      "rect": [
+        0.091,
+        0.415,
+        0.162,
+        0.571
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0005669,
+      "rect": [
+        0.257,
+        0.415,
+        0.328,
+        0.571
+      ]
+    },
+    {
+      "name": "foot_r_pad",
+      "role": "jackal_coat",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0001449,
+      "rect": [
+        0.4677,
+        0.265,
+        0.5323,
+        0.401
+      ]
+    },
+    {
+      "name": "foot_r_dig_0",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.5e-05,
+      "rect": [
+        0.755,
+        0.135,
+        0.826,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_r_claw_0",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.35e-05,
+      "rect": [
+        0.755,
+        0.008,
+        0.826,
+        0.121
+      ]
+    },
+    {
+      "name": "foot_r_dig_1",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.5e-05,
+      "rect": [
+        0.838,
+        0.135,
+        0.909,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_r_claw_1",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.35e-05,
+      "rect": [
+        0.838,
+        0.008,
+        0.909,
+        0.121
+      ]
+    },
+    {
+      "name": "foot_r_dig_2",
+      "role": "jackal_coat",
+      "verts": 14,
+      "tris": 24,
+      "vol": 3.5e-05,
+      "rect": [
+        0.921,
+        0.135,
+        0.992,
+        0.251
+      ]
+    },
+    {
+      "name": "foot_r_claw_2",
+      "role": "bone_claw",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.35e-05,
+      "rect": [
+        0.921,
+        0.008,
+        0.992,
+        0.121
+      ]
+    }
+  ]
+}
