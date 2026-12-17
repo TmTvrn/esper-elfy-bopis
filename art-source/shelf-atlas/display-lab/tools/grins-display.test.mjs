@@ -5,7 +5,7 @@ import {registerHooks} from 'node:module'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {cabinetWall} from '../floor/cabinet-wall.js'
-import {approved,cabinetCasts,vendorSculpts5} from '../floor/cabinet-casts.js'
+import {approved,cabinetCasts,vendors} from '../floor/cabinet-casts.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {buildFloor} from '../floor/plan.js'
 import {tour} from '../floor/tour.js'
@@ -134,6 +134,10 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
       assert(clear>=11.99)
       assert(front<=-29)
     }
+    if(p.model==='maw_maiden'&&edition==='installed'){
+      assert(clear>=7.99)
+      assert(front<=-33)
+    }
     t.diagnostic(p.name+' '+edition+' • window '+clear.toFixed(1)+' mm clear, front '+front.toFixed(1)+' mm')
   }
   for(const p of figures){
@@ -151,7 +155,9 @@ test('the original, raw Neon and fitted editions clear the surrounds',t=>{
     }
     const study=mounted.get(p.model)
     if(study){
-      if(vendorSculpts5[p.model])check(p,'vendor5',study.raw.pos)
+      for(const [query,models] of Object.entries(vendors)){
+        if(Object.hasOwn(models,p.model))check(p,query,study.raw.pos)
+      }
       const a=study.geometry.attributes.position
       check(p,'installed',Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)]))
     }

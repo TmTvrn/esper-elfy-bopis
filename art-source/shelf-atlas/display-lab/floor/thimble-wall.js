@@ -60,9 +60,11 @@ function build({box,put,ball,logo,figure,label,art}){
     put('rod',x,1.613,.885,.035,.125,.035,bark,PI/2)
     ball(x,1.613,.95,.047,wheat)
     disc(x,1.342,.901,.434,i%2?mint:wheat)
-    box(x,1.071,z-.012,.456,.105,.46,c)
+    // Match the top of every seed packet base to the standing pose.
+    const base=1.071,height=.112
+    box(x,base,z-.012,.456,height,.46,c)
     logo('thimble',x,1.082,z+.228,.383,.13)
-    figure(id,x,1.127,z+.014,.399,facing[id]??-x*.144)
+    figure(id,x,base+height/2,z+.014,.399,facing[id]??-x*.144)
   }
   label('SEED  PACKET  PALS',center,1.816,1.473,0,1.958,.141,pine,page)
   for(const [i,[one,two,title]] of pairs.entries()){

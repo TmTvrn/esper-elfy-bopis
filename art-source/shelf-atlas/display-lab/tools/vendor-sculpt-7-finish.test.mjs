@@ -1,21 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
-import {registerHooks} from 'node:module'
 import * as T from '../../../../game/node_modules/three/build/three.module.js'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {shadowShow} from '../floor/shadow-shelf.js'
-import {batchMesh,checkMesh} from './batch-mesh.mjs'
+import {study} from './vendor-study.mjs'
 import {castContacts} from './cast-contacts.mjs'
 import {approved,cabinetPair,vendorSculpts7} from '../floor/cabinet-casts.js'
-
-const hook=registerHooks({resolve(id,ctx,next){
-  if(id==='three')return {url:new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href,shortCircuit:true}
-  return next(id,ctx)
-}})
-const {finishCast}=await import('../floor/cast-finish.js')
-hook.deregister()
 
 const hashes={
   bell_jester:'3a34372f65e162b1',cinder_imp:'a5360e429166b53a',spiral_stitcher:'d2ca6bb6e55153d1',
@@ -30,31 +21,8 @@ test('the vendor7 option includes just these nine inputs over the installed floo
   assert.deepEqual(cabinetPair(null,false,['spore_piper']),{spore_piper:approved.spore_piper})
 })
 
-function load(id){
-  const file=vendorSculpts7[id]
-  assert.equal(approved[id],file)
-  const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
-  assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0,16),hashes[id])
-  const source=batchMesh(bytes,id)
-  if(id==='gear_widow')assert.throws(()=>checkMesh(source),/duplicate directed edge at triangle 1998/)
-  else checkMesh(source)
-  const g=new T.BufferGeometry().setIndex(source.indices)
-  g.setAttribute('position',new T.Float32BufferAttribute(source.pos.flat(),3))
-  g.setAttribute('normal',new T.Float32BufferAttribute(source.normals.flat(),3))
-  g.setAttribute('uv',new T.Float32BufferAttribute(source.uv.flat(),2))
-  const m=new T.MeshStandardMaterial()
-  finishCast(id,file,g,m,'vendor7')
-  assert.equal(m.vertexColors,false)
-  assert.deepEqual(Array.from(g.attributes.position.array),source.pos.flat())
-  assert.deepEqual(Array.from(g.index.array),source.indices)
-  finishCast(id,file,g,m)
-  const {position,color,uv}=g.attributes
-  assert.equal(m.vertexColors,true)
-  assert.equal(color.count,position.count)
-  assert.ok(color.array.every(v=>v>0&&Number.isFinite(v)))
-  assert.deepEqual(Array.from(uv.array.subarray(0,source.uv.length*2)),source.uv.flat())
-  return {g,m,source}
-}
+const load=id=>study('vendor7',id,hashes[id],
+  id==='gear_widow' ? /duplicate directed edge at triangle 1998/ : null)
 
 for(const id of Object.keys(vendorSculpts7))test(id+' preserves the raw study and limits the finish to the selected parts',()=>{
   const {g,m,source}=load(id)
