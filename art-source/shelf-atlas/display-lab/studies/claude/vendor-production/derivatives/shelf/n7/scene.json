@@ -544,7 +544,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__ghost-cream-kiosk/atlas.json",
-       "sha256": "6b39d71c7369fccfb722c623d465096f3904bd27727c3e7b8b6cfdcfb818121d"
+       "sha256": "3475602981fb729d5190cbe515e6395e84cd1cd053391212b64dd1c11faf2499"
       }
      ],
      "atlas_px_per_mm": 4.034,
@@ -655,11 +655,11 @@
      "sources": [
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.png",
-       "sha256": "1295b1e16ff344c679307a653d7d5b78d1c6d7b2f45762179d01f5cebc7931dc"
+       "sha256": "42129722f43fd49bd191b435e7bf59f0a98e47f2bf888d6f67cb9c32e667568a"
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solbird-grove/atlas.json",
-       "sha256": "4e9802dc3d6abd834bf2242e9dc50b41ae6c958b81b10b9ef379ee11c744e806"
+       "sha256": "46d4b048c8671e104a0aa80b08b09495fc1c544a3407b571ef4e5a5f06af9e83"
       }
      ],
      "atlas_px_per_mm": 33.6167,
@@ -1107,17 +1107,30 @@
     },
     {
      "job_id": "studies/red-mill-counter-tin",
-     "brand": "Red Mill",
+     "brand": "Cinderpip",
      "form": "tin",
-     "kind": "mark",
-     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
      "sources": [
       {
-       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
-       "sha256": "0246bb3e16a9d86bc30bb39b9cdb7da308012a495c1025f8883bbf141f63a3df"
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.png",
+       "sha256": "abe2225cb535b8a28cffce6fd039c607ac6e4b49d27759af2aa93b890b9a3ad1"
+      },
+      {
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.json",
+       "sha256": "bca7ee1f48a6bb73c824f14c741f8ef4f0a95665e83821e8cec53a7045164d65"
       }
      ],
-     "note": "art override in assortments.tsv (face on hold): the brand mark as a decal",
+     "atlas_px_per_mm": 14.4071,
+     "atlas_side_px": 2048,
+     "kind": "wrap",
+     "wrap_mm": [
+      251.01,
+      70.0
+     ],
+     "front_fraction": [
+      0.24999004023744076,
+      0.4999800804748815
+     ],
+     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/studies__red-mill-counter-tin.png",
      "w_mm": 80.0,
      "h_mm": 90.0,
      "d_mm": 80.0,
@@ -1126,7 +1139,7 @@
      "level": 1,
      "pos": 7,
      "body": "#b5262b",
-     "size_basis": "face on hold (master prints RED MILL): mark decal on an 80 x 90 tin - provisional",
+     "size_basis": "flat atlas 80 dia, wrap 70 (Cinderpip / House Spice) - provisional",
      "provisional": true,
      "x_mm": 499.4,
      "fits_run": true

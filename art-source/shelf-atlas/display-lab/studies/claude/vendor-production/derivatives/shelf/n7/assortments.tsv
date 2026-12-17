@@ -28,4 +28,4 @@ tasting-counter	1	3	retail/nutricoven-embercup	Embercup	tin	95	102	95	87	#5b3a2a
 tasting-counter	1	4	retail/rootkind-kiosk	Rootkind	jar	100	105	100	58	#c99b5a	auto	flat atlas 100 dia, label 58 - provisional
 tasting-counter	1	5	retail/void-snacks-puff-pouches	Void Puffs	pouch	120	162	40	162	#2b2b3a	auto	flat atlas pouch 120x162, gusset 40 - provisional
 tasting-counter	1	6	retail/sap-soil-kiosk	Sapstone	jar	90	110	90	62	#5e6b5a	auto	flat atlas 90 dia, label 62 - provisional
-tasting-counter	1	7	studies/red-mill-counter-tin	Red Mill	tin	80	90	80	70	#b5262b	mark	face on hold (master prints RED MILL): mark decal on an 80 x 90 tin - provisional
+tasting-counter	1	7	studies/red-mill-counter-tin	Cinderpip	tin	80	90	80	70	#b5262b	auto	flat atlas 80 dia, wrap 70 (Cinderpip / House Spice) - provisional
