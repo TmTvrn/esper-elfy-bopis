@@ -1,0 +1,93 @@
+{
+  "asset": "tundra_belle_b5",
+  "model": "tundra_belle",
+  "study": "neon-batch-5",
+  "source_of_metrics": "reimported_glb_and_preflight",
+  "root_node_name": "tundra_belle",
+  "triangles": 4390,
+  "raw_gltf_vertices": 5551,
+  "welded_1e5_vertices": 2377,
+  "welded_1e5_connected_shells": 91,
+  "materials": 1,
+  "material_names": [
+    "M_TundraBelle_B5"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "texture_resolution": "1024x1024",
+  "textures": [
+    "textures/tundra_belle_b5_albedo.png",
+    "textures/tundra_belle_b5_orm.png",
+    "textures/tundra_belle_b5_normal.png",
+    "textures/tundra_belle_b5_emissive.png"
+  ],
+  "gltf_node_extras": {
+    "model": "tundra_belle",
+    "study": "neon-batch-5",
+    "expected_assemblies": 5
+  },
+  "bbox_min_blender_xyz": [
+    -0.498258,
+    -0.118984,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.498258,
+    0.118984,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.996516,
+    0.237968,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_non_manifold_edges": 0,
+  "welded_boundary_edges": 0,
+  "welded_inward_normal_shells": 0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "shell_contact_components": 5,
+  "expected_assemblies": 5,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "out_of_bounds_uvs": 0,
+  "opposing_mean_vn": 0,
+  "opposing_any_corner": 0,
+  "min_dot_mean_vn_gn": 0.912875,
+  "min_dot_corner_vn_gn": 0.707962,
+  "preflight_all_passed": true,
+  "preflight_checks_passed": 12,
+  "preflight_checks_total": 12,
+  "file_size_bytes": 1169328,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-5/tundra-belle/tundra_belle_b5.glb",
+      "  4390 triangles, 5551 positions, 5551 normals, 5551 UV0",
+      "  Mesh-local XYZ [-0.498258, 0, -0.118984] to [0.498258, 1, 0.118984], size [0.996516, 1, 0.237968]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "source_pack": "attic.glb (/tmp/tundra_belle_original.blend)",
+    "original_triangles": 5442,
+    "new_triangles": 4390,
+    "triangle_delta_pct": -19.33,
+    "original_bbox_size_blender_xyz": [
+      0.98343,
+      0.31849,
+      1.0
+    ],
+    "new_bbox_size_blender_xyz": [
+      0.996516,
+      0.237968,
+      1.0
+    ]
+  }
+}
