@@ -1,0 +1,121 @@
+{
+  "job_id": "retail/sunclub-splash-stencils",
+  "title": "Splash stencils",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/mark.png",
+  "method": "hand-traced lockup outline refined with cv2.grabCut (GC_INIT_WITH_MASK); bottom cut straight at y=327 where the pink 30 overlaps the pill",
+  "outline_px": [
+    [
+      84,
+      262
+    ],
+    [
+      100,
+      232
+    ],
+    [
+      140,
+      210
+    ],
+    [
+      205,
+      190
+    ],
+    [
+      212,
+      146
+    ],
+    [
+      252,
+      126
+    ],
+    [
+      260,
+      98
+    ],
+    [
+      316,
+      76
+    ],
+    [
+      344,
+      88
+    ],
+    [
+      368,
+      80
+    ],
+    [
+      396,
+      100
+    ],
+    [
+      436,
+      96
+    ],
+    [
+      452,
+      120
+    ],
+    [
+      476,
+      160
+    ],
+    [
+      700,
+      160
+    ],
+    [
+      756,
+      184
+    ],
+    [
+      782,
+      232
+    ],
+    [
+      786,
+      282
+    ],
+    [
+      772,
+      305
+    ],
+    [
+      730,
+      327
+    ],
+    [
+      100,
+      327
+    ],
+    [
+      84,
+      315
+    ]
+  ],
+  "crop_origin_px": [
+    74,
+    66
+  ],
+  "mark": "Sunclub wordmark pill with grinning sun in pink glasses",
+  "output_px": [
+    716,
+    269
+  ],
+  "alpha": true
+}

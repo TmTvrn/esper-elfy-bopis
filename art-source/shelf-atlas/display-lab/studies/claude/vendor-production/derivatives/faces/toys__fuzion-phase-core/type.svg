@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 877.01 184.7" width="877.01" height="184.7">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" font-style="italic" letter-spacing="2.4" x="438.5" y="125.8" text-anchor="middle" xml:space="preserve">PHASE CORE</text>
+</defs>
+<rect id="badge" x="8.5" y="8.5" width="860.01" height="167.7" rx="18" fill="#121214" stroke="#d4a437" stroke-width="5" stroke-linejoin="round"/>
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#3a3b3f" stroke="#3a3b3f" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#d7dadf"/></g>
+</svg>

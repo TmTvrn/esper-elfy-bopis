@@ -1,0 +1,92 @@
+{
+  "job_id": "toys/night-owl-veyr-scout",
+  "title": "Veyr Scout",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.txt",
+  "placement": {
+    "board": "veyr",
+    "note": "The Veyr’s two lights inspired a pair of full-height tracks.",
+    "stage": "placed"
+  },
+  "status": "partial",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/type.svg",
+  "method": "tools/lettering.py build",
+  "svg_size": [
+    393.09,
+    206.52
+  ],
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "file": "InterDisplay-ExtraBoldItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "VEYR",
+    "SCOUT"
+  ],
+  "lettering_spec": {
+    "badge": {
+      "shape": "rect",
+      "fill": "#16171b",
+      "rx": 10
+    },
+    "padding": 26,
+    "lines": [
+      {
+        "text": "Veyr",
+        "font": "Inter Display",
+        "weight": 900,
+        "italic": true,
+        "size": 110,
+        "tracking": 0.06,
+        "case": "upper",
+        "fill": "#cfd2d8",
+        "outline": {
+          "color": "#4a4c52",
+          "width": 4
+        }
+      },
+      {
+        "text": "Scout",
+        "font": "Inter Display",
+        "weight": 800,
+        "italic": true,
+        "size": 54,
+        "tracking": 0.08,
+        "case": "upper",
+        "fill": "#e3a21c",
+        "gap": 10
+      }
+    ],
+    "mark_lines": 1,
+    "source": {
+      "board": "veyr",
+      "prompt": "toys/night-owl-veyr-scout.txt",
+      "proposed_use": "Veyr Scout",
+      "files": [
+        "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png"
+      ],
+      "notes": "Stamped slanted brushed-silver VEYR with small gold SCOUT in the same family, re-set in Inter Display Black/ExtraBold Italic. Master sets them on one line; the editable lockup stacks them so the plate reads at shelf height. No other words."
+    },
+    "name": "type"
+  },
+  "status_note": "Unboxed product: no pack face in the master; see notes.md"
+}

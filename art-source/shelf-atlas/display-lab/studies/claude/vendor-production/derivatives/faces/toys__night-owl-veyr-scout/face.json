@@ -1,0 +1,46 @@
+{
+  "job_id": "toys/night-owl-veyr-scout",
+  "title": "Veyr Scout",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+  "master_px": [
+    1536,
+    1024
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.txt",
+  "placement": {
+    "board": "veyr",
+    "note": "The Veyr’s two lights inspired a pair of full-height tracks.",
+    "stage": "placed"
+  },
+  "status": "partial",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/face.png",
+  "quad": [
+    [
+      180.0,
+      690.0
+    ],
+    [
+      1370.0,
+      690.0
+    ],
+    [
+      1376.0,
+      782.0
+    ],
+    [
+      174.0,
+      782.0
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the straight front lip of the display plinth (the only printed face; product is shown unboxed per prompt)",
+  "face": "plinth lip with VEYR SCOUT",
+  "output_px": [
+    1196,
+    92
+  ],
+  "alpha": true,
+  "status_note": "Unboxed product: no pack face in the master; see notes.md"
+}

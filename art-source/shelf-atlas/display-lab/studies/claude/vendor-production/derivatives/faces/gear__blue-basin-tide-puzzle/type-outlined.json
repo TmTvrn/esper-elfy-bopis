@@ -1,0 +1,84 @@
+{
+  "job_id": "gear/blue-basin-tide-puzzle",
+  "title": "Pocket tide puzzle",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/type-outlined.svg",
+  "method": "tools/lettering.py build",
+  "svg_size": [
+    592.1,
+    194.29
+  ],
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    },
+    {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false,
+      "file": "Inter-Medium.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "BLUE BASIN",
+    "TIDE PUZZLE"
+  ],
+  "lettering_spec": {
+    "badge": {
+      "shape": "rect",
+      "fill": "#1d2d4f",
+      "rx": 6
+    },
+    "padding": 28,
+    "lines": [
+      {
+        "text": "Blue Basin",
+        "font": "Caladea",
+        "weight": 700,
+        "size": 96,
+        "tracking": 0.01,
+        "case": "upper",
+        "fill": "#f1ebdc"
+      },
+      {
+        "text": "Tide Puzzle",
+        "font": "Inter",
+        "weight": 500,
+        "size": 34,
+        "tracking": 0.22,
+        "case": "upper",
+        "fill": "#f1ebdc",
+        "gap": 30
+      }
+    ],
+    "mark_lines": 1,
+    "source": {
+      "board": "water",
+      "prompt": "gear/blue-basin-tide-puzzle.txt",
+      "proposed_use": "Blue Basin Tide Puzzle",
+      "files": [
+        "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg"
+      ]
+    },
+    "name": "type"
+  }
+}

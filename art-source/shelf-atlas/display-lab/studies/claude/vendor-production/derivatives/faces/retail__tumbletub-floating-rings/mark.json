@@ -1,0 +1,124 @@
+{
+  "job_id": "retail/tumbletub-floating-rings",
+  "title": "Floating wave rings",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.png",
+  "method": "tools/cutout.py --mode grabcut --rect 14,14,1157,230 --pad 8 --shadow drop on crop (40,100,1225,365); then the mint e (lost against the mint tub wall) added from a hand-traced outline refined by cv2.grabCut",
+  "cutout_report": {
+    "output": {
+      "width": 1159,
+      "height": 247,
+      "path": "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/mark.png"
+    },
+    "bbox": [
+      19,
+      15,
+      1143,
+      231
+    ],
+    "pad": 8,
+    "background": {
+      "rgb": [
+        172,
+        204,
+        183
+      ],
+      "noise_p90": 24.89,
+      "ring_px": 4,
+      "ring_outlier_fraction": 0.09
+    },
+    "mode": "grabcut",
+    "mode_requested": "grabcut",
+    "params": {
+      "feather": 0.7,
+      "pad": 8,
+      "rect": [
+        14,
+        14,
+        1157,
+        230
+      ],
+      "holes": "auto",
+      "tol": 0.0,
+      "min_speck": 48,
+      "shadow": "drop",
+      "choke": 0.0
+    },
+    "alpha_coverage_pct": 51.05,
+    "fringe_score": 91.23,
+    "halo_ratio": 0.148,
+    "soft_edge_ratio": 1.53,
+    "touches_border": false,
+    "confidence": 0.596
+  },
+  "e_outline_px": [
+    [
+      703,
+      237
+    ],
+    [
+      720,
+      207
+    ],
+    [
+      770,
+      190
+    ],
+    [
+      813,
+      203
+    ],
+    [
+      830,
+      230
+    ],
+    [
+      827,
+      263
+    ],
+    [
+      830,
+      297
+    ],
+    [
+      817,
+      323
+    ],
+    [
+      773,
+      337
+    ],
+    [
+      727,
+      320
+    ],
+    [
+      703,
+      277
+    ]
+  ],
+  "crop_origin_px": [
+    51,
+    107
+  ],
+  "mark": "TumbleTub inflated multicolour wordmark",
+  "output_px": [
+    1159,
+    247
+  ],
+  "alpha": true
+}

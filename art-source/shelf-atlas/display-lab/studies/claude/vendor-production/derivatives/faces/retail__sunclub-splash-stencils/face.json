@@ -1,0 +1,45 @@
+{
+  "job_id": "retail/sunclub-splash-stencils",
+  "title": "Splash stencils",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.txt",
+  "placement": {
+    "board": "water",
+    "note": null,
+    "stage": "master"
+  },
+  "status": "ready",
+  "worker": "W4",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+  "quad": [
+    [
+      0,
+      0
+    ],
+    [
+      864,
+      0
+    ],
+    [
+      864,
+      1152
+    ],
+    [
+      0,
+      1152
+    ]
+  ],
+  "method": "full-frame flat print artwork (master is the package front itself, no room background); identity copy as RGBA",
+  "face": "front panel",
+  "output_px": [
+    864,
+    1152
+  ],
+  "alpha": true
+}
