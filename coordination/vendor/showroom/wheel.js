@@ -1,0 +1,131 @@
+const $=id=>document.getElementById(id)
+const index=$('data')
+const {toys,film}=JSON.parse(index.textContent)
+index.remove()
+const video=$('movie'),shelf=$('choices'),home=$('home'),room=$('room'),viewer=$('viewer')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const tiles=[]
+let at=0,mode='browse',movieChosen=!reduced.matches,paused=reduced.matches
+const wantsFilm=()=>!at&&mode==='browse'&&movieChosen
+const image=entry=>entry.title+' on the Wonder Wheel shop floor'
+const performanceLabels=['Play film','Pause film']
+
+function showPause(){
+  const playing=!video.paused
+  $('pause').setAttribute('aria-label',performanceLabels[+playing])
+  $('pause').className=playing?'':'stopped'
+}
+function projection(){
+  const enabled=wantsFilm()
+  $('pause').hidden=video.hidden=!enabled
+  $('alternate').hidden=at!==0||!!video.error
+  $('alternate').textContent=enabled?'See the aisle':'Watch the film'
+  if(enabled&&!paused&&!document.hidden){
+    video.play().catch(()=>{if(wantsFilm())showPause()})
+  }else video.pause()
+  showPause()
+}
+video.onplay=video.onpause=showPause
+video.onerror=()=>{movieChosen=false;projection()}
+video.src=film
+$('alternate').onclick=()=>{
+  movieChosen=!movieChosen
+  if(movieChosen)paused=false
+  projection()
+}
+$('pause').onclick=()=>{paused=!video.paused;projection()}
+document.addEventListener('visibilitychange',projection)
+reduced.addEventListener('change',()=>{
+  if(reduced.matches){paused=true;projection()}
+})
+
+function select(i,focus=false){
+  at=(i+toys.length)%toys.length
+  const info=toys[at]
+  document.documentElement.style.setProperty('--accent',info.accent)
+  $('number').textContent=String(at+1).padStart(2,'0')
+  $('title').textContent=info.title
+  $('title').classList.toggle('long',info.title.length>11)
+  $('subtitle').textContent=info.subtitle
+  $('detail').textContent=info.detail
+  $('open').firstElementChild.textContent=info.button
+  $('still').alt=image(info)
+  $('still').src=info.photo
+  tiles.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===at)))
+  const tile=tiles[at]
+  if(focus)tile.focus({preventScroll:true})
+  // Keep touch selection visible without moving the main page vertically.
+  const {left,right}=tile.getBoundingClientRect()
+  const bounds=shelf.getBoundingClientRect()
+  if(shelf.scrollWidth>shelf.clientWidth&&(right>bounds.right-8||left<bounds.left+8))
+    shelf.scrollTo({left:shelf.scrollLeft+left-bounds.left-(bounds.width-tile.clientWidth)/2,
+      behavior:reduced.matches?'instant':'smooth'})
+  projection()
+}
+function leave(){
+  if(mode==='browse')return
+  mode='browse'
+  viewer.replaceChildren()
+  room.hidden=true
+  home.hidden=false
+  select(at)
+  $('open').focus({preventScroll:true})
+}
+function openToy(){
+  mode='play'
+  projection()
+  home.hidden=true
+  room.hidden=false
+  const {title,app}=toys[at]
+  $('active').textContent=title
+  const frame=document.createElement('iframe')
+  frame.title=title
+  frame.addEventListener('load',()=>{
+    // The eight documents are all trusted, local builds. An inner demo
+    // may consume Escape to dismiss a portrait, carton or detail view.
+    if(!frame.isConnected)return
+    const inner=frame.contentWindow
+    inner.addEventListener('keydown',e=>{
+      if(e.key!=='Escape'||e.repeat)return
+      const doc=inner.document
+      if(doc.body.dataset.mode==='box'||doc.querySelector('dialog[open]'))return
+      queueMicrotask(()=>{if(!e.defaultPrevented&&frame.isConnected)leave()})
+    },true)
+    inner.focus()
+  })
+  frame.srcdoc=app
+  viewer.replaceChildren(frame)
+}
+function advance(by){
+  select(at+by)
+  if(mode==='play')openToy()
+}
+$('leave').onclick=leave
+$('open').onclick=openToy
+for(const button of document.querySelectorAll('[data-step]'))
+  button.onclick=()=>advance(Number(button.dataset.step))
+
+for(const [i,entry] of toys.entries()){
+  const tile=document.createElement('button')
+  const thumb=new Image()
+  thumb.src=entry.photo
+  thumb.alt=''
+  tile.append(thumb,document.createTextNode(entry.title))
+  tile.onclick=()=>{
+    if(at===i)openToy()
+    else select(i)
+  }
+  tiles.push(tile)
+  shelf.append(tile)
+}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='Escape')leave()
+  if(mode==='play')return
+  const keys={ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:toys.length-1}
+  if(Object.hasOwn(keys,e.key)){
+    e.preventDefault()
+    select(keys[e.key],true)
+  }
+})
+select(0)

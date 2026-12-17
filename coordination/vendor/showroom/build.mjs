@@ -1,0 +1,69 @@
+// Rebuild the eight toys from their own sources and keep each in a separate
+// document. Only the chosen toy gets a WebGL context or an audio graph.
+import {readFileSync,writeFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath,pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+
+const here=new URL('.',import.meta.url)
+const lab=new URL('../../../art-source/shelf-atlas/display-lab/',here)
+const read=name=>readFileSync(new URL(name,here),'utf8')
+const uri=(bytes,type)=>'data:'+type+';base64,'+bytes.toString('base64')
+const machine=async id=>import(new URL('../'+id+'/build.mjs',here))
+
+export const program=[
+  ['marquee','rainfilm','SipZip','The rain catcher','Meet SipZip','Follow the drops through a glass visor. Turn the blue creature and compare three bottles with the drawings that started it all.','#78f7ee'],
+  ['boatyard','boatyard','Blueberry Current','Five sails','Set sail','Unbox the split-hull racer or go straight to the pool. Release the bulb at just the right moment to land in the yellow ring.','#ffa7b7'],
+  ['deepglow','deepglow','Deep Glow','Cave creatures','Crack the geode','Open the rock to unfurl a 26-blade fan. Pick a case to look inside, then flip it for the original Save Sparky painting.','#88efd7'],
+  ['gunkworks','gunkworks','Gunkworks','Goo Crew','Meet Bubblepox','Open the window carton and take the tray out. A small squeeze and a stir bring a fresh batch of bubbles to life.','#d2f883'],
+  ['goowells','goowells','Sludge Wink','Twin wells','Try the wells','Turn the little take-home kit. Pop the lime well and tip the pink one to see what comes out.','#ffadce'],
+  ['canal','canal','Canal Races','At the lock','Start a race','Pull the red lever and watch the boats. Pick a color before the second gate opens to back your favorite.','#88ddff'],
+  ['pour','pour','The Daily Pour','The folding room','Fold the carton','Follow the ring cup from the printed sheet to the finished carton. Look for the artwork that wraps around each corner.','#ffcf94'],
+  ['turntable','pondpals','Save Sparky','Sculpt studio','Turn the toys','Start with Dewdrop Minnow. Spin the figures, compare with the old toys or match each detail to the original square paintings.','#ccb0ff']
+].map(([id,shot,title,subtitle,button,detail,accent])=>({id,shot,title,subtitle,button,detail,accent}))
+function art(shot){
+  assert(/^[a-z]+$/.test(shot))
+  const bytes=readFileSync(new URL('studies/astra/production/store/'+shot+'.webp',lab))
+  assert(bytes.toString('ascii',8,12)==='WEBP','Check the floor capture for '+shot)
+  return uri(bytes,'image/webp')
+}
+async function build(id){
+  if(id==='pour'){
+    const file=fileURLToPath(new URL('studies/astra/finishing/pour/build.mjs',lab))
+    return execFileSync(process.execPath,[file],{encoding:'utf8',maxBuffer:6*1024*1024})
+  }
+  const tool=await machine(id)
+  if(id==='turntable'){
+    const casts=['dewdrop_minnow','bubblepox','gazestone','quakebelly','corona','sulkstone','fangvial','keybrat','gloaming_daub']
+    return tool.page(await tool.collection(casts))
+  }
+  return tool.page()
+}
+export async function catalog(){
+  const result=[]
+  for(const entry of program){
+    const app=await build(entry.id)
+    assert(app.toLowerCase().includes('<!doctype html>'),entry.id)
+    assert(app.includes('Permission is hereby granted'),entry.id+' needs the Three.js license')
+    assert(!/<(?:iframe|script|link) [^>]*(?:src|href)=["']https?:/i.test(app),entry.id)
+    assert(!/shelf-atlas\/(?:research\/photos|media\/scenes)\//.test(app))
+    result.push({...entry,photo:art(entry.shot),app})
+  }
+  return result
+}
+export async function page(){
+  const toys=await catalog()
+  const clip=readFileSync(new URL('prints/motion/sipzip.webm',lab))
+  assert.equal(clip.readUInt32BE(),0x1a45dfa3)
+  const data=JSON.stringify({toys,film:uri(clip,'video/webm')}).replaceAll('<','\\u003c')
+  return read('index.html').replace('/*SKIN*/',()=>read('wheel.css'))
+    .replace('/*SHOW*/',()=>read('wheel.js')).replace('/*DATA*/',()=>data)
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const out=process.argv[2]
+  if(!out?.endsWith('.html')||pathToFileURL(out).href===new URL('index.html',here).href)
+    throw Error('Choose a separate destination HTML for the private edition.')
+  const html=await page()
+  writeFileSync(out,html)
+  console.log(out+' · '+program.length+' toys · '+Buffer.byteLength(html)+' bytes')
+}
