@@ -1,0 +1,1147 @@
+{
+  "asset": "ice_maw",
+  "display_name": "Rimefang",
+  "gallery_source_id": 7,
+  "department": "Frostbound",
+  "model": "ice_maw",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "ice_maw",
+  "expected_assemblies": 1,
+  "triangles": 3242,
+  "raw_gltf_vertices": 6220,
+  "welded_1e5_vertices": 1779,
+  "welded_1e5_connected_shells": 79,
+  "materials": 1,
+  "material_names": [
+    "M_IceMaw"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "ice_maw",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.294527,
+    -0.454905,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.294527,
+    0.454905,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.589055,
+    0.909811,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1779,
+    "welded_shells": 79,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.838553,
+    "min_dot_corner": 0.477088,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3802752,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ice_maw/ice_maw.glb",
+      "  3242 triangles, 6220 positions, 6220 normals, 6220 UV0",
+      "  Mesh-local XYZ [-0.294527, 0, -0.454905] to [0.294527, 1, 0.454905], size [0.589055, 1, 0.909811]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_station_glb_raw_triangles": 1706,
+    "original_station_glb_unique_triangles": 853,
+    "original_station_glb_note": "Original station.glb ice_maw was a vertex-color-only mesh with 50% back-to-back duplicate faces, 0 UVs, 97 non-manifold edges, and 32 disconnected components.",
+    "new_triangles": 3242,
+    "raw_reduction_pct": -90.04,
+    "original_dims_blender_xyz": [
+      0.59694,
+      0.90017,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.589055,
+      0.909811,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "single_ski",
+      "role": "ski",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0118614,
+      "rect": [
+        0.01,
+        0.745,
+        0.34,
+        0.99
+      ]
+    },
+    {
+      "name": "pedestal_lower",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0090155,
+      "rect": [
+        0.513,
+        0.6563,
+        0.603,
+        0.732
+      ]
+    },
+    {
+      "name": "pedestal_upper",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0159911,
+      "rect": [
+        0.609,
+        0.6563,
+        0.699,
+        0.732
+      ]
+    },
+    {
+      "name": "pedestal_crag_l",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0031022,
+      "rect": [
+        0.705,
+        0.6563,
+        0.795,
+        0.732
+      ]
+    },
+    {
+      "name": "pedestal_crag_r",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0031022,
+      "rect": [
+        0.801,
+        0.6563,
+        0.891,
+        0.732
+      ]
+    },
+    {
+      "name": "body_core",
+      "role": "ice_body",
+      "verts": 68,
+      "tris": 132,
+      "vol": 0.0439839,
+      "rect": [
+        0.35,
+        0.745,
+        0.67,
+        0.99
+      ]
+    },
+    {
+      "name": "body_front",
+      "role": "ice_body",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.012606,
+      "rect": [
+        0.68,
+        0.87,
+        0.84,
+        0.99
+      ]
+    },
+    {
+      "name": "body_rear",
+      "role": "ice_body",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0149835,
+      "rect": [
+        0.85,
+        0.87,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "cheek_mass_l",
+      "role": "ice_body",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0074078,
+      "rect": [
+        0.68,
+        0.745,
+        0.835,
+        0.86
+      ]
+    },
+    {
+      "name": "cheek_mass_r",
+      "role": "ice_body",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.007493,
+      "rect": [
+        0.845,
+        0.745,
+        0.99,
+        0.86
+      ]
+    },
+    {
+      "name": "dorsal_peak_1",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0034241,
+      "rect": [
+        0.013,
+        0.6563,
+        0.1295,
+        0.732
+      ]
+    },
+    {
+      "name": "dorsal_peak_2",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0025205,
+      "rect": [
+        0.1355,
+        0.6563,
+        0.252,
+        0.732
+      ]
+    },
+    {
+      "name": "dorsal_peak_3",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0019893,
+      "rect": [
+        0.258,
+        0.6563,
+        0.3745,
+        0.732
+      ]
+    },
+    {
+      "name": "rear_tail_spike",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0015879,
+      "rect": [
+        0.3805,
+        0.6563,
+        0.497,
+        0.732
+      ]
+    },
+    {
+      "name": "cheek_blade_l",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0020936,
+      "rect": [
+        0.013,
+        0.5747,
+        0.1295,
+        0.6503
+      ]
+    },
+    {
+      "name": "cheek_blade_r",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0019919,
+      "rect": [
+        0.1355,
+        0.5747,
+        0.252,
+        0.6503
+      ]
+    },
+    {
+      "name": "flank_blade_l",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0022942,
+      "rect": [
+        0.258,
+        0.5747,
+        0.3745,
+        0.6503
+      ]
+    },
+    {
+      "name": "flank_blade_r",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0023934,
+      "rect": [
+        0.3805,
+        0.5747,
+        0.497,
+        0.6503
+      ]
+    },
+    {
+      "name": "shoulder_fin_l",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0010684,
+      "rect": [
+        0.013,
+        0.493,
+        0.1295,
+        0.5687
+      ]
+    },
+    {
+      "name": "shoulder_fin_r",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0010696,
+      "rect": [
+        0.1355,
+        0.493,
+        0.252,
+        0.5687
+      ]
+    },
+    {
+      "name": "rear_spur_l",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0007785,
+      "rect": [
+        0.258,
+        0.493,
+        0.3745,
+        0.5687
+      ]
+    },
+    {
+      "name": "rear_spur_r",
+      "role": "ice_spike",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0007564,
+      "rect": [
+        0.3805,
+        0.493,
+        0.497,
+        0.5687
+      ]
+    },
+    {
+      "name": "forehead_crest",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0039604,
+      "rect": [
+        0.897,
+        0.6563,
+        0.987,
+        0.732
+      ]
+    },
+    {
+      "name": "brow_horn_l",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0024172,
+      "rect": [
+        0.513,
+        0.5747,
+        0.603,
+        0.6503
+      ]
+    },
+    {
+      "name": "brow_cheek_l",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0018078,
+      "rect": [
+        0.609,
+        0.5747,
+        0.699,
+        0.6503
+      ]
+    },
+    {
+      "name": "brow_horn_r",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0024172,
+      "rect": [
+        0.705,
+        0.5747,
+        0.795,
+        0.6503
+      ]
+    },
+    {
+      "name": "brow_cheek_r",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0018078,
+      "rect": [
+        0.801,
+        0.5747,
+        0.891,
+        0.6503
+      ]
+    },
+    {
+      "name": "upper_lip_ridge",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0008222,
+      "rect": [
+        0.897,
+        0.5747,
+        0.987,
+        0.6503
+      ]
+    },
+    {
+      "name": "jaw_chin_center",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0016357,
+      "rect": [
+        0.513,
+        0.493,
+        0.603,
+        0.5687
+      ]
+    },
+    {
+      "name": "jaw_front_l",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011038,
+      "rect": [
+        0.609,
+        0.493,
+        0.699,
+        0.5687
+      ]
+    },
+    {
+      "name": "jaw_rear_l",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0017309,
+      "rect": [
+        0.705,
+        0.493,
+        0.795,
+        0.5687
+      ]
+    },
+    {
+      "name": "jaw_front_r",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0011038,
+      "rect": [
+        0.801,
+        0.493,
+        0.891,
+        0.5687
+      ]
+    },
+    {
+      "name": "jaw_rear_r",
+      "role": "ice_plate",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0017309,
+      "rect": [
+        0.897,
+        0.493,
+        0.987,
+        0.5687
+      ]
+    },
+    {
+      "name": "maw_cavern",
+      "role": "maw_dark",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.005857,
+      "rect": [
+        0.798,
+        0.012,
+        0.892,
+        0.115
+      ]
+    },
+    {
+      "name": "eye_socket_l",
+      "role": "maw_dark",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0004078,
+      "rect": [
+        0.898,
+        0.068,
+        0.99,
+        0.115
+      ]
+    },
+    {
+      "name": "eye_socket_r",
+      "role": "maw_dark",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0004078,
+      "rect": [
+        0.898,
+        0.012,
+        0.99,
+        0.06
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "eye",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0002134,
+      "rect": [
+        0.798,
+        0.125,
+        0.892,
+        0.228
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "eye",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0002134,
+      "rect": [
+        0.898,
+        0.125,
+        0.99,
+        0.228
+      ]
+    },
+    {
+      "name": "fang_center",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0001479,
+      "rect": [
+        0.543,
+        0.123,
+        0.5983,
+        0.227
+      ]
+    },
+    {
+      "name": "fang_mid_l",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.00015,
+      "rect": [
+        0.6043,
+        0.123,
+        0.6595,
+        0.227
+      ]
+    },
+    {
+      "name": "fang_mid_r",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000132,
+      "rect": [
+        0.6655,
+        0.123,
+        0.7208,
+        0.227
+      ]
+    },
+    {
+      "name": "fang_tusk_l",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002105,
+      "rect": [
+        0.7268,
+        0.123,
+        0.782,
+        0.227
+      ]
+    },
+    {
+      "name": "fang_tusk_r",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002092,
+      "rect": [
+        0.543,
+        0.013,
+        0.5983,
+        0.117
+      ]
+    },
+    {
+      "name": "fang_cheek_l",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000104,
+      "rect": [
+        0.6043,
+        0.013,
+        0.6595,
+        0.117
+      ]
+    },
+    {
+      "name": "fang_cheek_r",
+      "role": "fang",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.000121,
+      "rect": [
+        0.6655,
+        0.013,
+        0.7208,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_0_center",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0003491,
+      "rect": [
+        0.013,
+        0.123,
+        0.0813,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_1_in_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.000103,
+      "rect": [
+        0.0873,
+        0.123,
+        0.1556,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_2_in_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 9.99e-05,
+      "rect": [
+        0.1616,
+        0.123,
+        0.2299,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_3_sec_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0002307,
+      "rect": [
+        0.2359,
+        0.123,
+        0.3041,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_4_sec_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0002156,
+      "rect": [
+        0.3101,
+        0.123,
+        0.3784,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_5_cor_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001123,
+      "rect": [
+        0.3844,
+        0.123,
+        0.4527,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_6_cor_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001065,
+      "rect": [
+        0.4587,
+        0.123,
+        0.527,
+        0.227
+      ]
+    },
+    {
+      "name": "icicle_7_chk_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001441,
+      "rect": [
+        0.013,
+        0.013,
+        0.0813,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_8_chk_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0001388,
+      "rect": [
+        0.0873,
+        0.013,
+        0.1556,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_9_mid_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.04e-05,
+      "rect": [
+        0.1616,
+        0.013,
+        0.2299,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_10_mid_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 7.84e-05,
+      "rect": [
+        0.2359,
+        0.013,
+        0.3041,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_11_rr_l",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 5.41e-05,
+      "rect": [
+        0.3101,
+        0.013,
+        0.3784,
+        0.117
+      ]
+    },
+    {
+      "name": "icicle_12_rr_r",
+      "role": "icicle",
+      "verts": 17,
+      "tris": 30,
+      "vol": 4.8e-05,
+      "rect": [
+        0.3844,
+        0.013,
+        0.4527,
+        0.117
+      ]
+    },
+    {
+      "name": "snow_crest_top",
+      "role": "snow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0021472,
+      "rect": [
+        0.013,
+        0.403,
+        0.147,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_crest_hi",
+      "role": "snow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0035893,
+      "rect": [
+        0.153,
+        0.403,
+        0.287,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_crest_mid",
+      "role": "snow",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0032293,
+      "rect": [
+        0.293,
+        0.403,
+        0.427,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_crest_fore",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0012973,
+      "rect": [
+        0.433,
+        0.403,
+        0.567,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_back_slope",
+      "role": "snow",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0023549,
+      "rect": [
+        0.573,
+        0.403,
+        0.707,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_back_lower",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0015489,
+      "rect": [
+        0.713,
+        0.403,
+        0.847,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_flank_hi_l",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.002099,
+      "rect": [
+        0.853,
+        0.403,
+        0.987,
+        0.477
+      ]
+    },
+    {
+      "name": "snow_flank_hi_r",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0020791,
+      "rect": [
+        0.013,
+        0.323,
+        0.147,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_flank_mid_l",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0014831,
+      "rect": [
+        0.153,
+        0.323,
+        0.287,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_flank_mid_r",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0014522,
+      "rect": [
+        0.293,
+        0.323,
+        0.427,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_cheek_cap_l",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0011055,
+      "rect": [
+        0.433,
+        0.323,
+        0.567,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_cheek_cap_r",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0010864,
+      "rect": [
+        0.573,
+        0.323,
+        0.707,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_rear_cap_l",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0009671,
+      "rect": [
+        0.713,
+        0.323,
+        0.847,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_rear_cap_r",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0009687,
+      "rect": [
+        0.853,
+        0.323,
+        0.987,
+        0.397
+      ]
+    },
+    {
+      "name": "snow_brow_frost_l",
+      "role": "snow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004232,
+      "rect": [
+        0.013,
+        0.243,
+        0.147,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_brow_frost_r",
+      "role": "snow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0004192,
+      "rect": [
+        0.153,
+        0.243,
+        0.287,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_ski_mid",
+      "role": "snow",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010296,
+      "rect": [
+        0.293,
+        0.243,
+        0.427,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_ski_front",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.000654,
+      "rect": [
+        0.433,
+        0.243,
+        0.567,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_ski_l",
+      "role": "snow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003241,
+      "rect": [
+        0.573,
+        0.243,
+        0.707,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_ski_r",
+      "role": "snow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0003377,
+      "rect": [
+        0.713,
+        0.243,
+        0.847,
+        0.317
+      ]
+    },
+    {
+      "name": "snow_ski_rear",
+      "role": "snow",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0006933,
+      "rect": [
+        0.853,
+        0.243,
+        0.987,
+        0.317
+      ]
+    }
+  ]
+}
