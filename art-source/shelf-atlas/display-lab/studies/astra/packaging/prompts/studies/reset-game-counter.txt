@@ -1,0 +1,9 @@
+References
+../../references/reset/reset-scene.png
+../../references/chargepoint/chargepoint-scene.png
+
+Study
+A proposed return station for spent game demo packs, separate from new stock.
+
+Prompt
+Make a close, level photograph of a compact return dock beside a shelf of charged mini packs. Use the oversized sage return arrow and rough red-orange dot from the first image on a near-black recessed panel. Shape the inside curve around a single horizontal slot, with the dot exactly above the thumb recess. The only type is “RESET” and “RETURN DEMO PACKS”. Show one demo pack half seated, with the same brushed rim, black face and green ring as the sealed ChargePoint pair visible in soft focus on a separate shelf to one side. Keep the intake clear, the sign easy to read and the lighting natural. No person, desk scene or web controls.

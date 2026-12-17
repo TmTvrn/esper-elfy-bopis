@@ -1,0 +1,11 @@
+DoodleVolt • Drawing tools • Draft
+The product design is a working proposal.
+
+References
+../../references/doodlevolt/doodlevolt-logo.png
+../../references/doodlevolt/doodlevolt-scene.png
+
+Prompt
+Photograph one open landscape-format drawing kit on a dark work surface. Fill the lid with the supplied “DoodleVolt Art Supplies” lettering, preserving the yellow scribbled crown, white dry-brush streak through the blue D and sharp lightning-bolt V. Echo the scene’s torn paper strips and bright paint flecks on the insert.
+
+Nest three actual drawing tools below their matching swatches on black paper. A yellow wax crayon leaves a grainy crown. A golden chisel marker cuts the sharp V in two strokes. A flat white paintbrush leaves a broken stripe across cobalt. Match the width, color and grain of every sample to the corresponding logo stroke. Show the complete box. No people, animals, web controls or additional copy.

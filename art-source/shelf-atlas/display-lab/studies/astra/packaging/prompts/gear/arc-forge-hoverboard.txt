@@ -1,0 +1,9 @@
+References
+../../references/arc-forge/arc-forge-logo.png
+../../references/arc-forge/arc-forge-scene.png
+
+Study
+Proposed carving hoverboard with directional lights.
+
+Prompt
+Make a 2:1 ride-on department print for “ARC FORGE”. Keep the first image’s lime star, swordlike silver slash and split lettering. Borrow the second image’s sweeping turn and huge metallic glint. Shoot low beside a single wheel-free hoverboard banking left over a graphite test track. Show a slim wedge of clear air above its curved shadow. A four-point metal star spans the nose. Its left tip burns lime while the other three tips sit dim behind smoked glass. Repeat the star in shallow grooves across the two orange grip pads. Keep the outer deck silhouette clear. One wordmark at upper left, no rider, road vehicles, performance claims or web graphics.

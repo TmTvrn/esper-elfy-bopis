@@ -48,4 +48,6 @@ Check an item when its idea appears in a reviewed BOPIS asset. Add a link to tha
 - [ ] **Garden details** · Fit the Stillgrove bowl to its terrace. Compare Garden Eden at pot and bed scale. Test the flock roller and folding cart as accessories.
 - [ ] **Hidden workshop** · Walk through Mike’s rock arch to collectibles and goo. Look back toward the entrance. Compare the miniature Latch hideout with the full-size experience.
 - [ ] **Music graphics** · Try Jireh’s raised silver and lime brush type on the RIFT echo drums. Discard all hauling imagery.
+- [ ] **Tabletop play** · Try the second Jireh badge as an Updraft air game. Connect the two Pop Ops studies. Check that the asteroid’s star hub can trigger the expanding cloud and that the cloud resets.
+- [ ] **Portal** · Pair Renewal’s cyan rim with the Fort Collins split scene. Turn the wheel and check that the same arch lines up across the luminous seam.
 - [ ] **Next pass** · Review the remaining [source folders](../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) for viable products. Keep unresolved names and uses open until selected.

@@ -1,0 +1,10 @@
+References
+../../references/melt-house/melt-house-logo.png
+../../references/melt-house/melt-house-scene.png
+../../references/steven-casteel/steven-casteel-red-lacquer.png
+
+Study
+Melt House · Red lacquer study. Optional detail pass after the base design is chosen. Supply that design first.
+
+Prompt
+Make one close product detail for Melt House. Match the approved design’s silhouette, lettering, camera and scale. Pull one glossy red stroke along a menu topper. Keep the highlight uninterrupted where two letters join. Take the red lacquer finish from the last image only. Let the surface catch a broad key light and a thin rim light. Show the junction with the adjoining material so that thickness and surface treatment are visible. Keep the rest of the design unchanged. Omit the designer’s name, initials, sample background, new copy and all web graphics.
