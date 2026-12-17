@@ -21,6 +21,8 @@ const { CollisionWorld } = await import(G+'game/collision-world.js')
 const { liftRide, inCar } = await import(L+'lift.js')
 const { shaft } = await import(L+'lift-shaft.js')
 const { freightShaft, inFreightCar } = await import(L+'freight.js')
+const { lanes } = await import(L+'checkout.js')
+const E=lanes[0].x, F=lanes[1].x // express and family lane centres, from the build
 const { world } = buildFloor()
 
 // ---- Footprints (metres). P is the pivot that stays on the polyline. ----
@@ -47,12 +49,12 @@ export const ROUTES=[
   {id:'A2',name:'Snack Express -> Lantern Lift 01 -> 02 terrace',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[10.86,3.0],[10.86,2.2],[0,2.2],[0,9.38],[6.35,9.38],lantern],ride:'lantern'},
     {level:1,pts:[lantern,[6.35,4.6],[-0.2,4.6]]}]},
-  {id:'B1',name:'Entrance -> checkout lane 01 (straight lane line) -> doors',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11.5],[-11.3,11.5],[-11.3,3.2],[-1,3.2],[0,-1.6]]}]},
+  {id:'B1',name:'Entrance -> checkout lane 01 (straight lane line, x '+E+') -> doors',vehicles:['shopper','cart'],legs:[
+    {level:0,pts:[[0,-1.6],[0,11.5],[E,11.5],[E,3.2],[-1,3.2],[0,-1.6]]}]},
   {id:'B1b',name:'Entrance -> lane 01 with jog west of the column -> pickup bypass',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11.5],[-11.3,11.5],[-11.3,7.6],[-11.75,7.0],[-11.75,3.2],[-8.85,2.0]]}]},
+    {level:0,pts:[[0,-1.6],[0,11.5],[E,11.5],[E,7.6],[E-.45,7.0],[E-.45,3.2],[-8.85,2.0]]}]},
   {id:'B2',name:'Entrance -> checkout lane 02 -> pickup counter',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11.5],[-7.9,11.5],[-7.9,3.2],[-8.85,2.0]]}]},
+    {level:0,pts:[[0,-1.6],[0,11.5],[F,11.5],[F,3.2],[-8.85,2.0]]}]},
   {id:'B3',name:'Entrance -> pickup counter (bypass lanes)',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[0,-1.6],[0,2.2],[-8.85,2.0]]}]},
   {id:'C',name:'Entrance -> Lantern Lift -> 02 and 03 balconies',vehicles:['shopper','cart'],legs:[
