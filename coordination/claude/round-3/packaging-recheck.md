@@ -35,3 +35,25 @@ Claude reviewer, read-only. Compared with [packaging-animals.md](packaging-anima
 
 ## Note
 I stopped the bay 07 patch as asked. The partial edit, a sheet-size rule in `lab/api.js` only, stays uncommitted in the scratch worktree `bay07wt`. Codex's `presentation.js` approach supersedes it.
+
+## 31d1d92 Video Games (`prints/48.webp`)
+- **Rule check, all 21 crops pass [V].** The sheet holds 11 covers and 10 spines (Glowout is a square case with no spine). Each cover uses the **exact Gallery cutout** of its character; I compared each with `casting/refs/<id>.jpg`:
+
+  | Game | Character (roster name) |
+  |---|---|
+  | Hexfolio | keening_slab |
+  | Glimmerdown | sporelight_drifter |
+  | Redline | redline_lurker |
+  | Arc Gauntlet | arc_welder (Arc Welter) |
+  | Light Loom | prism_heddle |
+  | Pipkin Pop | pipkin_wisp |
+  | Mirror Debt | mirrorwight |
+  | Glasswake | vitreel |
+  | Twitchbit | twitchbit |
+  | Gem Gobble | gem_grinner (Puffpet) |
+  | Glowout | neon_box (Buzzglow) |
+
+  The backgrounds are suns, books, stripes and stars, with no Earth animals. Twitchbit's swirled ears and Puffpet's gem-tipped legs follow the plates, so neither counts as an Earth animal.
+- **Review data.** I added the 21 keys to `tools/flagged-cells.json` as reviewed, with no flags (1,735 reviewed, 391 flagged). `recheck.mjs --root shift15 --only stock` now shows `stock.unreviewedPictures 0` and `stock.animalFaces 0`, with 0 failing.
+- **Titles [V].** The eleven titles are new Z-PIX 64 game names from three publishers (Spellbound, Hot Socket, Sugarvolt). They are not the roster names, but each cover shows its Gallery character unaltered. The shelf tickets match the covers: "PLAY REDLINE $59.99", "GLASSWAKE $79.99", "GEM GOBBLE · TWITCHBIT · GLOWOUT".
+- **Cart height (`r3/bay10-31d1d92.png`, port 5223) [V/J].** The Redline demo poster, the Glasswake plinth, the Staff Picks covers and the price strips are readable. The **spines read only as colour bands**: titles on the 18–68 mm spines come out at 2–3 px from the bay stop, so they cannot be read from the cart. The colour blocking does group the three publishers. Reading a title needs a close inspection, which is normal for a spine wall.
