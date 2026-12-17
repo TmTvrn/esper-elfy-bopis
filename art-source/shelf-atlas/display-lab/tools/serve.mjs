@@ -2,13 +2,13 @@
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 import {stageFile} from '../floor/jawbox-site.js'
-import {cabinetCasts,batch2} from '../floor/cabinet-casts.js'
+import {cabinetCasts,batch2,polished,approved} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const study=file=>lab+'studies/neon/'+file
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
-for(const file of Object.values(batch2))cabinetFiles.add(study(file))
+for(const series of [batch2,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
 const allow = [
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
@@ -39,11 +39,13 @@ function floorPage(html) {
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
   }
+  const toys=Object.keys(approved).filter(id=>installed(approved[id]))
   const pair=Object.values(cabinetCasts.neon3).every(installed)
   return html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     ${installed(stageFile)?'<meta name="lab-jawbox" content="installed">':''}
+    <meta name="lab-toys" content="${toys.join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">

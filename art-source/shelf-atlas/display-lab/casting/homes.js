@@ -74,9 +74,15 @@ function show(row,changes){
   }
   if(Object.hasOwn(batch2,id)){
     const study=new URLSearchParams({visit:entry.home.key,toy:id,cast:'batch2'})
-    detail.append(link('Inspect the Neon study','../floor/?'+study))
+    const links=make('p',null,'note')
+    links.append(link('First Neon study','../floor/?'+study))
+    if(id!=='sporelight_drifter'){
+      study.set('cast','polish')
+      links.append('  ·  ',link('Revised study','../floor/?'+study))
+    }
+    detail.append(links)
   }
-  if(['gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
+  if(Object.hasOwn(batch2,id)||['gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }

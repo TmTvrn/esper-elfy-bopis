@@ -11,7 +11,8 @@ import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
   const originalCast=cast==='original'
-  const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3')
+  const installed=document.querySelector('meta[name="lab-toys"]')?.content.split(',')
+  const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3',installed)
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)

@@ -9,7 +9,7 @@ import {casting} from './casting.mjs'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {batch2} from '../floor/cabinet-casts.js'
+import {batch2,polished} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -24,17 +24,18 @@ hook.deregister()
 const ids=Object.keys(batch2)
 const {accents,bays,extras,decorate}=buildFloor()
 const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
-const displays=[...bays,...extras],aim=createAim(extras)
+const displays=[...bays,...extras]
+const aims=[createAim(extras),createAim(extras)]
 function placement(p){
   return new T.Matrix4().makeRotationY(p.ry).scale(new T.Vector3().setScalar(p.size)).setPosition(p.x,p.y,p.z)
 }
-function register(model,geometry,doubleSided=false){
+function register(model,geometry,doubleSided=false,targets=aims){
   const items=byModel.get(model)
   if(!items?.length)return
   const material=new T.MeshBasicMaterial({side:doubleSided?T.DoubleSide:T.FrontSide})
   const mesh=new T.InstancedMesh(geometry,material,items.length)
   items.forEach((p,i)=>mesh.setMatrixAt(i,placement(p)))
-  aim.register(mesh,model,items)
+  for(const target of targets)target.register(mesh,model,items)
 }
 
 // The incoming GLBs are only read as data. The loader is used exclusively
@@ -111,62 +112,65 @@ const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
 }
-const studies=new Map()
-for(const id of ids){
-  const path='../studies/neon/'+batch2[id]
-  const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id)
-  const geometry=new T.BufferGeometry().setIndex(model.indices)
-  geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
-  register(id,geometry,model.doubleSided)
-  studies.set(id,{model,geometry})
-}
-
-for(const [id,{model,geometry}] of studies)test(id+' has a clean self-contained cast that fits its live mounts',t=>{
-  const stats=checkMesh(model)
-  const source=originals.get(id)
-  const oldTris=(source.index?.count??source.attributes.position.count)/3
-  assert.ok(stats.triangles<oldTris)
-  const size=sizes(geometry),old=sizes(source)
-  assert.ok(Math.abs(Math.max(...size)-1)<.001)
-  assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
-  const center=geometry.boundingBox.getCenter(new T.Vector3())
-  assert.ok(Math.hypot(center.x,center.z)<.001)
-  t.diagnostic(oldTris+' → '+stats.triangles+' triangles, '+stats.welded+' welded vertices, '+stats.shells+' shells, minimum corner dot '+stats.minDot.toFixed(3))
-  const gaps=[]
-  for(const p of byModel.get(id)){
-    // Check both sides of the comparison. Some characters hover so an
-    // empty neighbourhood is legal. Small positive values are plinth gaps.
-    for(const [name,g] of [['study',geometry],['packed',source]]){
-      const [near]=clearances(g,p)
-      if(!near)continue
-      assert.ok(near.distance>=-1e-6,id+' '+name+' at '+p.display+' touches '+JSON.stringify(near))
-      if(name==='study')gaps.push((near.distance*1000).toFixed(1))
-    }
-  }
-  t.diagnostic('nearest fixture gaps in mm, within 100 mm — '+gaps.join(', '))
-})
-
-test('all study stops permit a direct pickup at walking and cart height',t=>{
-  const roster=casting()
+for(const [i,edition] of [batch2,polished].entries()){
+  const aim=aims[i],label=i?'revised ':'pilot '
+  const studies=new Map()
   for(const id of ids){
-    const {sites}=roster.find(r=>r.id===id)
-    assert.ok(sites.length,id)
-    for(const {key} of sites){
-      const stop=tour.find(v=>v.key===key)
-      const shots=[]
-      for(const eye of [PLAYER.eyeHeight,cartEye]){
-        const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
-        const view=aim.focus(stop,id,eye,visible)
-        assert.ok(view,id+' at '+key+' with eye '+eye)
-        assert.ok(Math.abs(view.pitch)<=PLAYER.maxPitch)
-        const hit=aim.hit({...stop,...view},eye)
-        assert.equal(hit?.model,id)
-        assert.equal(hit.miss,0)
-        const offset=Math.acos(Math.cos(view.yaw-hit.placement.ry))
-        assert.ok(offset<Math.PI/2,'back of '+id+' faces '+key)
-        shots.push(eye+' m eye, '+hit.distance.toFixed(2)+' m reach, '+Math.round(offset*180/Math.PI)+'° off axis')
-      }
-      t.diagnostic(id+' at '+key+' — '+shots.join(' / '))
-    }
+    const path='../studies/neon/'+edition[id]
+    const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id)
+    const geometry=new T.BufferGeometry().setIndex(model.indices)
+    geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
+    register(id,geometry,model.doubleSided,[aim])
+    studies.set(id,{model,geometry})
   }
-})
+
+  for(const [id,{model,geometry}] of studies)test(label+id+' has a clean self-contained cast that fits its live mounts',t=>{
+    const stats=checkMesh(model)
+    const source=originals.get(id)
+    const oldTris=(source.index?.count??source.attributes.position.count)/3
+    assert.ok(stats.triangles<oldTris)
+    const size=sizes(geometry),old=sizes(source)
+    assert.ok(Math.abs(Math.max(...size)-1)<.001)
+    assert.ok(size.every((n,i)=>Math.abs(n-old[i])<.04),'packed size '+old+' vs '+size)
+    const center=geometry.boundingBox.getCenter(new T.Vector3())
+    assert.ok(Math.hypot(center.x,center.z)<.001)
+    t.diagnostic(oldTris+' → '+stats.triangles+' triangles, '+stats.welded+' welded vertices, '+stats.shells+' shells, minimum corner dot '+stats.minDot.toFixed(3))
+    const gaps=[]
+    for(const p of byModel.get(id)){
+      // Check both sides of the comparison. Some characters hover so an
+      // empty neighbourhood is legal. Small positive values are plinth gaps.
+      for(const [name,g] of [['study',geometry],['packed',source]]){
+        const [near]=clearances(g,p)
+        if(!near)continue
+        assert.ok(near.distance>=-1e-6,id+' '+name+' at '+p.display+' touches '+JSON.stringify(near))
+        if(name==='study')gaps.push((near.distance*1000).toFixed(1))
+      }
+    }
+    t.diagnostic('nearest fixture gaps in mm, within 100 mm — '+gaps.join(', '))
+  })
+
+  test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
+    const roster=casting()
+    for(const id of ids){
+      const {sites}=roster.find(r=>r.id===id)
+      assert.ok(sites.length,id)
+      for(const {key} of sites){
+        const stop=tour.find(v=>v.key===key)
+        const shots=[]
+        for(const eye of [PLAYER.eyeHeight,cartEye]){
+          const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
+          const view=aim.focus(stop,id,eye,visible)
+          assert.ok(view,id+' at '+key+' with eye '+eye)
+          assert.ok(Math.abs(view.pitch)<=PLAYER.maxPitch)
+          const hit=aim.hit({...stop,...view},eye)
+          assert.equal(hit?.model,id)
+          assert.equal(hit.miss,0)
+          const offset=Math.acos(Math.cos(view.yaw-hit.placement.ry))
+          assert.ok(offset<Math.PI/2,'back of '+id+' faces '+key)
+          shots.push(eye+' m eye, '+hit.distance.toFixed(2)+' m reach, '+Math.round(offset*180/Math.PI)+'° off axis')
+        }
+        t.diagnostic(id+' at '+key+' — '+shots.join(' / '))
+      }
+    }
+  })
+}

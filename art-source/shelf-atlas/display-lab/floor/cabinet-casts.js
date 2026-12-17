@@ -24,9 +24,27 @@ export const batch2={
   hush_behind:'batch-2/hush-behind/hush_behind_b2.glb'
 }
 
+export const polished={
+  moon_harlequin:'batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb',
+  bin_brawler:'batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb',
+  sporelight_drifter:batch2.sporelight_drifter,
+  hush_behind:'batch-2/polish/hush-behind/hush_behind_b2_refmatch.glb'
+}
+
 // Existing checkouts may have fetched the GLB packs but no optional
 // studies. Keep both figures from the same edition in that case.
-export function cabinetPair(cast,available){
+export const approved={
+  moon_harlequin:polished.moon_harlequin,
+  bin_brawler:polished.bin_brawler,
+  sporelight_drifter:polished.sporelight_drifter
+}
+
+export function cabinetPair(cast,available,installed=[]){
+  if(!cast&&installed.length){
+    const selected=Object.entries(approved).filter(([id])=>installed.includes(id))
+    if(selected.length)return {...(available?cabinetCasts.neon3:{}),...Object.fromEntries(selected)}
+  }
+  if(cast==='polish')return available?{...cabinetCasts.neon3,...polished}:polished
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return !cast&&available?cabinetCasts.neon3:null

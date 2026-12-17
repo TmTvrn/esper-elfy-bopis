@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
-import {cabinetCasts,cabinetPair,batch2} from '../floor/cabinet-casts.js'
+import {cabinetCasts,cabinetPair,batch2,approved,polished} from '../floor/cabinet-casts.js'
 
 test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
   assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
@@ -24,6 +24,17 @@ test('the four trial casts require opt-in and preserve the installed cabinet',()
     assert.equal(file,'batch-2/'+model.replaceAll('_','-')+'/'+model+'_b2.glb')
     assert.equal(cabinetPair(null,true)[model],undefined)
   }
+})
+test('each approved toy follows its own LFS availability and the unfinished cape stays opt-in',()=>{
+  const all=Object.keys(polished)
+  assert.deepEqual(cabinetPair(null,true,all),{...cabinetCasts.neon3,...approved})
+  assert.deepEqual(cabinetPair(null,false,all),approved)
+  const only=cabinetPair(null,false,['bin_brawler','hush_behind','__proto__'])
+  assert.deepEqual(only,{bin_brawler:polished.bin_brawler})
+  assert.equal(cabinetPair(null,false,['hush_behind']),null)
+  assert.equal(cabinetPair('original',true,all),null)
+  assert.deepEqual(cabinetPair('polish',true,all),{...cabinetCasts.neon3,...polished})
+  assert.equal(cabinetPair('polish',false),polished)
 })
 const studies=[
   ['mab-milktooth/mab_milktooth_study','mab_milktooth',3978,2167],
