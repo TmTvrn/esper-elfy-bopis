@@ -2,7 +2,7 @@
 
 The private [Display Lab](../../../art-source/shelf-atlas/display-lab/README.md) uses all thirteen of these figures and [the next five](batch-five.md) when the GLBs are present. [Crinkleton and Moplurk](gallery-finish.md) joined the regular floor after a second pass on their faces and silhouettes.
 
-The [next seven finished casts](neon-01/finished.md) include Mercurial with five floating droplets and Snorkmaw on the moving lift. Continue to [Periscout through Orbitot](neon-02/) and [Groundkeep through Pluvia Grey](neon-03/) for the following sixteen installations.
+The [next seven finished casts](neon-01/finished.md) include Mercurial with five floating droplets and Snorkmaw on the moving lift. Continue to [Periscout through Orbitot](neon-02/) and [Groundkeep through Pluvia Grey](neon-03/) for the following sixteen installations. [Maestra Crescendo through Gemini Rakk](neon-04/) includes a new driver under Pilot Mite’s canopy.
 
 The original review below accepted eleven of thirteen. Six replaced packed figures, two replaced earlier Cabinet studies and three kept their previous Neon editions.
 
