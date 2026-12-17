@@ -1,0 +1,239 @@
+{
+  "display": "Jawbox Theater (Cabinet 13 Original Concept)",
+  "pipeline": "Sculta 0.4.7 CSG chassis -> Headless Blender 5.3.1 bpy assembly & animation",
+  "coordinate_convention": {
+    "origin": "(0, 0, 0) at floor center of the back wall",
+    "blender_z_up": "X width [-1.90,+1.90], Y depth [-1.48,0.00] (front=-1.48), Z height [0.00,+4.55]",
+    "gltf_y_up": "X width [-1.90,+1.90], Y height [0.00,+4.55], Z depth [0.00,+1.48] (front=+1.48 facing shopper)"
+  },
+  "geometry": {
+    "mesh_objects": 38,
+    "sculta_chassis_triangles": 1234,
+    "blender_detail_triangles": 28236,
+    "total_triangles": 29470,
+    "total_vertices": 16145,
+    "materials": 9,
+    "texture_resolution_px": 1024,
+    "animation_clip": "JawShutters_Cycle",
+    "animation_frames": "1..120 @ 24 fps (5.0 s loop)"
+  },
+  "walkway_clearance_proof": {
+    "cabinet_13_wall_bay_limit_m": 1.52,
+    "front_shelf_lip_gltf_z_m": 1.48,
+    "max_shutter_front_gltf_z_m": 1.1142,
+    "shutter_recess_behind_front_lip_m": 0.3658,
+    "walkway_intrusion_m": 0.0,
+    "passes_envelope_check": true
+  },
+  "marquee_visibility_proof": {
+    "cornice_top_z_m": 3.84,
+    "cornice_front_gltf_z_m": 1.32,
+    "marquee_sign_bounds": {
+      "blender_min_xyz": [
+        -0.761,
+        -1.3838,
+        3.855
+      ],
+      "blender_max_xyz": [
+        0.761,
+        -1.3121,
+        4.5145
+      ],
+      "gltf_min_xyz": [
+        -0.761,
+        3.855,
+        1.3121
+      ],
+      "gltf_max_xyz": [
+        0.761,
+        4.5145,
+        1.3838
+      ],
+      "gltf_size_whd": [
+        1.522,
+        0.6595,
+        0.0717
+      ]
+    },
+    "pitch_downward_deg": 4.5,
+    "occlusion_from_2m_cart_height_pct": 0.0
+  },
+  "states": {
+    "closed_frame_1": {
+      "full_display": {
+        "blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "blender_max_xyz": [
+          1.9,
+          0.0,
+          4.5471
+        ],
+        "gltf_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_max_xyz": [
+          1.9,
+          4.5471,
+          1.48
+        ],
+        "gltf_size_whd": [
+          3.8,
+          4.5471,
+          1.48
+        ]
+      },
+      "shutters_only": {
+        "blender_min_xyz": [
+          -1.02,
+          -1.1142,
+          1.832
+        ],
+        "blender_max_xyz": [
+          1.02,
+          -0.955,
+          3.528
+        ],
+        "gltf_min_xyz": [
+          -1.02,
+          1.832,
+          0.955
+        ],
+        "gltf_max_xyz": [
+          1.02,
+          3.528,
+          1.1142
+        ],
+        "gltf_size_whd": [
+          2.04,
+          1.696,
+          0.1592
+        ]
+      }
+    },
+    "mid_open_frame_35": {
+      "full_display": {
+        "blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "blender_max_xyz": [
+          1.9,
+          0.0,
+          4.5471
+        ],
+        "gltf_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_max_xyz": [
+          1.9,
+          4.5471,
+          1.48
+        ],
+        "gltf_size_whd": [
+          3.8,
+          4.5471,
+          1.48
+        ]
+      },
+      "shutters_only": {
+        "blender_min_xyz": [
+          -1.395,
+          -1.0992,
+          1.832
+        ],
+        "blender_max_xyz": [
+          1.395,
+          -0.94,
+          3.528
+        ],
+        "gltf_min_xyz": [
+          -1.395,
+          1.832,
+          0.94
+        ],
+        "gltf_max_xyz": [
+          1.395,
+          3.528,
+          1.0992
+        ],
+        "gltf_size_whd": [
+          2.79,
+          1.696,
+          0.1592
+        ]
+      }
+    },
+    "open_frame_65": {
+      "full_display": {
+        "blender_min_xyz": [
+          -1.9,
+          -1.48,
+          -0.0
+        ],
+        "blender_max_xyz": [
+          1.9,
+          0.0,
+          4.5471
+        ],
+        "gltf_min_xyz": [
+          -1.9,
+          -0.0,
+          -0.0
+        ],
+        "gltf_max_xyz": [
+          1.9,
+          4.5471,
+          1.48
+        ],
+        "gltf_size_whd": [
+          3.8,
+          4.5471,
+          1.48
+        ]
+      },
+      "shutters_only": {
+        "blender_min_xyz": [
+          -1.77,
+          -1.0842,
+          1.832
+        ],
+        "blender_max_xyz": [
+          1.77,
+          -0.925,
+          3.528
+        ],
+        "gltf_min_xyz": [
+          -1.77,
+          1.832,
+          0.925
+        ],
+        "gltf_max_xyz": [
+          1.77,
+          3.528,
+          1.0842
+        ],
+        "gltf_size_whd": [
+          3.54,
+          1.696,
+          0.1592
+        ]
+      }
+    }
+  },
+  "exports": {
+    "sculta_source": "jawbox_chassis.sculta",
+    "sculta_glb": "jawbox_chassis.glb",
+    "blender_scene": "jawbox_theater.blend",
+    "animated_glb": "jawbox_theater.glb",
+    "closed_glb": "jawbox_theater_closed.glb",
+    "open_glb": "jawbox_theater_open.glb"
+  }
+}

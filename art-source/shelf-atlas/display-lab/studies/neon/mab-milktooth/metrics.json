@@ -1,0 +1,56 @@
+{
+  "asset": "mab_milktooth_study",
+  "triangles": 3978,
+  "vertices": 2167,
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": "1024x1024",
+  "bbox_min_blender_xyz": [
+    -0.41334,
+    -0.15096,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.41334,
+    0.15096,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.82668,
+    0.30193,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "connected_components": 95,
+  "inward_normal_shells": 0,
+  "uv_min": [
+    0.008,
+    0.008
+  ],
+  "uv_max": [
+    0.992,
+    0.992
+  ],
+  "out_of_bounds_uvs": 0,
+  "uv_centroid_collisions_512": 4,
+  "comparison_vs_original": {
+    "original_triangles": 7024,
+    "new_triangles": 3978,
+    "triangle_reduction_pct": 43.37,
+    "original_non_manifold_edges": 7568,
+    "new_non_manifold_edges": 0,
+    "original_uv_layers": 0,
+    "new_uv_layers": 1,
+    "original_components": 618,
+    "new_components": 95
+  }
+}

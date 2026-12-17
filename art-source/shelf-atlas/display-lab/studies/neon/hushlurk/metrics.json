@@ -1,0 +1,63 @@
+{
+  "asset": "hushlurk (seam_stalker)",
+  "triangles": 1522,
+  "vertices": 829,
+  "materials": 1,
+  "uv_layers": 1,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "bbox_min_blender_xyz": [
+    -0.43675,
+    -0.30262,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.43675,
+    0.30262,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.8735,
+    0.60524,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "connected_components": 34,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_volume_shells": 0,
+  "uv_bounds_min": [
+    0.02,
+    0.02
+  ],
+  "uv_bounds_max": [
+    0.98,
+    0.975
+  ],
+  "uv_out_of_bounds_loops": 0,
+  "uv_zero_area_tris": 0,
+  "comparison_vs_original": {
+    "original_raw_glb_triangles": 1630,
+    "original_blender_polygons": 815,
+    "original_vertices": 1522,
+    "original_unique_positions": 579,
+    "original_connected_components": 314,
+    "original_non_manifold_edges": 1637,
+    "original_boundary_edges": 1637,
+    "original_uv_layers": 0,
+    "original_dimensions_xyz": [
+      0.87045,
+      0.61006,
+      1.0
+    ]
+  }
+}
