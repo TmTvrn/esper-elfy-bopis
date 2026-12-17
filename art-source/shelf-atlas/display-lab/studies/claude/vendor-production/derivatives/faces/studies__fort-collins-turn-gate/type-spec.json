@@ -1,0 +1,36 @@
+{
+  "name": "fort-collins-turn-gate",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/fort-collins-turn-gate.txt",
+    "proposed_use": "The crossing",
+    "notes": "Master letters the Renewal base badge with TURN GATE on the rail; the queue title The crossing is the proposal name and is not printed on the pack."
+  },
+  "badge": {
+    "shape": "rect",
+    "fill": "#1d2a44",
+    "stroke": "#9aa1a8",
+    "stroke_width": 5,
+    "rx": 14
+  },
+  "lines": [
+    {
+      "text": "Renewal",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 110,
+      "tracking": 0.0,
+      "case": "as-is",
+      "fill": "#efe6cf"
+    },
+    {
+      "text": "TURN GATE",
+      "font": "Inter",
+      "weight": 600,
+      "size": 34,
+      "tracking": 0.3,
+      "case": "upper",
+      "fill": "#c9ccd1"
+    }
+  ]
+}

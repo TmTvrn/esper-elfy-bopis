@@ -1,0 +1,57 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/type.svg",
+  "output_size": [
+    508.87,
+    291.13
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": true,
+      "file": "InterDisplay-ExtraBoldItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Crush",
+    "PROTOCOL"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/type-spec.json",
+  "spec_sha256": "e85b6b3349000486dfbc37ec17fab9ff04615d306f417f2e866e784eb48c27fa",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+      "pixels": [
+        1122,
+        1402
+      ]
+    }
+  ],
+  "proposed_use": "Heart lock",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/crush-protocol-heart-lock.txt",
+  "notes": "Domed red-to-pink Crush over a silver PROTOCOL capsule. Queue title Heart lock is the product name; the pack prints only the brand.",
+  "job_id": "toys/crush-protocol-heart-lock",
+  "placement": {
+    "board": "portal",
+    "title": "Heart lock",
+    "note": null
+  }
+}

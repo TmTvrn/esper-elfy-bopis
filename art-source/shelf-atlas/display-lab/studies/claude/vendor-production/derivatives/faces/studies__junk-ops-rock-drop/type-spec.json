@@ -1,0 +1,64 @@
+{
+  "name": "junk-ops-rock-drop",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-rock-drop.txt",
+    "proposed_use": "Pop Ops · Rock Drop",
+    "notes": "Ivory POP, acid yellow-green OPS, cream ROCK DROP, matching Cloud Stack."
+  },
+  "canvas": [
+    760,
+    300
+  ],
+  "badge": {
+    "shape": "rect",
+    "fill": "#1b2b55",
+    "rx": 22
+  },
+  "lines": [
+    {
+      "text": "POP",
+      "x": 372,
+      "y": 170,
+      "anchor": "end",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 168,
+      "tracking": -0.01,
+      "case": "upper",
+      "fill": "#eee4cc",
+      "outline": {
+        "color": "#16171a",
+        "width": 10
+      }
+    },
+    {
+      "text": "OPS",
+      "x": 392,
+      "y": 170,
+      "anchor": "start",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 168,
+      "tracking": -0.01,
+      "case": "upper",
+      "fill": "#b5d334",
+      "outline": {
+        "color": "#16171a",
+        "width": 10
+      }
+    },
+    {
+      "text": "Rock Drop",
+      "x": 380,
+      "y": 258,
+      "anchor": "middle",
+      "font": "Inter Display",
+      "weight": 800,
+      "size": 54,
+      "tracking": 0.12,
+      "case": "upper",
+      "fill": "#efe4c8"
+    }
+  ]
+}

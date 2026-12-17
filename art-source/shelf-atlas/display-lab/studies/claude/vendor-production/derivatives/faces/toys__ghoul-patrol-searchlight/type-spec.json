@@ -1,0 +1,55 @@
+{
+  "name": "ghoul-patrol-searchlight",
+  "source": {
+    "board": "portal",
+    "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/ghoul-patrol-searchlight.txt",
+    "proposed_use": "Ghoul Patrol",
+    "notes": "White drippy GHOUL over flared orange PATROL, NIGHT SWEEP tracked white on the lower card."
+  },
+  "badge": {
+    "shape": "rect",
+    "fill": "#26222b",
+    "stroke": "#9be21f",
+    "stroke_width": 4,
+    "rx": 24
+  },
+  "lines": [
+    {
+      "text": "GHOUL",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 124,
+      "tracking": 0.02,
+      "case": "upper",
+      "fill": "#f3efe6",
+      "outline": {
+        "color": "#6a2bb0",
+        "width": 10
+      },
+      "round": 4
+    },
+    {
+      "text": "PATROL",
+      "font": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "size": 100,
+      "tracking": 0.0,
+      "case": "upper",
+      "fill": "#ff6a1a",
+      "outline": {
+        "color": "#2a0f3a",
+        "width": 6
+      }
+    },
+    {
+      "text": "NIGHT SWEEP",
+      "font": "Inter",
+      "weight": 700,
+      "size": 36,
+      "tracking": 0.42,
+      "case": "upper",
+      "fill": "#ffffff"
+    }
+  ]
+}

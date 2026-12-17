@@ -1,0 +1,58 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/type-outlined.svg",
+  "output_size": [
+    760,
+    300
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "POP",
+    "OPS",
+    "ROCK DROP"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/type-spec.json",
+  "spec_sha256": "37d82abb6794ec93c87df00e1383655ae55d4a14111d56a239a86ea10489e205",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+      "pixels": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "proposed_use": "Pop Ops · Rock Drop",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/junk-ops-rock-drop.txt",
+  "notes": "Ivory POP, acid yellow-green OPS, cream ROCK DROP, matching Cloud Stack.",
+  "job_id": "studies/junk-ops-rock-drop",
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Rock Drop",
+    "note": null
+  }
+}

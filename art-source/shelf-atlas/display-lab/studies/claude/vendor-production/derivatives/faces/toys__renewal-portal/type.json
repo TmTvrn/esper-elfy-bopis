@@ -1,0 +1,57 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/type.svg",
+  "output_size": [
+    581.16,
+    241.79
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 700,
+      "italic": false,
+      "file": "Inter-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "file": "InterDisplay-ExtraBold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "Renewal",
+    "TURN GATE"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/type-spec.json",
+  "spec_sha256": "ce6350b315c49dc07cf967be44111d5ebae52d0a090100032210831afed784ba",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+      "pixels": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "proposed_use": "Turn Gate",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/renewal-portal.txt",
+  "notes": "Broad ivory Renewal in the clipped navy badge, TURN GATE in spaced navy capitals on the brushed rail.",
+  "job_id": "toys/renewal-portal",
+  "placement": {
+    "board": "portal",
+    "title": "Turn Gate",
+    "note": null
+  }
+}

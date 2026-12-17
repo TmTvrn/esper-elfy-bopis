@@ -1,0 +1,33 @@
+{
+  "job_id": "studies/fort-collins-turn-gate",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__fort-collins-turn-gate/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.txt",
+  "output_px": [
+    447,
+    130
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "The crossing",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "bbox": [
+    353,
+    679,
+    447,
+    130
+  ],
+  "method": "OpenCV GrabCut on the clipped Renewal / TURN GATE base badge"
+}

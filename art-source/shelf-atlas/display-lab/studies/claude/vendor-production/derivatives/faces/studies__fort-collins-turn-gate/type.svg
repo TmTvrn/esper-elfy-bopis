@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.9 220.89" width="532.9" height="220.89">
+<!-- fort-collins-turn-gate · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "fort-collins-turn-gate", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 600, "italic": false, "file": "Inter-SemiBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="fort-collins-turn-gate-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="800" x="266.45" y="125.03" text-anchor="middle" xml:space="preserve">Renewal</text>
+<text id="fort-collins-turn-gate-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="34" font-weight="600" letter-spacing="10.2" x="266.45" y="162.69" text-anchor="middle" xml:space="preserve">TURN GATE</text>
+</defs>
+<rect id="badge" x="6.5" y="6.5" width="519.9" height="207.89" rx="14" fill="#1d2a44" stroke="#9aa1a8" stroke-width="5" stroke-linejoin="round"/>
+<g id="fort-collins-turn-gate-line-1-layers"><use xlink:href="#fort-collins-turn-gate-line-1" fill="#efe6cf"/></g>
+<g id="fort-collins-turn-gate-line-2-layers"><use xlink:href="#fort-collins-turn-gate-line-2" fill="#c9ccd1"/></g>
+</svg>

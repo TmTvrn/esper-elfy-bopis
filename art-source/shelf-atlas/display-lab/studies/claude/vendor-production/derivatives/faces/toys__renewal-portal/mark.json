@@ -1,0 +1,33 @@
+{
+  "job_id": "toys/renewal-portal",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__renewal-portal/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+  "master_studio": "Astra",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+  "master_px": [
+    1254,
+    1254
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.txt",
+  "output_px": [
+    648,
+    206
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Turn Gate",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "bbox": [
+    226,
+    944,
+    648,
+    206
+  ],
+  "method": "OpenCV GrabCut of the Renewal / TURN GATE plinth badge"
+}

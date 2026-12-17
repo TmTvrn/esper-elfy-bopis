@@ -1,0 +1,34 @@
+{
+  "job_id": "retail/sector-13-puzzle-vault",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sector-13-puzzle-vault/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+  "master_px": [
+    1152,
+    864
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.txt",
+  "output_px": [
+    484,
+    209
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Vault 13",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "source": "face.png",
+  "bbox_in_face": [
+    31,
+    26,
+    484,
+    209
+  ],
+  "method": "OpenCV GrabCut inside the Sector badge on the rectified door, feather 1 px"
+}

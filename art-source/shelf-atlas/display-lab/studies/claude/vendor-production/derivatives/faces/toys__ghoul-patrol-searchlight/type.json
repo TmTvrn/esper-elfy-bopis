@@ -1,0 +1,65 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/type.svg",
+  "output_size": [
+    581.87,
+    400.52
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 700,
+      "italic": false,
+      "file": "Inter-Bold.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    },
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": true,
+      "file": "InterDisplay-BlackItalic.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "text": [
+    "GHOUL",
+    "PATROL",
+    "NIGHT SWEEP"
+  ],
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/type-spec.json",
+  "spec_sha256": "28cc773a53847a83b534f066f68d62591c135096655b7b5bb52deabba8ac81d8",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+      "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+      "pixels": [
+        1122,
+        1402
+      ]
+    }
+  ],
+  "proposed_use": "Ghoul Patrol",
+  "board": "portal",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/ghoul-patrol-searchlight.txt",
+  "notes": "White drippy GHOUL over flared orange PATROL, NIGHT SWEEP tracked white on the lower card.",
+  "job_id": "toys/ghoul-patrol-searchlight",
+  "placement": {
+    "board": "portal",
+    "title": "Ghoul Patrol",
+    "note": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "studies/junk-ops-cloud-stack",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-cloud-stack/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+  "master_studio": "Neon",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+  "master_px": [
+    864,
+    1152
+  ],
+  "master_prompt": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.txt",
+  "output_px": [
+    532,
+    1062
+  ],
+  "alpha": true,
+  "placement": {
+    "board": "portal",
+    "title": "Pop Ops · Cloud Stack",
+    "note": null
+  },
+  "status": "ready",
+  "worker": "W2",
+  "crop_quad": [
+    [
+      166,
+      45
+    ],
+    [
+      697,
+      45
+    ],
+    [
+      699,
+      1107
+    ],
+    [
+      165,
+      1107
+    ]
+  ],
+  "method": "cv2.getPerspectiveTransform on the carton front corners; alpha from tools/cutout.py flat mode warped with it"
+}

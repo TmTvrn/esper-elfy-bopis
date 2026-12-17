@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 581.16 241.79" width="581.16" height="241.79">
+<!-- renewal-portal · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "renewal-portal", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="renewal-portal-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" x="290.58" y="136.3" text-anchor="middle" xml:space="preserve">Renewal</text>
+<text id="renewal-portal-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="38" font-weight="700" letter-spacing="12.16" x="290.58" y="178.39" text-anchor="middle" xml:space="preserve">TURN GATE</text>
+</defs>
+<rect id="badge" x="7" y="7" width="567.16" height="227.79" rx="16" fill="#1c2a4a" stroke="#b9bec6" stroke-width="6" stroke-linejoin="round"/>
+<g id="renewal-portal-line-1-layers"><use xlink:href="#renewal-portal-line-1" fill="#ece3cc"/></g>
+<g id="renewal-portal-line-2-layers"><use xlink:href="#renewal-portal-line-2" fill="#cfd4db"/></g>
+</svg>
