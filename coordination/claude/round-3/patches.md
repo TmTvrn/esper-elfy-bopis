@@ -146,3 +146,25 @@ In a scratch copy of 45480f9 with the patch applied:
 The remaining tight point is the cart's entry turn into lane 01 under the north column: 0.09 m forward, −0.06 m in reverse with our conservative pivot model. If wanted (P), mark an entry from the west, the way the moving carts arrive (x −12 down to z 12.02). That needs no geometry change.
 
 The Alpine Express move (b7bb46e) is kept, so that patch is now in the build.
+
+## passCorner: accept near-forward steps (tested on dd5a7ae)
+
+`coordination/claude/round-3/passcorner.patch` changes `floor/shopper-route.js`. `passCorner` previously refused any stride with sideways movement above 1e-6. It now accepts sideways movement up to `steerTolerance = 0.3` × the forward stride. The slide target and the clearance check against every cart are unchanged.
+
+Results in the scratch worktree `passwt` (dd5a7ae plus the patch), compared with the same build unpatched (V):
+
+| Check | dd5a7ae unpatched | With the patch |
+|---|---|---|
+| `standoff.noise` drift / weave / jitter at x 0.45–0.6, 60 s and 180 s warm-up | 10 rows stuck (weave x ≥ 0.5, jitter x ≥ 0.55) | **All 24 pass** in about 4.1 s |
+| `standoff.steered` x 0.55 / 0.6 | Stuck | Pass (5.6 s) |
+| `roundtrip.out0.back-0.6` | Stuck head-on | Pass (25.7 s) |
+| Codex's 168 front-walk cases × {none, drift, weave, jitter} (`tools/frontwalk-noise.mjs`) | Blocked 0 / 6 / 16 / 10 | Blocked **0 / 2 / 0 / 0**. The two are a constant outward drift into the inbound lane at x 0.55/0.6, walking out at t = 0. |
+| Minimum player-to-cart box gap (all 672 runs) | ≥ 0.000 m | **≥ +0.001 m**, never negative |
+| `tools/front-walk.test.mjs` and the shopper tests | 20/20 | 20/20 |
+| Full lab suite | — | 362 pass / 1 fail (the usual `originals` test) |
+| shopperFlow, 180 s | 22 (10/12) | 22 (10/12) |
+| `recheck.mjs` against the unmodified dd5a7ae | — | Only standoff and round-trip rows change: 16 FIXED, 5 faster, **no regressions** |
+
+The overlap check excludes overlaps that exist at spawn: the test can place the player inside a parked cart at t = 0 (gap −0.07 m in both versions) until they first separate.
+
+Against `baseline-d9d0ba8.json`, the other changes come from the build, not the patch. Two more figures are window-only at dd5a7ae: `chrome_splat` (front34) and `spume` (front1).
