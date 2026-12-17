@@ -26,7 +26,7 @@
 <section id="team">
   <p class="eyebrow">Who owns what</p>
   <div class="three">
-    <div><h2>Antigravity · Neon</h2>Give Neon the largest batches of low-poly cleanup. Split geometry, UVs and materials, display concepts and independent inspection among workers. Use Sculta for rigid parts and headless Blender for finishing. Try Nano Banana 3 at 2K for original signs and reference art.</div>
+    <div><h2>Antigravity · Neon</h2>Give Neon the largest batches of low-poly cleanup. Split geometry, UVs and materials, display concepts and independent inspection among workers. Use Sculta for rigid parts and headless Blender for finishing. Use Nano Banana 3 for original signs and reference art. Request native 2K when available.</div>
     <div><h2>Claude · Opus 5.5</h2>Ask Claude Code for an independent review. Divide toy placement, visitor flow, staff logistics and color among reviewers. Check package variants, character continuity and rights. Bring back one report with the shopper’s view of each problem.</div>
     <div><h2>Codex · GPT-6.3 Astra</h2>Own the brief, gameplay, integration and final visual pass. Use Astra subagents for focused tests and hard modeling fixes. Compare the result with the original in the store. Use ChatGPT Images for alternate concepts and artwork.</div>
   </div>
@@ -34,7 +34,8 @@
 </section>
 <details id="models">
   <summary>Model access &amp; usage limits</summary>
-  <p><b>Check the session.</b> The names above are the preferred assignments. Codex ran <code>gpt-6.3-astra</code> subagents and Claude reported <code>claude-opus-5-5</code>. Antigravity confirmed the Neon assignment and 2K generation. The earlier <a href="#cloud">Sculta trial</a> used Gemini 4 Neon Medium. Record the current model ID when visible. Flag an unavailable model or an unconfirmed variant before relying on its capabilities.</p>
+  <p><b>Check the session.</b> The names above are the preferred assignments. Codex ran <code>gpt-6.3-astra</code> subagents and Claude reported <code>claude-opus-5-5</code>. Antigravity accepted the Neon assignment but could not see the underlying model ID. The earlier <a href="#cloud">Sculta trial</a> used Gemini 4 Neon Medium. Record the current model ID when visible. Flag an unavailable model or an unconfirmed variant before relying on its capabilities.</p>
+  <p><b>Check the image file.</b> The Antigravity pilot reported 1344 × 756 from its built-in image tool. A 2K option in another interface does not guarantee 2K in a cloud task. Record the tool, model if visible, original pixel dimensions and any resizing. Preserve the original prompt and keep lettering editable.</p>
   <p><b>Choose where to spend the next run.</b> Start with one pair of toys. Let Neon repeat a successful cleanup, Opus challenge the design, and Astra fix remaining defects. Give parallel agents different files or read-only questions. Each lead combines the results and checks them before expanding the batch.</p>
   <p><b>Check the right meter.</b> Codex Pro, Claude and Antigravity show separate allowances. Antigravity distinguishes Gemini from its Claude and GPT pool, with weekly and five-hour windows. Check whether each meter shows usage or remaining capacity. Percentages do not convert directly to tokens. Save a checkpoint before a limit and resume from its commit. Keep account details private.</p>
 </details>
@@ -49,7 +50,7 @@
 <details id="sparky">
   <summary>Save Sparky · finding editable toy sources</summary>
   <p>Look up the model ID in the <a href="../art-source/shelf-atlas/display-lab/casting/roster.tsv">casting roster</a>. The first 361 entries have Gallery JPEGs under <code>casting/refs/</code>. The 93 boss and companion entries have no matching Gallery JPEG. For placements, run <code>node tools/casting.mjs --json</code> from the Display Lab. Distinguish a stage sample beside its box from the same toy appearing in unrelated departments.</p>
-  <p>Mab Milktooth (<code>mab_milktooth</code>) and Hushlurk (<code>seam_stalker</code>) have procedural sources in the sibling <a href="https://github.com/TmTvrn/esper-elfy-save-sparky/tree/1dd77aad23fea1ed9ddec803657d06332779880f/tools/art/gallery">Save Sparky gallery at 1dd77aad</a>. Read the matching <code>_draw.mjs</code> and <code>_poses.mjs</code> files. The lab’s <a href="../art-source/shelf-atlas/display-lab/tools/sparky.mjs">cast tool</a> captures geometry before projection. If the sibling repo is unavailable, flag it and compare a copy from <code>scenery/loop.glb</code> with the reference. Mark inferred details and preserve the original.</p>
+  <p>Mab Milktooth (<code>mab_milktooth</code>) and Hushlurk (<code>seam_stalker</code>) have procedural sources in the sibling <a href="https://github.com/TmTvrn/esper-elfy-save-sparky/tree/1dd77aad23fea1ed9ddec803657d06332779880f/tools/art/gallery">Save Sparky gallery at 1dd77aad</a>. Read the matching <code>_draw.mjs</code> and <code>_poses.mjs</code> files. The lab’s <a href="../art-source/shelf-atlas/display-lab/tools/sparky.mjs">cast tool</a> captures geometry before projection. Access varies by project. Codex could read both sources during the pilot. Antigravity reported HTTP 403. If the sibling repo is unavailable, flag it and compare a copy from <code>scenery/loop.glb</code> with the reference. Mark inferred details and preserve the original.</p>
 </details>
 <details id="cloud">
   <summary>Verified cloud test · Sculta → Blender</summary>
