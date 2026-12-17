@@ -4,7 +4,9 @@
 
 To see **current placements**, run `node tools/casting.mjs` from the display lab. Use `--all`, `--placed` or `--unused` for a tab-separated list, or `--json` for individual stops, counts and sizes. The script reads the actual floor, counts a repeated character once and excludes the eight Blockhead Bullies. Shardling is the original amethyst crawler. An engine and a separate rail count as two model files but one character.
 
-The current floor uses **432 of 454** source models in **768** placements. That covers 345 gallery figures and 87 boss and companion models, including nine separate parts or poses. The 22 reserves include six redundant parts and 16 designs held for scale, readability or theme. All source files remain in Save Sparky.
+The current floor uses **432 of 454** source models in **768** placements. That covers 345 gallery figures and 87 boss and companion models, including nine separate parts or poses. The 22 reserves include six redundant parts and 16 designs held for scale, readability or theme. The [reference folder](refs/) holds the 361 original Gallery JPEGs from Save Sparky’s `assets/refs` at `1dd77aad` (CC0). Match the roster’s first column to the filename, for example [Shardling](refs/amethyst_crawler.jpg). The 93 boss and companion models have no corresponding Gallery JPEGs.
+
+For a cloud checkout that shows text pointers, run `git lfs pull --include="art-source/shelf-atlas/display-lab/casting/refs/*.jpg"` from the repository root on `codex/design-guide`.
 
 ## Find a toy
 
