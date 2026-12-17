@@ -1,0 +1,991 @@
+{
+  "asset": "wardenmoss",
+  "display_name": "Wardenmoss",
+  "gallery_source": 195,
+  "category": "figure",
+  "department": "Island-Fort",
+  "model": "wardenmoss",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "wardenmoss",
+  "expected_assemblies": 1,
+  "triangles": 3060,
+  "raw_gltf_vertices": 4484,
+  "welded_1e5_vertices": 1654,
+  "welded_1e5_connected_shells": 67,
+  "materials": 1,
+  "material_names": [
+    "M_Wardenmoss"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "wardenmoss",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.475051,
+    -0.295162,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.475051,
+    0.295162,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.950101,
+    0.590324,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1654,
+    "welded_shells": 67,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.790966,
+    "min_dot_corner": 0.426029,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2790772,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/wardenmoss/wardenmoss.glb",
+      "  3060 triangles, 4484 positions, 4484 normals, 4484 UV0",
+      "  Mesh-local XYZ [-0.475051, 0, -0.295162] to [0.475051, 1, 0.295162], size [0.950101, 1, 0.590324]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 4466,
+    "new_triangles": 3060,
+    "triangle_reduction_pct": 31.48,
+    "original_dims_blender_xyz": [
+      0.93698,
+      0.67116,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.950101,
+      0.590324,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "torso_core",
+      "role": "armor_stone",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0291835,
+      "rect": [
+        0.5065,
+        0.2645,
+        0.5935,
+        0.3555
+      ]
+    },
+    {
+      "name": "breastplate",
+      "role": "armor_chest",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0087309,
+      "rect": [
+        0.02,
+        0.58,
+        0.34,
+        0.98
+      ]
+    },
+    {
+      "name": "shoulder_harness",
+      "role": "leather_belt",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0009863,
+      "rect": [
+        0.1445,
+        0.0245,
+        0.2555,
+        0.1255
+      ]
+    },
+    {
+      "name": "harness_clasp",
+      "role": "leather_belt",
+      "verts": 8,
+      "tris": 12,
+      "vol": 9.68e-05,
+      "rect": [
+        0.0245,
+        0.1345,
+        0.1355,
+        0.2355
+      ]
+    },
+    {
+      "name": "face_void",
+      "role": "void_dark",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0032645,
+      "rect": [
+        0.28,
+        0.02,
+        0.372,
+        0.112
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "eye_glow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.4e-06,
+      "rect": [
+        0.394,
+        0.024,
+        0.432,
+        0.108
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "eye_glow",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.4e-06,
+      "rect": [
+        0.44,
+        0.024,
+        0.478,
+        0.108
+      ]
+    },
+    {
+      "name": "moss_hood_crown",
+      "role": "moss_drape",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0145621,
+      "rect": [
+        0.365,
+        0.585,
+        0.4794,
+        0.709
+      ]
+    },
+    {
+      "name": "moss_hood_side_r",
+      "role": "moss_drape",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0012959,
+      "rect": [
+        0.4894,
+        0.585,
+        0.6038,
+        0.709
+      ]
+    },
+    {
+      "name": "moss_hood_side_l",
+      "role": "moss_drape",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0012102,
+      "rect": [
+        0.6138,
+        0.585,
+        0.7282,
+        0.709
+      ]
+    },
+    {
+      "name": "moss_shoulder_mantle",
+      "role": "moss_drape",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0087602,
+      "rect": [
+        0.7382,
+        0.585,
+        0.8526,
+        0.709
+      ]
+    },
+    {
+      "name": "moss_back_cape",
+      "role": "moss_drape",
+      "verts": 40,
+      "tris": 76,
+      "vol": 0.0030158,
+      "rect": [
+        0.8626,
+        0.585,
+        0.977,
+        0.709
+      ]
+    },
+    {
+      "name": "pauldron_r",
+      "role": "armor_stone",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0056657,
+      "rect": [
+        0.6025,
+        0.2645,
+        0.6895,
+        0.3555
+      ]
+    },
+    {
+      "name": "pauldron_l",
+      "role": "armor_stone",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0018895,
+      "rect": [
+        0.6985,
+        0.2645,
+        0.7855,
+        0.3555
+      ]
+    },
+    {
+      "name": "moss_sleeve_r",
+      "role": "moss_drape",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005513,
+      "rect": [
+        0.365,
+        0.719,
+        0.4794,
+        0.843
+      ]
+    },
+    {
+      "name": "moss_sleeve_l",
+      "role": "moss_drape",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0005599,
+      "rect": [
+        0.4894,
+        0.719,
+        0.6038,
+        0.843
+      ]
+    },
+    {
+      "name": "arm_u_l",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0014558,
+      "rect": [
+        0.024,
+        0.264,
+        0.1084,
+        0.331
+      ]
+    },
+    {
+      "name": "arm_f_l",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0011267,
+      "rect": [
+        0.1164,
+        0.264,
+        0.2008,
+        0.331
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "armor_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0012134,
+      "rect": [
+        0.7945,
+        0.2645,
+        0.8815,
+        0.3555
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "bark_wood",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0007516,
+      "rect": [
+        0.2088,
+        0.264,
+        0.2932,
+        0.331
+      ]
+    },
+    {
+      "name": "finger_l_thumb",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 8.98e-05,
+      "rect": [
+        0.3012,
+        0.264,
+        0.3856,
+        0.331
+      ]
+    },
+    {
+      "name": "finger_l_index",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 9.17e-05,
+      "rect": [
+        0.3936,
+        0.264,
+        0.478,
+        0.331
+      ]
+    },
+    {
+      "name": "finger_l_middle",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 0.0001026,
+      "rect": [
+        0.024,
+        0.339,
+        0.1084,
+        0.406
+      ]
+    },
+    {
+      "name": "finger_l_ring",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 8.73e-05,
+      "rect": [
+        0.1164,
+        0.339,
+        0.2008,
+        0.406
+      ]
+    },
+    {
+      "name": "finger_l_pinky",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 6.98e-05,
+      "rect": [
+        0.2088,
+        0.339,
+        0.2932,
+        0.406
+      ]
+    },
+    {
+      "name": "arm_u_r",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0017004,
+      "rect": [
+        0.3012,
+        0.339,
+        0.3856,
+        0.406
+      ]
+    },
+    {
+      "name": "arm_f_r",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0010883,
+      "rect": [
+        0.3936,
+        0.339,
+        0.478,
+        0.406
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "armor_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0014893,
+      "rect": [
+        0.8905,
+        0.2645,
+        0.9775,
+        0.3555
+      ]
+    },
+    {
+      "name": "moss_wrist_r",
+      "role": "moss_drape",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006791,
+      "rect": [
+        0.6138,
+        0.719,
+        0.7282,
+        0.843
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "bark_wood",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003844,
+      "rect": [
+        0.024,
+        0.414,
+        0.1084,
+        0.481
+      ]
+    },
+    {
+      "name": "claw_r_thumb",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 5.41e-05,
+      "rect": [
+        0.1164,
+        0.414,
+        0.2008,
+        0.481
+      ]
+    },
+    {
+      "name": "claw_r_index",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 5.9e-05,
+      "rect": [
+        0.2088,
+        0.414,
+        0.2932,
+        0.481
+      ]
+    },
+    {
+      "name": "claw_r_middle",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 6.07e-05,
+      "rect": [
+        0.3012,
+        0.414,
+        0.3856,
+        0.481
+      ]
+    },
+    {
+      "name": "claw_r_ring",
+      "role": "bark_wood",
+      "verts": 27,
+      "tris": 50,
+      "vol": 4.65e-05,
+      "rect": [
+        0.3936,
+        0.414,
+        0.478,
+        0.481
+      ]
+    },
+    {
+      "name": "waist_belt",
+      "role": "leather_belt",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0032281,
+      "rect": [
+        0.0245,
+        0.0245,
+        0.1355,
+        0.1255
+      ]
+    },
+    {
+      "name": "belt_buckle",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003031,
+      "rect": [
+        0.5065,
+        0.0245,
+        0.5935,
+        0.0888
+      ]
+    },
+    {
+      "name": "key_belt_loop",
+      "role": "leather_belt",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0001245,
+      "rect": [
+        0.1445,
+        0.1345,
+        0.2555,
+        0.2355
+      ]
+    },
+    {
+      "name": "jailer_keyring",
+      "role": "iron_ring",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0001836,
+      "rect": [
+        0.28,
+        0.13,
+        0.48,
+        0.24
+      ]
+    },
+    {
+      "name": "key_l_bow",
+      "role": "brass_keys",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.29e-05,
+      "rect": [
+        0.6025,
+        0.0245,
+        0.6895,
+        0.0888
+      ]
+    },
+    {
+      "name": "key_l_shaft",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.03e-05,
+      "rect": [
+        0.6985,
+        0.0245,
+        0.7855,
+        0.0888
+      ]
+    },
+    {
+      "name": "key_l_bit_0",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.7945,
+        0.0245,
+        0.8815,
+        0.0888
+      ]
+    },
+    {
+      "name": "key_l_bit_1",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.8905,
+        0.0245,
+        0.9775,
+        0.0888
+      ]
+    },
+    {
+      "name": "key_m_bow",
+      "role": "brass_keys",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.29e-05,
+      "rect": [
+        0.5065,
+        0.0978,
+        0.5935,
+        0.1622
+      ]
+    },
+    {
+      "name": "key_m_shaft",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.75e-05,
+      "rect": [
+        0.6025,
+        0.0978,
+        0.6895,
+        0.1622
+      ]
+    },
+    {
+      "name": "key_m_bit_0",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.6985,
+        0.0978,
+        0.7855,
+        0.1622
+      ]
+    },
+    {
+      "name": "key_m_bit_1",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.7945,
+        0.0978,
+        0.8815,
+        0.1622
+      ]
+    },
+    {
+      "name": "key_r_bow",
+      "role": "brass_keys",
+      "verts": 32,
+      "tris": 64,
+      "vol": 2.29e-05,
+      "rect": [
+        0.8905,
+        0.0978,
+        0.9775,
+        0.1622
+      ]
+    },
+    {
+      "name": "key_r_shaft",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 4.26e-05,
+      "rect": [
+        0.5065,
+        0.1712,
+        0.5935,
+        0.2355
+      ]
+    },
+    {
+      "name": "key_r_bit_0",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.6025,
+        0.1712,
+        0.6895,
+        0.2355
+      ]
+    },
+    {
+      "name": "key_r_bit_1",
+      "role": "brass_keys",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.1e-06,
+      "rect": [
+        0.6985,
+        0.1712,
+        0.7855,
+        0.2355
+      ]
+    },
+    {
+      "name": "moss_loin_front",
+      "role": "moss_drape",
+      "verts": 48,
+      "tris": 92,
+      "vol": 0.0014618,
+      "rect": [
+        0.7382,
+        0.719,
+        0.8526,
+        0.843
+      ]
+    },
+    {
+      "name": "moss_loin_left",
+      "role": "moss_drape",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006393,
+      "rect": [
+        0.8626,
+        0.719,
+        0.977,
+        0.843
+      ]
+    },
+    {
+      "name": "moss_loin_right",
+      "role": "moss_drape",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0007462,
+      "rect": [
+        0.365,
+        0.853,
+        0.4794,
+        0.977
+      ]
+    },
+    {
+      "name": "moss_loin_back",
+      "role": "moss_drape",
+      "verts": 40,
+      "tris": 76,
+      "vol": 0.0015879,
+      "rect": [
+        0.4894,
+        0.853,
+        0.6038,
+        0.977
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.001943,
+      "rect": [
+        0.024,
+        0.489,
+        0.1084,
+        0.556
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0012516,
+      "rect": [
+        0.1164,
+        0.489,
+        0.2008,
+        0.556
+      ]
+    },
+    {
+      "name": "knee_guard_l",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004168,
+      "rect": [
+        0.5065,
+        0.3645,
+        0.5935,
+        0.4555
+      ]
+    },
+    {
+      "name": "shin_greave_l",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0004165,
+      "rect": [
+        0.6025,
+        0.3645,
+        0.6895,
+        0.4555
+      ]
+    },
+    {
+      "name": "moss_knee_l",
+      "role": "moss_drape",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002635,
+      "rect": [
+        0.6138,
+        0.853,
+        0.7282,
+        0.977
+      ]
+    },
+    {
+      "name": "ankle_cuff_l",
+      "role": "armor_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0006467,
+      "rect": [
+        0.6985,
+        0.3645,
+        0.7855,
+        0.4555
+      ]
+    },
+    {
+      "name": "boot_l_heel",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0009852,
+      "rect": [
+        0.7945,
+        0.3645,
+        0.8815,
+        0.4555
+      ]
+    },
+    {
+      "name": "boot_l_toe",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005705,
+      "rect": [
+        0.8905,
+        0.3645,
+        0.9775,
+        0.4555
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0017933,
+      "rect": [
+        0.2088,
+        0.489,
+        0.2932,
+        0.556
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "bark_wood",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0010694,
+      "rect": [
+        0.3012,
+        0.489,
+        0.3856,
+        0.556
+      ]
+    },
+    {
+      "name": "ankle_cuff_r",
+      "role": "armor_stone",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0006417,
+      "rect": [
+        0.5065,
+        0.4645,
+        0.5935,
+        0.5555
+      ]
+    },
+    {
+      "name": "boot_r_heel",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0009042,
+      "rect": [
+        0.6025,
+        0.4645,
+        0.6895,
+        0.5555
+      ]
+    },
+    {
+      "name": "boot_r_toe",
+      "role": "armor_stone",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0005116,
+      "rect": [
+        0.6985,
+        0.4645,
+        0.7855,
+        0.5555
+      ]
+    }
+  ]
+}
