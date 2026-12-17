@@ -4,10 +4,10 @@
 
 | Source | IDs | Custom | Default GLB | Packed | Reserve | Display copies | Window copies | Inspectable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gallery | 361 | 33 | 18 | 294 | 16 | 563 | 54 | 616 |
+| Gallery | 361 | 36 | 32 | 277 | 16 | 563 | 54 | 616 |
 | boss/companion | 78 | 0 | 0 | 78 | 0 | 95 | 10 | 104 |
 | part | 15 | 0 | 0 | 9 | 6 | 13 | 2 | 15 |
-| All | 454 | 33 | 18 | 381 | 22 | 671 | 66 | 735 |
+| All | 454 | 36 | 32 | 364 | 22 | 671 | 66 | 735 |
 
 432 IDs on the floor across 737 placements. 42 IDs have a separate glass node in the original pack. Check for a second shell when fitting their replacements.
 
@@ -15,20 +15,15 @@
 
 Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) and [Batch 5 review](../../claude/round-3/batch5-review.md) before starting a fresh sculpt.
 
-- Mercurial at [island-crayons](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-crayons&toy=chrome_splat) · [chrome_splat.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chrome_splat/chrome_splat.glb)
-- Rimefang at [frostfire](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostfire&toy=ice_maw) · [ice_maw.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ice_maw/ice_maw.glb)
-- Cindermaw at [frostfire](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostfire&toy=magma_boulder) · [magma_boulder.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/magma_boulder/magma_boulder.glb)
-- Embersight at [optics](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=optics&toy=thermal_brute) · [thermal_brute.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/thermal_brute/thermal_brute.glb)
-- Vesselwraith at [island-gloop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gloop&toy=flask_imp) · [flask_imp.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/flask_imp/flask_imp.glb)
-- Snorkmaw at [rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rampart&toy=hazard_ogre) · [hazard_ogre.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/hazard_ogre/hazard_ogre.glb)
-- Periscout at [invent](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=invent&toy=goggle_strider) · [goggle_strider.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/goggle_strider/goggle_strider.glb)
-- Trunkle at [puzzle](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=puzzle&toy=maw_chest) · [maw_chest.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maw_chest/maw_chest.glb)
-- Drizzle Bead at [splash](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=splash&toy=drip_harpist) · [drip_harpist.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/drip_harpist/drip_harpist.glb)
-- Bow Spectra at [prism](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prism&toy=prism_titan) · [prism_titan.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/prism_titan/prism_titan.glb)
-- Patchgrowl at [patchwork](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=patchwork&toy=patchgrowl) · [patchgrowl.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/patchgrowl/patchgrowl.glb)
-- Chalkfiend at [vinyl](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=vinyl&toy=chalkfiend) · [chalkfiend.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chalkfiend/chalkfiend.glb)
-- Lanterngrin at [theater](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=theater&toy=lanterngrin) · [lanterngrin.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/lanterngrin/lanterngrin.glb)
-- Orbitot at [moonport](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=moonport&toy=orbitot) · [orbitot.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/orbitot/orbitot.glb) · check glass
+- Buzzglow at [bit](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bit&toy=neon_box) · [neon_box.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/neon_box/neon_box.glb)
+- Groundkeep at [abyss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=abyss&toy=porthole_golem) · [porthole_golem.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/porthole_golem/porthole_golem.glb)
+- Vault and Tumble at [circus](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=circus&toy=clown_stack) · [clown_stack.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/clown_stack/clown_stack.glb)
+- Dahl Ironbloom at [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=jet_knuckle) · [jet_knuckle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jet_knuckle/jet_knuckle.glb)
+- Isolde Coldfire at [frost](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frost&toy=frost_puff) · [frost_puff.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/frost_puff/frost_puff.glb)
+- Countess Driftbell at [abyss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=abyss&toy=jelly_ballerina) · [jelly_ballerina.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jelly_ballerina/jelly_ballerina.glb) · check glass
+- Pluvia Grey at [choir](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=choir&toy=rain_belle) · [rain_belle.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rain_belle/rain_belle.glb) · check glass
+- Rollergeist at [motor](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=motor&toy=rollergeist) · [rollergeist.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/rollergeist/rollergeist.glb)
+- Pipkin Wisp at [theater](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=theater&toy=pipkin_wisp) · [pipkin_wisp.glb](../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/pipkin_wisp/pipkin_wisp.glb)
 
 ## Next display candidates
 
@@ -47,18 +42,18 @@ Largest placements first. Ties favor more inspectable copies, then higher packed
 | springjeer | [G152](../../../art-source/shelf-atlas/display-lab/casting/refs/springjeer.jpg) | [odd](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=odd&toy=springjeer) | 1.207 | 5 | 2800 |
 | valet_sine | [G629](../../../art-source/shelf-atlas/display-lab/casting/refs/valet_sine.jpg) | [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=valet_sine) | 1.194 | 2 | 2187 |
 
-### Neon · Gallery 1–120 (61)
+### Neon · Gallery 1–120 (52)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
-| chromadrift | [G46](../../../art-source/shelf-atlas/display-lab/casting/refs/chromadrift.jpg) | [island-skycity](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-skycity&toy=chromadrift) | 1.09 | 4 | 1110 |
-| gem_grinner | [G32](../../../art-source/shelf-atlas/display-lab/casting/refs/gem_grinner.jpg) | [prism](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prism&toy=gem_grinner) | 1.074 | 4 | 2789 |
-| dome_mech | [G44](../../../art-source/shelf-atlas/display-lab/casting/refs/dome_mech.jpg) | [robotShop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=robotShop&toy=dome_mech) | 0.997 | 1 | 10695 |
-| maestro | [G45](../../../art-source/shelf-atlas/display-lab/casting/refs/maestro.jpg) | [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=maestro) | 0.928 | 1 | 14438 |
-| jellykeep | [G88](../../../art-source/shelf-atlas/display-lab/casting/refs/jellykeep.jpg) | [island-gloop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gloop&toy=jellykeep) | 0.927 | 3 | 3814 |
-| petal_piper | [G56](../../../art-source/shelf-atlas/display-lab/casting/refs/petal_piper.jpg) | [thimble](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=thimble&toy=petal_piper) | 0.907 | 2 | 6467 |
 | wickerwight | [G87](../../../art-source/shelf-atlas/display-lab/casting/refs/wickerwight.jpg) | [paper](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=paper&toy=wickerwight) | 0.906 | 1 | 4389 |
-| rift_brute | [G67](../../../art-source/shelf-atlas/display-lab/casting/refs/rift_brute.jpg) | [heroes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=heroes&toy=rift_brute) | 0.873 | 2 | 10000 |
+| jelly_diva | [G73](../../../art-source/shelf-atlas/display-lab/casting/refs/jelly_diva.jpg) | [runway](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=runway&toy=jelly_diva) | 0.841 | 2 | 6807 |
+| jelly_gardener | [G63](../../../art-source/shelf-atlas/display-lab/casting/refs/jelly_gardener.jpg) | [island-gloop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=island-gloop&toy=jelly_gardener) | 0.836 | 1 | 6657 |
+| grin_wraith | [G66](../../../art-source/shelf-atlas/display-lab/casting/refs/grin_wraith.jpg) | [marionettes](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=marionettes&toy=grin_wraith) | 0.832 | 1 | 10707 |
+| palm_sentinel | [G33](../../../art-source/shelf-atlas/display-lab/casting/refs/palm_sentinel.jpg) | [robotShop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=robotShop&toy=palm_sentinel) | 0.831 | 2 | 2628 |
+| ring_matron | [G74](../../../art-source/shelf-atlas/display-lab/casting/refs/ring_matron.jpg) | [runway](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=runway&toy=ring_matron) | 0.823 | 2 | 11834 |
+| apron_ghoul | [G20](../../../art-source/shelf-atlas/display-lab/casting/refs/apron_ghoul.jpg) | [cabinet](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=apron_ghoul) | 0.807 | 2 | 5816 |
+| redline_lurker | [G102](../../../art-source/shelf-atlas/display-lab/casting/refs/redline_lurker.jpg) | [glitch](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=glitch&toy=redline_lurker) | 0.804 | 2 | 8711 |
 
 ### Bosses and companions · no Gallery portrait (77)
 
