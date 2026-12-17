@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1285.00mm" height="869.75mm" viewBox="-15.00 -15.00 1285.00 869.75">
+<title>toys/gunkworks-mixing-kit · Make your own goo</title>
+<defs><symbol id="brand-type" viewBox="0 0 1010.29 356.02" overflow="visible">
+<!-- gunkworks · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="brand-type-gunkworks-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="505.14" y="153.3" text-anchor="middle" xml:space="preserve">GUNKWORKS</text>
+<text id="brand-type-gunkworks-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="2.28" x="505.14" y="242.39" text-anchor="middle" xml:space="preserve">EXPERIMENTAL KIT 01</text>
+<text id="brand-type-gunkworks-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="0.6" x="505.14" y="275.62" text-anchor="middle" xml:space="preserve">Make your own goo</text>
+</defs>
+
+<g id="brand-type-gunkworks-line-1-layers"><use xlink:href="#brand-type-gunkworks-line-1" fill="#5a2a8c" transform="translate(0 6)" stroke="#5a2a8c" stroke-width="46" stroke-linejoin="round"/><use xlink:href="#brand-type-gunkworks-line-1" fill="#1d1030" stroke="#1d1030" stroke-width="46" stroke-linejoin="round"/><use xlink:href="#brand-type-gunkworks-line-1" fill="#9be23a" stroke="#9be23a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="brand-type-gunkworks-line-2-layers"><use xlink:href="#brand-type-gunkworks-line-2" fill="#ece6d6"/></g>
+<g id="brand-type-gunkworks-line-3-layers"><use xlink:href="#brand-type-gunkworks-line-3" fill="#f08a1c"/></g>
+</symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
+<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
+<defs>
+<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="426.000" height="326.000"/></clipPath><clipPath id="clip-right-2"><rect x="0" y="0" width="206.000" height="326.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1285.00" height="869.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="212.00,763.00 214.83,572.00 216.97,596.01 139.53,703.00 13.02,703.00 12.01,561.34 -3.00,547.84 -3.00,252.16 12.04,238.63 13.03,203.99 90.47,97.00 216.98,97.00 217.98,237.00 632.02,237.00 633.02,97.00 759.53,97.00 836.97,203.99 834.83,228.00 832.00,36.98 833.50,36.99 833.50,31.85 834.16,25.17 836.15,18.60 839.39,12.55 843.74,7.24 849.05,2.89 855.10,-0.35 861.67,-2.34 868.35,-3.00 1221.65,-3.00 1228.33,-2.34 1234.90,-0.35 1240.95,2.89 1246.26,7.24 1250.61,12.55 1253.85,18.60 1255.84,25.17 1256.50,31.85 1256.50,37.00 1258.00,37.00 1258.00,563.00 837.98,563.00 836.98,703.00 710.47,703.00 633.03,596.01 635.17,572.00 638.00,763.00 636.50,763.00 636.50,768.15 635.84,774.83 633.85,781.40 630.61,787.45 626.26,792.76 620.95,797.11 614.90,800.35 608.33,802.34 601.65,803.00 248.35,803.00 241.67,802.34 235.10,800.35 229.05,797.11 223.74,792.76 219.39,787.45 216.15,781.40 214.16,774.83 213.50,768.15 213.50,763.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6425"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<polygon id="flood" points="212.00,763.00 214.83,572.00 216.97,596.01 139.53,703.00 13.02,703.00 12.01,561.34 -3.00,547.84 -3.00,252.16 12.04,238.63 13.03,203.99 90.47,97.00 216.98,97.00 217.98,237.00 632.02,237.00 633.02,97.00 759.53,97.00 836.97,203.99 834.83,228.00 832.00,36.98 833.50,36.99 833.50,31.85 834.16,25.17 836.15,18.60 839.39,12.55 843.74,7.24 849.05,2.89 855.10,-0.35 861.67,-2.34 868.35,-3.00 1221.65,-3.00 1228.33,-2.34 1234.90,-0.35 1240.95,2.89 1246.26,7.24 1250.61,12.55 1253.85,18.60 1255.84,25.17 1256.50,31.85 1256.50,37.00 1258.00,37.00 1258.00,563.00 837.98,563.00 836.98,703.00 710.47,703.00 633.03,596.01 635.17,572.00 638.00,763.00 636.50,763.00 636.50,768.15 635.84,774.83 633.85,781.40 630.61,787.45 626.26,792.76 620.95,797.11 614.90,800.35 608.33,802.34 601.65,803.00 248.35,803.00 241.67,802.34 235.10,800.35 229.05,797.11 223.74,792.76 219.39,787.45 216.15,781.40 214.16,774.83 213.50,768.15 213.50,763.00" fill="#201b22"/>
+<g id="art-front-1" transform="translate(425.000,400.000) rotate(0) translate(-213.000,-163.000)" clip-path="url(#clip-front-1)"><image href="../../../faces/toys__gunkworks-mixing-kit/face.png" xlink:href="../../../faces/toys__gunkworks-mixing-kit/face.png" x="0.000" y="0.000" width="426.000" height="326.000" preserveAspectRatio="xMidYMid slice"/></g>
+<g id="art-right-2" transform="translate(735.000,400.000) rotate(0) translate(-103.000,-163.000)" clip-path="url(#clip-right-2)"><rect x="0" y="0" width="206.000" height="326.000" fill="#201b22"/><image href="../../../faces/toys__gunkworks-mixing-kit/face-2.png" xlink:href="../../../faces/toys__gunkworks-mixing-kit/face-2.png" x="72.287" y="8.000" width="61.426" height="310.000" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="art-left-3" transform="translate(115.000,400.000) rotate(0) translate(-103.000,-163.000)"><use href="#brand-type" xlink:href="#brand-type" x="-124.000" y="-43.697" width="248.000" height="87.394" transform="translate(103.000,163.000) rotate(-90)"/></g>
+<g id="art-top-4" transform="translate(1045.000,140.000) rotate(180) translate(-213.000,-103.000)"><use href="#brand-type" xlink:href="#brand-type" x="24.291" y="36.500" width="377.419" height="133.000"/></g>
+<g id="art-back-5" transform="translate(1045.000,400.000) rotate(0) translate(-213.000,-163.000)"><use href="#brand-type" xlink:href="#brand-type" x="81.045" y="26.600" width="263.909" height="93.000"/><text id="blurb" x="213.000" y="181.600" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.00" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="153.000" y="295.789" width="120.000" height="20.211"/></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="20.00" y="245.00" width="190.00" height="310.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="220.00" y="245.00" width="410.00" height="310.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="640.00" y="245.00" width="190.00" height="310.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="840.00" y="245.00" width="410.00" height="310.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="840.00" y="45.00" width="410.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="841.50" y="5.00" width="407.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="220.00" y="565.00" width="410.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+  <rect x="221.50" y="765.00" width="407.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.771;stroke-dasharray:3.855 3.855"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="0.00,253.50 15.00,240.00 15.00,560.00 0.00,546.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.771" data-name="glue_flap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  <path d="M635.00,760.00 L215.00,760.00 M835.00,40.00 L1255.00,40.00 M215.00,560.00 L15.00,560.00 L15.00,240.00 L215.00,240.00 L215.00,560.00 L635.00,560.00 L635.00,240.00 L1255.00,240.00 M835.00,240.00 L835.00,560.00 L635.00,560.00" style="fill:none;stroke:#00a651;stroke-width:1.285;stroke-dasharray:10.28 5.14"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M215.00,760.00 L215.00,560.00 L214.00,595.00 L138.00,700.00 L16.00,700.00 L15.00,560.00 L0.00,546.50 L0.00,253.50 L15.00,240.00 L16.00,205.00 L92.00,100.00 L214.00,100.00 L215.00,240.00 L635.00,240.00 L636.00,100.00 L758.00,100.00 L834.00,205.00 L835.00,240.00 L835.00,40.00 L836.50,40.01 L836.50,32.00 L837.11,25.76 L838.94,19.75 L841.89,14.22 L845.87,9.37 L850.72,5.39 L856.25,2.44 L862.26,0.61 L868.50,0.00 L1221.50,0.00 L1227.74,0.61 L1233.75,2.44 L1239.28,5.39 L1244.13,9.37 L1248.11,14.22 L1251.06,19.75 L1252.89,25.76 L1253.50,32.00 L1253.50,40.00 L1255.00,40.00 L1255.00,560.00 L835.00,560.00 L834.00,700.00 L712.00,700.00 L636.00,595.00 L635.00,560.00 L635.00,760.00 L633.50,760.00 L633.50,768.00 L632.89,774.24 L631.06,780.25 L628.11,785.78 L624.13,790.63 L619.28,794.61 L613.75,797.56 L607.74,799.39 L601.50,800.00 L248.50,800.00 L242.26,799.39 L236.25,797.56 L230.72,794.61 L225.87,790.63 L221.89,785.78 L218.94,780.25 L217.11,774.24 L216.50,768.00 L216.50,760.00 L215.00,760.00 M835.00,40.00 L836.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.285"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  <polygon points="577.60,415.70 584.59,416.62 591.10,419.32 596.69,423.61 600.98,429.20 603.68,435.71 604.60,442.70 604.60,511.20 603.68,518.19 600.98,524.70 596.69,530.29 591.10,534.58 584.59,537.28 577.60,538.20 274.20,538.20 267.21,537.28 260.70,534.58 255.11,530.29 250.82,524.70 248.12,518.19 247.20,511.20 247.20,442.70 248.12,435.71 250.82,429.20 255.11,423.61 260.70,419.32 267.21,416.62 274.20,415.70" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.542" data-panel="front"/>
+  <polygon points="577.40,418.70 583.80,419.54 589.59,421.94 594.55,425.75 598.36,430.71 600.76,436.50 601.60,442.90 601.60,511.00 600.76,517.40 598.36,523.19 594.55,528.15 589.59,531.96 583.80,534.36 577.40,535.20 274.40,535.20 268.00,534.36 262.21,531.96 257.25,528.15 253.44,523.19 251.04,517.40 250.20,511.00 250.20,442.90 251.04,436.50 253.44,430.71 257.25,425.75 262.21,421.94 268.00,419.54 274.40,418.70" style="fill:none;stroke:#f7941d;stroke-width:0.6425;stroke-dasharray:2.57 2.57"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="828.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/gunkworks-mixing-kit · Make your own goo</text>
+  <text x="-11.00" y="839.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">W=420.0 H=320.0 D=200.0 glue=15.0 tuck=40.0 dust=140.0 window=32.2,175.7,357.4,122.5 hang=None · mm</text>
+  <text x="-11.00" y="850.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>
