@@ -1,4 +1,5 @@
 // From the forecourt the shop faces -Z. Positive X is screen left.
+import { motorKit, platformLinks } from './arrival-links.js'
 const pi = Math.PI, half = pi / 2, { sin, cos } = Math
 const ink = '#221940', plum = '#4d325e', violet = '#674593', vermilion = '#e24a52'
 const petrol = '#105563', jade = '#18b7b0', mint = '#85ffe5'
@@ -153,7 +154,8 @@ export function arrival(api) {
 }
 // Lacquered runabouts, bell cabs and parcel carriers share a tire mold.
 // Leave each windscreen open so the customer is visible from either side.
-function motor({box,put,ball,solid},x,z,paint,face,model,driver) {
+function motor(api,x,z,paint,face,model,driver) {
+  const {box,put,ball,solid}=api
   const color=candy[paint], hood=face*1.27
   const oval=(dx,y,dz,w,h,d,c)=>put('bead',x+dx,y,z+dz,w,h,d,c)
   solid('Motor',x-1.23,x+1.23,z-2.17,z+2.17,0,model===2?2.75:2.32)
@@ -192,16 +194,7 @@ function motor({box,put,ball,solid},x,z,paint,face,model,driver) {
     oval(0,2.34,-.14*face,2.34,.48,2.09,model===2?gold:color)
     put('gem',x,2.67,z-.14*face,.39,.49,.39,cream)
   }
-  if(!driver) return
-  const skin=candy[(paint+2)%5], count=model===1?3:1
-  oval(0,1.63,-.07*face,1.17,.94,.87,skin)
-  oval(0,1.38,.14*face,1.46,.25,.97,gold)
-  for(let j=0;j<count;j++) {
-    const dx=(j-(count-1)/2)*.31, y=1.76+.085*cos(j*pi)
-    oval(dx,y,.332*face,.31,.38,.17,ink)
-    ball(x+dx+.035,y+.052,z+.406*face,.09,cream)
-  }
-  for(const sign of [-1,1]) put('gem',x+.44*sign,2.04,z-.09*face,.24,.63,.24,skin,0,0,-sign*.55)
+  motorKit(api,x,z,face,model,driver?candy[(paint+2)%5]:null)
 }
 
 function court(api) {
@@ -279,6 +272,7 @@ function court(api) {
 
   circulation(api)
   airship(api)
+  platformLinks(api)
   perimeter(api)
   for(const [z,row] of [[-7.8,[-3.6,3.4]],[-29.9,[-72,-52,-46,-26,-4,4,26]]]) for(const x of row) {
     solid('Station lamp',x-.34,x+.34,z-.34,z+.34)
