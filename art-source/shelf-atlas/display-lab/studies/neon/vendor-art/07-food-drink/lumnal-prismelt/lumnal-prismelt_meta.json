@@ -1,0 +1,22 @@
+{
+  "lane": "07-food-drink",
+  "slug": "lumnal-prismelt",
+  "job_id": "retail/lumnal-prismelt",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/lumnal-prismelt.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/lumnal/lumnal-logo.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 445450,
+  "sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Sleek matte-black rolling freezer cart set against an uncluttered black studio field with a suspended translucent double-pointed blush-to-blue prism displaying crisp thin rim glints. Glass lid reveals neatly lined satin black ice-pop wrappers, with one foregrounded blush-and-blue twin ice pop on a broad wooden stick showing a clean bite mark. Crisp lettering reads only 'PRISMELT' and 'Twin ice'. Zero jewelry, mineral sales copy, tiny captions, or Earth animals.",
+  "prompt": "A small dark freezer cart with one suspended translucent double-pointed prism, blush at top and blue at the base. Inside its glass lid show rows of satin black ice-pop wrappers. Bring one forward. A printed bite reveals both colors on a broad wooden stick. Text only “PRISMELT” and “Twin ice”. Keep the source’s thin rim glints and uncluttered black field. No jewelry, mineral sales text or tiny captions."
+}
