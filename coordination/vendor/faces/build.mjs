@@ -13,6 +13,19 @@ const jobs=new Map(queue.tasks.map(t=>[t.id,t])), verified=new Map()
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 // The name was changed after the draft IDs were issued.
 const queueId=id=>id==='retail/solweft'?'retail/solbird-sun':id
+// Some illustrators attach the complete revision and hash to the master.
+// Older sheets describe it as a path or as branch@revision:path.
+function sourceFile(record){
+  const revision=record.master_ref?.match(/^codex\/vendor-production@[0-9a-f]{7,40}:(.+)$/)?.[1]
+  const master=record.master_path??record.master?.path??record.master??revision
+  const sha=record.master_sha256??record.master?.sha256
+  if(revision)assert.equal(revision,master)
+  return {master,sha}
+}
+const current=new Map([
+  ['studies/static-bloom-ear-cuffs','Comet badge and paired ear cuffs with three lime traces. Four-petal study archived.'],
+  ['studies/red-mill-counter-tin','Cinderpip House Spice with split seed emblem. Older lettering archived.']
+])
 let media=0
 function check(relativeFile,id,primary){
   const file=path(relativeFile)
@@ -61,17 +74,18 @@ function check(relativeFile,id,primary){
   // for vector and raster. One metadata file identifies the pair.
   const same=record.output===base+relativeFile
   if(!same){
-    if(!lockup)assert.match(relativeFile,/\/(?:header|pollinator|textile-emblem)\.(png|svg)$/)
+    if(id==='studies/red-mill-counter-tin')assert.match(relativeFile,/\/(?:face|mark|mark-small)\.svg$/)
+    else if(!lockup)assert.match(relativeFile,/\/(?:header|pollinator|textile-emblem)\.(png|svg)$/)
     const sibling=relativeFile.replace(/\.(png|svg)$/,(all,ext)=>ext==='png'?'.svg':'.png')
     assert.equal(record.output,base+sibling,relativeFile)
     assert(readFileSync(path(sibling)).length)
   }
   if(same&&record.output_sha256)assert.equal(digest(bytes),record.output_sha256,relativeFile)
-  if(primary||record.master_sha256){
-    const master=record.master_path??record.master
+  if(primary||record.master_sha256||record.master?.sha256){
+    const {master,sha}=sourceFile(record)
     assert(jobs.get(queueId(id)).masters.some(m=>m.image===master),'Unexpected master for '+relativeFile)
     if(!verified.has(master))verified.set(master,digest(readFileSync(resolve(root,master))))
-    assert.equal(record.master_sha256,verified.get(master),relativeFile)
+    assert.equal(sha,verified.get(master),relativeFile)
   }
   if(file.endsWith('.png')){
     assert.equal(bytes.readUInt32BE(0),0x89504e47)
@@ -130,7 +144,7 @@ for(const line of deliveries()){
   assert(!byId.has(queueId(id)),'Duplicate job '+id)
   const dir=id.replace('/','__')+'/'
   const face=JSON.parse(readFileSync(path(dir+'proof.json'),'utf8'))
-  const master=face.master_path??face.master
+  const {master}=sourceFile(face)
   assert(jobs.get(queueId(id)).masters.some(m=>m.image===master),'Wrong master '+id)
   if(!verified.has(master))verified.set(master,digest(readFileSync(resolve(root,master))))
   const files=readdirSync(path(dir)).filter(f=>/\.(png|jpg|svg)$/.test(f)).sort()
@@ -143,7 +157,8 @@ for(const line of deliveries()){
   const pixels=image.readUInt32BE(16)+'×'+image.readUInt32BE(20)
   const layer=JSON.parse(readFileSync(path(dir+primary.replace('.png','.json')),'utf8'))
   const hold=layer.runtime==='hold'
-  const detail=hold?'Runtime hold on '+primary+'. '+layer.runtime_note:fixed?masks.get(id):note.join(' ').trim()
+  if(current.has(id))assert.equal(layer.status,'ready',id)
+  const detail=hold?'Runtime hold on '+primary+'. '+layer.runtime_note:fixed?masks.get(id):current.get(id)??note.join(' ').trim()
   byId.set(queueId(id),{id:queueId(id),folder:dir.slice(0,-1),status:hold?'partial':fixed?'ready':status,
     master,size:pixels,files,note:detail})
 }
