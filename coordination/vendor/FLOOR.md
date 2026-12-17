@@ -29,6 +29,12 @@ Each drink costs $2. Try taking both bottles from one lane, putting one back and
 
 ![The four shelves on the left of the dining car](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/cooler.webp)
 
+[Face the sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats). The gold tickets operate the samples. **Roll** drops a sour ribbon from the Zoomchews pupil, **Open** lifts the truffle lid and **Spin** lines up the flame. Try **Twist** to see a lid seal break along its printed spiral. **Pour** drizzles the little carton.
+
+Dark tickets mark eight take-home snacks. Chimepuff biscuits ride the train next to Zoomchews and Sunbraid. Star Popcorn shares the lowest tray with a row of Sunspill and a pair of Curlcrop jars. Four Sweet Mycelia cartons and two Sparktwist jars ride above. All 31 units together cost $77 in play money.
+
+![Five working samples among boxed chocolates, pastries and candy](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/treats.webp)
+
 At the other end of the car, [turn the Ghost Cream sample](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox) through four flavors with **E**. The curl completes the little ghost on the paper. Take a cup or a Prismelt pop for $2 and point at the green **PAY** screen to settle the entire basket.
 
 ![Prismelt and Ghost Cream next to the Snack Express till](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/frostbox.webp)

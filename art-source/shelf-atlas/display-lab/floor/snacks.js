@@ -1,3 +1,4 @@
+import {rack,samples,takeHome} from './treats-feature.js'
 import { tray,terminal as till,turn } from './frostbox-feature.js'
 import { coldShelves,fridge } from './cooler-feature.js'
 import { chimepuff,steamRing } from './chimepuff.js'
@@ -7,7 +8,7 @@ import { picnicLane } from './picnic-lane.js'
 const center = 10.5, half = Math.PI/2
 const ink='#241c42', plum='#513051', red='#d52c4a', rose='#ff6372', cream='#fff2cb'
 const gold='#ffb334', honey='#e28639', teal='#087781', mint='#5dead2', blue='#1f4882'
-const frost='#c5faff', grape='#7446ad', berry='#ab1b51'
+const frost='#c5faff', berry='#ab1b51'
 
 export const snackStop = {name:'Snack Express', x:center, z:4.61, yaw:0, pitch:.044}
 
@@ -50,51 +51,36 @@ export function snacks({box,ball,put,label,solid,prop}) {
   }
 
   coldShelves({block,sign,part},fridge-center)
-  const flavors=[teal,berry,grape,honey]
 
-  // A tray of popcorn, a train of Chimepuff biscuits and cuffed bars.
-  const rack=-.183
-  block(rack,1.226,.32,1.661,1.489,.068,teal)
+  // Take-home goods share the dark edge cards. Each gold card operates
+  // the sample immediately above it. The lowest clips clear both wheels.
+  block(rack,1.226,.32,1.661,1.489,.068,plum)
   for(const y of [.941,1.398]) {
     block(rack,y-.045,.596,1.678,.09,.601,honey)
     block(rack,y-.018,.915,1.684,.055,.047,gold)
   }
-  // Tapered popcorn cartons, with a shooting star on each folded sleeve.
-  for(let j=0;j<6;j++){
-    const x=rack+(j-2.5)*.263, c=flavors[j%3]
-    block(x,.615,.724,.194,.268,.184,c)
-    for(const k of [-1,1]){
-      block(x+k*.104,.617,.723,.026,.268,.181,c,0,0,-.118*k)
-      block(x+k*.073,.758,.724,.047,.072,.201,cream)
+  const card=({u,w,tag,row},free)=>{
+    const y=[.419,.896,1.353][row],z=row?.949:.993
+    const fg=free?ink:cream,bg=free?gold:ink
+    block(rack+u,y,z,w,.091,.021,bg)
+    sign(tag,rack+u,y,z+.012,w-.008,.083,bg,fg)
+    if(free){
+      for(const side of [-1,1])part('gem',rack+u+side*(w/2-.017),y,z+.018,.016,.027,.012,berry)
     }
-    block(x,.752,.723,.25,.039,.205,gold)
-    for(let i=-1;i<=1;i++)part('bulb',x+i*.073,.776+(i?0:.02),.728,.097,.076,.141,cream)
-    for(let i=0;i<3;i++)block(x-.035,.591+i*.035,.82,.111-i*.015,.016,.013,gold,0,0,.33)
-    part('gem',x+.038,.638,.828,.109,.149,.043,cream)
   }
-  block(rack,1.123,.469,1.647,.363,.039,ink)
-  for(let j=-2;j<=2;j++){
-    const x=rack+j*.317,c=j%2?berry:teal
-    block(x,1.008,.711,.303,.089,.274,c)
-    block(x,1.04,.849,.303,.016,.012,gold)
-    for(const k of [-1,1])disc(x+k*.092,.985,.855,.088,.022,mint)
-    chimepuff(part,x,1.053,.736,.249,'cookie')
+  for(const item of takeHome)card(item,false)
+  for(const sample of samples)card(sample,true)
+  // Two unwrapped specimens sit above the stock as a cross section of
+  // the confection used for the truffle shell.
+  const cocoa=rack+takeHome.find(p=>p.key==='truffle').u
+  block(cocoa,1.494,.493,.371,.192,.212,ink)
+  for(const k of [-1,1]){
+    const x=cocoa+k*.087
+    stock('chocolate',x,1.59,.503,.135,.313,.044,0)
+    block(x,1.672,.504,.148,.164,.058,k===1?gold:rose)
+    block(x,1.754,.504,.149,.027,.061,cream)
+    part('gem',x,1.676,.538,.059,.087,.018,ink)
   }
-  block(rack,1.491,.533,1.59,.186,.247,plum)
-  for(let j=-4;j<=4;j++) for(const back of [0,1]) {
-    const x=rack+j*.172, y=1.398+back*.186, z=.787-back*.206
-    const c=[rose,mint,gold][(j+4+back)%3]
-    stock('chocolate',x,y,z,.135,.313,.044,0)
-    block(x,y+.082,z,.148,.164,.058,c)
-    block(x,y+.164,z,.149,.027,.061,cream)
-    part('gem',x,y+.086,z+.034,.059,.087,.018,ink)
-  }
-  // The lowest card clips to the sill, forward of both brass trim strips.
-  for(const [text,y,z] of [['CHOCOLATE  $3',1.353,.949],['COOKIES  $3',.896,.949],['POPCORN  $2',.419,.993]]){
-    block(rack,y,z,1.171,.133,.023,ink)
-    sign(text,rack,y,z+.014,1.144,.129,ink)
-  }
-
   // The till has a separate counter beside the three tasting positions.
   const chest=1.315
   block(.69,1.228,.593,.09,1.505,.625,gold)

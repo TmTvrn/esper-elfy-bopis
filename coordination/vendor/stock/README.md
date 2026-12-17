@@ -2,16 +2,17 @@
 
 [All products](inventory.tsv) · [Private lab](../../../art-source/shelf-atlas/display-lab/README.md) · [Vendor jobs](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/DELIVERABLES.tsv)
 
-**75 products · 233 units · $2,841 in play money.** The guide covers 17 stops and 30 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
+**83 products · 264 units · $2,918 in play money.** The guide covers 18 stops and 35 free interactions. Counts describe a fresh Explore visit with all shelf prints installed.
 
 Choose **Explore store**, then tap **Guide** or press **Shift + Q** to find a product. Each visit link opens the local lab at that stop.
 
-## The Station · 59 products · 183 units
+## The Station · 67 products · 214 units
 
 | Visit | Products | Units | Value | Free controls | Source |
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Star Post • Cold Snap](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=chill) | 11 | 36 | $78 | 0 | [post-stock.js](../../../art-source/shelf-atlas/display-lab/floor/post-stock.js) · [chill-live.js](../../../art-source/shelf-atlas/display-lab/floor/chill-live.js) |
 | [Snack Express • Cold drinks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler) | 17 | 34 | $68 | 0 | [cooler-feature.js](../../../art-source/shelf-atlas/display-lab/floor/cooler-feature.js) · [cooler-live.js](../../../art-source/shelf-atlas/display-lab/floor/cooler-live.js) |
+| [Snack Express • Sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats) | 8 | 31 | $77 | 5 | [treats-feature.js](../../../art-source/shelf-atlas/display-lab/floor/treats-feature.js) · [treats-live.js](../../../art-source/shelf-atlas/display-lab/floor/treats-live.js) |
 | [Snack Express • Frost chest](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox) | 2 | 5 | $10 | 1 | [frostbox-feature.js](../../../art-source/shelf-atlas/display-lab/floor/frostbox-feature.js) · [frostbox-live.js](../../../art-source/shelf-atlas/display-lab/floor/frostbox-live.js) |
 | [Splashworks • SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip) | 3 | 9 | $108 | 1 | [sipzip-feature.js](../../../art-source/shelf-atlas/display-lab/floor/sipzip-feature.js) · [sipzip-live.js](../../../art-source/shelf-atlas/display-lab/floor/sipzip-live.js) |
 | [Splashworks • Canal Races](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) | 0 | 0 | $0 | 4 | [canal-feature.js](../../../art-source/shelf-atlas/display-lab/floor/canal-feature.js) · [canal-live.js](../../../art-source/shelf-atlas/display-lab/floor/canal-live.js) |
@@ -52,6 +53,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 
 ## Try it first
 
+- [Snack Express • Sweets and crisps](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=treats) · Drizzle Sunspill / Break the spiral seal / Feed the lime mouth / Open the four-truffle box / Light the Sparktwist flame
 - [Snack Express • Frost chest](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox) · Swirl a little ghost
 - [Splashworks • SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip) · Play the rain song
 - [Splashworks • Canal Races](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=canal) · Race through the lock / Boost Cherry / Boost Gold / Call a tie
@@ -70,7 +72,7 @@ Several shelf positions can draw from one supply. These 11 pickup points share 1
 
 [Star Post](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=checkout) has 2 lanes (01 EXPRESS, 02 FAMILY). You can also pay for the whole basket at [Snack Express](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=frostbox). The [registers](../../../art-source/shelf-atlas/display-lab/floor/checkout.js) and free samples add no stock.
 
-In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 34 products link to 22 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
+In the TSV, `capacity` is the full quantity, `points` counts pickup targets and `value` is price times capacity. Source paths start at the Display Lab. The optional `model` is the figure ID supplied by the product record. 40 products link to 28 vendor jobs. The `basis` field records a declared `job` or an exact, unique match between the product `id` and the vendor slug. Blank cells have no such link. Several flavors can share artwork.
 
 ## Refresh
 

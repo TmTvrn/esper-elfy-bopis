@@ -27,6 +27,14 @@ cooler	Snack Express • Cold drinks	The Station	car-milk-0	Prismmilk Cascade	2	
 cooler	Snack Express • Cold drinks	The Station	car-milk-1	Prismmilk Twilight	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
 cooler	Snack Express • Cold drinks	The Station	car-milk-2	Prismmilk Sunspark	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
 cooler	Snack Express • Cold drinks	The Station	car-milk-3	Prismmilk Gleam	2	2	1	4	retail/prismmilk-nectar	job		floor/cooler-feature.js	floor/cooler-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-corn	Star Popcorn	2	4	1	8				floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-sun	Sunspill	2	6	1	12	retail/solghee-sunspill	job		floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-curl	Curlcrop	3	2	1	6	retail/forest-curlcrop	job		floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-puff	Chimepuff	3	4	1	12				floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-zoom	Zoomchews	2	6	1	12	retail/zoomchews-nectar	job		floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-braid	Sunbraid	3	3	1	9	retail/solthread-sunbraid	job		floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-truffle	Sweet Mycelia	3	4	1	12	retail/sweet-mycelia-kiosk	job		floor/treats-feature.js	floor/treats-live.js
+treats	Snack Express • Sweets and crisps	The Station	express-spark	Sparktwist	3	2	1	6	retail/rare-candy-nectar	job		floor/treats-feature.js	floor/treats-live.js
 frostbox	Snack Express • Frost chest	The Station	car-prismelt	Prismelt	2	3	1	6	retail/lumnal-prismelt	job		floor/frostbox-feature.js	floor/frostbox-live.js
 frostbox	Snack Express • Frost chest	The Station	car-ghost	Ghost Cream	2	2	1	4	retail/ghost-cream-kiosk	job		floor/frostbox-feature.js	floor/frostbox-live.js
 sipzip	Splashworks • SipZip	The Station	sip-blue	Cobalt Straw	12	3	1	36				floor/sipzip-feature.js	floor/sipzip-live.js

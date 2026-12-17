@@ -44,6 +44,7 @@ const rooms = [
   ['pocketduo','Pocket Arcade','Tap out a rhythm to unlock the heart. Turn the glowing dial to catch the wisp next door.'],
   ['monstermaker','Monster Maker','Snap on the crest of an A, press the spiral and catch four marsh riders.'],
   ['cooler','Cold drinks','Count the nested drops on the four returnable bottles or pick one of five tiny Sporesip expressions.'],
+  ['treats','Sweets and crisps','Pull a ribbon roll out of the big lime mouth. Follow the gold tickets to four more tiny working samples.'],
   ['frostbox','Ghost Cream','Turn the center sample through four flavors. Try the little green terminal to pay for your basket.'],
   ['curiopacks','Cabinet 13','Spring a claw, complete a pixel heart and compare a mystery pouch with the same toy in a clear blister.'],
   ['lockworks','Three little locks','Open the shutter, dial 13 on the striped wheels, then turn a stone arch into a forest.'],
