@@ -117,7 +117,9 @@ function reef(api){
   fan(.612,1.697,.562,aqua)
   for(let j=0;j<14;j++){
     const x=-3.856+j*.366
-    put('bulb',x,1.746+.066*Math.cos(j*1.43),1.153,.52,.302,.53,j%3?sea:lilac)
+    // Leave the ice plinth clear of the reef under Groundkeep's boots.
+    const y=1.746+.066*Math.cos(j*1.43)
+    put('bulb',x,Math.abs(x+1.803)<.59?Math.min(y,1.69):y,1.153,.52,.302,.53,j%3?sea:lilac)
   }
   put('rod',-1.803,1.761,.88,1.683,.081,1.37,ink)
   put('rod',-1.803,1.82,.88,1.655,.052,1.357,ice)

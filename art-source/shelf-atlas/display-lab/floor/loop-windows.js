@@ -135,7 +135,7 @@ export function heroesWindow(kit){
     ball(u,1.258,.127,.101,violetFlash)
   }
   const thunder=[[-.677,1.262],[-.461,1.513],[-.5,1.379],[-.239,1.713],[-.251,1.554],[.059,1.712]]
-  for(let i=1;i<thunder.length;i++)stroke(...thunder[i-1],...thunder[i],.155,.051,.036,gold)
+  for(let i=1;i<thunder.length;i++)stroke(...thunder[i-1],...thunder[i],.114,.051,.036,gold)
   for(let i=0;i<4;i++){
     const u=-.611+i*.109
     stroke(u,.562,u+.222,.925+i*.093,.102,.052,.041,i%2?red:blue)
