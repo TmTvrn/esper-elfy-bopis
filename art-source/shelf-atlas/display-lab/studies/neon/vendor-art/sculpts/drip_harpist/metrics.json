@@ -1,0 +1,963 @@
+{
+  "asset": "drip_harpist",
+  "display_name": "Drizzle Bead",
+  "gallery_source": 55,
+  "brand": "Splashworks",
+  "model": "drip_harpist",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "drip_harpist",
+  "expected_assemblies": 1,
+  "triangles": 3132,
+  "raw_gltf_vertices": 2574,
+  "welded_1e5_vertices": 1694,
+  "welded_1e5_connected_shells": 65,
+  "materials": 1,
+  "material_names": [
+    "M_DripHarpist"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "drip_harpist",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.43335,
+    -0.297801,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.43335,
+    0.297801,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.8667,
+    0.595603,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1694,
+    "welded_shells": 65,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.747311,
+    "min_dot_corner": 0.247916,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1201712,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/drip_harpist/drip_harpist.glb",
+      "  3132 triangles, 2574 positions, 2574 normals, 2574 UV0",
+      "  Mesh-local XYZ [-0.43335, 0, -0.297801] to [0.43335, 1, 0.297801], size [0.8667, 1, 0.595603]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_packed": {
+    "packed_triangles": 6848,
+    "new_triangles": 3132,
+    "triangle_reduction_pct": 54.26,
+    "packed_dims_blender_xyz": [
+      0.885,
+      0.7486,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.8667,
+      0.595603,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "ceramic_bowl",
+      "role": "ceramic_bowl",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0405004,
+      "rect": [
+        0.006,
+        0.528,
+        0.514,
+        0.994
+      ]
+    },
+    {
+      "name": "woven_lid",
+      "role": "woven_lid",
+      "verts": 56,
+      "tris": 108,
+      "vol": 0.0079873,
+      "rect": [
+        0.526,
+        0.66,
+        0.994,
+        0.994
+      ]
+    },
+    {
+      "name": "eye_0",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.5255,
+        0.4635,
+        0.5978,
+        0.5205
+      ]
+    },
+    {
+      "name": "eye_1",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.6048,
+        0.4635,
+        0.6772,
+        0.5205
+      ]
+    },
+    {
+      "name": "eye_2",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.6842,
+        0.4635,
+        0.7565,
+        0.5205
+      ]
+    },
+    {
+      "name": "eye_3",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.7635,
+        0.4635,
+        0.8358,
+        0.5205
+      ]
+    },
+    {
+      "name": "eye_4",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.8428,
+        0.4635,
+        0.9152,
+        0.5205
+      ]
+    },
+    {
+      "name": "eye_5",
+      "role": "obsidian_eye",
+      "verts": 20,
+      "tris": 36,
+      "vol": 9.7e-06,
+      "rect": [
+        0.9222,
+        0.4635,
+        0.9945,
+        0.5205
+      ]
+    },
+    {
+      "name": "waist_rope",
+      "role": "hemp_rope",
+      "verts": 90,
+      "tris": 180,
+      "vol": 0.0006447,
+      "rect": [
+        0.526,
+        0.592,
+        0.994,
+        0.652
+      ]
+    },
+    {
+      "name": "strap_0",
+      "role": "hemp_rope",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001289,
+      "rect": [
+        0.526,
+        0.532,
+        0.756,
+        0.584
+      ]
+    },
+    {
+      "name": "strap_1",
+      "role": "hemp_rope",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001288,
+      "rect": [
+        0.764,
+        0.532,
+        0.994,
+        0.584
+      ]
+    },
+    {
+      "name": "tassel_0",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.21e-05,
+      "rect": [
+        0.5255,
+        0.374,
+        0.5978,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_1",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.24e-05,
+      "rect": [
+        0.6048,
+        0.374,
+        0.6772,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_2",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.26e-05,
+      "rect": [
+        0.6842,
+        0.374,
+        0.7565,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_3",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.25e-05,
+      "rect": [
+        0.7635,
+        0.374,
+        0.8358,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_4",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.23e-05,
+      "rect": [
+        0.8428,
+        0.374,
+        0.9152,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_5",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.21e-05,
+      "rect": [
+        0.9222,
+        0.374,
+        0.9945,
+        0.4525
+      ]
+    },
+    {
+      "name": "tassel_6",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.2e-05,
+      "rect": [
+        0.5255,
+        0.2885,
+        0.5978,
+        0.367
+      ]
+    },
+    {
+      "name": "tassel_7",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.21e-05,
+      "rect": [
+        0.6048,
+        0.2885,
+        0.6772,
+        0.367
+      ]
+    },
+    {
+      "name": "tassel_8",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.23e-05,
+      "rect": [
+        0.6842,
+        0.2885,
+        0.7565,
+        0.367
+      ]
+    },
+    {
+      "name": "tassel_9",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.25e-05,
+      "rect": [
+        0.7635,
+        0.2885,
+        0.8358,
+        0.367
+      ]
+    },
+    {
+      "name": "tassel_10",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.26e-05,
+      "rect": [
+        0.8428,
+        0.2885,
+        0.9152,
+        0.367
+      ]
+    },
+    {
+      "name": "tassel_11",
+      "role": "hemp_tassel",
+      "verts": 18,
+      "tris": 32,
+      "vol": 7.23e-05,
+      "rect": [
+        0.9222,
+        0.2885,
+        0.9945,
+        0.367
+      ]
+    },
+    {
+      "name": "leg_0",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0002948,
+      "rect": [
+        0.0055,
+        0.4445,
+        0.1275,
+        0.5185
+      ]
+    },
+    {
+      "name": "leg_1",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0003636,
+      "rect": [
+        0.1345,
+        0.4445,
+        0.2565,
+        0.5185
+      ]
+    },
+    {
+      "name": "leg_2",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0002751,
+      "rect": [
+        0.2635,
+        0.4445,
+        0.3855,
+        0.5185
+      ]
+    },
+    {
+      "name": "leg_3",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0003426,
+      "rect": [
+        0.3925,
+        0.4445,
+        0.5145,
+        0.5185
+      ]
+    },
+    {
+      "name": "leg_4",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0002932,
+      "rect": [
+        0.0055,
+        0.3635,
+        0.1275,
+        0.4375
+      ]
+    },
+    {
+      "name": "leg_5",
+      "role": "slate_limb",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0003115,
+      "rect": [
+        0.1345,
+        0.3635,
+        0.2565,
+        0.4375
+      ]
+    },
+    {
+      "name": "arm_left",
+      "role": "slate_limb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0008878,
+      "rect": [
+        0.2635,
+        0.3635,
+        0.3855,
+        0.4375
+      ]
+    },
+    {
+      "name": "arm_right",
+      "role": "slate_limb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0008406,
+      "rect": [
+        0.3925,
+        0.3635,
+        0.5145,
+        0.4375
+      ]
+    },
+    {
+      "name": "spool_loop",
+      "role": "hemp_rope",
+      "verts": 27,
+      "tris": 50,
+      "vol": 2.92e-05,
+      "rect": [
+        0.365,
+        0.298,
+        0.44,
+        0.354
+      ]
+    },
+    {
+      "name": "spool_bobbin",
+      "role": "spool_bobbin",
+      "verts": 34,
+      "tris": 64,
+      "vol": 9.09e-05,
+      "rect": [
+        0.446,
+        0.298,
+        0.515,
+        0.354
+      ]
+    },
+    {
+      "name": "ivory_bow",
+      "role": "ivory_bow",
+      "verts": 57,
+      "tris": 110,
+      "vol": 0.0002344,
+      "rect": [
+        0.006,
+        0.246,
+        0.514,
+        0.29
+      ]
+    },
+    {
+      "name": "l_finger_0",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.94e-05,
+      "rect": [
+        0.005,
+        0.298,
+        0.0587,
+        0.353
+      ]
+    },
+    {
+      "name": "l_finger_1",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.58e-05,
+      "rect": [
+        0.0647,
+        0.298,
+        0.1183,
+        0.353
+      ]
+    },
+    {
+      "name": "l_finger_2",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 9.2e-06,
+      "rect": [
+        0.1243,
+        0.298,
+        0.178,
+        0.353
+      ]
+    },
+    {
+      "name": "r_finger_0",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.37e-05,
+      "rect": [
+        0.184,
+        0.298,
+        0.2377,
+        0.353
+      ]
+    },
+    {
+      "name": "r_finger_1",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 2.16e-05,
+      "rect": [
+        0.2437,
+        0.298,
+        0.2973,
+        0.353
+      ]
+    },
+    {
+      "name": "r_finger_2",
+      "role": "slate_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.12e-05,
+      "rect": [
+        0.3033,
+        0.298,
+        0.357,
+        0.353
+      ]
+    },
+    {
+      "name": "filament_0",
+      "role": "water_filament",
+      "verts": 18,
+      "tris": 32,
+      "vol": 8.1e-06,
+      "rect": [
+        0.005,
+        0.191,
+        0.082,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_0_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.005,
+        0.009,
+        0.0756,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_0_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.3e-05,
+      "rect": [
+        0.0816,
+        0.009,
+        0.1522,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_0",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 9.12e-05,
+      "rect": [
+        0.508,
+        0.124,
+        0.5823,
+        0.274
+      ]
+    },
+    {
+      "name": "filament_1",
+      "role": "water_filament",
+      "verts": 18,
+      "tris": 32,
+      "vol": 9.4e-06,
+      "rect": [
+        0.088,
+        0.191,
+        0.165,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_1_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.1582,
+        0.009,
+        0.2288,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_1_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.3e-05,
+      "rect": [
+        0.2348,
+        0.009,
+        0.3055,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_1",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001095,
+      "rect": [
+        0.5903,
+        0.124,
+        0.6647,
+        0.274
+      ]
+    },
+    {
+      "name": "filament_2",
+      "role": "water_filament",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.03e-05,
+      "rect": [
+        0.171,
+        0.191,
+        0.248,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_2_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.3115,
+        0.009,
+        0.3821,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_2_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.3e-05,
+      "rect": [
+        0.3881,
+        0.009,
+        0.4587,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_2",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001301,
+      "rect": [
+        0.6727,
+        0.124,
+        0.747,
+        0.274
+      ]
+    },
+    {
+      "name": "filament_3",
+      "role": "water_filament",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.06e-05,
+      "rect": [
+        0.254,
+        0.191,
+        0.331,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_3_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.4647,
+        0.009,
+        0.5353,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_3_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.3e-05,
+      "rect": [
+        0.5413,
+        0.009,
+        0.6119,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_3",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001414,
+      "rect": [
+        0.755,
+        0.124,
+        0.8293,
+        0.274
+      ]
+    },
+    {
+      "name": "filament_4",
+      "role": "water_filament",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.02e-05,
+      "rect": [
+        0.337,
+        0.191,
+        0.414,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_4_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.6179,
+        0.009,
+        0.6885,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_4_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 2.3e-05,
+      "rect": [
+        0.6945,
+        0.009,
+        0.7652,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_4",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001301,
+      "rect": [
+        0.8373,
+        0.124,
+        0.9117,
+        0.274
+      ]
+    },
+    {
+      "name": "filament_5",
+      "role": "water_filament",
+      "verts": 22,
+      "tris": 40,
+      "vol": 8.4e-06,
+      "rect": [
+        0.42,
+        0.191,
+        0.497,
+        0.237
+      ]
+    },
+    {
+      "name": "bead_plucked",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.39e-05,
+      "rect": [
+        0.7712,
+        0.009,
+        0.8418,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_5_0",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 6.4e-06,
+      "rect": [
+        0.8478,
+        0.009,
+        0.9184,
+        0.111
+      ]
+    },
+    {
+      "name": "bead_5_1",
+      "role": "water_bead",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.99e-05,
+      "rect": [
+        0.9244,
+        0.009,
+        0.995,
+        0.111
+      ]
+    },
+    {
+      "name": "teardrop_5",
+      "role": "water_drop",
+      "verts": 30,
+      "tris": 56,
+      "vol": 0.0001,
+      "rect": [
+        0.9197,
+        0.124,
+        0.994,
+        0.274
+      ]
+    }
+  ]
+}

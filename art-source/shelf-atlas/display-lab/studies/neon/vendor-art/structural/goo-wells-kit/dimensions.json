@@ -1,0 +1,151 @@
+{
+  "product_name": "Sludge Wink — Goo Kit with Separated Wet & Dry Wells",
+  "sku_study_id": "SW-GOO-2W-01",
+  "units": "mm",
+  "brand_art_source": {
+    "approved_master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sludge-bunny-local-creature/sludge-bunny-local-creature_master.png",
+    "astra_seal_sheet": "origin/codex/vendor-production:art-source/shelf-atlas/display-lab/studies/astra/finishing/wink/wink-seals.svg",
+    "astra_logo_vector": "origin/codex/vendor-production:art-source/shelf-atlas/display-lab/studies/astra/finishing/wink/wink.svg",
+    "earth_animals_constraint": "strictly_zero_earth_animals_or_rabbit_motifs"
+  },
+  "outer_kit_envelope": {
+    "width_mm": 142.0,
+    "depth_mm": 80.0,
+    "total_height_mm": 104.0,
+    "collar_body_height_mm": 54.0,
+    "header_crown_height_mm": 50.0,
+    "header_crown_z_range_mm": [54.0, 104.0],
+    "header_crown_construction": "180-degree fold-over double-ply contoured ooze-drip crown (1.0 mm finished caliper, single-side print)",
+    "front_apron_height_mm": 24.0,
+    "angled_window_bevel_deg": 45.0,
+    "window_reveal_z_range_mm": [24.0, 54.0],
+    "center_divider_front_pillar_width_mm": 10.0,
+    "center_divider_top_lock_tab_mm": [10.0, 12.0],
+    "glue_tab_width_mm": 16.0,
+    "external_bleed_mm": 3.0
+  },
+  "shared_shelf_lip_visibility": {
+    "assumed_shelf_lip_height_mm": 28.0,
+    "max_cleared_shelf_lip_mm": 30.0,
+    "apron_below_lip_mm": [0.0, 24.0],
+    "twin_window_and_seals_z_mm": [24.0, 54.0],
+    "lid_parting_line_and_perf_z_mm": 49.0,
+    "perf_clearance_above_28mm_lip_mm": 21.0,
+    "brand_crown_and_twin_well_callouts_z_mm": [54.0, 104.0],
+    "brand_clearance_above_28mm_lip_mm": 26.0
+  },
+  "inner_twin_well_insert_tray": {
+    "outer_width_mm": 140.0,
+    "outer_depth_mm": 78.0,
+    "height_mm": 54.0,
+    "horizontal_layout_mm": {
+      "left_margin": 7.0,
+      "wet_well_outer_diameter": 64.0,
+      "center_rigid_divider_width": 10.0,
+      "dry_well_outer_width": 52.0,
+      "right_margin": 7.0,
+      "sum_check": 140.0
+    },
+    "depth_layout_mm": {
+      "front_margin": 7.0,
+      "well_depth_front_to_back": 64.0,
+      "back_margin": 7.0,
+      "sum_check": 78.0
+    }
+  },
+  "wet_well_left": {
+    "role": "Sealed leak-resistant wet ooze base cup",
+    "shape": "cylindrical_gasketed_cup",
+    "center_x_from_outer_left_mm": 40.0,
+    "outer_diameter_mm": 64.0,
+    "inner_cavity_diameter_mm": 58.0,
+    "inner_cavity_depth_mm": 42.0,
+    "usable_volume_ml": 110.9,
+    "usable_volume_fl_oz": 3.75,
+    "body_height_below_parting_line_mm": 49.0,
+    "lid_parting_line_z_mm": 49.0,
+    "lid_skirt_height_mm": 5.0,
+    "lid_top_seal_deck_diameter_mm": 52.0,
+    "lid_top_seal_deck_radius_mm": 26.0,
+    "seal_variant": "Acid Lime (#c7f81a) from wink-seals.svg"
+  },
+  "center_moisture_divider": {
+    "role": "Rigid double-wall moisture isolation channel separating wet and dry cavities",
+    "x_range_from_outer_left_mm": [72.0, 82.0],
+    "total_width_mm": 10.0,
+    "depth_mm": 64.0,
+    "height_mm": 54.0,
+    "left_pe_barrier_wall_mm": 1.5,
+    "air_gap_moisture_channel_mm": 7.0,
+    "right_pe_barrier_wall_mm": 1.5,
+    "sum_check_mm": 10.0
+  },
+  "dry_well_right": {
+    "role": "Separate moisture-barrier dry mix-in powder/beads chamber with fold-back pour spout",
+    "shape": "rectangular_barrier_chamber",
+    "x_range_from_outer_left_mm": [82.0, 134.0],
+    "center_x_from_outer_left_mm": 108.0,
+    "outer_width_mm": 52.0,
+    "outer_depth_mm": 64.0,
+    "inner_liner_width_mm": 48.0,
+    "inner_liner_depth_mm": 60.0,
+    "inner_cavity_depth_mm": 42.0,
+    "usable_volume_ml": 121.0,
+    "nominal_dry_fill_grams": 75,
+    "body_height_below_parting_line_mm": 49.0,
+    "lid_parting_line_z_mm": 49.0,
+    "lid_skirt_height_mm": 5.0,
+    "rear_lid_hinge_shoulder_mm": 12.0,
+    "top_seal_deck_mm": [52.0, 52.0],
+    "seal_center_to_front_lip_mm": 26.0,
+    "fold_back_pour_spout_gusset_mm": [28.0, 28.0],
+    "seal_variant": "Berry Pink (#ff62ba) from wink-seals.svg"
+  },
+  "astra_wink_seal_alignment": {
+    "source_svg": "wink-seals.svg (116 x 104 mm sheet, 3-up seals, 10 units = 1 mm)",
+    "seal_cut_width_mm": 32.0,
+    "seal_cut_length_mm": 96.0,
+    "round_cap_diameter_mm": 32.0,
+    "round_cap_radius_mm": 16.0,
+    "cap_center_to_perf_mm": 31.0,
+    "top_edge_to_perf_mm": 47.0,
+    "perforation_width_mm": 16.8,
+    "tail_below_perf_mm": 49.0,
+    "tail_width_mm": 29.6,
+    "kit_wrap_path_mm": {
+      "top_lid_run_from_cap_center": 26.0,
+      "vertical_lid_skirt_drop": 5.0,
+      "total_to_lid_joint": 31.0,
+      "alignment_error_mm": 0.0,
+      "front_body_tail_landing_height": 49.0,
+      "tail_overhang_mm": 0.0
+    }
+  },
+  "stock_and_barrier_assumptions": {
+    "outer_display_collar": "350 gsm (~0.48 mm / 18 pt) SBS folding boxboard, matte scuff varnish + spot gloss on Sludge Wink crown",
+    "inner_twin_well_insert": "380 gsm (~0.55 mm) PE-coated moisture-resistant paperboard (double-wall folded 1.5 mm nominal divider walls)",
+    "wet_well_cup_and_lid": "Injection-molded clarified PP cup + LDPE/PP snap-lock sealing lid with inner tamper/leak gasket bead",
+    "dry_well_liner": "PE/metallized-PET or aluminum-foil laminated moisture-barrier board liner (WVTR < 1.0 g/m2/day) with heat-sealed seams",
+    "tear_seals": "BOPP or semi-gloss paper permanent acrylic adhesive label stock with 16.8 mm micro-perforation"
+  },
+  "sheets_and_deliverables": {
+    "goo-wells-dieline.svg": {
+      "size_mm": [520.0, 500.0],
+      "layers": [
+        "01 · Ink / Artwork",
+        "02 · Tooling — Nonprinting (Cut #FF00FF, Score #00AEEF, Perforate #FF8800, Seal Landing Guides)"
+      ]
+    },
+    "goo-wells-elevations.svg": {
+      "size_mm": [420.0, 297.0],
+      "scale": "1:1 (ISO A3 landscape)",
+      "views": ["Front Elevation", "Right Side Elevation", "Top Plan View", "Section A-A Cross-Section"]
+    },
+    "goo-wells-front.webp": {"pixels": [1420, 1040], "format": "lossless WebP (sRGB ICC)"},
+    "goo-wells-proof.webp": {"pixels": [2080, 2000], "format": "lossless WebP (sRGB ICC)"},
+    "goo-wells-elevations.webp": {"pixels": [2100, 1485], "format": "lossless WebP (sRGB ICC)"},
+    "goo-wells-kit.glb": {"format": "glTF 2.0 binary (meters scale, embedded sRGB PNG textures)"},
+    "goo-wells-3d-preview.png": {"pixels": [1600, 1200], "format": "PNG 2x2 multi-angle studio render"},
+    "build_goo_wells.py": {"runtime": "Headless Blender 5.3 (bpy) + Pillow"}
+  }
+}
