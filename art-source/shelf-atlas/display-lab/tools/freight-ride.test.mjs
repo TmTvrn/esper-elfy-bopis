@@ -113,20 +113,46 @@ test('reduced motion changes deck once with the shutter closed',()=>{
   assert.equal(player.y,2*STEP)
 })
 
-test('floor keys still select freight with the rider against the rear wall or either corner',()=>{
-  for(const side of [0,-1,1]){
-    const player=new PlayerState({spawn:[x,0,40.7],facing_degrees:180})
+// Walk in through the open door, move to either wall, then into the
+// rear corner or forward against the jamb. The central front is an exit.
+test('all three decks accept riders at the side walls, rear wall and all four corners',()=>{
+  const collision=new CollisionWorld(world.solids.map(s=>({...s})))
+  for(const level of [0,1,2])for(const side of [-1,0,1])for(const end of [-1,0,1]){
+    if(!side&&end!==1)continue
+    const player=new PlayerState({spawn:[x,level*STEP,40.7],facing_degrees:180})
     const intent={x:0,z:-1,turn:0,tilt:0}
     const movement=new MovementSystem({player,bus:new EventBus(),onMove:world.onMove,
-      controls:{active:true,intent:()=>intent},collision:new CollisionWorld(world.solids.map(s=>({...s})))})
-    for(let i=0;i<120;i++)movement.fixedUpdate(tick)
-    intent.x=side
+      controls:{active:true,intent:()=>intent},collision})
+    for(let i=0;i<66;i++)movement.fixedUpdate(tick)
+    intent.x=-side
+    intent.z=0
     for(let i=0;i<60;i++)movement.fixedUpdate(tick)
-    assert.ok(Math.abs(player.z+PLAYER.halfWidth-45.6)<.002)
-    if(side)assert.ok(Math.abs(Math.abs(player.x-x)+PLAYER.halfWidth-1.55)<.002)
+    intent.z=-end
+    for(let i=0;i<60;i++)movement.fixedUpdate(tick)
+    const at=[player.x,player.y,player.z].join(',')
+    if(side)assert.ok(Math.abs((player.x-x)*side+PLAYER.halfWidth-1.55)<.002,at)
+    if(end)assert.ok(Math.abs((player.z-z)*end+PLAYER.halfWidth-1.4)<.002,at)
     const ride=liftRide(player,false,freightShaft,inFreightCar)
-    assert.ok(ride.begin(1),'board at '+[player.x,player.z])
-    assert.equal(ride.target,1)
+    const target=(level+1)%3
+    assert.ok(ride.begin(target),'board at '+at)
+    assert.equal(ride.target,target)
   }
-  assert.equal(inFreightCar({x,z:42.8+PLAYER.halfWidth-.01}),false,'still crossing the gate')
+})
+
+test('a full player fits exactly against each collision face but never across it',()=>{
+  const walls=world.solids.filter(s=>s.area===freightShaft.name&&s.minY===0)
+  const sides=walls.filter(s=>s.minZ<z&&s.maxZ>z)
+  const left=sides.find(s=>s.maxX<x).maxX+PLAYER.halfWidth
+  const right=sides.find(s=>s.minX>x).minX-PLAYER.halfWidth
+  const front=sides[0].minZ+PLAYER.halfWidth
+  const back=sides[0].maxZ-PLAYER.halfWidth
+  for(const u of [left,x,right])for(const v of [front,z,back]){
+    assert.ok(inFreightCar({x:u,z:v}),'contact at '+[u,v])
+  }
+  for(const [u,v] of [[left-.0001,z],[right+.0001,z],[x,back+.0001],[x,front-.0001],[x,42.7],[x,42.5]]){
+    const player=new PlayerState({spawn:[u,0,v],facing_degrees:180})
+    const ride=liftRide(player,false,freightShaft,inFreightCar)
+    assert.equal(ride.begin(1),false,'outside at '+[u,v])
+    assert.equal(ride.target,undefined)
+  }
 })

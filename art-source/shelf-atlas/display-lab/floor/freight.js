@@ -4,23 +4,25 @@ import { PLAYER } from '../../../../game/src/game/player-state.js'
 import { STEP } from './curve.js'
 
 export const freightShaft={x:-31.9,z:44.2,name:'Freight Lift'}
-// Use the full clear footprint. At a wall the player is still inside the car.
-export const inFreightCar=p=>Math.abs(p.x-freightShaft.x)<=1.55-PLAYER.halfWidth &&
-  p.z>=42.8+PLAYER.halfWidth && p.z<=45.6-PLAYER.halfWidth
 const {x,name}=freightShaft
+const left=x-1.55,right=x+1.55,front=42.8,back=45.6
+// Compare the player's faces directly with the collision planes. Subtracting
+// the shaft centre first can round exact right-wall contact out of the car.
+export const inFreightCar=p=>p.x-PLAYER.halfWidth>=left && p.x+PLAYER.halfWidth<=right &&
+  p.z-PLAYER.halfWidth>=front && p.z+PLAYER.halfWidth<=back
 const height=15.6
 const ink='#211a40', iron='#413365', brass='#f3ac39', cream='#fff3c5'
 const green='#096275', mint='#76efd4', red='#d6414b'
 const sides=[-1,1]
 
 export function freightWalls(solid){
-  const wall=(a,b,z,Z)=>solid(name,x+a,x+b,z,Z,0,height)
-  for(const s of sides){
-    wall(s*1.65-.1,s*1.65+.1,42.8,45.6)
-    wall(s*1.475-.275,s*1.475+.275,42.6,42.8)
-  }
-  wall(-1.75,1.75,45.6,45.8)
-  for(let i=0;i<3;i++)solid(name,x-1.2,x+1.2,42.6,42.8,i*STEP+2.6,i===2?height:(i+1)*STEP-.04)
+  const wall=(a,b,z,Z)=>solid(name,a,b,z,Z,0,height)
+  wall(x-1.75,left,front,back)
+  wall(x-1.75,x-1.2,42.6,front)
+  wall(right,x+1.75,front,back)
+  wall(x+1.2,x+1.75,42.6,front)
+  wall(x-1.75,x+1.75,back,45.8)
+  for(let i=0;i<3;i++)solid(name,x-1.2,x+1.2,42.6,front,i*STEP+2.6,i===2?height:(i+1)*STEP-.04)
 }
 
 export function freightTower({put,box,label}){
@@ -39,8 +41,9 @@ export function freightTower({put,box,label}){
     // The lintel hides the three leaves when the gate is raised.
     block(0,(cap+base+2.6)/2,42.61,2.42,cap-base-2.6,.018,ink)
     block(0,base+2.985,42.608,2.41,.632,.016,iron)
-    sign('FREIGHT LIFT',0,base+3.065,2.24,.321,iron)
-    sign('SCARAB   •   CARGO',0,base+2.795,1.94,.152,iron,mint)
+    // Keep the top edge inside the cart-height view from receiving.
+    sign('FREIGHT LIFT',0,base+3.002,2.24,.264,iron)
+    sign('LOCKSTEP   •   CARGO',0,base+2.777,1.94,.152,iron,mint)
     for(const s of sides){
       const u=s*1.474
       block(u,base+1.283,42.616,.355,2.566,.018,ink)
