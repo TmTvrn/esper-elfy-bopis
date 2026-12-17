@@ -102,6 +102,41 @@ export function midnightEnd(kit){
   logo('witching',0,1.908,.341,1.304,.398)
 }
 
+// Phase Splitter, the 1P piece. Keening Slab's six resonators (216)
+// split into floating banks around a core like the Redline diamond (102).
+function phaseSplitter({put,box},x,y){
+  const cyan='#45f8ff',marine='#143da7',aqua='#067db5',ink='#111438'
+  // The clear-blue pulse trail supports the core above the plate.
+  for(const [i,w] of [.164,.103,.052].entries()){
+    box(x,y+.014+i*.027,.219,w,.028,.094,marine)
+    box(x,y+.014+i*.027,.27,w*.78,.017,.012,cyan)
+  }
+  put('gem',x,y+.202,.234,.193,.286,.157,cyan)
+  put('gem',x,y+.202,.261,.148,.238,.156,marine)
+  put('gem',x,y+.202,.276,.116,.196,.15,ink)
+  // A live waveform in the visor. Its high point faces the boss.
+  box(x,y+.204,.316,.103,.063,.052,ink)
+  for(const [i,h] of [.024,.049,.031,.081,.042].entries()){
+    box(x+(i-2)*.019,y+.204,.334,.013,h,.043,i===3?cream:gold)
+  }
+  for(const s of [-1,1]){
+    const A=.271*s,X=x+.128*s,Y=y+.203+.033*s
+    // The pair pivot on the same pin behind the diamond.
+    box(x+.066*s,y+.194+.019*s,.197,.151,.026,.022,aqua,0,0,.28)
+    box(X,Y,.226,.081,.223,.081,marine,0,0,A)
+    box(X,Y,.265,.079,.209,.027,cyan,0,0,A)
+    for(let k=-1;k<=1;k++){
+      const u=X-.066*k*sin(A),v=Y+.066*k*cos(A)
+      put('rod',u,v,.284,.063,.021,.063,ink,PI/2)
+      put('rod',u,v,.295,.048,.014,.048,aqua,PI/2)
+      put('gem',u,v,.307,.034,.034,.028,k===s?gold:cream)
+    }
+    // Stepped sparks peel away from the ends of the speakers.
+    for(let k=0;k<2;k++)
+      box(X-s*(.049+.026*k),Y+.127+.014*k,.222,.017,.023-.009*k,.019,k?cream:cyan)
+  }
+}
+
 // 030. A Pocket Arcade cabinet with the game spilling out of the screen.
 // The score strip stays behind the figures, the controls in front.
 export function glitchEnd(kit){
@@ -154,8 +189,10 @@ export function glitchEnd(kit){
     const x=.602*s,left=s<0,c=left?cyan:pink,h=left?.808:.758
     for(let i=0;i<5;i++)box(s*(.788-i*.104),.579,.526,.062,.069,.014,c,0,0,-.362)
     box(x,(.668+h)/2,.214,.387,h-.668,.244,purple)
-    box(x,h-.019,.214,.397,.032,.261,c)
-    figure(left?'chrome_splat':'keening_slab',x,h,.245,left?.37:.458,-s*.14)
+    box(x,h-.0175,left?.214:.248,.397,.035,left?.261:.31,c)
+    if(left)phaseSplitter(kit,x,h)
+    // The six cones are on the diagonal of the imported slab.
+    else figure('keening_slab',x,h,.246,.458,-.88)
     const y=left?1.315:1.367
     label(left?'1P':'2P',x,y,.185,0,.186,.091,indigo,c)
     for(let i=0;i<3;i++)box(x,y-.061-.013*i,.183,.076-.03*i,.014,.021,c)

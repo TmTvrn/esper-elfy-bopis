@@ -6,6 +6,46 @@ const ink='#194075', ocean='#1779ab', tide='#32c3e2', ice='#8efff4', shell='#fff
 const rose='#ff64b5', peach='#ffad80', gold='#ffdc5f', violet='#ae91f7', lavender='#ecbcff'
 const rainbow=[rose,lavender,violet,tide,ice,gold,peach]
 
+// The Suds Organ is a squeeze toy. Brill's ring of pink lenses (52)
+// sits below five flared pipes, one for each of Lather's pearls (727).
+// The little boxed organ is dry. The big model shows all five notes.
+export function sudsOrgan(put,x,y,z,size,turn=0,playing=false){
+  const c=cos(turn),s=sin(turn)
+  function piece(type,u,v,t,w,h,d,color,rx=0,rz=0){
+    put(type,x+size*(u*c+t*s),y+size*v,z+size*(t*c-u*s),
+      size*w,size*h,size*d,color,rx,turn,rz)
+  }
+  const pearl=(u,v,t,d,color)=>piece('bulb',u,v,t,d,d,d,color)
+  // Ribbed concertina base, a scalloped ruff and five glass sensors.
+  piece('rod',0,.073,0,.36,.146,.36,ink)
+  for(let j=0;j<3;j++)piece('rod',0,.019+.052*j,0,.439-.029*j,.038,.394,j?lavender:gold)
+  piece('bead',0,.239,0,.56,.302,.45,tide)
+  for(let i=-2;i<=2;i++){
+    const a=i*.47,u=.275*sin(a),t=.222*cos(a)
+    pearl(u,.23,t,.124,rose)
+    pearl(u,.225,t+.05,.052,'#4f2068')
+    pearl(u-.023,.253,t+.042,.031,shell)
+    piece('gem',.111*i,.341,.076,.146,.146,.26,shell,0,-i*.19)
+  }
+  const notes=[ice,rose,gold,lavender,tide]
+  for(let i=-2;i<=2;i++){
+    const a=.496*i,u=sin(a),v=cos(a),tone=notes[i+2]
+    const pipe=(r,h,w,tint,depth=0,pitch=0)=>
+      piece('rod',.038*i+r*u,.355+r*v,depth,w,h,w,tint,pitch,-a)
+    pipe(.134,.317,.076,tone)
+    pipe(.207,.039,.092,gold)
+    // Each bell tips forward to reveal a dark throat, even at cart height.
+    pipe(.294,.112,.135,tone,.008,.543)
+    pipe(.333,.049,.183,shell,.034,.82)
+    pipe(.35,.016,.128,ink,.053,.82)
+    if(!playing)continue
+    const r=.525-.017*i*i,X=.038*i+r*u,Y=.355+r*v,d=.231-.019*i*i
+    pearl(X,Y,.075,d,tone)
+    pearl(X+.036*d,Y-.072*d,.075+.122*d,.794*d,i%2?lavender:ice)
+    pearl(X-.129*d,Y+.233*d,.075+.378*d,.202*d,shell)
+  }
+}
+
 export function addBubbles({box,ball,label,put,solid,art,logo,figure}) {
   const disk=(x,y,z,r,h,c)=>put('rod',x,y,z,r,h,r,c)
   const frame=(x,y,z,w,h,d,c)=>box(cx+x,y,cz+z,w,h,d,c)
@@ -75,7 +115,7 @@ export function addBubbles({box,ball,label,put,solid,art,logo,figure}) {
 
   // The two sample wands hold little pools of soap film. Dark centres
   // keep Brill's own tiny gold loop clear of the pearls behind the toys.
-  function wand(model,offset,y,d,feet,size,yaw,trim,film){
+  function wand(offset,y,d,feet,trim,film,sample){
     const z=cz+offset,x=cx+1.453,stem=cx+1.178
     const collar=y-d*.45
     disk(stem,1.663,z,.323,.098,ink)
@@ -90,10 +130,12 @@ export function addBubbles({box,ball,label,put,solid,art,logo,figure}) {
     ball(stem+.061,y+.223*d,z+.374*d,.065*d,shell)
     put('rod',x-.045,feet-.051,z,.491,.081,.558*d,trim)
     put('rod',x-.045,feet-.011,z,.493,.022,.521*d,shell)
-    figure(model,x,feet,z,size,half+yaw,'bubbles')
+    sample(x,feet,z)
   }
-  wand('bubble_wisp',.617,2.509,1.071,2.123,.727,.079,rose,ink)
-  wand('dewdrop_minnow',-.687,2.388,.896,2.076,.598,-.19,gold,'#523777')
+  wand(.617,2.509,1.071,2.123,rose,ink,
+    (x,y,z)=>figure('bubble_wisp',x,y,z,.727,half+.079,'bubbles'))
+  wand(-.687,2.499,.964,2.076,gold,'#523777',
+    (x,y,z)=>sudsOrgan(put,x,y,z,.638,half,true))
 
   // Three beads just off the tip of Brill's ring.
   for(const [y,z,d,i] of [[2.887,.978,.099,3],[2.977,1.058,.14,6],[3.094,1.176,.174,0]])

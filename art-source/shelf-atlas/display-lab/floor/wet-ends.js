@@ -1,5 +1,7 @@
 // Endcap displays for Bubbleworks and Build & Rescue. The aisle side of
 // each kit is +Z. Leave the header and floor contact to the host rack.
+import { sudsOrgan } from './bubbles.js'
+
 const {PI,sin,cos}=Math
 const shell='#fff7e9',gold='#ffbe23',ink='#191a35'
 
@@ -55,8 +57,8 @@ export function bubbleEnd(kit){
     pad(x,.98,.305,.462,.048,.34,ocean)
     pad(x,1.007,.305,.446,.015,.332,c)
   }
-  figure('spume',-.563,.594,.302,.372,.041)
-  figure('polisher',.563,.594,.321,.412,-.167)
+  sudsOrgan(put,-.563,.594,.393,.376)
+  figure('polisher',.563,.594,.379,.389,-.167)
   for(const [y,w,h,c] of [[.608,.495,.142,ocean],[.68,.523,.04,lilac],[.703,.515,.015,ice]])
     pad(0,y,.28,w,h,.4,c)
   for(let i=-1;i<=1;i++){
