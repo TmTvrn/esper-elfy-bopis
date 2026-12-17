@@ -3,7 +3,8 @@ import { helix } from './marbles.js'
 // A toy railway station under a painted night sky. Each family of repeated
 // parts shares geometry. Local batches can leave the camera independently.
 import * as T from 'three'
-import { levels, STEP, ramps } from './levels.js'
+import { addPromenade } from './promenade.js'
+import { levels, STEP } from './levels.js'
 import { buildSite } from './site.js'
 import { windows } from './windows.js'
 import { exhibits, ollo } from './plan.js'
@@ -234,25 +235,24 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     for (const [offset,h,col] of [[.09,.18,railColor],[.82,.065,gold],[1.045,.09,honey]]) box((x+X)/2,y+offset,(z+Z)/2,w+.1,h,d+.1,col)
     for(let i=0;i<=n;i++) post(x+(X-x)*i/n,y,z+(Z-z)*i/n,railColor)
   }
-  for (const r of ramps) {
-    const y=(r.i+.5)*STEP, theta=-r.sign*Math.atan(STEP/20), length=Math.hypot(20,STEP)
-    const t=levels[r.i+1]
-    box(r.x,y-.14,16,3.3,.26,length,ink,theta)
-    box(r.x,y-.007,16,3.2,.016,length,t.main,theta)
-    for (let j=1;j<20;j++) {
-      const yy = STEP*(r.i+j/20), z=r.start+r.sign*j
-      for (const k of [-1,1]) {
-        box(r.x+.21*k,yy+.014,z,.52,.015,.105,milk,theta,0,k*r.sign*.49)
-        if (j%2) ball(r.x+1.52*k,yy+1.03,z,.145,'#fff5ac')
-      }
-    }
-    for(const k of [-1,1]) {
-      const x=r.x+1.61*k
-      for(const [off,w,h,col] of [[.11,.14,.22,t.dark],[1,.17,.14,honey],[.55,.085,.05,gold]]) box(x,y+off,16,w,h,length,col,theta)
-      box(x-.32*k,y+.012,16,.065,.018,length,'#ffcc5c',theta)
-      for(let j=0;j<=20;j++) post(x,STEP*(r.i+j/20),r.start+r.sign*j,t.dark)
+  addPromenade(scene,{put,ball})
+  // Short overlook at the back of the wheel. The rear edge meets the
+  // balcony slab, and the forward edge runs between protected turns.
+  box(0,STEP-.146,24.575,4,.284,2.85,plum)
+  box(0,STEP-.003,24.575,4,.014,2.85,levels[1].main)
+  for(const sign of [-1,1]){
+    box(0,STEP+.009,24.5+sign*1.015,3.999,.012,.062,honey)
+    for(const offset of [-1,1]){
+      box(sign*1.16,STEP+.014,24.5+offset*.211,.116,.013,.544,milk,0,-sign*offset*.54)
     }
   }
+  put('rod',0,STEP+.014,24.5,1.517,.014,1.517,honey)
+  put('rod',0,STEP+.023,24.5,1.399,.011,1.399,plum)
+  for(let k=0;k<8;k++){
+    const a=k*Math.PI/4
+    put('gem',.388*Math.sin(a),STEP+.034,24.5+.388*Math.cos(a),.21,.016,.512,k%2?honey:milk,0,a)
+  }
+  box(9.05,1.267,17.855,2.686,2.534,.157,plum)
   for (const [l,t] of levels.entries()) {
     const y=l*STEP
     floor(scene,l,bays)
@@ -292,7 +292,12 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     // Lacquered pillars and the characteristically oversized capitals.
     for(const x of [-10.8,10.8]) for(const z of [6,12.6,19.4,26]) {
       put('rod',x,y+2.5,z,.48,5,.48,t.main)
-      for(const [off,w,h,c] of [[.23,.79,.46,t.dark],[.55,.64,.18,honey],[3.94,.54,.1,honey],[4.3,.72,.35,t.dark],[4.6,1.1,.25,t.main],[4.83,1.27,.25,honey]]) put('rod',x,y+off,z,w,h,w,c)
+      for(const [off,w,h,c] of [[.23,.79,.46,t.dark],[.55,.64,.18,honey],[3.94,.54,.1,honey],[4.3,.72,.35,t.dark],[4.6,1.1,.25,t.main],[4.83,1.27,.25,honey]]) {
+        // Two capitals would overhang the walking lane near head height.
+        const aboveDeck=(x<0 && z===12.6 && l===1)||(x>0 && z===19.4 && l===0)
+        const cap=aboveDeck ? Math.min(.74,w) : w
+        put('rod',x,y+off,z,cap,h,cap,c)
+      }
       for(const k of [-1,1]) put('bead',x+k*.27,y+2.46,z,.09,2.9,.09,t.light)
       if (l===2) {
         put('spire',x,y+5.85,z,1.45,1.95,1.45,red)
@@ -316,7 +321,8 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   }
   // Suspended sweets and amber lanterns outline the void without obscuring the wheel.
   for(const side of [-1,1]) for(let i=0;i<6;i++) {
-    const x=side*(6+rand()*.53)-(i===0&&side>0?2.12:0), z=7+i*3.25, y=7.4+rand()*5.3
+    const x=side*(6+rand()*.53)-(i===0&&side>0?2.12:0), z=7+i*3.25
+    const y=7.4+rand()*5.3+(i===5&&side<0?.42:0)
     put('rod',x,(18.47+y)/2,z,.025,18.47-y,.025,honey)
     put('gem',x,y,z,.52,1.19,.52,i%2?red:teal)
     ball(x,y-.67,z,.24,'#ffec91')

@@ -7,23 +7,28 @@ import { Box3, Vector3 } from 'three'
 const ink='#261e4b', paper='#fff3d4', gold='#ffcb56'
 function routeSigns() {
   const {api,prims}=createApi('01')
-  function marquee(x,y,z,ry,w,h,text,color,fg=paper) {
+  function marquee(x,y,z,ry,w,h,text,color,fg=paper,back) {
     api.at({x,y,z,ry},()=>{
       api.box({x:0,y:0,z:0,w:w+.17,h:h+.17,d:.14,color:gold})
       api.label({text,x:0,y:.085,z:.076,w,h,bg:color,fg})
+      if(back)api.label({text:back.text,x:0,y:.085,z:-.076,ry:180,w,h,bg:back.color,fg})
       for(const s of [-1,1]) api.box({x:s*w*.39,y:h+.15,z:0,w:.032,h:.91,d:.032,color:gold})
     })
   }
   for(const r of ramps) {
-    const face=r.sign>0?180:0
-    marquee(r.x,r.i*STEP+3.23,r.start-r.sign*.09,face,3.3,.69,'↑  0'+(r.i+2)+'  '+levels[r.i+1].name.toUpperCase(),levels[r.i+1].dark)
-    marquee(r.x,(r.i+1)*STEP+3.14,r.end+r.sign*.1,180-face,3.25,.7,'↓  0'+(r.i+1)+'  '+levels[r.i].name.toUpperCase(),levels[r.i].dark)
+    const front=r.i?2:0, exit=levels[r.i?2:0]
+    const loop={text:(r.i?'↓':'↑')+'  02  THE LOOP',color:levels[1].dark}
+    const end={text:(r.i?'↑  03':'↓  01')+'  '+exit.name.toUpperCase(),color:exit.dark}
+    marquee(r.x,front*STEP+3.21,5.9,180,2.88,.65,loop.text,loop.color,paper,end)
+    marquee(r.i?-2.48:2.48,STEP+3.05,24.5,r.i?90:-90,2.54,.64,
+      end.text,end.color,paper,loop)
   }
   marquee(0,3.47,.41,0,6,.92,'B O P I S    ✦    THE STATION',ink,gold)
   marquee(-15.5,2.97,2.82,0,3.6,.79,'STAGING   03',ink)
   marquee(-8.86,3.58,1.09,0,6.3,.66,'✦    DRIVE UP    ✦',ink,gold)
   marquee(13,STEP*2+2.68,30.54,180,3,.71,'RESERVE   R1',ink,gold)
-  marquee(0,STEP+3.29,29,180,6,.91,'THE LOOP   •   02',levels[1].dark)
+  marquee(0,STEP+3.29,29,180,6,.91,'THE LOOP   •   02',levels[1].dark,paper,
+    {text:'‹   03  ATTIC     •     01  STATION   ›',color:ink})
   marquee(0,STEP*2+3.43,4.8,0,7.86,1.01,'◆   THE ATTIC   ◆',levels[2].dark)
   return prims
 }

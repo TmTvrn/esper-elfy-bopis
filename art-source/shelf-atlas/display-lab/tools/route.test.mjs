@@ -10,6 +10,7 @@ import { approach, distance, scanTarget } from '../../../../game/src/game/statio
 import { MovementSystem } from '../../../../game/src/game/systems/movement-system.js';
 import { ShiftSystem } from '../../../../game/src/game/systems/shift-system.js';
 import { buildFloor, exhibits, SPAWN, viewPoint } from '../floor/plan.js';
+import { maxGrade,rampPoint } from '../floor/curve.js';
 import { STEP, ramps, run, rampAt } from '../floor/levels.js';
 
 const { world, bays, job } = buildFloor();
@@ -35,9 +36,10 @@ function walkFromEntrance() {
         shift.fixedUpdate(dt);
         // Vertical travel is continuous and only the ramps cross the atrium.
         const rise = Math.abs(player.y - player.prevY);
-        assert.ok(rise <= PLAYER.runSpeed * dt * STEP / run + 1e-7, 'vertical jump on route to ' + name);
+        assert.ok(rise <= PLAYER.runSpeed * dt * maxGrade + 1e-7, 'vertical jump on route to ' + name);
         if (player.y > 0 && Math.abs(player.x) < 10.8 && player.z > 6 && player.z < 26) {
-          assert.ok(rampAt(player), 'walked over the open well toward ' + name);
+          const deck=player.y===STEP && Math.abs(player.x)<=2.00001 && player.z>=23.15;
+          assert.ok(rampAt(player)||deck, 'walked over the open well toward ' + name);
         }
         if (player.y % STEP === 0 && player.y !== landings.at(-1)) landings.push(player.y);
         if (shift.active && !shift.path.length) assert.fail('lost guidance at ' + [player.x, player.y, player.z]);
@@ -98,8 +100,8 @@ for (const key of ['rail', 'fort']) {
 test('directions remain available across the entrance and exit of each ramp', () => {
   const { shift } = walkFromEntrance();
   for (const r of ramps) {
-    const before = { ...r.low, z: r.start - r.sign * 0.07 };
-    const after = { ...r.high, z: r.end + r.sign * 0.07 };
+    const before = r.i ? {...r.low,x:-1.93} : {...r.low,z:5.93};
+    const after = r.i ? {...r.high,z:5.93} : {...r.high,x:1.93};
     for (const p of [before, after]) {
       for (const id of ['shelf', 'stage']) {
         assert.ok(shift.route(p, approach(id, job.stations)).length, 'missing route to ' + id + ' at ' + [p.x, p.y, p.z]);
@@ -112,7 +114,8 @@ test('running sideways into the balcony and ramp rails keeps both feet on the su
   const { player, move } = walkFromEntrance();
   for (const r of ramps) {
     for (const sign of [-1, 1]) {
-      for (const [x, y] of [[sign * 13, r.high.y], [r.x, (r.low.y + r.high.y) / 2]]) {
+      const mid=rampPoint(r.i,r.i?run-10:10);
+      for (const [x, y] of [[sign * 13, r.high.y], [mid.x,mid.y]]) {
         Object.assign(player, new PlayerState({ spawn: [x, y, 16], facing_degrees: sign * 90 }));
         for (let i = 0; i < 60; i++) move.fixedUpdate(1 / 60);
         assert.equal(player.y, y);

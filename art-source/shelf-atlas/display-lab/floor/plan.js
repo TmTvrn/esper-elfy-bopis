@@ -1,3 +1,4 @@
+import { rampPoint, half, stations, sideX } from './curve.js'
 import { liftWalls, mouth } from './lift-shaft.js'
 import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
@@ -130,17 +131,32 @@ export function buildFloor() {
     rails.push({level,x,z,X,Z})
     solid('Rail',Math.min(x,X)-0.07,Math.max(x,X)+0.07,Math.min(z,Z)-0.07,Math.max(z,Z)+0.07,level*STEP,level*STEP+1.1)
   }
-  for (const x of [7.5,10.8,-7.5,-10.8]) {
-    const y = x>0 ? 0 : STEP
-    solid('Ramp side', x-0.06,x+0.06,6,26,y,y+STEP+1.12)
+  // Continuous overlapping guard segments follow the inner and outer
+  // radii. The high end is open underneath, beyond the low plinth.
+  for(const i of [0,1])for(const side of [-1,1]){
+    let prev
+    for(const s of stations(i,.16)){
+      const p=rampPoint(i,s,side*(half-.1))
+      if(prev){
+        const low=Math.min(prev.y,p.y)
+        const bottom=!i&&p.z<18?0:low-.31
+        solid('Ramp side',Math.min(p.x,prev.x)-.07,Math.max(p.x,prev.x)+.07,
+          Math.min(p.z,prev.z)-.07,Math.max(p.z,prev.z)+.07,bottom,Math.max(p.y,prev.y)+1.12)
+      }
+      prev=p
+    }
   }
-  rail(0,7.5,26,10.8,26)
+  solid('Ramp plinth',sideX-half,sideX+half,17.77,17.94,0,2.53)
+  rail(1,-2,23.15,2,23.15)
+  for(const x of [-2,2])rail(1,x,25.75,x,26)
   liftWalls(solid,STEP)
   for(const level of [1,2]){
-    rail(level,level===1?-10.8:-7.5,6,mouth.left-.1,6)
+    if(level===2)rail(level,-10.8,6,-sideX-half+.1,6)
+    rail(level,level===1?-10.8:-sideX+half-.1,6,mouth.left-.1,6)
     rail(level,mouth.right+.1,6,10.8,6)
   }
-  rail(1,-7.5,26,7.5,26)
+  rail(1,-10.8,26,-2,26)
+  rail(1,2,26,10.8,26)
   rail(2,-10.8,26,10.8,26)
   for (const x of [10.8,-10.8]) for (const level of [1,2]) rail(level,x,6,x,26)
   for (const [level, floor] of anchors.entries()) {

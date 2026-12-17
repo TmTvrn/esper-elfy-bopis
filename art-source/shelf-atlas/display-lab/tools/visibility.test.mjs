@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { rampPoint } from '../floor/curve.js'
 import { STEP, ramps, run } from '../floor/levels.js'
 import { hiddenByBuilding, shelfScreens } from '../floor/visibility.js'
 
@@ -27,7 +28,8 @@ test('each ramp keeps both landings in sight before, during and after the level 
     const landings=[r.low,r.high].map(p=>point(p.x,p.y+eye,p.z))
     for(const offset of [-1.3,0,1.3]) for(let step=0;step<=80;step++) {
       const t=step/80
-      const p=point(r.x+offset,(r.i+t)*STEP+eye,r.start+r.sign*run*t)
+      const stepPoint=rampPoint(r.i,t*run,offset)
+      const p=point(stepPoint.x,stepPoint.y+eye,stepPoint.z)
       for(const end of landings) {
         assert.equal(hidden(p,end),false,'ramp '+r.i+' at '+step+' to '+end.z)
         assert.equal(hidden(end,p),false,'ramp '+r.i+' from '+end.z+' to '+step)

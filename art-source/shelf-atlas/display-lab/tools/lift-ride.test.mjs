@@ -9,6 +9,7 @@ import { tour } from '../floor/tour.js'
 import { buildFloor } from '../floor/plan.js'
 import { liftRide, inCar } from '../floor/lift.js'
 import { shaft, liftStop, mouth } from '../floor/lift-shaft.js'
+import { rampPoint,run } from '../floor/curve.js'
 import { STEP, floorPlanner } from '../floor/levels.js'
 
 const {world,rails}=buildFloor()
@@ -108,10 +109,8 @@ test('the car moves continuously when called from a ramp with both doors shut',(
   const {player}=rider()
   const ride=liftRide(player)
   for(let i=1;i<40;i++){
-    player.x=9.15
-    player.z=6+i/2
-    player.prevY=STEP*(i-1)/40
-    player.y=STEP*i/40
+    player.prevY=rampPoint(0,run*(i-1)/40).y
+    Object.assign(player,rampPoint(0,run*i/40))
     const [y,near,far]=ride.pose(player,.5)
     assert.ok(y>player.prevY&&y<player.y)
     assert.equal(near+far,0)

@@ -1,6 +1,7 @@
 // The same coordinates as the 3D floor, with the front doors at the bottom.
 // A ramp appears on both connected plans. Never join two plans across the page.
 import { levelOf, levels, ramps, rampAt, STEP } from './levels.js'
+import { half, rampPoint, run, stations as curveStations } from './curve.js'
 import { staffStops as crewStops } from './staff.js'
 import { holdingStop } from './holding.js'
 import { shaft } from './lift-shaft.js'
@@ -27,7 +28,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  const description = 'BOPIS store directory. Each level has a circuit around the wheel. Take the left ramp from The Station and the right ramp from The Loop. Explore visitors can take the Lantern Lift at the front of the atrium. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. From The Station, climb the left ramp. Turn behind the wheel on The Loop and follow the right ramp toward the front to reach The Attic. Explore visitors can take the Lantern Lift at the front of the atrium. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
   canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -120,18 +121,35 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   }
   function slope(r, i) {
     const up = r.i === i
-    const x = X(r.x), y = Y(16), top = Y(26)
     const color = levels[up ? i+1 : i-1].dark
-    box(x-11, top, 22, 20*unit, 5, color)
-    const dir = (up ? 1 : -1) * r.sign
-    for (const z of [7.5,24.5]) {
-      const h = Y(z)
-      line([[x-7,h+dir*4],[x,h-dir*3],[x+7,h+dir*4]], paper, 2.5)
+    const samples = curveStations(r.i, .65)
+    // Follow the two actual deck edges through both tangencies. Butt ends
+    // meet the Loop transfer without painting over its landing.
+    ctx.beginPath()
+    for (const edge of [-half,half]) {
+      for (const s of edge<0 ? samples : samples.toReversed()) {
+        const p = rampPoint(r.i,s,edge)
+        ctx.lineTo(X(p.x),Y(p.z))
+      }
     }
+    ctx.fillStyle = color
+    ctx.fill()
+    for (const s of [1.55,run-1.55]) {
+      const tip = rampPoint(r.i,s + (up ? .57 : -.57))
+      const tail = offset => {
+        const p = rampPoint(r.i,s + (up ? -.48 : .48),offset)
+        return [X(p.x),Y(p.z)]
+      }
+      line([tail(-.85),[X(tip.x),Y(tip.z)],tail(.85)],paper,2.5)
+    }
+    // Place the destination on the outside of the straight so the
+    // timed route can run down the centre without obscuring its name.
+    const p = rampPoint(r.i,r.i ? run-8 : 8, order ? 1.85 : 0)
     ctx.save()
-    ctx.translate(x + (order ? 5 : 0), y)
+    ctx.translate(X(p.x),Y(p.z))
     ctx.rotate(-Math.PI/2)
-    text((up ? 'UP TO 0' : 'DOWN TO 0') + (up ? i+2 : i), 0,0,order ? 10 : 12,paper)
+    if (order) box(-39,-7,78,14,4,color)
+    text((up ? 'UP TO 0' : 'DOWN TO 0') + (up ? i+2 : i),0,0,11,paper,'center',800,73)
     ctx.restore()
   }
   function route(i, zoom = 1) {
@@ -224,6 +242,10 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       text('PICNIC',X(0),Y(1.8),11,gold)
     }
     wheel(i)
+    if (i===1) {
+      const landing = rampPoint(0,run)
+      box(X(landing.x),Y(26),2*landing.x*unit,(26-landing.z+half)*unit,0,gold)
+    }
     for (const r of ramps) if (i === r.i || i === r.i+1) slope(r,i)
     if(!order&&!pickup){
       box(X(shaft.x)-8,Y(shaft.z)-8,36,16,5,'#542783')
@@ -245,7 +267,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     text(name,77,115,27,paper,'left',850)
     if (current) text('YOU ARE HERE',card-19,116,13,gold,'right')
     else text(mark,card-24,116,21,paper)
-    text(['GROUND   /   Entrance & pickup', 'MEZZANINE   /   Change ramps at the rear', 'TOP FLOOR   /   Hatchwood & reserve R1'][i],
+    text(['GROUND   /   Entrance & pickup', 'MEZZANINE   /   Turn behind the wheel', 'TOP FLOOR   /   Hatchwood & reserve R1'][i],
       card/2,165,13,dark)
     store(i)
     counters(i)
@@ -439,7 +461,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     text('Demo',173,727,16,paper,'left')
     if (order) {
       text('01   /   Stage & pickup by the entrance',280,727,16,paper,'left',650)
-      text('02   /   Switch ramps at the rear',667,727,16,paper,'left',650)
+      text('02   /   Turn behind the wheel',667,727,16,paper,'left',650)
       text('03   /   Hatchwood & R1',1056,727,16,paper,'left',650)
     } else {
       const shortcuts = [['4','Wander Stage'],['5','Lot'],['6','Crew'],['7','Dock'],['U','Pickup room'],['X','Snacks'],['Q','Checkout'],['N','Next stop']]

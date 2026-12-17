@@ -23,6 +23,7 @@ import { LabScene } from '../lab/render.js'
 import { assetUrl } from '../lab/api.js'
 import { buildFloor, viewPoint } from './plan.js'
 import { levels, levelOf, rampAt, STEP } from './levels.js'
+import { rampPoint } from './curve.js'
 import { buildHall } from './hall.js'
 import { furnish, mascots } from './signs.js'
 import { addWonder } from './wonder.js'
@@ -414,6 +415,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   })
 }
 const top=STEP*2
+const bend=rampPoint(0,16.3)
 const views = {
   bolt:{from:[0,1.42,.55],to:[0,2.15,6.22]},
   parade: {from:[0,1.5,27.1],to:[0,2.16,34]},
@@ -422,6 +424,9 @@ const views = {
   signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
+  lookout:{from:[0,STEP+1.62,25.51],to:[0,STEP+1.26,20]},
+  bend:{base:bend.y,from:[bend.x,bend.y+1.62,bend.z],to:[1.83,6.97,24.52]},
+  sweep:{from:[.34,STEP+1.62,30.38],to:[0,STEP+1.55,21.85]},
   lantern:{from:[2.24,1.62,9.85],to:[6.35,2.75,7.4]},
   balconyLift:{from:[6.35,STEP+1.62,2.31],to:[6.35,STEP+1.86,6.4]},
   moth:{from:[6.35,STEP+1.62,5.165],to:[6.35,STEP+2.56,0]},
@@ -465,8 +470,8 @@ for(const b of bays) {
 // Translate both points together to preserve each shot’s chosen pitch. The
 // cart comparison applies to named shots only. Explore keeps its C toggle.
 if(atCart){
-  for(const {from,to} of Object.values(views)){
-    const floor=levelOf({y:from[1]})*STEP
+  for(const {from,to,base} of Object.values(views)){
+    const floor=base??levelOf({y:from[1]})*STEP
     const drop=from[1]-floor-cartEye
     from[1]-=drop
     to[1]-=drop
