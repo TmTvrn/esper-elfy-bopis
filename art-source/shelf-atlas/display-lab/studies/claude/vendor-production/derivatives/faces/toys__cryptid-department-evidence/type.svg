@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 604.36 249.48" width="604.36" height="249.48">
+<!-- cryptid-department · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "cryptid-department", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="cryptid-department-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="124" font-weight="900" x="302.18" y="128.21" text-anchor="middle" xml:space="preserve">Cryptid</text>
+<text id="cryptid-department-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="4.32" x="302.18" y="196.6" text-anchor="middle" xml:space="preserve">DEPARTMENT</text>
+</defs>
+<rect id="badge" x="10" y="10" width="584.36" height="229.48" rx="10" fill="#e2c48f" stroke="#8a6a3a" stroke-width="4" stroke-linejoin="round"/>
+<g id="cryptid-department-line-1-layers"><use xlink:href="#cryptid-department-line-1" fill="#1f2a44" stroke="#1f2a44" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#cryptid-department-line-1" fill="#79c11f" stroke="#79c11f" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="cryptid-department-line-2-layers"><use xlink:href="#cryptid-department-line-2" fill="#1f2a44"/></g>
+</svg>

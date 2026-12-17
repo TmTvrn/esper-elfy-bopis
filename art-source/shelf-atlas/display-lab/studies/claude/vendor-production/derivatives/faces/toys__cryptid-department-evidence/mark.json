@@ -1,0 +1,43 @@
+{
+  "job_id": "toys/cryptid-department-evidence",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    233,
+    218
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      118,
+      560
+    ],
+    [
+      365,
+      560
+    ],
+    [
+      365,
+      790
+    ],
+    [
+      118,
+      790
+    ]
+  ],
+  "method": "navy pictogram (two floating slabs, hairline gap) keyed off the buff folder by luminance (ramp 70..120), limited to the convex hull of the two slabs (drops hinge and folder-edge bits)",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "A case of missing footprints"
+  },
+  "status": "ready",
+  "worker": "W1"
+}

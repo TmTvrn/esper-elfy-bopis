@@ -1,0 +1,7 @@
+job_id	status	outputs	face_px	note
+studies/matts-latch-hideout	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	519x669	face=closed case, face-2=open case with stage; mark=LATCH badge; front plane square to camera so no warp
+toys/cryptid-department-evidence	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1750x795	transparent emblem cleaned (haze/specks); mark=navy slab pictogram; DEPARTMENT re-set in Inter Display (no stencil face installed)
+toys/hazard-berry-charm-set	ready	face-2.png,face-3.png,face-4.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	558x312	face=cylinder unwrap of tub label; face-2=whole tub; face-3/4=die-cut stickers (not rectified); mark=scrunched sticker
+toys/parasite-picnic-pack-comparison	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	643x911	face=blister card with punched slot; face-2=foil pouch; mark=header lockup keyed off card
+toys/rotten-cherry-arcade-mystery-pack	ready	face-2.png,face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	561x779	face=foil pouch (polygon mask); face-2=trading card warped to 63x88; mark=card screenprint creature
+toys/wingman-pilot-duo	ready	face.png,mark.png,proof.jpg,type-outlined.svg,type.svg	1570x885	transparent emblem cleaned; mark=pilot duo cropped above script (straight bottom cut); script re-set in Inter Display Black Italic (no script face installed)

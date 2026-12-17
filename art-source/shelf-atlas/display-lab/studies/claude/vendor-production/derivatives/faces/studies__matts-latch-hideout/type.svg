@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 499.93 227.17" width="499.93" height="227.17">
+<!-- latch-pocket-hideout · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "latch-pocket-hideout", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": false, "file": "InterDisplay-ExtraBold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="latch-pocket-hideout-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="2.4" x="249.96" y="125.3" text-anchor="middle" xml:space="preserve">LATCH</text>
+<text id="latch-pocket-hideout-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="1.84" x="249.96" y="174.77" text-anchor="middle" xml:space="preserve">POCKET HIDEOUT</text>
+</defs>
+<rect id="badge" x="8" y="8" width="483.93" height="211.17" rx="28" fill="#1c1c1f" stroke="#3a3a3e" stroke-width="4" stroke-linejoin="round"/>
+<g id="latch-pocket-hideout-line-1-layers"><use xlink:href="#latch-pocket-hideout-line-1" fill="#0e0e10" stroke="#0e0e10" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#latch-pocket-hideout-line-1" fill="#d7262b"/></g>
+<g id="latch-pocket-hideout-line-2-layers"><use xlink:href="#latch-pocket-hideout-line-2" fill="#f2f2ee"/></g>
+</svg>

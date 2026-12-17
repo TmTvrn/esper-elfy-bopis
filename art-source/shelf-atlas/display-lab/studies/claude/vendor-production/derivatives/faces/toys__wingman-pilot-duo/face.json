@@ -1,0 +1,44 @@
+{
+  "job_id": "toys/wingman-pilot-duo",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__wingman-pilot-duo/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+  "master_size": [
+    1774,
+    887
+  ],
+  "output_size": [
+    1570,
+    885
+  ],
+  "alpha": true,
+  "crop_quad": [
+    [
+      102,
+      2
+    ],
+    [
+      1672,
+      2
+    ],
+    [
+      1672,
+      887
+    ],
+    [
+      102,
+      887
+    ]
+  ],
+  "method": "master already has true alpha and is straight-on: alpha < 16 zeroed, specks < 300 px and their haze removed, trimmed to the alpha bbox + 4 px",
+  "placement": {
+    "board": "cabinet",
+    "note": null,
+    "title": "Wingman pilots"
+  },
+  "status": "ready",
+  "worker": "W1",
+  "face": "emblem: two pilots over the chrome Wingman script (shelf header / lid art)"
+}
