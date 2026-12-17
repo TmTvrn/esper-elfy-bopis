@@ -1,0 +1,24 @@
+{
+  "job_id": "retail/solweft",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solweft/textile-emblem.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-sun.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f1590b4fe5f36706df27f5a10fcd39acf29cc071c03073a70790c864a6862957",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    1370,
+    784
+  ],
+  "alpha": true,
+  "placement": {
+    "board": null,
+    "note": null,
+    "title": null
+  },
+  "status": "ready",
+  "method": "cairosvg render of textile-emblem.svg, transparent",
+  "face": "textile emblem raster"
+}

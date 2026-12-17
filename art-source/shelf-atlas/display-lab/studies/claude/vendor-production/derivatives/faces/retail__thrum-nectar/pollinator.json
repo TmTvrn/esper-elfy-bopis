@@ -1,0 +1,85 @@
+{
+  "job_id": "retail/thrum-nectar",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/pollinator.svg",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-face.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f10cc11e9643d22a7cd1577673410a8ee0af9c8baa30b3a60b5d3fa20cc0f3b3",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "placement": {
+    "board": "nectar",
+    "note": "Three-loop nectar organ, illustrated jars and a framed label. Lid seal to follow.",
+    "title": "Thrum · nectar"
+  },
+  "status": "ready",
+  "method": "tools/vectorize.py --colors 8 --simplify 5 --transparent --max-size 1024 on pollinator.png",
+  "vectorize_report": {
+    "input": "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/pollinator.png",
+    "output": "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/pollinator.svg",
+    "source_pixels": [
+      1057,
+      1225
+    ],
+    "crop": null,
+    "output_viewbox": [
+      884,
+      1024
+    ],
+    "colors": 8,
+    "paths": 842,
+    "bytes": 413559,
+    "palette": [
+      {
+        "layer": 1,
+        "hex": "#d7ae82",
+        "pixels": 56226
+      },
+      {
+        "layer": 2,
+        "hex": "#a2895b",
+        "pixels": 35215
+      },
+      {
+        "layer": 3,
+        "hex": "#f3b940",
+        "pixels": 25205
+      },
+      {
+        "layer": 4,
+        "hex": "#ba4707",
+        "pixels": 23736
+      },
+      {
+        "layer": 5,
+        "hex": "#36281c",
+        "pixels": 19248
+      },
+      {
+        "layer": 6,
+        "hex": "#e1841e",
+        "pixels": 19001
+      },
+      {
+        "layer": 7,
+        "hex": "#f2d8a8",
+        "pixels": 18015
+      },
+      {
+        "layer": 8,
+        "hex": "#646047",
+        "pixels": 12400
+      }
+    ],
+    "params": {
+      "colors": 8,
+      "simplify": 5.0,
+      "mode": "spline",
+      "max_size": 1024,
+      "min_size": 512,
+      "transparent": true
+    }
+  },
+  "face": "pollinator vector (posterised; the translucent membranes become flat tones, so use pollinator.png for hero sizes)"
+}
