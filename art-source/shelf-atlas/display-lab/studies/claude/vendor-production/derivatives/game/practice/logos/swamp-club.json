@@ -1,0 +1,116 @@
+{
+  "name": "swamp-club",
+  "title": "Swamp Club",
+  "kind": "logo",
+  "status": "practice",
+  "release": false,
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/swamp-club/swamp-club-logo.png",
+    "commit": "dda32e6eee90c58c2af260105272c381dfda730c",
+    "sha256": "dfa602c321ca062483578bc712cf45289667797acc379a8d00331d2c26af69b9",
+    "bytes": 2807482,
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "e1d27879dd14a4d7a3056b9482572b1fc123bead",
+    "made": "2026-12-17T18:25:52Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "swamp-club.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 348404,
+      "sha256": "9571cb1aab6c8cb5f101fe101f22fc330cf85147a244ee990bf342d3a56f01c3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        183,
+        1024,
+        657
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.821289
+      ],
+      "aspect_h_over_w": 0.641602
+    },
+    {
+      "file": "swamp-club.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1214113,
+      "sha256": "8c7f806628d8722a09d021265eb7487b6b37a6888d1b33bef6f1064eb3840c59",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        183,
+        1024,
+        657
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.821289
+      ],
+      "aspect_h_over_w": 0.641602
+    },
+    {
+      "file": "swamp-club-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 104840,
+      "sha256": "84f4c9911cac9afb5bac97cca10d4eef9e1bbae8139a2817868fe7a5ebc80ef9",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        92,
+        512,
+        328
+      ],
+      "uv": [
+        0.0,
+        0.179688,
+        1.0,
+        0.820312
+      ],
+      "aspect_h_over_w": 0.640625
+    }
+  ],
+  "trim_box_px": [
+    35,
+    23,
+    1484,
+    952
+  ],
+  "note": "Practice derivative from an archival reference. Pipeline proof only; not for release."
+}
