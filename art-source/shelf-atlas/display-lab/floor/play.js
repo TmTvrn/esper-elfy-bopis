@@ -158,7 +158,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   if(!reduced)moving.push(glide)
   addMarbles(scene,plan.accents,track,moving)
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
-  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast')==='original')
+  const figures=addCollectibles(scene,plan.accents,track,paint,moving,study,query.get('cast'))
   figures.catch(e=>console.error('Wall artwork',e))
   if(requestedToy && study){
     const button=byId('browse')

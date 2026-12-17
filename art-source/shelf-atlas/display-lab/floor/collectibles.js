@@ -8,7 +8,8 @@ import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
 import { sheets } from './brand-sheets.js'
 
-export async function addCollectibles(scene,accents,track,paint,moving,inspection,originalCast=false){
+export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
+  const originalCast=cast==='original'
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -52,7 +53,16 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       const {model,baked,glass}=toy.userData
       // Keep the baked source intact for direct comparison. Shelf and
       // hand inspection must register the same geometry under Gallery 14.
-      const geometry=castGeometry(toy,originalCast)
+      let geometry=castGeometry(toy,originalCast)
+      let material=glass?clear:painted
+      if(cast==='neon' && (model==='mab_milktooth'||model==='seam_stalker')){
+        const path=model==='mab_milktooth'?'mab-milktooth/mab_milktooth':'hushlurk/hushlurk'
+        const url=new URL('../studies/neon/'+path+'_study.glb',import.meta.url)
+        const {scene}=await new GLTFLoader().loadAsync(url.href)
+        const study=scene.getObjectByName(model)
+        geometry=study.geometry
+        material=study.material
+      }
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
       for(const p of placements)if(p.motion){
@@ -76,7 +86,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       // can disappear at distance without losing the silhouette of the display.
       for(const small of [false,true]){
         const group=items.filter(p=>(p.size<.8)===small)
-        if(group.length)byDisplay(toy.name,geometry,glass?clear:painted,group,null,small?16:Infinity)
+        if(group.length)byDisplay(toy.name,geometry,material,group,null,small?16:Infinity)
       }
     }
     paint?.()

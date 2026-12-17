@@ -39,7 +39,7 @@ export function createPreview(renderer){
     const {geometry,material}=mesh
     if(!casts.has(model))casts.set(model,new Map())
     casts.get(model).set(geometry,material)
-    if(material.isMeshLambertMaterial && !lights){
+    if((material.isMeshLambertMaterial||material.isMeshStandardMaterial) && !lights){
       lights=mesh.parent?.getObjectByName('Lights')?.clone() ??
         new HemisphereLight(0xfff1eb,0xbcdcff,Math.PI)
       scene.add(lights)

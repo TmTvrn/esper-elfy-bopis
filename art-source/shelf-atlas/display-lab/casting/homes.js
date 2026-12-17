@@ -63,6 +63,12 @@ function show(row,changes){
   detail.append(make('p',entry.reason,'reason'))
   const replaced=changes.find(c=>c.id===id && c.removed)
   if(replaced)detail.append(make('p','Replaced at '+replaced.stop+' with a '+replaced.prop.toLowerCase()+'.','note'))
+  if(id==='mab_milktooth'||id==='seam_stalker'){
+    const compare=make('p',null,'note')
+    compare.append(link('Inspect the Neon study','../floor/?visit=cabinet&toy='+id+'&cast=neon'),
+      '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon'))
+    detail.append(compare)
+  }
   if(id==='wax_wailer')detail.append(link('Compare with the original cast','../floor/?visit=witching&toy=wax_wailer&cast=original'))
 }
 function start({ledger,roster,substitutions,summary}){
