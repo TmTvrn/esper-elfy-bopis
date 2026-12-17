@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Jawbox Theater — Round 2 Eye-Height Stage Apron Rail Nameplate (Editable Vector SVG)
+  ====================================================================================
+  Canvas: 1024 x 128 px (8:1 aspect ratio; mounted 1:1 on the 1.600 m x 0.200 m eye-height
+  stage apron rail at Z = 1.662..1.862 m, Y = -1.478 m, directly facing 0.95 m cart-eye shoppers).
+
+  HOW TO EDIT TEXT:
+  - Edit the text inside <text id="rail-subtitle"> below.
+  - Re-render at 1024 x 128 px with headless Chrome (see jawbox-theater-sign.txt).
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024" height="128" viewBox="0 0 1024 128"
+     role="img" aria-labelledby="railTitle railDesc">
+  <title id="railTitle">Jawbox Theater — Eye-Height Rail Nameplate</title>
+  <desc id="railDesc">High-contrast antique-ivory lettering CABINET 13 · LIVE MINIATURE STAGE framed in brushed antique gold on deep blackberry lacquer for cart-eye legibility.</desc>
+
+  <defs>
+    <!-- Deep blackberry lacquer background gradient -->
+    <linearGradient id="railBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22133A"/>
+      <stop offset="48%" stop-color="#150F27"/>
+      <stop offset="100%" stop-color="#0E081C"/>
+    </linearGradient>
+
+    <!-- Brushed antique gold outer frame gradient -->
+    <linearGradient id="railGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8D27C"/>
+      <stop offset="35%" stop-color="#EFB555"/>
+      <stop offset="68%" stop-color="#B97335"/>
+      <stop offset="100%" stop-color="#EFB555"/>
+    </linearGradient>
+
+    <!-- Crisp high-contrast antique-ivory lettering gradient -->
+    <linearGradient id="railIvory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="55%" stop-color="#FFF3DC"/>
+      <stop offset="100%" stop-color="#F2D79F"/>
+    </linearGradient>
+
+    <filter id="railTextShadow" x="-4%" y="-25%" width="108%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.0" flood-color="#070310" flood-opacity="0.95"/>
+    </filter>
+  </defs>
+
+  <!-- Lacquered blackberry plate body -->
+  <rect x="0" y="0" width="1024" height="128" fill="url(#railBg)"/>
+
+  <!-- Ornate double antique-gold brass border -->
+  <rect x="5" y="5" width="1014" height="118" rx="8" fill="none" stroke="url(#railGold)" stroke-width="6"/>
+  <rect x="14" y="13" width="996" height="102" rx="4" fill="none" stroke="#995328" stroke-width="2" opacity="0.9"/>
+
+  <!-- Left & right Cabinet 13 / Wonder Wheel brass diamond rivets -->
+  <g id="rail-ornaments" aria-hidden="true">
+    <polygon points="36,64 46,52 56,64 46,76" fill="#EFB555" stroke="#0E081C" stroke-width="2"/>
+    <circle cx="46" cy="64" r="3.2" fill="#FFF3DC"/>
+    <polygon points="968,64 978,52 988,64 978,76" fill="#EFB555" stroke="#0E081C" stroke-width="2"/>
+    <circle cx="978" cy="64" r="3.2" fill="#FFF3DC"/>
+  </g>
+
+  <!-- EDITABLE EYE-HEIGHT RAIL SUBTITLE (15.5:1 WCAG AAA contrast #FFF3DC on #150F27) -->
+  <g id="editable-rail-typography">
+    <text id="rail-subtitle"
+          x="0" y="0"
+          transform="translate(512, 86) scale(0.76, 1.0)"
+          text-anchor="middle"
+          font-family="'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif"
+          font-size="60"
+          font-weight="700"
+          letter-spacing="1.6"
+          fill="url(#railIvory)"
+          stroke="#0A0514"
+          stroke-width="1.8"
+          paint-order="stroke fill"
+          filter="url(#railTextShadow)">CABINET 13 &#183; LIVE MINIATURE STAGE</text>
+  </g>
+</svg>
