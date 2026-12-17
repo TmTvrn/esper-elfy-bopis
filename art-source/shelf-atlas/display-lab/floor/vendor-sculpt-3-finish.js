@@ -1,25 +1,5 @@
 import {Float32BufferAttribute,Matrix3,Matrix4,Vector3} from 'three'
-
-// Buzzglow's two boot caps were authored in the same direction as their
-// rims. They have their own flat normals. Flip those 32 triangles and the
-// matching normals only, retaining both boot silhouettes and sole height.
-function bootCaps({index,attributes:{normal}}){
-  if(normal.count!==4365||index.count!==3198*3)throw Error('Unexpected Buzzglow mesh')
-  const caps=new Set()
-  for(const start of [2926,3182])for(let j=0;j<16;j++){
-    const k=3*(start+j)
-    for(let l=k;l<k+3;l++){
-      const i=index.getX(l)
-      if(normal.getY(i)*(j<8?-1:1)<.96)throw Error('Unexpected Buzzglow cap')
-      caps.add(i)
-    }
-    const tmp=index.getX(k)
-    index.setX(k,index.getX(k+1))
-    index.setX(k+1,tmp)
-  }
-  for(const i of caps)normal.setXYZ(i,-normal.getX(i),-normal.getY(i),-normal.getZ(i))
-  normal.needsUpdate=index.needsUpdate=true
-}
+import {bootCaps} from './cast-boot-caps.js'
 
 // Driftbell's two long whips ran under the silver belt islands. Each
 // shares the aqua-to-orchid gradient of a short tentacle in a separate
@@ -96,7 +76,7 @@ function pose(id,geometry){
 // on upward-facing planes. Keep the original four embedded textures.
 export function finishVendorSculpt3(id,geometry,material){
   const {normal,uv}=geometry.attributes
-  if(id==='neon_box')bootCaps(geometry)
+  if(id==='neon_box')bootCaps(geometry,4365,3198,[2926,3182])
   if(id==='jelly_ballerina')whips(uv)
   if(id==='jet_knuckle')pocket(uv)
   pose(id,geometry)

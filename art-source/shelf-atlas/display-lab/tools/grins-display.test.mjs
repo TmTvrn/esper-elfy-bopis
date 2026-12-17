@@ -5,7 +5,7 @@ import {registerHooks} from 'node:module'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {cabinetWall} from '../floor/cabinet-wall.js'
-import {cabinetCasts} from '../floor/cabinet-casts.js'
+import {approved,cabinetCasts,vendorSculpts5} from '../floor/cabinet-casts.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {buildFloor} from '../floor/plan.js'
 import {tour} from '../floor/tour.js'
@@ -16,7 +16,8 @@ import {batchMesh} from './batch-mesh.mjs'
 
 const url=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url).href
 const hooks=registerHooks({resolve:(id,ctx,next)=>id==='three'?{url,shortCircuit:true}:next(id,ctx)})
-const {Box3,Group,InstancedMesh,Matrix4,Mesh,PerspectiveCamera,Raycaster,Vector3}=await import('three')
+const {Box3,BufferGeometry,DoubleSide,Float32BufferAttribute,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PerspectiveCamera,Raycaster,Vector3}=await import('three')
+const {finishCast}=await import('../floor/cast-finish.js')
 const {default:grins}=await import('../floor/grins-live.js')
 const {opening,pocket}=await import('../floor/grins-carton.js')
 const {createAim}=await import('../floor/figure-aim.js')
@@ -90,7 +91,24 @@ test('the new faces are die-cut with a continuous sightline and a real sill',()=
   }
 })
 
-test('the actual original and both installed Neon editions clear the surrounds',t=>{
+// Load the same indexed data as the renderer without decoding four images
+// per figure. Keep the issued study as well as the fitted in-store pose.
+const mounted=new Map()
+for(const {model} of figures){
+  const file=approved[model]
+  if(!file)continue
+  const bytes=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
+  const raw=batchMesh(bytes,model,{emissive:!cabinetCasts.zero[model]})
+  const geometry=new BufferGeometry().setIndex(raw.indices)
+  geometry.setAttribute('position',new Float32BufferAttribute(raw.pos.flat(),3))
+  geometry.setAttribute('normal',new Float32BufferAttribute(raw.normals.flat(),3))
+  geometry.setAttribute('uv',new Float32BufferAttribute(raw.uv.flat(),2))
+  const material=new MeshStandardMaterial(raw.doubleSided?{side:DoubleSide}:{})
+  finishCast(model,file,geometry,material)
+  mounted.set(model,{raw,geometry,material})
+}
+
+test('the original, raw Neon and fitted editions clear the surrounds',t=>{
   function check(p,edition,points){
     const {size,yaw,y}=poses.get(p.model)
     const c=Math.cos(yaw),s=Math.sin(yaw)
@@ -112,6 +130,10 @@ test('the actual original and both installed Neon editions clear the surrounds',
     assert(back>(p.key==='mab'?-392:-470)+10)
     if(p.key==='mab')assert(front<=-68-48)
     if(p.key==='hushlurk')assert(front>-68)
+    if(p.model==='apron_ghoul'&&edition==='installed'){
+      assert(clear>=11.99)
+      assert(front<=-29)
+    }
     t.diagnostic(p.name+' '+edition+' • window '+clear.toFixed(1)+' mm clear, front '+front.toFixed(1)+' mm')
   }
   for(const p of figures){
@@ -121,12 +143,17 @@ test('the actual original and both installed Neon editions clear the surrounds',
       const a=g.attributes.position
       check(p,g===original?'original':'recast',Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)]))
     }
-    for(const edition of ['neon3','zero']){
-      const file=cabinetCasts[edition][p.model]
-      if(!file)continue
+    const file=cabinetCasts.neon3[p.model]
+    if(file){
       const b=readFileSync(new URL('../studies/neon/'+file,import.meta.url))
       const {pos}=batchMesh(b,p.model,{emissive:false})
-      check(p,edition,pos)
+      check(p,'neon3',pos)
+    }
+    const study=mounted.get(p.model)
+    if(study){
+      if(vendorSculpts5[p.model])check(p,'vendor5',study.raw.pos)
+      const a=study.geometry.attributes.position
+      check(p,'installed',Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)]))
     }
   }
 })
@@ -190,12 +217,13 @@ test('each box takes one card and one tooth. An undo restores exactly that editi
 })
 
 
-test('the shelf pickup ray still reaches each figure above its drawer',()=>{
+for(const edition of ['packed','installed'])test('the shelf pickup ray reaches each '+edition+' figure above its drawer',()=>{
   const aim=createAim(plan.extras)
   const customer={...tour.find(v=>v.key==='cabinet'),...feature.stop,name:cabinetWall.name}
   for(const p of figures){
     const toy=loop.children.find(o=>o.userData.model===p.model)
-    const mesh=new InstancedMesh(castGeometry(toy),undefined,1)
+    const model=edition==='installed'&&mounted.get(p.model)
+    const mesh=new InstancedMesh(model?model.geometry:castGeometry(toy),model?model.material:undefined,1)
     const item=plan.accents.find(a=>a.model===p.model&&a.size<.7)
     const matrix=new Matrix4().makeRotationY(item.ry)
     matrix.scale(new Vector3().setScalar(item.size)).setPosition(item.x,item.y,item.z)

@@ -10,7 +10,7 @@ import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {approved,batch2,polished,batch3,batch5,gallery,vendorSculpts,vendorSculpts2,vendorSculpts3,vendorSculpts4} from '../floor/cabinet-casts.js'
+import {approved,batch2,polished,batch3,batch5,gallery,vendors} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -58,7 +58,7 @@ for(const pack of packs){
 }
 // The bubble legs in Lather's separate glass node reach the floor. Measure
 // the original body and shell together, including both in the triangle count.
-assert.deepEqual([...glassParts.keys()].sort(),['jelly_ballerina','jellykeep','lather','orbit_raver','orbitot','rain_belle'])
+assert.deepEqual([...glassParts.keys()].sort(),['jelly_ballerina','jelly_diva','jelly_gardener','jellykeep','lather','orbit_raver','orbitot','rain_belle'])
 for(const [id,shell] of glassParts){
   const points=[],v=new T.Vector3()
   for(const g of [originals.get(id),shell]){
@@ -145,7 +145,10 @@ const vendorBounds={
   pipkin_wisp:[.798,1,.552],clown_stack:[.832,1,.223],rain_belle:[.637,1,.442],
   maestro:[.754,1,.273],storm_imp:[.988,1,.282],dome_mech:[1,.841,.436],
   petal_piper:[.699,1,.457],chromadrift:[.757,.779,1],rift_brute:[.967,1,.584],
-  jellykeep:[1,.922,.987],tail_twins:[1,.918,.512]
+  jellykeep:[1,.922,.987],tail_twins:[1,.918,.512],
+  ring_matron:[.802,1,.411],redline_lurker:[1,.806,.453],viper_diva:[.657,1,.207],
+  jelly_gardener:[.563,1,.194],wickerwight:[.760,1,.455],jelly_diva:[.709,1,.480],
+  apron_ghoul:[.788,1,.440]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
@@ -194,7 +197,7 @@ for(const [i,[name,edition]] of editions.entries()){
     // Vitreel replaces a 540-triangle flat stand-in with seven orbiting
     // shards and an iris. Cap this specific study at its reviewed cost.
     const portrait=edition[id]===gallery[id]
-    const vendor=[vendorSculpts,vendorSculpts2,vendorSculpts3,vendorSculpts4].some(files=>edition[id]===files[id])
+    const vendor=Object.values(vendors).some(files=>edition[id]===files[id])
     if(portrait&&id==='vitreel')assert.ok(stats.triangles<=3016)
     // Rimefang restores the crown of snow and individual ice teeth.
     else if(vendor&&id==='ice_maw')assert.ok(stats.triangles<=3242)
