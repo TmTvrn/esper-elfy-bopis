@@ -1,0 +1,5220 @@
+{
+  "version": 1,
+  "status": "preview only",
+  "origin": "top left",
+  "cell": 512,
+  "inset": 16,
+  "count": 214,
+  "sheets": [
+    {
+      "board": "market",
+      "title": "The snack market",
+      "file": "market.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/flowstate-tideglass",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/flowstate-tideglass/flowstate-tideglass_master.jpg",
+          "sha256": "e16b673a81702f8d6cbb7083094983edff121ce584db99edadb8b8c326eb6a17",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            16,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.0078125,
+            0.1181640625,
+            0.2421875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "retail/forest-curlcrop",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+          "sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.015625,
+            0.462890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/lumnal-prismelt",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/lumnal-prismelt/lumnal-prismelt_master.jpg",
+          "sha256": "00a92bb2c5c3df8623cc49bba02d44a4f71e3aeb06313df17830d26d450f24ab",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.015625,
+            0.712890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/moonmilk-night-shakes",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+          "sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/solghee-sunspill",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+          "sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.515625,
+            0.212890625,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/solthread-sunbraid",
+          "board": "market",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+          "sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.515625,
+            0.462890625,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "tasting",
+      "title": "The tasting counter",
+      "file": "tasting.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/bloom-tonic-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bloom-tonic-kiosk/bloom-tonic-kiosk_master.jpg",
+          "sha256": "6c9d66d1c555ba4b1773e9d4ced0aad7eb7d0a24f0d680436953e5bc09c5a5de",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.015625,
+            0.212890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/bluebellion-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/bluebellion-kiosk/bluebellion-kiosk_master.jpg",
+          "sha256": "f619ef37cdb19c23867c6b01428f556e304fd0a1c9336d18b00c5eda313199d1",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/chromabyte-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/chromabyte/chromabyte-pouch.png",
+          "sha256": "2fca7e271d843731e6a3518e035d191a5f3bc182d932f839e53736b1f28bdff6",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/citralore-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/citralore-kiosk.png",
+          "sha256": "8330bf004217adc110dd116428075bc864a9b1184c881fb9878f489c123777be",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/fireroot-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+          "sha256": "4a4d9887ad939763d88aee745f63ad4def0d430576288f9824f945852d925e55",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "retail/rootkind-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rootkind-kiosk.png",
+          "sha256": "f87d47ad77f7b45629558de446b7395657999b4c90dc5f68e9c4b4dffe1b4b96",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "retail/sap-soil-kiosk",
+          "board": "tasting",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+          "sha256": "30bfbe8a17b50ec2dfa2ebba4c1b72ebf9f89d48525d536568ba6edfdba2f7b6",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            1040,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.57421875,
+            0.7421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "treats",
+      "title": "Sweets and small finds",
+      "file": "treats.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/ghost-cream-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png",
+          "sha256": "965d09cfcfa5cf5f985003a0094b67ad1f36921e3bc81d296768f43bfd62dc0a",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.015625,
+            0.21875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/licoria-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/licoria-kiosk.png",
+          "sha256": "acb46ca673425f03bcf47ca21b48e258736600cc230948f2bb5c42abde3d3be5",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.015625,
+            0.46875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/mintkind-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png",
+          "sha256": "4784fd3fabcd41ad5584c3bb366b5410efea61d997ebae785f96cbe6a0b641f8",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/mycobucha-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mycobucha-kiosk.png",
+          "sha256": "22451f648754d0c2ffd7e07e3bccfa74db0b524290d23ec84a0cdf4c3f34aef8",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1600,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.78125,
+            0.015625,
+            0.96875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/petalfast-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+          "sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/quantum-cookies-pack",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-portal.png",
+          "sha256": "5d4daffe8a81585cf2cfc2a29450402a9671139168f2f1c18ab9b337a719b441",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "retail/solarchew-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+          "sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.515625,
+            0.7421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/sweet-mycelia-kiosk",
+          "board": "treats",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+          "sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.59375,
+            0.9921875,
+            0.90625
+          ]
+        }
+      ]
+    },
+    {
+      "board": "nectar",
+      "title": "Nectar and color",
+      "file": "nectar.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/icespore-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/icespore-nectar.png",
+          "sha256": "fff15910ba0ad682a912157745bf6090a4ca41c762f8c79ac5b25437cc852b5b",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.015625,
+            0.21875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/prismmilk-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/prismmilk-nectar.png",
+          "sha256": "b2f3bec034fa9d31ab88b1445e4bc44ba246fd954c399337820076b4c6442810",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/rare-candy-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/rare-candy-nectar.png",
+          "sha256": "55088f557450df85159206548820310a740c75416c41e9648b4ab0aca0c6e36c",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.015625,
+            0.7421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/sporesip-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sporesip-nectar.png",
+          "sha256": "0564d3eec04a5f460c81d0f6c26297ee2a79d80ca329bb5f70b1570fbebeede9",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            1552,
+            136,
+            480,
+            240
+          ],
+          "uv": [
+            0.7578125,
+            0.1328125,
+            0.9921875,
+            0.3671875
+          ]
+        },
+        {
+          "id": "retail/thrum-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/thrum/thrum-pantry.png",
+          "sha256": "0170941a2c3436aabb39b64c33f3fafd149615b939bb64c1e3885d83d1a4f14e",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.59375,
+            0.2421875,
+            0.90625
+          ]
+        },
+        {
+          "id": "retail/zoomchews-nectar",
+          "board": "nectar",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zoomchews-nectar.png",
+          "sha256": "9bcad1607b4f596a665bd388aa5b0b0eb22101335624a793f6cc5264689dbf6b",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.515625,
+            0.46875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "makers",
+      "title": "The maker arcade",
+      "file": "makers.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/echo-pulse-makers",
+          "board": "makers",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+          "sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/plume-shard-makers",
+          "board": "makers",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/plume-shard-makers/plume-shard-makers_master.jpg",
+          "sha256": "99131ad1aa7230431d836ab88bddc1a5a1256898cfa3e00277ffe61a691364ee",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.015625,
+            0.462890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/think-drip-makers",
+          "board": "makers",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/think-drip-makers/think-drip-makers_master.jpg",
+          "sha256": "44842530880559529905130e4a496aaf2a5ac6219f92ec6fd0a1365fe853f96b",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/tideform-makers",
+          "board": "makers",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/tideform-makers/tideform-makers_master.jpg",
+          "sha256": "4834a9176c6ee41ec3aa02da94ad0f1477188daad7e9a20841e221c04fb3d64d",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/windveil-makers",
+          "board": "makers",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/windveil-makers/windveil-makers_master.jpg",
+          "sha256": "eb6b6320dba52a558ff082c5eb476bb1ec38697663842e0b8ca469fbf9518450",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "duet",
+      "title": "Aster Duet",
+      "file": "duet.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/core-pulse-baton",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-baton.png",
+          "sha256": "56dec3fa3214e2ea87834d1d63506d9ffed3727f11f8603a022e19a4b31ed6eb",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/core-pulse-duet",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-duet.png",
+          "sha256": "b3e651a60c2944d698f9ffa99a30dbddaca098e9f8e193ea248af74a67ebc0dc",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.015625,
+            0.4921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/core-pulse-lens",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-lens.png",
+          "sha256": "530a86a0a8b24e8c0821f5e98ea35ffad5ade53e0a2ba1c1408c3401d39b3b1e",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.015625,
+            0.7421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/core-pulse-spindle",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-spindle.png",
+          "sha256": "1763e4dd7e4911073f2dce8ba987b16309c0225d265dfd47b1bf9eb62249a621",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/core-pulse-tempo",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-tempo.png",
+          "sha256": "74e3e8b94a62a52a8ed901872375147ead53e1d8f02d6c78fe3f937956c1cd10",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/core-pulse-trio",
+          "board": "duet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/core-pulse/core-pulse-trio.png",
+          "sha256": "a11a3bf69877c3e7885fd57061e2df6d37482ec0a40e85094e10526b3c2f8c45",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.515625,
+            0.4921875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "orbit",
+      "title": "Calyx Orbit",
+      "file": "orbit.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/calyx-orbit-cuff",
+          "board": "orbit",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-cuff.png",
+          "sha256": "f3c0b6469c11e151ffbb140a7cf241f4ac78102ef8c5d8fe7d2bfa67394bb829",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/calyx-orbit-flower",
+          "board": "orbit",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-flower.png",
+          "sha256": "986c77f29dd26e5affe12be296d5d1ab7dce4a440d2bac16a07a998f2f073a95",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.015625,
+            0.4921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/calyx-orbit-mobile",
+          "board": "orbit",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-mobile.png",
+          "sha256": "e8ac4c6610fbcb54e1b6e23eee3281ad2b99884e9f40141a402c56725f575ee8",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.015625,
+            0.7421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/calyx-orbit-pin",
+          "board": "orbit",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-pin.png",
+          "sha256": "94e6f09ba68531612aee1afaab8b59db00f859585ee5e129d1ec50d66b49d201",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.09375,
+            0.9921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/calyx-orbit-rings",
+          "board": "orbit",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/calyx-orbit/calyx-orbit-rings.png",
+          "sha256": "082d6866f59ed04da725e2699837d2b7c52de09ed673b0e3fd62885d50cd49fe",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "grove",
+      "title": "The bohemian room",
+      "file": "grove.webp",
+      "width": 2048,
+      "height": 2048,
+      "cards": [
+        {
+          "id": "retail/clearspace-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/clearspace-grove/clearspace-grove_master.jpg",
+          "sha256": "b9363bce677df89ef6d1afaf66274997e384d31ff4509fc096b8f4c6c6e938a8",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.0078125,
+            0.212890625,
+            0.2421875
+          ]
+        },
+        {
+          "id": "retail/eclipse-atelier-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+          "sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.0078125,
+            0.46875,
+            0.2421875
+          ]
+        },
+        {
+          "id": "retail/ember-glass-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg",
+          "sha256": "b0c6fbced7db022cd474f911783d768f87c666d959c7c674b0cab388bf20f79b",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.0078125,
+            0.712890625,
+            0.2421875
+          ]
+        },
+        {
+          "id": "retail/fern-spiral-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/fern-spiral-grove/fern-spiral-grove_master.jpg",
+          "sha256": "ef177b96e943891c0317eb14499afbffc8a99479d6a79e4a9254e011d2856515",
+          "native": [
+            1024,
+            1024
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.0078125,
+            0.9921875,
+            0.2421875
+          ]
+        },
+        {
+          "id": "retail/glass-grove-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/glass-grove-grove/glass-grove-grove_master.jpg",
+          "sha256": "054edf210436ec54eb2b0c195a95dabb3e32d0ca7231d4d1137c52cef294c2aa",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.2578125,
+            0.212890625,
+            0.4921875
+          ]
+        },
+        {
+          "id": "retail/lunar-vine-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/lunar-vine-grove.png",
+          "sha256": "94878e945508751e711164cf1202981db2d12090678aace634efaa0d74cb5579",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.2578125,
+            0.46875,
+            0.4921875
+          ]
+        },
+        {
+          "id": "retail/prana-pulse-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/prana-pulse-grove/prana-pulse-grove_master.jpg",
+          "sha256": "d0d4c5edfc193dbb0357aac81c953fd38c607778bea27eae4762b2116bbfbb82",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.2578125,
+            0.712890625,
+            0.4921875
+          ]
+        },
+        {
+          "id": "retail/root-rising-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+          "sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.287109375,
+            0.9921875,
+            0.462890625
+          ]
+        },
+        {
+          "id": "retail/solbird-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+          "sha256": "ba49972121bb3ba5d55bec61057d73052b4948ba0d2cdcd8ca3c557c9a522048",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            1040,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.5078125,
+            0.2421875,
+            0.7421875
+          ]
+        },
+        {
+          "id": "retail/solbird-sun",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-sun.png",
+          "sha256": "f1590b4fe5f36706df27f5a10fcd39acf29cc071c03073a70790c864a6862957",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            1040,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.5078125,
+            0.4921875,
+            0.7421875
+          ]
+        },
+        {
+          "id": "retail/virelight-grove",
+          "board": "grove",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/virelight-grove.png",
+          "sha256": "fff512cf05e8cc30d8aa31be4fc086c153ff2b6dfe66a43b20c154e1679d031b",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1088,
+            1040,
+            384,
+            480
+          ],
+          "uv": [
+            0.53125,
+            0.5078125,
+            0.71875,
+            0.7421875
+          ]
+        }
+      ]
+    },
+    {
+      "board": "vendors",
+      "title": "Pantry and maker stalls",
+      "file": "vendors.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/ceremonia-orbit-loom",
+          "board": "vendors",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+          "sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/daytide-scent-pair",
+          "board": "vendors",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daytide-scent-pair.png",
+          "sha256": "e00b97223c765431ce85584c75838343d0fd6ed5afefef2ae508620f61e44e99",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/nutricoven-embercup",
+          "board": "vendors",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/nutricoven-embercup.png",
+          "sha256": "e21ce95d1aba3a5f22e481c8214d3bfa17ed1cfd7d7d48ceb5778df0e996b198",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/plume-shard-kiosk",
+          "board": "vendors",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+          "sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1600,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.78125,
+            0.015625,
+            0.96875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/wildcell-brightseed",
+          "board": "vendors",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
+          "sha256": "84ea57a0cf70d2e2ba4954a27920fa84cc7ac9f8bfd9cd9209ae0123934795a7",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "food",
+      "title": "Burger line and checkout coolers",
+      "file": "food.webp",
+      "width": 2048,
+      "height": 2048,
+      "cards": [
+        {
+          "id": "retail/daily-pour-blue-coffee",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daily-pour-blue-coffee.png",
+          "sha256": "48bda0eccddcde52934d13b9f061b2b565d92ac7a981eb8ef1e38cfae4b670b2",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            16,
+            136,
+            480,
+            240
+          ],
+          "uv": [
+            0.0078125,
+            0.06640625,
+            0.2421875,
+            0.18359375
+          ]
+        },
+        {
+          "id": "retail/jelly-milk-queue-board",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-queue-board/jelly-milk-queue-board_master.jpg",
+          "sha256": "55d5cef3615dbd1c7572ac4ac4945272a166ca599614b31114f227666980d6a0",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.0078125,
+            0.462890625,
+            0.2421875
+          ]
+        },
+        {
+          "id": "retail/jelly-milk-side-menu",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/jelly-milk-side-menu/jelly-milk-side-menu_master.jpg",
+          "sha256": "e09da821077b2273354bf0a0b88c7c73c9c2f0e37963bb4c5fbaa767ff7db97f",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1040,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.5078125,
+            0.05908203125,
+            0.7421875,
+            0.19091796875
+          ]
+        },
+        {
+          "id": "retail/melt-house-counter",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/melt-house-counter/melt-house-counter_master.jpg",
+          "sha256": "c4b69ffdd3c49ee993a1b2730bef538e2680842383d194a6d6a3a923062fa07b",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1552,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.7578125,
+            0.05908203125,
+            0.9921875,
+            0.19091796875
+          ]
+        },
+        {
+          "id": "retail/sipzip-bottle-lineup",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-bottle-lineup.png",
+          "sha256": "568584632387df77b7ede9d61ebe6428a905bf43216b7c33949a4b4eea369b67",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            16,
+            648,
+            480,
+            240
+          ],
+          "uv": [
+            0.0078125,
+            0.31640625,
+            0.2421875,
+            0.43359375
+          ]
+        },
+        {
+          "id": "retail/sipzip-in-use",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png",
+          "sha256": "26fcd4ac73635381f7897e25ff1c2f77c5b65375ffc36e10043dcd244b1f3d8c",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.296875,
+            0.4921875,
+            0.453125
+          ]
+        },
+        {
+          "id": "retail/sprout-riot-menu",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/sprout-riot-menu/sprout-riot-menu_master.jpg",
+          "sha256": "45bf2b38cf422f98132a3d3354f3a01c4c1f1c74bd1bc5013cf35a9a241f967a",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1040,
+            633,
+            480,
+            270
+          ],
+          "uv": [
+            0.5078125,
+            0.30908203125,
+            0.7421875,
+            0.44091796875
+          ]
+        },
+        {
+          "id": "retail/sunpogo-cooler-cans",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-cooler-cans.png",
+          "sha256": "f5c01250a5a8b46b4289d1d03a3c9aba51c13313733f02797e4b4fcaae65528f",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            1552,
+            648,
+            480,
+            240
+          ],
+          "uv": [
+            0.7578125,
+            0.31640625,
+            0.9921875,
+            0.43359375
+          ]
+        },
+        {
+          "id": "retail/void-snacks-puff-pouches",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/void-snacks-puff-pouches.png",
+          "sha256": "be47dc193083bd7d0e6ef3d8a00961b788a96ab663da68d9879537851cd138e0",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            16,
+            1160,
+            480,
+            240
+          ],
+          "uv": [
+            0.0078125,
+            0.56640625,
+            0.2421875,
+            0.68359375
+          ]
+        },
+        {
+          "id": "studies/red-mill-counter-tin",
+          "board": "food",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/red-mill-counter-tin.png",
+          "sha256": "92b75a48be3174c568e573d5e2d479ba6d401b11d1d0ee40a8c42f62b39e143a",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            1040,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.5078125,
+            0.4921875,
+            0.7421875
+          ]
+        }
+      ]
+    },
+    {
+      "board": "nursery",
+      "title": "The runaway nursery",
+      "file": "nursery.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "toys/earth-love-rootlight",
+          "board": "nursery",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+          "sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.015625,
+            0.212890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "toys/juanitos-furrow",
+          "board": "nursery",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/juanitos-furrow/juanitos-furrow_master.jpg",
+          "sha256": "524fab5c2b0cc2ebf770740c041df2d2227453c966b6582f020cf0d27e8e2603",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/noahs-ark-terrace",
+          "board": "nursery",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/noahs-ark-terrace/noahs-ark-terrace_master.jpg",
+          "sha256": "ea35915ea4db4e3d25d87ad52e955ac596a1a0b880f61dd00f214c90579b02fa",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/relax-ripple",
+          "board": "nursery",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/relax-ripple/relax-ripple_master.jpg",
+          "sha256": "d8600494986c620cd2fcf16c8092199ad3a87dac8666ec6efbe1da72f77f1c77",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/spartan-pod-guard",
+          "board": "nursery",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+          "sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "plants",
+      "title": "Little Wild canopy",
+      "file": "plants.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/garden-eden",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/garden-eden/garden-eden_master.jpg",
+          "sha256": "3d16173765d133cee9fdb93a5250e3a0c3cc7f97f0d3e0dab5600d1e8521c274",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "gear/plant-room-trail-display",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+          "sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.015625,
+            0.462890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/tom-neff-tile-mist-alcove",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/tom-neff-tile-mist-alcove/tom-neff-tile-mist-alcove_master.jpg",
+          "sha256": "8804d1d987ee100dd668318b1cfb916587a02ff6d6611c055ee60ed869432e2b",
+          "native": [
+            1248,
+            832
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/vibrance-balance-tree",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+          "sha256": "7a28c490635ef7d9368bc9ac678ff136af601f3b6d3ce9f0542b1bf92c0d0730",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/rh-hvac-access-panel",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/rh-hvac-access-panel/rh-hvac-access-panel_master.jpg",
+          "sha256": "f1878e4a96c98d60b2c6f538ca76b3698d3b10da5c96ac0f0e4cf6fea0ef7f7c",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "retail/stem-soil-canopy",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+          "sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            528,
+            633,
+            480,
+            270
+          ],
+          "uv": [
+            0.2578125,
+            0.6181640625,
+            0.4921875,
+            0.8818359375
+          ]
+        },
+        {
+          "id": "retail/tulip-turbo-seed-race",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+          "sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.515625,
+            0.7421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/swamp-club-local-life",
+          "board": "plants",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/swamp-club-local-life/swamp-club-local-life_master.png",
+          "sha256": "eb3da0510fbd342f0716be2dffd8f8b6ccc085f3cc70549c9bf97d2c9f4f1bf3",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.57421875,
+            0.9921875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "garden",
+      "title": "Tabletop landscaping",
+      "file": "garden.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/abes-habitat-tiles",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+          "sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.09375,
+            0.2421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/elk-and-bear-garden-kit",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/elk-and-bear-garden-kit.png",
+          "sha256": "88cebe6dafb9638713f5cb2b130fd426075638e34fb99e9f036cd5a7ea36cbde",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.015625,
+            0.4921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/hanson-field-cart",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/hanson-field-cart.png",
+          "sha256": "fa92bb72427a1c1e4ffb6cd338962b50ceebcb8cc1b00b2f9cbde19451049c5a",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/mudberry-garden-club-clay-letters",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/mudberry-garden-club-clay-letters.png",
+          "sha256": "73541c546730f154cb5cd90a8ade4625941e455eb73e03d21ec9f30b5cb8fef1",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/neat-and-green-flock-roller",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+          "sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "gear/yard-solutions-turning-tree",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/yard-solutions-turning-tree/yard-solutions-turning-tree_master.jpg",
+          "sha256": "2e42571b445df7555114a59160a73ecbf16dc79c7f056dd13494b1ec9ac20557",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "toys/mondomold-spiral-mold",
+          "board": "garden",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+          "sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.57421875,
+            0.7421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "salvage",
+      "title": "Bolt Crew salvage yard",
+      "file": "salvage.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "toys/lift-load-stack-shift",
+          "board": "salvage",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lift-load-stack-shift/lift-load-stack-shift_master.jpg",
+          "sha256": "ffad41a3dc644c7a0a7362f550d94bcb3cbe7425e12e64ee217ff3c28e30d868",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/men-over-boys-cargo-sling",
+          "board": "salvage",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+          "sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/recycling-ron-scrap-snap",
+          "board": "salvage",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
+          "sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
+          "native": [
+            1448,
+            1086
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/romeos-cut-grade",
+          "board": "salvage",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+          "sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/to-gt-loop-hauler",
+          "board": "salvage",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/to-gt-loop-hauler/to-gt-loop-hauler_master.jpg",
+          "sha256": "a364f1c6cc3554f1c1ceb815f1643a3676057ac23e7aab8f2c8ade9e5841c632",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "construction",
+      "title": "Bolt Crew & building toys",
+      "file": "construction.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/break-form-block-wall",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
+          "sha256": "d6d0e407e3cbe29d95646dbbd6b1ac51794350ec19b88e06a27c57727af3e42e",
+          "native": [
+            1248,
+            832
+          ],
+          "rect": [
+            16,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.09375,
+            0.2421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "toys/bedrock-structural-bridge",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+          "sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/c-and-b-bolt-crew-claws",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+          "sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/clickle-lab-grabber",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/clickle-lab-grabber/clickle-lab-grabber_master.jpg",
+          "sha256": "a153f042dc1ed3d4f522fa47fa3e03e6e1715ee86bba6addb66d026f682bc60d",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/lk-automotive-link-kit",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+          "sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2",
+          "native": [
+            1024,
+            1024
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/mobile-mechanic-bench",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+          "sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.59375,
+            0.4921875,
+            0.90625
+          ]
+        },
+        {
+          "id": "toys/noco-salvage-truck",
+          "board": "construction",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
+          "sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.57421875,
+            0.7421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "veyr",
+      "title": "Veyr after dark",
+      "file": "veyr.webp",
+      "width": 1024,
+      "height": 512,
+      "cards": [
+        {
+          "id": "toys/fuzion-phase-core",
+          "board": "veyr",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+          "sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.015625,
+            0.1875,
+            0.484375,
+            0.8125
+          ]
+        },
+        {
+          "id": "toys/night-owl-veyr-scout",
+          "board": "veyr",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+          "sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.515625,
+            0.1875,
+            0.984375,
+            0.8125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "ride",
+      "title": "Try a ride and bring it back",
+      "file": "ride.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/arc-forge-hoverboard",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png",
+          "sha256": "aaa991d71b4f23894a051d7f8dbf317c39d9e73d1e7fe5db53b03d2907ddda62",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            16,
+            136,
+            480,
+            240
+          ],
+          "uv": [
+            0.0078125,
+            0.1328125,
+            0.2421875,
+            0.3671875
+          ]
+        },
+        {
+          "id": "gear/chargepoint-mini-packs",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+          "sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.015625,
+            0.46875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/gloss-garage-shell-kit",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png",
+          "sha256": "2c568f704a9aa6f5f9ff89f42bcbcd6f6a5c1163297efd2887296c55b9a5b854",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/ponderosa-trail-ride",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+          "sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.09375,
+            0.9921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/zoomkin-hover-scooter",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/zoomkin-hover-scooter.png",
+          "sha256": "bb3d9766bbbeb73110f7b4a6e440accde96baedd94fd86d87f14119c582c46fc",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            16,
+            648,
+            480,
+            240
+          ],
+          "uv": [
+            0.0078125,
+            0.6328125,
+            0.2421875,
+            0.8671875
+          ]
+        },
+        {
+          "id": "retail/power-pros-dock",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+          "sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            528,
+            633,
+            480,
+            270
+          ],
+          "uv": [
+            0.2578125,
+            0.6181640625,
+            0.4921875,
+            0.8818359375
+          ]
+        },
+        {
+          "id": "retail/vitra-floor-track-tiles",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/vitra-floor-track-tiles/vitra-floor-track-tiles_master.jpg",
+          "sha256": "7bedd21e82300663d39eec918ff5ca560335d6ca10c050a7dc7e7866ce3f4f98",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1040,
+            633,
+            480,
+            270
+          ],
+          "uv": [
+            0.5078125,
+            0.6181640625,
+            0.7421875,
+            0.8818359375
+          ]
+        },
+        {
+          "id": "studies/reset-game-counter",
+          "board": "ride",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+          "sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.59375,
+            0.9921875,
+            0.90625
+          ]
+        }
+      ]
+    },
+    {
+      "board": "track",
+      "title": "Make a track and race it",
+      "file": "track.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/asphalt-jelly-splat-course",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/asphalt-jelly-splat-course.png",
+          "sha256": "3cdea789a495d69699eb0c0802cf136450684a98f4743b7a6b7298799cd7abef",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.09375,
+            0.2421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/bramblepop-step-trail",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png",
+          "sha256": "1b2dd22f36a694031bc0ef266de05c6fad0f5c31b06f1bf0841168ffcc478b8c",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/foamline-foam-track",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+          "sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1088,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.53125,
+            0.015625,
+            0.71875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/radbug-remote-runner",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png",
+          "sha256": "0666cde08170257ff2950a54f31d58dfe61944ff6cb153d8b81302395fff838e",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.09375,
+            0.9921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/turbo-fern-identity",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/turbo-fern-identity/turbo-fern-identity_master.jpg",
+          "sha256": "674f0aeb30d5af1e148d91940d1eb0d00af609083b5d84b29cba0fe728017493",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "retail/turbo-slug-pocket-racer",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+          "sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.515625,
+            0.46875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/dirt-angel-trail-racer",
+          "board": "track",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+          "sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.59375,
+            0.7421875,
+            0.90625
+          ]
+        }
+      ]
+    },
+    {
+      "board": "water",
+      "title": "Race the current",
+      "file": "water.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/blue-basin-tide-puzzle",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+          "sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "gear/blueberry-current-sail-racer",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blueberry-current-sail-racer/blueberry-current-sail-racer_master.jpg",
+          "sha256": "2f1c41311c876049b08f2d4bbcc15825184dd1963ec641a2dbc3b0274eeed489",
+          "native": [
+            1248,
+            832
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/three-aces-splash-targets",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
+          "sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35",
+          "native": [
+            1248,
+            832
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/three-aces-water-blaster",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-water-blaster/three-aces-water-blaster_master.jpg",
+          "sha256": "66093a7413f7781dc6f5437e32c06ab549b81d3b04b8f6708d60be13199297c1",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1552,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.7578125,
+            0.1181640625,
+            0.9921875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "retail/sunclub-splash-stencils",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+          "sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.515625,
+            0.212890625,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/tumbletub-floating-rings",
+          "board": "water",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+          "sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.515625,
+            0.4921875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "hideout",
+      "title": "The hidden workshop",
+      "file": "hideout.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "studies/matts-latch-hideout",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/matts-latch-hideout/matts-latch-hideout_master.jpg",
+          "sha256": "69b979606da48003772f8fb69ff972768850114da1c28c0bb47e8c80aa66a381",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "studies/mikes-hidden-workshop",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/mikes-hidden-workshop/mikes-hidden-workshop_master.jpg",
+          "sha256": "beb69e3ec54cac5093372512ffbac655ea3fb3b602b665245207c63a7a2d8675",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            528,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.2578125,
+            0.1181640625,
+            0.4921875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "toys/black-lagoon-ooze-tin",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg",
+          "sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/gunkworks-mixing-kit",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+          "sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1612,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.787109375,
+            0.015625,
+            0.962890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "toys/slime-division-tubs",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/slime-division-tubs/slime-division-tubs_master.jpg",
+          "sha256": "e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.57421875,
+            0.2421875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "toys/sludge-bunny-local-creature",
+          "board": "hideout",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sludge-bunny-local-creature/sludge-bunny-local-creature_master.png",
+          "sha256": "b8db669e31e93c780f8508ab7005fa6fe12a6bd09bf5221dce2f435b889d1f79",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "portal",
+      "title": "Portals & pocket games",
+      "file": "portal.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "retail/sector-13-puzzle-vault",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/sector-13-puzzle-vault/sector-13-puzzle-vault_master.jpg",
+          "sha256": "4369fdbae1133977c5de763d2318119b67155f901e386e788a191822fcf73761",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "studies/fort-collins-turn-gate",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg",
+          "sha256": "b9b8f2e83d3ce50352c53098c00ad51f3c762f9e9a3ef9fae32cf905649ec6c8",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "studies/jireh-updraft",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg",
+          "sha256": "518c45fb8d0dbcbd1278bba5c04cfac8264745a51fc264ef950fc57c1cb97647",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.015625,
+            0.712890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "studies/junk-ops-cloud-stack",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/junk-ops-cloud-stack/junk-ops-cloud-stack_master.jpg",
+          "sha256": "fe18448488c6b5f7e4c2227aebd231ed290c6d44ebdf74e241095f6e5bd578e6",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1612,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.787109375,
+            0.015625,
+            0.962890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "studies/junk-ops-rock-drop",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+          "sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.59375,
+            0.2421875,
+            0.90625
+          ]
+        },
+        {
+          "id": "toys/crush-protocol-heart-lock",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+          "sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.515625,
+            0.46875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/ghoul-patrol-searchlight",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+          "sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1088,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.53125,
+            0.515625,
+            0.71875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/renewal-portal",
+          "board": "portal",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/renewal-portal.png",
+          "sha256": "704e9b67d661aa86b6f8969372fd8199bdaaac978941a9a6b3683d7c2f1596ce",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.515625,
+            0.9921875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "cabinet",
+      "title": "Cabinet 13 & collectibles",
+      "file": "cabinet.webp",
+      "width": 2048,
+      "height": 2048,
+      "cards": [
+        {
+          "id": "split-grins/01-mab-construction-comparison",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/01-mab-construction-comparison/01-mab-construction-comparison_master.jpg",
+          "sha256": "941a283c45cb7b6f0026194168e3624dce8bb2a10e8ed2f7877839d6cd349893",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            16,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.0078125,
+            0.05908203125,
+            0.2421875,
+            0.19091796875
+          ]
+        },
+        {
+          "id": "split-grins/02-mab-coral-enamel",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/02-mab-coral-enamel/02-mab-coral-enamel_master.png",
+          "sha256": "39091c88d01621b07836422d549ce6931024ba8ee47b4b22f536bbb5c06c014f",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            588,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.287109375,
+            0.0078125,
+            0.462890625,
+            0.2421875
+          ]
+        },
+        {
+          "id": "split-grins/03-mab-lumina-orbit",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/03-mab-lumina-orbit/03-mab-lumina-orbit_master.png",
+          "sha256": "30038ccf1829ff95d421b503e9f1d9a9ad1090a7aee69412d52acced22582e97",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.0078125,
+            0.712890625,
+            0.2421875
+          ]
+        },
+        {
+          "id": "split-grins/04-mab-flat-wrap",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/04-mab-flat-wrap/04-mab-flat-wrap_master.jpg",
+          "sha256": "e6745761642f537cf19c8be1d7e12c0b4305c009dfa8cf5c8b4abe2bd3a53d3f",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1552,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.7578125,
+            0.05908203125,
+            0.9921875,
+            0.19091796875
+          ]
+        },
+        {
+          "id": "split-grins/05-cabinet-family",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/05-cabinet-family/05-cabinet-family_master.jpg",
+          "sha256": "d11bda6138e1828d380e36f2bc045ea13820047a859d40785c006d25f726f00a",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            16,
+            633,
+            480,
+            270
+          ],
+          "uv": [
+            0.0078125,
+            0.30908203125,
+            0.2421875,
+            0.44091796875
+          ]
+        },
+        {
+          "id": "toys/cryptid-department-evidence",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+          "sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            528,
+            648,
+            480,
+            240
+          ],
+          "uv": [
+            0.2578125,
+            0.31640625,
+            0.4921875,
+            0.43359375
+          ]
+        },
+        {
+          "id": "toys/hazard-berry-charm-set",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+          "sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.296875,
+            0.7421875,
+            0.453125
+          ]
+        },
+        {
+          "id": "toys/parasite-picnic-pack-comparison",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+          "sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.296875,
+            0.9921875,
+            0.453125
+          ]
+        },
+        {
+          "id": "toys/rotten-cherry-arcade-mystery-pack",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/rotten-cherry-arcade-mystery-pack.png",
+          "sha256": "10a8ca98a88863e9d6d566c24e4cdeeaa785aa04ca456386a7545f58dc56c171",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            1120,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.546875,
+            0.2421875,
+            0.703125
+          ]
+        },
+        {
+          "id": "toys/wingman-pilot-duo",
+          "board": "cabinet",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/wingman-pilot-duo.png",
+          "sha256": "f85f07cde2cf2f8096a275770d5a6234ac60803fcfc2dc522446aad520b70db2",
+          "native": [
+            1774,
+            887
+          ],
+          "rect": [
+            528,
+            1160,
+            480,
+            240
+          ],
+          "uv": [
+            0.2578125,
+            0.56640625,
+            0.4921875,
+            0.68359375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "trail",
+      "title": "Pick a trail, pack a camp",
+      "file": "trail.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/arrowhead-ranch-trail-shelter",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/arrowhead-ranch-trail-shelter/arrowhead-ranch-trail-shelter_master.jpg",
+          "sha256": "3fd758ee43bf83f3568e98667ced59eff51a0041df124eac5a0bfcc680726889",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "gear/bunker-boy-trail-beacon",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+          "sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.07421875,
+            0.4921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "gear/campoodle-nesting-flask",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+          "sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            1100,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.537109375,
+            0.015625,
+            0.712890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/ravine-club-trail-pack",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ravine-club-trail-pack.png",
+          "sha256": "c79461b8736cdbad46d305335f1bfaf6d99c4bcf9521d0d62b5b952845a5d138",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1600,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.78125,
+            0.015625,
+            0.96875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/buck-wild-camp-kitchen",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/buck-wild-camp-kitchen.png",
+          "sha256": "a5704734da3bbbe9282d1d352814ad959de403d976393bd36154ca101c277f5e",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/zipzap-camp-goods-foldout",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/zipzap-camp-goods-foldout.png",
+          "sha256": "8293969b10d964e447c3b68e737b74c497383b9564861252e76b9d484c947448",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.59375,
+            0.4921875,
+            0.90625
+          ]
+        },
+        {
+          "id": "studies/field-office-press-pocket-guide",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+          "sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+          "native": [
+            1024,
+            1536
+          ],
+          "rect": [
+            1120,
+            528,
+            320,
+            480
+          ],
+          "uv": [
+            0.546875,
+            0.515625,
+            0.703125,
+            0.984375
+          ]
+        },
+        {
+          "id": "studies/nightcrawler-field-lamp",
+          "board": "trail",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/nightcrawler-field-lamp.png",
+          "sha256": "df2c569f2069fda56d64d3373f36c705873f8f3ff35786511d3bea4b4c9963c9",
+          "native": [
+            1024,
+            1536
+          ],
+          "rect": [
+            1632,
+            528,
+            320,
+            480
+          ],
+          "uv": [
+            0.796875,
+            0.515625,
+            0.953125,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "workshop",
+      "title": "Make a room glow",
+      "file": "workshop.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/coat-field-folding-room",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+          "sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.09375,
+            0.2421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/precision-finish-craft-paints",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/precision-finish-craft-paints.png",
+          "sha256": "2b8d9a2de1f65d55a6da99522f4cb0c2444c86f7c6e7564b6942bbb9b82164a4",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "toys/doodlevolt-stroke-kit",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/doodlevolt-stroke-kit.png",
+          "sha256": "b47397f1210edb4061be3370120099c359dc4a5e4de131ee05761109e5d52a60",
+          "native": [
+            1671,
+            941
+          ],
+          "rect": [
+            1040,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.5078125,
+            0.1181640625,
+            0.7421875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "toys/kiln-and-line-light-tiles",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+          "sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "toys/paintpuddle-studio-roller-pods",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+          "sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/scribblepop-star-stamps",
+          "board": "workshop",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+          "sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.59375,
+            0.4921875,
+            0.90625
+          ]
+        }
+      ]
+    },
+    {
+      "board": "music",
+      "title": "Noise Parade",
+      "file": "music.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/fix-flow-effects-dial",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/fix-flow-effects-dial.png",
+          "sha256": "8c37d36df022fe852eb3aa8b3ed3c2247e362733d62fa2a88f9cebaf994695cf",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/lord-of-the-dings-chime-game",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+          "sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            528,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.2578125,
+            0.015625,
+            0.4921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/patchbay-mini-synth",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/patchbay-mini-synth/patchbay-mini-synth_master.jpg",
+          "sha256": "37113719edd530d2034eaf5f077d2f2ad4cb9a37d20ed467cbef20fe46b1ff25",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "retail/taffy-circuit-pixel-pod",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png",
+          "sha256": "d8611d3aedb137026db0ccc4ab0d9b6eb31a85ba4703dd80f8e07d4cddea1bea",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/wildflower-frequency-sound-vase",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildflower-frequency-sound-vase.png",
+          "sha256": "a1ce604f5c191c46efa0c18e2cfe0174c375ffbfac86407eda51ea831ac2d30f",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        {
+          "id": "studies/jireh-rift-echo-drums",
+          "board": "music",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+          "sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "soft",
+      "title": "The reading fort",
+      "file": "soft.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/bloblight-lamp-pair",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+          "sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            16,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.0078125,
+            0.07421875,
+            0.2421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "gear/pogoform-play-furniture",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/pogoform-play-furniture/pogoform-play-furniture_master.jpg",
+          "sha256": "e63d7fa3c2fec665e4a4715ffab63e517541ebe7d236c417a47d0b1b586c0b1b",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            528,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.2578125,
+            0.1181640625,
+            0.4921875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "studies/snugbug-nook",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+          "sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/fuzzy-theory-plush-and-clip",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/fuzzy-theory-plush-and-clip/fuzzy-theory-plush-and-clip_master.jpg",
+          "sha256": "652485c60e42bab3ab67343b1f88930cec2ae719c5cc65b685ca897d7b2e1b9a",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1552,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.7578125,
+            0.07421875,
+            0.9921875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/peppermoon-crescent-light",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+          "sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            528,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.515625,
+            0.212890625,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/phantom-picnic-pouch",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+          "sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            528,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.2578125,
+            0.57421875,
+            0.4921875,
+            0.92578125
+          ]
+        },
+        {
+          "id": "toys/plushtosh-pillow-wrap",
+          "board": "soft",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/plushtosh-pillow-wrap/plushtosh-pillow-wrap_master.jpg",
+          "sha256": "7f2adb925f9f4eacc0be7adf8d98f39a374f6025787abcd238b00cd46fa1ac88",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            588,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.57421875,
+            0.7421875,
+            0.92578125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "early",
+      "title": "Letters you can move",
+      "file": "early.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "toys/baby-muscles-grip-rattle",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+          "sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+          "native": [
+            864,
+            1152
+          ],
+          "rect": [
+            76,
+            16,
+            360,
+            480
+          ],
+          "uv": [
+            0.037109375,
+            0.015625,
+            0.212890625,
+            0.484375
+          ]
+        },
+        {
+          "id": "toys/mutation-station-letter-kit",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png",
+          "sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.015625,
+            0.46875,
+            0.484375
+          ]
+        },
+        {
+          "id": "toys/nibbin-letter-board",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/nibbin-letter-board/nibbin-letter-board_master.jpg",
+          "sha256": "ca1b7a79272c2c32633619711be5cb1f204dd981e9bc5cfaac6a8ce6d496cd25",
+          "native": [
+            1152,
+            864
+          ],
+          "rect": [
+            1040,
+            76,
+            480,
+            360
+          ],
+          "uv": [
+            0.5078125,
+            0.07421875,
+            0.7421875,
+            0.42578125
+          ]
+        },
+        {
+          "id": "toys/oddbean-learning-goods-slider-panel",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+          "sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1552,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.7578125,
+            0.1181640625,
+            0.9921875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "toys/oddsock-club-letter-drawer",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/oddsock-club-letter-drawer.png",
+          "sha256": "e3aa7c46ce122755907d3166d4fcd2680f47b14ccfe4fcad88e3ba46d9482689",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            16,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.0078125,
+            0.59375,
+            0.2421875,
+            0.90625
+          ]
+        },
+        {
+          "id": "toys/soft-apocalypse-blocks",
+          "board": "early",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/soft-apocalypse-blocks.png",
+          "sha256": "eff6302903c02569b854a27dfc39519a7e993c42d080274dddae98566792ce9a",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.59375,
+            0.4921875,
+            0.90625
+          ]
+        }
+      ]
+    },
+    {
+      "board": "apparel",
+      "title": "From poster to fitting rail",
+      "file": "apparel.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/basement-ufo-star-jacket",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/basement-ufo-star-jacket.png",
+          "sha256": "6e0ba2e3cbd2eff4c26f65b8fbf1320857c592ce533cdda300f11f358008e447",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.015625,
+            0.21875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/cloudberry-rain-loop-cape",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/cloudberry-rain-loop-cape.png",
+          "sha256": "4e6f85ed29903ecc4cb4ed8fadcd420afcb15b4e3905ddc8b77341a6c860956b",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.015625,
+            0.46875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/bohemian-blends-hangtag",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bohemian-blends-hangtag.png",
+          "sha256": "4d9226f5d5c29457adbad5a83d65cdf34cabf10fe36fc45febc5123d95015c59",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1088,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.53125,
+            0.015625,
+            0.71875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/odd-orchid-apparel",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+          "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a",
+          "native": [
+            1344,
+            756
+          ],
+          "rect": [
+            1552,
+            121,
+            480,
+            270
+          ],
+          "uv": [
+            0.7578125,
+            0.1181640625,
+            0.9921875,
+            0.3818359375
+          ]
+        },
+        {
+          "id": "retail/velvet-zip-letter-pockets",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+          "sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.515625,
+            0.21875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/packier-expedition-pack",
+          "board": "apparel",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/packier-expedition-pack.png",
+          "sha256": "2241b2661e47e13c5ff795806f5e4dd6f7b7aebf86f172239b30d7ebf5516fd0",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.515625,
+            0.46875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "charms",
+      "title": "The charm table",
+      "file": "charms.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/blinkcase-orbit-charm",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+          "sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "gear/charmstorm-letter-studio",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/charmstorm-letter-studio.png",
+          "sha256": "4bae039bc2a7721f45aab67b8c4a1fd1979e812189e562e6346b30f9d0c8ffe7",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "gear/clink-club-chime-bracelet",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/clink-club-chime-bracelet.png",
+          "sha256": "62d60a64f924f35cba17dde0a3f0d908c1cc40448d09532d9276ac806aabca95",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.015625,
+            0.7421875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/velvet-comet-orbit-pouch",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-comet-orbit-pouch.png",
+          "sha256": "90f34265f0daac5a93591f1b9d92d0501d7d19307d84933a4de6e5bdd0722cf5",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            1600,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.78125,
+            0.015625,
+            0.96875,
+            0.484375
+          ]
+        },
+        {
+          "id": "studies/static-bloom-ear-cuffs",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
+          "sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.515625,
+            0.21875,
+            0.984375
+          ]
+        },
+        {
+          "id": "toys/loopie-charm-stand",
+          "board": "charms",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+          "sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.515625,
+            0.46875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "scent",
+      "title": "At the fragrance counter",
+      "file": "scent.webp",
+      "width": 2048,
+      "height": 1024,
+      "cards": [
+        {
+          "id": "gear/chrome-fang-atomizer",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chrome-fang-atomizer.png",
+          "sha256": "6bd40cb61f31631d488f610816ea1b63205b01e74bae9c5ed4d4c2966956188e",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            16,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.015625,
+            0.21875,
+            0.484375
+          ]
+        },
+        {
+          "id": "retail/bad-apple-fragrance",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+          "sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.09375,
+            0.4921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/common-scent-gift-set",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+          "sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1040,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.5078125,
+            0.09375,
+            0.7421875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/dead-battery-society-fragrance",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/dead-battery-society-fragrance.png",
+          "sha256": "51f08bccafb00738c4d08e2876063cb4880492c8af6650a86b916905fd76e7ac",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            1552,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.7578125,
+            0.09375,
+            0.9921875,
+            0.40625
+          ]
+        },
+        {
+          "id": "retail/sewer-mermaid-valve-mist",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sewer-mermaid-valve-mist.png",
+          "sha256": "6ed316d5d0b8296e5888660afa065fa4c660d6002455f2b6a5561e72bfe5e8cc",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            64,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.03125,
+            0.515625,
+            0.21875,
+            0.984375
+          ]
+        },
+        {
+          "id": "retail/sunpogo-portrait",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+          "sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            608,
+            480,
+            320
+          ],
+          "uv": [
+            0.2578125,
+            0.59375,
+            0.4921875,
+            0.90625
+          ]
+        },
+        {
+          "id": "retail/velvet-chainsaw-scent-trio",
+          "board": "scent",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-chainsaw-scent-trio.png",
+          "sha256": "37048d6988f42097fdc656f68852a2098bec83c91ba3ad65c5c53bc419e531dc",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.515625,
+            0.7421875,
+            0.984375
+          ]
+        }
+      ]
+    },
+    {
+      "board": "facilities",
+      "title": "Behind the counters",
+      "file": "facilities.webp",
+      "width": 1024,
+      "height": 512,
+      "cards": [
+        {
+          "id": "studies/gritvow-plate",
+          "board": "facilities",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-plate.png",
+          "sha256": "8bb36b46128044a8f726440c78518cdb3fa5dd55bf1352a00c524400bb09b5f8",
+          "native": [
+            1224,
+            1285
+          ],
+          "rect": [
+            27,
+            16,
+            457,
+            480
+          ],
+          "uv": [
+            0.0263671875,
+            0.03125,
+            0.47265625,
+            0.96875
+          ]
+        },
+        {
+          "id": "studies/gritvow-sweepvolt",
+          "board": "facilities",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/gritvow-sweepvolt.png",
+          "sha256": "0313b24a0c1aa880787bb4a10626f6d6ec9e39bb7ad271b1f44ae104f39fa077",
+          "native": [
+            1536,
+            1024
+          ],
+          "rect": [
+            528,
+            96,
+            480,
+            320
+          ],
+          "uv": [
+            0.515625,
+            0.1875,
+            0.984375,
+            0.8125
+          ]
+        }
+      ]
+    },
+    {
+      "board": "materials",
+      "title": "Steven Casteel finishes",
+      "file": "materials.webp",
+      "width": 2048,
+      "height": 2048,
+      "cards": [
+        {
+          "id": "studies/finish-bloblight",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bloblight.png",
+          "sha256": "76f91a8ab95bccb0cdffa1f9bb6ff1b32a96cc6bd6305f81aea3032247cdf651",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            16,
+            16,
+            480,
+            480
+          ],
+          "uv": [
+            0.0078125,
+            0.0078125,
+            0.2421875,
+            0.2421875
+          ]
+        },
+        {
+          "id": "studies/finish-bubble-gel",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-bubble-gel.png",
+          "sha256": "b7c461972564ba08da051ddce3d98cf82306b48baea735ef62d7eb0cd8ffab3b",
+          "native": [
+            887,
+            1774
+          ],
+          "rect": [
+            648,
+            16,
+            240,
+            480
+          ],
+          "uv": [
+            0.31640625,
+            0.0078125,
+            0.43359375,
+            0.2421875
+          ]
+        },
+        {
+          "id": "studies/finish-cobalt-glaze",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-cobalt-glaze.png",
+          "sha256": "e897b47b73f17bc690312506b7ae45e338bd35bfb56d72d9fefd33888932688e",
+          "native": [
+            1312,
+            1199
+          ],
+          "rect": [
+            1040,
+            36,
+            480,
+            439
+          ],
+          "uv": [
+            0.5078125,
+            0.017578125,
+            0.7421875,
+            0.23193359375
+          ]
+        },
+        {
+          "id": "studies/finish-double-slime",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-double-slime.png",
+          "sha256": "db3f5bddd1fdc3ec3d1bedf2237f49651c80bb2871fd103e21c1ff12be214746",
+          "native": [
+            1312,
+            1199
+          ],
+          "rect": [
+            1552,
+            36,
+            480,
+            439
+          ],
+          "uv": [
+            0.7578125,
+            0.017578125,
+            0.9921875,
+            0.23193359375
+          ]
+        },
+        {
+          "id": "studies/finish-glow-fangs",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-glow-fangs.png",
+          "sha256": "18e99378c37844e4357af4f6bf912614573d0f301960ac377641794e51cd2889",
+          "native": [
+            2172,
+            724
+          ],
+          "rect": [
+            16,
+            688,
+            480,
+            160
+          ],
+          "uv": [
+            0.0078125,
+            0.3359375,
+            0.2421875,
+            0.4140625
+          ]
+        },
+        {
+          "id": "studies/finish-iridescent-serif",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-iridescent-serif.png",
+          "sha256": "52446d54d5ea13aa1f9b1efbf3c5296125311381e7618fa7c6c8e95c7db24568",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            528,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.2578125,
+            0.46875,
+            0.4921875
+          ]
+        },
+        {
+          "id": "studies/finish-liquid-chrome",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-liquid-chrome.png",
+          "sha256": "22b568610fd10de310a5aa67b4b5355a9c3afad1dac9bbe3f0a507e3bb9aa05e",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            528,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.2578125,
+            0.7421875,
+            0.4921875
+          ]
+        },
+        {
+          "id": "studies/finish-orange-blue-flock",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-orange-blue-flock.png",
+          "sha256": "05d66898d097b961e04a629e89e81940e69490919a030c5db7f20aa68b80945f",
+          "native": [
+            1312,
+            1199
+          ],
+          "rect": [
+            1552,
+            548,
+            480,
+            439
+          ],
+          "uv": [
+            0.7578125,
+            0.267578125,
+            0.9921875,
+            0.48193359375
+          ]
+        },
+        {
+          "id": "studies/finish-packed-beads",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-packed-beads.png",
+          "sha256": "e9cb36a4115a853f43ced16ac663e9b8fbf6ff5542e62f4a3e2f1b27df38a07b",
+          "native": [
+            1672,
+            941
+          ],
+          "rect": [
+            16,
+            1145,
+            480,
+            270
+          ],
+          "uv": [
+            0.0078125,
+            0.55908203125,
+            0.2421875,
+            0.69091796875
+          ]
+        },
+        {
+          "id": "studies/finish-rainbow-panels",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-rainbow-panels.png",
+          "sha256": "2de200321367e5f6cbab3b9c6be9bcabb1405df288ce54f676d34f7d5c2e1403",
+          "native": [
+            1122,
+            1402
+          ],
+          "rect": [
+            576,
+            1040,
+            384,
+            480
+          ],
+          "uv": [
+            0.28125,
+            0.5078125,
+            0.46875,
+            0.7421875
+          ]
+        },
+        {
+          "id": "studies/finish-red-lacquer",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-red-lacquer.png",
+          "sha256": "1b41541896674139fe51ba8585b840bcaa66b9bb2f89b8efea25ca509dfd09eb",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1040,
+            1040,
+            480,
+            480
+          ],
+          "uv": [
+            0.5078125,
+            0.5078125,
+            0.7421875,
+            0.7421875
+          ]
+        },
+        {
+          "id": "studies/finish-ruby-gummy",
+          "board": "materials",
+          "status": "preview only",
+          "source": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/finish-ruby-gummy.png",
+          "sha256": "93dc530f31ef4d2470ab18c41b8f9e96818e966f0622950d374b2431339b57c1",
+          "native": [
+            1254,
+            1254
+          ],
+          "rect": [
+            1552,
+            1040,
+            480,
+            480
+          ],
+          "uv": [
+            0.7578125,
+            0.5078125,
+            0.9921875,
+            0.7421875
+          ]
+        }
+      ]
+    }
+  ]
+}

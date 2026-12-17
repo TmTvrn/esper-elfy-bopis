@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="132mm" height="154mm" viewBox="0 0 132 154" role="img">
+<title>The Daily Pour · pour</title>
+<defs>
+
+</defs>
+<g id="pour">
+<path fill="#142e29" d="M0 0h132v154H0Z"/><path fill="#abaaDF" d="M0 132C29 132 39 151 132 130V154H0Z"/><path fill="#5466af" d="M132 0H76C84 47 132 68 132 68Z"/><path fill="#b3d9e9" d="M0 31Q12 22 35 31Q55 43 66 59C54 45 43 67 22 79Q9 84 0 84Z"/><path fill="#113ba0" d="M0 45Q16 44 38 61Q15 84 0 84Z"/><path fill="#e76821" d="M0 31Q33 15 66 59L46 51Q29 35 0 40Z"/><path fill="#fff2cf" d="M5 32C21 25 50 36 61 53Q31 34 5 32Z"/><path fill="#b3d9e9" d="M0 95Q66 87 132 95C126 145 6 145 0 95Z"/><path fill="#113ba0" d="M4 107Q66 121 128 107C113 141 19 141 4 107Z"/><ellipse cx="66" cy="95" rx="66" ry="17" fill="#e76821"/><ellipse cx="66" cy="97" rx="64" ry="14" fill="#091d53"/><ellipse cx="66" cy="99" rx="60" ry="12" fill="#113ba0"/><ellipse cx="66" cy="98" rx="46" ry="10.58" fill="#fff2cf"/><ellipse cx="66" cy="98" rx="42" ry="9.66" fill="#113ba0"/><ellipse cx="66" cy="98" rx="30" ry="6.9" fill="#fff2cf"/><ellipse cx="66" cy="98" rx="26" ry="5.98" fill="#113ba0"/><ellipse cx="66" cy="98" rx="14" ry="3.22" fill="#fff2cf"/><ellipse cx="66" cy="98" rx="10" ry="2.3" fill="#113ba0"/><path fill="#fff2cf" d="M49 42C70 57 67 62 67 96Q67 97 72 98Q66 100 60 98Q65 97 65 96C65 65 65 59 55 51Z"/><g aria-label="BLUE COFFEE" fill="none" stroke="#341809" stroke-width="1.45" stroke-linecap="square" transform="translate(34.65 141) scale(0.475)">
+<path transform="translate(0 0)" d="M1 10V0H4.5C8 0 8 5 4.5 5H1H5C8.6 5 8.6 10 5 10Z"/><path transform="translate(13 0)" d="M1 0V10H7"/><path transform="translate(26 0)" d="M.5 0V6.4C.5 11.3 7.5 11.3 7.5 6.4V0"/><path transform="translate(39 0)" d="M7 0H1V10H7M1 5H6"/><path transform="translate(59 0)" d="M7.4 1.5C6 -.8 0 -1 0 5C0 11 6 10.8 7.4 8.5"/><path transform="translate(72 0)" d="M0 5A4 5 0 1 0 8 5A4 5 0 1 0 0 5"/><path transform="translate(85 0)" d="M7 0H1V10M1 5H6"/><path transform="translate(98 0)" d="M7 0H1V10M1 5H6"/><path transform="translate(111 0)" d="M7 0H1V10H7M1 5H6"/><path transform="translate(124 0)" d="M7 0H1V10H7M1 5H6"/>
+</g>
+</g>
+</svg>

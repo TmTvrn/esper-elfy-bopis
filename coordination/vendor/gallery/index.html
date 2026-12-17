@@ -172,7 +172,8 @@ const text = (tag,content,style)=>{
 const local = path=>'../../../'+path.split('/').map(encodeURIComponent).join('/')
 const sectionNames = [...new Set(plates.map(p=>p.section))]
 const studios = [...new Set(plates.map(p=>p.studio).filter(Boolean))]
-const masters = plates.filter(p=>!p.shot).length
+const masters = plates.filter(p=>!p.shot&&!p.svg).length
+const proofs = plates.filter(p=>p.svg).length
 const dims = p=>p.width+' × '+p.height
 const dialog = $('detail')
 const search = $('search'), aisle = $('aisle'), studio = $('studio')
@@ -180,7 +181,7 @@ const keyword = s=>s.toLowerCase().replaceAll(/[^a-z0-9]+/g,' ').trim()
 const src = p=>p.preview || local(p.image)
 let shown=[], current=0
 if(portable)$('queue').remove()
-$('stats').textContent=masters+' masters  /  '+(plates.length-masters)+' floor views'
+$('stats').textContent=masters+' masters  /  '+(plates.length-masters-proofs)+' floor views  /  '+proofs+' print sets'
 $('edition').textContent=portable?'Private preview edition · Native dimensions listed':'Private collection · Original artwork in Git LFS'
 for(const s of sectionNames)aisle.add(new Option(s,s))
 for(const s of studios)studio.add(new Option(s,s))
@@ -254,14 +255,15 @@ function show(index){
   $('photo').src=src(p)
   $('photo').alt=p.title
   $('studioName').textContent=p.shot?'Display lab · In engine':p.studio+' · '+p.board
-  $('description').textContent=p.shot?p.caption:p.caption?'Design brief — '+p.caption:''
-  $('job').textContent=p.id || '?shot='+p.shot
-  $('pixels').textContent=dims(p)+' px · '+(p.shot?'Store capture':'Native master')+(portable?' · Preview shown':'')
+  $('description').textContent=p.shot||p.svg?p.caption:p.caption?'Design brief — '+p.caption:''
+  $('job').textContent=p.id || (p.svg?'Editable print set':'?shot='+p.shot)
+  $('pixels').textContent=dims(p)+' px · '+(p.shot?'Store capture':p.svg?'Print preview':'Native master')+(portable?' · Preview shown':'')
   $('prompt').textContent=p.text || ''
-  $('promptBox').hidden=!!p.shot
+  $('promptBox').hidden=!p.text
   $('promptBox').open=$('sourceBox').open=false
   $('files').replaceChildren()
-  file(p.shot?'Floor view':'Master',p.image)
+  file(p.shot?'Floor view':p.svg?'Print preview':'Master',p.image)
+  file('Editable SVG',p.svg)
   file('Prompt record',p.prompt)
   file('Production notes',p.meta)
   p.refs?.forEach((r,i)=>file('Reference '+(i+1),r))

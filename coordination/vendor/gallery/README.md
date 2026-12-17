@@ -2,6 +2,8 @@
 
 Open [the contact sheets](index.html) in a private checkout with Git LFS files present. No server or network is needed. Choose a section or studio, or search by product name or queue ID. Open any image to see its native size, generation prompt and project files. Use the arrow keys to step through the selection. Escape returns to the sheet. **Print sheets** prints the current selection by section.
 
+The **Print workshop** section presents five supervised finishing passes. Open a print set for its editable SVG and workshop notes. The other views link to the original generation or to a specific camera.
+
 The store views are captures from the private display lab. Open a view for its `?shot=` parameter. Product plates show generated artwork. A design brief describes the idea for a product, and the [production queue](../queue/index.html) tracks placement separately.
 
 ## Refresh after a batch
@@ -13,7 +15,7 @@ node coordination/vendor/queue/build.mjs
 node coordination/vendor/gallery/build.mjs
 ```
 
-The generator reads the queue’s delivered master records and the floor captures in `studies/astra/production/store`. It writes [plates.js](plates.js) and leaves the artwork intact. Keep that file beside the HTML. New capture routes can be added to `rooms` in [build.mjs](build.mjs).
+The generator reads the queue’s delivered master records as well as editable print previews in `studies/astra/finishing` and floor captures in `studies/astra/production/store`. It writes [plates.js](plates.js) and leaves the artwork intact. Keep that file beside the HTML. New capture routes can be added to `rooms` in [build.mjs](build.mjs).
 
 ## Send a private, self-contained copy
 

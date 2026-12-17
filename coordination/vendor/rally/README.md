@@ -19,3 +19,9 @@ node coordination/vendor/rally/build.mjs /tmp/Wonder-Wheel.html
 ```
 
 Keep [credits.tsv](credits.tsv), the generated `floor/rally-route.js` and the [cards and page](../../../art-source/shelf-atlas/display-lab/rally/) together. Physical shelf placements are tracked separately in the [queue](../queue/README.md).
+
+## Print a tour of the real floor
+
+[The Wonder Wheel](new-arrivals.pdf) has seven US Letter pages. The visit links assume the lab is running on 127.0.0.1 at port 5199. All fifteen views print offline. The sheet in the stamp book is a different souvenir that shows the answers to the picture hunt.
+
+Run `node coordination/vendor/rally/tour.cjs /tmp/new-arrivals.pdf` with ImageMagick, Node Playwright, Chromium, Open Sans and URW Bookman available. Set `CHROMIUM_PATH` to use a system Chromium binary.

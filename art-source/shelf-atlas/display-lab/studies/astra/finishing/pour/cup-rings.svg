@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="132mm" height="154mm" viewBox="0 0 132 154" role="img">
+<title>The Daily Pour · rings</title>
+<defs>
+
+</defs>
+<g id="rings">
+<path fill="#142e29" d="M0 0h132v154H0Z"/><path fill="#ffb569" d="M0 0H132V121A105 105 0 0 1 0 23Z"/><ellipse cx="66" cy="72" rx="56" ry="56" fill="#b3d9e9"/><ellipse cx="66" cy="72" rx="53.5" ry="53.5" fill="#e76821"/><ellipse cx="66" cy="72" rx="51" ry="51" fill="#091d53"/><ellipse cx="66" cy="72" rx="46" ry="46" fill="#113ba0"/><ellipse cx="66" cy="72" rx="36" ry="36" fill="#fff2cf"/><ellipse cx="66" cy="72" rx="33.5" ry="33.5" fill="#113ba0"/><ellipse cx="66" cy="72" rx="24" ry="24" fill="#fff2cf"/><ellipse cx="66" cy="72" rx="21.5" ry="21.5" fill="#113ba0"/><ellipse cx="66" cy="72" rx="12" ry="12" fill="#fff2cf"/><ellipse cx="66" cy="72" rx="9.5" ry="9.5" fill="#113ba0"/><path fill="#fff2cf" d="M71 69C71 77 61 77 61 69L66 61Z"/><path fill="#abaaDF" d="M0 130C25 135 72 125 132 132V154H0Z"/><g aria-label="ONE CUP" fill="none" stroke="#341809" stroke-width="1.45" stroke-linecap="square" transform="translate(47.6 141) scale(0.46)">
+<path transform="translate(0 0)" d="M0 5A4 5 0 1 0 8 5A4 5 0 1 0 0 5"/><path transform="translate(13 0)" d="M.5 10V0L7.5 10V0"/><path transform="translate(26 0)" d="M7 0H1V10H7M1 5H6"/><path transform="translate(46 0)" d="M7.4 1.5C6 -.8 0 -1 0 5C0 11 6 10.8 7.4 8.5"/><path transform="translate(59 0)" d="M.5 0V6.4C.5 11.3 7.5 11.3 7.5 6.4V0"/><path transform="translate(72 0)" d="M1 10V0H4C8.2 0 8.2 5.5 4 5.5H1"/>
+</g>
+</g>
+</svg>

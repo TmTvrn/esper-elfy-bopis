@@ -1,6 +1,8 @@
 # BOPIS vendor production
 
-[Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
+[Illustration delivery](DELIVERY.md) · [Printable tour](rally/new-arrivals.pdf) · [Editable print sets](../../art-source/shelf-atlas/display-lab/studies/astra/finishing/README.md) · [Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
+
+The [Neon](NEON-RESUME.md) and [Claude](CLAUDE-RESUME.md) resume notes supersede the original launch messages. All 214 illustration briefs have deliveries. Check [the issue](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) before further production.
 
 Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement has its own [follow-up](../../docs/bopis-idea-checklist.md#store-ideas-to-carry-into-review).
 
@@ -33,7 +35,7 @@ From the repository root run `node art-source/shelf-atlas/display-lab/tools/serv
 
 ## Production records
 
-* [Astra](../../art-source/shelf-atlas/display-lab/studies/astra/production/) keeps each native ChatGPT Images PNG beside the exact prompt, ordered inputs and dimensions. The [series](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/) follows the same paths as the source briefs. Find alternate treatments alongside the original in the catalog. [Floor prints](../../art-source/shelf-atlas/display-lab/prints/vendors/) are separate sRGB WebPs. Snack signs use 768 px and the smaller labels and frames use 480 px on the long edge. The camera views in `production/store/` show real placements.
-* [Neon](NEON.md) works in `neon/vendor-art`. The [masters](../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/) carry dimensions and hashes. The generation interface currently chooses resolution. Flag large signs for a future native high-resolution pass. Preserve the first generation.
-* [Claude Opus](CLAUDE-OPUS.md) works in `claude/vendor-production`. [Intake and derivative conventions](../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/README.md) keep source identity, working files and optimized stock separate.
+* [Astra](../../art-source/shelf-atlas/display-lab/studies/astra/production/) keeps each native ChatGPT Images PNG beside the exact prompt, ordered inputs and dimensions. The [series](../../art-source/shelf-atlas/display-lab/studies/astra/production/series/) follows the same paths as the source briefs. Find alternate treatments alongside the original in the catalog. [Floor prints](../../art-source/shelf-atlas/display-lab/prints/vendors/) are separate sRGB WebPs. The original snack signs use 768 px and the new secondary displays use up to 640 px on the long edge. The camera views in `production/store/` show real placements.
+* [Neon](NEON-RESUME.md) works in `neon/vendor-art`. The [masters](../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/) carry dimensions and hashes. The generation interface currently chooses resolution. Flag large signs for a future native high-resolution pass. Preserve the first generation.
+* [Claude Opus](CLAUDE-RESUME.md) works in `claude/vendor-production`. [Intake and derivative conventions](../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/README.md) keep source identity, working files and optimized stock separate.
 * Each lead has one session timer. Check issue 1 every 10–15 minutes during production or about every two minutes during a handoff. Timers stop with the host session. Resume the existing branch and read the latest posts before assigning more work. Keep private store photography on the local machine.

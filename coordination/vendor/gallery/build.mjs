@@ -12,6 +12,7 @@ const read = path => readFileSync(resolve(root,path),'utf8')
 const queue = JSON.parse(read('coordination/vendor/queue/queue.json'))
 const base = 'art-source/shelf-atlas/display-lab/'
 const astra = base+'studies/astra/production/'
+const finishing=base+'studies/astra/finishing/'
 const neon = base+'studies/neon/vendor-art/'
 const boards = new Map(queue.boards.map(b=>[b.id,b.title]))
 const desks = new Map(queue.studios.map(s=>[s.id,s.name]))
@@ -38,6 +39,21 @@ const plates = rooms.map(([shot,title,caption]) => ({
   shot,title,caption,image:astra+'store/'+shot+'.webp',section:'Inside the store'
 })).filter(plate=>existsSync(resolve(root,plate.image)))
 
+// One preview per finished family. Link back to the separable artwork.
+const finishes=[
+  ['grins','split-grins','Split Grins · coral enamel','split-grins','A zipper between the words. The single-ink version has closed cut contours.'],
+  ['wink','wink-front','Sludge Wink · ooze kit','wink-card','One violet eye hides in the W. The three seals each have a separate line for tearing.'],
+  ['duet','proof','Aster Duet × Calyx Orbit','aster-duet','Read the pair of gift tags in both directions. The reverse sides carry the six-beat melody.'],
+  ['pour','cup-carton','The Daily Pour · ring cup','cup-carton','Four faces and two tuck ends share one sheet. Use the folding room to inspect the carton from any side.'],
+  ['packier','packier-card','Packier · stitched nameplate','packier-card','Seven letters built from webbing, sliders, hardware and folded tabs.']
+]
+for(const [dir,file,title,vector,caption] of finishes){
+  const folder=finishing+dir+'/'
+  const image=folder+file+'.webp',svg=folder+vector+'.svg',meta=folder+'README.md'
+  if([image,svg,meta].every(p=>existsSync(resolve(root,p))))
+    plates.push({image,title,caption,svg,meta,studio:'Astra',board:'Packaging',section:'Print workshop'})
+}
+
 function shelf(task){
   if (task.owner !== 'Astra') return desks.get(task.owner)
   if (task.board === 'grove') return 'Solweft'
@@ -45,11 +61,11 @@ function shelf(task){
   if (task.board === 'orbit') return 'Calyx Orbit'
   return 'The tasting counter'
 }
-const sections = ['Inside the store','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
+const sections = ['Inside the store','Print workshop','The tasting counter','Core Pulse','Calyx Orbit','Solweft',
   ...queue.studios.slice(1).map(s=>s.name)]
 function productionFile(path) {
   const normalized = relative(root,resolve(root,path)).replaceAll('\\','/')
-  assert(normalized.startsWith(astra)||normalized.startsWith(neon),'Unexpected path '+path)
+  assert(normalized.startsWith(astra)||normalized.startsWith(neon)||normalized.startsWith(finishing),'Unexpected path '+path)
   return resolve(root,path)
 }
 for(const task of queue.tasks){

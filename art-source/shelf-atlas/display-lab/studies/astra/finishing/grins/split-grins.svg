@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1536 432" width="1536" height="432" role="img" aria-labelledby="title desc">
+<title id="title">Split Grins</title>
+<desc id="desc">Coral lacquer on a gilded plum edge. A zipper opens at the forehead of the two-horned imp.</desc>
+<defs>
+<linearGradient id="gilt" x1="0" y1="0" x2=".09" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#fff7b4"/><stop offset=".14" stop-color="#f6bb52"/><stop offset=".29" stop-color="#b95827"/>
+  <stop offset=".47" stop-color="#fff8bf"/><stop offset=".6" stop-color="#e39032"/><stop offset=".83" stop-color="#ffdf79"/>
+  <stop offset="1" stop-color="#bf6531"/>
+</linearGradient>
+<linearGradient id="lacquer" x1=".5" y1="0" x2=".5" y2="1">
+  <stop stop-color="#ff987c"/><stop offset=".17" stop-color="#ff5263"/><stop offset=".42" stop-color="#ed1849"/>
+  <stop offset=".68" stop-color="#ff3d64"/><stop offset="1" stop-color="#9c1237"/>
+</linearGradient>
+<linearGradient id="lip" x1=".5" y1="0" x2=".5" y2="1">
+  <stop stop-color="#ffdab0"/><stop offset=".3" stop-color="#f13550"/><stop offset=".49" stop-color="#bc1848"/>
+  <stop offset=".66" stop-color="#fd3456"/><stop offset="1" stop-color="#790e37"/>
+</linearGradient>
+<linearGradient id="flare" x1="0" y1=".5" x2="1" y2=".2">
+  <stop stop-color="#ffb673"/><stop offset=".35" stop-color="#fff8cf"/><stop offset=".79" stop-color="#ffeba2"/><stop offset="1" stop-color="#ff935f"/>
+</linearGradient>
+<linearGradient id="palladium" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff8f0"/><stop offset=".8" stop-color="#eed9db"/><stop offset="1" stop-color="#b3909d"/>
+</linearGradient>
+<radialGradient id="inky" cx=".34" cy=".25" r=".78">
+  <stop stop-color="#643366"/><stop offset=".35" stop-color="#391b4c"/><stop offset=".84" stop-color="#210d2b"/><stop offset="1" stop-color="#43183d"/>
+</radialGradient>
+<radialGradient id="pool" cx=".3" cy=".73" r=".82">
+  <stop stop-color="#3dd9b9"/><stop offset=".42" stop-color="#0c928f"/><stop offset=".84" stop-color="#075064"/><stop offset="1" stop-color="#10233c"/>
+</radialGradient>
+<linearGradient id="horn" x1=".35" y1="0" x2=".7" y2="1">
+  <stop stop-color="#ffecf2"/><stop offset=".32" stop-color="#dc9bff"/><stop offset=".69" stop-color="#a35bdb"/><stop offset="1" stop-color="#632972"/>
+</linearGradient>
+  <g id="glyphs" fill-rule="evenodd">
+    <path id="split-S" transform="translate(24 0)" d="M157 118C155 150 133 164 112 155C96 148 98 130 83 130C64 130 59 151 78 161C96 171 146 181 159 219C179 276 140 344 74 350C28 354 -6 322 2 278C7 249 26 229 46 232C65 234 63 255 76 260C95 267 111 241 86 228C66 218 26 211 12 178C-4 141 12 93 49 72C95 46 160 60 157 118Z"/>
+    <path id="split-P" transform="translate(196 0)" d="M6 306C9 264 -4 187 4 146C12 101 38 76 83 79C126 82 148 114 142 161C136 206 110 237 68 243C66 263 78 288 74 313C69 350 5 355 6 306ZM59 196C84 194 98 170 95 149C92 126 66 129 61 149C58 162 56 180 59 196Z"/>
+    <path id="split-L" transform="translate(351 0)" d="M8 121C5 95 19 72 44 74C75 77 82 95 77 130L60 248C58 265 67 269 80 261C101 247 121 264 122 284C125 329 91 345 46 338C13 333 -4 317 2 270C8 215 14 166 8 121Z"/>
+    <path id="split-I" transform="translate(483 0)" d="M1 106C2 83 17 66 37 67C61 69 68 86 65 104C61 128 47 139 26 137C9 136 0 123 1 106ZM1 301C5 264 -4 207 5 173C12 146 52 139 60 171C66 196 59 234 65 268C71 303 68 333 40 338C14 343 -2 326 1 301Z"/>
+    <path id="split-T" transform="translate(560 0)" d="M0 132C-2 98 31 86 74 79C123 71 150 87 144 127C141 146 124 152 102 150C100 192 112 259 108 302C105 336 83 345 60 337C37 329 33 306 39 276C46 240 48 194 42 163C16 171 1 158 0 132Z"/>
+    <path id="grins-G" transform="translate(943 0)" d="M149 129C148 169 112 170 97 148C80 125 63 156 59 196C55 229 61 270 82 272C99 275 108 259 105 245C77 249 69 231 73 211C78 188 110 174 136 189C174 210 160 311 113 335C56 364 -5 322 1 224C3 164 18 77 83 68C121 63 151 88 149 129Z"/>
+    <path id="grins-R" transform="translate(1116 0)" d="M2 132C4 94 28 77 75 77C121 77 148 115 139 161C134 189 121 204 99 216C137 230 157 271 149 309C145 329 127 341 109 337C81 330 89 267 63 250C60 274 71 301 64 321C54 352 3 343 1 308C0 284 8 223 2 174C0 160 0 146 2 132ZM57 191C86 191 102 158 92 141C82 124 60 130 57 149C55 160 57 179 57 191Z"/>
+    <path id="grins-I" transform="translate(1275 0)" d="M1 97C3 76 19 66 38 68C58 70 69 87 65 109C60 135 47 143 24 138C7 134 -2 119 1 97ZM5 184C5 160 15 150 32 149C61 147 64 174 62 209C60 245 71 291 65 314C57 348 4 344 2 307C-1 265 9 238 5 184Z"/>
+    <path id="grins-N" transform="translate(1352 0)" d="M1 295C6 254 2 205 1 146C1 98 22 82 46 88C74 95 84 157 100 183C97 149 86 117 90 96C97 60 149 56 150 100C152 181 147 210 152 294C154 329 144 346 118 339C89 332 78 264 55 234C54 264 66 291 60 317C54 346 -5 349 1 295Z"/>
+    <path id="grins-S" transform="translate(1515 0)" d="M154 120C158 154 135 176 111 164C94 156 94 132 78 135C61 138 55 157 78 171C114 195 166 205 156 280C149 331 98 361 51 346C5 331 -8 301 4 256C13 225 44 221 58 236C72 251 61 267 81 271C100 274 113 250 81 234C47 218 10 209 2 158C-6 107 33 66 81 65C122 64 150 88 154 120Z"/>
+  </g>
+  <path id="imp" transform="translate(824 0)" d="M0 66C-14 53 -29 52 -45 58C-62 54 -66 44 -63 28C-61 16 -71 15 -82 22C-114 43 -121 94 -94 124C-111 168 -116 235 -89 275C-114 282 -120 313 -108 331C-96 350 -78 350 -65 345C-48 355 -29 347 -24 335Q0 361 24 335C29 347 48 355 65 345C78 350 96 350 108 331C120 313 114 282 89 275C116 235 111 168 94 124C121 94 114 43 82 22C71 15 61 16 63 28C66 44 62 54 45 58C29 52 14 53 0 66Z"/>
+  <g id="casting">
+    <use xlink:href="#glyphs"/>
+    <use xlink:href="#imp"/>
+  </g>
+</defs>
+<g id="lockup" transform="translate(11 16) scale(.893 1.06)" stroke-linejoin="round" stroke-linecap="round">
+  <g id="gold-casting">
+    <use xlink:href="#casting" y="9" fill="#211028" stroke="#211028" stroke-width="38"/>
+    <use xlink:href="#casting" fill="#421531" stroke="#241127" stroke-width="39"/>
+    <use xlink:href="#casting" fill="#421531" stroke="url(#gilt)" stroke-width="30"/>
+    <use xlink:href="#casting" fill="#26112b" stroke="#2b102f" stroke-width="21"/>
+    <use xlink:href="#casting" stroke="url(#gilt)" stroke-width="10"/>
+  </g>
+  <g id="coral-face">
+    <use xlink:href="#glyphs" fill="url(#lip)" stroke="#8e1a39" stroke-width="2"/>
+    <use xlink:href="#glyphs" transform="translate(0 -2)" fill="url(#lacquer)" stroke="url(#lip)" stroke-width="5"/>
+    <g id="crown-lights" fill="url(#flare)">
+      <path id="light-split-S" transform="translate(24 0)" d="M24 120C38 79 87 65 118 83C137 93 139 116 116 104C87 89 57 92 24 120Z M18 267C22 247 42 239 49 251C52 258 41 253 18 267Z"/>
+      <path id="light-split-P" transform="translate(196 0)" d="M21 125C41 80 115 85 121 119C124 134 107 118 96 112C69 97 43 111 21 125Z"/>
+      <path id="light-split-L" transform="translate(351 0)" d="M21 118C18 85 50 76 61 105C65 119 56 117 50 113Q34 102 21 118Z M61 282Q82 279 104 268C108 286 78 296 61 282Z"/>
+      <path id="light-split-I" transform="translate(483 0)" d="M13 108C13 79 45 68 53 94Q57 106 42 100Q28 94 13 108Z M16 193C12 171 28 154 42 167C51 176 27 171 16 193Z"/>
+      <path id="light-split-T" transform="translate(560 0)" d="M15 131C15 104 96 74 125 102Q137 119 114 116C78 109 48 118 15 131Z"/>
+      <path id="light-grins-G" transform="translate(943 0)" d="M24 139C32 90 85 65 115 94C134 112 122 117 106 110Q68 94 24 139Z M87 218C91 194 127 189 136 210Q139 221 127 216Q105 206 87 218Z"/>
+      <path id="light-grins-R" transform="translate(1116 0)" d="M19 128C19 96 83 75 112 110Q118 128 99 117C82 105 39 105 19 128Z M101 235C122 238 137 261 131 277Z"/>
+      <path id="light-grins-I" transform="translate(1275 0)" d="M13 103C12 78 45 72 53 92Q57 105 46 99Q33 91 13 103Z M18 192C15 170 30 156 44 168Q52 175 41 175Q29 175 18 192Z"/>
+      <path id="light-grins-N" transform="translate(1352 0)" d="M15 141C15 104 46 88 54 118Q57 127 44 124Q27 119 15 141Z M101 114C100 78 132 67 137 99Q139 109 129 104Q111 96 101 114Z"/>
+      <path id="light-grins-S" transform="translate(1515 0)" d="M17 141C22 88 88 61 126 105Q136 126 116 116Q64 86 17 141Z M17 279C18 251 40 235 45 250Q46 257 40 258Q25 260 17 279Z"/>
+    </g>
+    <g id="return-lights" fill="#ffc18f" opacity=".86">
+      <path id="bounce-split-S" transform="translate(24 0)" d="M79 157Q95 177 119 183Q79 171 79 157Z M47 324Q111 336 137 271Q124 347 47 324Z"/>
+      <path id="bounce-split-P" transform="translate(196 0)" d="M39 195Q48 230 92 202Q44 237 39 195Z M16 303Q37 350 60 306Q45 353 16 322Z"/>
+      <path id="bounce-split-L" transform="translate(351 0)" d="M23 310Q69 348 105 303Q77 353 23 310Z"/>
+      <path id="bounce-split-I" transform="translate(483 0)" d="M19 116Q30 138 50 115Q32 143 19 116Z M17 300Q39 340 55 300Q49 332 30 321Q19 315 17 300Z"/>
+      <path id="bounce-split-T" transform="translate(560 0)" d="M14 142Q22 159 37 145Q20 166 14 142Z M51 300Q64 336 94 305Q70 344 51 300Z"/>
+      <path id="bounce-grins-G" transform="translate(943 0)" d="M72 278Q105 300 116 255Q113 313 72 278Z M24 280Q75 365 138 277Q87 379 24 280Z"/>
+      <path id="bounce-grins-R" transform="translate(1116 0)" d="M41 191Q54 215 85 194Q52 222 41 191Z M12 302Q28 344 51 310Q33 351 12 302Z M102 294Q116 338 135 298Q119 349 102 294Z"/>
+      <path id="bounce-grins-I" transform="translate(1275 0)" d="M14 112Q28 138 50 118Q30 144 14 112Z M15 298Q36 344 53 296Q42 346 15 298Z"/>
+      <path id="bounce-grins-N" transform="translate(1352 0)" d="M85 177Q113 246 111 174Q111 156 115 171Q115 256 85 177Z M14 302Q39 341 49 295Q45 347 14 302Z M106 294Q132 340 137 307Q135 347 106 294Z"/>
+      <path id="bounce-grins-S" transform="translate(1515 0)" d="M63 164Q76 186 108 194Q71 181 63 164Z M22 291Q69 373 134 279Q77 378 22 291Z"/>
+    </g>
+  </g>
+  <g id="cream-accents" stroke="#fffbe7" stroke-width="4" fill="none">
+    <path id="spec-split-S" transform="translate(24 0)" d="M56 94Q81 79 103 87 M92 188Q118 198 130 215"/>
+    <path id="spec-split-P" transform="translate(196 0)" d="M53 102Q76 92 96 102 M104 176L108 163"/>
+    <path id="spec-split-L" transform="translate(351 0)" d="M28 98Q39 88 49 97 M28 135L26 157"/>
+    <path id="spec-split-I" transform="translate(483 0)" d="M25 91Q31 83 40 86 M20 170L26 166"/>
+    <path id="spec-split-T" transform="translate(560 0)" d="M51 106Q79 96 100 99 M60 176L60 203"/>
+    <path id="spec-grins-G" transform="translate(943 0)" d="M58 99Q81 81 99 91 M94 205Q102 200 112 200"/>
+    <path id="spec-grins-R" transform="translate(1116 0)" d="M33 108Q55 90 78 98"/>
+    <path id="spec-grins-I" transform="translate(1275 0)" d="M25 87Q34 82 40 87 M21 174L25 169"/>
+    <path id="spec-grins-N" transform="translate(1352 0)" d="M23 117Q32 103 41 110 M110 95Q118 85 126 89"/>
+    <path id="spec-grins-S" transform="translate(1515 0)" d="M42 106Q60 89 87 93 M79 192Q101 201 113 214"/>
+  </g>
+  <g id="zipper-imp" transform="translate(824 0)">
+    <g id="enamel-wings">
+    <path id="forehead" d="M-91 263C-126 203 -85 55 -30 61Q-14 60 0 71Q14 60 30 61C85 55 126 203 91 263Q70 308 0 311Q-70 308 -91 263Z" fill="url(#inky)" stroke="#100823" stroke-width="5"/>
+    <g id="imp-left">
+      <path id="topknot" d="M-92 121C-121 87 -102 39 -79 24C-71 19 -72 34 -68 45Q-60 62 -45 66Q-77 85 -92 121Z" stroke="#311334" stroke-width="6" fill="url(#horn)"/>
+      <path id="topknot-gleam" d="M-97 81Q-98 57 -80 36Q-83 55 -97 81Z" fill="#fff6e7"/>
+      <path id="cheek-reflection" d="M-92 167Q-90 125 -62 95Q-80 129 -92 167Z" fill="#a16aa9"/>
+      <path id="turquoise-well" d="M-54 96C-63 111 -91 166 -57 168C-27 172 -47 111 -54 96Z" fill="url(#pool)" stroke="url(#gilt)" stroke-width="4"/>
+      <path id="turquoise-light" d="M-66 151Q-67 136 -55 119Q-62 133 -66 151Z" fill="#90ffea"/>
+      <path id="outer-pad" d="M-70 342C-122 352 -120 286 -83 280Q-63 275 -50 298Z" fill="url(#inky)" stroke="#190a22" stroke-width="5"/>
+      <path id="inner-pad" d="M-77 324C-81 295 -51 277 -37 293C-22 309 -23 341 -47 346Q-73 349 -77 324Z" fill="url(#inky)" stroke="#1a0b23" stroke-width="5"/>
+      <path id="pad-gleams" d="M-101 314Q-100 291 -80 291Q-93 296 -101 314Z M-65 317Q-61 296 -46 301Q-42 305 -51 306Q-58 307 -65 317Z" fill="#e3aaf2"/>
+    </g>
+    <use id="imp-right" xlink:href="#imp-left" transform="scale(-1 1)"/>
+  </g>
+    <g id="zipper">
+    <path id="zip-tape" d="M-40 65Q-15 47 0 68Q15 47 40 65C24 126 33 195 17 257Q0 274 -17 257C-33 195 -24 126 -40 65Z" stroke="url(#gilt)" stroke-width="5" fill="#100921"/>
+    <path id="mouth" d="M-27 77L0 145L27 77Q0 103 -27 77" fill="#761335"/>
+    <g id="opened-teeth" fill="url(#palladium)" stroke="#fffbef" stroke-width="1.4">
+      <path id="crown-1" d="M-34 69Q-30 64 -20 65L-14 79L-30 82Z M34 69Q30 64 20 65L14 79L30 82Z"/>
+      <path id="crown-2" d="M-30 88L-13 85L-9 99L-28 102Z M30 88L13 85L9 99L28 102Z"/>
+      <path id="crown-3" d="M-27 108L-7 104L-3 118L-25 122Z M27 108L7 104L3 118L25 122Z"/>
+    </g>
+    <g id="chain" stroke="#fffbef" stroke-width="1.3">
+      <path id="tooth-1" d="M-24 129L3 125L5 141L-23 144Z" fill="url(#palladium)"/>
+      <path id="tooth-2" d="M-4 145L24 143L23 159L-5 160Z" fill="url(#palladium)"/>
+      <path id="tooth-3" d="M-23 163L4 163L5 178L-22 179Z" fill="url(#palladium)"/>
+      <path id="tooth-4" d="M-5 182H21L20 197H-5Z" fill="url(#palladium)"/>
+      <path id="tooth-5" d="M-20 200H5V214H-19Z" fill="url(#palladium)"/>
+      <path id="tooth-6" d="M-5 217H19L17 231H-5Z" fill="url(#palladium)"/>
+      <path id="tooth-7" d="M-17 234H4V248H-14Z" fill="url(#palladium)"/>
+    </g>
+    <path id="slider" d="M-17 251Q-22 246 -24 254L-19 279H19L24 254Q22 246 17 251Z" fill="url(#gilt)" stroke="#512132" stroke-width="3"/>
+    <path id="pull" fill-rule="evenodd" d="M-18 267Q-14 262 -9 266L9 266Q14 262 18 267L27 309C32 345 -32 345 -27 309Z M-12 312A12 11 0 1 0 12 312A12 11 0 1 0 -12 312Z M-9 270V286Q0 290 9 286V270Z" fill="url(#palladium)" stroke="url(#gilt)" stroke-width="4"/>
+    <path id="hinge" d="M-7 253Q0 249 7 253L6 279Q0 283 -6 279Z" stroke="#492235" stroke-width="3" fill="#fff5dc"/>
+  </g>
+  </g>
+</g>
+</svg>
