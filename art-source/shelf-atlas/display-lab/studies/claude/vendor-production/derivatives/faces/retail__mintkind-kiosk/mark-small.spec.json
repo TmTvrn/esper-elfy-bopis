@@ -1,0 +1,25 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "fill": "#ffffff",
+ "round": 3,
+ "badge": {
+  "shape": "pill",
+  "fill": "#0f6c69",
+  "stroke": "#ffffff",
+  "stroke_width": 6
+ },
+ "padding": 22,
+ "lines": [
+  {
+   "text": "Mintkind",
+   "case": "as-is",
+   "size": 150,
+   "tracking": -0.01
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/mintkind-kiosk small-label lockup (one facing at 2 m)"
+ }
+}

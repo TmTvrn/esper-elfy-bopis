@@ -1,0 +1,43 @@
+{
+  "job_id": "retail/wildcell-brightseed",
+  "status": "ready",
+  "worker": "N7-A",
+  "kind": "small-label lockup (mark-small)",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildcell-brightseed.png",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "84ea57a0cf70d2e2ba4954a27920fa84cc7ac9f8bfd9cd9209ae0123934795a7",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark-small.spec.json",
+  "fonts": [
+    {
+      "family": "Inter Display",
+      "weight": 900,
+      "italic": false,
+      "file": "InterDisplay-Black.otf",
+      "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+    }
+  ],
+  "colour_sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/type.svg",
+      "sha256": "2a424fd86413dfb03028d3f502a3311f49cdbdbeedd3b2590be7bce39a50aa70",
+      "commit": "b0f0b4c3513c6541965a27ab4e69262aac119e26"
+    }
+  ],
+  "placement_at_2m": {
+    "front_width_mm": 52,
+    "pack_height_mm": 150,
+    "decal_mm": [
+      37.4,
+      71.0
+    ],
+    "badge_px_at_2m": 25.0,
+    "threshold_px": 9,
+    "rule": "decal at 72 % of the front width, capped at 60 % of the pack height (scale guide); 0.352 px/mm at 2 m"
+  },
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/lockup.py (tools/lettering.py, cairosvg)",
+  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/lockup.py retail/wildcell-brightseed",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark-small-outlined.svg",
+  "sha256": "6562b9d4768cf72f2f3a155b1644dfb6629d22706868959f77f44dcff2cd892f",
+  "flavour": "outlined"
+}

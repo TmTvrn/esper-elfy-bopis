@@ -1,0 +1,32 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "fill": "#4a1a34",
+ "badge": {
+  "shape": "rect",
+  "fill": "#f6cdb8",
+  "stroke": "#1f8a86",
+  "stroke_width": 8,
+  "rx": 12
+ },
+ "padding": 18,
+ "lines": [
+  {
+   "text": "Citra",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02
+  },
+  {
+   "text": "lore",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02,
+   "gap": 22
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/citralore-kiosk small-label lockup (one facing at 2 m)"
+ }
+}

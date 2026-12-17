@@ -1,0 +1,32 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "fill": "#f3e8d0",
+ "badge": {
+  "shape": "rect",
+  "fill": "#6b1238",
+  "stroke": "#d9573f",
+  "stroke_width": 8,
+  "rx": 12
+ },
+ "padding": 18,
+ "lines": [
+  {
+   "text": "Root",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02
+  },
+  {
+   "text": "kind",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02,
+   "gap": 22
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/rootkind-kiosk small-label lockup (one facing at 2 m)"
+ }
+}

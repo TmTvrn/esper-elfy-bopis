@@ -1,0 +1,48 @@
+{
+  "job_id": "retail/solghee-sunspill",
+  "status": "ready",
+  "worker": "N7-A",
+  "kind": "small-label lockup (mark-small)",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "master_branch": "codex/vendor-production",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/mark-small.spec.json",
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 700,
+      "italic": false,
+      "file": "Caladea-Bold.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "colour_sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/type.spec.json",
+      "sha256": "09de4d12b8d6cea1948f9d3e85214864f9a224ca82c80d58cde06e7f2601c0e2",
+      "commit": "149f68da7caa08690174b0f15f79a480f10f7f09"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/face.png",
+      "sha256": "11fc89b934d081f864b32e3680daf0e61a8cfa814b3e2833adc1bfc327915efe",
+      "commit": "149f68da7caa08690174b0f15f79a480f10f7f09"
+    }
+  ],
+  "placement_at_2m": {
+    "front_width_mm": 62,
+    "pack_height_mm": 118,
+    "decal_mm": [
+      44.6,
+      29.6
+    ],
+    "badge_px_at_2m": 10.4,
+    "threshold_px": 9,
+    "rule": "decal at 72 % of the front width, capped at 60 % of the pack height (scale guide); 0.352 px/mm at 2 m"
+  },
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/lockup.py (tools/lettering.py, cairosvg)",
+  "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/lockup.py retail/solghee-sunspill",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solghee-sunspill/mark-small-outlined.svg",
+  "sha256": "f0b8d457302a2ec690c39233a45fe232106b497b6ed48f8850c8599f79bb0977",
+  "flavour": "outlined"
+}

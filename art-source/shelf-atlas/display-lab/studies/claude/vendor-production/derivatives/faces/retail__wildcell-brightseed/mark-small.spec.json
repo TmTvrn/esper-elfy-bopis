@@ -1,0 +1,33 @@
+{
+ "font": "Inter Display",
+ "weight": 900,
+ "fill": "#fff6ea",
+ "badge": {
+  "shape": "rect",
+  "fill": "#c41e3a",
+  "stroke": "#141414",
+  "stroke_width": 8,
+  "rx": 12
+ },
+ "padding": 18,
+ "lines": [
+  {
+   "text": "Bright",
+   "case": "upper",
+   "size": 150,
+   "tracking": -0.03
+  },
+  {
+   "text": "seed",
+   "case": "upper",
+   "size": 150,
+   "tracking": -0.03,
+   "gap": 22
+  }
+ ],
+ "rotate": -90,
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/wildcell-brightseed small-label lockup (one facing at 2 m)"
+ }
+}
