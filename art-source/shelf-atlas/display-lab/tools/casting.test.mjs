@@ -71,7 +71,7 @@ for(const [id,homes,front,neighbor] of [
   ['vertex_bruiser',{'island-gamepad':2},'replay','grin_sack'],
   ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','scrivenfang'],
   ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],
-  ['slate_porter',{quarry:1},'lift','arc_welder'],
+  ['slate_porter',{quarry:1},'lift','dream_physician'],
   ['quakewright_3d',{quarry:1,front22:1},'lift','hazard_ogre'],
   ['globbo_prime',{titans:10,games:1},'caps','dispensary_kiosk'],
   ['snickerling',{circus:5,tricks:2,front43:1},'caps','dispensary_kiosk']

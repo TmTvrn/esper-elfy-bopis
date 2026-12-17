@@ -21,8 +21,7 @@ test('maker windows preview the actual sets and retain a standing, inspectable t
     ['front13','ash_cartographer_3d','forge'],
     ['front14','scrivenfang','fold'],
     ['front21','stock_still','optics'],
-    ['front22','quakewright_3d','quarry'],
-    ['lift','arc_welder','forge']
+    ['front22','quakewright_3d','quarry']
   ]){
     const samples=at(key).filter(a=>a.model&&!a.motion)
     assert.ok(samples.some(a=>a.model===id),key)
@@ -32,12 +31,13 @@ test('maker windows preview the actual sets and retain a standing, inspectable t
   assert.ok(bay(21).prims.some(p=>p.text?.includes('Prism Play')))
   assert.ok(bay(22).prims.some(p=>p.text?.includes('Bolt Crew')))
   assert.deepEqual(at('fold').filter(a=>a.model).map(a=>a.model),['scrivenfang'])
+  assert.deepEqual(at('lift').filter(a=>a.model&&!a.motion).map(a=>a.model),['dream_physician'])
   for(const [key,ids] of [
     ['front13',['windup_envoy','gauge_boiler']],
     ['front14',['papier']],
     ['front21',['thunderbell_3d']],
     ['front22',['rivet_warden','dome_mech']],
-    ['lift',['slate_porter','quakewright_3d']]
+    ['lift',['slate_porter','quakewright_3d','arc_welder']]
   ])for(const id of ids)assert.ok(!sites.get(id).includes(key),id+' returned to '+key)
 })
 

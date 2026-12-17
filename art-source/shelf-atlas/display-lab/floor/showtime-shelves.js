@@ -178,7 +178,7 @@ export function robotShop(kit){
       box(x,.536+s*.353,.41,.762,.112,.414,c)
     }
     pad(x,.261,.402,.479,.047,.36,iron)
-    figure(id,x,.284,.412,.535,(1-i)*.16)
+    figure(id,x,.2845,i===2?.425:.412,.535,(1-i)*.16)
     logo('botwall',x,.187,.626,.455,.13)
     put('gem',x+.268,.881,.625,.117,.153,.048,gold)
   }
@@ -235,7 +235,7 @@ export function robotShop(kit){
   }
   pad(.673,1.253,.341,.751,.079,.497,teal)
   pad(.673,1.308,.341,.738,.032,.505,aqua)
-  figure('verdigris',.673,1.325,.378,.93,-.28)
+  figure('verdigris',.673,1.325,.378,.804,-.28)
   box(-.327,2.663,.332,2.868,.093,.582,iron)
   box(-.545,2.39,.287,2.365,.487,.451,red)
   box(-.54,2.394,.532,2.224,.445,.057,ink)
@@ -243,8 +243,8 @@ export function robotShop(kit){
   stripe(.852,2.521,.559,gold)
   box(.852,2.521,.323,.55,.168,.445,ink)
 
-  // A repair lift cradles the copper walker between two jointed grippers.
-  // The two smaller technicians stand on the conveyor below its long feet.
+  // The repair lift opens the turbine stamped behind the big orange mech.
+  // One vane waits on a test rig. Peacekeeper has the rest in the jaws.
   const lift=2.033
   box(lift,1.906,.072,1.613,1.347,.042,blue)
   for(const s of [-1,1]){
@@ -263,10 +263,41 @@ export function robotShop(kit){
   for(const s of [-1,1])stripe(lift+s*.599,2.622,.606,ink)
   label('REPAIR BAY',lift,2.622,.609,0,.731,.142,ink,cream)
   post(lift,2.481,.371,.046,.147,steel)
-  figure('the_ladder_3d',lift,1.765,.37,.711,-.16)
-  for(const s of [-1,1]){
-    const x=lift+s*.342
-    pad(x,1.237,.367,.447,.044,.421,ink)
-    figure(s<0?'dream_physician':'peacekeeper',x,1.26,.374,.464,-s*.322)
+  const center=2.112
+  disc(lift,center,.324,.609,.249,ink)
+  disc(lift,center,.45,.566,.048,steel)
+  disc(lift,center,.476,.496,.035,navy)
+  function vane(x,y,z,a){
+    box(x,y,z,.105,.165,.054,orange,0,0,a+.37)
+    box(x,y,z+.031,.071,.127,.025,gold,0,0,a+.37)
   }
+  for(let i=0;i<8;i++){
+    const a=PI*i/4,u=-sin(a),v=cos(a)
+    box(lift+u*.295,center+v*.295,.425,.111,.065,.166,iron,0,0,a)
+    disc(lift+u*.29,center+v*.29,.513,.036,.018,cream)
+    if(i!==3)vane(lift+.159*u,center+.159*v,.516,a)
+  }
+  disc(lift,center,.526,.212,.072,ink)
+  disc(lift,center,.572,.162,.026,aqua)
+  disc(lift,center,.596,.098,.026,teal)
+  box(lift,center,.617,.057,.057,.018,cream,0,0,PI/4)
+
+  // Each tooth on the dial corresponds to one vane. The eighth glows
+  // beside the empty socket while the replacement rests in its clamp.
+  const rig=lift-.342
+  box(rig,1.258,.372,.508,.086,.399,ink)
+  box(rig,1.279,.575,.51,.036,.017,orange)
+  box(rig-.046,1.36,.31,.169,.142,.117,steel)
+  disc(rig-.046,1.514,.337,.38,.181,iron)
+  disc(rig-.046,1.514,.438,.309,.034,ink)
+  for(let i=0;i<8;i++){
+    const a=i*PI/4
+    disc(rig-.046-.127*sin(a),1.514+.127*cos(a),.461,.045,.018,i===3?gold:aqua)
+  }
+  vane(rig-.046,1.514,.491,3*PI/4)
+  for(const s of [-1,1])box(rig-.046+s*.102,1.501,.536,.051,.092,.061,steel)
+  box(rig+.197,1.389,.353,.034,.188,.034,steel,0,0,-.201)
+  ball(rig+.217,1.484,.353,.085,red)
+  pad(lift+.342,1.237,.367,.447,.044,.421,ink)
+  figure('peacekeeper',lift+.342,1.26,.374,.464,-.322)
 }

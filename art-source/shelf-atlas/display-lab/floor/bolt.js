@@ -68,7 +68,9 @@ export function boltCrew({fixture,solid,details,source,accents}) {
     // pinch the cross aisle. Preserve the centres of both toy displays.
     const x=4.58*side, z=5.88, ry=-side*(pi-Math.atan(.5)), c=Math.cos(ry), s=Math.sin(ry)
     const X=(u,v)=>x+u*c+v*s, Z=(u,v)=>z-u*s+v*c
-    const {face}=fixture(22,x,z,0,ry,'Bolt Crew')
+    // The crane is now the walker's own shelf. Use its tour title so
+    // inspection, the store ledger and the boxed kits share a display.
+    const {face}=fixture(22,x,z,0,ry,side>0?'Bolt Crew • Crane kits':'Bolt Crew • Wheel bar')
     // Two rows of four kits below the robot. One deep shelf under the
     // interchangeable wheels. The narrow-stock backs face the side aisles.
     for(let j=0;j<(side>0?2:1);j++)for(let i=0;i<4;i++){
@@ -89,11 +91,10 @@ export function boltCrew({fixture,solid,details,source,accents}) {
       accents.push({logo:'bolt',x:X(0,v),y:3.499,z:Z(0,v),ry:ry+(k<0?pi:0),w:1.995,h:.737})
     }
     const basket=1.324,deck=2.753,step=3.128
-    if(side>0)for(const [model,u,y,v,size,turn] of [
-      ['static_prefect',basket-.128,deck,.211,.641,-.19],
-      ['collarvent',-1.471,step,-.147,.571,.111]
-    ]){
-      accents.push({model,display:'0/'+x+'/'+z,stop:'crane',x:X(u,v),y,z:Z(u,v),size,ry:ry+turn})
+    if(side>0){
+      const u=basket-.097,v=.259
+      accents.push({model:'the_ladder_3d',display:'0/'+x+'/'+z,
+        x:X(u,v),y:deck,z:Z(u,v),size:.573,ry:ry-.44})
     }
     details.push(({put,label})=>{
       const piece=(type,u,y,v,w,h,d,col,rx=0,rz=0)=>put(type,X(u,v),y,Z(u,v),w,h,d,col,rx,ry,rz)
@@ -198,8 +199,8 @@ export function boltCrew({fixture,solid,details,source,accents}) {
         beam(1.55,3.94,1.55+k*.222,3.68,-.09,.102,.16,ink)
         beam(1.55+k*.222,3.68,1.55+k*.105,3.51,-.09,.08,.16,gold)
       }
-      // The signaler points to the grabber from the service platform.
-      // The other crew member rides the step on the counterweight.
+      // The Ladder's long feet straddle the loading platform next to
+      // the joystick. Bright enamel shows through its fine brass legs.
       box(1.156,deck-.073,-.025,1.234,.099,1.095,dark)
       box(basket,deck-.014,-.025,.871,.028,1.13,silver)
       box(basket,deck+.338,-.045,.782,.678,.068,ink)
@@ -216,14 +217,44 @@ export function boltCrew({fixture,solid,details,source,accents}) {
       box(1.598,deck+.059,.373,.17,.118,.235,ink)
       box(1.598,deck+.153,.39,.032,.15,.032,silver,0,.216)
       piece('bulb',1.584,deck+.223,.39,.083,.083,.083,orange)
+      // Three signal lamps in the cab match the signal on the unopened kit.
+      for(const v of [.043,.266,.489]){
+        box(.954,deck+.061,v,.052,.122,.047,ink)
+        piece('bulb',.954,deck+.131,v,.063,.061,.063,v===.266?orange:ivory)
+      }
+      // Raised foil pack on the counterweight. Keep the same four aerials,
+      // slatted visor and four pairs of runners as the copper walker.
+      const u=-1.471,bronze='#a94b32'
       box(-1.471,step-.041,-.128,.744,.082,.626,gold)
       box(-1.471,step-.039,.191,.725,.043,.023,blue)
       box(-1.471,step+.335,-.401,.69,.67,.041,light)
       box(-1.471,3.368,-.5,.762,2.59,.173,ink)
-      for(const k of [-1,1]){
-        const y=k>0?4.41:3.86
-        label('BOLT',X(-1.471,k*.105-.5),y,Z(-1.471,k*.105-.5),ry+(k>0?0:pi),.728,.373,ink,ivory)
-        label('CREW',X(-1.471,k*.105-.5),y-.371,Z(-1.471,k*.105-.5),ry+(k>0?0:pi),.728,.373,ink,gold)
+      box(u,step+.331,-.12,.619,.662,.422,dark)
+      box(u,step+.339,.101,.581,.595,.034,blue)
+      box(u,step+.084,.131,.629,.145,.045,ink)
+      tag('THE LADDER',u,step+.085,.157,.557,.102,ink,ivory)
+      const cy=step+.429
+      for(const side of [-1,1]){
+        box(u+side*.289,cy-.021,.119,.04,.49,.049,gold)
+        for(const i of [0,1]){
+          beam(u+side*.038,cy+.044,u+side*(.062+.046*i),cy+.165,.138,.014,.017,ink)
+          for(const k of [-1,1]){
+            const foot=u+side*(.084+.108*i+.013*k)
+            beam(u,cy-.026,foot,cy-.017,.136,.022,.024,bronze)
+            beam(foot,cy-.017,foot,cy-.239,.136,.019,.024,bronze)
+          }
+        }
+      }
+      disk(u,cy,.151,.111,.035,bronze)
+      disk(u,cy,.174,.084,.024,ink)
+      for(let i=-1;i<=1;i++)box(u,cy+.043*i,.192,.145,.019,.017,light)
+      for(const i of [-1,0,1])piece('bulb',u+.165*i,cy+.198,.151,.056,.056,.056,i?ivory:orange)
+      // Bring the forward sign up to the lip so neither word slips
+      // behind the carton when the shopper is looking up from a cart.
+      box(u,4.282,-.134,.762,.761,.569,ink)
+      for(const [v,y] of [[.157,4.47],[-.605,3.86]]){
+        tag('BOLT',u,y,v,.728,.362,ink,ivory)
+        tag('CREW',u,y-.364,v,.728,.362,ink,gold)
       }
     })
   }

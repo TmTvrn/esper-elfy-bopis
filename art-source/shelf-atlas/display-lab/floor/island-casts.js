@@ -53,7 +53,7 @@ function mixers({box,disk,bead,ball,figure}){
     bead(x,y+.308-drop*.5,z,.114,drop,.116,lime)
     if(i%2===0)ball(x,y+.361+.062*(i%3),z,.047,mint)
   }
-  // One gummy bear escaped the tray and hitched a ride on the jar's hand.
+  // Chew's enormous cherry fist has hitched a ride on the jar's hand.
   bead(-.192,3.939,.078,.457,.128,.356,lime)
   figure('chew',-.192,3.986,.078,.473,.146)
   // Loose samples sit on coloured puddles beside the take-home jars.

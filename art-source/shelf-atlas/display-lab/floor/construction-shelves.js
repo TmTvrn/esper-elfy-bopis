@@ -26,7 +26,7 @@ function counter({box,art,put},frame,c,packs){
 }
 
 export function liftCrew(kit){
-  const {box,ball,logo,figure,put}=kit
+  const {box,ball,logo,figure,put,label}=kit
   const {bar,disk}=counter(kit,navy,yellow,['034-01','034-02','034-03','034-04','034-05','034-06','034-07','034-08','034-09'])
   // Red rescue crane on rubber treads. The mast, pulley, cables and
   // guided platform all fit between the shelf edge and the packing board.
@@ -76,7 +76,7 @@ export function liftCrew(kit){
     put('rod',u,1.822,.36,.165,.073,.165,red)
     ball(u,1.873,.362,.093,yellow)
     box(u,.776,.396,.841,.096,.445,c)
-    // From load to hook to operator. Keep both stone characters in
+    // From load to hook to rescue medic. Keep both stone characters in
     // the quarry, where their crystal samples can be seen together.
     if(j===0){
       box(u,.853,.403,.661,.058,.338,gold)
@@ -99,7 +99,28 @@ export function liftCrew(kit){
         const a=PI/2+i*.489,b=a+.489
         bar(u+.126*cos(a),1.008+.126*sin(a),u+.126*cos(b),1.008+.126*sin(b),.421,.064,yellow,.106)
       }
-    }else figure('arc_welder',u,.824,.4,.531,-.113)
+    }else {
+      // An open-front rescue kit. The jagged pulse behind the Physician
+      // repeats the violet glow of its lens and the seven long fingertips.
+      const violet='#a76bff',pulse='#f5c8ff'
+      box(u,1.169,.203,.741,.69,.049,plum)
+      box(u,1.164,.231,.69,.593,.019,ink)
+      for(const s of [-1,1]){
+        const x=u+s*.353
+        box(x,1.17,.408,.038,.692,.405,lake)
+        box(x,1.173,.611,.046,.661,.025,mint)
+        box(x-s*.041,1.462,.612,.152,.043,.026,violet,0,0,-s*.798)
+        const trace=[[.102,1.342],[.165,1.342],[.199,1.407],[.233,1.281],[.268,1.342],[.332,1.342]]
+        for(let i=1;i<trace.length;i++){
+          const [a,b]=trace[i-1],[c,d]=trace[i]
+          bar(u+s*a,b,u+s*c,d,.248,.017,pulse)
+        }
+      }
+      box(u,1.487,.415,.709,.057,.404,violet)
+      box(u,.886,.412,.745,.124,.423,lake)
+      label('DREAM PHYSICIAN',u,.888,.629,0,.682,.093,ink,white)
+      figure('dream_physician',u,.948,.472,.479,-.354)
+    }
     for(const s of [-1,1])box(u+s*.418,1.22,.337,.032,.971,.347,c)
   }
   box(1.459,1.765,.334,2.836,.042,.47,white)
