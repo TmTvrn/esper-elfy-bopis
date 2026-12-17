@@ -2,6 +2,7 @@ READY: lather
 READY: orbit_raver
 READY: scoreblaze
 READY: roe
+READY: tundra_belle
 
 # Batch 5 review (Claude, round 3)
 
@@ -208,3 +209,43 @@ The egg chain reads well on both. On the new figure the face is the weak point a
 
 ### 5. Earth-animal read: **no**
 It reads as a roe-egg sprite in a leaf hood. The fishbone motif sits on the shoes only, so there is no fish silhouette.
+
+---
+
+## Tundra Belle (`tundra_belle`, Gallery 689) — Slot 2
+
+Files: `tundra-belle/tundra_belle_b5.glb` (4,390 tris, down from 5,442, 1 material `M_TundraBelle_B5`, OPAQUE, 5 assemblies: the figure plus 4 floating snowflakes), from commit `ae6ac97`. My renders: `/tmp/claude-0/s/188646723268/scratchpad/b5/tundra_belle/`. Shelf view: `/tmp/claude-0/s/188646723268/scratchpad/b5/tundra_belle-shelf.png`.
+
+### 1. Gallery fidelity: **matches, with minor drift**
+- **Matches:**
+  - Pale blue skin, small crystal antlers and long floppy ears with pink insides.
+  - A white braid over the shoulder and a red jacket with a fur collar and gold buttons.
+  - Red gloves, one hand on the hip and the other raised.
+  - A white skirt with a red hem, four slim legs with red bows and crystal hooves, and the raised foreleg.
+- **Orbits:** preserved. The snowflake trail is there as four graduated flakes.
+- **Drift:**
+  - The tail is a smooth, swept blue-gray blade. The plate has a big, fluffy white plume, so at shelf distance the tail reads darker and heavier than the plate's.
+  - The flakes are sharp six-point stars rather than the plate's faceted crystal flowers. That is acceptable.
+  - The face is a big improvement on the pack original's mask-like face.
+
+### 2. Transparent shell: **not applicable**
+There is no `tundra_belle_shell` in `attic.glb`. The original is the single node `tundra_belle`: OPAQUE, 5,442 tris, bbox (-0.492, 0, -0.159) to (0.492, 1.000, 0.159). The new one is `tundra_belle`: OPAQUE, 4,390 tris, bbox (-0.498, 0, -0.119) to (0.498, 1.000, 0.119).
+
+### 3. Shop lighting: **OK for the crystals, but the red jacket goes dark**
+- This is the one Batch 5 model with real metal: ORM B reaches 240/255, and 7% of texels are above 0.2. Those texels are the snowflakes, antlers and crystal hooves.
+- Under floor light those regions average a luma of 145 (p10 99, <0.1% below 40), so they do **not** go black. They do lose the sparkle, though: the flakes render as mid blue-gray where the pack original's are bright white.
+- The red jacket and bows average a luma of **41.6**, against 76.3 for the original. Pixels under 40 make up 8–10% of the figure, against 1% for the original. In gray, the jacket becomes a black block. In the plate the jacket is also the darkest mass, but not black.
+
+Optional fix:
+- Lift the jacket red toward #c0283a.
+- Drop the flake metalness to about 0.3 and raise their albedo or emissive, so they stay white without an environment map.
+
+### 4. Shelf-scale view
+See `/tmp/claude-0/s/188646723268/scratchpad/b5/tundra_belle-shelf.png`, laid out the same way as the others. Both are at floor size 0.542 (from `studio-shelves.js`) on a 1.0 m shelf, turned -20°. The heights match (173 px against 174 px).
+
+The new figure is on-model and graceful. Next to the original it reads darker overall (mean luma 160 against 195), mainly because of the tail, the jacket and the flakes.
+
+### 5. Earth-animal read: **yes, reindeer**
+- The antlers, the deer ears and a four-legged deer body on slim legs with hooves read as a reindeer centaur. This comes from the plate and is not something Neon introduced; the model is faithful to it.
+- The non-Earth cues are the crystal hooves, the blue skin, the oversized fox-like plume tail and the snowflake orbit.
+- If the rule must hold for this character, the cheapest change is to make the antlers fully crystalline (clear or ice-blue faceted shards rather than bone-white tines) and to restore the large plume tail. Otherwise, log it as a plate-inherited exception.
