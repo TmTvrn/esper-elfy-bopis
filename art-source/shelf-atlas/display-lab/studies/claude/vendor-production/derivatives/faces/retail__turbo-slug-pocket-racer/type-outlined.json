@@ -1,0 +1,50 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/type-outlined.svg",
+ "output_size": [
+  760,
+  380
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 900,
+   "italic": true,
+   "file": "InterDisplay-BlackItalic.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "TURBO",
+  "PUFF"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__turbo-slug-pocket-racer/type.spec.json",
+ "spec_sha256": "2d581f3c5f1ec62207e2f5d84bcc845178f3664a7eaf8515cab938ff99fb975c",
+ "sources": [],
+ "proposed_use": "Turbo Puff racer",
+ "board": "track",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.txt",
+ "notes": "Tangerine TURBO over buttery-cream PUFF, one fat black outline, right-leaning. The master carries only these two words. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png @ 3fc7db0.",
+ "job_id": "retail/turbo-slug-pocket-racer",
+ "title": "Turbo Puff racer",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/turbo-slug-pocket-racer.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "10bb3194a8ae2a6ddd74ea6c26ebbe76a7a8579283318d16aa84ffa8a4db06f8",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "placement": {
+  "board": "track",
+  "note": "Step left to accelerate Turbo Puff."
+ },
+ "worker": "W6",
+ "kind": "type"
+}

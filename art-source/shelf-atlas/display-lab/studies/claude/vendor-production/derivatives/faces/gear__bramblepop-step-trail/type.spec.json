@@ -1,0 +1,177 @@
+{
+ "canvas": [
+  960,
+  200
+ ],
+ "lines": [
+  {
+   "text": "B",
+   "x": 107.6,
+   "y": 150,
+   "size": 124,
+   "fill": "#5f8a2a",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "r",
+   "x": 189.5,
+   "y": 150,
+   "size": 124,
+   "fill": "#ef5a2c",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "a",
+   "x": 242.3,
+   "y": 150,
+   "size": 124,
+   "fill": "#2f5fd0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "m",
+   "x": 315.8,
+   "y": 150,
+   "size": 124,
+   "fill": "#f2b61c",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "b",
+   "x": 431.4,
+   "y": 150,
+   "size": 124,
+   "fill": "#2bb0b0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "l",
+   "x": 510.1,
+   "y": 150,
+   "size": 124,
+   "fill": "#8a4fd0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "e",
+   "x": 546.0,
+   "y": 150,
+   "size": 124,
+   "fill": "#f2b61c",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "p",
+   "x": 619.6,
+   "y": 150,
+   "size": 124,
+   "fill": "#ef5a2c",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "o",
+   "x": 698.3,
+   "y": 150,
+   "size": 124,
+   "fill": "#2f5fd0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  },
+  {
+   "text": "p",
+   "x": 774.9,
+   "y": 150,
+   "size": 124,
+   "fill": "#8a4fd0",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#173a12",
+    "width": 4
+   }
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "One word Bramblepop in alternating foam colours with a moss-green B. Letter-by-letter so each can be recoloured. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png @ 3fc7db0.",
+  "board": "track",
+  "proposed_use": "Stepping stone trail",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.txt"
+ },
+ "background": "#1d3a14",
+ "name": "type"
+}

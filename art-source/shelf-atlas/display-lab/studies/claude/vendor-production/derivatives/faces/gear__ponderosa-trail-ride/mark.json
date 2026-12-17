@@ -1,0 +1,50 @@
+{
+ "job_id": "gear/ponderosa-trail-ride",
+ "title": "Loopwood trail cycle",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/ponderosa-trail-ride.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6b183a60f529cf88c1595f438d23097a8e8e9fe5cc773f7272fff0d3a23468c8",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__ponderosa-trail-ride/mark.png",
+ "output_size": [
+  492,
+  603
+ ],
+ "kind": "mark",
+ "face": "LOOPWOOD loop-tree cog crest with wordmark",
+ "crop_rect_xywh": [
+  33,
+  120,
+  492,
+  610
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 29.3,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": [
+   "--mode",
+   "chroma",
+   "--holes",
+   "punch"
+  ],
+  "confidence": 0.583,
+  "mode": "chroma"
+ },
+ "method": "axis-aligned crop of master, alpha by cutout",
+ "tool": "scratch w6/run.py"
+}

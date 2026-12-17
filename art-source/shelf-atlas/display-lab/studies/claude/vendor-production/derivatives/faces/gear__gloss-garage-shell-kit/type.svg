@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 330" width="820" height="330">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 800, "italic": true, "file": "InterDisplay-ExtraBoldItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="140" font-weight="900" font-style="italic" x="30" y="120" text-anchor="start" xml:space="preserve">GLOSS</text>
+<text id="type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="64" font-weight="800" font-style="italic" letter-spacing="8.96" x="120" y="190" text-anchor="start" xml:space="preserve">GARAGE</text>
+<text id="type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="86" font-weight="800" font-style="italic" letter-spacing="1.72" x="30" y="300" text-anchor="start" xml:space="preserve">GLIDE SHELLS</text>
+</defs>
+<rect id="artboard" width="820" height="330" fill="#07090d"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#1a2a6c" stroke="#1a2a6c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#type-line-1" fill="#e3e7ec"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#ff7a1a"/></g>
+<g id="type-line-3-layers"><use xlink:href="#type-line-3" fill="#ffffff"/></g>
+</svg>

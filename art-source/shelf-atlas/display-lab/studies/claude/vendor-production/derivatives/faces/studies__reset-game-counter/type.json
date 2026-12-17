@@ -1,0 +1,57 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/type.svg",
+ "output_size": [
+  900,
+  270
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Inter Display",
+   "weight": 500,
+   "italic": false,
+   "file": "InterDisplay-Medium.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  },
+  {
+   "family": "Inter Display",
+   "weight": 800,
+   "italic": false,
+   "file": "InterDisplay-ExtraBold.otf",
+   "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"
+  }
+ ],
+ "text": [
+  "RESET",
+  "RETURN DEMO PACKS"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/type.spec.json",
+ "spec_sha256": "eaf9e17dc27a9b2c40f21e21661e7c26418463d96c5c608a86aec03e2d72b1ae",
+ "sources": [],
+ "proposed_use": "Demo pack return",
+ "board": "ride",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.txt",
+ "notes": "Sage RESET and pale RETURN DEMO PACKS as printed on the dock. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png @ 3fc7db0.",
+ "job_id": "studies/reset-game-counter",
+ "title": "Demo pack return",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "worker": "W6",
+ "kind": "type"
+}

@@ -1,0 +1,50 @@
+{
+ "job_id": "studies/reset-game-counter",
+ "title": "Demo pack return",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.txt",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "placement": {
+  "board": "ride",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "W6",
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/mark.png",
+ "output_size": [
+  689,
+  123
+ ],
+ "kind": "mark",
+ "face": "RESET sage geometric wordmark",
+ "crop_rect_xywh": [
+  238,
+  118,
+  700,
+  135
+ ],
+ "alpha": {
+  "present": true,
+  "coverage_pct": 46.4,
+  "source": [
+   "cutout"
+  ]
+ },
+ "alpha_params": {
+  "cutout": [
+   "--mode",
+   "chroma",
+   "--holes",
+   "punch"
+  ],
+  "confidence": 0.71,
+  "mode": "chroma"
+ },
+ "method": "axis-aligned crop of master, alpha by cutout",
+ "tool": "scratch w6/run.py"
+}

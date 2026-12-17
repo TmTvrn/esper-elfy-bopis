@@ -1,0 +1,61 @@
+{
+ "canvas": [
+  880,
+  300
+ ],
+ "lines": [
+  {
+   "text": "Dirt",
+   "x": 68.6,
+   "y": 170,
+   "size": 170,
+   "fill": "#ff3a9a",
+   "font": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#14090e",
+    "width": 8
+   }
+  },
+  {
+   "text": "Angel",
+   "x": 387.1,
+   "y": 170,
+   "size": 170,
+   "fill": "#dfe1e4",
+   "font": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "anchor": "start",
+   "case": "as-is",
+   "outline": {
+    "color": "#14090e",
+    "width": 8
+   }
+  },
+  {
+   "text": "14",
+   "x": 440,
+   "y": 280,
+   "size": 90,
+   "fill": "#111111",
+   "font": "Inter Display",
+   "weight": 900,
+   "italic": false,
+   "anchor": "middle",
+   "case": "as-is"
+  }
+ ],
+ "tracking": 0.0,
+ "source": {
+  "notes": "Pink Dirt and silver Angel script, Caladea Bold Italic standing in for the custom script (master spells \"dirt\" lowercase; set as \"Dirt\" per the prompt). \"14\" is the bike number plate, the only other permitted text. Master art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png @ 3fc7db0.",
+  "board": "track",
+  "proposed_use": "Number 14 trail racer",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.txt"
+ },
+ "background": "#f2d6dc",
+ "name": "type"
+}
