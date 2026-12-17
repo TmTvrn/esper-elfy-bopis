@@ -1,0 +1,34 @@
+{
+ "job_id": "retail/ghost-cream-kiosk",
+ "title": "Ghost Cream",
+ "brand": "Ghost Cream",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "965d09cfcfa5cf5f985003a0094b67ad1f36921e3bc81d296768f43bfd62dc0a",
+ "master_size": [
+  1122,
+  1402
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ghost-cream-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/mark.png",
+ "output_size": [
+  349,
+  418
+ ],
+ "output_sha256": "d916361aee4c375f115bbb914e65abbfb648a9bd01eaeea0b3dc5d41e762d275",
+ "kind": "mark",
+ "face": "printed ghost outline, face dots and stacked Ghost Cream wordmark (ink only)",
+ "method": "ink alpha from the unwrapped face relative to a 41 px dilated background (removes cup shading), ramp 40..120 of 255, ink recoloured #1a181e"
+}

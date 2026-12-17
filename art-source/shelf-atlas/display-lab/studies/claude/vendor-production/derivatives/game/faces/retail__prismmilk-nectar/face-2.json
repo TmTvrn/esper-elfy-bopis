@@ -1,0 +1,106 @@
+{
+ "name": "face-2",
+ "title": "Prismmilk · cooler flight",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
+  "commit": null,
+  "sha256": "5216bbcf09ff97aed31f65e852f2ff5f81d1b881b5f808e74e86a307a30b4489",
+  "bytes": 90217,
+  "width": 555,
+  "height": 100,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "149f68da7caa08690174b0f15f79a480f10f7f09",
+  "made": "2026-12-17T22:53:41Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face-2.webp",
+   "width": 1024,
+   "height": 256,
+   "bytes": 29822,
+   "sha256": "5e5b39beffd78f407baba5c12b23a9461e8f97e3d7c81e07cc48fec071fb93a4",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    35,
+    1024,
+    185
+   ],
+   "uv": [
+    0.0,
+    0.140625,
+    1.0,
+    0.863281
+   ],
+   "aspect_h_over_w": 0.180664
+  },
+  {
+   "file": "face-2.png",
+   "width": 1024,
+   "height": 256,
+   "bytes": 198761,
+   "sha256": "4ce319e2a92240fd9131dec6b6e2e2f983c07c0756f0d2414522a009b86e8f7c",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    35,
+    1024,
+    185
+   ],
+   "uv": [
+    0.0,
+    0.140625,
+    1.0,
+    0.863281
+   ],
+   "aspect_h_over_w": 0.180664
+  },
+  {
+   "file": "face-2-512.webp",
+   "width": 512,
+   "height": 128,
+   "bytes": 14054,
+   "sha256": "af6fd05790698a95a0b4b6df084c6f4228c1c655fac1ed83c1b5dc279d15ee34",
+   "gpu_bytes_rgba8_mips": 349532,
+   "content_px": [
+    0,
+    18,
+    512,
+    92
+   ],
+   "uv": [
+    0.0,
+    0.140625,
+    1.0,
+    0.859375
+   ],
+   "aspect_h_over_w": 0.179688
+  }
+ ]
+}

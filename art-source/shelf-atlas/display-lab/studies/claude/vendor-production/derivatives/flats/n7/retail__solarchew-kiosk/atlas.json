@@ -1,0 +1,137 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/dieline.json",
+   "sha256": "acd51fb6a143149223ba918c5ef8acc1a48c37c7d146429bf94935ddf8decbbb",
+   "branch": "claude/vendor-production",
+   "note": "dieline panels (windows dropped for the atlas: no product model)"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/flat.svg",
+   "sha256": "36d224f443df0cda60eef6a1c682e1669b9ed124efc1846d5e22a17299f238ca",
+   "branch": "claude/vendor-production",
+   "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "0a4d4f6d0c6e9d85e2aa411a654a4f33a770da67844245b20b4114d9c7e830b0",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 3.7347,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 3.735 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1344
+   ],
+   "size_mm": [
+    270,
+    360
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.660156
+   ],
+   "uv_gl": [
+    0.003906,
+    0.339844,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1344
+   ],
+   "size_mm": [
+    270,
+    360
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.660156
+   ],
+   "uv_gl": [
+    0.503906,
+    0.339844,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    1368,
+    1008,
+    672
+   ],
+   "size_mm": [
+    270,
+    180
+   ],
+   "uv": [
+    0.003906,
+    0.667969,
+    0.496094,
+    0.996094
+   ],
+   "uv_gl": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.332031
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 270,
+   "H": 360,
+   "gusset": 90,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/flat.svg",
+   "--px-per-mm",
+   "3",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/atlas.png",
+   "--max",
+   "2048"
+  ],
+  "note": "run from the repo root; the original run passed a temporary 3 px/mm raster of the art layer"
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "face",
+  "title": "Ghost Cream",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/face.png",
+    "commit": null,
+    "sha256": "121fb441af0ff18cc39ce7db72c22dd1b1dc134a1e9d6813c0b7b5968e44a900",
+    "bytes": 335406,
+    "width": 509,
+    "height": 496,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+    "made": "2026-12-17T22:52:18Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 63258,
+      "sha256": "818492e9a075275896259861b211087bb2b7c4357cdc24388ffa37b5e07e71bc",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        13,
+        1024,
+        998
+      ],
+      "uv": [
+        0.0,
+        0.012695,
+        1.0,
+        0.987305
+      ],
+      "aspect_h_over_w": 0.974609
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 825530,
+      "sha256": "ef66a53012c2e33192cd6f28eaf0e4373c1f51464bcf8d03d8de4784737a3610",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        13,
+        1024,
+        998
+      ],
+      "uv": [
+        0.0,
+        0.012695,
+        1.0,
+        0.987305
+      ],
+      "aspect_h_over_w": 0.974609
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 25050,
+      "sha256": "4135b55b920d023fb59d8aba9c79a7e02bd6621ecef4dc4524ec4d5dfe297de6",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        6,
+        512,
+        499
+      ],
+      "uv": [
+        0.0,
+        0.013672,
+        1.0,
+        0.988281
+      ],
+      "aspect_h_over_w": 0.974609
+    }
+  ]
+}

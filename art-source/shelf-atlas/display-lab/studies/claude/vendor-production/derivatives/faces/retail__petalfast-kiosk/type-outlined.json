@@ -1,0 +1,59 @@
+{
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/type-outlined.svg",
+ "output_size": [
+  675.68,
+  201.31
+ ],
+ "output_units": "SVG px",
+ "status": "ready",
+ "tool": "tools/lettering.py",
+ "params": {
+  "command": "build",
+  "set": {}
+ },
+ "fonts": [
+  {
+   "family": "Caladea",
+   "weight": 700,
+   "italic": true,
+   "file": "Caladea-BoldItalic.ttf",
+   "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+  }
+ ],
+ "text": [
+  "Petalwhip"
+ ],
+ "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/type.spec.json",
+ "spec_sha256": "a5d6dc40feed1ab24452f207ae51c2145504c9a2364d37c53655e82c5e0cf316",
+ "sources": [],
+ "proposed_use": "Petalwhip",
+ "board": "treats",
+ "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "notes": "Bold retro curvilinear white on pink; Caladea Bold Italic stands in for the custom script. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png.",
+ "job_id": "retail/petalfast-kiosk",
+ "title": "Petalwhip",
+ "brand": "Petalwhip",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "worker": "N7-C",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "kind": "type",
+ "spec_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/type.spec.json",
+  "branch": "claude/vendor-production"
+ }
+}

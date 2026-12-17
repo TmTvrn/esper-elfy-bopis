@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Prismmilk · cooler flight",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/mark.png",
+  "commit": null,
+  "sha256": "27d07d235eb95fa09e0e011a979a9d3a4add59cf707c521ffd117e9cc97a8873",
+  "bytes": 27390,
+  "width": 98,
+  "height": 129,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "149f68da7caa08690174b0f15f79a480f10f7f09",
+  "made": "2026-12-17T22:53:44Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 244450,
+   "sha256": "b476e0160c8fff159ce2925479278bb6010d4189c6ab132f897a373dfca2229d",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    128,
+    0,
+    768,
+    1024
+   ],
+   "uv": [
+    0.125,
+    0.0,
+    0.875,
+    1.0
+   ],
+   "aspect_h_over_w": 1.333333
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 753051,
+   "sha256": "00bc4d9187527b88fa0bb1c79aba4d52fe022ddef5ccaa9ee826e6333259089c",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    128,
+    0,
+    768,
+    1024
+   ],
+   "uv": [
+    0.125,
+    0.0,
+    0.875,
+    1.0
+   ],
+   "aspect_h_over_w": 1.333333
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 88854,
+   "sha256": "2c33e655352e82ccf371a5151580bba90c593023931c2dfdcc858142265b98c9",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    64,
+    0,
+    384,
+    512
+   ],
+   "uv": [
+    0.125,
+    0.0,
+    0.875,
+    1.0
+   ],
+   "aspect_h_over_w": 1.333333
+  }
+ ],
+ "trim_box_px": [
+  1,
+  0,
+  96,
+  128
+ ]
+}

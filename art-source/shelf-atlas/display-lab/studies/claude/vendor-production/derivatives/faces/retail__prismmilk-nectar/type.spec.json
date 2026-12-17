@@ -1,0 +1,19 @@
+{
+ "font": "Inter",
+ "weight": 600,
+ "fill": "#ffffff",
+ "badge": {
+  "shape": "pill",
+  "fill": "#16545c"
+ },
+ "padding": 26,
+ "lines": [
+  {
+   "text": "PRISMMILK",
+   "case": "upper",
+   "size": 90,
+   "tracking": 0.32
+  }
+ ],
+ "name": "type"
+}

@@ -1,0 +1,114 @@
+{
+ "name": "mark",
+ "title": "Icespore · crushed ice",
+ "kind": "logo",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/mark.png",
+  "commit": null,
+  "sha256": "b08d7d57b6ae87470d5400cc00ee5f74504dea6fbff5ea1b743191ad9afa56da",
+  "bytes": 472250,
+  "width": 404,
+  "height": 582,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "149f68da7caa08690174b0f15f79a480f10f7f09",
+  "made": "2026-12-17T22:54:00Z",
+  "params": {
+   "kind": "logo",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "mark.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 157136,
+   "sha256": "8d4eb7f82873aa01ca1796632946d65dabebfb275e67977a8d7b2fee45b1a224",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    156,
+    0,
+    711,
+    1024
+   ],
+   "uv": [
+    0.152344,
+    0.0,
+    0.84668,
+    1.0
+   ],
+   "aspect_h_over_w": 1.440225
+  },
+  {
+   "file": "mark.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 854891,
+   "sha256": "e2a45309838f2625d8d156e72143ec5fdeb4974eecf781800a4551e786b35dd5",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    156,
+    0,
+    711,
+    1024
+   ],
+   "uv": [
+    0.152344,
+    0.0,
+    0.84668,
+    1.0
+   ],
+   "aspect_h_over_w": 1.440225
+  },
+  {
+   "file": "mark-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 62472,
+   "sha256": "d3bb82c2e16777dc141abb61666a316a850a6074feabee158607a30192d59498",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    78,
+    0,
+    355,
+    512
+   ],
+   "uv": [
+    0.152344,
+    0.0,
+    0.845703,
+    1.0
+   ],
+   "aspect_h_over_w": 1.442254
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  404,
+  582
+ ]
+}

@@ -59,7 +59,7 @@ def build(job, stem, face, dia, hpack, fmt, blurb, theta=None, label_h=None):
             'preview': f'{stem}.png', 'preview_px_per_mm': 3.0, 'package_format': fmt,
             'package_mm_WxHxD': f'{dia:g}x{hpack:g}x{dia:g}', 'package_mm_provisional': True, 'template': 'label',
             'dieline_args': ['--dia', f'{dia:g}', '--h', f'{hl:g}'], 'dieline': f'{stem}-dieline.json',
-            'master': f'codex/vendor-production@{COMMIT[:7]}:{m}', 'master_path': m, 'master_commit': COMMIT,
+            'master': m, 'master_path': m, 'master_commit': COMMIT,
             'master_branch': 'codex/vendor-production', 'master_sha256': fj['master_sha256'],
             'sources': {f'{VPR}/derivatives/faces/{jd}/{face}.png': {'sha256': sha(fp), 'size': [iw, ih]}},
             'dominant_colour': fl, 'front_fit': {'mode': f'cylinder unwrap {arc:.1f} mm arc (±{th:g}°) centred on FRONT', 'mm_per_px': k},

@@ -1,0 +1,33 @@
+{
+ "job_id": "retail/mintkind-kiosk",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/mintkind-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "4784fd3fabcd41ad5584c3bb366b5410efea61d997ebae785f96cbe6a0b641f8",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/proof.jpg",
+ "output_size": [
+  1730,
+  798
+ ],
+ "alpha": false,
+ "method": "tools/face_proof.py --shelf-h 96",
+ "neighbors": [
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sporesip-nectar/face.png",
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/face.png"
+ ],
+ "placement": {
+  "board": "treats",
+  "note": null,
+  "title": "Mintkind",
+  "form": "slide-top mint tin (printed metal): lid top as the face; no dieline"
+ },
+ "status": "ready",
+ "worker": "N7-A",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+}

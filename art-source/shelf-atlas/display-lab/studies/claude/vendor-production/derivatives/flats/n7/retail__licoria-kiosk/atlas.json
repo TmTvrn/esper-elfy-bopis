@@ -1,0 +1,145 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/flat-dieline.json",
+   "sha256": "ce0bbd6f5e13dccaea43c257acba74e08343848e7176eb821f9a14e497c05224"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/flat.svg",
+   "sha256": "a5cafed1bd6cb289dfbf9b190976539dcfc5e03fd1caa4b9ce4a2026ff16e890",
+   "note": "art layer rendered at 6 px/mm; raster not kept"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__licoria-kiosk/face.png",
+   "sha256": "d0355a339fb3def83e4bf7d536ffc8ced2178343c63cb081ff8cddb67d6e2c5b"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/licoria-kiosk.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "acb46ca673425f03bcf47ca21b48e258736600cc230948f2bb5c42abde3d3be5"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/atlas.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "ab17bf7dc92bcd8800faa8211e1841732d8cdac8a2daea42bc848b53165fa540",
+  "gpu_bytes_rgba8_with_mips": 5592405
+ },
+ "px_per_mm": 3.8175,
+ "gutter_px": 8,
+ "max": 1024,
+ "texel_budget": "1024x1024 RGBA8, 3.817 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    496,
+    763
+   ],
+   "size_mm": [
+    130.0,
+    200.0
+   ],
+   "uv": [
+    0.007812,
+    0.007812,
+    0.492188,
+    0.75293
+   ],
+   "uv_gl": [
+    0.007812,
+    0.24707,
+    0.492188,
+    0.992188
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    520,
+    8,
+    496,
+    763
+   ],
+   "size_mm": [
+    130.0,
+    200.0
+   ],
+   "uv": [
+    0.507812,
+    0.007812,
+    0.992188,
+    0.75293
+   ],
+   "uv_gl": [
+    0.507812,
+    0.24707,
+    0.992188,
+    0.992188
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "bottom": {
+   "rect_px": [
+    8,
+    787,
+    496,
+    229
+   ],
+   "size_mm": [
+    130.0,
+    60.0
+   ],
+   "uv": [
+    0.007812,
+    0.768555,
+    0.492188,
+    0.992188
+   ],
+   "uv_gl": [
+    0.007812,
+    0.007812,
+    0.492188,
+    0.231445
+   ],
+   "box_group": 3,
+   "has_alpha_hole": false
+  }
+ },
+ "source_dieline": {
+  "template": "pouch",
+  "params": {
+   "W": 130.0,
+   "H": 200.0,
+   "gusset": 30.0,
+   "seal": 8.0,
+   "top_seal": 10.0,
+   "loop": false
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/flat-dieline.json",
+   "--art",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/flat.svg (art layer, 6 px/mm)",
+   "-o",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/atlas.png",
+   "--max",
+   "1024",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T22:57:59Z"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/flat.py (see dimensions.md)"
+}

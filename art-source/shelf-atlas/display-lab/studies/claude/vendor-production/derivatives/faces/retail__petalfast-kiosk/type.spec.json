@@ -1,0 +1,22 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "italic": true,
+ "case": "as-is",
+ "fill": "#ffffff",
+ "tracking": 0.0,
+ "background": "#ef6b95",
+ "lines": [
+  {
+   "text": "Petalwhip",
+   "size": 130
+  }
+ ],
+ "name": "type",
+ "source": {
+  "board": "treats",
+  "proposed_use": "Petalwhip",
+  "prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+  "notes": "Bold retro curvilinear white on pink; Caladea Bold Italic stands in for the custom script. Master codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png."
+ }
+}

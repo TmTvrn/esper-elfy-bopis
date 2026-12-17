@@ -1,0 +1,111 @@
+{
+ "job_id": "retail/petalfast-kiosk",
+ "title": "Petalwhip",
+ "brand": "Petalwhip",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "e4604edbbd067bec2f56d8b5499e7f567f4249f48e8ea02cc4ebeee30c3469a9",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/petalfast-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/face.png",
+ "output_size": [
+  756,
+  697
+ ],
+ "output_sha256": "df020eea8b69942ac3bf30f9b4657ee15e98e15ab7cbc38995b42b621d2a2708",
+ "kind": "face",
+ "face": "three-lobed glass jar front with the white screen print, die-cut silhouette",
+ "method": "hand-traced silhouette polygon (glass edges defeat colour keying), 1 px feather; frontal view kept (the lobed body is not a cylinder)",
+ "seed_polygon": [
+  [
+   470,
+   352
+  ],
+  [
+   560,
+   346
+  ],
+  [
+   735,
+   344
+  ],
+  [
+   910,
+   346
+  ],
+  [
+   1000,
+   352
+  ],
+  [
+   1008,
+   470
+  ],
+  [
+   1100,
+   580
+  ],
+  [
+   1145,
+   790
+  ],
+  [
+   1110,
+   975
+  ],
+  [
+   990,
+   1032
+  ],
+  [
+   770,
+   1012
+  ],
+  [
+   560,
+   1032
+  ],
+  [
+   425,
+   1020
+  ],
+  [
+   398,
+   950
+  ],
+  [
+   418,
+   800
+  ],
+  [
+   428,
+   600
+  ],
+  [
+   440,
+   495
+  ],
+  [
+   465,
+   465
+  ]
+ ],
+ "alpha": {
+  "present": true
+ }
+}

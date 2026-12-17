@@ -1,0 +1,220 @@
+{
+ "retail/licoria-kiosk": {
+  "form": "stand-up zip pouch (front face + pouch flat)",
+  "outputs": {
+   "face": {
+    "kind": "gc",
+    "poly": [
+     [
+      248,
+      128
+     ],
+     [
+      262,
+      118
+     ],
+     [
+      860,
+      118
+     ],
+     [
+      870,
+      132
+     ],
+     [
+      868,
+      215
+     ],
+     [
+      880,
+      240
+     ],
+     [
+      870,
+      330
+     ],
+     [
+      892,
+      392
+     ],
+     [
+      892,
+      520
+     ],
+     [
+      870,
+      700
+     ],
+     [
+      862,
+      1000
+     ],
+     [
+      878,
+      1196
+     ],
+     [
+      240,
+      1196
+     ],
+     [
+      255,
+      1000
+     ],
+     [
+      250,
+      700
+     ],
+     [
+      226,
+      520
+     ],
+     [
+      226,
+      392
+     ],
+     [
+      248,
+      330
+     ],
+     [
+      244,
+      240
+     ],
+     [
+      252,
+      215
+     ]
+    ],
+    "fg": [
+     [
+      [
+       300,
+       250
+      ],
+      [
+       820,
+       250
+      ],
+      [
+       820,
+       1150
+      ],
+      [
+       300,
+       1150
+      ]
+     ]
+    ],
+    "desc": "charcoal zip pouch front with the gold coil, LICORIA and the ribbon into the teardrop window, cut out"
+   },
+   "mark": {
+    "kind": "hue",
+    "rect": [
+     495,
+     265,
+     265,
+     110
+    ],
+    "args": [
+     8,
+     32,
+     70,
+     80
+    ],
+    "desc": "gold hot-foil coil with its spur, keyed by hue off the charcoal pouch"
+   }
+  },
+  "type": {
+   "font": "Caladea",
+   "weight": 400,
+   "fill": "#f6f3ee",
+   "badge": {
+    "shape": "rect",
+    "fill": "#1d1c1f"
+   },
+   "padding": 30,
+   "lines": [
+    {
+     "text": "Licoria",
+     "case": "upper",
+     "size": 110,
+     "tracking": 0.28
+    }
+   ]
+  },
+  "type_note": "Fine Roman set in Caladea; the coiled L terminal of the master is not reproduced.",
+  "game": {
+   "face": "face",
+   "mark": "logo"
+  },
+  "notes": "## retail/licoria-kiosk\n\nPouch front cut from the master (near front-on). The teardrop window is shown as photographed (candy inside); the flat leaves it printed rather than die-cut, so the atlas keeps the candy. No Earth flora or spices."
+ },
+ "retail/mintkind-kiosk": {
+  "form": "slide-top mint tin (printed metal): lid top as the face; no dieline",
+  "outputs": {
+   "face": {
+    "kind": "quad",
+    "quad": [
+     [
+      112,
+      250
+     ],
+     [
+      1412,
+      402
+     ],
+     [
+      1404,
+      778
+     ],
+     [
+      104,
+      602
+     ]
+    ],
+    "capsule": true,
+    "desc": "tin top rectified: teal slide lid with Mintkind and the thumb drop, lid slid open on the leaf-shaped mint"
+   },
+   "mark": {
+    "kind": "light",
+    "from": "face",
+    "rect": [
+     80,
+     60,
+     700,
+     230
+    ],
+    "args": [
+     190,
+     0.25
+    ],
+    "desc": "Mintkind lettering keyed white off the rectified lid (the mint-lozenge i dots are green and not keyed)"
+   }
+  },
+  "type": {
+   "font": "Inter Display",
+   "weight": 800,
+   "fill": "#ffffff",
+   "round": 6,
+   "badge": {
+    "shape": "pill",
+    "fill": "#127a78"
+   },
+   "padding": 28,
+   "lines": [
+    {
+     "text": "Mintkind",
+     "case": "as-is",
+     "size": 120,
+     "tracking": 0.0
+    }
+   ]
+  },
+  "game": {
+   "face": "face",
+   "mark": "logo"
+  },
+  "notes": "## retail/mintkind-kiosk\n\nPrinted metal tin, so no dieline: the face is the rectified tin top (capsule alpha). Earth-plant watch: the pressed mint is a leaf shape with veins; the brief keeps a mint leaf and gives it a spiral tip, so noted only. A small teal alien figure sits in the blurred background, outside the crop."
+ }
+}

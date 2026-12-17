@@ -1,0 +1,106 @@
+{
+ "name": "face",
+ "title": "Icespore · crushed ice",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+  "commit": null,
+  "sha256": "93367a99aafa2ba0b054a2d2fe108e22016772c7197a4872d6013e8ef6d7d437",
+  "bytes": 216572,
+  "width": 776,
+  "height": 157,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "149f68da7caa08690174b0f15f79a480f10f7f09",
+  "made": "2026-12-17T22:53:57Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face.webp",
+   "width": 1024,
+   "height": 256,
+   "bytes": 39186,
+   "sha256": "a3d335b984f5ab8ffce08bf5af05286b4e8a749f28e78744b647f33cf43ae012",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    24,
+    1024,
+    207
+   ],
+   "uv": [
+    0.0,
+    0.097656,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.202148
+  },
+  {
+   "file": "face.png",
+   "width": 1024,
+   "height": 256,
+   "bytes": 293045,
+   "sha256": "43cb2846cea469a5229bf0fa931aca68b7d6dc96b7ffbeb46f089b71ace7705a",
+   "gpu_bytes_rgba8_mips": 1398108,
+   "content_px": [
+    0,
+    24,
+    1024,
+    207
+   ],
+   "uv": [
+    0.0,
+    0.097656,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.202148
+  },
+  {
+   "file": "face-512.webp",
+   "width": 512,
+   "height": 128,
+   "bytes": 15812,
+   "sha256": "071c69ac2ce77bb1f1ba60f5339593dc1714ee72a277a0fe3ec5da59fd04453b",
+   "gpu_bytes_rgba8_mips": 349532,
+   "content_px": [
+    0,
+    12,
+    512,
+    104
+   ],
+   "uv": [
+    0.0,
+    0.09375,
+    1.0,
+    0.90625
+   ],
+   "aspect_h_over_w": 0.203125
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "name": "face-2",
+ "title": "Zoomchews · spiral sours",
+ "kind": "sign",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png",
+  "commit": null,
+  "sha256": "0f466cc18502960d95b078177f0862da102a616816778680a5b16a218e8189d9",
+  "bytes": 2128536,
+  "width": 1009,
+  "height": 1235,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
+  "made": "2026-12-17T22:54:45Z",
+  "params": {
+   "kind": "sign",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "alpha-floor-4",
+    "trim-alpha>32+2%",
+    "lanczos-fit",
+    "pot-canvas",
+    "colour-bleed-16"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "straight",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face-2.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 206180,
+   "sha256": "f37e99645ce9325e4bd67fc9a5e799d0c3ec2c3fc3ebfc022cda217106175bc2",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    93,
+    0,
+    837,
+    1024
+   ],
+   "uv": [
+    0.09082,
+    0.0,
+    0.908203,
+    1.0
+   ],
+   "aspect_h_over_w": 1.223417
+  },
+  {
+   "file": "face-2.png",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 1170571,
+   "sha256": "833084127e948a90f6ea547dcd378c89e06a2d5729bdd8d31d73c9d00f3a2d4c",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "content_px": [
+    93,
+    0,
+    837,
+    1024
+   ],
+   "uv": [
+    0.09082,
+    0.0,
+    0.908203,
+    1.0
+   ],
+   "aspect_h_over_w": 1.223417
+  },
+  {
+   "file": "face-2.pm.webp",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 168010,
+   "sha256": "2379cb63594b68ac6dc0676182924f295b59841738f1f54433ba68f35f1b389e",
+   "gpu_bytes_rgba8_mips": 5592404,
+   "alpha": "premultiplied",
+   "content_px": [
+    93,
+    0,
+    837,
+    1024
+   ],
+   "uv": [
+    0.09082,
+    0.0,
+    0.908203,
+    1.0
+   ],
+   "aspect_h_over_w": 1.223417
+  },
+  {
+   "file": "face-2-512.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 79464,
+   "sha256": "eb0dcefa109f4521e0188752a5af6a7e87d25dd7ff57aa1244a9fe3c2d1ce712",
+   "gpu_bytes_rgba8_mips": 1398100,
+   "content_px": [
+    47,
+    0,
+    418,
+    512
+   ],
+   "uv": [
+    0.091797,
+    0.0,
+    0.908203,
+    1.0
+   ],
+   "aspect_h_over_w": 1.22488
+  }
+ ],
+ "trim_box_px": [
+  0,
+  0,
+  1009,
+  1235
+ ]
+}

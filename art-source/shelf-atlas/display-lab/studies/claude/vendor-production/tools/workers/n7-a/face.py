@@ -104,11 +104,22 @@ def extract(img, spec, faces_done):
     elif k == 'light':
         x, y, w, h = spec['rect']; out = src[y:y + h, x:x + w].copy(); a = key_light(out, *spec.get('args', []))
         meth = f'crop {spec["rect"]} + light-ink key (value/saturation ramp)'
+    elif k == 'hue':
+        x, y, w, h = spec['rect']; out = src[y:y + h, x:x + w].copy()
+        hmin, hmax, smin, vmin = spec['args']
+        hsv = cv2.cvtColor(out, cv2.COLOR_BGR2HSV).astype(np.float32)
+        a = ((hsv[..., 0] >= hmin) & (hsv[..., 0] <= hmax)).astype(np.float32) * np.clip((hsv[..., 1] - smin) / 30, 0, 1) * np.clip((hsv[..., 2] - vmin) / 30, 0, 1)
+        a = (cv2.GaussianBlur(a, (3, 3), 0) * 255).astype(np.uint8)
+        meth = f'crop {spec["rect"]} + hue key (OpenCV H {hmin}-{hmax}, S>{smin}, V>{vmin})'
     elif k == 'dark':
         x, y, w, h = spec['rect']; out = src[y:y + h, x:x + w].copy(); a = key_dark(out, *spec.get('args', []))
         meth = f'crop {spec["rect"]} + dark-ink key'
     else:
         raise SystemExit(k)
+    if spec.get('capsule'):
+        hh, ww = out.shape[:2]; m = np.zeros((hh, ww), np.uint8); r = hh // 2
+        cv2.rectangle(m, (r, 0), (ww - r, hh - 1), 255, -1); cv2.circle(m, (r, r), r, 255, -1, cv2.LINE_AA); cv2.circle(m, (ww - r, r), r, 255, -1, cv2.LINE_AA)
+        a = np.minimum(a, cv2.GaussianBlur(m, (3, 3), 0)); meth += ' + capsule (stadium) alpha'
     if spec.get('poly_alpha'):
         m = np.zeros(out.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(spec['poly_alpha'])], 255)
         a = np.minimum(a, cv2.GaussianBlur(m, (3, 3), 0)); meth += ' + polygon alpha'
@@ -121,7 +132,7 @@ def do_job(jid, cfg):
     img = cv2.imread(mpath)
     H, W = img.shape[:2]
     d = f'{FACES}/{jid.replace("/", "__")}'; os.makedirs(d, exist_ok=True); os.makedirs(TMP, exist_ok=True)
-    base = dict(job_id=jid, master=f'codex/vendor-production@{COMMIT[:7]}:{mrel}', master_path=mrel, master_commit=COMMIT,
+    base = dict(job_id=jid, master=mrel, master_path=mrel, master_commit=COMMIT,
                 master_branch='codex/vendor-production', master_sha256=sha(mpath), master_size=[W, H])
     place = dict(board=t['board'], note=t.get('note'), title=t['title'], form=cfg.get('form'))
     done = {}; outs = []

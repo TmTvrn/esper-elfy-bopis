@@ -1,0 +1,95 @@
+{
+ "job_id": "retail/solarchew-kiosk",
+ "title": "Solarchew",
+ "brand": "Solarchew",
+ "master": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "6aeb826aa73846ecfc40ad5768714bb613a5bcd060d4c885ca2291a18cd336bf",
+ "master_size": [
+  1254,
+  1254
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/solarchew-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/face-2.png",
+ "output_size": [
+  564,
+  947
+ ],
+ "output_sha256": "e6fec76dc4ea7f5967d0b4988f925cb718c2842e9a1e96f9a1678677b1611cd9",
+ "kind": "face",
+ "face": "opened pouch: gold interior fold with three wide-awake eyes, awake sun",
+ "method": "polygon-seeded grabCut; the bottom-right corner is cut where the sugar cubes sit in front",
+ "seed_polygon": [
+  [
+   645,
+   122
+  ],
+  [
+   1150,
+   120
+  ],
+  [
+   1152,
+   330
+  ],
+  [
+   1168,
+   360
+  ],
+  [
+   1166,
+   700
+  ],
+  [
+   1168,
+   960
+  ],
+  [
+   1090,
+   965
+  ],
+  [
+   1000,
+   1010
+  ],
+  [
+   900,
+   1030
+  ],
+  [
+   800,
+   1045
+  ],
+  [
+   625,
+   1045
+  ],
+  [
+   628,
+   700
+  ],
+  [
+   632,
+   360
+  ],
+  [
+   650,
+   330
+  ]
+ ],
+ "alpha": {
+  "present": true
+ }
+}

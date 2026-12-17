@@ -1,106 +1,106 @@
 {
-  "name": "face-2",
-  "title": "Spark Twist \u00b7 sour centers",
-  "kind": "face",
-  "status": "ready",
-  "source": {
-    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/face-2.png",
-    "commit": null,
-    "sha256": "5093af65b80cedda5e94f490b3482b85c0c07e9190c01b718263c8554d8999c0",
-    "bytes": 150649,
-    "width": 560,
-    "height": 148,
-    "mode": "RGBA"
+ "name": "face-2",
+ "title": "Spark Twist · sour centers",
+ "kind": "face",
+ "status": "ready",
+ "source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__rare-candy-nectar/face-2.png",
+  "commit": null,
+  "sha256": "5093af65b80cedda5e94f490b3482b85c0c07e9190c01b718263c8554d8999c0",
+  "bytes": 150649,
+  "width": 560,
+  "height": 148,
+  "mode": "RGBA"
+ },
+ "tool": {
+  "script": "tools/game_derivative.py",
+  "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
+  "made": "2026-12-17T22:49:57Z",
+  "params": {
+   "kind": "face",
+   "sizes": [
+    1024,
+    512
+   ],
+   "webp_quality": 92,
+   "webp_method": 4,
+   "key": "none",
+   "alpha_floor": 4,
+   "premultiply": true,
+   "steps": [
+    "srgb",
+    "lanczos-fit",
+    "pot-canvas",
+    "edge-extend"
+   ]
+  }
+ },
+ "colour_space": "sRGB",
+ "alpha": "none",
+ "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+ "outputs": [
+  {
+   "file": "face-2.webp",
+   "width": 1024,
+   "height": 512,
+   "bytes": 52430,
+   "sha256": "272933b4f6b8daeac801ead0a7a48680b4c441a83b9528fbf73b19f44d3de1d1",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    120,
+    1024,
+    271
+   ],
+   "uv": [
+    0.0,
+    0.236328,
+    1.0,
+    0.765625
+   ],
+   "aspect_h_over_w": 0.264648
   },
-  "tool": {
-    "script": "tools/game_derivative.py",
-    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
-    "made": "2026-12-17T22:49:57Z",
-    "params": {
-      "kind": "face",
-      "sizes": [
-        1024,
-        512
-      ],
-      "webp_quality": 92,
-      "webp_method": 4,
-      "key": "none",
-      "alpha_floor": 4,
-      "premultiply": true,
-      "steps": [
-        "srgb",
-        "lanczos-fit",
-        "pot-canvas",
-        "edge-extend"
-      ]
-    }
+  {
+   "file": "face-2.png",
+   "width": 1024,
+   "height": 512,
+   "bytes": 337053,
+   "sha256": "1c81468bbf115a5aa5c4f5432c627130d7e00380931c32d248da02f6b5c292de",
+   "gpu_bytes_rgba8_mips": 2796204,
+   "content_px": [
+    0,
+    120,
+    1024,
+    271
+   ],
+   "uv": [
+    0.0,
+    0.236328,
+    1.0,
+    0.765625
+   ],
+   "aspect_h_over_w": 0.264648
   },
-  "colour_space": "sRGB",
-  "alpha": "none",
-  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
-  "outputs": [
-    {
-      "file": "face-2.webp",
-      "width": 1024,
-      "height": 512,
-      "bytes": 52430,
-      "sha256": "272933b4f6b8daeac801ead0a7a48680b4c441a83b9528fbf73b19f44d3de1d1",
-      "gpu_bytes_rgba8_mips": 2796204,
-      "content_px": [
-        0,
-        120,
-        1024,
-        271
-      ],
-      "uv": [
-        0.0,
-        0.236328,
-        1.0,
-        0.765625
-      ],
-      "aspect_h_over_w": 0.264648
-    },
-    {
-      "file": "face-2.png",
-      "width": 1024,
-      "height": 512,
-      "bytes": 337053,
-      "sha256": "1c81468bbf115a5aa5c4f5432c627130d7e00380931c32d248da02f6b5c292de",
-      "gpu_bytes_rgba8_mips": 2796204,
-      "content_px": [
-        0,
-        120,
-        1024,
-        271
-      ],
-      "uv": [
-        0.0,
-        0.236328,
-        1.0,
-        0.765625
-      ],
-      "aspect_h_over_w": 0.264648
-    },
-    {
-      "file": "face-2-512.webp",
-      "width": 512,
-      "height": 256,
-      "bytes": 23172,
-      "sha256": "c36089a0fba41e49c2a020572e3d0626518543ef9a05388e721cbb6f4446f39c",
-      "gpu_bytes_rgba8_mips": 699052,
-      "content_px": [
-        0,
-        60,
-        512,
-        135
-      ],
-      "uv": [
-        0.0,
-        0.238281,
-        1.0,
-        0.765625
-      ],
-      "aspect_h_over_w": 0.263672
-    }
-  ]
+  {
+   "file": "face-2-512.webp",
+   "width": 512,
+   "height": 256,
+   "bytes": 23172,
+   "sha256": "c36089a0fba41e49c2a020572e3d0626518543ef9a05388e721cbb6f4446f39c",
+   "gpu_bytes_rgba8_mips": 699052,
+   "content_px": [
+    0,
+    60,
+    512,
+    135
+   ],
+   "uv": [
+    0.0,
+    0.238281,
+    1.0,
+    0.765625
+   ],
+   "aspect_h_over_w": 0.263672
+  }
+ ]
 }

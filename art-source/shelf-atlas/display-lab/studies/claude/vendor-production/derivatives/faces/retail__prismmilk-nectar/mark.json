@@ -1,0 +1,29 @@
+{
+ "job_id": "retail/prismmilk-nectar",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/prismmilk-nectar.png",
+ "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/prismmilk-nectar.png",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_branch": "codex/vendor-production",
+ "master_sha256": "b2f3bec034fa9d31ab88b1445e4bc44ba246fd954c399337820076b4c6442810",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/mark.png",
+ "output_size": [
+  98,
+  129
+ ],
+ "alpha": true,
+ "method": "crop [1155, 388, 110, 132] + light-ink key (value/saturation ramp)",
+ "face": "four-loop drop keyed white off the rose bottle",
+ "placement": {
+  "board": "nectar",
+  "note": null,
+  "title": "Prismmilk · cooler flight",
+  "form": "four printed-glass mini bottles in a carrier: bottle fronts strip + carrier plaque (no dieline; the print is on the glass)"
+ },
+ "status": "ready",
+ "worker": "N7-A",
+ "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-a/face.py"
+}

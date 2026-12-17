@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="798.00mm" height="219.75mm" viewBox="-15.00 -15.00 798.00 219.75">
+<title>retail/petalfast-kiosk · Petalwhip · provisional size, game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.00" y="-15.00" width="798.00" height="219.75" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="771.00,153.00 -3.00,153.00 -3.00,-3.00 771.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.399"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<defs><clipPath id="clip-back_a"><rect x="0" y="0" width="95.00" height="150.00"/></clipPath><clipPath id="clip-left"><rect x="0" y="0" width="190.00" height="150.00"/></clipPath><clipPath id="clip-front"><rect x="0" y="0" width="190.00" height="150.00"/></clipPath><clipPath id="clip-right"><rect x="0" y="0" width="190.00" height="150.00"/></clipPath><clipPath id="clip-back_b"><rect x="0" y="0" width="95.00" height="150.00"/></clipPath><clipPath id="clip-wrap"><rect x="0" y="0" width="760.0" height="150"/></clipPath></defs>
+<polygon points="771.00,153.00 -3.00,153.00 -3.00,-3.00 771.00,-3.00" fill="#ef6b95" data-role="bleed-flood"/>
+<g id="art-back_a" data-face="back" data-rot="0" transform="translate(47.500 75.000) rotate(0) translate(-47.500 -75.000)"><g clip-path="url(#clip-back_a)"><rect x="0" y="0" width="95.00" height="150.00" fill="#ef6b95" data-role="flood"/><g data-role="mark"><image href="../../../faces/retail__petalfast-kiosk/mark-small.png" xlink:href="../../../faces/retail__petalfast-kiosk/mark-small.png" x="3.00" y="63.75" width="89.00" height="22.50" preserveAspectRatio="none"/></g></g></g>
+<g id="art-left" data-face="left" data-rot="0" transform="translate(190.000 75.000) rotate(0) translate(-95.000 -75.000)"><g clip-path="url(#clip-left)"><rect x="0" y="0" width="190.00" height="150.00" fill="#ef6b95" data-role="flood"/><g data-role="face-2.png"><image href="../../../faces/retail__petalfast-kiosk/face-2.png" xlink:href="../../../faces/retail__petalfast-kiosk/face-2.png" x="38.00" y="18.00" width="114.00" height="114.00" preserveAspectRatio="none"/></g></g></g>
+<g id="art-front" data-face="front" data-rot="0" transform="translate(380.000 75.000) rotate(0) translate(-95.000 -75.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="190.00" height="150.00" fill="#ef6b95" data-role="flood"/></g></g>
+<g id="art-right" data-face="right" data-rot="0" transform="translate(570.000 75.000) rotate(0) translate(-95.000 -75.000)"><g clip-path="url(#clip-right)"><rect x="0" y="0" width="190.00" height="150.00" fill="#ef6b95" data-role="flood"/><text x="95.00" y="45.00" text-anchor="middle" data-role="back-copy" style="font-family:Inter;font-weight:500;font-size:9.50px;fill:#ffffff"><tspan x="95.00" dy="0.00">Whipped blossom mousse. Lift</tspan><tspan x="95.00" dy="12.35">the cap: a folded scoop clips</tspan><tspan x="95.00" dy="12.35">inside, ready at the stall.</tspan></text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="60.00" y="133.21" width="70.00" height="11.79" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+<defs>
+<text id="i1-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="i1-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="i1-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="i1-study-mark-line-1-layers"><use xlink:href="#i1-study-mark-line-1" fill="#c02c46"/></g>
+<g id="i1-study-mark-line-2-layers"><use xlink:href="#i1-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<g id="art-back_b" data-face="back" data-rot="0" transform="translate(712.500 75.000) rotate(0) translate(-47.500 -75.000)"><g clip-path="url(#clip-back_b)"><rect x="0" y="0" width="95.00" height="150.00" fill="#ef6b95" data-role="flood"/></g></g>
+<g clip-path="url(#clip-wrap)"><g data-role="face-wrap" data-arc-mm="210.0"><image href="../../../faces/retail__petalfast-kiosk/mark.png" xlink:href="../../../faces/retail__petalfast-kiosk/mark.png" x="275.00" y="9.46" width="210.00" height="131.09" preserveAspectRatio="none"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="3.00" y="3.00" width="89.00" height="144.00" style="fill:none;stroke:#2e3192;stroke-width:0.4788;stroke-dasharray:2.394 2.394"/>
+  <rect x="98.00" y="3.00" width="184.00" height="144.00" style="fill:none;stroke:#2e3192;stroke-width:0.4788;stroke-dasharray:2.394 2.394"/>
+  <rect x="288.00" y="3.00" width="184.00" height="144.00" style="fill:none;stroke:#2e3192;stroke-width:0.4788;stroke-dasharray:2.394 2.394"/>
+  <rect x="478.00" y="3.00" width="184.00" height="144.00" style="fill:none;stroke:#2e3192;stroke-width:0.4788;stroke-dasharray:2.394 2.394"/>
+  <rect x="668.00" y="3.00" width="89.00" height="144.00" style="fill:none;stroke:#2e3192;stroke-width:0.4788;stroke-dasharray:2.394 2.394"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="760.00,0.00 768.00,0.00 768.00,150.00 760.00,150.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.4788" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M768.00,150.00 L0.00,150.00 L0.00,0.00 L768.00,0.00 L768.00,150.00" style="fill:none;stroke:#e4002b;stroke-width:0.798"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="95.00,0.00 95.00,150.00" style="fill:none;stroke:#4b2c69;stroke-width:0.798;stroke-dasharray:9.576 4.788"/>
+  <polyline points="285.00,0.00 285.00,150.00" style="fill:none;stroke:#4b2c69;stroke-width:0.798;stroke-dasharray:9.576 4.788"/>
+  <polyline points="475.00,0.00 475.00,150.00" style="fill:none;stroke:#4b2c69;stroke-width:0.798;stroke-dasharray:9.576 4.788"/>
+  <polyline points="665.00,0.00 665.00,150.00" style="fill:none;stroke:#4b2c69;stroke-width:0.798;stroke-dasharray:9.576 4.788"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="178.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">retail/petalfast-kiosk · Petalwhip · provisional size, game mm</text>
+  <text x="-11.00" y="189.50" style="font-family:sans-serif;font-size:9.00px;fill:#333">circumference=760 H=150 dia=None overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="200.75" style="font-family:sans-serif;font-size:9.00px;fill:#333">cut solid red · crease dashed green · bleed 3 cyan · safe 3 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</svg>
