@@ -808,14 +808,14 @@ function story({rack,hero,box,disk,bead,ball,put,figure,logo}){
   const r=rack(1.326,-.166,.93,1.429,4,.557,ids,ink,gold,2)
   // The woodland silhouette lamp from the reference becomes a carousel
   // of pocket lights with one full-sized drifter on the glowing crown.
-  const cx=1.47,cz=-.198,model='sporelight_drifter'
-  disk(cx,r+.584,cz,.808,1.14,.808,paper)
+  const cx=1.552,cz=-.198,model='sporelight_drifter'
+  disk(cx,r+.584,cz,.746,1.14,.746,paper)
   for(const y of [r+.034,r+1.144])disk(cx,y,cz,1.377,.097,1.377,gold)
   for(let j=0;j<8;j++){
     const a=j*pi/4,x=cx+.427*Math.sin(a),v=cz+.427*Math.cos(a)
     if(j%2===0){
       disk(x,r+.14,v,.39,.141,.39,plum)
-      figure(model,x+.114*Math.sin(a),r+.21,v+.114*Math.cos(a),.661,a+.127)
+      figure(model,x+.114*Math.sin(a),r+.211,v+.114*Math.cos(a),.661,a+.127)
     }else{
       box(x,r+.382,v,.054,.604,.054,ink,0,a)
       for(let k=0;k<3;k++)put('spire',x,r+.425+k*.196,v,.37-k*.064,.366,.094,ink,0,a)

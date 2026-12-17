@@ -178,7 +178,7 @@ function build({put,box,ball,logo,figure,label,art}){
   // A scalloped bed of clouds cups the three light stands.
   for(let i=0;i<11;i++){
     const x=(i-5)*.538,h=.37+.197*sin(i*2.383)
-    put('bead',x,2.209,.752,.783,h+.183,.969,lilac)
+    put('bead',x,2.209,.752,.783,h+.145,.969,lilac)
     put('bead',x-.027,2.259,1.123,.682,h,.612,i%3?mist:mint)
   }
   function stand(x,y,w,z){
