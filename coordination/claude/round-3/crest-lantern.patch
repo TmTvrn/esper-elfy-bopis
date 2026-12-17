@@ -1,0 +1,118 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/lantern-car.js b/art-source/shelf-atlas/display-lab/floor/lantern-car.js
+index a2ad1ca..d6851bd 100644
+--- a/art-source/shelf-atlas/display-lab/floor/lantern-car.js
++++ b/art-source/shelf-atlas/display-lab/floor/lantern-car.js
+@@ -23,55 +23,48 @@ function scroll(g,c,r,...points){
+   part(g,new TubeGeometry(path,14,r,5),c,0,0,0)
+ }
+ 
+-// Wings are cloisonné plates with a separate gold rim, veins and eyespots.
+-// Both faces are finished for views on the ascent and from the balcony.
+-function luna(g){
++// Two open harp hoops after Twill, each a gold outer rail and a brass
++// inner rail bridged by three strings with pulse beads. The rails never
++// close, so the crest reads as an instrument, not wings. A single lens
++// rides the spool between them. Both faces are finished.
++function harp(g){
+   const crest=new Group()
+   crest.position.y=2.59
+   g.add(crest)
+-  const fore=new Shape()
+-  fore.moveTo(.035,.307)
+-  fore.bezierCurveTo(.137,.671,.527,.841,.783,.877)
+-  fore.bezierCurveTo(.677,.73,.769,.559,.548,.443)
+-  fore.bezierCurveTo(.418,.374,.132,.286,.035,.307)
+-  const hind=new Shape()
+-  hind.moveTo(.045,.304)
+-  hind.bezierCurveTo(.238,.517,.56,.415,.581,.245)
+-  hind.bezierCurveTo(.606,.092,.705,.046,.808,.031)
+-  hind.bezierCurveTo(.589,-.028,.483,.214,.384,.134)
+-  hind.bezierCurveTo(.27,.043,.137,.171,.045,.304)
+-  const wings=[new ShapeGeometry(fore,16),new ShapeGeometry(hind,16)]
++  const beads=[mint,pink,silk]
+   for(const side of sides){
+-    const wing=new Group()
+-    if(side<0)wing.rotation.y=pi
+-    crest.add(wing)
+-    for(const face of sides){
+-      const oval=(c,x,y,z,w,h,a=0)=>{part(wing,disk,c,x,y,face*z,w,h,1).rotation.z=a}
+-      for(const [i,shape] of wings.entries()){
+-        part(wing,shape,gold,0,0,.01*face)
+-        part(wing,shape,i?violet:deep,.028,i?.02:.038,.014*face,.92,.92)
+-        part(wing,shape,i?lilac:jade,.05,i?.046:.097,.018*face,.819,.81)
+-      }
+-      const vein=(a,b,c,d)=>scroll(wing,gold,.008,...[a,b,c,d].map(p=>[...p,.026*face]))
+-      vein([.045,.327],[.279,.511],[.411,.694],[.704,.812])
+-      vein([.052,.318],[.228,.408],[.408,.424],[.597,.585])
+-      vein([.09,.304],[.249,.343],[.385,.403],[.545,.241])
+-      oval(gold,.477,.557,.037,.105,.076,.55)
+-      oval(plum,.477,.557,.04,.081,.055,.55)
+-      oval(mint,.491,.57,.043,.041,.036)
+-      oval(silk,.511,.581,.045,.013,.012)
+-      oval(violet,.325,.246,.036,.088,.063)
+-      oval(gold,.328,.25,.038,.059,.042)
+-      for(let j=0;j<4;j++)oval(silk,.194+j*.068,.531+j*.056,.038,.016,.021,.33)
++    const hoop=new Group()
++    if(side<0)hoop.rotation.y=pi
++    crest.add(hoop)
++    const rail=(c,r,...pts)=>scroll(hoop,c,r,...pts.map(([x,y])=>[x,y,0]))
++    // Outer rail: up from the spool, over the top and down to an open end.
++    rail(gold,.024,[.07,.36],[.15,.79],[.6,.86],[.74,.62])
++    rail(gold,.024,[.74,.62],[.79,.44],[.77,.17],[.66,.08])
++    rail(violet,.012,[.08,.37],[.16,.77],[.59,.84],[.72,.61])
++    // Inner rail: a shallow neck that stops short of the outer end.
++    rail(brass,.018,[.09,.3],[.25,.27],[.46,.35],[.59,.24])
++    dot(hoop,gold,.66,.08,0,.038)
++    dot(hoop,lilac,.59,.24,0,.032)
++    for(const [i,[x0,y0,x1,y1]] of [[.22,.294,.25,.76],[.38,.31,.45,.82],[.53,.29,.66,.72]].entries()){
++      rail(silk,.006,[x0,y0],[x0+(x1-x0)*.33,y0+(y1-y0)*.33],[x0+(x1-x0)*.66,y0+(y1-y0)*.66],[x1,y1])
++      const t=.45+.08*i, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t
++      dot(hoop,gold,x,y,0,.036,.036,.026)
++      dot(hoop,beads[i],x,y,0,.028,.028,.034)
+     }
+-    scroll(wing,gold,.011,[.022,.474,0],[.047,.58,0],[.127,.781,0],[.226,.756,0])
+-    dot(wing,silk,.226,.756,0,.029)
+   }
++  // Spool, cap and the lens, finished on both faces.
+   dot(crest,plum,0,.307,0,.084,.214,.089)
+   part(crest,gem,gold,0,.325,0,.083,.185,.105)
+-  for(const k of sides)dot(crest,mint,0,.35,k*.084,.045,.088,.031)
+   dot(crest,gold,0,.499,0,.065)
+   dot(crest,silk,0,.105,0,.04,.08,.04)
++  for(const face of sides){
++    part(crest,ring,gold,0,.36,face*.094,.068,.068,.068)
++    const glass=(c,r,z)=>{const o=part(crest,disk,c,0,.36,face*z,r,r,1);o.rotation.y=face<0?pi:0;return o}
++    glass(deep,.064,.096)
++    glass(mint,.05,.099)
++    // An off-centre glint reads as glass, not a pupil.
++    glass(silk,.014,.102).position.set(-.024*face,.385,face*.102)
++  }
+ }
+ 
+ function cabin(frame,glass){
+@@ -119,7 +112,7 @@ function cabin(frame,glass){
+     }
+     for(let i=-4;i<=4;i++)dot(frame,i%2?gold:silk,.179*i,2.456,s*1.012,.023,.023,.007)
+   }
+-  luna(frame)
++  harp(frame)
+ }
+ 
+ // A flexible glazed gate follows a quarter-circle into each inside pocket.
+diff --git a/art-source/shelf-atlas/display-lab/floor/play.js b/art-source/shelf-atlas/display-lab/floor/play.js
+index f4de10a..1cfc6f3 100644
+--- a/art-source/shelf-atlas/display-lab/floor/play.js
++++ b/art-source/shelf-atlas/display-lab/floor/play.js
+@@ -501,6 +501,12 @@ const views = {
+   sweep:{from:[.34,STEP+1.62,30.38],to:[0,STEP+1.55,21.85]},
+   lantern:{from:[2.24,1.62,9.85],to:[6.35,2.75,7.4]},
+   balconyLift:{from:[6.35,STEP+1.62,2.31],to:[6.35,STEP+1.86,6.4]},
++  // The lift crest. The car parks on the camera's floor, so each view
++  // frames it at one height: 01 past the crane arm, 02 and 03 across the
++  // atrium from the rear rail. Add &eye=cart for cart height.
++  liftCrest:{from:[3.4,2.4,9.4],to:[6.35,3.05,7.42]},
++  liftCrestLoop:{from:[6.35,STEP+1.62,26.4],to:[6.35,STEP+3.0,7.42]},
++  liftCrestAttic:{from:[6.35,top+1.62,26.4],to:[6.35,top+3.0,7.42]},
+   moth:{from:[6.35,STEP+1.62,5.165],to:[6.35,STEP+2.56,0]},
+   atticExit:{from:[6.35,top+1.62,5.174],to:[6.35,top+2.47,0]},
+   lanternView:{from:[6.35,STEP+1.62,7.42],to:[0,STEP+1.89,20]},
