@@ -1,0 +1,14 @@
+ChatGPT Images · original generation
+Job · toys/doodlevolt-stroke-kit
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/doodlevolt/doodlevolt-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/doodlevolt/doodlevolt-scene.png
+
+Prompt
+Create an exuberant high-end catalog photograph of one open, complete boxed drawing kit in landscape orientation, neatly arranged on a charcoal-black studio workbench. Frame the full kit with a little breathing room around every edge. High frontal view, near overhead, hinged lid open wide. Tactile proof that the three specific tools could draw the actual brand identity. 
+
+Reproduce the first supplied colorful lettermark across the entire black inside lid: “DoodleVolt” painted with wide rapid multicolor strokes and bright dry edges, yellow scribbled crown atop the cobalt D with a white streak of bristle marks curving across its top, sharp chisel lightning-bolt V in golden orange, and “ART SUPPLIES” in white hand-painted letters on the underlining charcoal stroke. No additional text. From the second image borrow only colored splashes and torn-paper edges.
+
+In the bottom tray are precisely three REAL tools arranged horizontally in three rows, one tool per row, handles left, tips facing right, each nested in a snug relief socket in a black card insert. Above each tool on black toothy paper show the corresponding sample, uncannily matching its stroke in the lid art. Top row, a butter yellow naked wax crayon with rubbed point, its coarse yellow crown sketch. Middle, a gold chisel marker with a broad orange felt nib exposed and cap posted on the rear, a sharp orange-gold V in two clean slashing strokes. Bottom, a wooden flat paintbrush with silver ferrule, its square bristles loaded with opaque white, a broken white drybrush stripe on a swath of cobalt blue. Correct width and texture in each demonstration. A few torn strips of tinted paper line the corners of the tray, errant wax crumbs and paint flecks kept sparse. Strong light from upper left. No printed words on tools, people, animals, website elements, slogans or other objects. Photograph of an irresistible physical kit.
+
+Original master · 1671 × 941 px · native, no upscaling

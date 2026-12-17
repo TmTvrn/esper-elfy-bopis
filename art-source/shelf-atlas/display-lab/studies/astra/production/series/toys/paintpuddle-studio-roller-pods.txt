@@ -1,0 +1,14 @@
+ChatGPT Images · original generation
+Job · toys/paintpuddle-studio-roller-pods
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/paintpuddle-studio/paintpuddle-studio-scene.png
+
+Prompt
+A square 1:1 studio photograph of a fresh open art kit, looking directly at the front, exactly parallel to the lens, all edges visible against a pale peach paper sweep. The full square warm ivory package is in frame. A compact swirl of toy paint pods with a delightful little applicator demonstration. Sculptural and color-soaked, with room to breathe. 
+
+Across the upper third faithfully re-create “Paintpuddle” once in the first reference's bright, thick, wobbly hand-painted letters with the same irregular heights, color sequence, bristle ridges and dangling drips. Center the widely spaced smaller navy capitals “STUDIO” right underneath. Retain one broad yellow dry brush mark cropped at a top corner and a rose mark at the opposite lower corner, and a single violet asterisk-shaped splat from image two. No other writing or graphics.
+
+At lower left enlarge the original little spiral symbol to be the physical molded display tray. A circular pinwheel of FIVE softly rounded comma-like recessed sockets in thick white board. Four are filled by four removable glossy gouache paint pods nestled against each other like a chunky puzzle in cobalt, lemon yellow, fuchsia and tangerine. The fifth socket, on the right, is visibly empty with tactile cast shadow and a tiny finger notch. The fifth pod is the same shape in luminous teal, just removed and placed on the cream card beside this empty recess. Its small ribbed ink roller projects from one end like the head of a correction tape tool, housing painted with teal. The roller is just touching the end of a curvy freshly rolled teal paint swath across the cream insert. Parallel lines of raised paint are precisely the roller width, catching a little light. Clear distinction between dimensional tools, wet paint, and paper. Soft midday window light, deliberate shadows. No hands, handprints, people, animals, website elements, slogans or extra text.
+
+Original master · 1254 × 1254 px · native, no upscaling

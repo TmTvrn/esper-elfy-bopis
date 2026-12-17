@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-rainbow-panels
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mutation-station/mutation-station-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-rainbow-panels.png
+
+Prompt
+One tight, upright 4:5 product photograph of the Mutation Station letter kit from image one. Take exactly that box as the starting design. The real orange A-shaped creature with the sleepy green lens and the three cobalt fronds peeks out through its window, feet planted wide. Retain its eye socket at the crossbar, big soft toes, small orange bumps, a separate upside-down blue crest with the keyed hole facing us and a matching ribbed coral peg beside the creature in fitted wells. Neatly folded near-black indigo paperboard, fine fibers at the beveled window cut, natural daylight on the clear window. Just a sliver of sidewall.
+The change is to the colored surface and the fit of parts. Translate the creature into a collectible mechanical assembly using lustrous pigmented enamel armor panels just like the final material reference. Keep its organic silhouette and raised scales. At the working joints between orange body, gold ankle cuffs, red-orange toes, green glass eye surround and cobalt crest, cut the fine stepped seams of interlocking plates. Show two little recessed circular locks, a fine dark reveal beneath each plate and a glint of a copper spring at the crest. No borrowed lettering from the finish sample. Broad key, very fine rim, distinct panel thickness and vivid clear colors.
+Preserve the header's exact two lines “MUTATION” over “STATION”. The A in each word is an uncanny miniature of the real toy: same green eye and orange stance, same blue crest, gold cuffs and identical joints. Follow the original letters in image one, including soft ribbed flesh-coral bellows, ivory porous columns, lime tubes and clustered blue domes. Give the other letters their own seams following the boundaries of the toy parts. Keep openings clear, spelling crisp. Use image two for the creature-letter exuberance only. No person, additional initials, other writing, extraneous stickers, extra characters or web controls.
+
+Original master · 1122 × 1402 px · native, no upscaling

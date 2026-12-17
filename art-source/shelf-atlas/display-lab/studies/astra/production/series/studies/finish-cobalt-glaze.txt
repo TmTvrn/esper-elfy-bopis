@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-cobalt-glaze
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/daily-pour-blue-coffee.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/daily-pour/daily-pour-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/daily-pour/daily-pour-scene.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-cobalt-glaze.png
+
+Prompt
+One close product portrait of The Daily Pour’s blue coffee in the unique ring cup from the FIRST image. Use that image as the master. Same utterly simple sculpture: shallow round drinking bowl perched above a thick, wide, upright hollow torus that a local shopper can grip from underneath, seated on its short smooth flared foot. Maintain the exact front elevation and slight downward three-quarter camera: richly blue liquid surface clearly visible, dark pine studio wall visible right through the open center of the ceramic ring. Fill the frame with the entire vessel on a dark pine-green tabletop. Preserve the burnt-orange inner rim, thin cool periwinkle crema, ivory ripple in the center of that intense blue coffee and one narrow descending ribbon of steamed oat milk. Two small curls of steam. 
+Focus on the single physical variation. Fit a gently flaring hand-thrown ceramic sleeve to the outside of the upper bowl. Its top edge stops well below the lip, leaving a generous reveal of powder-blue speckled stoneware, the amber rim and vivid blue drink. Its bottom edge sits precisely where the bowl meets the hollow ring. Give this fitted sleeve a deep lustrous cobalt glaze from the final reference. Frame light pools from midnight ultramarine at its base up through rivers of cornflower and tiny mineral blooms where the liquid thins over wheel lines. Hairline crazing just beneath the surface and a clean narrow toasted clay edge between the glassy sleeve and the unglazed matte grip. Visible thumb drag of glaze near the lower left. Diffused side light and a narrow warm rim. Impress the small stacked serif "The Daily Pour" from image two on a cream maker’s lozenge on this sleeve, its fine pour line running vertically down through the type. No additional words, initials, signs or sample typography. Real editorial craft still life, quiet corner of a cafe. No handle to the side, no utensils, people, websites or overlays.
+
+Original master · 1312 × 1199 px · native, no upscaling

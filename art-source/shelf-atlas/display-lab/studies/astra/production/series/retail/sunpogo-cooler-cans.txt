@@ -1,0 +1,16 @@
+ChatGPT Images · original generation
+Job · retail/sunpogo-cooler-cans
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-drinks.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sunpogo/sunpogo-scene-home.png
+
+Prompt
+Design a wide 2:1 product photograph for a refrigerated endcap at a store checkout. Show three upright chilled aluminum cans on a shallow dark shelf, straight on. All cans are the same size. Set the turquoise one a little forward, the indigo and sunset-orange ones just behind, with all three labels completely visible. Leave visible space above the rolled rims and below the bases. Give the cans believable brushed edges, a fine spray of condensation, two or three larger beads and soft reflected color on the shelf.
+
+Build a fresh wordmark from scratch. Spell “SUNPOGO” in a single compact line of bold cream capitals with springy baseline steps and an open counter in each O. Keep the same lettering on all three fronts. Discard the source rainbow bubble logo and its giant looping S. Borrow the deep, luminous color and energy of the drink scene and the asymmetrical cut-paper shapes of the home scene. Give each can a different invented ingredient with a silhouette recognizable through cooler glass. Use a hollow golden coil on turquoise, a stack of pink floating discs on indigo and a clear blue four-lobed prism on orange. Make each shape big enough to survive a grayscale thumbnail.
+
+Use focused cold light from above and a warm edge from the right. Keep reflections off the lettering. Show the product family against a clean dark ground with a single blurred color sweep. Only text is “SUNPOGO” on each can. No familiar fruit, people, health claims, website elements, perfume bottles, reusable flasks, price labels or full store interior.
+
+Treat these reference boards strictly as color rhythm. Draw your own brand. Prioritize exact spelling SUNPOGO as one high contrast row with all seven cream letters, all caps, clean cuts in the stems. Build a clean large emblem below the brand on each can from layered shapes, sharp-edged shadow under the curling paper and two small spot-varnish dew spheres. At toy store shelf distances the three distinct ingredient silhouettes still stand out against a single deeply saturated ground color on each can. Charmingly extraterrestrial. Extra wide 2:1, crisp, appetizing and spare.
+
+Original master · 1774 × 887 px · native, no upscaling

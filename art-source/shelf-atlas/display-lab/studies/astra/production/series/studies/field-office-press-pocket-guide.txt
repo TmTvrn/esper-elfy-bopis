@@ -1,0 +1,15 @@
+ChatGPT Images · original generation
+Job · studies/field-office-press-pocket-guide
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/field-office-press/field-office-press-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/vitreel.jpg
+
+Prompt
+Create a portrait-format still life of an actual pocket-sized paper field guide, half pulled from a waxy olive drill canvas hiking pack pocket. A thoughtful outdoor editorial photograph taken very close, no horizon, the pack fills the entire background. Use the publisher logotype from image 1, the strong analog print composition of image 2, and the specific stained-glass hovering lifeform in image 3. Nothing from the website UI. Sun skims diagonally across the paper and fabric. A single brass bar tack or rivet and waxed canvas seams give scale. 
+
+Above the slanted lip of the pocket a beautifully printed rectangular folding pamphlet sits askew, covers most of the frame, in crisp focus. Top masthead, recreate exactly the style: warm ivory high contrast serif “Field” over “Office” on dense black, immediately beside it black italic “Press” on a vermilion block. Thin grayscale step wedge and one fine registration cross above Press. No tiny filler type, dates or codes. Underneath the masthead print a bravura two-dimensional lithographic illustration of Vitreel hovering above a trail of angular colored fragments on warm natural paper. Preserve the pointed cobalt side panels, narrow red central facets, plum leading and single almond-shaped amber eye with slit pupil as seen in the third supplied image. Broken ink, subtly off-register oxblood red and cobalt, faint halftone shadows. Alongside the shards set “VITREEL” once in narrow vermilion capitals, like a specimen caption. 
+
+A lower right corner of this accordion leaflet folds out over the pocket lip, revealing part of a bold graphic route map in cobalt ink with a meandering line through fine blue contours, simple dots for stops, no words or numerals. Give it one proud worn fold, soft crease shadow and chipped ink. Palette of weathered olive, cream, black, cobalt and vermilion. Only the two names printed, no other text, photos, people, Earth life, mock website or decorative presentation frame.
+
+Original master · 1024 × 1536 px · native, no upscaling

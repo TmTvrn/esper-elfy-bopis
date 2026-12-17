@@ -1,0 +1,20 @@
+ChatGPT Images · original generation
+Job · toys/mutation-station-letter-kit
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mutation-station/mutation-station-scene.png
+art-source/shelf-atlas/display-lab/casting/refs/bubblepox.jpg
+art-source/shelf-atlas/display-lab/casting/refs/plasmo.jpg
+
+Prompt
+Single vertical 4:5 studio product photo of a snap-together creature alphabet toy on a deep indigo tabletop against a midnight cyclorama. The whole upright folding carton fits comfortably inside frame. Almost straight-on, one narrow sliver of right sidewall and a short grounded shadow, tactile matte black board, clean folded corners, subtle gloss spot print. Hard side kick on the little molded details, broad frontal key keeps the colors punchy. No competing graphics.
+
+The core visual idea — a shopper can spot the character in the name, and then discover the exact same toy assembled in the box. Feature a capital letter A that is an original one-eyed creature. Its main body is an unmistakable warm ORANGE pebbled plastic A with two broad flat splayed orange feet joined by an orange crossbar. A single round green lens eye nestles right in the triangular opening. The half-lowered tilted upper eyelid and a few raised bumps in the molded skin give it the sleepy expression from reference two. A detachable COBALT BLUE crest of three smooth rounded lobes slots into the orange apex. No arms or mouth. Remember this exact design for BOTH uses.
+
+TOP HALF of the carton. Rework the first reference's sculpted lettering to print precisely these two full lines of title with even baselines:
+“MUTATION”
+“STATION”
+Large readable chunky hand-built letterforms filling the header. THE FOURTH LETTER of the first line is the orange creature A with a green eye and three-lobed blue crest. Every other letter is a different construction of kit parts. Alternate short ribbed coral bellows, pebble-studded cobalt domes, smooth ivory couplers, translucent lime joint tubes with fine internal branching gold channels like the third reference. Clear letter gaps and open counters. No other text anywhere.
+
+BOTTOM HALF. A broad low rectangular display window with rounded corners, a neat die cut edge and clear PET. In the largest tray well at left, present the exact assembled orange A from the title as a real freestanding toy, eye and feet facing us, crest attached, all visible. In two individual smaller fitted wells at right show only two pieces. One matching spare cobalt crest turned over with a single D-shaped socket visible on its underside, and one coral ribbed connector with a matching D-shaped peg aimed up toward that socket across a slim gap. Localized reflection along the window flange leaves all parts clear. No people, familiar animal parts, gore, unrelated eyes, foil bag, internet graphics, badges, slogans, instructions, arrows or items outside the box.
+
+Original master · 1122 × 1402 px · native, no upscaling

@@ -1,0 +1,13 @@
+ChatGPT Images · original generation
+Job · studies/finish-bubble-gel
+Reference material from repository root
+art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-bottle-lineup.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-logo.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/sipzip/sipzip-scene-bottles.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-bubble-gel.png
+
+Prompt
+Tall 1:2 studio product photograph of ONE bottle. Move very close to the gorgeous transparent fuchsia reusable flask in the middle foreground of image one. Show its entire rounded silhouette, cap, short angled drinking spout and softly rounded foot with a snug margin. Retain the precise shape, proportions, scale, camera just above shoulder level, bright ivory sweep and long colored shadow of the masters. The magenta cylinder contains pure clear drinking water, STILL and perfectly bubble-free. A level straight waterline is visible just below its shoulder. Its smooth wall and concentric bottom molding glisten in the studio light.
+The special finish is confined to one thick, softly rounded diagonal grip band wrapped ON THE OUTSIDE of the cylinder, replacing that frosted one, same rising angle from left to right. The band is an independently sealed crescent-section silicone tube three fingers wide. Keep a narrow frosted gasket at each edge and a subtle contact shadow. The band contains a bright continuous color transition from amber via coral, hot pink and chartreuse to marine blue. Borrow the optical behavior of the last reference's rainbow gel: a FEW sharp, perfectly round air pearls of unequal sizes trapped in the band, widely spaced, internal refraction through the thicker regions, one diffused ribbon reflection plus a thin white rim. A sliver of matching gradient band visible through the empty clear portion at the back helps the viewer see how it wraps. One small, clear inlaid "SipZip" near the bottle foot in the colorful, filled tubular lettering of the second reference, loop on cyan S and orange Z. No scattered bubbles elsewhere, no liquid spills. No other copy, initials or sample shapes. No person or overlay, no companion bottles, no web layout.
+
+Original master · 887 × 1774 px · native, no upscaling
