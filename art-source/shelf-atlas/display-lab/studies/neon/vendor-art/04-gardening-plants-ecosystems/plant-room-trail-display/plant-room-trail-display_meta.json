@@ -1,0 +1,24 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "plant-room-trail-display",
+  "job_id": "gear/plant-room-trail-display",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/plant-room-trail-display.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/plant-room/plant-room-scene.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zipzap-camp-goods/zipzap-camp-goods-scene.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 754088,
+  "sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Hero composition links living alien specimen, toy, and trail pack seamlessly: three hollow green ribbon loops rising from a scuffed terracotta pot inside a thin brass arch on dark evergreen paper and terracotta tile floor, inner mist cups holding translucent amber beads with one droplet falling mid-air, matching molded green 3-loop play toy with visible molding seam at lower left, and cropped indigo canvas trail pack at lower right carrying an embroidered 3-loop patch. Crisp warm ivory stacked serif 'The Plant Room.' with rectangular emblem and ochre disk / clay-red semicircle. Minor note: the tiny framed emblem beside the title retained a leafy stem from the source logo reference, while hero plant, toy, and patch are 100% pure alien 3-loop species; zero animals, people, or extra text.",
+  "prompt": "Create one vertical 4:5 poster for “The Plant Room” in a toy store on another world. Carry over the second reference’s dark evergreen paper, thin brass arch, warm terracotta floor and soft light from one side. Put an extraordinary living plant at the center of the arch. Three hollow, flattened green bands rise from one low clay pot and fold back into themselves at different heights. Their inner surfaces hold translucent amber beads of mist in tiny cups. Show a single bead about to fall into the next cup. Keep a clear opening inside each loop.\n\nRecreate the first reference’s small botanical emblem beside the title. Press a single slender stem of this alien specimen into a tall, narrow rectangular frame. Let one curled band cross the frame edge. Near the foot of the stem, keep the flat ochre disk over a clay-red semicircle. Match the source’s elegant stacked serif lettering for “The Plant Room” in warm ivory against the dark ground.\n\nAt the base, show a small molded play version with three soft interlocking loops. A cropped indigo trail pack enters at lower right carrying a sewn patch of the very same three-loop silhouette, using the thick thread and rugged canvas of the third reference. Scuff the clay, let the toy show its fine molding seam and catch highlights in the mist. Keep the living plant dominant. Exclude Earth foliage, animal faces, people, extra words, web controls and physical poster frames."
+}

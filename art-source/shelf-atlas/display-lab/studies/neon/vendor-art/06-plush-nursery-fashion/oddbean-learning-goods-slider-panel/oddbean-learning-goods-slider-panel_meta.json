@@ -1,0 +1,23 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "oddbean-learning-goods-slider-panel",
+  "job_id": "toys/oddbean-learning-goods-slider-panel",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/oddbean-learning-goods-slider-panel/oddbean-learning-goods-slider-panel_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/oddbean-learning-goods-slider-panel.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/oddbean-learning-goods/oddbean-learning-goods-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-sensory-grips.png"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 659620,
+  "sha256": "e6d878f264bd0ac04568e443f54b91bed067346297b62b45c55a6c40d620956b",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Square-to-camera overhead photo of tactile sensory activity panel seated in an open cream retail tray. Builds exact seven-letter 'Oddbean' from chunky rounded letter toys in reference color order (plum O, teal d, orange d, blue b, yellow e, magenta a, teal n) above crisp raised multicolored 'LEARNING GOODS' rail. All controls visibly captive: rolling orange sphere inside plum O, stippled vertical plunger on teal d, yellow slider midway up straight track on blue b, parallel-ridged sideways purple thumb piece on yellow e, with molded dimples and rubber ribs aligned to motion under soft side light. Zero signatures, extra letters, hands, animals, or web graphics.",
+  "prompt": "Photograph a single tactile activity panel in an open cream retail tray, square to camera. Build “Oddbean” from the seven chunky, rounded letter toys in the first reference. Preserve their color order and the small raised “LEARNING GOODS” rail underneath. Make every control visibly captive.\n\nSet a rolling orange sphere inside the plum O. Give the teal d a stippled vertical plunger and the blue b a yellow slider midway up its straight track. Add parallel ridges to the sideways purple thumb piece on the yellow e. Borrow the second image’s molded dimples and rubber ribs only, aligning each grip texture with its movement. Use soft side light for legibility. No signatures, extra letters, hands, animals or web graphics."
+}

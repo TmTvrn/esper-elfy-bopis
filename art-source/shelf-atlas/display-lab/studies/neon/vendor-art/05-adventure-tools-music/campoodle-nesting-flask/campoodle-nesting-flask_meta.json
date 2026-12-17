@@ -1,0 +1,23 @@
+{
+  "lane": "05-adventure-tools-music",
+  "job_id": "gear/campoodle-nesting-flask",
+  "slug": "campoodle-nesting-flask",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/campoodle-nesting-flask/campoodle-nesting-flask_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/gear/campoodle-nesting-flask.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/campoodle-outdoors/campoodle-outdoors-scene.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 587514,
+  "sha256": "96ea981dfe41a080fc835bfa7bf5a731cea194ae35f8393450d86ea9372dbe86",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Approved on first pass. Portrait 3:4 campaign print on warm ivory paper with crisp multicolor rounded 'Campoodle Outdoors' wordmark preserving nested contour lines inside C and O's; teal trail flask with violet loop cap nested inside speckled cream mug; bright orange trail curves down flask, meets the alignment mark and molded turning arrow on the mug rim, and continues to the striped tent; multicolor ribbon bands echo along bottom edge with crisp morning handle shadow. Zero dogs/poodles, zero Earth animals, zero people, zero extra text. Marked would_benefit_from_2k=false as clean bold vector wordmark and smooth matte ceramic/metal surfaces read sharply at native 864x1152.",
+  "prompt": "Create a portrait 4:5 campaign print for “Campoodle Outdoors”. Give the rounded multicolor wordmark room to breathe on warm ivory paper. Keep the nested contour lines inside the C and O. Photograph one teal trail flask with a violet loop cap and a speckled cream mug nested around its base. A bright orange route curves down the flask, meets a small alignment mark on the mug rim and continues across the mug to a striped tent. Mold a short turning arrow into the rim to show the map puzzle. Echo the scene’s colored bands along the lower edge. Let the handle cast a crisp morning shadow. No models, terrestrial wildlife, other text or navigation."
+}
