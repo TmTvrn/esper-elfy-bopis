@@ -1,0 +1,29 @@
+# Save Sparky · choosing the next sculpt
+
+[Next candidates](next.md) · [All models and placements](inventory.tsv) · [Current claims](claims.tsv) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7818394977)
+
+Use the Gallery number from the [source roster](../../../art-source/shelf-atlas/display-lab/casting/roster.tsv). The numbers have gaps. Neon takes the pictured 1–120 group, Astra the higher numbers. The separate boss, companion and part records have no Gallery JPEG. Use the packed figure and any available model source when reviewing those. Keep the 15 part records with their parent designs.
+
+1. Check the team thread before claiming a group. Add the exact model IDs to `claims.tsv` and remove them when the group ships or changes hands. The shortlist skips those IDs. Claims never change the recorded state of a model.
+2. Open a portrait or pack from the shortlist. The home links require the [private lab](../../../art-source/shelf-atlas/display-lab/README.md) on port 5199. Choose Explore store. Compare a staged replacement with the existing shelf and hand view. Use `&cast=original` to inspect a packed fallback. Shardling has its own geometry throughout.
+3. Preserve identification, contact points, scale, facing and color at every stop. Check separate glass layers and moving uses before replacing the model. Keep the original pack available.
+
+## Reading the inventory
+
+One row per source ID. Paths start at [display-lab](../../../art-source/shelf-atlas/display-lab/). The [floor ledger](../../../art-source/shelf-atlas/display-lab/tools/casting.mjs) supplies actual placements. The [proposed home](../../../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) is a starting point for review.
+
+- **State** records the default in a complete Git LFS checkout. `custom` means a built-in sculpt. `GLB` means a selected external sculpt. `packed` means the original mesh. `reserve` means no current placement. A build missing optional assets can fall back to another edition or the pack. These states say nothing about visual approval.
+- **Stops** lists each visit key and its copy count. `windows` counts numbered storefronts such as front34. `displays` counts other placements including demonstrations. `pickable` counts stationary copies eligible for inspection, including those in windows. The largest scale is the floor’s size parameter in metres. It can span arms or wings.
+- **Geometry** includes the active source in `cast`, the original pack in `pack` and triangle counts per model, including glass. The GLB count is blank for built-in models and original packs. Each entry in `review_glb` has a corresponding count in `review_tris`. A comparison mode appears only when the lab loads that exact candidate. These files remain separate from source packs.
+- **Next** groups candidates by source. The shortlist shows up to eight per group. Track reserves, parts, window-only appearances and pending reviews separately. Display size and repetition indicate where a change will be visible. A small triangle count alone cannot settle a likeness review.
+
+## Refresh after a floor or casting change
+
+Run from the repository root using Node 22 or later with the private Gallery, four cast packs and Neon GLBs fetched through Git LFS. No package install is needed to build the report.
+
+```sh
+node coordination/vendor/roster/build.mjs
+node coordination/vendor/roster/build.mjs --check
+```
+
+The builder reads the [custom selector](../../../art-source/shelf-atlas/display-lab/floor/drippet.js), [GLB selector](../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js), the first 13 manifest entries, Batch 5 and new deliveries in `studies/neon/vendor-art/sculpts/`. It rewrites only `inventory.tsv` and `next.md`. The check compares both without writing. If the selector format changes, update the small source reader before refreshing.
