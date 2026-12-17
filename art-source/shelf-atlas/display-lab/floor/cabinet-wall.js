@@ -4,6 +4,7 @@ import { nameplate as name } from './nameplate.js'
 // gold proscenium of 009. The two open doors frame the Countess and her crown.
 const ink='#150f27',berry='#351139',plum='#65195f',velvet='#902862',rose='#f36391'
 const violet='#7540bc',lilac='#ca9cff',enamel='#fff3dc',gold='#efb555',brass='#995328'
+const recess='#0f1d3a',plinth='#101e3a'
 const fir='#123140',teal='#137575',lime='#cafa47',mint='#75ffc5'
 const {PI,sin,cos}=Math
 const dolls=[
@@ -45,7 +46,7 @@ function build({box,put,ball,logo,figure,label,art}){
     ids.forEach((id,i)=>{
       const x=left+(i+.5)*pitch,z=(row?1.344:1.381)+.074*cos(i*2.324+row*2)
       const trim=split?lime:i%2?lilac:rose, paper=split?fir:i%2?berry:plum
-      const inside=split?teal:[violet,velvet,plum][(i+row)%3]
+      const inside=split?recess:[violet,velvet,plum][(i+row)%3]
       box(x,y+h/2,z-.585,w,h,.048,inside)
       for(const s of [-1,1]){
         const edge=x+s*(w/2-.013)
@@ -58,7 +59,9 @@ function build({box,put,ball,logo,figure,label,art}){
       logo(split?'grins':'cabinet',x,y+h-.04,z+.026,w*.8,.126)
       const base=.123+.035*((i+row)%2)
       round(x,y+base/2,z-.209,w*.851,base,.509,paper)
+      // Keep the bright trim on the rim, away from the five pale claws.
       round(x,y+base-.012,z-.209,w*.87,.024,.518,trim)
+      if(id==='seam_stalker')round(x,y+base-.004,z-.209,w*.865,.011,.515,plinth)
       label(name(id),x,y+.055,z+.059,0,w-.039,.088,paper,enamel)
       const size=Math.min(w-.061,h-base-.102)
       figure(id,x,y+base,z-.193,size,facing[id]??-.158*x)
@@ -159,6 +162,7 @@ function build({box,put,ball,logo,figure,label,art}){
   ]){
     round(x,(1.827+y)/2,z,width,y-1.827,.789,fir)
     round(x,y-.019,z,width,.037,.798,lime)
+    if(id==='seam_stalker')round(x,y-.003,z,width*.991,.01,.794,plinth)
     figure(id,x,y,z,size,facing[id])
     label(name(id),x,1.768,1.514,0,width-.05,.113,ink,mint)
   }

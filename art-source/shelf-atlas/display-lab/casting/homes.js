@@ -65,12 +65,13 @@ function show(row,changes){
   if(replaced)detail.append(make('p','Replaced at '+replaced.stop+' with a '+replaced.prop.toLowerCase()+'.','note'))
   if(id==='mab_milktooth'||id==='seam_stalker'){
     const compare=make('p',null,'note')
-    compare.append(link('Inspect the revised cast','../floor/?visit=cabinet&toy='+id+'&cast=neon2'),
+    compare.append(link('Inspect the finished pair','../floor/?visit=cabinet&toy='+id+'&cast=neon3'),
+      '  ·  ',link('Before the shading fix','../floor/?visit=cabinet&toy='+id+'&cast=neon2'),
       '  ·  ',link('First Neon study','../floor/?visit=cabinet&toy='+id+'&cast=neon'),
-      '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon2'))
+      '  ·  ',link('Compare at cart height','../floor/?shot=cabinet&eye=cart&cast=neon3'))
     detail.append(compare)
   }
-  if(['wax_wailer','bell_crawler','peony','brack'].includes(id)){
+  if(['wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }

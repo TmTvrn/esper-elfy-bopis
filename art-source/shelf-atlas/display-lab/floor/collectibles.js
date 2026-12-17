@@ -6,10 +6,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { castGeometry } from './drippet.js'
 import { shardling } from './shardling.js'
 import { packs } from './cast-packs.js'
+import { cabinetPair } from './cabinet-casts.js'
 import { sheets } from './brand-sheets.js'
 
 export async function addCollectibles(scene,accents,track,paint,moving,inspection,cast){
   const originalCast=cast==='original'
+  const pair=cabinetPair(cast,document.querySelector('meta[name="lab-cabinet"]')?.content==='neon3')
   const stamp=new Object3D()
   function batch(name,geometry,material,items,aspect,maxDistance){
     if(!items.length)throw Error('Unused wall asset '+name)
@@ -52,12 +54,11 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
       // Keep the baked source intact for direct comparison. Shelf and
-      // hand inspection must register the same geometry under Gallery 14.
+      // hand inspection must register the same geometry as the toy in the display.
       let geometry=castGeometry(toy,originalCast)
       let material=glass?clear:painted
-      if((cast==='neon'||cast==='neon2') && (model==='mab_milktooth'||model==='seam_stalker')){
-        const path=model==='mab_milktooth'?'mab-milktooth/mab_milktooth':'hushlurk/hushlurk'
-        const file=cast==='neon2'?'round-2/'+path+'_r2.glb':path+'_study.glb'
+      if(pair&&Object.hasOwn(pair,model)){
+        const file=pair[model]
         const url=new URL('../studies/neon/'+file,import.meta.url)
         const {scene}=await new GLTFLoader().loadAsync(url.href)
         const study=scene.getObjectByName(model)

@@ -1,15 +1,28 @@
-// Contract for the original GLBs in 1359258 and the revisions in 298bfed. Read only
+// Contract for the original GLBs in 1359258 and revisions 298bfed and fe43c69. Read only
 // the known glTF layout of this handoff. Never load scripts or external URIs.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
+import {cabinetCasts,cabinetPair} from '../floor/cabinet-casts.js'
+
+test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
+  assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
+  assert.equal(cabinetPair(null,false),null)
+  for(const key of ['original','constructor','__proto__','other'])assert.equal(cabinetPair(key,true),null)
+  for(const [key,pair] of Object.entries(cabinetCasts)){
+    assert.equal(cabinetPair(key,true),pair)
+    for(const [model,file] of Object.entries(pair))assert.ok(studies.some(([path,id])=>path+'.glb'===file&&model===id))
+  }
+})
 const studies=[
   ['mab-milktooth/mab_milktooth_study','mab_milktooth',3978,2167],
   ['hushlurk/hushlurk_study','seam_stalker',1522,819],
   ['round-2/mab-milktooth/mab_milktooth_r2','mab_milktooth',4204,2298],
-  ['round-2/hushlurk/hushlurk_r2','seam_stalker',1362,751]
+  ['round-2/hushlurk/hushlurk_r2','seam_stalker',1362,751],
+  ['round-3/normal-recess-check/mab_milktooth_r2_normals_fixed','mab_milktooth',4204,2298],
+  ['round-3/normal-recess-check/hushlurk_r2_normals_fixed','seam_stalker',1362,751]
 ]
 function read(name){
   const b=readFileSync(new URL('../studies/neon/'+name+'.glb',import.meta.url))
@@ -74,7 +87,7 @@ function intersections(triangles){
 const {accents}=buildFloor()
 for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two placements and self-contained PBR maps',t=>{
   const {doc,bytes,pos,uv,normals,indices}=read(name)
-  const revised=name.startsWith('round-2/')
+  const revised=name.startsWith('round-')
   assert.deepEqual(doc.nodes,[{mesh:0,name:id,...revised?{extras:{model:id,study:'neon-round-2'}}:{}}])
   assert.ok(doc.buffers.every(buffer=>!buffer.uri))
   assert.equal(doc.materials.length,1)
@@ -85,6 +98,27 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
     const png=bytes(img.bufferView)
     assert.equal(png.readUInt32BE(16),1024)
     assert.equal(png.readUInt32BE(20),1024)
+  }
+  if(name.startsWith('round-3/')){
+    // A normal split can renumber vertices but every painted triangle
+    // should still have exactly the same footprint on the surface.
+    const source=read(studies.find(([path,model])=>path.startsWith('round-2/')&&model===id)[0])
+    for(const key of ['POSITION','TEXCOORD_0']){
+      const fixed=key==='POSITION'?pos:uv,old=key==='POSITION'?source.pos:source.uv
+      assert.deepEqual(indices.map(i=>fixed[i]),source.indices.map(i=>old[i]),key)
+    }
+    doc.images.forEach((map,i)=>assert.ok(bytes(map.bufferView)
+      .equals(source.bytes(source.doc.images[i].bufferView)),map.name))
+    for(let j=0;j<indices.length;j+=3){
+      const face=indices.slice(j,j+3)
+      const [a,b,c]=face.map(i=>pos[i])
+      const [x,y,z]=b.map((n,i)=>n-a[i]),[u,v,w]=c.map((n,i)=>n-a[i])
+      const normal=[y*w-z*v,z*u-x*w,x*v-y*u]
+      for(const i of face){
+        const projection=normal.reduce((sum,n,k)=>sum+n*normals[i][k],0)
+        assert.ok(projection>0,'reversed normal at triangle '+j/3)
+      }
+    }
   }
   assert.ok([...pos,...uv,...normals].flat().every(Number.isFinite))
   assert.ok(uv.flat().every(n=>n>=0&&n<=1))

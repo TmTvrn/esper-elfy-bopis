@@ -1,12 +1,13 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {cabinetCasts} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
+const study=file=>lab+'studies/neon/'+file
+const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
 const allow = [
-  /^art-source\/shelf-atlas\/display-lab\/studies\/neon\/(?:mab-milktooth\/mab_milktooth_study|hushlurk\/hushlurk_study)\.glb$/,
-  /^art-source\/shelf-atlas\/display-lab\/studies\/neon\/round-2\/(?:mab-milktooth\/mab_milktooth_r2|hushlurk\/hushlurk_r2)\.glb$/,
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
@@ -29,8 +30,15 @@ function floorPage(html) {
   const scenes=fs.existsSync(dir) ? fs.readdirSync(dir,{withFileTypes:true})
     .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
     .map(entry=>entry.name.slice(0,3)) : []
+  const pair=Object.values(cabinetCasts.neon3).every(file=>{
+    const name=path.join(root,study(file))
+    // A Git LFS pointer is a short text file, even when it ends in .glb.
+    try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
+    catch {return false}
+  })
   return html.replace('<head>', `<head>
     <base href="/game/">
+    <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
@@ -81,7 +89,7 @@ http.createServer(async (req, res) => {
   const floor = rel === lab + 'floor/'
   const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'
-  else if (!allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+  else if (!cabinetFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
   const file = path.join(root, rel)
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
