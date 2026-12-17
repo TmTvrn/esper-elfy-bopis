@@ -74,7 +74,7 @@ const tickets=new Map([
   ['TRON (JAPAN)  $39.99','GLASSWAKE  $39.99'],
   ['TRON','GLOWOUT'],['MISSILE ATTACK','REDLINE'],['HAMBURGER','PIPKIN POP'],
   ['MACHINE MAN','ARC GAUNTLET'],
-  ['MICROVISION CARTRIDGES $19.99','GEM GOBBLE CARTRIDGE $19.99'],
+  ['MICROVISION CARTRIDGES $19.99','GEM GOBBLE  $19.99'],
   ['IMPORT GAMES FROM JAPAN','ARC GAUNTLET  $59.99'],
   ['TABLETOP LSI GAMES $34.99 - $59.99','TABLETOP GAMES $34.99 - $59.99'],
   ['HANDHELD GAMES · TRY ME COUNTER','POCKET PIXELS   •   Z-PIX 64'],
@@ -104,6 +104,10 @@ export function counterDisplay(b){
     const text=tickets.get(p.text)
     if(text){
       changed=true
+      // The cockpit poster has a central stem in front of the riser.
+      // Clip this price to its front, between the two playable units.
+      if(p.text==='MICROVISION CARTRIDGES $19.99')
+        return {...p,text,z:.038,w:.382,h:.046,bg:'#22183e',fg:'#fff4cd',bold:true}
       return {...p,text}
     }
     const key=keyFor(b,p)

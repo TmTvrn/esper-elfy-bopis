@@ -92,6 +92,19 @@ test('the two standees, other departments and pocket units advertise the product
   assert.doesNotMatch(labels(pocket).join(' '),/TRON|MISSILE|HAMBURGER|MACHINE MAN|JAPAN|MICROVISION/)
 })
 
+test('the Gem Gobble ticket sits on the poster stem, clear of both demo stands',()=>{
+  const b=bay('11')
+  const price=b.prims.find(p=>p.text==='GEM GOBBLE  $19.99')
+  const stem=b.prims.find(p=>p.kind==='box'&&p.x===0&&p.w===.012&&p.y===.965)
+  assert.ok(Math.abs(price.z-.002-stem.z-stem.d/2)<1e-8)
+  assert.ok(price.y>=stem.y&&price.y+price.h<=stem.y+stem.h)
+  for(const p of b.prims){
+    if(!['pack','box'].includes(p.kind)||p===stem||p.z+p.d/2<=price.z-.002)continue
+    if(p.y>price.y+price.h||p.y+p.h<price.y)continue
+    assert.ok(Math.abs(p.x-price.x)>(price.w+p.w)/2)
+  }
+})
+
 test('direct cart and standing sights reveal each insert with its own illustration and title',()=>{
   for(const eye of new Set([.95,1.62,PLAYER.eyeHeight]))for(const turn of [false,true]){
     for(const b of displays){
