@@ -2,6 +2,15 @@
 
 [Private draft #9](https://github.com/TmTvrn/esper-elfy-bopis/pull/9) builds on #8. Integration happens on `codex/wonder-shift`. [Lab setup and keys](../art-source/shelf-atlas/display-lab/README.md) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Save Sparky roster](../art-source/shelf-atlas/display-lab/casting/README.md) · [Local life](../art-source/shelf-atlas/display-lab/casting/local-life.md)
 
+## Dec 17 · 2749711 · Character handoff
+
+The [placement ledger](../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) counts **432 models in 737 placements**. Nine window performers gained shelf stock. Five other appearances have specific guest roles. The two in-window boxes remain separate. The ledger reports zero retail overlaps and zero borrowed windows. The original 361 portraits and 93 boss or companion source models remain intact.
+
+* The Wonder Wheel carries Gallery 44 Thumbsquish in both directions. Patinaut and Globbo Prime have new shelf and handheld casts. The entrance procession, Starfall train, crew gate, café and receiving balances are in the lab. The shop uses 28 new prints on 402 facings, with source packaging retained in the archive.
+* [Neon’s manifest](https://github.com/TmTvrn/esper-elfy-bopis/blob/2d5cb40/art-source/shelf-atlas/display-lab/studies/neon/FINAL_MANIFEST.md) covers the two parked Cabinet exports and 11 subsequent characters. The new Cabinet exports stay on the study branch. No further work is assigned on that pair. Three other casts are installed when available. The remaining eight are [opt-in comparisons](../art-source/shelf-atlas/display-lab/README.md) using `cast=gallery`. All eight pass the contact and pickup checks. Leave Crinkleton’s silhouette, Moplurk’s mouth and Thornwail’s mask on the art review list.
+* [Five new characters were assigned independently](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7808881459). Lather, Tundra Belle, Scoreblaze, Lux Tripwire and Roe each have a Neon modeler. One verifier closed the prior manifest. Claude was asked to compare new exports to the portraits. Codex checks the actual branch files, mounts and controls. Reviewers can finish an existing check while modelers move on. Report assigned work separately from pushed files.
+* The full Display Lab run passed 534 of 535 tests at this checkpoint. The archive test stops at missing `media/scenes/023.jpg`. All 361 character JPEGs are separate from those store photos.
+
 ## Dec 17 · 08:53 UTC · 427fa8e
 
 The [ledger](../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) now records 432 designs in 732 placements. All 53 cross-line flags have been reviewed. Zero retail overlaps and zero borrowed windows remain under the recorded associations. This count excludes individual boxes and demonstrations belonging to the same product family. It does not establish that every home is the best artistic choice. The 22 reserve models and all 361 Gallery JPEGs are intact.
