@@ -1,0 +1,69 @@
+{
+ "job_id": "retail/eclipse-atelier-grove",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "hang tag",
+ "carrier_reason": "Hanging cloak: tall hang tag, cloak face on the front with the ECLIPSE ATELIER lettering below it so the brand reads at shelf size.",
+ "package_format_spec": "hang 600x1100x100",
+ "carrier_mm": {
+  "W": 60,
+  "H": 130
+ },
+ "provisional_size": true,
+ "holes": [
+  "hang tag: Ø5 mm punched hole centred 30,7 mm and a 10 × 1.6 mm string slot centred 30,13 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#121214",
+ "back_copy": {
+  "text": "An ivory hooded cloak with a sweeping bell hem, hung on a slender open crescent.",
+  "words": 15,
+  "source": "astra/production/series/retail/eclipse-atelier-grove.txt: ivory hooded cloak, asymmetric bell hem, open crescent hanger",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "a2469b510681c57f9ce8538a16360d216fc584e2063d0186a2dc821a22e29684"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "85da03fc3a702dfcb1c8ea8ddd92f62e1cc387d66d71824b040c25d8ff0f3cd6"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__eclipse-atelier-grove/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "f217654b15bc6dfb28ee0a933382185f9714a0f8dfd23fc6b32bedd051988a7c"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "efcb15f2faad17e256bd3504b91435b4f015e2445d043152f934879011824efa"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

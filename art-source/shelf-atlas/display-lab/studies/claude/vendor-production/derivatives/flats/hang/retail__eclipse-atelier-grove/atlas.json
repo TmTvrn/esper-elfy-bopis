@@ -1,0 +1,61 @@
+{
+ "job_id": "retail/eclipse-atelier-grove",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 7.7538,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    465,
+    1008
+   ],
+   "size_mm": [
+    60,
+    130
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.46191,
+    0.99219
+   ],
+   "uv_gl": [
+    0.00781,
+    0.00781,
+    0.46191,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    481,
+    8,
+    465,
+    1008
+   ],
+   "size_mm": [
+    60,
+    130
+   ],
+   "uv": [
+    0.46973,
+    0.00781,
+    0.92383,
+    0.99219
+   ],
+   "uv_gl": [
+    0.46973,
+    0.00781,
+    0.92383,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/retail__eclipse-atelier-grove/flat.svg"
+}

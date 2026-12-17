@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="116.00mm" height="136.00mm" viewBox="0 0 116.00 136.00">
+<title>retail/velvet-zip-letter-pockets · header card · Provisional size 110 × 60 mm</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="bleed-back"><rect x="0.00" y="0.00" width="116.00" height="63.00"/></clipPath><g id="art-back" clip-path="url(#bleed-back)"><rect x="0.00" y="0.00" width="116.00" height="66.00" fill="#24091c"/><g transform="translate(58.00 33.00) rotate(180) translate(-55.00 -30.00)"><svg x="46.82" y="17.00" width="16.36" height="12.00" viewBox="53.60 37.43 429.63 315.08">
+
+
+<defs>
+<text id="t3-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="269.55" y="146.08" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="t3-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="269.55" y="312.06" text-anchor="middle" xml:space="preserve">Zip</text>
+</defs>
+
+<g id="t3-type-line-1-layers"><use xlink:href="#t3-type-line-1" fill="#1a1020" stroke="#1a1020" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#t3-type-line-1" fill="#ec2a8a" stroke="#ec2a8a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="t3-type-line-2-layers"><use xlink:href="#t3-type-line-2" fill="#1a1020" stroke="#1a1020" stroke-width="22" stroke-linejoin="round"/><use xlink:href="#t3-type-line-2" fill="#8a3fd8" stroke="#8a3fd8" stroke-width="10" stroke-linejoin="round"/></g>
+</svg><text id="copy" x="55.00" y="35.40" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.40" font-weight="500" font-style="italic" fill="#f6f0e4"><tspan x="55.00" dy="0">Initial pockets for your own letter, lined up beside</tspan><tspan x="55.00" dy="4.49">one oversized magenta zip.</tspan></text><text x="55.00" y="46.50" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.10" font-weight="600" fill="#f6f0e4"><tspan x="55.00" dy="0">Provisional size 110 × 60 mm</tspan></text><svg x="33.00" y="48.50" width="44.00" height="7.41" viewBox="0.0 0.0 380.0 64.0">
+
+
+<defs>
+<text id="sm4-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="sm4-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="sm4-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
+<g id="sm4-study-mark-line-1-layers"><use xlink:href="#sm4-study-mark-line-1" fill="#c02c46"/></g>
+<g id="sm4-study-mark-line-2-layers"><use xlink:href="#sm4-study-mark-line-2" fill="#c02c46"/></g>
+</svg></g></g>
+<clipPath id="bleed-front"><rect x="0.00" y="63.00" width="116.00" height="63.00"/></clipPath><g id="art-front" clip-path="url(#bleed-front)"><rect x="0.00" y="60.00" width="116.00" height="66.00" fill="#24091c"/><g transform="translate(58.00 93.00) rotate(0) translate(-55.00 -30.00)"><image href="../../../faces/retail__velvet-zip-letter-pockets/face-2.png" xlink:href="../../../faces/retail__velvet-zip-letter-pockets/face-2.png" x="7.31" y="17.00" width="67.78" height="40.00" preserveAspectRatio="none"/><image href="../../../faces/retail__velvet-zip-letter-pockets/mark.png" xlink:href="../../../faces/retail__velvet-zip-letter-pockets/mark.png" x="78.49" y="17.00" width="25.62" height="40.00" preserveAspectRatio="none"/></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe">
+<rect x="6.00" y="6.00" width="104.00" height="54.00" style="fill:none;stroke:#2e3192;stroke-width:0.2;stroke-dasharray:1 1"/>
+<rect x="6.00" y="66.00" width="104.00" height="54.00" style="fill:none;stroke:#2e3192;stroke-width:0.2;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+<line x1="3.00" y1="63.00" x2="113.00" y2="63.00" style="fill:none;stroke:#00a651;stroke-width:0.35;stroke-dasharray:3 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+<path id="cut-card" style="fill:none;stroke:#e4002b;stroke-width:0.35" d="M3.00 3.00 L113.00 3.00 L113.00 123.00 L3.00 123.00 Z"/>
+<path d="M45.50 68.50 H54.00 A4.0 4.0 0 0 1 62.00 68.50 H70.50 A3.5 3.5 0 0 1 70.50 75.50 H45.50 A3.5 3.5 0 0 1 45.50 68.50 Z" fill="#ffffff" style="fill:none;stroke:#e4002b;stroke-width:0.35"/>
+<path d="M45.50 50.50 H54.00 A4.0 4.0 0 0 1 62.00 50.50 H70.50 A3.5 3.5 0 0 1 70.50 57.50 H45.50 A3.5 3.5 0 0 1 45.50 50.50 Z" transform="rotate(180 58.00 54.00)" fill="#ffffff" style="fill:none;stroke:#e4002b;stroke-width:0.35"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info">
+<text x="2.00" y="132.00" text-anchor="start" font-family="Inter, sans-serif" font-size="2.60" font-weight="400" fill="#555555"><tspan x="2.00" dy="0">retail/velvet-zip-letter-pockets · header card · Provisional size 110 × 60 mm</tspan></text>
+</g>
+</svg>

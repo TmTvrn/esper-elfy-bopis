@@ -1,0 +1,69 @@
+{
+ "job_id": "retail/velvet-zip-letter-pockets",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "header card",
+ "carrier_reason": "Small letter pockets sold bagged: folded header card with a euro slot over the bag top.",
+ "package_format_spec": "hang 500x900x80",
+ "carrier_mm": {
+  "W": 110,
+  "H": 60
+ },
+ "provisional_size": true,
+ "holes": [
+  "header card 110 × 120 mm flat, folds to 110 × 60 over the bag top; 32 × 7 mm euro slots 9 mm each side of the fold so they register when folded; staple line 4 mm from the free edges"
+ ],
+ "flood_colour": "#24091c",
+ "back_copy": {
+  "text": "Initial pockets for your own letter, lined up beside one oversized magenta zip.",
+  "words": 13,
+  "source": "astra/production/series/retail/velvet-zip-letter-pockets.txt: initial pockets on the mounting board, one oversized magenta zip",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/face-2.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "f3227af61dee6323ba93805d7fd8fad00118b0605a08a902cc0679172aa6acb5"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "2f9d9556574be653271c207f6c2a23187ed478e77502454d6a68ef3c8b68de0c"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__velvet-zip-letter-pockets/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "c7a125114566ebbf2fb387b92e1066142c50bf499da5dc2913b37cc8f79791b1"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/velvet-zip-letter-pockets.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "d81ea253c45ae90a720e5296987b4a2b3803eade88dbfb75e592ee4c8b5ed00c"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

@@ -1,0 +1,61 @@
+{
+ "job_id": "retail/bohemian-blends-hangtag",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 8.9286,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    875
+   ],
+   "size_mm": [
+    56,
+    98
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.49609,
+    0.8623
+   ],
+   "uv_gl": [
+    0.00781,
+    0.1377,
+    0.49609,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    516,
+    8,
+    500,
+    875
+   ],
+   "size_mm": [
+    56,
+    98
+   ],
+   "uv": [
+    0.50391,
+    0.00781,
+    0.99219,
+    0.8623
+   ],
+   "uv_gl": [
+    0.50391,
+    0.1377,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/retail__bohemian-blends-hangtag/flat.svg"
+}

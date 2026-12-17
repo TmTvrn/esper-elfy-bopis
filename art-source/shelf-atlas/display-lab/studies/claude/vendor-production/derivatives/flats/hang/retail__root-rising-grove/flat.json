@@ -1,0 +1,70 @@
+{
+ "job_id": "retail/root-rising-grove",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "wrap band",
+ "carrier_reason": "Rolled rug: printed wrap band round the roll, sign panel on the front zone.",
+ "package_format_spec": "loose 500x500x1400 (rolled rug)",
+ "carrier_mm": {
+  "W": 518,
+  "H": 100,
+  "circumference": 503
+ },
+ "provisional_size": true,
+ "holes": [
+  "wrap band 518 × 100 mm: 503 mm circumference plus 15 mm glue overlap at the right end; FRONT zone 96 mm centred on the circumference; seam at the back"
+ ],
+ "flood_colour": "#6f6a3c",
+ "back_copy": {
+  "text": "A reversible rug that doubles as a path game: follow a branching root to its matching leaf.",
+  "words": 17,
+  "source": "root-rising-grove_master.txt (Neon, codex/vendor-production@3fc7db0): reversible rug doubles as a path game; follow a branching root to its matching leaf",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/face.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "b06bf962a7d458456928645ced25250f6741269dd4f21a7c1169a5bfc6f0e444"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "758f21289ae8d0191115e38d1110a3de2d427d051ccf7e693349c11cdca00269"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__root-rising-grove/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652",
+   "sha256": "1db9f0d264854070e16d4891932a6b7698736afedcced4f9f44d7fbcf7842e31"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/root-rising-grove/root-rising-grove_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "b1b8ddb8cc4d93ae119c2abddac2f05f8127bc886e99299e8832f171b546dab8"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}
