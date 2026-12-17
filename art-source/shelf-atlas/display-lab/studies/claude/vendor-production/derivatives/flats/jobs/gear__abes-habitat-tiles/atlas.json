@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/dieline.json",
-   "commit": null,
-   "sha256": "693ab7877c38436d65784fbe677045f1fa1195d4b152bc862e23639367caf1ca"
+   "sha256": "693ab7877c38436d65784fbe677045f1fa1195d4b152bc862e23639367caf1ca",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__abes-habitat-tiles/art.png",
-   "commit": null,
-   "sha256": "91bec751013874570767e8889696b94a17729cf7b040003c2fb2a860c5c5657c"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/flat.svg",
+   "sha256": "2a84687c9980cf7928cc9745702baa9569630e2acf59c4d075c73ecf810457a4",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__abes-habitat-tiles/face.png",
+   "sha256": "51d88105febe915bf762a3c984fbc03543967994e5c254e0c22817ccc6631085",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/abes-habitat-tiles.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6d4e05a248b510ede84d91e28271ab6d0a3a6d1c5f316fa69ebb204f7b31cc7b",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "7e46e96605c29e6e5103d59870f2f96c601ba300b68b768f14b80b56a91a3265",
+  "sha256": "72b254a581388ed8625d71ca80483ff47c4600d6b00ae25c0e1ab33bebfc622e",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.9417,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__abes-habitat-tiles/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:01Z"
- }
+  "made": "2026-12-17T20:33:58Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__abes-habitat-tiles --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

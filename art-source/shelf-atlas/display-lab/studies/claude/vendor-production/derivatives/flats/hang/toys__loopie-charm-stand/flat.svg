@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="126.00mm" height="90.00mm" viewBox="0 0 126.00 90.00">
+<title>toys/loopie-charm-stand · base label · Provisional size 120 × 74 mm</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="bleed-front"><rect x="0.00" y="0.00" width="126.00" height="80.00" rx="7.0"/></clipPath><g id="art-front" clip-path="url(#bleed-front)"><rect x="0.00" y="0.00" width="126.00" height="80.00" fill="#f0cfbb"/><g transform="translate(63.00 40.00) rotate(0) translate(-60.00 -37.00)"><image href="../../../faces/toys__loopie-charm-stand/mark.png" xlink:href="../../../faces/toys__loopie-charm-stand/mark.png" x="22.65" y="6.00" width="74.70" height="34.00" preserveAspectRatio="none"/><text id="copy" x="60.00" y="55.04" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.00" font-weight="500" font-style="italic" fill="#1a1418"><tspan x="60.00" dy="0">Clip a charm to the curling L and let the links swing in honey,</tspan><tspan x="60.00" dy="3.96">lilac and pool blue.</tspan></text><text x="60.00" y="69.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.10" font-weight="600" fill="#1a1418"><tspan x="60.00" dy="0">Provisional size 120 × 74 mm</tspan></text></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe">
+<rect x="6.00" y="6.00" width="114.00" height="68.00" style="fill:none;stroke:#2e3192;stroke-width:0.2;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+<path id="cut-front" style="fill:none;stroke:#e4002b;stroke-width:0.35" transform="translate(3.00 3.00)" d="M4 0 H116 A4 4 0 0 1 120 4 V70 A4 4 0 0 1 116 74 H4 A4 4 0 0 1 0 70 V4 A4 4 0 0 1 4 0 Z"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info">
+<text x="2.00" y="86.00" text-anchor="start" font-family="Inter, sans-serif" font-size="2.60" font-weight="400" fill="#555555"><tspan x="2.00" dy="0">toys/loopie-charm-stand · base label · Provisional size 120 × 74 mm</tspan></text>
+</g>
+</svg>

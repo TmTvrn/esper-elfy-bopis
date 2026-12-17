@@ -244,9 +244,9 @@
    "--d",
    "200",
    "--title",
-   "toys/renewal-portal \u00b7 Turn Gate",
+   "toys/renewal-portal · Turn Gate",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__renewal-portal/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__renewal-portal/flat-dieline.svg"
   ]
  }
 }

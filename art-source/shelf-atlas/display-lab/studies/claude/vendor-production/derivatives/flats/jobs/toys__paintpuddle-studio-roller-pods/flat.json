@@ -52,5 +52,66 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Roll the paint pods across the page and swirl the colours together.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 200×200×60 game mm",
+  "report": {
+   "job_id": "toys/paintpuddle-studio-roller-pods",
+   "template": "carton",
+   "removed": 31,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 50
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 190
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 190
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 190
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 4.3475,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/paintpuddle-studio-roller-pods.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "6bc60317c3cfc8a5bac58edbc2148039d5a7bfec66fd4898e01440ab8cbfd9b3"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__paintpuddle-studio-roller-pods --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

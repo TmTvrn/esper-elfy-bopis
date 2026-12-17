@@ -61,5 +61,68 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Pull the little star and the crescent glows soft and warm. Peppermoon keeps watch at bedtime.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 400×323×200 game mm",
+  "report": {
+   "job_id": "toys/peppermoon-crescent-light",
+   "template": "carton",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 190
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 390
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 390
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 390
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.3638,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/peppermoon-crescent-light/peppermoon-crescent-light_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "44ac868444ad831b1d2ee6b17b4ac5b5ef2653370cf51d45ede216a8b9bb6edd"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__peppermoon-crescent-light --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

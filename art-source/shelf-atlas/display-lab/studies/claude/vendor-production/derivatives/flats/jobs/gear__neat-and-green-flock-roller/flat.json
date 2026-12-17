@@ -44,5 +44,66 @@
  "notes": [
   "front: lettering band above the face (name kept out of the lower third)"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Roll stripes into the flock, then brush them away and start again. The pattern follows your hand.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 150×400×150 game mm",
+  "report": {
+   "job_id": "gear/neat-and-green-flock-roller",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 140.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.31,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

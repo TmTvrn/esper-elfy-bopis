@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
-   "commit": null,
-   "sha256": "313064a42c7c5eabffb38d03fef4e0aef26888afa1a2c206ec3a729d8bdf8f3e"
+   "sha256": "313064a42c7c5eabffb38d03fef4e0aef26888afa1a2c206ec3a729d8bdf8f3e",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__neat-and-green-flock-roller/art.png",
-   "commit": null,
-   "sha256": "28d9c2412b04ff729254fb2a55f703fc55172a5b307db087ac40e8b7548fd3d1"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/flat.svg",
+   "sha256": "2c6228e046fec14ef8c47d7986dab32e0f159377c138d1560dc819c7e420463a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__neat-and-green-flock-roller/face.png",
+   "sha256": "7a63d511622d8c72c77478d93631625448175f27a49b7aa5f62e37c0c379bd2d",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/neat-and-green-flock-roller.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "83f9b4c0466337dfe8a6f592b6915625e7c875dd18becff008ba4c76b13d5b68",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "03fcd2f830917102b4641dd4ad78bd727424650e521b11756dce48f279441aed",
+  "sha256": "ffbfbd5e70bb8912ff9629c95c6377502e051581b1df401e9d9161ee7a39c445",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.31,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__neat-and-green-flock-roller/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:09Z"
- }
+  "made": "2026-12-17T20:35:17Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__neat-and-green-flock-roller --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

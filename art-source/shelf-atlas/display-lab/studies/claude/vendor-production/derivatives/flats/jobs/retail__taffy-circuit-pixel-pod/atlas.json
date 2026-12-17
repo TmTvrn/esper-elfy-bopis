@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/dieline.json",
-   "commit": null,
-   "sha256": "79fdccbba2a20c113da0a6095d4023e3c18570f1c49312a1ae972bbe27bd263b"
+   "sha256": "79fdccbba2a20c113da0a6095d4023e3c18570f1c49312a1ae972bbe27bd263b",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__taffy-circuit-pixel-pod-flat-hi.png",
-   "commit": null,
-   "sha256": "a4cb0b437809c2b1fe2998fc3fcba47d4eb737a5d7a1958306301bd779cb0991"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/flat.svg",
+   "sha256": "e1a81f4545977c633587099a6732bc06bd131c0f2e8f4db63e1b0ef87036b03a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__taffy-circuit-pixel-pod/face.png",
+   "sha256": "a70e2ae869593901a9ea7b8428b42eed679f1befd2a59a08df258400c4129e8a",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/taffy-circuit-pixel-pod.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "d8611d3aedb137026db0ccc4ab0d9b6eb31a85ba4703dd80f8e07d4cddea1bea",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "6bf2df6f579ac75de007336349222096d5dded877d92c715787931f424aca279",
+  "sha256": "019335fd30398a3d28ac227e7e047707eb90e4582cd99b327fcc6abdf29a35f4",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.4687,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__taffy-circuit-pixel-pod-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:07Z"
- }
+  "made": "2026-12-17T20:36:46Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__taffy-circuit-pixel-pod --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

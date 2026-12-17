@@ -57,5 +57,66 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Unfold a little paper room behind the arch and paint it any colour you like. Fold it flat when you are done.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 500×400×120 game mm",
+  "report": {
+   "job_id": "gear/coat-field-folding-room",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 110
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 490
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 490
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 490
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.017,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/coat-field-folding-room.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "7ab3ade38f19bdea9048e333c28821be6d2db881b94b5443125c54120bd04e39"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__coat-field-folding-room --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

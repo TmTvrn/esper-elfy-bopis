@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__romeos-cut-grade-dl-atlas.json",
-   "commit": null,
-   "sha256": "1d8e12c5a783e52454c84b943cd1f715ba8d1773155158fd832721090666b4b8"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__romeos-cut-grade-art.png",
-   "commit": null,
-   "sha256": "3db23ed4833652585d931742651047315315308ae76f5c0fc26929d3ae1678c9"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/flat.svg",
+   "sha256": "923d912f4bf9dd2a641f815fa30b72117d8b971ed5ea9c67d9d998d65fb21608",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__romeos-cut-grade/face.png",
+   "sha256": "751b015e6e1d7615f9b032dad666ff789ac70e756effec62194045c984175bc6",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/romeos-cut-grade/romeos-cut-grade_master.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e5326c83a71c53593a35a4c0b948a0ce6ecda65f175b28ef3d6d776778612907",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "4397be09318f7b4ce5d70fe84fb564802641c636460f27dafb0a6c52ba2b3594",
+  "sha256": "3a3e01e711c5b4bedb1ec08c3861aa6331f3224370f210330b4ff0b6d54ce8fe",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0847,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__romeos-cut-grade-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__romeos-cut-grade-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:59Z"
+  "made": "2026-12-17T20:39:53Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade/flat.json",
- "art_flat": "rendered from flat.svg art layer at 2.20 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__romeos-cut-grade --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

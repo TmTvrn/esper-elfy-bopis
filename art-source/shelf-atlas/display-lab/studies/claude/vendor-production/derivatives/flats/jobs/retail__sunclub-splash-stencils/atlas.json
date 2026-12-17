@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-dl-atlas.json",
-   "commit": null,
-   "sha256": "99d46f80b6b5d2b83dcdf983e6264e43e77b584fc39481d1b87550bd298e9b24"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-art.png",
-   "commit": null,
-   "sha256": "99f1df2532cc9c1901d4fbbe7ecd68135f3345b1ef8fa76526c4b86ba40e31c9"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.svg",
+   "sha256": "0a53fccb29ac37c8df58b7ba327eb4dae3b9064c36858db7753c0006b3049ad7",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sunclub-splash-stencils/face.png",
+   "sha256": "ea59c7ca1a90d17c4d693c220e49526e6bcfdc2b3dc11a1afe2fb3a312df644b",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/sunclub-splash-stencils/sunclub-splash-stencils_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f130f0c330a938831aafcd37acdc95c64cabb00a6526be105ba0ba85944ca036",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "aab9f56c45f8a1732098c78a8ed23eb128658bae84dea79c708ea407bcc4db94",
+  "sha256": "c6b910dd3365a3c8b30386e41082176c5c688822366d5fd76d7e0fe373a427af",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.5841,
@@ -93,16 +105,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__sunclub-splash-stencils-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:57Z"
+  "made": "2026-12-17T20:36:42Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunclub-splash-stencils --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -1,0 +1,33 @@
+{
+  "lines": [
+    {
+      "text": "BREAK / FORM",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.04,
+      "case": "upper",
+      "fill": "#151515",
+      "outline": {
+        "color": "#f06a1a",
+        "width": 3
+      }
+    },
+    {
+      "text": "Drop Wall",
+      "font": "Inter",
+      "weight": 600,
+      "size": 52,
+      "tracking": 0.3,
+      "case": "upper",
+      "fill": "#f06a1a"
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Breakaway wall",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/break-form-block-wall/break-form-block-wall_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

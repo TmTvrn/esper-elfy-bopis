@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-splash-targets-dl-atlas.json",
-   "commit": null,
-   "sha256": "e1d410f5f8f2d582e9c606402700b6ed734e7b8955f50ad9e1f03e9b61d25ada"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-splash-targets-art.png",
-   "commit": null,
-   "sha256": "19b2586897d905f9914f20de6d13a83bf41f504a7274bebb499413c546bf3eb0"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/flat.svg",
+   "sha256": "943aed33186e96fbc432a3203149091442ea1de1c8cb3852fab94ef51355128b",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__three-aces-splash-targets/face.png",
+   "sha256": "ebc56a0869d84e585e8d8bcb921293a76c20dcbdd49e078826429de991a8cb7a",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/three-aces-splash-targets/three-aces-splash-targets_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "50cb726f11de5cf015598693c9ade764b31d5e292d794e1ac275e9dd9914de35",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "6057c3bd07cc11b22bac549914b86dcf9e698dc5c2ae902a3b8707256712ffb4",
+  "sha256": "48e1b2660c9fb75c12395e88dce42239e33abe4132efc6d1e2a533b09f4adecd",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.1062,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-splash-targets-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__three-aces-splash-targets-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:52Z"
+  "made": "2026-12-17T20:35:33Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__three-aces-splash-targets --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -39,12 +39,18 @@
     "LAB",
     "GRABBER"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__clickle-lab-grabber.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/type.spec.json",
   "spec_sha256": "0af9fee211b787a47641785a563f0d823b628e6a90095bf37c60ca1799915af9",
   "sources": [],
   "proposed_use": "Build a grabber",
   "board": "construction",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/clickle-lab-grabber"
+  "job_id": "toys/clickle-lab-grabber",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__clickle-lab-grabber/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

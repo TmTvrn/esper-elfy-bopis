@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__bramblepop-step-trail-dl-atlas.json",
-   "commit": null,
-   "sha256": "b7fc0ede58d9f3745a8acda927480cc4bf12224ba37f3597eae084d5052a9822"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__bramblepop-step-trail-art.png",
-   "commit": null,
-   "sha256": "ae480d51ed6caae9752528aaf0c1a1c8c830c42d65685845b9e42bb854a4c6e4"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/flat.svg",
+   "sha256": "47fa86f52f80637e63a537d3a56007772fdb5e3ab9295c2f818196c21e2acc5f",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bramblepop-step-trail/face.png",
+   "sha256": "fe56b82c2d0981512dc50c52a1e4c6d538bf8e0a8b1f0a342e1a138f552923b3",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/bramblepop-step-trail.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "1b2dd22f36a694031bc0ef266de05c6fad0f5c31b06f1bf0841168ffcc478b8c",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "b531595b04dce14842db06814ba75fd8248b5278036de31f8c807a56ca87cdf1",
+  "sha256": "f9366ecf9773f762b3f59bdf019df70e9873de04645311844d9d9ce17e2a29fb",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5983,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__bramblepop-step-trail-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__bramblepop-step-trail-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:09Z"
+  "made": "2026-12-17T20:34:27Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bramblepop-step-trail --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

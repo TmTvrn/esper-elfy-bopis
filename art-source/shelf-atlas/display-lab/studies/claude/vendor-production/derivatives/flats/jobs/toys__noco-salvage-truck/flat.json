@@ -1,6 +1,6 @@
 {
  "job_id": "toys/noco-salvage-truck",
- "title": "Bolt Crew \u00b7 Salvage Truck",
+ "title": "Bolt Crew · Salvage Truck",
  "board": "construction",
  "status": "ready",
  "worker": "F2",
@@ -425,5 +425,66 @@
  ],
  "flags": [
   "atlas-window-filled"
- ]
+ ],
+ "copy": {
+  "blurb": "Load the salvage, cover it up and haul it back to base. The Bolt Crew truck never leaves a part behind.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 707×661×360 game mm",
+  "report": {
+   "job_id": "toys/noco-salvage-truck",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 350.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 697.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 1.1899,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "b9872c4b9236691fdc73192fc06d39f29514b4722e2451903c18e442d2d9ad90"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__noco-salvage-truck --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

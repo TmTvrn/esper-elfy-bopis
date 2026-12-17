@@ -297,5 +297,66 @@
   "tools/flat_to_texture.py",
   "scratch f2/flat.py"
  ],
- "flags": []
+ "flags": [],
+ "copy": {
+  "blurb": "Open the shield case and link the parts into something new. Every kit builds a different machine.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 170×300×110 game mm",
+  "report": {
+   "job_id": "toys/lk-automotive-link-kit",
+   "template": "carton",
+   "removed": 26,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [],
+     "column_mm": 100.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 160.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 160.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 160.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.5441,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/lk-automotive-link-kit/lk-automotive-link-kit_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "8ac75547d459a29d84587af21d7472559348460e0e6d203dd54b36e2d8f409c2"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__lk-automotive-link-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

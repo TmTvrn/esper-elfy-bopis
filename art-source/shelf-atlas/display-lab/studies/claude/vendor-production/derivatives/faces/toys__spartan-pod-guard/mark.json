@@ -307,7 +307,7 @@
  ],
  "cleanup": {
   "worker": "W14",
-  "tool": "scratchpad w14/fix.py",
+  "tool": "tools/workers/w14/fix.py",
   "note": "Retraced the figure down to its feet so the slate between the legs and under the tray edge is excluded; spring arm curl restored.",
   "previous": {
    "method": "cv2.grabCut seeded from hand polygon (source px)",
@@ -354,6 +354,12 @@
     ]
    ],
    "status": "ready"
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/fix.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
   }
  }
 }

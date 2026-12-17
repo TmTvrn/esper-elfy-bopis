@@ -76,8 +76,8 @@ def split_flags(f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--queue', default=os.path.join(REPO, 'coordination/vendor/queue/queue.json'))
-    ap.add_argument('--masters-root', default=REPO)
+    ap.add_argument('--queue', default=os.environ.get('VP_QUEUE', os.path.join(REPO, 'coordination/vendor/queue/queue.json')))
+    ap.add_argument('--masters-root', default=os.environ.get('VP_MASTERS', REPO))
     a = ap.parse_args()
     tasks = json.load(open(a.queue))['tasks']
 

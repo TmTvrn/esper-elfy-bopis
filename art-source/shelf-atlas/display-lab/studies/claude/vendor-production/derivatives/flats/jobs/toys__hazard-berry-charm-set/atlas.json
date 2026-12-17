@@ -4,99 +4,201 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
-   "commit": null,
-   "sha256": "0bd12182d6f8db7e680133a7f82f15f887618256e57e63d1378a0b36e5c8023d"
+   "sha256": "be28a41d7d327111466306ec9fe34ffc89add55bd355d5fc0a1809153c24c2a4",
+   "commit": "bf05528"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat.svg",
+   "sha256": "b546adeb8dc962b4cb8bb85af046e7e819fdc8daa9028b0d8c3cfd3a87c2b37e",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-2.png",
+   "sha256": "bffef34085ba02e21b31679775bfcb9d5e72493fc4d79f4df7a47eb3fcbbee4f",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face.png",
+   "sha256": "2c206417c3eb3a2bbe3b1045b33f1dd6af861d28baa13c1afd1ee643d6e2f77b",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "3abcb44fd8346d2a5bcb15ba9e6c535a0c035cfa8b9c936a819ad6c6d8e87049",
+  "sha256": "174c8842dadf75af000fbda0d872bf64eb0e17ce8760ab1c4d371af69f742ce9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
- "px_per_mm": 4.034,
+ "px_per_mm": 3.3944,
  "gutter_px": 8,
  "max": 2048,
- "texel_budget": "2048x2048 RGBA8, 4.034 px per mm on every face",
+ "texel_budget": "2048x2048 RGBA8, 3.394 px per mm on every face",
  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
  "faces": {
-  "front": {
+  "top": {
    "rect_px": [
     8,
     8,
-    1008,
-    1331
+    849,
+    849
    ],
    "size_mm": [
-    250.0,
-    330.0
+    250,
+    250
    ],
    "uv": [
     0.003906,
     0.003906,
-    0.496094,
-    0.653809
+    0.418457,
+    0.418457
    ],
    "uv_gl": [
     0.003906,
-    0.346191,
-    0.496094,
+    0.581543,
+    0.418457,
     0.996094
    ],
-   "box_group": 4,
-   "has_alpha_hole": true
+   "box_group": 2,
+   "has_alpha_hole": false
   },
   "back": {
    "rect_px": [
-    1032,
+    873,
     8,
-    1008,
-    1331
+    666,
+    747
    ],
    "size_mm": [
-    250.0,
-    330.0
+    196.34,
+    220.0
    ],
    "uv": [
-    0.503906,
+    0.42627,
     0.003906,
-    0.996094,
-    0.653809
+    0.751465,
+    0.368652
    ],
    "uv_gl": [
-    0.503906,
-    0.346191,
-    0.996094,
+    0.42627,
+    0.631348,
+    0.751465,
     0.996094
    ],
    "box_group": 5,
    "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    873,
+    666,
+    747
+   ],
+   "size_mm": [
+    196.35,
+    220.0
+   ],
+   "uv": [
+    0.003906,
+    0.42627,
+    0.329102,
+    0.791016
+   ],
+   "uv_gl": [
+    0.003906,
+    0.208984,
+    0.329102,
+    0.57373
+   ],
+   "box_group": 1,
+   "has_alpha_hole": false
+  },
+  "front": {
+   "rect_px": [
+    690,
+    873,
+    666,
+    747
+   ],
+   "size_mm": [
+    196.35,
+    220.0
+   ],
+   "uv": [
+    0.336914,
+    0.42627,
+    0.662109,
+    0.791016
+   ],
+   "uv_gl": [
+    0.336914,
+    0.208984,
+    0.662109,
+    0.57373
+   ],
+   "box_group": 4,
+   "has_alpha_hole": false
+  },
+  "right": {
+   "rect_px": [
+    1372,
+    873,
+    666,
+    747
+   ],
+   "size_mm": [
+    196.35,
+    220.0
+   ],
+   "uv": [
+    0.669922,
+    0.42627,
+    0.995117,
+    0.791016
+   ],
+   "uv_gl": [
+    0.669922,
+    0.208984,
+    0.995117,
+    0.57373
+   ],
+   "box_group": 0,
+   "has_alpha_hole": false
   }
  },
  "source_dieline": {
-  "template": "blister",
+  "template": "label",
   "params": {
-   "W": 250.0,
-   "H": 330.0,
-   "bubble_depth": 40.0,
-   "flange": 8.0,
-   "hang": "tab"
+   "circumference": 785.4,
+   "H": 220.0,
+   "dia": 250.0,
+   "overlap": 8.0,
+   "shape": "rect"
   }
  },
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__hazard-berry-charm-set-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:32Z"
+  "made": "2026-12-17T20:38:29Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

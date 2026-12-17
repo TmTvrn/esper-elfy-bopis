@@ -56,5 +56,66 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Turn the tiles one by one and the lantern changes its pattern of light.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×300×80 game mm",
+  "report": {
+   "job_id": "toys/kiln-and-line-light-tiles",
+   "template": "carton",
+   "removed": 41,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 70
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 290
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 290
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 290
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.9417,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/kiln-and-line-light-tiles.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "9fab5c5b7a4b4a0d99cc15bbe44a06fc72fa36f0a19074ee15f3c05accd5dbd6"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__kiln-and-line-light-tiles --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

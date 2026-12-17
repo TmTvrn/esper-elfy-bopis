@@ -1,12 +1,29 @@
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import hashlib, json, os, subprocess
 import numpy as np, cv2
 from PIL import Image
 REPO = '/home/user/esper-elfy-bopis'
-SRC = '/tmp/claude-0/s/188646723268/scratchpad/vpsrc'
+SRC = _MASTERS
 ROOT = 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = f'{REPO}/{ROOT}/derivatives/faces'
 MCOMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
-Q = {t['id']: t for t in json.load(open('/tmp/claude-0/s/188646723268/scratchpad/queue.json'))['tasks']}
+Q = {t['id']: t for t in json.load(open(_QUEUE))['tasks']}
 
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
@@ -57,7 +74,7 @@ def run(*a):
     r = subprocess.run(list(map(str, a)), capture_output=True, text=True)
     if r.returncode: print(r.stdout, r.stderr); raise SystemExit(1)
     return r.stdout
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+PY = _sys.executable
 TOOLS = f'{REPO}/{ROOT}/tools'
 
 def key_board(rgb, board=None, t0=18, t1=40, min_area=60, fill_holes=400, feather=1.0, sample=None, surface=False, drop_gray=0):
@@ -109,7 +126,7 @@ import glob, shutil
 def finish(j, spec, type_note, neighbors=None, shelf_h=96, mark=True):
     out = j.out
     if spec:
-        tmp = f'/tmp/claude-0/s/188646723268/scratchpad/w3/lt_{os.path.basename(out)}'
+        tmp = f'{_SCR}/w3/lt_{os.path.basename(out)}'
         shutil.rmtree(tmp, ignore_errors=True)
         run(PY, f'{TOOLS}/lettering.py', 'build', spec, '--out', tmp)
         name = json.load(open(spec))['name']
@@ -118,7 +135,7 @@ def finish(j, spec, type_note, neighbors=None, shelf_h=96, mark=True):
         specj = json.load(open(spec))
         for n, kind in (('type.svg', 'live <text> (Inter family), tools/lettering.py build'), ('type-outlined.svg', 'glyphs outlined by fontTools after HarfBuzz shaping, tools/lettering.py build')):
             j.prov(n, kind, {'lettering_spec': specj, 'note': type_note})
-        run(PY, '/tmp/claude-0/s/188646723268/scratchpad/w3/render.py', f'{out}/type-outlined.svg', f'{tmp}.png', 900)
+        run(PY, (_SCR + '/w3/render.py'), f'{out}/type-outlined.svg', f'{tmp}.png', 900)
     if neighbors is None:
         mine = os.path.basename(out)
         neighbors = sorted(p for p in glob.glob(f'{FACES}/*/face.png') if '/' + mine + '/' not in p and 'toys__black-lagoon' not in p)

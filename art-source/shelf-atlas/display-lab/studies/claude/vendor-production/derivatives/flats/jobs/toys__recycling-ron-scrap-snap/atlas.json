@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__recycling-ron-scrap-snap-dl-atlas.json",
-   "commit": null,
-   "sha256": "1d8e12c5a783e52454c84b943cd1f715ba8d1773155158fd832721090666b4b8"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__recycling-ron-scrap-snap-art.png",
-   "commit": null,
-   "sha256": "e57fb83b403280a1695d286a788c56c56eb6f5313cc09b5049d38e47742dcae6"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/flat.svg",
+   "sha256": "eeca186069f74f606d9afeba909ceb6618d235f40c4ecd6f24241f1b0442c0da",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/face.png",
+   "sha256": "94a1b0061f4e07e695c5214327c050c271402c61264d3bbefd0b543c89b2fdec",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/bolt-crew/bolt-crew-scrap.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a343f7e6c2a8f29f79f97eb353a862b28fb573b53c5d49b97b483ca1218dec54",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "943b2729d9d5eb28f88d0dc8c083c635cb74204884297b284fa9be612b9dc5fd",
+  "sha256": "80baf8bee7cf28bf738630561393d303322b6fb022f751ffdca2d8078770f829",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0847,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__recycling-ron-scrap-snap-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__recycling-ron-scrap-snap-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:05Z"
+  "made": "2026-12-17T20:39:44Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__recycling-ron-scrap-snap --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

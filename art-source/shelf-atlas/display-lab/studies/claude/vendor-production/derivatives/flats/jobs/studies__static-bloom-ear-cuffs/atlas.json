@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/dieline.json",
-   "commit": null,
-   "sha256": "0f9a9a0f494e760c108cad752c50139e78df8e5f4d07624cd28210b2bd9d598e"
+   "sha256": "0f9a9a0f494e760c108cad752c50139e78df8e5f4d07624cd28210b2bd9d598e",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__static-bloom-ear-cuffs-flat-hi.png",
-   "commit": null,
-   "sha256": "397902e841fc12fad54ec0c52f6d7aa52212bd90b8eccd0376294ce24d96faca"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/flat.svg",
+   "sha256": "77c3273b0eb49ac4b0d68f95a37c2439c589697979a5e116891c61549dbcdc2f",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__static-bloom-ear-cuffs/face.png",
+   "sha256": "10754bba9c62736b0108f8d94ddc29fd0a6b738afa75e5c01e8fba6d0fbabf17",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/static-bloom-ear-cuffs.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6d0b462d4edf69a634ab4f81bcb14227119c4b7b98087c6799e6d6ee9eea618f",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "87bf8824caab0c7136fd67ccbff3c5ef3cc4e5d5c4bf203330b5479430940aa6",
+  "sha256": "8eefd15f90eb4dc3400347c3ea61182650865ed2c47aead95fad3acd4bf52feb",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 8.4042,
@@ -93,14 +106,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__static-bloom-ear-cuffs-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:47Z"
- }
+  "made": "2026-12-17T20:37:43Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__static-bloom-ear-cuffs --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

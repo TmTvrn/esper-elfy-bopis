@@ -61,5 +61,54 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Three pocket nap cushions, nested and ready. Build a little fort and peek over the top.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 338×330×227 game mm",
+  "report": {
+   "job_id": "studies/snugbug-nook",
+   "template": "pouch",
+   "removed": 20,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image",
+      "seam/glue"
+     ],
+     "column_mm": 319.0
+    },
+    "bottom": {
+     "role": "gusset",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 130.7
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 2.9837,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/snugbug-nook/snugbug-nook_master.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "9041fb067bdc980bbf5de00c34cb9ab41825da846c2248d0b63d38f9ea131f50"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__snugbug-nook --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

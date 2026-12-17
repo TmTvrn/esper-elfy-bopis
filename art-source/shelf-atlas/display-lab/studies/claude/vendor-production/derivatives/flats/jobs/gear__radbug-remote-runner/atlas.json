@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__radbug-remote-runner-dl-atlas.json",
-   "commit": null,
-   "sha256": "be45ca0c7b3087d159b1b032f510b0da73e11f742eac2afb42fabae1af8ed02c"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__radbug-remote-runner-art.png",
-   "commit": null,
-   "sha256": "8b8cdd40069f383f672ed6ad130d409aa62de210e29ff8feabd0a783602e6e78"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/flat.svg",
+   "sha256": "22e12c33cf73ed2ca93473b4af815c7681629c0b1e6367aec980226deb8918a0",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__radbug-remote-runner/face.png",
+   "sha256": "50ef948d6f7557d66b5a6a0d2b9535c7f076f64fa1d8ff303bfb5dab99e322a8",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "0666cde08170257ff2950a54f31d58dfe61944ff6cb153d8b81302395fff838e",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "5a3b9c288edb313573992a55aaf4108f8eee712a19317d4372bbe72d1b154948",
+  "sha256": "37138c0159f2eb6695cf2179caa5a79414bac0fc71d9cf998d4d0870be2d9a6d",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2561,
@@ -77,7 +89,7 @@
     0.996094
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__radbug-remote-runner-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__radbug-remote-runner-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:15Z"
+  "made": "2026-12-17T20:35:30Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__radbug-remote-runner --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

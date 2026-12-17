@@ -27,7 +27,7 @@ PY=python3   # needs fonttools, uharfbuzz; cairosvg + Pillow for the specimen
 cd art-source/shelf-atlas/display-lab/studies/claude/vendor-production
 $PY tools/lettering.py build derivatives/lettering/specs/sunspill.json          # live + outlined
 $PY tools/lettering.py build derivatives/lettering/kit/specs/shelf-ticket.json \
-    --out /tmp/tickets --set NAME="Tideglass water" --set PRICE=2.49            # filled ticket
+    --out out/tickets --set NAME="Tideglass water" --set PRICE=2.49            # filled ticket
 $PY tools/lettering.py template derivatives/lettering/kit/specs/price-tag.json  # keep {{…}}
 $PY tools/lettering.py all        # every brand, every mark, the kit and specimen.png
 $PY tools/lettering.py fonts      # families the tool can resolve

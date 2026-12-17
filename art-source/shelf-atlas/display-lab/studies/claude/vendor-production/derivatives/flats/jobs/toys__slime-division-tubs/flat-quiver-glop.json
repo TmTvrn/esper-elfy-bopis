@@ -49,7 +49,7 @@
   "mm_per_px": 0.990340909090909
  },
  "flags": [],
- "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
  "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
  "atlas": "atlas-quiver-glop.png",
  "atlas_size": [
@@ -57,5 +57,50 @@
   2048
  ],
  "atlas_px_per_mm": 2.295,
- "variant": "QUIVER GLOP (violet tub); tab line of the inline brand-type symbol set to QUIVER GLOP"
+ "variant": "QUIVER GLOP (violet tub); tab line of the inline brand-type symbol set to QUIVER GLOP",
+ "copy": {
+  "blurb": "Ready-made slime from the Slime Division, sealed in its own tub. Lift the lid and get squishing.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 428×300×428 game mm",
+  "report": {
+   "job_id": "toys/slime-division-tubs",
+   "template": "label",
+   "removed": 4,
+   "moved_front": [],
+   "panels": {
+    "back_b": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 158.1
+    },
+    "left": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 236.3
+    },
+    "top": {
+     "role": "top",
+     "placed": [],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 418
+    }
+   }
+  }
+ }
 }

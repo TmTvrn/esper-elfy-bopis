@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-dl-atlas.json",
-   "commit": null,
-   "sha256": "82568279eee30ba4cfb69ad3a741d80ff105b9260b9386d775c004b7d54d7f51"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-art.png",
-   "commit": null,
-   "sha256": "dd23b5c672b10a359978ee086420f4b548ef1c5815c349e3abd5f7b8019d3b66"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.svg",
+   "sha256": "187b6be55688377adfbd1b5db9369a9746c18ee221c66753726e649363c320d5",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/face.png",
+   "sha256": "9ec8cfdcaf16b653fb488007c302afa9b4fafe665333a2652f17bdb600dff874",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "af3d67eb59959f72904be377c4d25f4644c4ffce2294fce70a621e75944fc45f",
+  "sha256": "7ddd6108e2fa6bf736b3b82336091475a9229b2d30e89d2a98cba7ec0ed66f87",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.1937,
@@ -129,7 +141,7 @@
     0.591797
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__bedrock-structural-bridge-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:00Z"
+  "made": "2026-12-17T20:37:51Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge/flat.json",
- "art_flat": "rendered from flat.svg art layer at 2.81 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__bedrock-structural-bridge --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

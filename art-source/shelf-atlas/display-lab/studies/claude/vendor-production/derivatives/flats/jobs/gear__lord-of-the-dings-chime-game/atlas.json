@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
-   "commit": null,
-   "sha256": "540b498b5c7a51f936c394bf5f25d807d92bbbbef77ae956fb3c47f4b0232bd4"
+   "sha256": "540b498b5c7a51f936c394bf5f25d807d92bbbbef77ae956fb3c47f4b0232bd4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__lord-of-the-dings-chime-game-flat-hi.png",
-   "commit": null,
-   "sha256": "72b45a4deb71aeff9c62a60f193508dc5cf0d92f45a03755374bbc7b6eecaa36"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/flat.svg",
+   "sha256": "9acb6b2759ce4577ceff9729031c1ce23b31d0b9fb98ee65fe7d713b9c2bb3b6",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__lord-of-the-dings-chime-game/face.png",
+   "sha256": "3b4f56d3116197b7b50735bdf8eeabe482f9c7897004bff1965cc97375d0ce00",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/lord-of-the-dings-chime-game.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a872f4025aca7b3b445fd9672a8d33806cd0ef4d4bc8a86694807f83ed01eb90",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "25b605beb94e113c2df0d0eefdf0597110eb1d8b294c0d69bb9eae2aeb618a3e",
+  "sha256": "d1c33f886276a33ea202080f0217e6b86cc08c8211d0c68b5b26890d78a9e7be",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.3625,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__lord-of-the-dings-chime-game-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:05Z"
- }
+  "made": "2026-12-17T20:35:13Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__lord-of-the-dings-chime-game --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

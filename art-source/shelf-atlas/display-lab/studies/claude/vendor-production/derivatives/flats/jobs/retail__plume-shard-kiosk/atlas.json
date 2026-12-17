@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/dieline.json",
-   "commit": null,
-   "sha256": "9fc025b4f7ce92f25002e972af9cc2ebe6d963cfebc4d329a6cbf37935095eee"
+   "sha256": "9fc025b4f7ce92f25002e972af9cc2ebe6d963cfebc4d329a6cbf37935095eee",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__plume-shard-kiosk/art.png",
-   "commit": null,
-   "sha256": "9f86b87b56ed40a28d392f88104493fa4220434b8fb53b42f7c94894ed4b987c"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/flat.svg",
+   "sha256": "97d78ebf33b7e7ddcf95ce1b1f00b8cab22712e13e5dbe8b53439a1f498df77f",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__plume-shard-kiosk/face.png",
+   "sha256": "f00e1f7bae6c5d17eaa9b74d27ae345903978efdb69e2c28f17d84ee79f87fe6",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/plume-shard-kiosk.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a7c1809fa17fce348676b50266342b92b5b4943712dfd39e7dbaa832d87bc580",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "487aab194b7f914fb5c6b44400d8e475dd070e5715ad6fedf37ea5892c7cb6ca",
+  "sha256": "cca60451e3fdc353d24bd0b46972b87c39529467b389208c282d6e651cd3738f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.5841,
@@ -93,14 +106,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__plume-shard-kiosk/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:31Z"
- }
+  "made": "2026-12-17T20:36:28Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__plume-shard-kiosk --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

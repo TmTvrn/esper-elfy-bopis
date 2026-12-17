@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/dieline.json",
-   "commit": null,
-   "sha256": "49713cd954da1659298c688368ab5902e85d0abeeec8e364c1e9cd85ef5e3970"
+   "sha256": "49713cd954da1659298c688368ab5902e85d0abeeec8e364c1e9cd85ef5e3970",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__bad-apple-fragrance/art.png",
-   "commit": null,
-   "sha256": "8ef234c34733ed55ab3c3f0fcbdacd38ff77b0b5088fe4fa978be1614e64ed4a"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/flat.svg",
+   "sha256": "19b91ef665f5e743d8b74a02d44fa023df8b0cc412dbb62383fb52db48686439",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/face-2.png",
+   "sha256": "a17aca2ac53b9709115cdf2d56670c89c9132a97e1ef118666e49de4a3a1de7c",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__bad-apple-fragrance/face.png",
+   "sha256": "7442e8a95687c0f696f9dd7efe7c384cc6c044017899d940b9400b9cabce6b83",
+   "commit": "7ac206b859771f619411bc2c31c60b7ff0132652"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/bad-apple-fragrance.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "b02856da2b048288a9d97b3489d0a08e9e1c50ce82c34b5bbffd486dccee7b7d",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "45d25b0d1885da83a17977b8e58198bf7247fc6d8d61950645659c80702de3fe",
+  "sha256": "4aa24975c7ebd1926fddd9f3691e6711cd6ba7bc9afe48aef72e8fdf2d618b51",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 13.4467,
@@ -145,14 +163,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__bad-apple-fragrance/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:21:34Z"
- }
+  "made": "2026-12-17T20:35:55Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__bad-apple-fragrance --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

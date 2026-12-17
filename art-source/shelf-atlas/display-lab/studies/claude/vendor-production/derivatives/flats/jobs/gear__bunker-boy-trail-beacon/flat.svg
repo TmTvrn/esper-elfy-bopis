@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="474.00mm" height="365.62mm" viewBox="-15.00 -15.00 474.00 365.62">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="474.00mm" height="365.62mm" viewBox="-15.00 -15.00 474.00 365.62">
 <title>gear/bunker-boy-trail-beacon flat · gear/bunker-boy-trail-beacon · </title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="474.00" height="365.62" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="474.00" height="365.62" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="247.66,-2.72 249.80,-3.00 438.20,-3.00 440.34,-2.72 442.51,-1.82 444.38,-0.38 445.82,1.49 446.72,3.66 447.00,5.80 447.00,294.20 446.72,296.34 445.82,298.51 444.38,300.38 442.51,301.82 440.34,302.72 438.20,303.00 249.80,303.00 247.66,302.72 245.49,301.82 243.62,300.38 242.18,298.51 241.28,296.34 241.00,294.20 241.00,5.80 241.28,3.66 242.18,1.49 243.62,-0.38 245.49,-1.82" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
-  <polygon points="3.66,-2.72 5.80,-3.00 194.20,-3.00 196.34,-2.72 198.51,-1.82 200.38,-0.38 201.82,1.49 202.72,3.66 203.00,5.80 203.00,294.20 202.72,296.34 201.82,298.51 200.38,300.38 198.51,301.82 196.34,302.72 194.20,303.00 5.80,303.00 3.66,302.72 1.49,301.82 -0.38,300.38 -1.82,298.51 -2.72,296.34 -3.00,294.20 -3.00,5.80 -2.72,3.66 -1.82,1.49 -0.38,-0.38 1.49,-1.82" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="247.66,-2.72 249.80,-3.00 438.20,-3.00 440.34,-2.72 442.51,-1.82 444.38,-0.38 445.82,1.49 446.72,3.66 447.00,5.80 447.00,294.20 446.72,296.34 445.82,298.51 444.38,300.38 442.51,301.82 440.34,302.72 438.20,303.00 249.80,303.00 247.66,302.72 245.49,301.82 243.62,300.38 242.18,298.51 241.28,296.34 241.00,294.20 241.00,5.80 241.28,3.66 242.18,1.49 243.62,-0.38 245.49,-1.82" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+  <polygon points="3.66,-2.72 5.80,-3.00 194.20,-3.00 196.34,-2.72 198.51,-1.82 200.38,-0.38 201.82,1.49 202.72,3.66 203.00,5.80 203.00,294.20 202.72,296.34 201.82,298.51 200.38,300.38 198.51,301.82 196.34,302.72 194.20,303.00 5.80,303.00 3.66,302.72 1.49,301.82 -0.38,300.38 -1.82,298.51 -2.72,296.34 -3.00,294.20 -3.00,5.80 -2.72,3.66 -1.82,1.49 -0.38,-0.38 1.49,-1.82" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<clipPath id="clip-front"><rect x="-3" y="-3" width="206" height="306"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(100.00 150.00) rotate(0) translate(-100.00 -150.00)"><rect x="-3" y="-3" width="206" height="306" fill="#333127"/><image href="../../../faces/gear__bunker-boy-trail-beacon/face.png" xlink:href="../../../faces/gear__bunker-boy-trail-beacon/face.png" x="-3.00" y="-19.76" width="206.00" height="339.51" preserveAspectRatio="none"/></g></g>
-<clipPath id="clip-back"><rect x="241.0" y="-3" width="206" height="306"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(344.00 150.00) rotate(0) translate(-100.00 -150.00)"><rect x="-3" y="-3" width="206" height="306" fill="#333127"/><rect x="32.61" y="14.00" width="134.78" height="72.00" rx="3" fill="#c9b48a"/><svg x="35.61" y="17.00" width="128.78" height="66.00" viewBox="53.97 113.17 344.08 176.35">
+<clipPath id="clip-front"><rect x="-3" y="-3" width="206" height="306" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(100.00 150.00) rotate(0) translate(-100.00 -150.00)"><rect x="-3" y="-3" width="206" height="306" fill="#333127" /><image href="../../../faces/gear__bunker-boy-trail-beacon/face.png" xlink:href="../../../faces/gear__bunker-boy-trail-beacon/face.png" x="-3.00" y="-19.76" width="206.00" height="339.51" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-back"><rect x="241.0" y="-3" width="206" height="306" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(344.00 150.00) rotate(0) translate(-100.00 -150.00)"><rect x="-3" y="-3" width="206" height="306" fill="#333127" /><rect x="32.61" y="14.00" width="134.78" height="72.00" rx="3" fill="#c9b48a" /></g></g>
+<g id="copy-back" transform="translate(344.00 150.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-52.25" y="118.02" width="104.50" height="19.23" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="79.14" font-weight="900" letter-spacing="0.79" x="225" y="180" text-anchor="middle" xml:space="preserve">BUNKER</text>
-<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="49.52" font-weight="900" letter-spacing="3.96" x="225" y="240" text-anchor="middle" xml:space="preserve">BOY</text>
-<text id="back-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="19.26" font-weight="700" letter-spacing="3.85" x="225" y="285" text-anchor="middle" xml:space="preserve">TRAIL BEACON</text>
+<text id="bc45-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc45-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-
-<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#2b2b22" stroke="#2b2b22" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#efe2c2"/></g>
-<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#1f1f1c"/></g>
-<g id="back-type-type-line-3-layers"><use xlink:href="#back-type-type-line-3" fill="#e0742a"/></g>
-</svg><text id="back-blurb" x="100.00" y="234.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:9.00px;fill:#f6f1e6">{{BLURB}}</text><svg x="45.00" y="274.47" width="110.00" height="18.53" viewBox="0.0 0.0 380.0 64.0">
+<rect id="bc45-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc45-study-mark-line-1-layers"><use xlink:href="#bc45-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc45-study-mark-line-2-layers"><use xlink:href="#bc45-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="142.52" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.22" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 200×300×40 game mm</tspan></text><svg viewBox="55.77 110.65 339.24 181.37" x="-66.50" y="-125.65" width="133.00" height="71.11" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__bunker-boy-trail-beacon/type.svg">
 
 
 <defs>
-<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc46-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="79.14" font-weight="900" letter-spacing="0.79" x="225" y="180" text-anchor="middle" xml:space="preserve">BUNKER</text>
+<text id="bc46-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="49.52" font-weight="900" letter-spacing="3.96" x="225" y="240" text-anchor="middle" xml:space="preserve">BOY</text>
+<text id="bc46-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="19.26" font-weight="700" letter-spacing="3.85" x="225" y="285" text-anchor="middle" xml:space="preserve">TRAIL BEACON</text>
 </defs>
-<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
-<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-</g>
+
+<g id="bc46-type-line-1-layers"><use xlink:href="#bc46-type-line-1" fill="#2b2b22" stroke="#2b2b22" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc46-type-line-1" fill="#efe2c2" /></g>
+<g id="bc46-type-line-2-layers"><use xlink:href="#bc46-type-line-2" fill="#1f1f1c" /></g>
+<g id="bc46-type-line-3-layers"><use xlink:href="#bc46-type-line-3" fill="#e0742a" /></g>
+</svg><text x="0.00" y="26.97" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.31" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Clip the trail beacon to your pack and</tspan><tspan x="0.00" dy="9.13">follow the compass drop. It keeps you</tspan><tspan x="0.00" dy="9.13">headed the right way.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="249.00" y="5.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="5.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="249.00" y="5.00" width="190.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
   
@@ -44,14 +44,14 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M248.45,0.20 L250.00,0.00 L438.00,0.00 L439.55,0.20 L441.00,0.80 L442.24,1.76 L443.20,3.00 L443.80,4.45 L444.00,6.00 L444.00,294.00 L443.80,295.55 L443.20,297.00 L442.24,298.24 L441.00,299.20 L439.55,299.80 L438.00,300.00 L250.00,300.00 L248.45,299.80 L247.00,299.20 L245.76,298.24 L244.80,297.00 L244.20,295.55 L244.00,294.00 L244.00,6.00 L244.20,4.45 L244.80,3.00 L245.76,1.76 L247.00,0.80 L248.45,0.20 M4.45,0.20 L6.00,0.00 L194.00,0.00 L195.55,0.20 L197.00,0.80 L198.24,1.76 L199.20,3.00 L199.80,4.45 L200.00,6.00 L200.00,294.00 L199.80,295.55 L199.20,297.00 L198.24,298.24 L197.00,299.20 L195.55,299.80 L194.00,300.00 L6.00,300.00 L4.45,299.80 L3.00,299.20 L1.76,298.24 L0.80,297.00 L0.20,295.55 L0.00,294.00 L0.00,6.00 L0.20,4.45 L0.80,3.00 L1.76,1.76 L3.00,0.80 L4.45,0.20" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M248.45,0.20 L250.00,0.00 L438.00,0.00 L439.55,0.20 L441.00,0.80 L442.24,1.76 L443.20,3.00 L443.80,4.45 L444.00,6.00 L444.00,294.00 L443.80,295.55 L443.20,297.00 L442.24,298.24 L441.00,299.20 L439.55,299.80 L438.00,300.00 L250.00,300.00 L248.45,299.80 L247.00,299.20 L245.76,298.24 L244.80,297.00 L244.20,295.55 L244.00,294.00 L244.00,6.00 L244.20,4.45 L244.80,3.00 L245.76,1.76 L247.00,0.80 L248.45,0.20 M4.45,0.20 L6.00,0.00 L194.00,0.00 L195.55,0.20 L197.00,0.80 L198.24,1.76 L199.20,3.00 L199.80,4.45 L200.00,6.00 L200.00,294.00 L199.80,295.55 L199.20,297.00 L198.24,298.24 L197.00,299.20 L195.55,299.80 L194.00,300.00 L6.00,300.00 L4.45,299.80 L3.00,299.20 L1.76,298.24 L0.80,297.00 L0.20,295.55 L0.00,294.00 L0.00,6.00 L0.20,4.45 L0.80,3.00 L1.76,1.76 L3.00,0.80 L4.45,0.20" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
-  <polygon points="111.50,9.50 113.22,9.84 114.68,10.82 115.66,12.28 116.00,14.00 115.66,15.72 114.68,17.18 113.22,18.16 111.50,18.50 88.50,18.50 86.78,18.16 85.32,17.18 84.34,15.72 84.00,14.00 84.34,12.28 85.32,10.82 86.78,9.84 88.50,9.50 94.38,9.50 95.27,8.57 96.31,7.81 97.48,7.26 98.72,6.92 100.00,6.80 101.28,6.92 102.52,7.26 103.69,7.81 104.73,8.57 105.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot"/>
-  <polygon points="355.50,9.50 357.22,9.84 358.68,10.82 359.66,12.28 360.00,14.00 359.66,15.72 358.68,17.18 357.22,18.16 355.50,18.50 332.50,18.50 330.78,18.16 329.32,17.18 328.34,15.72 328.00,14.00 328.34,12.28 329.32,10.82 330.78,9.84 332.50,9.50 338.38,9.50 339.27,8.57 340.31,7.81 341.48,7.26 342.72,6.92 344.00,6.80 345.28,6.92 346.52,7.26 347.69,7.81 348.73,8.57 349.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot_back"/>
+  <polygon points="111.50,9.50 113.22,9.84 114.68,10.82 115.66,12.28 116.00,14.00 115.66,15.72 114.68,17.18 113.22,18.16 111.50,18.50 88.50,18.50 86.78,18.16 85.32,17.18 84.34,15.72 84.00,14.00 84.34,12.28 85.32,10.82 86.78,9.84 88.50,9.50 94.38,9.50 95.27,8.57 96.31,7.81 97.48,7.26 98.72,6.92 100.00,6.80 101.28,6.92 102.52,7.26 103.69,7.81 104.73,8.57 105.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot" />
+  <polygon points="355.50,9.50 357.22,9.84 358.68,10.82 359.66,12.28 360.00,14.00 359.66,15.72 358.68,17.18 357.22,18.16 355.50,18.50 332.50,18.50 330.78,18.16 329.32,17.18 328.34,15.72 328.00,14.00 328.34,12.28 329.32,10.82 330.78,9.84 332.50,9.50 338.38,9.50 339.27,8.57 340.31,7.81 341.48,7.26 342.72,6.92 344.00,6.80 345.28,6.92 346.52,7.26 347.69,7.81 348.73,8.57 349.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.6" data-name="euro_slot_back" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
   

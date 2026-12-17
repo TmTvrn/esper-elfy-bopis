@@ -317,5 +317,44 @@
  ],
  "flags": [
   "atlas-window-filled"
- ]
+ ],
+ "copy": {
+  "blurb": "Pull back number 14 and let it go over the bumps. The trail racer is always ready for one more lap.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 300×280×30 game mm",
+  "report": {
+   "job_id": "toys/dirt-angel-trail-racer",
+   "template": "blister",
+   "removed": 15,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "blurb"
+     ],
+     "avoided": [
+      "bubble",
+      "hang"
+     ],
+     "column_mm": 290.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.6018,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/dirt-angel-trail-racer.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "cefca97f381040143e663ceacd668eef79e81d07f84e310b2450b25df71ef452"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__dirt-angel-trail-racer --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

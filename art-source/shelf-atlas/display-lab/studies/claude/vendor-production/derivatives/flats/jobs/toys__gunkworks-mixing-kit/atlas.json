@@ -4,15 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat-dieline.json",
-   "commit": null,
-   "sha256": "eb48583c84bc390d93c489b880895a0ac4c2e14d7fc54e79b6998661399c581c"
+   "sha256": "f12a52abb1d3772844253be3b0eb1d7ada2ffd972ae584d7eac2c4c9a58f340c",
+   "commit": "bf05528"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg",
+   "sha256": "70d52a3c8f7fa99af2ac2e2ea17458c6e922b80d7efbe737756567d50d16bb21",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face-2.png",
+   "sha256": "3370c3c34785e4deb0127f696b389eb8b6eff418e49ec1d565c482e81f905baf",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/face.png",
+   "sha256": "dd13f251250d16cfa1b370b74ee89ccbe5ca1daa08036dcedd4f6a061f274d52",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "f18ed8ad7bf7b943bede28b7a29d0e99a00ab8050dafb629833bfb955917a81c",
+  "sha256": "cea79a3316646dd502fd854d7f3c4d7d1d3da4b707fec29d81d7679262017727",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.3825,
@@ -195,15 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat-dieline.json",
+   "derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__gunkworks-mixing-kit-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png",
+   "derivatives/flats/jobs/toys__gunkworks-mixing-kit/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:15:18Z"
+  "made": "2026-12-17T20:42:38Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

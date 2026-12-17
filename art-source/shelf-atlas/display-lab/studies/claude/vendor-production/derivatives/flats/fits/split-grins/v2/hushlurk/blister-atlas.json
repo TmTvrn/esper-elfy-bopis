@@ -1,0 +1,101 @@
+{
+ "status": "ready",
+ "kind": "box texture atlas",
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-dieline.json",
+   "commit": null,
+   "sha256": "f921cf83d96fc203761c681a217298f792dc4bbba6e39791b93c30713b561a7e"
+  }
+ ],
+ "output": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-atlas.png",
+  "width": 2048,
+  "height": 2048,
+  "sha256": "1bcf6b7fe38dc8229947eea6aee660376a48183bf5fbd736e0f42534f1a2b99b",
+  "gpu_bytes_rgba8_with_mips": 22369621
+ },
+ "px_per_mm": 1.5311,
+ "gutter_px": 8,
+ "max": 2048,
+ "texel_budget": "2048x2048 RGBA8, 1.531 px per mm on every face",
+ "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+ "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.003906,
+    0.003906,
+    0.496094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.003906,
+    0.446777,
+    0.496094,
+    0.996094
+   ],
+   "box_group": 4,
+   "has_alpha_hole": true
+  },
+  "back": {
+   "rect_px": [
+    1032,
+    8,
+    1008,
+    1125
+   ],
+   "size_mm": [
+    658.67,
+    735.0
+   ],
+   "uv": [
+    0.503906,
+    0.003906,
+    0.996094,
+    0.553223
+   ],
+   "uv_gl": [
+    0.503906,
+    0.446777,
+    0.996094,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": true
+  }
+ },
+ "source_dieline": {
+  "template": "blister",
+  "params": {
+   "W": 658.67,
+   "H": 735.0,
+   "bubble_depth": 297.68,
+   "flange": 10.0,
+   "hang": "hole"
+  }
+ },
+ "tool": {
+  "script": "tools/flat_to_texture.py",
+  "argv": [
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-dieline.json",
+   "--art",
+   "/tmp/claude-0/s/188646723268/scratchpad/fits/v2/tmp-hushlurk-blister.png",
+   "-o",
+   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/v2/hushlurk/blister-atlas.png",
+   "--status",
+   "ready"
+  ],
+  "made": "2026-12-17T20:48:26Z"
+ }
+}

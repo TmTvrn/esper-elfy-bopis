@@ -1,4 +1,21 @@
 """F1 flat-packaging builder: dieline + face art + type -> flat.svg/png, atlas, provenance."""
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import hashlib, io, json, os, re, subprocess, sys, csv
 import numpy as np, cv2, cairosvg
 from PIL import Image
@@ -8,7 +25,7 @@ ROOT = 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 VP = f'{REPO}/{ROOT}'
 FACES = f'{VP}/derivatives/faces'
 JOBS = f'{VP}/derivatives/flats/jobs'
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+PY = _sys.executable
 MCOMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
 SPECS = list(csv.DictReader(open(f'{FACES}/face-specs.tsv'), delimiter='\t'))
 STUDY = f'{VP}/derivatives/lettering/kit/study-mark-example-live.svg'
@@ -233,7 +250,7 @@ class Flat:
         fsvg = f'{self.out}/{self.name}.svg'; open(fsvg, 'w').write(svg)
         json.dump(self.dl, open(self.dlpath, 'w'), indent=1)
         vb = self.dl['viewBox']
-        tmpv = f'/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-{self.jd}-{self.name}-view.svg'
+        tmpv = f'{_SCR}/f1/tmp-{self.jd}-{self.name}-view.svg'
         open(tmpv, 'w').write(svg.replace(f'href="{self.rel}/', f'href="{self.fdir}/'))   # cairosvg: absolute paths
         png = cairosvg.svg2png(url=tmpv, output_width=round(vb[2]), output_height=round(vb[3]), unsafe=True)
         Image.open(io.BytesIO(png)).convert('RGB').save(f'{self.out}/{self.name}.png', optimize=True)
@@ -242,7 +259,7 @@ class Flat:
             art_only = re.sub(r'(<g inkscape:groupmode="layer" inkscape:label="(?!art")[a-z_]+")', r'\1 style="display:none"', svg)
             art_only = re.sub(r'<rect x="[^"]+" y="[^"]+" width="[^"]+" height="[^"]+" fill="#ffffff"/>', '', art_only, count=1)
             s = min(4.0, 7000 / max(vb[2], vb[3]))
-            tmp = f'/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-{self.jd}-{self.name}'
+            tmp = f'{_SCR}/f1/tmp-{self.jd}-{self.name}'
             open(tmp + '.svg', 'w').write(art_only.replace(f'href="{self.rel}/', f'href="{self.fdir}/'))
             png = cairosvg.svg2png(url=tmp + '.svg', output_width=round(vb[2] * s), output_height=round(vb[3] * s), unsafe=True)
             Image.open(io.BytesIO(png)).save(tmp + '.png')
@@ -260,7 +277,7 @@ class Flat:
                 'template': self.template, 'dieline_args': self.args, 'dieline': os.path.basename(self.dlpath),
                 'master_path': fj.get('master_path') or fj.get('master'), 'master_sha256': fj.get('master_sha256'), 'master_commit': MCOMMIT,
                 'sources': self.sources, 'dominant_colour': self.dom, 'front_fit': self.fit, 'flags': sorted(self.flags),
-                'tool': 'scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>',
+                'tool': 'tools/workers/f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>',
                 'layers': 'art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info'}
         prov.update(res)
         if extra_prov: prov.update(extra_prov)

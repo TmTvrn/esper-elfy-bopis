@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/dieline.json",
-   "commit": null,
-   "sha256": "3f0e2a2d76c0621bb6dc22595773beebfe33456fcfccaa985de5ee3641a57a69"
+   "sha256": "3f0e2a2d76c0621bb6dc22595773beebfe33456fcfccaa985de5ee3641a57a69",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__tulip-turbo-seed-race/art.png",
-   "commit": null,
-   "sha256": "8cdba18962bf6f14da7d8a9fe22b2ed34f4b08900a63d7733cda34735b999329"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/flat.svg",
+   "sha256": "9f6b7618773b4ad82bef0dcf3e862911e45473b0027996c81e860cd35d74d172",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tulip-turbo-seed-race/face.png",
+   "sha256": "590a0fe7d1e9fcf67ee49a737580faee105a569a84fc4745547f831ff59c3dd1",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tulip-turbo-seed-race.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "072e9543f087ee3e430fb59ae5fc4b7e8411131c7231cb86d9a0b62fa8088361",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "b57c0d79934cfa779d7e89e98526d00de93af4f851781a135471b1b6a7e7cc1f",
+  "sha256": "defc3e3e17d9595cc2b3ebcaf60dc082523c86ca894c57e7444fd381c619521b",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2217,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__tulip-turbo-seed-race/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:59Z"
- }
+  "made": "2026-12-17T20:36:54Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tulip-turbo-seed-race --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

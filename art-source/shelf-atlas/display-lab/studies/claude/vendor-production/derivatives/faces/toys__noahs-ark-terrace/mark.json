@@ -334,7 +334,7 @@
  ],
  "cleanup": {
   "worker": "W14",
-  "tool": "scratchpad w14/fix.py",
+  "tool": "tools/workers/w14/fix.py",
   "note": "Retraced bowl rim and fence edge so no green wall or fence remains; loop interiors carved by grabCut (probable foreground).",
   "previous": {
    "method": "cv2.grabCut seeded from hand polygon (source px) + backdrop colour key [196, 184, 167] (ramp 12-26) above 0.62 of the height",
@@ -397,6 +397,12 @@
     ]
    ],
    "status": "ready"
+  },
+  "tool_source": {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w14/fix.py",
+   "branch": "claude/vendor-production",
+   "commit": "84902db93f1c61456f86c6d6ef8935c4cbd60ab8",
+   "note": "worker script vendored into the repo; originally run from the session scratchpad"
   }
  }
 }

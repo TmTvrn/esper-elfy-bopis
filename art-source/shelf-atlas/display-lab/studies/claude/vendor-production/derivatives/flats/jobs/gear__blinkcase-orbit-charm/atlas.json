@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/dieline.json",
-   "commit": null,
-   "sha256": "0f9a9a0f494e760c108cad752c50139e78df8e5f4d07624cd28210b2bd9d598e"
+   "sha256": "0f9a9a0f494e760c108cad752c50139e78df8e5f4d07624cd28210b2bd9d598e",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__blinkcase-orbit-charm-flat-hi.png",
-   "commit": null,
-   "sha256": "73dc537b6c877be0bc513f7b1e456982f098ddb72079a069b7e01bd7077663b9"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/flat.svg",
+   "sha256": "e9aeed21a88a9170492d162cc5ba8fe24953cc983fa932cef91c01d032de9d79",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face-2.png",
+   "sha256": "701ae6f3c84bf3c34392ad18067620e4be04a2e1486829b1a4d93770ffccdeb3",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blinkcase-orbit-charm/face.png",
+   "sha256": "63c9fa984eb01a384c9e3fdea746ba30ea446550b3560a4de631dc66f274b3d5",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/blinkcase-orbit-charm.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f0c71a839925b094e44bb37e3d99d23082da54b9852e2f9e8c884d7226fbbeb1",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "53b10df75f23f3a8780edb204c58190926517e59c17798f58746218e90523e51",
+  "sha256": "4891882c0247feeb4c71531fbab37759bfd20f6004c1fa921a9f4805bd83d304",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 8.4042,
@@ -93,14 +111,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__blinkcase-orbit-charm-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:39Z"
- }
+  "made": "2026-12-17T20:34:12Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blinkcase-orbit-charm --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

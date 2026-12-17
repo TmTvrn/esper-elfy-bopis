@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/dieline.json",
-   "commit": null,
-   "sha256": "f5e9a08777aea13caa764e8c0dcfec46769382b89763f7b2995ab298bc8c871f"
+   "sha256": "f5e9a08777aea13caa764e8c0dcfec46769382b89763f7b2995ab298bc8c871f",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__echo-pulse-makers-flat-hi.png",
-   "commit": null,
-   "sha256": "a1a6cd1ae6ac4f45238a617b84ebd3245d48a8adf86c7c5b1415865548721c2c"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/flat.svg",
+   "sha256": "362d26552fed7601d17fe0b83705aa72a32b1c320e59ab115dba77940b91d1b9",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face-2.png",
+   "sha256": "70acb8a869b4f292cbd7932b259babe13bc9260d4f1f1ad3bfd98e33dd8f346f",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__echo-pulse-makers/face.png",
+   "sha256": "5fd103d28c60ae21664c067721545c0dbf04f97b126156b20e1327fc939a3d06",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/echo-pulse-makers/echo-pulse-makers_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f1e0bc437caff5b0b58aa981e2aa42344a3214d0bc346c3fe0af648898976239",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "4115a960179e274964dbdee193303b8342f9b3b0d2ad09f39f21db64b97f1ffd",
+  "sha256": "1e3f05186ff168e66247001754d7c15b8bc845334e9a1469598dc00a6bd65c0f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0012,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/dieline.json",
+   "derivatives/flats/jobs/retail__echo-pulse-makers/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__echo-pulse-makers-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers/atlas.png",
+   "derivatives/flats/jobs/retail__echo-pulse-makers/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:19Z"
- }
+  "made": "2026-12-17T20:42:11Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__echo-pulse-makers --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -1,99 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1845.00mm" height="1149.75mm" viewBox="-15.00 -15.00 1845.00 1149.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1845.00mm" height="1149.75mm" viewBox="-15.00 -15.00 1845.00 1149.75">
 <title>retail/zipzap-camp-goods-foldout flat · retail/zipzap-camp-goods-foldout · </title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1845.00" height="1149.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1845.00" height="1149.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="312.00,1043.00 314.89,752.00 316.98,793.50 201.03,953.00 13.01,953.00 12.01,741.34 -3.00,727.84 -3.00,352.16 12.03,338.64 13.02,286.50 128.97,127.00 316.99,127.00 317.99,337.00 912.01,337.00 913.01,127.00 1101.03,127.00 1216.98,286.50 1214.89,328.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1781.65,-3.00 1788.33,-2.34 1794.90,-0.35 1800.95,2.89 1806.26,7.24 1810.61,12.55 1813.85,18.60 1815.84,25.17 1816.50,31.85 1816.50,37.00 1818.00,37.00 1818.00,743.00 1217.99,743.00 1216.99,953.00 1028.97,953.00 913.02,793.50 915.11,752.00 918.00,1043.00 916.50,1043.00 916.50,1048.15 915.84,1054.83 913.85,1061.40 910.61,1067.45 906.26,1072.76 900.95,1077.11 894.90,1080.35 888.33,1082.34 881.65,1083.00 348.35,1083.00 341.67,1082.34 335.10,1080.35 329.05,1077.11 323.74,1072.76 319.39,1067.45 316.15,1061.40 314.16,1054.83 313.50,1048.15 313.50,1043.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.9225"/>
+  <polygon points="312.00,1043.00 314.89,752.00 316.98,793.50 201.03,953.00 13.01,953.00 12.01,741.34 -3.00,727.84 -3.00,352.16 12.03,338.64 13.02,286.50 128.97,127.00 316.99,127.00 317.99,337.00 912.01,337.00 913.01,127.00 1101.03,127.00 1216.98,286.50 1214.89,328.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1781.65,-3.00 1788.33,-2.34 1794.90,-0.35 1800.95,2.89 1806.26,7.24 1810.61,12.55 1813.85,18.60 1815.84,25.17 1816.50,31.85 1816.50,37.00 1818.00,37.00 1818.00,743.00 1217.99,743.00 1216.99,953.00 1028.97,953.00 913.02,793.50 915.11,752.00 918.00,1043.00 916.50,1043.00 916.50,1048.15 915.84,1054.83 913.85,1061.40 910.61,1067.45 906.26,1072.76 900.95,1077.11 894.90,1080.35 888.33,1082.34 881.65,1083.00 348.35,1083.00 341.67,1082.34 335.10,1080.35 329.05,1077.11 323.74,1072.76 319.39,1067.45 316.15,1061.40 314.16,1054.83 313.50,1048.15 313.50,1043.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.9225" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<clipPath id="clip-left"><rect x="12.0" y="337.0" width="306" height="406"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(165.00 540.00) rotate(0) translate(-150.00 -200.00)"><rect x="-3" y="-3" width="306" height="406" fill="#1a1b14"/><rect x="2.00" y="143.29" width="296.00" height="113.41" rx="3" fill="#f3ead6"/><svg x="5.00" y="146.29" width="290.00" height="107.41" viewBox="511.84 8.80 512.32 189.76">
+<clipPath id="clip-left"><rect x="12.0" y="337.0" width="306" height="406" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(165.00 540.00) rotate(0) translate(-150.00 -200.00)"><rect x="-3" y="-3" width="306" height="406" fill="#1a1b14" /><rect x="2.00" y="143.29" width="296.00" height="113.41" rx="3" fill="#f3ead6" /></g></g>
+<clipPath id="clip-front"><rect x="312.0" y="337.0" width="606" height="406" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(615.00 540.00) rotate(0) translate(-300.00 -200.00)"><rect x="-3" y="-3" width="606" height="406" fill="#1a1b14" /><image href="../../../faces/retail__zipzap-camp-goods-foldout/face.png" xlink:href="../../../faces/retail__zipzap-camp-goods-foldout/face.png" x="-4.50" y="-3.00" width="609.00" height="406.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="912.0" y="337.0" width="306" height="406" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(1065.00 540.00) rotate(0) translate(-150.00 -200.00)"><rect x="-3" y="-3" width="306" height="406" fill="#1a1b14" /><rect x="2.00" y="143.29" width="296.00" height="113.41" rx="3" fill="#f3ead6" /></g></g>
+<clipPath id="clip-back"><rect x="1212.0" y="337.0" width="606" height="406" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(1515.00 540.00) rotate(0) translate(-300.00 -200.00)"><rect x="-3" y="-3" width="606" height="406" fill="#1a1b14" /><rect x="178.21" y="18.00" width="243.59" height="94.00" rx="3" fill="#f3ead6" /></g></g>
+<clipPath id="clip-top"><rect x="1212.0" y="37.0" width="606" height="306" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(1515.00 190.00) rotate(180) translate(-300.00 -150.00)"><rect x="-3" y="-3" width="606" height="306" fill="#1a1b14" /><rect x="57.00" y="58.11" width="486.00" height="183.79" rx="3" fill="#f3ead6" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="1213.5" y="-3.0" width="603" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(1515.00 20.00) rotate(180) translate(-298.50 -20.00)"><rect x="-3" y="-3" width="603" height="46.0" fill="#1a1b14" /></g></g>
+<clipPath id="clip-bottom"><rect x="312.0" y="737.0" width="606" height="306" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(615.00 890.00) rotate(0) translate(-300.00 -150.00)"><rect x="-3" y="-3" width="606" height="306" fill="#1a1b14" /><rect x="147.00" y="91.44" width="306.00" height="117.12" rx="3" fill="#f3ead6" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="313.5" y="1037.0" width="603" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(615.00 1060.00) rotate(0) translate(-298.50 -20.00)"><rect x="-3" y="-3" width="603" height="46.0" fill="#1a1b14" /></g></g>
+<g id="copy-right" transform="translate(1065.00 540.00) rotate(0)" data-role="back_copy spine"><svg viewBox="517.76 3.20 500.48 200.96" x="-123.25" y="-49.49" width="246.50" height="98.98" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__zipzap-camp-goods-foldout/type.svg">
 
 
 <defs>
-<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
-<text id="left-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
+<text id="bc266-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
+<text id="bc266-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
 </defs>
 
-<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round"/></g>
-</svg></g></g>
-<clipPath id="clip-front"><rect x="312.0" y="337.0" width="606" height="406"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(615.00 540.00) rotate(0) translate(-300.00 -200.00)"><rect x="-3" y="-3" width="606" height="406" fill="#1a1b14"/><image href="../../../faces/retail__zipzap-camp-goods-foldout/face.png" xlink:href="../../../faces/retail__zipzap-camp-goods-foldout/face.png" x="-4.50" y="-3.00" width="609.00" height="406.00" preserveAspectRatio="none"/></g></g>
-<clipPath id="clip-right"><rect x="912.0" y="337.0" width="306" height="406"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(1065.00 540.00) rotate(0) translate(-150.00 -200.00)"><rect x="-3" y="-3" width="306" height="406" fill="#1a1b14"/><rect x="2.00" y="143.29" width="296.00" height="113.41" rx="3" fill="#f3ead6"/><svg x="5.00" y="146.29" width="290.00" height="107.41" viewBox="511.84 8.80 512.32 189.76">
+<g id="bc266-type-line-1-layers"><use xlink:href="#bc266-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc266-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc266-type-line-2-layers"><use xlink:href="#bc266-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-top" transform="translate(1515.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="517.76 3.20 500.48 200.96" x="-236.00" y="-94.76" width="472.00" height="189.52" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__zipzap-camp-goods-foldout/type.svg">
 
 
 <defs>
-<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
-<text id="right-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
+<text id="bc267-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
+<text id="bc267-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
 </defs>
 
-<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round"/></g>
-</svg></g></g>
-<clipPath id="clip-back"><rect x="1212.0" y="337.0" width="606" height="406"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(1515.00 540.00) rotate(0) translate(-300.00 -200.00)"><rect x="-3" y="-3" width="606" height="406" fill="#1a1b14"/><rect x="178.21" y="18.00" width="243.59" height="94.00" rx="3" fill="#f3ead6"/><svg x="181.21" y="21.00" width="237.59" height="88.00" viewBox="511.84 8.80 512.32 189.76">
+<g id="bc267-type-line-1-layers"><use xlink:href="#bc267-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc267-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc267-type-line-2-layers"><use xlink:href="#bc267-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-bottom" transform="translate(615.00 890.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="517.76 3.20 500.48 200.96" x="-198.61" y="-134.85" width="397.23" height="159.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__zipzap-camp-goods-foldout/type.svg">
 
 
 <defs>
-<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
-<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
+<text id="bc268-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
+<text id="bc268-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
 </defs>
 
-<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round"/></g>
-</svg><text id="back-blurb" x="300.00" y="312.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:18.00px;fill:#f6f1e6">{{BLURB}}</text><svg x="240.00" y="372.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+<g id="bc268-type-line-1-layers"><use xlink:href="#bc268-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc268-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc268-type-line-2-layers"><use xlink:href="#bc268-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 600×400×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1515.00 540.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-90.09" y="160.85" width="180.19" height="33.15" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc269-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc269-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
-<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-<clipPath id="clip-top"><rect x="1212.0" y="37.0" width="606" height="306"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(1515.00 190.00) rotate(180) translate(-300.00 -150.00)"><rect x="-3" y="-3" width="606" height="306" fill="#1a1b14"/><rect x="57.00" y="58.11" width="486.00" height="183.79" rx="3" fill="#f3ead6"/><svg x="60.00" y="61.11" width="480.00" height="177.79" viewBox="511.84 8.80 512.32 189.76">
+<rect id="bc269-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc269-study-mark-line-1-layers"><use xlink:href="#bc269-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc269-study-mark-line-2-layers"><use xlink:href="#bc269-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="517.76 3.20 500.48 200.96" x="-116.55" y="-189.15" width="233.11" height="93.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__zipzap-camp-goods-foldout/type.svg">
 
 
 <defs>
-<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
-<text id="top-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
+<text id="bc270-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
+<text id="bc270-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
 </defs>
 
-<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_top"><rect x="1213.5" y="-3.0" width="603" height="46.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(1515.00 20.00) rotate(180) translate(-298.50 -20.00)"><rect x="-3" y="-3" width="603" height="46.0" fill="#1a1b14"/></g></g>
-<clipPath id="clip-bottom"><rect x="312.0" y="737.0" width="606" height="306"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(615.00 890.00) rotate(0) translate(-300.00 -150.00)"><rect x="-3" y="-3" width="606" height="306" fill="#1a1b14"/><rect x="147.00" y="91.44" width="306.00" height="117.12" rx="3" fill="#f3ead6"/><svg x="150.00" y="94.44" width="300.00" height="111.12" viewBox="511.84 8.80 512.32 189.76">
-
-
-<defs>
-<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="144.43" font-weight="900" x="768" y="128" text-anchor="middle" xml:space="preserve">ZipZap</text>
-<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="41.27" font-weight="800" letter-spacing="2.48" x="768" y="189" text-anchor="middle" xml:space="preserve">CAMP GOODS</text>
-</defs>
-
-<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_bottom"><rect x="313.5" y="1037.0" width="603" height="46.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(615.00 1060.00) rotate(0) translate(-298.50 -20.00)"><rect x="-3" y="-3" width="603" height="46.0" fill="#1a1b14"/></g></g>
-</g>
+<g id="bc270-type-line-1-layers"><use xlink:href="#bc270-type-line-1" fill="#f3ead6" stroke="#f3ead6" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc270-type-line-1" fill="#e8641c" stroke="#e8641c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc270-type-line-2-layers"><use xlink:href="#bc270-type-line-2" fill="#2c3a1c" stroke="#2c3a1c" stroke-width="8" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="14.02" text-anchor="middle" font-family="Inter, sans-serif" font-size="22.69" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Unfold the map and the whole campsite pops</tspan><tspan x="0.00" dy="28.37">up in soft camp cloth. Pack it away and</tspan><tspan x="0.00" dy="28.37">take it anywhere.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="320.00" y="345.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="920.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="1220.00" y="345.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="1220.00" y="45.00" width="590.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="1221.50" y="5.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="320.00" y="745.00" width="590.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
-  <rect x="321.50" y="1045.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535"/>
+  <rect x="20.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="320.00" y="345.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="920.00" y="345.00" width="290.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="1220.00" y="345.00" width="590.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="1220.00" y="45.00" width="590.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="1221.50" y="5.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="320.00" y="745.00" width="590.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
+  <rect x="321.50" y="1045.00" width="587.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:1.107;stroke-dasharray:5.535 5.535" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,353.50 15.00,340.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.107" data-name="glue_flap"/>
+  <polygon points="0.00,353.50 15.00,340.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:1.107" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M915.00,1040.00 L315.00,1040.00 M1215.00,40.00 L1815.00,40.00 M315.00,740.00 L15.00,740.00 L15.00,340.00 L315.00,340.00 L315.00,740.00 L915.00,740.00 L915.00,340.00 L1815.00,340.00 M1215.00,340.00 L1215.00,740.00 L915.00,740.00" style="fill:none;stroke:#00a651;stroke-width:1.845;stroke-dasharray:14.76 7.38"/>
+  <path d="M915.00,1040.00 L315.00,1040.00 M1215.00,40.00 L1815.00,40.00 M315.00,740.00 L15.00,740.00 L15.00,340.00 L315.00,340.00 L315.00,740.00 L915.00,740.00 L915.00,340.00 L1815.00,340.00 M1215.00,340.00 L1215.00,740.00 L915.00,740.00" style="fill:none;stroke:#00a651;stroke-width:1.845;stroke-dasharray:14.76 7.38" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M315.00,1040.00 L315.00,740.00 L314.00,792.50 L199.50,950.00 L16.00,950.00 L15.00,740.00 L0.00,726.50 L0.00,353.50 L15.00,340.00 L16.00,287.50 L130.50,130.00 L314.00,130.00 L315.00,340.00 L915.00,340.00 L916.00,130.00 L1099.50,130.00 L1214.00,287.50 L1215.00,340.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1781.50,0.00 L1787.74,0.61 L1793.75,2.44 L1799.28,5.39 L1804.13,9.37 L1808.11,14.22 L1811.06,19.75 L1812.89,25.76 L1813.50,32.00 L1813.50,40.00 L1815.00,40.00 L1815.00,740.00 L1215.00,740.00 L1214.00,950.00 L1030.50,950.00 L916.00,792.50 L915.00,740.00 L915.00,1040.00 L913.50,1040.00 L913.50,1048.00 L912.89,1054.24 L911.06,1060.25 L908.11,1065.78 L904.13,1070.63 L899.28,1074.61 L893.75,1077.56 L887.74,1079.39 L881.50,1080.00 L348.50,1080.00 L342.26,1079.39 L336.25,1077.56 L330.72,1074.61 L325.87,1070.63 L321.89,1065.78 L318.94,1060.25 L317.11,1054.24 L316.50,1048.00 L316.50,1040.00 L315.00,1040.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.845"/>
+  <path d="M315.00,1040.00 L315.00,740.00 L314.00,792.50 L199.50,950.00 L16.00,950.00 L15.00,740.00 L0.00,726.50 L0.00,353.50 L15.00,340.00 L16.00,287.50 L130.50,130.00 L314.00,130.00 L315.00,340.00 L915.00,340.00 L916.00,130.00 L1099.50,130.00 L1214.00,287.50 L1215.00,340.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1781.50,0.00 L1787.74,0.61 L1793.75,2.44 L1799.28,5.39 L1804.13,9.37 L1808.11,14.22 L1811.06,19.75 L1812.89,25.76 L1813.50,32.00 L1813.50,40.00 L1815.00,40.00 L1815.00,740.00 L1215.00,740.00 L1214.00,950.00 L1030.50,950.00 L916.00,792.50 L915.00,740.00 L915.00,1040.00 L913.50,1040.00 L913.50,1048.00 L912.89,1054.24 L911.06,1060.25 L908.11,1065.78 L904.13,1070.63 L899.28,1074.61 L893.75,1077.56 L887.74,1079.39 L881.50,1080.00 L348.50,1080.00 L342.26,1079.39 L336.25,1077.56 L330.72,1074.61 L325.87,1070.63 L321.89,1065.78 L318.94,1060.25 L317.11,1054.24 L316.50,1048.00 L316.50,1040.00 L315.00,1040.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.845" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

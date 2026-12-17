@@ -1,98 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1645.00mm" height="1249.75mm" viewBox="-15.00 -15.00 1645.00 1249.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1645.00mm" height="1249.75mm" viewBox="-15.00 -15.00 1645.00 1249.75">
 <title>gear/garden-eden</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1645.00" height="1249.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1645.00" height="1249.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="412.00,1143.00 414.87,752.00 416.98,786.00 317.53,923.00 13.02,923.00 12.01,741.34 -3.00,727.84 -3.00,452.16 12.03,438.64 13.02,394.00 112.47,257.00 416.98,257.00 417.98,437.00 812.02,437.00 813.02,257.00 1117.53,257.00 1216.98,394.00 1214.87,428.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1581.65,-3.00 1588.33,-2.34 1594.90,-0.35 1600.95,2.89 1606.26,7.24 1610.61,12.55 1613.85,18.60 1615.84,25.17 1616.50,31.85 1616.50,37.00 1618.00,37.00 1618.00,743.00 1217.98,743.00 1216.98,923.00 912.47,923.00 813.02,786.00 815.13,752.00 818.00,1143.00 816.50,1143.00 816.50,1148.15 815.84,1154.83 813.85,1161.40 810.61,1167.45 806.26,1172.76 800.95,1177.11 794.90,1180.35 788.33,1182.34 781.65,1183.00 448.35,1183.00 441.67,1182.34 435.10,1180.35 429.05,1177.11 423.74,1172.76 419.39,1167.45 416.15,1161.40 414.16,1154.83 413.50,1148.15 413.50,1143.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.8225"/>
+  <polygon points="412.00,1143.00 414.87,752.00 416.98,786.00 317.53,923.00 13.02,923.00 12.01,741.34 -3.00,727.84 -3.00,452.16 12.03,438.64 13.02,394.00 112.47,257.00 416.98,257.00 417.98,437.00 812.02,437.00 813.02,257.00 1117.53,257.00 1216.98,394.00 1214.87,428.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1581.65,-3.00 1588.33,-2.34 1594.90,-0.35 1600.95,2.89 1606.26,7.24 1610.61,12.55 1613.85,18.60 1615.84,25.17 1616.50,31.85 1616.50,37.00 1618.00,37.00 1618.00,743.00 1217.98,743.00 1216.98,923.00 912.47,923.00 813.02,786.00 815.13,752.00 818.00,1143.00 816.50,1143.00 816.50,1148.15 815.84,1154.83 813.85,1161.40 810.61,1167.45 806.26,1172.76 800.95,1177.11 794.90,1180.35 788.33,1182.34 781.65,1183.00 448.35,1183.00 441.67,1182.34 435.10,1180.35 429.05,1177.11 423.74,1172.76 419.39,1167.45 416.15,1161.40 414.16,1154.83 413.50,1148.15 413.50,1143.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.8225" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-203.00" y="-153.00" width="406.00" height="306.00"/></clipPath><clipPath id="clip-front"><rect x="-203.00" y="-153.00" width="406.00" height="306.00"/></clipPath><clipPath id="clip-right"><rect x="-203.00" y="-153.00" width="406.00" height="306.00"/></clipPath><clipPath id="clip-back"><rect x="-203.00" y="-153.00" width="406.00" height="306.00"/></clipPath><clipPath id="clip-top"><rect x="-203.00" y="-203.00" width="406.00" height="406.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-201.50" y="-23.00" width="403.00" height="46.00"/></clipPath><clipPath id="clip-bottom"><rect x="-203.00" y="-203.00" width="406.00" height="406.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-201.50" y="-23.00" width="403.00" height="46.00"/></clipPath></defs>
-<g id="art-left" transform="translate(215.00 590.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b"/><svg x="-156.00" y="-33.76" width="312.00" height="67.51" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-front"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-right"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-back"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" /></clipPath><clipPath id="clip-top"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(215.00 590.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b" /></g>
+<g id="art-front" transform="translate(615.00 590.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#5e6448" /><svg x="-133.92" y="-125.58" width="267.85" height="57.96" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
 
 
 <defs>
-<text id="i48-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
+<text id="i49-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
 </defs>
 
-<g id="i48-type-line-1-layers"><use xlink:href="#i48-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i48-type-line-1" fill="#f1e7cc"/></g>
-</svg></g>
-<g id="art-front" transform="translate(615.00 590.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#5e6448"/><svg x="-133.92" y="-125.58" width="267.85" height="57.96" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="i49-type-line-1-layers"><use xlink:href="#i49-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#i49-type-line-1" fill="#f1e7cc" /></g>
+</svg><image xlink:href="../../../faces/gear__garden-eden/face.png" x="-188.00" y="-55.20" width="376.00" height="193.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(1015.00 590.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b" /></g>
+<g id="art-back" transform="translate(1415.00 590.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b" /><image xlink:href="../../../faces/gear__garden-eden/face-2.png" x="-195.00" y="-81.20" width="390.00" height="110.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-top" transform="translate(1415.00 240.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#89765b" /></g>
+<g id="art-tuck_top" transform="translate(1415.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#89765b" /></g>
+<g id="art-bottom" transform="translate(615.00 940.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#89765b" /></g>
+<g id="art-tuck_bottom" transform="translate(615.00 1160.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#89765b" /></g>
+<g id="copy-right" transform="translate(1015.00 590.00) rotate(0)" data-role="back_copy spine"><svg viewBox="33.77 24.69 841.02 126.88" x="-165.75" y="-25.01" width="331.50" height="50.01" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__garden-eden/type.svg">
 
 
 <defs>
-<text id="i49-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
+<text id="bc77-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
 </defs>
 
-<g id="i49-type-line-1-layers"><use xlink:href="#i49-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i49-type-line-1" fill="#f1e7cc"/></g>
-</svg><image xlink:href="../../../faces/gear__garden-eden/face.png" x="-188.00" y="-55.20" width="376.00" height="193.20" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(1015.00 590.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b"/><svg x="-156.00" y="-33.76" width="312.00" height="67.51" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc77-type-line-1-layers"><use xlink:href="#bc77-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc77-type-line-1" fill="#f1e7cc" /></g>
+</svg></g><g id="copy-top" transform="translate(1415.00 240.00) rotate(180)" data-role="back_copy top"><svg viewBox="33.77 24.69 841.02 126.88" x="-156.00" y="-23.53" width="312.00" height="47.07" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__garden-eden/type.svg">
 
 
 <defs>
-<text id="i50-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
+<text id="bc78-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
 </defs>
 
-<g id="i50-type-line-1-layers"><use xlink:href="#i50-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i50-type-line-1" fill="#f1e7cc"/></g>
-</svg></g>
-<g id="art-back" transform="translate(1415.00 590.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-203.00" y="-153.00" width="406.00" height="306.00" fill="#89765b"/><svg x="-120.61" y="-145.00" width="241.23" height="52.20" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc78-type-line-1-layers"><use xlink:href="#bc78-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc78-type-line-1" fill="#f1e7cc" /></g>
+</svg></g><g id="copy-bottom" transform="translate(615.00 940.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="33.77 24.69 841.02 126.88" x="-136.50" y="-94.69" width="273.00" height="41.19" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__garden-eden/type.svg">
 
 
 <defs>
-<text id="i51-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
+<text id="bc79-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
 </defs>
 
-<g id="i51-type-line-1-layers"><use xlink:href="#i51-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i51-type-line-1" fill="#f1e7cc"/></g>
-</svg><image xlink:href="../../../faces/gear__garden-eden/face-2.png" x="-195.00" y="-81.20" width="390.00" height="110.20" preserveAspectRatio="xMidYMid meet"/><text id="blurb-51" x="0" y="53.81" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:16.11px;fill:#f6f1e4">{{BLURB}}</text><svg x="-103.31" y="110.20" width="206.62" height="34.80" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc79-type-line-1-layers"><use xlink:href="#bc79-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc79-type-line-1" fill="#f1e7cc" /></g>
+</svg><text x="0.00" y="187.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 400×300×400 game mm</tspan></text></g><g id="copy-back" transform="translate(1415.00 590.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i52-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i52-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc80-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc80-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i52-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i52-study-mark-line-1-layers"><use xlink:href="#i52-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i52-study-mark-line-2-layers"><use xlink:href="#i52-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(1415.00 240.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#89765b"/><svg x="-156.00" y="-33.76" width="312.00" height="67.51" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc80-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc80-study-mark-line-1-layers"><use xlink:href="#bc80-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc80-study-mark-line-2-layers"><use xlink:href="#bc80-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="33.77 24.69 841.02 126.88" x="-136.50" y="-140.65" width="273.00" height="41.19" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__garden-eden/type.svg">
 
 
 <defs>
-<text id="i53-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
+<text id="bc81-type-line-1" font-family="'Caladea', 'Georgia', serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
 </defs>
 
-<g id="i53-type-line-1-layers"><use xlink:href="#i53-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i53-type-line-1" fill="#f1e7cc"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(1415.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#89765b"/></g>
-<g id="art-bottom" transform="translate(615.00 940.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#89765b"/><svg x="-156.00" y="-33.76" width="312.00" height="67.51" viewBox="0 0 907.8 196.44" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i54-type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="120" font-weight="700" letter-spacing="2.4" x="453.9" y="128.04" text-anchor="middle" xml:space="preserve">GARDEN EDEN</text>
-</defs>
-
-<g id="i54-type-line-1-layers"><use xlink:href="#i54-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#i54-type-line-1" fill="#f1e7cc"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(615.00 1160.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#89765b"/></g>
-</g>
+<g id="bc81-type-line-1-layers"><use xlink:href="#bc81-type-line-1" fill="#1f4a2c" stroke="#1f4a2c" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc81-type-line-1" fill="#f1e7cc" /></g>
+</svg><text x="0.00" y="60.67" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.00" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Grow the same curious plant in three</tspan><tspan x="0.00" dy="18.75">stages on a little stone terrace. Watch</tspan><tspan x="0.00" dy="18.75">one loop become a canopy.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="420.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="820.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1220.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1220.00" y="45.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1221.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="420.00" y="745.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="421.50" y="1145.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
+  <rect x="20.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="420.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="820.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1220.00" y="445.00" width="390.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1220.00" y="45.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1221.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="420.00" y="745.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="421.50" y="1145.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,453.50 15.00,440.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.987" data-name="glue_flap"/>
+  <polygon points="0.00,453.50 15.00,440.00 15.00,740.00 0.00,726.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.987" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M815.00,1140.00 L415.00,1140.00 M1215.00,40.00 L1615.00,40.00 M415.00,740.00 L15.00,740.00 L15.00,440.00 L415.00,440.00 L415.00,740.00 L815.00,740.00 L815.00,440.00 L1615.00,440.00 M1215.00,440.00 L1215.00,740.00 L815.00,740.00" style="fill:none;stroke:#00a651;stroke-width:1.645;stroke-dasharray:13.16 6.58"/>
+  <path d="M815.00,1140.00 L415.00,1140.00 M1215.00,40.00 L1615.00,40.00 M415.00,740.00 L15.00,740.00 L15.00,440.00 L415.00,440.00 L415.00,740.00 L815.00,740.00 L815.00,440.00 L1615.00,440.00 M1215.00,440.00 L1215.00,740.00 L815.00,740.00" style="fill:none;stroke:#00a651;stroke-width:1.645;stroke-dasharray:13.16 6.58" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M415.00,1140.00 L415.00,740.00 L414.00,785.00 L316.00,920.00 L16.00,920.00 L15.00,740.00 L0.00,726.50 L0.00,453.50 L15.00,440.00 L16.00,395.00 L114.00,260.00 L414.00,260.00 L415.00,440.00 L815.00,440.00 L816.00,260.00 L1116.00,260.00 L1214.00,395.00 L1215.00,440.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1581.50,0.00 L1587.74,0.61 L1593.75,2.44 L1599.28,5.39 L1604.13,9.37 L1608.11,14.22 L1611.06,19.75 L1612.89,25.76 L1613.50,32.00 L1613.50,40.00 L1615.00,40.00 L1615.00,740.00 L1215.00,740.00 L1214.00,920.00 L914.00,920.00 L816.00,785.00 L815.00,740.00 L815.00,1140.00 L813.50,1140.00 L813.50,1148.00 L812.89,1154.24 L811.06,1160.25 L808.11,1165.78 L804.13,1170.63 L799.28,1174.61 L793.75,1177.56 L787.74,1179.39 L781.50,1180.00 L448.50,1180.00 L442.26,1179.39 L436.25,1177.56 L430.72,1174.61 L425.87,1170.63 L421.89,1165.78 L418.94,1160.25 L417.11,1154.24 L416.50,1148.00 L416.50,1140.00 L415.00,1140.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.645"/>
+  <path d="M415.00,1140.00 L415.00,740.00 L414.00,785.00 L316.00,920.00 L16.00,920.00 L15.00,740.00 L0.00,726.50 L0.00,453.50 L15.00,440.00 L16.00,395.00 L114.00,260.00 L414.00,260.00 L415.00,440.00 L815.00,440.00 L816.00,260.00 L1116.00,260.00 L1214.00,395.00 L1215.00,440.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1581.50,0.00 L1587.74,0.61 L1593.75,2.44 L1599.28,5.39 L1604.13,9.37 L1608.11,14.22 L1611.06,19.75 L1612.89,25.76 L1613.50,32.00 L1613.50,40.00 L1615.00,40.00 L1615.00,740.00 L1215.00,740.00 L1214.00,920.00 L914.00,920.00 L816.00,785.00 L815.00,740.00 L815.00,1140.00 L813.50,1140.00 L813.50,1148.00 L812.89,1154.24 L811.06,1160.25 L808.11,1165.78 L804.13,1170.63 L799.28,1174.61 L793.75,1177.56 L787.74,1179.39 L781.50,1180.00 L448.50,1180.00 L442.26,1179.39 L436.25,1177.56 L430.72,1174.61 L425.87,1170.63 L421.89,1165.78 L418.94,1160.25 L417.11,1154.24 L416.50,1148.00 L416.50,1140.00 L415.00,1140.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.645" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

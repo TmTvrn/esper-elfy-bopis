@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/dieline.json",
-   "commit": null,
-   "sha256": "89c98d9f596d8d29892bb8de8b70df27c8f7ae3d0bfa2bd546a0bc3175e2c59c"
+   "sha256": "89c98d9f596d8d29892bb8de8b70df27c8f7ae3d0bfa2bd546a0bc3175e2c59c",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__field-office-press-pocket-guide-flat-hi.png",
-   "commit": null,
-   "sha256": "d15bb95973e69c8a4a9ffa0c99174a06a937f3021ad10a29bf611c8dee7ec2b5"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/flat.svg",
+   "sha256": "f12fad47029b3c793002ca11a68a41cf2b1ca934461466877baa3d6c0a93ebbb",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__field-office-press-pocket-guide/face.png",
+   "sha256": "d02e35e40734befabf0c95f3ec5f3fc5941dd173f3f1c119d95b4e93c171e417",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "220dbcdf00ccd858811fd26e93e261316ce0d1eda76e53fc3110e5b123b532ba",
+  "sha256": "8e3ea43c3203c8e8c558b4a1583eee27b88534dcc7553d877a1f5a0f65968455",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 5.8367,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__field-office-press-pocket-guide-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:42Z"
- }
+  "made": "2026-12-17T20:37:15Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

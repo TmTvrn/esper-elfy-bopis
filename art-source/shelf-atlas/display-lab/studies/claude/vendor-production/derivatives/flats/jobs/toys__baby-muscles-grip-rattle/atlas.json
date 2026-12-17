@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/dieline.json",
-   "commit": null,
-   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4"
+   "sha256": "68849bbe77e97271d4d246effc87db18fca0bd9ede2e5ed51808563c06dc2cb4",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__baby-muscles-grip-rattle-flat-hi.png",
-   "commit": null,
-   "sha256": "1934a114a0fc6d894bb8ff986839661b13f7400099cef7323cff5272a62c2009"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/flat.svg",
+   "sha256": "de7eeb77f61793815bb96d45ba59b15c7685cdd6519ccb42f75879c900875275",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__baby-muscles-grip-rattle/face.png",
+   "sha256": "7252147014ba9e2bbf431e3994e0ffcd79351c6f1f62ea63378bd695a1df356e",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/baby-muscles-grip-rattle/baby-muscles-grip-rattle_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "136534b87410f93102c905dab8294dce77f35fddf53161560f3efe0011f57f60",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "146ed5462d39a5a3c74a2e59a82769624b90e3d5c5e01ae0be732f0cf57a93b3",
+  "sha256": "98c1ede8fd5f4cccf137bcee7cc5d624587be7b592fc7c16ef1e1c633c8bce03",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5983,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__baby-muscles-grip-rattle-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:15Z"
- }
+  "made": "2026-12-17T20:37:48Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__baby-muscles-grip-rattle --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

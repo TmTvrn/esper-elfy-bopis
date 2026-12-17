@@ -1,0 +1,61 @@
+{
+ "job_id": "retail/odd-orchid-apparel",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 7.1429,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    800
+   ],
+   "size_mm": [
+    70,
+    112
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.49609,
+    0.78906
+   ],
+   "uv_gl": [
+    0.00781,
+    0.21094,
+    0.49609,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    516,
+    8,
+    500,
+    800
+   ],
+   "size_mm": [
+    70,
+    112
+   ],
+   "uv": [
+    0.50391,
+    0.00781,
+    0.99219,
+    0.78906
+   ],
+   "uv_gl": [
+    0.50391,
+    0.21094,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/retail__odd-orchid-apparel/flat.svg"
+}

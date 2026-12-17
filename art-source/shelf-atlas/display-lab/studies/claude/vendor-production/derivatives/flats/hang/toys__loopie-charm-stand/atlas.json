@@ -1,0 +1,37 @@
+{
+ "job_id": "toys/loopie-charm-stand",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 8.4,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    622
+   ],
+   "size_mm": [
+    120,
+    74
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.99219,
+    0.61523
+   ],
+   "uv_gl": [
+    0.00781,
+    0.38477,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/toys__loopie-charm-stand/flat.svg"
+}

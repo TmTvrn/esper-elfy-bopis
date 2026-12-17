@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/dieline.json",
-   "commit": null,
-   "sha256": "8c5d422fbb036ebdaf9169632f1f5750b7f24ce2ad8242a83e19bb869288da0d"
+   "sha256": "8c5d422fbb036ebdaf9169632f1f5750b7f24ce2ad8242a83e19bb869288da0d",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__scribblepop-star-stamps-flat-hi.png",
-   "commit": null,
-   "sha256": "c1758e039566b9156223448947122ef8169cbf31aba33b41666b07a2485b5974"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/flat.svg",
+   "sha256": "19cd5f973587fa4786ba667415d20a29212e388a59dcca43255768308e989c89",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face-2.png",
+   "sha256": "03637e10d30b5c4bb9f3a52564bd21b9d56bd48d4a18566cea4bbfb608005b64",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__scribblepop-star-stamps/face.png",
+   "sha256": "fdd5fdf69ae786ffa5da0554bfff9a2685f30501f1a5cdd843b289ba1f656641",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/scribblepop-star-stamps.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "640262ab7d263bbf409e87c8679644f87278b31037f2e097fa93a7252d4159c1",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "96c59af94488462715bfccdf049d27b539d3ae61e86ac8b37ce03a461d12b90a",
+  "sha256": "80918eab40e08ebdc11f32a336124b3a111bb9fa810808f21e4ca0a2709ee8b2",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.3475,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/dieline.json",
+   "derivatives/flats/jobs/toys__scribblepop-star-stamps/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/toys__scribblepop-star-stamps-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps/atlas.png",
+   "derivatives/flats/jobs/toys__scribblepop-star-stamps/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:16:59Z"
- }
+  "made": "2026-12-17T20:42:48Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__scribblepop-star-stamps --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

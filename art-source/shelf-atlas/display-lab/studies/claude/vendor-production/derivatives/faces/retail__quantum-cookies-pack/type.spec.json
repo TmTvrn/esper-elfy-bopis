@@ -1,0 +1,50 @@
+{
+  "lines": [
+    {
+      "text": "Quantum",
+      "font": "Caladea",
+      "weight": 700,
+      "size": 120,
+      "tracking": 0.02,
+      "case": "upper",
+      "fill": "#f8e6a8",
+      "outline": {
+        "color": "#3a1670",
+        "width": 10
+      },
+      "shadow": {
+        "type": "drop",
+        "dx": 6,
+        "dy": 8,
+        "color": "#2a0f55"
+      }
+    },
+    {
+      "text": "Cookies",
+      "font": "Caladea",
+      "weight": 700,
+      "size": 120,
+      "tracking": 0.02,
+      "case": "upper",
+      "fill": "#f8e6a8",
+      "outline": {
+        "color": "#3a1670",
+        "width": 10
+      },
+      "shadow": {
+        "type": "drop",
+        "dx": 6,
+        "dy": 8,
+        "color": "#2a0f55"
+      },
+      "gap": 20
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "treats",
+    "proposed_use": "Quantum Cookies \u00b7 complete the portal",
+    "master": "art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

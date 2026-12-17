@@ -87,8 +87,14 @@
  },
  "method": "cv2.getPerspectiveTransform + warpPerspective (premultiplied), alpha from poly in master space",
  "aspect_basis": "measured edge lengths",
- "tool": "scratchpad w9/facekit.py (vendored tools/cutout.py for alpha)",
+ "tool": "tools/workers/w9/facekit.py (vendored tools/cutout.py for alpha)",
  "notes": "Rounded photo panel.",
  "runtime": "hold",
- "runtime_note": "Astra, issue #1 2026-12-17 20:14 UTC: hold the portrait panel out of runtime; keep the master intact."
+ "runtime_note": "Astra, issue #1 2026-12-17 20:14 UTC: hold the portrait panel out of runtime; keep the master intact.",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/w9/facekit.py",
+  "branch": "claude/vendor-production",
+  "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+  "note": "worker script vendored into the repo; originally run from the session scratchpad"
+ }
 }

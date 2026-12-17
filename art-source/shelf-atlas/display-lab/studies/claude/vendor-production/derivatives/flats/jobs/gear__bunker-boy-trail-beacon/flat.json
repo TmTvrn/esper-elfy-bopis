@@ -52,5 +52,44 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "Clip the trail beacon to your pack and follow the compass drop. It keeps you headed the right way.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 200×300×40 game mm",
+  "report": {
+   "job_id": "gear/bunker-boy-trail-beacon",
+   "template": "blister",
+   "removed": 14,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "hang"
+     ],
+     "column_mm": 190
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 5.0425,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

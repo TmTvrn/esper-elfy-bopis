@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.json",
-   "commit": null,
-   "sha256": "bcf9487af803f76807be0d7df6ae09d1e770350305ea61a200a09b37092446b9"
+   "sha256": "bcf9487af803f76807be0d7df6ae09d1e770350305ea61a200a09b37092446b9",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat.svg",
+   "sha256": "f75a36386c6ff9ff79a679ccb30a4c43b03a7be827d4af888c0b2f3992e45d11",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__crush-protocol-heart-lock/face.png",
+   "sha256": "e27f619ade38321ffabf2970b9a93d872c31c685be0ad6138019e04df759bb87",
+   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/crush-protocol-heart-lock.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "da09dddd2e233a4e09a16afc0410006c9abf6f11ecec08f3ad3e4bbb91e8bd93",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "122fce02fa7c0394d3824a5925dd22c86d7d304f7891fc80a75a9b979a374ea4",
+  "sha256": "2b9415b2d40d5b3bffde146086ec6425842dec02e344835daa97176dd0425dc8",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.1675,
@@ -195,15 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__crush-protocol-heart-lock-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:56Z"
+  "made": "2026-12-17T20:38:04Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__crush-protocol-heart-lock --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

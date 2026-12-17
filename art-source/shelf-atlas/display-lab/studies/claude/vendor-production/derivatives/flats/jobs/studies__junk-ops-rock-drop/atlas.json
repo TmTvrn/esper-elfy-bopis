@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/flat-dieline.json",
-   "commit": null,
-   "sha256": "52ad41d7f37bd185cad9efc486b2d14284b6cbc8ea28789c8524bbcaefabc20c"
+   "sha256": "52ad41d7f37bd185cad9efc486b2d14284b6cbc8ea28789c8524bbcaefabc20c",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/flat.svg",
+   "sha256": "89905907fcd741a45c87e581cca820770a6b83544ac257f47b6468888afa5dae",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__junk-ops-rock-drop/face.png",
+   "sha256": "2a869ac36be1b42f233b47ef9d55c0653aaea0ecc4a4ab8e30445487ba6a90e3",
+   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/junk-ops-rock-drop.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e4fa7ebf80b3075c07df8ce13c6c8447997f5c67bac0608a39a30ef48f16b2b0",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "ffb83801c1f26a00bf1f87e637d5cc2c00a7c5834741700e00dc3301650665c8",
+  "sha256": "5b3bc8fa14b086ef3bff3f02a88db2853828f8599ddc170ad4b8fcd895e63433",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.5833,
@@ -195,15 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-studies__junk-ops-rock-drop-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:54Z"
+  "made": "2026-12-17T20:37:29Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__junk-ops-rock-drop --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

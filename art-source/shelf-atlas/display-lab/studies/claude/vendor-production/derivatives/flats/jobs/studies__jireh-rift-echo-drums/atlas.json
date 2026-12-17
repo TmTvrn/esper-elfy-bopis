@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/dieline.json",
-   "commit": null,
-   "sha256": "cc1ba8f67f687e467c57e916ba5d07c6c788960f30bb31d0694898f032ff2807"
+   "sha256": "cc1ba8f67f687e467c57e916ba5d07c6c788960f30bb31d0694898f032ff2807",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__jireh-rift-echo-drums-flat-hi.png",
-   "commit": null,
-   "sha256": "979779710fece640ad23163313a213dc1d509f44561c0dfd504512df52e21648"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/flat.svg",
+   "sha256": "f875d88cdfd8012ab136e033a334661ecb942e178cf055c8593ee162a6fc48b0",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__jireh-rift-echo-drums/face.png",
+   "sha256": "7750409af2284e28152446293e1c06846a34a0d1a0df16cc2379a40c15916d82",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "e0952ada09175d2b14248b43a676d945acb2a4c854d5d1465bf79c6672cc334e",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "699c9c4a2af282608bf0502481f41652f867b7f48008fd849b11de6bb6bdef3e",
+  "sha256": "c41ad0589db06c57065a8be6aef8bb8c137ae7c3bc9128d01d8fd69700e3017e",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5157,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/studies__jireh-rift-echo-drums-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:12Z"
- }
+  "made": "2026-12-17T20:37:22Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__jireh-rift-echo-drums --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

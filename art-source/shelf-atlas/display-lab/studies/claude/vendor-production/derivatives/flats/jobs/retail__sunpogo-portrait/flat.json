@@ -54,5 +54,49 @@
  "notes": [
   "label: back-of-pack copy on the RIGHT quadrant; the two BACK halves carry the seam flood"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "A sideways glance through a wavy window. Sunpogo keeps the label blank and the look bright.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 90×155×90 game mm",
+  "report": {
+   "job_id": "retail/sunpogo-portrait",
+   "template": "label",
+   "removed": 6,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 60.7
+    },
+    "left": {
+     "role": "spine",
+     "placed": [],
+     "avoided": [],
+     "column_mm": 60.7
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 12.9295,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sunpogo-portrait.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "01b8b3d1e3a3d1692004773fb7f31b2107723f4a40a3f6729fd1370dac238a28"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__sunpogo-portrait --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

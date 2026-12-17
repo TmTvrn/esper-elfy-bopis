@@ -1,0 +1,54 @@
+{
+ "job_id": "toys/loopie-charm-stand",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "base label",
+ "carrier_reason": "Loose display stand: base label under the stand with the Loopie script and the line.",
+ "package_format_spec": "loose 300x400x200",
+ "carrier_mm": {
+  "W": 120,
+  "H": 74
+ },
+ "provisional_size": true,
+ "holes": [
+  "base label 120 × 74 mm, 4 mm corner radius, single-sided self-adhesive; copy and provisional size sit in the lower strip"
+ ],
+ "flood_colour": "#f0cfbb",
+ "back_copy": {
+  "text": "Clip a charm to the curling L and let the links swing in honey, lilac and pool blue.",
+  "words": 18,
+  "source": "astra/production/series/toys/loopie-charm-stand.txt: rosy clip curling at the L, honey orange, lilac and pool-blue strokes",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__loopie-charm-stand/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "20a4bf05879c8aaa9a317cc5179b0e7080d6534b1b59bcd2a45f5e6f4a948eb7"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/loopie-charm-stand.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "2a697983c967450f2a380de5d856b1f0c869d3fd678918f8d260be88049771ef"
+ },
+ "held_from_runtime": [],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": ""
+}

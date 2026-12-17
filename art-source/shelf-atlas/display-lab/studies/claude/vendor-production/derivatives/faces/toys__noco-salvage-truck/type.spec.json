@@ -1,0 +1,38 @@
+{
+  "lines": [
+    {
+      "text": "BOLT CREW",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#f6c612",
+      "outline": {
+        "color": "#1f3fae",
+        "width": 14
+      }
+    },
+    {
+      "text": "Salvage Truck",
+      "font": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "size": 64,
+      "tracking": 0.04,
+      "case": "upper",
+      "fill": "#f6c612",
+      "outline": {
+        "color": "#1b2a5c",
+        "width": 8
+      }
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "construction",
+    "proposed_use": "Bolt Crew \u00b7 Salvage Truck",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/noco-salvage-truck/noco-salvage-truck_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

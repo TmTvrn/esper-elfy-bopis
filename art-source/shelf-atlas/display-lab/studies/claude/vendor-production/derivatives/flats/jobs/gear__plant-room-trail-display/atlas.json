@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/dieline.json",
-   "commit": null,
-   "sha256": "5c51941fe9b60a0e82183dcebff2e7fb1541bbb233f574b1c80eb5e63d11075d"
+   "sha256": "5c51941fe9b60a0e82183dcebff2e7fb1541bbb233f574b1c80eb5e63d11075d",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__plant-room-trail-display/art.png",
-   "commit": null,
-   "sha256": "e8840abf6bda79179fbb972c503b5614d3680c7d28b4cb500cf0a9a7508ec6c4"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/flat.svg",
+   "sha256": "88035cef94ec0530d06b988cd561570d88b50d54dcdb7f950980624e3a50bf90",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/face-2.png",
+   "sha256": "a6e12e5e787d46b92dc5a607ef7fa830f4271ce73f1d9f4153d2c077b643c0cb",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__plant-room-trail-display/face.png",
+   "sha256": "79dbbd21647465a7953ce7b408981be5e79a533cc32b3499d8c178e18f224326",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/plant-room-trail-display/plant-room-trail-display_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f696d8814ffb25521d4b3a154cceb65010bef6d1e557926e8c2fccd40c635457",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "1e9d8fea078fac5065bd506f9b27b4f3019be13a0d8fcdcda2370b36c9b1ac65",
+  "sha256": "a94420408373c699a3bad6aa6c66bb9b7d24e8b7ac59d2fecd859677351cfd79",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2217,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__plant-room-trail-display/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:52Z"
- }
+  "made": "2026-12-17T20:35:24Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__plant-room-trail-display --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

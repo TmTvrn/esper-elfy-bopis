@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__foamline-foam-track-dl-atlas.json",
-   "commit": null,
-   "sha256": "f32218497bcd60bcf5be85cc5321934986b148271afba6842cbf9ebd5cbf28c1"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__foamline-foam-track-art.png",
-   "commit": null,
-   "sha256": "c37e15b07737f648038eebc62702e47275babe482054b913e2e67e875abb85c3"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.svg",
+   "sha256": "16dba0dcdb8a225030adfc450b4e0bd82be55ce86b4c9c53159b604accde34f4",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__foamline-foam-track/face.png",
+   "sha256": "5d520dc4b1ee995ddf133cd627927ddf7e9c97be4c2f235f824e773596b70411",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/foamline-foam-track.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "dd2391b4ff2a2a7cd02b1f48736cec7c03ba74fceca0762e0f1b14f26afdb1f0",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "ad8dd482c6355d8089624fa7e3901c435463530b189ccf7abb60c218460a033d",
+  "sha256": "5aa72398c461334fbeaf177e10642eaafa2bb0420569c8d70b47153e4f925cda",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.1937,
@@ -129,7 +141,7 @@
     0.591797
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__foamline-foam-track-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__foamline-foam-track-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:16Z"
+  "made": "2026-12-17T20:35:01Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__foamline-foam-track --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -39,12 +39,18 @@
     "STRUCTURAL",
     "LIFT BRIDGE"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__bedrock-structural-bridge.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.spec.json",
   "spec_sha256": "bbf061315de9b6f72ce03bf278965c64153814782170dcd3910f53bdc65a11c2",
   "sources": [],
   "proposed_use": "Lift Bridge",
   "board": "construction",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/bedrock-structural-bridge"
+  "job_id": "toys/bedrock-structural-bridge",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__bedrock-structural-bridge/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

@@ -52,5 +52,65 @@
   "tools/dieline.py (imported)",
   "tools/flat_to_texture.py",
   "f4/build.py (scratch)"
- ]
+ ],
+ "copy": {
+  "blurb": "A pocket field guide to the Vitreel. Tuck it in your pack and see how many you can spot.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 150×220×20 game mm",
+  "report": {
+   "job_id": "studies/field-office-press-pocket-guide",
+   "template": "carton",
+   "removed": 51,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 10
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 140
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 140
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 140
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 5.8367,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/field-office-press-pocket-guide.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "c0a8900c06101629ff85343b8a800486d452a53be0ac848245b74b921c5aac1a"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__field-office-press-pocket-guide --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

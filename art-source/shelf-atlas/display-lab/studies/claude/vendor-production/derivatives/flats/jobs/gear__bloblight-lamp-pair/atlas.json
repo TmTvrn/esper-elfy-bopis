@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/dieline.json",
-   "commit": null,
-   "sha256": "bb9fdd14b8fc63f81b7063fa27f9ad3e46258a2f86d5fb749293fd0b1179c9e7"
+   "sha256": "bb9fdd14b8fc63f81b7063fa27f9ad3e46258a2f86d5fb749293fd0b1179c9e7",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bloblight-lamp-pair-flat-hi.png",
-   "commit": null,
-   "sha256": "b2aef461d24a98162d828ae10b87dc21bc2c629d389657fdb4833155240624e6"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/flat.svg",
+   "sha256": "3053ca3da57e3fd5e071f4fc1afc410357bed78edaba635a029ecb092fcc9ac3",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face-2.png",
+   "sha256": "d813c244c1ecaf6b4de6a78d40d49a17a8b3a130ed14764dae1a07c60918f792",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bloblight-lamp-pair/face.png",
+   "sha256": "9415ad09844c53cafbde0f1c7d4e6a4b7525c0f824812055b5ed0fab7425d956",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/bloblight-lamp-pair/bloblight-lamp-pair_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "48beb8efb6e33e33397150dce32d8be12718bcbe3c06e59bde643143940dc3bf",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "0d6c46fd96d3123a10ea9be8b1a22a27f8ed217ad0c48bb979bafe4a20e207bb",
+  "sha256": "e820573793dadd690c05ed8b7ba3ee9fbeb1254906bfd4ac4c9ddd13ffad7ee9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5572,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bloblight-lamp-pair-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:20Z"
- }
+  "made": "2026-12-17T20:34:17Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bloblight-lamp-pair --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

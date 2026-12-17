@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/dieline.json",
-   "commit": null,
-   "sha256": "a68342d61ddc8b1e48b6bce543ce163df8885f51abcf493fa73b6e584a25d15c"
+   "sha256": "a68342d61ddc8b1e48b6bce543ce163df8885f51abcf493fa73b6e584a25d15c",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bunker-boy-trail-beacon-flat-hi.png",
-   "commit": null,
-   "sha256": "aed13962deeeb29d95d6b14942ade62233fe0e684ec4807c30d1fb09784c825b"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/flat.svg",
+   "sha256": "d681233426fc6943e01442a37a25a8abb347a92b727ccd0aa077a6070d70ad5f",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__bunker-boy-trail-beacon/face.png",
+   "sha256": "58d17d0ee3292e2ec883d730f4d6635486783f2de1cee3296aac562dd5bd9e95",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/bunker-boy-trail-beacon/bunker-boy-trail-beacon_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "508ac44d68e399b796bef91b55b39981b243899cf1fcb38e2eaa8d630ecbb67b",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "6d9ec3d4a64e00d7d1be6f0079b494aff85dfc3750a836ce587ea79d5446da33",
+  "sha256": "75a42921c946f35a5570351f590e041b81a42eff164ef22cd5b9e186a36a5fb7",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 5.0425,
@@ -93,14 +106,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/gear__bunker-boy-trail-beacon-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:06Z"
- }
+  "made": "2026-12-17T20:34:35Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__bunker-boy-trail-beacon --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

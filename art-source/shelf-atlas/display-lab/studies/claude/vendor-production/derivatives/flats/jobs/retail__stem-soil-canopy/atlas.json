@@ -4,20 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/dieline.json",
-   "commit": null,
-   "sha256": "1c4f0cacf3d36aef4eb777db75b134ddcaf663aa7af9a87b9b0a65681704d2ac"
+   "sha256": "1c4f0cacf3d36aef4eb777db75b134ddcaf663aa7af9a87b9b0a65681704d2ac",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__stem-soil-canopy/art.png",
-   "commit": null,
-   "sha256": "491c46d43312c6521ff960d4d0c7f83943efb3a6edd5954103e96e6bc69c60e6"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/flat.svg",
+   "sha256": "cc4447f086aadd3cbcb68ef3992afcaa56df5211ac241647139ecc1bc1698adc",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face-2.png",
+   "sha256": "b35c187f26ac90ce6289a87d85e8e1cace311dafb83fc45a40afc05518253938",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__stem-soil-canopy/face.png",
+   "sha256": "797b54cba7f0624426a524761a34873318ee7f84070c7c002fa1ed41955b8682",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/stem-soil-canopy/stem-soil-canopy_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "f5de32d21678e3d1d62a355406843e911963323b4815570804e6ee8b41791ee9",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "ac475f96a7d7c446e982f80cb950491c9f8c2992652ec3eb062374beeaaad12b",
+  "sha256": "7989b314e6bedc18201a8a324578c4932752c526fadf228614ccc7087e70df10",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0197,
@@ -200,14 +218,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/retail__stem-soil-canopy/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:34Z"
- }
+  "made": "2026-12-17T20:36:39Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__stem-soil-canopy --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

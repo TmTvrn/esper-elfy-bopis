@@ -54,5 +54,54 @@
  "notes": [
   "front: lettering band above the face (name kept out of the lower third)"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Follow the thread around the brass orbit and braid your own cord. A small loom that fits in its pouch.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 180×260×40 game mm",
+  "report": {
+   "job_id": "retail/ceremonia-orbit-loom",
+   "template": "pouch",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [
+      "image",
+      "seam/glue"
+     ],
+     "column_mm": 161.0
+    },
+    "bottom": {
+     "role": "gusset",
+     "placed": [
+      "provisional size"
+     ],
+     "avoided": [
+      "seam/glue"
+     ],
+     "column_mm": 105.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 5.6028,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/ceremonia-orbit-loom.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "a9d91fe7676b09319b46921968d5a9c97d991b2a5ce5c98c5a79c415882447ba"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__ceremonia-orbit-loom --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

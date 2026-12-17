@@ -1,55 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="892.32mm" height="241.00mm" viewBox="-15.00 -15.00 892.32 241.00">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="892.32mm" height="241.00mm" viewBox="-15.00 -15.00 892.32 241.00">
 <title>toys/black-lagoon-ooze-tin · Black Lagoon tin</title>
 <defs><symbol id="brand-type" viewBox="0 0 578.28 578.28" overflow="visible">
-<!-- black-lagoon · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="brand-type-black-lagoon-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="263.9" text-anchor="middle" xml:space="preserve">BLACK</text>
-<text id="brand-type-black-lagoon-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="365.56" text-anchor="middle" xml:space="preserve">LAGOON</text>
+<text id="brand-type-black-lagoon-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="263.9" text-anchor="middle" xml:space="preserve">BLACK</text>
+<text id="brand-type-black-lagoon-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="365.56" text-anchor="middle" xml:space="preserve">LAGOON</text>
 </defs>
-<circle id="brand-type-badge" cx="289.14" cy="289.14" r="273.14" fill="#111214" stroke="#a9adb2" stroke-width="8" stroke-linejoin="round"/>
-<g id="brand-type-black-lagoon-line-1-layers"><use xlink:href="#brand-type-black-lagoon-line-1" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#brand-type-black-lagoon-line-1" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round"/></g>
-<g id="brand-type-black-lagoon-line-2-layers"><use xlink:href="#brand-type-black-lagoon-line-2" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#brand-type-black-lagoon-line-2" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round"/></g>
+<circle id="brand-type-badge" cx="289.14" cy="289.14" r="273.14" fill="#111214" stroke="#a9adb2" stroke-width="8" stroke-linejoin="round" />
+<g id="brand-type-black-lagoon-line-1-layers"><use xlink:href="#brand-type-black-lagoon-line-1" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#brand-type-black-lagoon-line-1" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="brand-type-black-lagoon-line-2-layers"><use xlink:href="#brand-type-black-lagoon-line-2" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#brand-type-black-lagoon-line-2" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
 </symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
-<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
-<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
-</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="163.080" height="126.000"/></clipPath><clipPath id="clip-top-6"><rect x="0" y="0" width="206.000" height="206.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="892.32" height="241.00" fill="#ffffff"/>
-<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="756.320" cy="100.000" r="103.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
-  <polygon points="639.32,123.00 -3.00,123.00 -3.00,-3.00 639.32,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.333159"/>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="163.080" height="126.000" /></clipPath><clipPath id="clip-top-6"><rect x="0" y="0" width="206.000" height="206.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="892.32" height="241.00" fill="#ffffff" />
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true"><circle cx="756.320" cy="100.000" r="103.000" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
+  <polygon points="639.32,123.00 -3.00,123.00 -3.00,-3.00 639.32,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.333159" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<polygon id="flood" points="639.32,123.00 -3.00,123.00 -3.00,-3.00 639.32,-3.00" fill="#1c1e1e"/>
-<g id="art-front-1" transform="translate(314.160,60.000) rotate(0) translate(-81.540,-63.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="163.080" height="126.000" fill="#1c1e1e"/><image href="../../../faces/toys__black-lagoon-ooze-tin/mark.png" xlink:href="../../../faces/toys__black-lagoon-ooze-tin/mark.png" x="19.837" y="7.800" width="123.407" height="110.400" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-left-2" transform="translate(157.080,60.000) rotate(0) translate(-81.540,-63.000)"><use href="#brand-type" xlink:href="#brand-type" x="37.540" y="19.000" width="88.000" height="88.000"/></g>
-<g id="art-right-3" transform="translate(471.240,60.000) rotate(0) translate(-81.540,-63.000)"><use href="#brand-type" xlink:href="#brand-type" x="37.540" y="19.000" width="88.000" height="88.000"/></g>
-<g id="art-back_b-4" transform="translate(589.050,60.000) rotate(0) translate(-42.270,-63.000)"><use href="#brand-type" xlink:href="#brand-type" x="25.770" y="14.600" width="33.000" height="33.000"/><text id="blurb" x="42.270" y="69.600" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.90" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="21.023" y="108.843" width="42.495" height="7.157"/></g>
-<g id="art-back_a-5" transform="translate(39.270,60.000) rotate(0) translate(-42.270,-63.000)"><use href="#brand-type" xlink:href="#brand-type" x="8.000" y="28.730" width="68.540" height="68.540"/></g>
-<g id="art-top-6" transform="translate(756.320,100.000) rotate(0) translate(-103.000,-103.000)" clip-path="url(#clip-top-6)"><rect x="0" y="0" width="206.000" height="206.000" fill="#1c1e1e"/><image href="../../../faces/toys__black-lagoon-ooze-tin/face.png" xlink:href="../../../faces/toys__black-lagoon-ooze-tin/face.png" x="0.000" y="0.000" width="206.000" height="206.000" preserveAspectRatio="xMidYMid meet"/></g>
-</g>
+<polygon id="flood" points="639.32,123.00 -3.00,123.00 -3.00,-3.00 639.32,-3.00" fill="#1c1e1e" />
+<g id="art-front-1" transform="translate(314.160,60.000) rotate(0) translate(-81.540,-63.000)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="163.080" height="126.000" fill="#1c1e1e" /><image href="../../../faces/toys__black-lagoon-ooze-tin/mark.png" xlink:href="../../../faces/toys__black-lagoon-ooze-tin/mark.png" x="19.837" y="7.800" width="123.407" height="110.400" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-left-2" transform="translate(157.080,60.000) rotate(0) translate(-81.540,-63.000)" />
+<g id="art-right-3" transform="translate(471.240,60.000) rotate(0) translate(-81.540,-63.000)" />
+<g id="art-back_b-4" transform="translate(589.050,60.000) rotate(0) translate(-42.270,-63.000)" />
+<g id="art-back_a-5" transform="translate(39.270,60.000) rotate(0) translate(-42.270,-63.000)" />
+<g id="art-top-6" transform="translate(756.320,100.000) rotate(0) translate(-103.000,-103.000)" clip-path="url(#clip-top-6)"><rect x="0" y="0" width="206.000" height="206.000" fill="#1c1e1e" /><image href="../../../faces/toys__black-lagoon-ooze-tin/face.png" xlink:href="../../../faces/toys__black-lagoon-ooze-tin/face.png" x="0.000" y="0.000" width="206.000" height="206.000" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="copy-right" transform="translate(471.24 60.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-25.41" y="40.25" width="50.82" height="9.35" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc325-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc325-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc325-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc325-study-mark-line-1-layers"><use xlink:href="#bc325-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc325-study-mark-line-2-layers"><use xlink:href="#bc325-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="53.04" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.75" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 200×120×200 game mm</tspan></text><svg viewBox="0.47 0.47 577.34 577.34" x="-16.50" y="-53.35" width="33.00" height="33.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__black-lagoon-ooze-tin/type.svg">
+
+
+<defs>
+<text id="bc326-black-lagoon-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="263.9" text-anchor="middle" xml:space="preserve">BLACK</text>
+<text id="bc326-black-lagoon-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="365.56" text-anchor="middle" xml:space="preserve">LAGOON</text>
+</defs>
+<circle id="bc326-badge" cx="289.14" cy="289.14" r="273.14" fill="#111214" stroke="#a9adb2" stroke-width="8" stroke-linejoin="round" />
+<g id="bc326-black-lagoon-line-1-layers"><use xlink:href="#bc326-black-lagoon-line-1" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#bc326-black-lagoon-line-1" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc326-black-lagoon-line-2-layers"><use xlink:href="#bc326-black-lagoon-line-2" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#bc326-black-lagoon-line-2" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
+</svg><text x="0.00" y="5.40" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.66" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Lift the lid on a shallow tin of midnight</tspan><tspan x="0.00" dy="7.07">play ooze. Stretch it, pool it and put it</tspan><tspan x="0.00" dy="7.07">back.</tspan></text></g><g id="copy-left" transform="translate(157.08 60.00) rotate(0)" data-role="back_copy spine"><svg viewBox="0.47 0.47 577.34 577.34" x="-33.00" y="-33.00" width="66.00" height="66.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__black-lagoon-ooze-tin/type.svg">
+
+
+<defs>
+<text id="bc327-black-lagoon-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="263.9" text-anchor="middle" xml:space="preserve">BLACK</text>
+<text id="bc327-black-lagoon-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="104" font-weight="900" letter-spacing="3.12" x="289.14" y="365.56" text-anchor="middle" xml:space="preserve">LAGOON</text>
+</defs>
+<circle id="bc327-badge" cx="289.14" cy="289.14" r="273.14" fill="#111214" stroke="#a9adb2" stroke-width="8" stroke-linejoin="round" />
+<g id="bc327-black-lagoon-line-1-layers"><use xlink:href="#bc327-black-lagoon-line-1" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#bc327-black-lagoon-line-1" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
+<g id="bc327-black-lagoon-line-2-layers"><use xlink:href="#bc327-black-lagoon-line-2" fill="#1f9e9a" stroke="#1f9e9a" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#bc327-black-lagoon-line-2" fill="#f1ead0" stroke="#f1ead0" stroke-width="10" stroke-linejoin="round" /></g>
+</svg></g><g id="copy-top" transform="translate(756.32 100.00) rotate(0)" data-role="back_copy top" /></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
-  <rect x="83.54" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
-  <rect x="240.62" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
-  <rect x="397.70" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
-  <rect x="554.78" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896"/>
+  <rect x="5.00" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896" />
+  <rect x="83.54" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896" />
+  <rect x="240.62" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896" />
+  <rect x="397.70" y="5.00" width="147.08" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896" />
+  <rect x="554.78" y="5.00" width="68.54" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.399791;stroke-dasharray:1.99896 1.99896" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="628.32,0.00 636.32,0.00 636.32,120.00 628.32,120.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.399791" data-name="overlap"/>
+  <polygon points="628.32,0.00 636.32,0.00 636.32,120.00 628.32,120.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.399791" data-name="overlap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
   
 </g>
-<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="756.320" cy="100.000" r="100.000" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
-  <path d="M636.32,120.00 L0.00,120.00 L0.00,0.00 L636.32,0.00 L636.32,120.00" style="fill:none;stroke:#e4002b;stroke-width:0.666319"/>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut"><circle cx="756.320" cy="100.000" r="100.000" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
+  <path d="M636.32,120.00 L0.00,120.00 L0.00,0.00 L636.32,0.00 L636.32,120.00" style="fill:none;stroke:#e4002b;stroke-width:0.666319" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
@@ -58,10 +88,10 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
-  <polyline points="78.54,0.00 78.54,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
-  <polyline points="235.62,0.00 235.62,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
-  <polyline points="392.70,0.00 392.70,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
-  <polyline points="549.78,0.00 549.78,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791"/>
+  <polyline points="78.54,0.00 78.54,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791" />
+  <polyline points="235.62,0.00 235.62,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791" />
+  <polyline points="392.70,0.00 392.70,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791" />
+  <polyline points="549.78,0.00 549.78,120.00" style="fill:none;stroke:#4b2c69;stroke-width:0.666319;stroke-dasharray:7.99582 3.99791" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
   <text x="-11.00" y="148.25" style="font-family:sans-serif;font-size:9.00px;fill:#333">toys/black-lagoon-ooze-tin · Black Lagoon tin</text>

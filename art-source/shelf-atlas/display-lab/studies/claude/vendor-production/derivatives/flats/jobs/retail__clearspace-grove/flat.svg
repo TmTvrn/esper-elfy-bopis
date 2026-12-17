@@ -1,110 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1645.00mm" height="1069.75mm" viewBox="-15.00 -15.00 1645.00 1069.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1645.00mm" height="1069.75mm" viewBox="-15.00 -15.00 1645.00 1069.75">
 <title>retail/clearspace-grove</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1645.00" height="1069.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1645.00" height="1069.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="412.00,963.00 414.87,572.00 416.98,606.00 317.53,743.00 13.02,743.00 12.01,561.45 -3.00,549.44 -3.00,450.56 12.03,438.53 13.02,394.00 112.47,257.00 416.98,257.00 417.98,437.00 812.02,437.00 813.02,257.00 1117.53,257.00 1216.98,394.00 1214.87,428.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1581.65,-3.00 1588.33,-2.34 1594.90,-0.35 1600.95,2.89 1606.26,7.24 1610.61,12.55 1613.85,18.60 1615.84,25.17 1616.50,31.85 1616.50,37.00 1618.00,37.00 1618.00,563.00 1217.98,563.00 1216.98,743.00 912.47,743.00 813.02,606.00 815.13,572.00 818.00,963.00 816.50,963.00 816.50,968.15 815.84,974.83 813.85,981.40 810.61,987.45 806.26,992.76 800.95,997.11 794.90,1000.35 788.33,1002.34 781.65,1003.00 448.35,1003.00 441.67,1002.34 435.10,1000.35 429.05,997.11 423.74,992.76 419.39,987.45 416.15,981.40 414.16,974.83 413.50,968.15 413.50,963.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.8225"/>
+  <polygon points="412.00,963.00 414.87,572.00 416.98,606.00 317.53,743.00 13.02,743.00 12.01,561.45 -3.00,549.44 -3.00,450.56 12.03,438.53 13.02,394.00 112.47,257.00 416.98,257.00 417.98,437.00 812.02,437.00 813.02,257.00 1117.53,257.00 1216.98,394.00 1214.87,428.00 1212.00,36.98 1213.50,36.99 1213.50,31.85 1214.16,25.17 1216.15,18.60 1219.39,12.55 1223.74,7.24 1229.05,2.89 1235.10,-0.35 1241.67,-2.34 1248.35,-3.00 1581.65,-3.00 1588.33,-2.34 1594.90,-0.35 1600.95,2.89 1606.26,7.24 1610.61,12.55 1613.85,18.60 1615.84,25.17 1616.50,31.85 1616.50,37.00 1618.00,37.00 1618.00,563.00 1217.98,563.00 1216.98,743.00 912.47,743.00 813.02,606.00 815.13,572.00 818.00,963.00 816.50,963.00 816.50,968.15 815.84,974.83 813.85,981.40 810.61,987.45 806.26,992.76 800.95,997.11 794.90,1000.35 788.33,1002.34 781.65,1003.00 448.35,1003.00 441.67,1002.34 435.10,1000.35 429.05,997.11 423.74,992.76 419.39,987.45 416.15,981.40 414.16,974.83 413.50,968.15 413.50,963.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.8225" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-203.00" y="-63.00" width="406.00" height="126.00"/></clipPath><clipPath id="clip-front"><rect x="-203.00" y="-63.00" width="406.00" height="126.00"/></clipPath><clipPath id="clip-right"><rect x="-203.00" y="-63.00" width="406.00" height="126.00"/></clipPath><clipPath id="clip-back"><rect x="-203.00" y="-63.00" width="406.00" height="126.00"/></clipPath><clipPath id="clip-top"><rect x="-203.00" y="-203.00" width="406.00" height="406.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-201.50" y="-23.00" width="403.00" height="46.00"/></clipPath><clipPath id="clip-bottom"><rect x="-203.00" y="-203.00" width="406.00" height="406.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-201.50" y="-23.00" width="403.00" height="46.00"/></clipPath></defs>
-<g id="art-left" transform="translate(215.00 500.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b"/><svg x="-93.00" y="-24.75" width="186.00" height="49.50" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" /></clipPath><clipPath id="clip-front"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" /></clipPath><clipPath id="clip-right"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" /></clipPath><clipPath id="clip-back"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" /></clipPath><clipPath id="clip-top"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(215.00 500.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b" /></g>
+<g id="art-front" transform="translate(615.00 500.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#bebbb5" /><svg x="-43.56" y="-50.23" width="87.11" height="23.18" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
 
 
 <defs>
-<text id="i125-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i125-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
+<text id="i126-halo-stack-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
+<text id="i126-halo-stack-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
 </defs>
-<rect id="i125-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i125-halo-stack-line-1-layers"><use xlink:href="#i125-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i125-halo-stack-line-2-layers"><use xlink:href="#i125-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg></g>
-<g id="art-front" transform="translate(615.00 500.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#bebbb5"/><svg x="-43.56" y="-50.23" width="87.11" height="23.18" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="i126-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round" />
+<g id="i126-halo-stack-line-1-layers"><use xlink:href="#i126-halo-stack-line-1" fill="#4a3c32" /></g>
+<g id="i126-halo-stack-line-2-layers"><use xlink:href="#i126-halo-stack-line-2" fill="#7b8fb8" /></g>
+</svg><image xlink:href="../../../faces/retail__clearspace-grove/face.png" x="-195.20" y="-22.08" width="390.40" height="77.28" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(1015.00 500.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b" /></g>
+<g id="art-back" transform="translate(1415.00 500.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b" /></g>
+<g id="art-top" transform="translate(1415.00 240.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#9a836b" /></g>
+<g id="art-tuck_top" transform="translate(1415.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#9a836b" /></g>
+<g id="art-bottom" transform="translate(615.00 760.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#9a836b" /></g>
+<g id="art-tuck_bottom" transform="translate(615.00 980.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#9a836b" /></g>
+<g id="copy-right" transform="translate(1015.00 500.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-8.24 -8.77 647.85 185.37" x="-115.33" y="-33.00" width="230.66" height="66.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__clearspace-grove/type.svg">
 
 
 <defs>
-<text id="i126-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i126-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
+<text id="bc163-halo-stack-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
+<text id="bc163-halo-stack-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
 </defs>
-<rect id="i126-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i126-halo-stack-line-1-layers"><use xlink:href="#i126-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i126-halo-stack-line-2-layers"><use xlink:href="#i126-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg><image xlink:href="../../../faces/retail__clearspace-grove/face.png" x="-195.20" y="-22.08" width="390.40" height="77.28" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(1015.00 500.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b"/><svg x="-93.00" y="-24.75" width="186.00" height="49.50" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc163-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round" />
+<g id="bc163-halo-stack-line-1-layers"><use xlink:href="#bc163-halo-stack-line-1" fill="#4a3c32" /></g>
+<g id="bc163-halo-stack-line-2-layers"><use xlink:href="#bc163-halo-stack-line-2" fill="#7b8fb8" /></g>
+</svg></g><g id="copy-top" transform="translate(1415.00 240.00) rotate(180)" data-role="back_copy top"><svg viewBox="-8.24 -8.77 647.85 185.37" x="-156.00" y="-44.64" width="312.00" height="89.27" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__clearspace-grove/type.svg">
 
 
 <defs>
-<text id="i127-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i127-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
+<text id="bc164-halo-stack-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
+<text id="bc164-halo-stack-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
 </defs>
-<rect id="i127-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i127-halo-stack-line-1-layers"><use xlink:href="#i127-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i127-halo-stack-line-2-layers"><use xlink:href="#i127-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg></g>
-<g id="art-back" transform="translate(1415.00 500.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-203.00" y="-63.00" width="406.00" height="126.00" fill="#9a836b"/><svg x="-37.20" y="-55.00" width="74.40" height="19.80" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc164-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round" />
+<g id="bc164-halo-stack-line-1-layers"><use xlink:href="#bc164-halo-stack-line-1" fill="#4a3c32" /></g>
+<g id="bc164-halo-stack-line-2-layers"><use xlink:href="#bc164-halo-stack-line-2" fill="#7b8fb8" /></g>
+</svg></g><g id="copy-bottom" transform="translate(615.00 760.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-8.24 -8.77 647.85 185.37" x="-136.50" y="-113.16" width="273.00" height="78.11" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__clearspace-grove/type.svg">
 
 
 <defs>
-<text id="i128-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i128-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
+<text id="bc165-halo-stack-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
+<text id="bc165-halo-stack-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
 </defs>
-<rect id="i128-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i128-halo-stack-line-1-layers"><use xlink:href="#i128-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i128-halo-stack-line-2-layers"><use xlink:href="#i128-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg><text id="blurb-128" x="0" y="-24.69" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:6.11px;fill:#f6f1e4">{{BLURB}}</text><svg x="-39.19" y="41.80" width="78.38" height="13.20" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc165-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round" />
+<g id="bc165-halo-stack-line-1-layers"><use xlink:href="#bc165-halo-stack-line-1" fill="#4a3c32" /></g>
+<g id="bc165-halo-stack-line-2-layers"><use xlink:href="#bc165-halo-stack-line-2" fill="#7b8fb8" /></g>
+</svg><text x="0.00" y="187.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 400×120×400 game mm</tspan></text></g><g id="copy-back" transform="translate(1415.00 500.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-25.41" y="44.65" width="50.82" height="9.35" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i129-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i129-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc166-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc166-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i129-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i129-study-mark-line-1-layers"><use xlink:href="#i129-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i129-study-mark-line-2-layers"><use xlink:href="#i129-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(1415.00 240.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#9a836b"/><svg x="-156.00" y="-41.52" width="312.00" height="83.03" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc166-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc166-study-mark-line-1-layers"><use xlink:href="#bc166-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc166-study-mark-line-2-layers"><use xlink:href="#bc166-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-8.24 -8.77 647.85 185.37" x="-46.13" y="-53.35" width="92.27" height="26.40" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__clearspace-grove/type.svg">
 
 
 <defs>
-<text id="i130-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i130-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
+<text id="bc167-halo-stack-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
+<text id="bc167-halo-stack-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
 </defs>
-<rect id="i130-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i130-halo-stack-line-1-layers"><use xlink:href="#i130-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i130-halo-stack-line-2-layers"><use xlink:href="#i130-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(1415.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#9a836b"/></g>
-<g id="art-bottom" transform="translate(615.00 760.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-203.00" y="-203.00" width="406.00" height="406.00" fill="#9a836b"/><svg x="-156.00" y="-41.52" width="312.00" height="83.03" viewBox="0 0 631.37 168.03" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i131-halo-stack-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="80" font-weight="400" letter-spacing="9.6" x="315.68" y="91.7" text-anchor="middle" xml:space="preserve">HALO STACK</text>
-<text id="i131-halo-stack-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="9" x="315.68" y="124.93" text-anchor="middle" xml:space="preserve">COLOR MOBILE</text>
-</defs>
-<rect id="i131-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round"/>
-<g id="i131-halo-stack-line-1-layers"><use xlink:href="#i131-halo-stack-line-1" fill="#4a3c32"/></g>
-<g id="i131-halo-stack-line-2-layers"><use xlink:href="#i131-halo-stack-line-2" fill="#7b8fb8"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(615.00 980.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-201.50" y="-23.00" width="403.00" height="46.00" fill="#9a836b"/></g>
-</g>
+<rect id="bc167-badge" x="5.5" y="5.5" width="620.37" height="157.03" rx="6" fill="#e9dcc6" stroke="#c4ab86" stroke-width="3" stroke-linejoin="round" />
+<g id="bc167-halo-stack-line-1-layers"><use xlink:href="#bc167-halo-stack-line-1" fill="#4a3c32" /></g>
+<g id="bc167-halo-stack-line-2-layers"><use xlink:href="#bc167-halo-stack-line-2" fill="#7b8fb8" /></g>
+</svg><text x="0.00" y="7.12" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.86" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Turn the wheel and the coloured discs drift apart. Where they overlap, a new</tspan><tspan x="0.00" dy="9.82">colour appears on the wall.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="420.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="820.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1220.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1220.00" y="45.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="1221.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="420.00" y="565.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
-  <rect x="421.50" y="965.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935"/>
+  <rect x="20.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="420.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="820.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1220.00" y="445.00" width="390.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1220.00" y="45.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="1221.50" y="5.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="420.00" y="565.00" width="390.00" height="390.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
+  <rect x="421.50" y="965.00" width="387.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.987;stroke-dasharray:4.935 4.935" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,452.00 15.00,440.00 15.00,560.00 0.00,548.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.987" data-name="glue_flap"/>
+  <polygon points="0.00,452.00 15.00,440.00 15.00,560.00 0.00,548.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.987" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M815.00,960.00 L415.00,960.00 M1215.00,40.00 L1615.00,40.00 M415.00,560.00 L15.00,560.00 L15.00,440.00 L415.00,440.00 L415.00,560.00 L815.00,560.00 L815.00,440.00 L1615.00,440.00 M1215.00,440.00 L1215.00,560.00 L815.00,560.00" style="fill:none;stroke:#00a651;stroke-width:1.645;stroke-dasharray:13.16 6.58"/>
+  <path d="M815.00,960.00 L415.00,960.00 M1215.00,40.00 L1615.00,40.00 M415.00,560.00 L15.00,560.00 L15.00,440.00 L415.00,440.00 L415.00,560.00 L815.00,560.00 L815.00,440.00 L1615.00,440.00 M1215.00,440.00 L1215.00,560.00 L815.00,560.00" style="fill:none;stroke:#00a651;stroke-width:1.645;stroke-dasharray:13.16 6.58" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M415.00,960.00 L415.00,560.00 L414.00,605.00 L316.00,740.00 L16.00,740.00 L15.00,560.00 L0.00,548.00 L0.00,452.00 L15.00,440.00 L16.00,395.00 L114.00,260.00 L414.00,260.00 L415.00,440.00 L815.00,440.00 L816.00,260.00 L1116.00,260.00 L1214.00,395.00 L1215.00,440.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1581.50,0.00 L1587.74,0.61 L1593.75,2.44 L1599.28,5.39 L1604.13,9.37 L1608.11,14.22 L1611.06,19.75 L1612.89,25.76 L1613.50,32.00 L1613.50,40.00 L1615.00,40.00 L1615.00,560.00 L1215.00,560.00 L1214.00,740.00 L914.00,740.00 L816.00,605.00 L815.00,560.00 L815.00,960.00 L813.50,960.00 L813.50,968.00 L812.89,974.24 L811.06,980.25 L808.11,985.78 L804.13,990.63 L799.28,994.61 L793.75,997.56 L787.74,999.39 L781.50,1000.00 L448.50,1000.00 L442.26,999.39 L436.25,997.56 L430.72,994.61 L425.87,990.63 L421.89,985.78 L418.94,980.25 L417.11,974.24 L416.50,968.00 L416.50,960.00 L415.00,960.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.645"/>
+  <path d="M415.00,960.00 L415.00,560.00 L414.00,605.00 L316.00,740.00 L16.00,740.00 L15.00,560.00 L0.00,548.00 L0.00,452.00 L15.00,440.00 L16.00,395.00 L114.00,260.00 L414.00,260.00 L415.00,440.00 L815.00,440.00 L816.00,260.00 L1116.00,260.00 L1214.00,395.00 L1215.00,440.00 L1215.00,40.00 L1216.50,40.01 L1216.50,32.00 L1217.11,25.76 L1218.94,19.75 L1221.89,14.22 L1225.87,9.37 L1230.72,5.39 L1236.25,2.44 L1242.26,0.61 L1248.50,0.00 L1581.50,0.00 L1587.74,0.61 L1593.75,2.44 L1599.28,5.39 L1604.13,9.37 L1608.11,14.22 L1611.06,19.75 L1612.89,25.76 L1613.50,32.00 L1613.50,40.00 L1615.00,40.00 L1615.00,560.00 L1215.00,560.00 L1214.00,740.00 L914.00,740.00 L816.00,605.00 L815.00,560.00 L815.00,960.00 L813.50,960.00 L813.50,968.00 L812.89,974.24 L811.06,980.25 L808.11,985.78 L804.13,990.63 L799.28,994.61 L793.75,997.56 L787.74,999.39 L781.50,1000.00 L448.50,1000.00 L442.26,999.39 L436.25,997.56 L430.72,994.61 L425.87,990.63 L421.89,985.78 L418.94,980.25 L417.11,974.24 L416.50,968.00 L416.50,960.00 L415.00,960.00 M1215.00,40.00 L1216.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.645" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

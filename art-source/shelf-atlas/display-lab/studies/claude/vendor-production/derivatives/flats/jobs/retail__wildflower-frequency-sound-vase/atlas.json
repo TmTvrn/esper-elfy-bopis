@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/dieline.json",
-   "commit": null,
-   "sha256": "5eee66752619e23ec68bc8df7cb32269108ae15b5b3623db9de0f99ff72e03a2"
+   "sha256": "5eee66752619e23ec68bc8df7cb32269108ae15b5b3623db9de0f99ff72e03a2",
+   "commit": "a2c4eb2c4ec9c758cc51ba3b4c8508c5b299dfad"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__wildflower-frequency-sound-vase-flat-hi.png",
-   "commit": null,
-   "sha256": "040bf6f73402555e84b3dc4c921722d437e6971ea507468d4a70b8caa495fd2c"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/flat.svg",
+   "sha256": "2bee4b54be099412b48f40aabaf02eabaeb190043508bf0c661328e1920b235e",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildflower-frequency-sound-vase/face.png",
+   "sha256": "a68d3c69a0c2e3fd4254953e8f55aa2642ff674a82d80797a58694abf567ab34",
+   "commit": "233405c2f4d041d86de3514021325451f50b7867"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/wildflower-frequency-sound-vase.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "a1ce604f5c191c46efa0c18e2cfe0174c375ffbfac86407eda51ea831ac2d30f",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "a72c9a0d75a7e65b2b289b0cf2bc54f0d63e0ede7a336e07bb959dfe50910e6c",
+  "sha256": "7a762f15e18aeb2e734338bb6a2ae3aad148d68ce3f3a6f71b32c28e2863aa2c",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.8676,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f4/tmp/retail__wildflower-frequency-sound-vase-flat-hi.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:17:10Z"
- }
+  "made": "2026-12-17T20:37:08Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__wildflower-frequency-sound-vase --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

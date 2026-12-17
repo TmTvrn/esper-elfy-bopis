@@ -31,12 +31,18 @@
     "BOLT CREW",
     "STACK SHIFT"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__lift-load-stack-shift.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/type.spec.json",
   "spec_sha256": "efab49b11d3804ea943bfd7a37e88169b0a8a821ee4bbb184b2925aa69aed43b",
   "sources": [],
   "proposed_use": "Stack Shift",
   "board": "salvage",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/lift-load-stack-shift"
+  "job_id": "toys/lift-load-stack-shift",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__lift-load-stack-shift/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

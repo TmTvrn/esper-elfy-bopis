@@ -30,7 +30,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEF_ROOT = os.path.dirname(HERE)
-DEF_QUEUE = "/tmp/claude-0/s/188646723268/scratchpad/queue.json"
+DEF_QUEUE = os.environ.get("VP_QUEUE", os.path.join(DEF_ROOT, *[".."] * 6, "coordination/vendor/queue/queue.json"))  # --queue overrides
 TEXEL_MIN = 0.6
 
 FAMILY = {

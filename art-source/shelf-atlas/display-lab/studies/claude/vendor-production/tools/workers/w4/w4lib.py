@@ -1,12 +1,29 @@
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import cv2, numpy as np, json, hashlib, subprocess, shutil, glob, os, io, sys
 from pathlib import Path
 from PIL import Image
 REPO=Path('/home/user/esper-elfy-bopis')
 VP=REPO/'art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
-SRC=Path('/tmp/claude-0/s/188646723268/scratchpad/vpsrc')
-PY='/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+SRC=Path(_MASTERS)
+PY=_sys.executable
 COMMIT='3fc7db071575e55bfbefeb4265289b87067fab58'
-Q=json.load(open('/tmp/claude-0/s/188646723268/scratchpad/queue.json'))
+Q=json.load(open(_QUEUE))
 TASKS={t['id']:t for t in Q['tasks']}
 def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
 
@@ -49,7 +66,7 @@ class Job:
     def type(s, spec):
         spec=dict(spec); spec['name']='type'
         sp=s.out/'_type_spec.json'; sp.write_text(json.dumps(spec,indent=2))
-        tmpd=Path('/tmp/claude-0/s/188646723268/scratchpad/w4/let_'+s.id.replace('/','__'))
+        tmpd=Path((_SCR + '/w4/let_')+s.id.replace('/','__'))
         shutil.rmtree(tmpd,ignore_errors=True)
         r=subprocess.run([PY,str(VP/'tools/lettering.py'),'build',str(sp),'--out',str(tmpd)],capture_output=True,text=True)
         print(r.stdout[-300:],r.stderr[-1500:])
@@ -61,7 +78,7 @@ class Job:
         sp.unlink()
         import cairosvg
         png=cairosvg.svg2png(url=str(s.out/'type-outlined.svg'),output_height=300)
-        p='/tmp/claude-0/s/188646723268/scratchpad/w4/type_'+s.id.replace('/','__')+'.png'; open(p,'wb').write(png); s.typepng=p
+        p=(_SCR + '/w4/type_')+s.id.replace('/','__')+'.png'; open(p,'wb').write(png); s.typepng=p
     def proof(s):
         neigh=[p for p in sorted(glob.glob(str(VP/'derivatives/faces/*/face.png'))) if Path(p).parent!=s.out and 'tumbletub' not in p]
         own=('blue-basin','blueberry','three-aces','sunclub','tumbletub','fuzion','night-owl')

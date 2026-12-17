@@ -1,6 +1,23 @@
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import cv2, numpy as np, sys
 from PIL import Image
-A='/tmp/claude-0/s/188646723268/scratchpad/vpsrc/art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png'
+A=(_MASTERS + '/art-source/shelf-atlas/display-lab/studies/astra/production/quantum-cookies/quantum-cookies-face.png')
 img=cv2.imread(A)
 P=[(460,255),(470,230),(520,220),(552,187),(615,178),(672,200),(740,250),(765,310),(750,360),(805,395),(875,350),(923,360),(968,418),(945,480),(940,540),(890,575),(860,570),(865,660),(800,665),(805,600),(750,590),(700,600),(660,630),(570,740),(530,755),(500,740),(430,720),(350,760),(290,680),(250,670),(180,660),(140,570),(130,440),(178,410),(225,365),(280,410),(330,330),(400,305),(460,290)]
 P=np.int32(P)

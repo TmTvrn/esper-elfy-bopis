@@ -3,21 +3,38 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-dl-atlas.json",
-   "commit": null,
-   "sha256": "1d8e12c5a783e52454c84b943cd1f715ba8d1773155158fd832721090666b4b8"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-art.png",
-   "commit": null,
-   "sha256": "75449ff9a488b9b75562b8e5efca654e179b10f89ae141eaffd48d11162c337b"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.svg",
+   "sha256": "bfe65c00d0c0a02a95aa451666fc09ce616054224830f7a6004b18e8fd62e41d",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face-2.png",
+   "sha256": "7bea3cba0bac8feab3ee52eda4cfe2c8e186486f723558fd0538afd261e13c83",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__men-over-boys-cargo-sling/face.png",
+   "sha256": "c347ceea13f7430e7ffcba9b7e99a42c82d7720a6b1b4bfea4a32f998f123740",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "d5bc6bc19227a3f5e773716fec7d39d7324150137ec6ea87e779dea87fc675d4",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "ed369e57629085cc7a4f71a89fc3e5a1e08c6f751468cb4e816377b0af530929",
+  "sha256": "0a3d9e26200c7088b90dbfff22de9c1646bbfee290e3bf981f681be23ed056c3",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.0847,
@@ -200,16 +217,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__men-over-boys-cargo-sling-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:03Z"
+  "made": "2026-12-17T20:38:46Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling/flat.json",
- "art_flat": "rendered from flat.svg art layer at 1.04 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__men-over-boys-cargo-sling --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

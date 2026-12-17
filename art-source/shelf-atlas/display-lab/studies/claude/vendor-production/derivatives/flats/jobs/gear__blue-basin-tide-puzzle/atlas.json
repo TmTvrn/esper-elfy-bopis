@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-dl-atlas.json",
-   "commit": null,
-   "sha256": "665e6e5f0f79861c7c5fe1c248d23e8daebc9cfb0b3d0868de147810c831a6c6"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-art.png",
-   "commit": null,
-   "sha256": "3e8180337aa0a8928f7acb4d45ced573717ea407f71437f8b61b40169796b006"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.svg",
+   "sha256": "79153a9b8291d52ba5bf7f7f27e0d8a2d7f5c2e826fe208d369bfa709c850022",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__blue-basin-tide-puzzle/face.png",
+   "sha256": "a4ae3fd4cdefbd167bf0a44ed5740aa57f9c7d2c6fb13a97a20460416c84c239",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/blue-basin-tide-puzzle/blue-basin-tide-puzzle_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "87dc8edc4a5bbcd0e136a7417687614cc63c811df09640a42fad0a8920028979",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "d34438f60180b7edf58cffa0b12c835ec96efb13eb68dc4d20168f37ee420f2d",
+  "sha256": "19152ac6b6e01e3bad84522ca44115eb770777eb461f0a4c271c489148853509",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.3475,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__blue-basin-tide-puzzle-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:52Z"
+  "made": "2026-12-17T20:34:19Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__blue-basin-tide-puzzle --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-dl-atlas.json",
-   "commit": null,
-   "sha256": "5de9f61c8e5bcd016c0777df293d8ad46a4723391a4b92a2505dfd2ec06a2a9b"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-art.png",
-   "commit": null,
-   "sha256": "2e880b0d2f8300341a7e21586d46a4fef87824030409be9a5e121d8f439a4ef8"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.svg",
+   "sha256": "7ce1c055c53f145a9f9bfc2f89f012c34d7a0e11e2d3bdfc002bb2e03fc448a9",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mobile-mechanic-bench/face.png",
+   "sha256": "e5a70fb64e7d01ff8b1851dddfcb157482ca792d9846ed73099d012af069f864",
+   "commit": "cc8af9d6c2ec2413eb98e8bf73ba16b325a07310"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mobile-mechanic-bench.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "059fc683d2452276936d54d82c0a85835adb393acd359e3ccfbd8099d6957d89",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "e2d72ef8dcb8c94faf891e74f8b4ea3c8fda22e993c6c70b0aaaeff130b711b3",
+  "sha256": "27f7e1fe5f15965e79dfeedd907bd91dbcc0fb939f82b35cfa0f5cfbab0ac09b",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.5212,
@@ -77,7 +89,7 @@
     0.996094
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "right": {
    "rect_px": [
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__mobile-mechanic-bench-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:28Z"
+  "made": "2026-12-17T20:38:49Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mobile-mechanic-bench --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

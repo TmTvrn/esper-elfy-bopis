@@ -1,100 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1005.00mm" height="629.75mm" viewBox="-15.00 -15.00 1005.00 629.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1005.00mm" height="629.75mm" viewBox="-15.00 -15.00 1005.00 629.75">
 <title>gear/mudberry-garden-club-clay-letters</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1005.00" height="629.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1005.00" height="629.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="132.00,523.00 134.71,412.00 136.95,422.03 90.34,487.00 13.04,487.00 12.02,401.35 -3.00,387.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 492.04,157.00 493.04,73.00 570.34,73.00 616.95,137.97 614.71,148.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 941.65,-3.00 948.33,-2.34 954.90,-0.35 960.95,2.89 966.26,7.24 970.61,12.55 973.85,18.60 975.84,25.17 976.50,31.85 976.50,37.00 978.00,37.00 978.00,403.00 617.96,403.00 616.96,487.00 539.66,487.00 493.05,422.03 495.29,412.00 498.00,523.00 496.50,523.00 496.50,528.15 495.84,534.83 493.85,541.40 490.61,547.45 486.26,552.76 480.95,557.11 474.90,560.35 468.33,562.34 461.65,563.00 168.35,563.00 161.67,562.34 155.10,560.35 149.05,557.11 143.74,552.76 139.39,547.45 136.15,541.40 134.16,534.83 133.50,528.15 133.50,523.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5025"/>
+  <polygon points="132.00,523.00 134.71,412.00 136.95,422.03 90.34,487.00 13.04,487.00 12.02,401.35 -3.00,387.84 -3.00,172.16 12.06,158.61 13.05,137.97 59.66,73.00 136.96,73.00 137.96,157.00 492.04,157.00 493.04,73.00 570.34,73.00 616.95,137.97 614.71,148.00 612.00,36.98 613.50,36.99 613.50,31.85 614.16,25.17 616.15,18.60 619.39,12.55 623.74,7.24 629.05,2.89 635.10,-0.35 641.67,-2.34 648.35,-3.00 941.65,-3.00 948.33,-2.34 954.90,-0.35 960.95,2.89 966.26,7.24 970.61,12.55 973.85,18.60 975.84,25.17 976.50,31.85 976.50,37.00 978.00,37.00 978.00,403.00 617.96,403.00 616.96,487.00 539.66,487.00 493.05,422.03 495.29,412.00 498.00,523.00 496.50,523.00 496.50,528.15 495.84,534.83 493.85,541.40 490.61,547.45 486.26,552.76 480.95,557.11 474.90,560.35 468.33,562.34 461.65,563.00 168.35,563.00 161.67,562.34 155.10,560.35 149.05,557.11 143.74,552.76 139.39,547.45 136.15,541.40 134.16,534.83 133.50,528.15 133.50,523.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5025" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-63.00" y="-123.00" width="126.00" height="246.00"/></clipPath><clipPath id="clip-front"><rect x="-183.00" y="-123.00" width="366.00" height="246.00"/></clipPath><clipPath id="clip-right"><rect x="-63.00" y="-123.00" width="126.00" height="246.00"/></clipPath><clipPath id="clip-back"><rect x="-183.00" y="-123.00" width="366.00" height="246.00"/></clipPath><clipPath id="clip-top"><rect x="-183.00" y="-63.00" width="366.00" height="126.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-181.50" y="-23.00" width="363.00" height="46.00"/></clipPath><clipPath id="clip-bottom"><rect x="-183.00" y="-63.00" width="366.00" height="126.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-181.50" y="-23.00" width="363.00" height="46.00"/></clipPath></defs>
-<g id="art-left" transform="translate(75.00 280.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" fill="#4a3c2d"/><g transform="rotate(-90 0.00 0.00)"><svg x="-92.00" y="-38.24" width="184.00" height="76.47" viewBox="0 0 751.16 312.2" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" /></clipPath><clipPath id="clip-front"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" /></clipPath><clipPath id="clip-right"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" /></clipPath><clipPath id="clip-back"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" /></clipPath><clipPath id="clip-top"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(75.00 280.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" fill="#4a3c2d" /></g>
+<g id="art-front" transform="translate(315.00 280.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" fill="#d08f5d" /><image xlink:href="../../../faces/gear__mudberry-garden-club-clay-letters/face.png" x="-170.40" y="-110.40" width="340.80" height="220.80" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(555.00 280.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" fill="#4a3c2d" /></g>
+<g id="art-back" transform="translate(795.00 280.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" fill="#4a3c2d" /></g>
+<g id="art-top" transform="translate(795.00 100.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" fill="#4a3c2d" /></g>
+<g id="art-tuck_top" transform="translate(795.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#4a3c2d" /></g>
+<g id="art-bottom" transform="translate(315.00 460.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" fill="#4a3c2d" /></g>
+<g id="art-tuck_bottom" transform="translate(315.00 540.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#4a3c2d" /></g>
+<g id="copy-right" transform="translate(555.00 280.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="64.41 30.61 622.34 228.60" x="-92.00" y="-33.79" width="184.00" height="67.59" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__mudberry-garden-club-clay-letters/type.svg">
 
 
 <defs>
-<text id="i103-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
-<text id="i103-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
+<text id="bc94-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
+<text id="bc94-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
 </defs>
 
-<g id="i103-type-line-1-layers"><use xlink:href="#i103-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i103-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i103-type-line-2-layers"><use xlink:href="#i103-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#i103-type-line-2" fill="#2a54c4"/></g>
-</svg></g></g>
-<g id="art-front" transform="translate(315.00 280.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" fill="#d08f5d"/><image xlink:href="../../../faces/gear__mudberry-garden-club-clay-letters/face.png" x="-170.40" y="-110.40" width="340.80" height="220.80" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(555.00 280.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-63.00" y="-123.00" width="126.00" height="246.00" fill="#4a3c2d"/><g transform="rotate(-90 0.00 0.00)"><svg x="-92.00" y="-38.24" width="184.00" height="76.47" viewBox="0 0 751.16 312.2" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc94-type-line-1-layers"><use xlink:href="#bc94-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc94-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc94-type-line-2-layers"><use xlink:href="#bc94-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc94-type-line-2" fill="#2a54c4" /></g>
+</svg></g></g><g id="copy-top" transform="translate(795.00 100.00) rotate(180)" data-role="back_copy top"><svg viewBox="64.41 30.61 622.34 228.60" x="-104.81" y="-38.50" width="209.62" height="77.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__mudberry-garden-club-clay-letters/type.svg">
 
 
 <defs>
-<text id="i104-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
-<text id="i104-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
+<text id="bc95-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
+<text id="bc95-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
 </defs>
 
-<g id="i104-type-line-1-layers"><use xlink:href="#i104-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i104-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i104-type-line-2-layers"><use xlink:href="#i104-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#i104-type-line-2" fill="#2a54c4"/></g>
-</svg></g></g>
-<g id="art-back" transform="translate(795.00 280.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-183.00" y="-123.00" width="366.00" height="246.00" fill="#4a3c2d"/><svg x="-49.80" y="-115.00" width="99.61" height="41.40" viewBox="0 0 751.16 312.2" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc95-type-line-1-layers"><use xlink:href="#bc95-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc95-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc95-type-line-2-layers"><use xlink:href="#bc95-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc95-type-line-2" fill="#2a54c4" /></g>
+</svg></g><g id="copy-bottom" transform="translate(315.00 460.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="64.41 30.61 622.34 228.60" x="-82.35" y="-51.15" width="164.70" height="60.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__mudberry-garden-club-clay-letters/type.svg">
 
 
 <defs>
-<text id="i105-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
-<text id="i105-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
+<text id="bc96-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
+<text id="bc96-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
 </defs>
 
-<g id="i105-type-line-1-layers"><use xlink:href="#i105-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i105-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i105-type-line-2-layers"><use xlink:href="#i105-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#i105-type-line-2" fill="#2a54c4"/></g>
-</svg><text id="blurb-105" x="0" y="-51.62" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:12.78px;fill:#f6f1e4">{{BLURB}}</text><svg x="-81.94" y="87.40" width="163.88" height="27.60" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<g id="bc96-type-line-1-layers"><use xlink:href="#bc96-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc96-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc96-type-line-2-layers"><use xlink:href="#bc96-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc96-type-line-2" fill="#2a54c4" /></g>
+</svg><text x="0.00" y="47.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 360×240×120 game mm</tspan></text></g><g id="copy-back" transform="translate(795.00 280.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-53.13" y="94.45" width="106.27" height="19.55" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i106-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i106-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc97-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc97-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i106-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i106-study-mark-line-1-layers"><use xlink:href="#i106-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i106-study-mark-line-2-layers"><use xlink:href="#i106-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(795.00 100.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" fill="#4a3c2d"/><svg x="-59.55" y="-24.75" width="119.10" height="49.50" viewBox="0 0 751.16 312.2" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc97-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc97-study-mark-line-1-layers"><use xlink:href="#bc97-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc97-study-mark-line-2-layers"><use xlink:href="#bc97-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="64.41 30.61 622.34 228.60" x="-75.14" y="-111.55" width="150.27" height="55.20" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__mudberry-garden-club-clay-letters/type.svg">
 
 
 <defs>
-<text id="i107-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
-<text id="i107-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
+<text id="bc98-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
+<text id="bc98-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
 </defs>
 
-<g id="i107-type-line-1-layers"><use xlink:href="#i107-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i107-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i107-type-line-2-layers"><use xlink:href="#i107-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#i107-type-line-2" fill="#2a54c4"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(795.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#4a3c2d"/></g>
-<g id="art-bottom" transform="translate(315.00 460.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-183.00" y="-63.00" width="366.00" height="126.00" fill="#4a3c2d"/><svg x="-59.55" y="-24.75" width="119.10" height="49.50" viewBox="0 0 751.16 312.2" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i108-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" x="375.58" y="145.08" text-anchor="middle" xml:space="preserve">Mudberry</text>
-<text id="i108-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="4.48" x="375.58" y="246.1" text-anchor="middle" xml:space="preserve">GARDEN CLUB</text>
-</defs>
-
-<g id="i108-type-line-1-layers"><use xlink:href="#i108-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i108-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i108-type-line-2-layers"><use xlink:href="#i108-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round"/><use xlink:href="#i108-type-line-2" fill="#2a54c4"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(315.00 540.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-181.50" y="-23.00" width="363.00" height="46.00" fill="#4a3c2d"/></g>
-</g>
+<g id="bc98-type-line-1-layers"><use xlink:href="#bc98-type-line-1" fill="#5a3a1c" stroke="#5a3a1c" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc98-type-line-1" fill="#7a8f2a" stroke="#7a8f2a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc98-type-line-2-layers"><use xlink:href="#bc98-type-line-2" fill="#f3e6c8" stroke="#f3e6c8" stroke-width="0" stroke-linejoin="round" /><use xlink:href="#bc98-type-line-2" fill="#2a54c4" /></g>
+</svg><text x="0.00" y="7.99" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.46" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Press clay into the letter molds and plant</tspan><tspan x="0.00" dy="16.83">the stems along the terrace. Spell your own</tspan><tspan x="0.00" dy="16.83">garden sign.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="165.00" width="110.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="140.00" y="165.00" width="350.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="500.00" y="165.00" width="110.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="620.00" y="165.00" width="350.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="620.00" y="45.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="621.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="140.00" y="405.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
-  <rect x="141.50" y="525.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015"/>
+  <rect x="20.00" y="165.00" width="110.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="140.00" y="165.00" width="350.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="500.00" y="165.00" width="110.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="620.00" y="165.00" width="350.00" height="230.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="620.00" y="45.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="621.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="140.00" y="405.00" width="350.00" height="110.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
+  <rect x="141.50" y="525.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.603;stroke-dasharray:3.015 3.015" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,173.50 15.00,160.00 15.00,400.00 0.00,386.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.603" data-name="glue_flap"/>
+  <polygon points="0.00,173.50 15.00,160.00 15.00,400.00 0.00,386.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.603" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M495.00,520.00 L135.00,520.00 M615.00,40.00 L975.00,40.00 M135.00,400.00 L15.00,400.00 L15.00,160.00 L135.00,160.00 L135.00,400.00 L495.00,400.00 L495.00,160.00 L975.00,160.00 M615.00,160.00 L615.00,400.00 L495.00,400.00" style="fill:none;stroke:#00a651;stroke-width:1.005;stroke-dasharray:8.04 4.02"/>
+  <path d="M495.00,520.00 L135.00,520.00 M615.00,40.00 L975.00,40.00 M135.00,400.00 L15.00,400.00 L15.00,160.00 L135.00,160.00 L135.00,400.00 L495.00,400.00 L495.00,160.00 L975.00,160.00 M615.00,160.00 L615.00,400.00 L495.00,400.00" style="fill:none;stroke:#00a651;stroke-width:1.005;stroke-dasharray:8.04 4.02" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M135.00,520.00 L135.00,400.00 L134.00,421.00 L88.80,484.00 L16.00,484.00 L15.00,400.00 L0.00,386.50 L0.00,173.50 L15.00,160.00 L16.00,139.00 L61.20,76.00 L134.00,76.00 L135.00,160.00 L495.00,160.00 L496.00,76.00 L568.80,76.00 L614.00,139.00 L615.00,160.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L941.50,0.00 L947.74,0.61 L953.75,2.44 L959.28,5.39 L964.13,9.37 L968.11,14.22 L971.06,19.75 L972.89,25.76 L973.50,32.00 L973.50,40.00 L975.00,40.00 L975.00,400.00 L615.00,400.00 L614.00,484.00 L541.20,484.00 L496.00,421.00 L495.00,400.00 L495.00,520.00 L493.50,520.00 L493.50,528.00 L492.89,534.24 L491.06,540.25 L488.11,545.78 L484.13,550.63 L479.28,554.61 L473.75,557.56 L467.74,559.39 L461.50,560.00 L168.50,560.00 L162.26,559.39 L156.25,557.56 L150.72,554.61 L145.87,550.63 L141.89,545.78 L138.94,540.25 L137.11,534.24 L136.50,528.00 L136.50,520.00 L135.00,520.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.005"/>
+  <path d="M135.00,520.00 L135.00,400.00 L134.00,421.00 L88.80,484.00 L16.00,484.00 L15.00,400.00 L0.00,386.50 L0.00,173.50 L15.00,160.00 L16.00,139.00 L61.20,76.00 L134.00,76.00 L135.00,160.00 L495.00,160.00 L496.00,76.00 L568.80,76.00 L614.00,139.00 L615.00,160.00 L615.00,40.00 L616.50,40.01 L616.50,32.00 L617.11,25.76 L618.94,19.75 L621.89,14.22 L625.87,9.37 L630.72,5.39 L636.25,2.44 L642.26,0.61 L648.50,0.00 L941.50,0.00 L947.74,0.61 L953.75,2.44 L959.28,5.39 L964.13,9.37 L968.11,14.22 L971.06,19.75 L972.89,25.76 L973.50,32.00 L973.50,40.00 L975.00,40.00 L975.00,400.00 L615.00,400.00 L614.00,484.00 L541.20,484.00 L496.00,421.00 L495.00,400.00 L495.00,520.00 L493.50,520.00 L493.50,528.00 L492.89,534.24 L491.06,540.25 L488.11,545.78 L484.13,550.63 L479.28,554.61 L473.75,557.56 L467.74,559.39 L461.50,560.00 L168.50,560.00 L162.26,559.39 L156.25,557.56 L150.72,554.61 L145.87,550.63 L141.89,545.78 L138.94,540.25 L137.11,534.24 L136.50,528.00 L136.50,520.00 L135.00,520.00 M615.00,40.00 L616.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.005" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

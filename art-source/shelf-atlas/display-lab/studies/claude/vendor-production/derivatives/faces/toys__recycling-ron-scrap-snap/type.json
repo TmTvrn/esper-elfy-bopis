@@ -31,12 +31,18 @@
     "BOLT CREW",
     "SCRAP SNAP"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__recycling-ron-scrap-snap.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/type.spec.json",
   "spec_sha256": "b77646a3c1cd96f92d60bb31c59612e26d222d5de210c332b871b76e81d44576",
   "sources": [],
   "proposed_use": "Scrap Snap",
   "board": "salvage",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/recycling-ron-scrap-snap"
+  "job_id": "toys/recycling-ron-scrap-snap",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__recycling-ron-scrap-snap/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

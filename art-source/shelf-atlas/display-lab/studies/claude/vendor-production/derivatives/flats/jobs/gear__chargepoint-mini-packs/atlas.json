@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-dl-atlas.json",
-   "commit": null,
-   "sha256": "2b3c4f4e21c04502df7804854750dc7bac9fa3b6ba0932f29f15136e1f021248"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-art.png",
-   "commit": null,
-   "sha256": "5dd10ef8fc2000276f75e28644ae6fb39d7762fd1784a1706047815d060198e6"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.svg",
+   "sha256": "47b8b5cf0535ae604eb8b7efdbc70ce2b1a38f863a3f57ca15c1da0fa0f9315a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__chargepoint-mini-packs/face.png",
+   "sha256": "485ff5405e2518d386e0c1683e647566a5994bb111604bfc7629f18ad0296908",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/chargepoint-mini-packs.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "aa7076d2054aada42994031ed6e210d4d8d6e5fe4b79cbe392cb2cf97ba08e3d",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "cee7b81e3e015434df34e97336b22bc46b7056adc477d55c3d77da1f86407ee1",
+  "sha256": "a1b26e811ae1bfb0255ba964a4a6e9577d45269dd87e15c50e5926c2fc228204",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 5.6028,
@@ -51,7 +63,7 @@
     0.996094
    ],
    "box_group": 4,
-   "has_alpha_hole": false
+   "has_alpha_hole": true
   },
   "back": {
    "rect_px": [
@@ -93,16 +105,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__chargepoint-mini-packs-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:12Z"
+  "made": "2026-12-17T20:34:42Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__chargepoint-mini-packs --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat-dieline.json",
-   "commit": null,
-   "sha256": "36f7b333df1d6d6d763b44dc9771a1d658aca29011803a8c79bbfefbf63dddff"
+   "sha256": "36f7b333df1d6d6d763b44dc9771a1d658aca29011803a8c79bbfefbf63dddff",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat.svg",
+   "sha256": "a699ed0e642eb675ace88d9b2a5a2a9fd90177dae9dc870569f826ddedbf7e0d",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mutation-station-letter-kit/face.png",
+   "sha256": "659ced62771164711296f11a42131a13051ee05f35900f4c350ea509ada0f0e4",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/mutation-station-letter-kit.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "d265238aeef327ea8c936ddec1b2b80fb5c8958339919fd1a0eba815674a4c43",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "fb149d3a3da91daa522aacc164766cdb8edf885cef334e5b0e6d0587d89e0d61",
+  "sha256": "4e03e2062aa7f32ce2a20b937bfd72d94186343f43be87ab9a90543be3dde133",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.5983,
@@ -195,15 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__mutation-station-letter-kit-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:01Z"
+  "made": "2026-12-17T20:38:57Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mutation-station-letter-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

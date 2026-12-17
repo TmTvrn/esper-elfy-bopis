@@ -31,12 +31,18 @@
     "BOLT CREW",
     "LOOP HAULER"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-toys__to-gt-loop-hauler.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/type.spec.json",
   "spec_sha256": "52bdf4957c82ddd3d32d99ad3eb20f162f5c50ed7540833ce8c23f15be54acfd",
   "sources": [],
   "proposed_use": "Loop Hauler",
   "board": "salvage",
   "prompt": null,
   "notes": null,
-  "job_id": "toys/to-gt-loop-hauler"
+  "job_id": "toys/to-gt-loop-hauler",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__to-gt-loop-hauler/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

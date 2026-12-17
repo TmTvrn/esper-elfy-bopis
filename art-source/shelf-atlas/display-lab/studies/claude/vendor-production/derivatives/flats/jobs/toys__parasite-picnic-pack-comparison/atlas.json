@@ -4,15 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat-dieline.json",
-   "commit": null,
-   "sha256": "a0296a6b68fb7cada104b3bdd0b8cbf8b3b1744ecab98a42a562a5344f609fbd"
+   "sha256": "a0296a6b68fb7cada104b3bdd0b8cbf8b3b1744ecab98a42a562a5344f609fbd",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat.svg",
+   "sha256": "7548c6d71cdf01068b9e2c2bb9ac4abaf00b070a49b99d48aa60b66043ddb2bd",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face-2.png",
+   "sha256": "8846fa10783a9033f3cc2de621318605c2e56b7e0713067b2a3c7d7fab7a7360",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__parasite-picnic-pack-comparison/face.png",
+   "sha256": "5398c9212aacdc07045611e36a316f0c6b0b59f5faa54043f6f35fb89beea752",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/parasite-picnic-pack-comparison.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "1dd1606623f1ded85012d98c2776d30565a56a3ba94c08d61ded7c6bb9ab40dd",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "afcd48a4ddfad0774444cdcee082d38b4504a2f6cd2a8ec167041360b618d9ed",
+  "sha256": "cc026476fbf8377edc5043dac5a0f738a7dc6e26a6954ad73bcf09e7d2dbb529",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 7.7577,
@@ -115,15 +138,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__parasite-picnic-pack-comparison-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:09Z"
+  "made": "2026-12-17T20:39:31Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__parasite-picnic-pack-comparison --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -57,7 +57,7 @@
   "y0_mm": -3.0
  },
  "flags": [],
- "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
  "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
  "atlas": "atlas.png",
  "atlas_size": [
@@ -65,5 +65,63 @@
   2048
  ],
  "atlas_px_per_mm": 2.3825,
- "window_note": "Window measured on face.png (px x 60-652, y 296-499 incl. its printed rim, corner r ~45 px) and mapped through the FRONT fill fit (0.6037 mm/px, origin -4.0, -3.0 mm), so the die-cut matches the printed window in the master."
+ "window_note": "Window measured on face.png (px x 60-652, y 296-499 incl. its printed rim, corner r ~45 px) and mapped through the FRONT fill fit (0.6037 mm/px, origin -4.0, -3.0 mm), so the die-cut matches the printed window in the master.",
+ "copy": {
+  "blurb": "Experimental Kit 01. Mix, stir and squish to make your own goo.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 420×320×200 game mm",
+  "report": {
+   "job_id": "toys/gunkworks-mixing-kit",
+   "template": "carton",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 190.0
+    },
+    "top": {
+     "role": "top",
+     "placed": [
+      "lettering"
+     ],
+     "avoided": [],
+     "column_mm": 410.0
+    },
+    "bottom": {
+     "role": "bottom",
+     "placed": [
+      "lettering",
+      "provisional size"
+     ],
+     "avoided": [],
+     "column_mm": 410.0
+    },
+    "back": {
+     "role": "back",
+     "placed": [
+      "study mark",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 410.0
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/gunkworks-mixing-kit/gunkworks-mixing-kit_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "6cb60428f3856d728ac31df86f9f5292a3c6f46352c9d07d312502b5cf211ec3"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__gunkworks-mixing-kit --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

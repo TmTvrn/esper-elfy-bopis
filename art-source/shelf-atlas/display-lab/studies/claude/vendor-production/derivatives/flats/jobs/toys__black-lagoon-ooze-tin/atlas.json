@@ -4,15 +4,38 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat-dieline.json",
-   "commit": null,
-   "sha256": "d139852cc40a041365656c61366f1fac27bf6441f0587ae7d468aa769a11e131"
+   "sha256": "d139852cc40a041365656c61366f1fac27bf6441f0587ae7d468aa769a11e131",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat.svg",
+   "sha256": "c7c60ca5e7c5463c6779edeee162f31af23c0919f3f5907b2284c809b5217794",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/face.png",
+   "sha256": "a7141f270d018cdd5a69f9f3286bb5714fae77013b370e1581fff460a60f516c",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__black-lagoon-ooze-tin/mark.png",
+   "sha256": "b004d23cf363c9b22f3fe559bd153265f8cb177306e721ce72ff12e4cbdb0c41",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/black-lagoon-ooze-tin/black-lagoon-ooze-tin_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "aa0022d374e299cef18f553a65bcb4fd40953e2f9da48ebda8f6e7c3442d7aa6",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "1bf44100ad3630ba523bf499b8821f0d8319856e50b722be87a37293e0bdee75",
+  "sha256": "313a6d71704a213c364cbfd9223ac6e5769fdd59549c84ea775e24234462d1f3",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 4.5458,
@@ -166,15 +189,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__black-lagoon-ooze-tin-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:18:04Z"
+  "made": "2026-12-17T20:37:54Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__black-lagoon-ooze-tin --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

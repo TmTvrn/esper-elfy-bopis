@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/dieline.json",
-   "commit": null,
-   "sha256": "deec99a76cfbc062e1229164a4d3317c0adcdb23d53c1fa33c312303723d7215"
+   "sha256": "deec99a76cfbc062e1229164a4d3317c0adcdb23d53c1fa33c312303723d7215",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__vibrance-balance-tree/art.png",
-   "commit": null,
-   "sha256": "5e50d77e22b3c57ff787e91b86af9f01a06be3458eb420ff991d2fa0619be968"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/flat.svg",
+   "sha256": "429ef56160b237f5b457e4192d1aa8644e2252d4eb88c2c0d23cc2603f3340d7",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__vibrance-balance-tree/face.png",
+   "sha256": "f48471ffa19176afb1ee5ed63042a2148006195374343f130c91a3eb1f0d5a3b",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/vibrance-balance-tree.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "7a28c490635ef7d9368bc9ac678ff136af601f3b6d3ce9f0542b1bf92c0d0730",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "ae59e3e5f6b223b07859b9891c7a8a03c149b1f73475620125c83e74a49f70f1",
+  "sha256": "2f9a14682c81b5691a03e55fd682fe548cc4da5fa3e4bdf09bfbfcc6d4b0a396",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.8514,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/gear__vibrance-balance-tree/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:57Z"
- }
+  "made": "2026-12-17T20:35:44Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__vibrance-balance-tree --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

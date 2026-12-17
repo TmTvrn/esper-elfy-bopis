@@ -1,48 +1,69 @@
 {
- "template": "carton",
+ "template": "label",
  "params": {
-  "W": 300.0,
-  "H": 300.0,
-  "D": 150.0,
-  "glue": 15.0,
-  "tuck": 40.0,
-  "dust": 105.0,
-  "window": null,
-  "hang": null
+  "circumference": 942.48,
+  "H": 160.0,
+  "dia": 300.0,
+  "overlap": 8.0,
+  "shape": "rect"
  },
  "units": "mm",
  "coords": "SVG user units = mm, origin top-left of the viewBox frame, y down",
  "viewBox": [
   -15.0,
   -15.0,
-  945.0,
-  749.75
+  1306.48,
+  341.0
  ],
  "bleed": 3.0,
  "safe": 5.0,
  "panels": [
+  {
+   "name": "back_a",
+   "label": "BACK",
+   "face": "back",
+   "rot": 0,
+   "rect": [
+    0,
+    0,
+    117.81,
+    160.0
+   ],
+   "bleed_rect": [
+    -3.0,
+    -3.0,
+    123.81,
+    166.0
+   ],
+   "safe_rect": [
+    5.0,
+    5.0,
+    107.81,
+    150.0
+   ]
+  },
   {
    "name": "left",
    "label": "LEFT",
    "face": "left",
    "rot": 0,
    "rect": [
-    15.0,
-    190.0,
-    150.0,
-    300.0
+    117.81,
+    0,
+    235.62,
+    160.0
    ],
    "bleed_rect": [
-    12.0,
-    187.0,
-    156.0,
-    306.0
+    114.81,
+    -3.0,
+    241.62,
+    166.0
    ],
    "safe_rect": [
-    20.0,
-    195.0,
-    140.0,
-    290.0
+    122.81,
+    5.0,
+    225.62,
+    150.0
    ]
   },
   {
@@ -51,22 +72,22 @@
    "face": "front",
    "rot": 0,
    "rect": [
-    165.0,
-    190.0,
-    300.0,
-    300.0
+    353.43,
+    0,
+    235.62,
+    160.0
    ],
    "bleed_rect": [
-    162.0,
-    187.0,
-    306.0,
-    306.0
+    350.43,
+    -3.0,
+    241.62,
+    166.0
    ],
    "safe_rect": [
-    170.0,
-    195.0,
-    290.0,
-    290.0
+    358.43,
+    5.0,
+    225.62,
+    150.0
    ]
   },
   {
@@ -75,178 +96,142 @@
    "face": "right",
    "rot": 0,
    "rect": [
-    465.0,
-    190.0,
-    150.0,
-    300.0
+    589.05,
+    0,
+    235.62,
+    160.0
    ],
    "bleed_rect": [
-    462.0,
-    187.0,
-    156.0,
-    306.0
+    586.05,
+    -3.0,
+    241.62,
+    166.0
    ],
    "safe_rect": [
-    470.0,
-    195.0,
-    140.0,
-    290.0
+    594.05,
+    5.0,
+    225.62,
+    150.0
    ]
   },
   {
-   "name": "back",
+   "name": "back_b",
    "label": "BACK",
    "face": "back",
    "rot": 0,
    "rect": [
-    615.0,
-    190.0,
-    300.0,
-    300.0
+    824.67,
+    0,
+    117.81,
+    160.0
    ],
    "bleed_rect": [
-    612.0,
-    187.0,
-    306.0,
-    306.0
+    821.67,
+    -3.0,
+    123.81,
+    166.0
    ],
    "safe_rect": [
-    620.0,
-    195.0,
-    290.0,
-    290.0
+    829.67,
+    5.0,
+    107.81,
+    150.0
    ]
   },
   {
    "name": "top",
-   "label": "TOP",
+   "label": "TOP (lid)",
    "face": "top",
-   "rot": 180,
+   "rot": 0,
    "rect": [
-    615.0,
-    40.0,
-    300.0,
-    150.0
+    970.48,
+    0,
+    300,
+    300
    ],
    "bleed_rect": [
-    612.0,
-    37.0,
-    306.0,
-    156.0
-   ],
-   "safe_rect": [
-    620.0,
-    45.0,
-    290.0,
-    140.0
-   ]
-  },
-  {
-   "name": "tuck_top",
-   "label": "TUCK",
-   "face": null,
-   "rot": 180,
-   "rect": [
-    616.5,
-    0.0,
-    297.0,
-    40.0
-   ],
-   "bleed_rect": [
-    613.5,
+    967.48,
     -3.0,
-    303.0,
-    46.0
-   ],
-   "safe_rect": [
-    621.5,
-    5.0,
-    287.0,
-    30.0
-   ]
-  },
-  {
-   "name": "bottom",
-   "label": "BOTTOM",
-   "face": "bottom",
-   "rot": 0,
-   "rect": [
-    165.0,
-    490.0,
-    300.0,
-    150.0
-   ],
-   "bleed_rect": [
-    162.0,
-    487.0,
     306.0,
-    156.0
+    306.0
    ],
    "safe_rect": [
-    170.0,
-    495.0,
-    290.0,
-    140.0
-   ]
-  },
-  {
-   "name": "tuck_bottom",
-   "label": "TUCK",
-   "face": null,
-   "rot": 0,
-   "rect": [
-    166.5,
-    640.0,
-    297.0,
-    40.0
-   ],
-   "bleed_rect": [
-    163.5,
-    637.0,
-    303.0,
-    46.0
-   ],
-   "safe_rect": [
-    171.5,
-    645.0,
-    287.0,
-    30.0
+    975.48,
+    5,
+    290,
+    290
    ]
   }
  ],
  "windows": [],
  "glue": [
   {
-   "name": "glue_flap",
+   "name": "overlap",
    "bbox": [
+    942.48,
     0,
-    190.0,
-    15.0,
-    300.0
+    8.0,
+    160.0
    ]
   }
  ],
  "hang": [],
- "guides": [],
- "cut_length_mm": 3797.98,
- "crease_length_mm": 3000.0,
+ "guides": [
+  {
+   "name": "quadrant",
+   "bbox": [
+    117.81,
+    0,
+    0.0,
+    160.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    353.43,
+    0,
+    0.0,
+    160.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    589.05,
+    0,
+    0.0,
+    160.0
+   ]
+  },
+  {
+   "name": "quadrant",
+   "bbox": [
+    824.67,
+    0,
+    0.0,
+    160.0
+   ]
+  }
+ ],
+ "cut_length_mm": 2220.96,
+ "crease_length_mm": 0,
  "notes": [
-  "Reverse tuck end. Board caliper allowances are not applied; add 1-2 calipers to W and D for real board."
+  "No creases: the quadrant lines are wrap guides. The overlap glues over the BACK start.",
+  "F1: TOP (lid) disc added beside the label by the flat builder; its square rect is the texture face."
  ],
  "tool": {
   "script": "tools/dieline.py",
   "argv": [
-   "carton",
-   "--w",
+   "label",
+   "--dia",
    "300",
    "--h",
-   "300",
-   "--d",
-   "150",
+   "160",
    "--title",
-   "toys/mondomold-spiral-mold \u00b7 Spiral press",
+   "toys/mondomold-spiral-mold · Spiral press",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.svg"
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.svg"
   ]
  }
 }

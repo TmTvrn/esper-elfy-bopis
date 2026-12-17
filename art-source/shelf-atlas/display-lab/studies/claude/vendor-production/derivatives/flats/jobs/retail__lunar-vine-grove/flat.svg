@@ -1,110 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1245.00mm" height="1049.75mm" viewBox="-15.00 -15.00 1245.00 1049.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1245.00mm" height="1049.75mm" viewBox="-15.00 -15.00 1245.00 1049.75">
 <title>retail/lunar-vine-grove</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1245.00" height="1049.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1245.00" height="1049.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="312.00,943.00 314.82,652.00 316.97,674.76 242.28,778.00 13.02,778.00 12.01,641.34 -3.00,627.84 -3.00,352.16 12.04,338.63 13.03,305.24 87.72,202.00 316.98,202.00 317.98,337.00 612.02,337.00 613.02,202.00 842.28,202.00 916.97,305.24 914.82,328.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1181.65,-3.00 1188.33,-2.34 1194.90,-0.35 1200.95,2.89 1206.26,7.24 1210.61,12.55 1213.85,18.60 1215.84,25.17 1216.50,31.85 1216.50,37.00 1218.00,37.00 1218.00,643.00 917.98,643.00 916.98,778.00 687.72,778.00 613.03,674.76 615.18,652.00 618.00,943.00 616.50,943.00 616.50,948.15 615.84,954.83 613.85,961.40 610.61,967.45 606.26,972.76 600.95,977.11 594.90,980.35 588.33,982.34 581.65,983.00 348.35,983.00 341.67,982.34 335.10,980.35 329.05,977.11 323.74,972.76 319.39,967.45 316.15,961.40 314.16,954.83 313.50,948.15 313.50,943.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6225"/>
+  <polygon points="312.00,943.00 314.82,652.00 316.97,674.76 242.28,778.00 13.02,778.00 12.01,641.34 -3.00,627.84 -3.00,352.16 12.04,338.63 13.03,305.24 87.72,202.00 316.98,202.00 317.98,337.00 612.02,337.00 613.02,202.00 842.28,202.00 916.97,305.24 914.82,328.00 912.00,36.98 913.50,36.99 913.50,31.85 914.16,25.17 916.15,18.60 919.39,12.55 923.74,7.24 929.05,2.89 935.10,-0.35 941.67,-2.34 948.35,-3.00 1181.65,-3.00 1188.33,-2.34 1194.90,-0.35 1200.95,2.89 1206.26,7.24 1210.61,12.55 1213.85,18.60 1215.84,25.17 1216.50,31.85 1216.50,37.00 1218.00,37.00 1218.00,643.00 917.98,643.00 916.98,778.00 687.72,778.00 613.03,674.76 615.18,652.00 618.00,943.00 616.50,943.00 616.50,948.15 615.84,954.83 613.85,961.40 610.61,967.45 606.26,972.76 600.95,977.11 594.90,980.35 588.33,982.34 581.65,983.00 348.35,983.00 341.67,982.34 335.10,980.35 329.05,977.11 323.74,972.76 319.39,967.45 316.15,961.40 314.16,954.83 313.50,948.15 313.50,943.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6225" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-front"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-back"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-top"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-151.50" y="-23.00" width="303.00" height="46.00"/></clipPath><clipPath id="clip-bottom"><rect x="-153.00" y="-153.00" width="306.00" height="306.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-151.50" y="-23.00" width="303.00" height="46.00"/></clipPath></defs>
-<g id="art-left" transform="translate(165.00 490.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0"/><svg x="-116.00" y="-29.98" width="232.00" height="59.96" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-front"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-right"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-back"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-top"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath><clipPath id="clip-bottom"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" /></clipPath></defs>
+<g id="art-left" transform="translate(165.00 490.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0" /></g>
+<g id="art-front" transform="translate(465.00 490.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#a07f57" /><svg x="-67.28" y="-130.55" width="134.55" height="34.78" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
 
 
 <defs>
-<text id="i144-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i144-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
+<text id="i145-lunar-vine-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
+<text id="i145-lunar-vine-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
 </defs>
-<rect id="i144-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i144-lunar-vine-line-1-layers"><use xlink:href="#i144-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i144-lunar-vine-line-2-layers"><use xlink:href="#i144-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg></g>
-<g id="art-front" transform="translate(465.00 490.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#a07f57"/><svg x="-67.28" y="-130.55" width="134.55" height="34.78" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="i145-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round" />
+<g id="i145-lunar-vine-line-1-layers"><use xlink:href="#i145-lunar-vine-line-1" fill="#2f4a2c" /></g>
+<g id="i145-lunar-vine-line-2-layers"><use xlink:href="#i145-lunar-vine-line-2" fill="#8a7a3c" /></g>
+</svg><image xlink:href="../../../faces/retail__lunar-vine-grove/face.png" x="-138.00" y="-88.32" width="276.00" height="226.32" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(765.00 490.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0" /></g>
+<g id="art-back" transform="translate(1065.00 490.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0" /></g>
+<g id="art-top" transform="translate(1065.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0" /></g>
+<g id="art-tuck_top" transform="translate(1065.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#e5cdb0" /></g>
+<g id="art-bottom" transform="translate(465.00 790.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0" /></g>
+<g id="art-tuck_bottom" transform="translate(465.00 960.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#e5cdb0" /></g>
+<g id="copy-right" transform="translate(765.00 490.00) rotate(0)" data-role="back_copy spine"><svg viewBox="-8.80 -8.80 650.04 180.98" x="-123.25" y="-34.31" width="246.50" height="68.63" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__lunar-vine-grove/type.svg">
 
 
 <defs>
-<text id="i145-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i145-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
+<text id="bc196-lunar-vine-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
+<text id="bc196-lunar-vine-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
 </defs>
-<rect id="i145-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i145-lunar-vine-line-1-layers"><use xlink:href="#i145-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i145-lunar-vine-line-2-layers"><use xlink:href="#i145-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg><image xlink:href="../../../faces/retail__lunar-vine-grove/face.png" x="-138.00" y="-88.32" width="276.00" height="226.32" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(765.00 490.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0"/><svg x="-116.00" y="-29.98" width="232.00" height="59.96" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc196-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc196-lunar-vine-line-1-layers"><use xlink:href="#bc196-lunar-vine-line-1" fill="#2f4a2c" /></g>
+<g id="bc196-lunar-vine-line-2-layers"><use xlink:href="#bc196-lunar-vine-line-2" fill="#8a7a3c" /></g>
+</svg></g><g id="copy-top" transform="translate(1065.00 190.00) rotate(180)" data-role="back_copy top"><svg viewBox="-8.80 -8.80 650.04 180.98" x="-116.00" y="-32.30" width="232.00" height="64.59" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__lunar-vine-grove/type.svg">
 
 
 <defs>
-<text id="i146-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i146-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
+<text id="bc197-lunar-vine-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
+<text id="bc197-lunar-vine-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
 </defs>
-<rect id="i146-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i146-lunar-vine-line-1-layers"><use xlink:href="#i146-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i146-lunar-vine-line-2-layers"><use xlink:href="#i146-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg></g>
-<g id="art-back" transform="translate(1065.00 490.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0"/><svg x="-100.98" y="-145.00" width="201.97" height="52.20" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc197-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc197-lunar-vine-line-1-layers"><use xlink:href="#bc197-lunar-vine-line-1" fill="#2f4a2c" /></g>
+<g id="bc197-lunar-vine-line-2-layers"><use xlink:href="#bc197-lunar-vine-line-2" fill="#8a7a3c" /></g>
+</svg></g><g id="copy-bottom" transform="translate(465.00 790.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-8.80 -8.80 650.04 180.98" x="-101.50" y="-83.36" width="203.00" height="56.52" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__lunar-vine-grove/type.svg">
 
 
 <defs>
-<text id="i147-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i147-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
+<text id="bc198-lunar-vine-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
+<text id="bc198-lunar-vine-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
 </defs>
-<rect id="i147-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i147-lunar-vine-line-1-layers"><use xlink:href="#i147-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i147-lunar-vine-line-2-layers"><use xlink:href="#i147-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg><text id="blurb-147" x="0" y="-65.09" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:16.11px;fill:#1b1b1b">{{BLURB}}</text><svg x="-89.90" y="114.72" width="179.80" height="30.28" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc198-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc198-lunar-vine-line-1-layers"><use xlink:href="#bc198-lunar-vine-line-1" fill="#2f4a2c" /></g>
+<g id="bc198-lunar-vine-line-2-layers"><use xlink:href="#bc198-lunar-vine-line-2" fill="#8a7a3c" /></g>
+</svg><text x="0.00" y="137.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 300×300×300 game mm</tspan></text></g><g id="copy-back" transform="translate(1065.00 490.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-66.99" y="119.35" width="133.99" height="24.65" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i148-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i148-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc199-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc199-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i148-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i148-study-mark-line-1-layers"><use xlink:href="#i148-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i148-study-mark-line-2-layers"><use xlink:href="#i148-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(1065.00 190.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0"/><svg x="-116.00" y="-29.98" width="232.00" height="59.96" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc199-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc199-study-mark-line-1-layers"><use xlink:href="#bc199-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc199-study-mark-line-2-layers"><use xlink:href="#bc199-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-8.80 -8.80 650.04 180.98" x="-101.50" y="-140.65" width="203.00" height="56.52" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__lunar-vine-grove/type.svg">
 
 
 <defs>
-<text id="i149-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i149-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
+<text id="bc200-lunar-vine-line-1" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
+<text id="bc200-lunar-vine-line-2" font-family="'Caladea', 'Liberation Serif', 'Georgia', serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
 </defs>
-<rect id="i149-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i149-lunar-vine-line-1-layers"><use xlink:href="#i149-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i149-lunar-vine-line-2-layers"><use xlink:href="#i149-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(1065.00 20.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#e5cdb0"/></g>
-<g id="art-bottom" transform="translate(465.00 790.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-153.00" y="-153.00" width="306.00" height="306.00" fill="#e5cdb0"/><svg x="-116.00" y="-29.98" width="232.00" height="59.96" viewBox="0 0 632.44 163.46" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i150-lunar-vine-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="80" font-weight="400" letter-spacing="14.4" x="316.22" y="86.86" text-anchor="middle" xml:space="preserve">LUNAR VINE</text>
-<text id="i150-lunar-vine-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="8" x="316.22" y="120.36" text-anchor="middle" xml:space="preserve">TRAILING GARDEN</text>
-</defs>
-<rect id="i150-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i150-lunar-vine-line-1-layers"><use xlink:href="#i150-lunar-vine-line-1" fill="#2f4a2c"/></g>
-<g id="i150-lunar-vine-line-2-layers"><use xlink:href="#i150-lunar-vine-line-2" fill="#8a7a3c"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(465.00 960.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-151.50" y="-23.00" width="303.00" height="46.00" fill="#e5cdb0"/></g>
-</g>
+<rect id="bc200-badge" x="5.5" y="5.5" width="621.44" height="152.46" rx="2" fill="#efe8d6" stroke="#c4ad7a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc200-lunar-vine-line-1-layers"><use xlink:href="#bc200-lunar-vine-line-1" fill="#2f4a2c" /></g>
+<g id="bc200-lunar-vine-line-2-layers"><use xlink:href="#bc200-lunar-vine-line-2" fill="#8a7a3c" /></g>
+</svg><text x="0.00" y="9.19" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.15" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">A trailing garden that climbs toward the</tspan><tspan x="0.00" dy="13.94">light. Hang it up and let the vine find its</tspan><tspan x="0.00" dy="13.94">way.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="320.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="620.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="920.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="920.00" y="45.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="921.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="320.00" y="645.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
-  <rect x="321.50" y="945.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735"/>
+  <rect x="20.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="320.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="620.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="920.00" y="345.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="920.00" y="45.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="921.50" y="5.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="320.00" y="645.00" width="290.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
+  <rect x="321.50" y="945.00" width="287.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.747;stroke-dasharray:3.735 3.735" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,353.50 15.00,340.00 15.00,640.00 0.00,626.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.747" data-name="glue_flap"/>
+  <polygon points="0.00,353.50 15.00,340.00 15.00,640.00 0.00,626.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.747" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M615.00,940.00 L315.00,940.00 M915.00,40.00 L1215.00,40.00 M315.00,640.00 L15.00,640.00 L15.00,340.00 L315.00,340.00 L315.00,640.00 L615.00,640.00 L615.00,340.00 L1215.00,340.00 M915.00,340.00 L915.00,640.00 L615.00,640.00" style="fill:none;stroke:#00a651;stroke-width:1.245;stroke-dasharray:9.96 4.98"/>
+  <path d="M615.00,940.00 L315.00,940.00 M915.00,40.00 L1215.00,40.00 M315.00,640.00 L15.00,640.00 L15.00,340.00 L315.00,340.00 L315.00,640.00 L615.00,640.00 L615.00,340.00 L1215.00,340.00 M915.00,340.00 L915.00,640.00 L615.00,640.00" style="fill:none;stroke:#00a651;stroke-width:1.245;stroke-dasharray:9.96 4.98" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M315.00,940.00 L315.00,640.00 L314.00,673.75 L240.75,775.00 L16.00,775.00 L15.00,640.00 L0.00,626.50 L0.00,353.50 L15.00,340.00 L16.00,306.25 L89.25,205.00 L314.00,205.00 L315.00,340.00 L615.00,340.00 L616.00,205.00 L840.75,205.00 L914.00,306.25 L915.00,340.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1181.50,0.00 L1187.74,0.61 L1193.75,2.44 L1199.28,5.39 L1204.13,9.37 L1208.11,14.22 L1211.06,19.75 L1212.89,25.76 L1213.50,32.00 L1213.50,40.00 L1215.00,40.00 L1215.00,640.00 L915.00,640.00 L914.00,775.00 L689.25,775.00 L616.00,673.75 L615.00,640.00 L615.00,940.00 L613.50,940.00 L613.50,948.00 L612.89,954.24 L611.06,960.25 L608.11,965.78 L604.13,970.63 L599.28,974.61 L593.75,977.56 L587.74,979.39 L581.50,980.00 L348.50,980.00 L342.26,979.39 L336.25,977.56 L330.72,974.61 L325.87,970.63 L321.89,965.78 L318.94,960.25 L317.11,954.24 L316.50,948.00 L316.50,940.00 L315.00,940.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.245"/>
+  <path d="M315.00,940.00 L315.00,640.00 L314.00,673.75 L240.75,775.00 L16.00,775.00 L15.00,640.00 L0.00,626.50 L0.00,353.50 L15.00,340.00 L16.00,306.25 L89.25,205.00 L314.00,205.00 L315.00,340.00 L615.00,340.00 L616.00,205.00 L840.75,205.00 L914.00,306.25 L915.00,340.00 L915.00,40.00 L916.50,40.01 L916.50,32.00 L917.11,25.76 L918.94,19.75 L921.89,14.22 L925.87,9.37 L930.72,5.39 L936.25,2.44 L942.26,0.61 L948.50,0.00 L1181.50,0.00 L1187.74,0.61 L1193.75,2.44 L1199.28,5.39 L1204.13,9.37 L1208.11,14.22 L1211.06,19.75 L1212.89,25.76 L1213.50,32.00 L1213.50,40.00 L1215.00,40.00 L1215.00,640.00 L915.00,640.00 L914.00,775.00 L689.25,775.00 L616.00,673.75 L615.00,640.00 L615.00,940.00 L613.50,940.00 L613.50,948.00 L612.89,954.24 L611.06,960.25 L608.11,965.78 L604.13,970.63 L599.28,974.61 L593.75,977.56 L587.74,979.39 L581.50,980.00 L348.50,980.00 L342.26,979.39 L336.25,977.56 L330.72,974.61 L325.87,970.63 L321.89,965.78 L318.94,960.25 L317.11,954.24 L316.50,948.00 L316.50,940.00 L315.00,940.00 M915.00,40.00 L916.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.245" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

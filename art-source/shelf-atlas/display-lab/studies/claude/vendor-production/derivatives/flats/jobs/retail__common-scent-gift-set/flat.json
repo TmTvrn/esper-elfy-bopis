@@ -54,5 +54,49 @@
  "notes": [
   "label: back-of-pack copy on the RIGHT quadrant; the two BACK halves carry the seam flood"
  ],
- "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg"
+ "tool": "scratch f3/flat.py using tools/dieline.py, tools/flat_to_texture.py, cairosvg",
+ "copy": {
+  "blurb": "Amber and stone, set in a quiet arch. A gift that waits to be opened.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 90×150×90 game mm",
+  "report": {
+   "job_id": "retail/common-scent-gift-set",
+   "template": "label",
+   "removed": 6,
+   "moved_front": [],
+   "panels": {
+    "right": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "blurb"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 60.7
+    },
+    "left": {
+     "role": "spine",
+     "placed": [],
+     "avoided": [],
+     "column_mm": 60.7
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 13.4467,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/common-scent-gift-set.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "1bed1f29118667092dd22fe6bc33472222f76dba1280f136dfef3bbf9c599af0"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__common-scent-gift-set --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

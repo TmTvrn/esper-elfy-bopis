@@ -2,22 +2,18 @@
  "job_id": "toys/hazard-berry-charm-set",
  "title": "Hazard Pulse",
  "status": "ready",
- "worker": "F1",
+ "worker": "F5 (tub conversion with the F1 builder)",
  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set/flat.svg",
  "preview": "flat.png",
  "preview_px_per_mm": 1.0,
- "package_format": "blister",
- "package_mm_WxHxD": "250x330x40",
- "template": "blister",
+ "package_format": "tub",
+ "package_mm_WxHxD": "250x260x250",
+ "template": "label",
  "dieline_args": [
-  "--w",
+  "--dia",
   "250",
   "--h",
-  "330",
-  "--bubble",
-  "64x52%@50,68",
-  "--depth",
-  "40"
+  "220"
  ],
  "dieline": "flat-dieline.json",
  "master_path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
@@ -45,36 +41,73 @@
     524,
     576
    ]
-  },
-  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-3.png": {
-   "sha256": "73315b25f6e94cb7a7e5f1952b56ef3dc6776ca9a78f9512453c1e36a6345849",
-   "size": [
-    403,
-    280
-   ]
-  },
-  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__hazard-berry-charm-set/face-4.png": {
-   "sha256": "d096eae043f1087d68c5e9b2b742d31746b1ebc4971bbfd5d7e2d497a75d348f",
-   "size": [
-    707,
-    328
-   ]
   }
  },
  "dominant_colour": "#1a0311",
  "front_fit": {
-  "mode": "letterbox on #1a0311",
-  "mm_per_px": 0.37019230769230765,
-  "x0_mm": 21.71634615384616,
-  "y0_mm": 9.9
+  "mode": "cylinder unwrap 392.7 mm arc centred on FRONT",
+  "mm_per_px": 0.703763440860215
  },
  "flags": [],
- "tool": "scratchpad f1/build.py, using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
+ "tool": "the F1 flat builder (a session script, not kept in the repo), using tools/dieline.py, tools/flat_to_texture.py and lettering type.svg as an inline <symbol>",
  "layers": "art (face PNGs linked by relative path, pack-colour flood, brand-type <use>, {{BLURB}} text, study mark) sits under safe/glue/crease/cut/window/hang/guide/info",
  "atlas": "atlas.png",
  "atlas_size": [
   2048,
   2048
  ],
- "atlas_px_per_mm": 4.034
+ "atlas_px_per_mm": 3.3944,
+ "package_mm_provisional": true,
+ "tub_note": "Collector tub per Astra: face.png (the tub wrap) unwraps around the label; face-2 (the charm card) on the lid disc. Size provisional.",
+ "replaces": "earlier F1 flat (blister card 250x330x40)",
+ "copy": {
+  "blurb": "Four Hazard Pulse pieces in one collector tub: a charm and its stickers. Collect the whole pulse.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 250×260×250 game mm",
+  "report": {
+   "job_id": "toys/hazard-berry-charm-set",
+   "template": "label",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back_b": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "lettering",
+      "blurb"
+     ],
+     "avoided": [],
+     "column_mm": 88.2
+    },
+    "right": {
+     "role": "spine",
+     "placed": [
+      "lettering (rotated)"
+     ],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 91.7
+    },
+    "top": {
+     "role": "top",
+     "placed": [],
+     "avoided": [
+      "image"
+     ],
+     "column_mm": 240
+    }
+   }
+  }
+ },
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/hazard-berry-charm-set.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "a7cc4332951f0bdb0279fc6560aca4d32f8cf017c226f6ed0467cdec915e9ad3"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__hazard-berry-charm-set --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

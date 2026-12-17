@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat-dieline.json",
-   "commit": null,
-   "sha256": "3fc9c55f0beba8a29cf53c72d7c190362ec9e3938d18ce3f005a470cd07c9f39"
+   "sha256": "3fc9c55f0beba8a29cf53c72d7c190362ec9e3938d18ce3f005a470cd07c9f39",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat.svg",
+   "sha256": "2fd7a0aad1421fb83b408fce97205237a9fa2855ab022550c2657059b1975fa5",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__ghoul-patrol-searchlight/face.png",
+   "sha256": "2e712b9aa6bdf86dc00a0364da11377a3818f67d24b68791f4c9d1d0fdbc7d93",
+   "commit": "ba54c6bace4166d2f0dc2663326bf55e0d2daf0f"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/ghoul-patrol-searchlight.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "1c26a00d89b5e87f8f5ba2b436cfbaeb72561c1c981f80ad515f0f43bfe2f0d9",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "b90a9669be78d95dccd45e24540401c7661f1d50edda247805c911f7c027740f",
+  "sha256": "2be444b368078284dc9ddecd60457bcc43d0ed32002f4cdb30046e03fa565eb1",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.8583,
@@ -195,15 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__ghoul-patrol-searchlight-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:58Z"
+  "made": "2026-12-17T20:38:20Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__ghoul-patrol-searchlight --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -1,0 +1,67 @@
+{
+ "job_id": "retail/odd-orchid-apparel",
+ "status": "ready",
+ "worker": "F4",
+ "carrier": "swing tag",
+ "carrier_reason": "Loose knitwear: swing tag. The portrait panel is held from runtime, so the front uses the crescent mark and vector folded sweaters only.",
+ "package_format_spec": "loose 2400x3000x50",
+ "carrier_mm": {
+  "W": 70,
+  "H": 112
+ },
+ "provisional_size": true,
+ "holes": [
+  "swing tag: Ø5 mm punched hole centred 35,7 mm and a 10 × 1.6 mm string slot centred 35,13 mm (front, panel-local); the back is the mirror. Keep 18 mm clear of type on the hole side."
+ ],
+ "flood_colour": "#f2a9c4",
+ "back_copy": {
+  "text": "Two friends in matching knits; a heart-shaped opening and a split collar fit neatly around a tiny chime.",
+  "words": 18,
+  "source": "odd-orchid-apparel_master.txt (Neon, codex/vendor-production@3fc7db0): cobalt ribbed sweater, heart-shaped opening, split collar around the chime",
+  "claims": "none (no material, safety or care claims)"
+ },
+ "sources": {
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/mark.png": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "b9e9c67964a12eaec4930ac60445e7623ee8c9df1b28f8c8be4700fa813254d6"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__odd-orchid-apparel/type.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "9426595467283efe9753ad0ff1ab7e04c85713a3",
+   "sha256": "638f9673a6cfb705a630d12270d1a20f9f9ba18c39136197a148972cf12ebdc5"
+  },
+  "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/lettering/kit/study-mark-example-live.svg": {
+   "branch": "claude/vendor-production",
+   "commit": "c1608e5dd21bda606373c8a868a42c9b3bce2544",
+   "sha256": "3abe62a2b760b9e6ef81601d5e00b1f77850d0d06394f19ba4308a472ad720c0"
+  }
+ },
+ "master": {
+  "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/odd-orchid-apparel/odd-orchid-apparel_master.jpg",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "898f4c8c7f581c496ecdebe6a168cb06cd9403d5557ddd16bfa5d8c3ce4f017a"
+ },
+ "held_from_runtime": [
+  "face.png",
+  "face-2.png"
+ ],
+ "outputs": [
+  "flat.svg",
+  "flat.png (3 px/mm)",
+  "atlas.png (1024²)",
+  "atlas.json",
+  "flat.json",
+  "dimensions.md"
+ ],
+ "tool": {
+  "script": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py",
+  "config": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/cfg_hang.py",
+  "helpers": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/helpers.py",
+  "branch": "claude/vendor-production",
+  "run": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/hang/hang.py [job ...]  (Pillow, numpy, OpenCV, cairosvg, fontTools)",
+  "renderer": "cairosvg"
+ },
+ "notes": "face.png and face-2.png are not used (portrait panel held from runtime); sweaters are vector shapes in cobalt, ivory, plum and pink from the prompt palette"
+}

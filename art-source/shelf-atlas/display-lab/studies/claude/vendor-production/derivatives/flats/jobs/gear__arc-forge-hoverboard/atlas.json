@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-dl-atlas.json",
-   "commit": null,
-   "sha256": "3690d7c7ca0703c0b91558cb6fc071760426c41ff07ad847df10d05546934526"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-art.png",
-   "commit": null,
-   "sha256": "2cb22d4714c9065ee77b6cdd765ad96fcbf064767b8011e10b4e59134cfec195"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.svg",
+   "sha256": "1c539fc8e1082b799fede96867038ac82e3a03b19688261496e1af7c092e176b",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__arc-forge-hoverboard/face.png",
+   "sha256": "0084168f0248588a2bd16f831d81ad2a4823249ebd8b033636a9331fb22e2311",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/arc-forge-hoverboard.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "aaa991d71b4f23894a051d7f8dbf317c39d9e73d1e7fe5db53b03d2907ddda62",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "c47761060c119a1c2d102ea3397e354a0d27064a088a62d6960e693bdc902946",
+  "sha256": "d187924aa944b37fb95c5f877b74ad0f5367ccc38be1049a7d89ad7909fc6e5f",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.7117,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/gear__arc-forge-hoverboard-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:09Z"
+  "made": "2026-12-17T20:34:02Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard/flat.json",
- "art_flat": "rendered from flat.svg art layer at 2.22 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 3.17 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/gear__arc-forge-hoverboard --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

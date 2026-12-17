@@ -1,0 +1,61 @@
+{
+ "job_id": "gear/ponderosa-trail-ride",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 3.6232,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    500,
+    290
+   ],
+   "size_mm": [
+    138,
+    80
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.49609,
+    0.29102
+   ],
+   "uv_gl": [
+    0.00781,
+    0.70898,
+    0.49609,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    516,
+    8,
+    500,
+    290
+   ],
+   "size_mm": [
+    138,
+    80
+   ],
+   "uv": [
+    0.50391,
+    0.00781,
+    0.99219,
+    0.29102
+   ],
+   "uv_gl": [
+    0.50391,
+    0.70898,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/gear__ponderosa-trail-ride/flat.svg"
+}

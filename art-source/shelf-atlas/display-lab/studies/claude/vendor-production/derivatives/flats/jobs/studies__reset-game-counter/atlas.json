@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/studies__reset-game-counter-dl-atlas.json",
-   "commit": null,
-   "sha256": "64ecef6ae4029a6948a4ed60eab1fd0ca1f29df3cdbd5331791b6b81a82c17c1"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/studies__reset-game-counter-art.png",
-   "commit": null,
-   "sha256": "4b77e7f0f033662510f841507e1821527d3d75a1eb14d5731de37342d1dcd4d8"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/flat.svg",
+   "sha256": "b4a70d3c6dc967fc03a0123186aa02617138b21e4bdcf9624a2f3f0bc383189c",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__reset-game-counter/face.png",
+   "sha256": "63a1363d96679559657792596888a4047a9cf60a72f325743d2bbfed2ffa485a",
+   "commit": "a982b30767fbfa9ff13fc2d1342922384970762c"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/studies/reset-game-counter.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "83bb36e70fb34fedcafdc720c686570c3b98b94f31e28cbb33038e7ee390979f",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "492f7ec0122af92cb6468df914cde2a3b5ef205d5e418ad0313d05935ea2e6b3",
+  "sha256": "39f8718b2dfdb378c0b4a808f33c5d1b75b80642733101be3fd3b55ed9988264",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.55,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/studies__reset-game-counter-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/studies__reset-game-counter-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:14:13Z"
+  "made": "2026-12-17T20:37:38Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter/flat.json",
- "art_flat": "rendered from flat.svg art layer at 1.06 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 2.89 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/studies__reset-game-counter --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

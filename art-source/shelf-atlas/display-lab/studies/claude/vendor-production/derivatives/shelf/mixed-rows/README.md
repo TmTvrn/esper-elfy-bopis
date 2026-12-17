@@ -183,4 +183,4 @@ Small at 2 m (under 60 px tall): Pillow wrap (20 px).
 - **Lip risk.** Packs whose lettering sits on the bottom rail (for example Pop Ops cartons and several build sets) lose part of the product line behind a 38 mm price channel. Either raise them on a riser or use a 20 mm lip on that shelf.
 - **Small packs.** Pouches, cans and blisters under 60 px tall at 2 m (Four small discoveries, the Black Lagoon tin, several charms) need a peg or riser near eye height, or a facing of two or three, to read from the aisle.
 - **Sizes.** These come from face-specs and plan. Some faces are partial prints (header strips, label wraps), so they draw shorter than their package. That is honest to the face file, but those packs need the full pack art before final placement.
-- **Next.** Astra owns the floor code and can place these orders on the named fixtures. Re-run with `/tmp/claude-0/s/188646723268/scratchpad/w16/mixed.py` (claude/vendor-production) once face-specs is complete.
+- **Next.** Astra owns the floor code and can place these orders on the named fixtures. Re-run with `tools/workers/w16/mixed.py` (claude/vendor-production@58eb4e0) once face-specs is complete.

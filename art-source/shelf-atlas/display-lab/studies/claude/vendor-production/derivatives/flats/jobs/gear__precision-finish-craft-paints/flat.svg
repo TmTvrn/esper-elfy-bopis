@@ -1,113 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1159.00mm" height="743.75mm" viewBox="-15.00 -15.00 1159.00 743.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1159.00mm" height="743.75mm" viewBox="-15.00 -15.00 1159.00 743.75">
 <title>gear/precision-finish-craft-paints flat · gear/precision-finish-craft-paints · </title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1159.00" height="743.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1159.00" height="743.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="209.00,637.00 211.83,449.00 213.97,472.49 137.69,577.90 13.02,577.90 12.01,438.34 -3.00,424.84 -3.00,249.16 12.04,235.63 13.03,201.51 89.31,96.10 213.98,96.10 214.98,234.00 569.02,234.00 570.02,96.10 694.69,96.10 770.97,201.51 768.83,225.00 766.00,36.98 767.50,36.99 767.50,31.85 768.16,25.17 770.15,18.60 773.39,12.55 777.74,7.24 783.05,2.89 789.10,-0.35 795.67,-2.34 802.35,-3.00 1095.65,-3.00 1102.33,-2.34 1108.90,-0.35 1114.95,2.89 1120.26,7.24 1124.61,12.55 1127.85,18.60 1129.84,25.17 1130.50,31.85 1130.50,37.00 1132.00,37.00 1132.00,440.00 771.98,440.00 770.98,577.90 646.31,577.90 570.03,472.49 572.17,449.00 575.00,637.00 573.50,637.00 573.50,642.15 572.84,648.83 570.85,655.40 567.61,661.45 563.26,666.76 557.95,671.11 551.90,674.35 545.33,676.34 538.65,677.00 245.35,677.00 238.67,676.34 232.10,674.35 226.05,671.11 220.74,666.76 216.39,661.45 213.15,655.40 211.16,648.83 210.50,642.15 210.50,637.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5795"/>
+  <polygon points="209.00,637.00 211.83,449.00 213.97,472.49 137.69,577.90 13.02,577.90 12.01,438.34 -3.00,424.84 -3.00,249.16 12.04,235.63 13.03,201.51 89.31,96.10 213.98,96.10 214.98,234.00 569.02,234.00 570.02,96.10 694.69,96.10 770.97,201.51 768.83,225.00 766.00,36.98 767.50,36.99 767.50,31.85 768.16,25.17 770.15,18.60 773.39,12.55 777.74,7.24 783.05,2.89 789.10,-0.35 795.67,-2.34 802.35,-3.00 1095.65,-3.00 1102.33,-2.34 1108.90,-0.35 1114.95,2.89 1120.26,7.24 1124.61,12.55 1127.85,18.60 1129.84,25.17 1130.50,31.85 1130.50,37.00 1132.00,37.00 1132.00,440.00 771.98,440.00 770.98,577.90 646.31,577.90 570.03,472.49 572.17,449.00 575.00,637.00 573.50,637.00 573.50,642.15 572.84,648.83 570.85,655.40 567.61,661.45 563.26,666.76 557.95,671.11 551.90,674.35 545.33,676.34 538.65,677.00 245.35,677.00 238.67,676.34 232.10,674.35 226.05,671.11 220.74,666.76 216.39,661.45 213.15,655.40 211.16,648.83 210.50,642.15 210.50,637.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.5795" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<clipPath id="clip-left"><rect x="12.0" y="234.0" width="203" height="206"/></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(113.50 337.00) rotate(0) translate(-98.50 -100.00)"><rect x="-3" y="-3" width="203" height="206" fill="#0d0b12"/><svg x="5.00" y="72.27" width="187.00" height="55.47" viewBox="291.68 382.56 959.04 284.48">
+<clipPath id="clip-left"><rect x="12.0" y="234.0" width="203" height="206" /></clipPath><g id="art-left" clip-path="url(#clip-left)"><g transform="translate(113.50 337.00) rotate(0) translate(-98.50 -100.00)"><rect x="-3" y="-3" width="203" height="206" fill="#0d0b12" /></g></g>
+<clipPath id="clip-front"><rect x="209.0" y="234.0" width="366" height="206" /></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(392.00 337.00) rotate(0) translate(-180.00 -100.00)"><rect x="-3" y="-3" width="366" height="206" fill="#000000" /><image href="../../../faces/gear__precision-finish-craft-paints/face.png" xlink:href="../../../faces/gear__precision-finish-craft-paints/face.png" x="30.00" y="0.00" width="300.00" height="200.00" preserveAspectRatio="none" /></g></g>
+<clipPath id="clip-right"><rect x="569.0" y="234.0" width="203" height="206" /></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(670.50 337.00) rotate(0) translate(-98.50 -100.00)"><rect x="-3" y="-3" width="203" height="206" fill="#0d0b12" /></g></g>
+<clipPath id="clip-back"><rect x="766.0" y="234.0" width="366" height="206" /></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(949.00 337.00) rotate(0) translate(-180.00 -100.00)"><rect x="-3" y="-3" width="366" height="206" fill="#0d0b12" /></g></g>
+<clipPath id="clip-top"><rect x="766.0" y="37.0" width="366" height="203" /></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(949.00 138.50) rotate(180) translate(-180.00 -98.50)"><rect x="-3" y="-3" width="366" height="203" fill="#0d0b12" /></g></g>
+<clipPath id="clip-tuck_top"><rect x="767.5" y="-3.0" width="363" height="46.0" /></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(949.00 20.00) rotate(180) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#0d0b12" /></g></g>
+<clipPath id="clip-bottom"><rect x="209.0" y="434.0" width="366" height="203" /></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(392.00 535.50) rotate(0) translate(-180.00 -98.50)"><rect x="-3" y="-3" width="366" height="203" fill="#0d0b12" /></g></g>
+<clipPath id="clip-tuck_bottom"><rect x="210.5" y="631.0" width="363" height="46.0" /></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(392.00 654.00) rotate(0) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#0d0b12" /></g></g>
+<g id="copy-right" transform="translate(670.50 337.00) rotate(0)" data-role="back_copy spine"><svg viewBox="290.12 368.20 955.75 313.19" x="-79.47" y="-26.04" width="158.95" height="52.09" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__precision-finish-craft-paints/type.svg">
 
 
 <defs>
-<text id="left-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
-<text id="left-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
-<text id="left-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
+<text id="bc114-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
+<text id="bc114-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
+<text id="bc114-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
 </defs>
 
-<g id="left-type-type-line-1-layers"><use xlink:href="#left-type-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-1" fill="#d9dce1"/></g>
-<g id="left-type-type-line-2-layers"><use xlink:href="#left-type-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#left-type-type-line-2" fill="#d81e25"/></g>
-<g id="left-type-type-line-3-layers"><use xlink:href="#left-type-type-line-3" fill="#ffffff"/></g>
-</svg></g></g>
-<clipPath id="clip-front"><rect x="209.0" y="234.0" width="366" height="206"/></clipPath><g id="art-front" clip-path="url(#clip-front)"><g transform="translate(392.00 337.00) rotate(0) translate(-180.00 -100.00)"><rect x="-3" y="-3" width="366" height="206" fill="#000000"/><image href="../../../faces/gear__precision-finish-craft-paints/face.png" xlink:href="../../../faces/gear__precision-finish-craft-paints/face.png" x="30.00" y="0.00" width="300.00" height="200.00" preserveAspectRatio="none"/></g></g>
-<clipPath id="clip-right"><rect x="569.0" y="234.0" width="203" height="206"/></clipPath><g id="art-right" clip-path="url(#clip-right)"><g transform="translate(670.50 337.00) rotate(0) translate(-98.50 -100.00)"><rect x="-3" y="-3" width="203" height="206" fill="#0d0b12"/><svg x="5.00" y="72.27" width="187.00" height="55.47" viewBox="291.68 382.56 959.04 284.48">
+<g id="bc114-type-line-1-layers"><use xlink:href="#bc114-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc114-type-line-1" fill="#d9dce1" /></g>
+<g id="bc114-type-line-2-layers"><use xlink:href="#bc114-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc114-type-line-2" fill="#d81e25" /></g>
+<g id="bc114-type-line-3-layers"><use xlink:href="#bc114-type-line-3" fill="#ffffff" /></g>
+</svg></g><g id="copy-top" transform="translate(949.00 138.50) rotate(180)" data-role="back_copy top"><svg viewBox="290.12 368.20 955.75 313.19" x="-140.00" y="-45.88" width="280.00" height="91.75" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__precision-finish-craft-paints/type.svg">
 
 
 <defs>
-<text id="right-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
-<text id="right-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
-<text id="right-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
+<text id="bc115-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
+<text id="bc115-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
+<text id="bc115-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
 </defs>
 
-<g id="right-type-type-line-1-layers"><use xlink:href="#right-type-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-1" fill="#d9dce1"/></g>
-<g id="right-type-type-line-2-layers"><use xlink:href="#right-type-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#right-type-type-line-2" fill="#d81e25"/></g>
-<g id="right-type-type-line-3-layers"><use xlink:href="#right-type-type-line-3" fill="#ffffff"/></g>
-</svg></g></g>
-<clipPath id="clip-back"><rect x="766.0" y="234.0" width="366" height="206"/></clipPath><g id="art-back" clip-path="url(#clip-back)"><g transform="translate(949.00 337.00) rotate(0) translate(-180.00 -100.00)"><rect x="-3" y="-3" width="366" height="206" fill="#0d0b12"/><svg x="105.83" y="13.00" width="148.33" height="44.00" viewBox="291.68 382.56 959.04 284.48">
+<g id="bc115-type-line-1-layers"><use xlink:href="#bc115-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc115-type-line-1" fill="#d9dce1" /></g>
+<g id="bc115-type-line-2-layers"><use xlink:href="#bc115-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc115-type-line-2" fill="#d81e25" /></g>
+<g id="bc115-type-line-3-layers"><use xlink:href="#bc115-type-line-3" fill="#ffffff" /></g>
+</svg></g><g id="copy-bottom" transform="translate(392.00 535.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="290.12 368.20 955.75 313.19" x="-122.50" y="-75.67" width="245.00" height="80.28" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__precision-finish-craft-paints/type.svg">
 
 
 <defs>
-<text id="back-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
-<text id="back-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
-<text id="back-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
+<text id="bc116-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
+<text id="bc116-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
+<text id="bc116-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
 </defs>
 
-<g id="back-type-type-line-1-layers"><use xlink:href="#back-type-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-1" fill="#d9dce1"/></g>
-<g id="back-type-type-line-2-layers"><use xlink:href="#back-type-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#back-type-type-line-2" fill="#d81e25"/></g>
-<g id="back-type-type-line-3-layers"><use xlink:href="#back-type-type-line-3" fill="#ffffff"/></g>
-</svg><text id="back-blurb" x="180.00" y="156.00" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:9.00px;fill:#f6f1e6">{{BLURB}}</text><svg x="120.00" y="172.79" width="120.00" height="20.21" viewBox="0.0 0.0 380.0 64.0">
+<g id="bc116-type-line-1-layers"><use xlink:href="#bc116-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc116-type-line-1" fill="#d9dce1" /></g>
+<g id="bc116-type-line-2-layers"><use xlink:href="#bc116-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc116-type-line-2" fill="#d81e25" /></g>
+<g id="bc116-type-line-3-layers"><use xlink:href="#bc116-type-line-3" fill="#ffffff" /></g>
+</svg><text x="0.00" y="86.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 360×200×197 game mm</tspan></text></g><g id="copy-back" transform="translate(949.00 337.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-43.89" y="77.85" width="87.78" height="16.15" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="back-sm-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="back-sm-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc117-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc117-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="back-sm-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="back-sm-study-mark-line-1-layers"><use xlink:href="#back-sm-study-mark-line-1" fill="#c02c46"/></g>
-<g id="back-sm-study-mark-line-2-layers"><use xlink:href="#back-sm-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-<clipPath id="clip-top"><rect x="766.0" y="37.0" width="366" height="203"/></clipPath><g id="art-top" clip-path="url(#clip-top)"><g transform="translate(949.00 138.50) rotate(180) translate(-180.00 -98.50)"><rect x="-3" y="-3" width="366" height="203" fill="#0d0b12"/><svg x="36.00" y="55.79" width="288.00" height="85.43" viewBox="291.68 382.56 959.04 284.48">
+<rect id="bc117-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc117-study-mark-line-1-layers"><use xlink:href="#bc117-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc117-study-mark-line-2-layers"><use xlink:href="#bc117-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="290.12 368.20 955.75 313.19" x="-69.58" y="-92.15" width="139.16" height="45.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/gear__precision-finish-craft-paints/type.svg">
 
 
 <defs>
-<text id="top-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
-<text id="top-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
-<text id="top-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
+<text id="bc118-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
+<text id="bc118-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
+<text id="bc118-type-line-3" font-family="'Inter Display', system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
 </defs>
 
-<g id="top-type-type-line-1-layers"><use xlink:href="#top-type-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-1" fill="#d9dce1"/></g>
-<g id="top-type-type-line-2-layers"><use xlink:href="#top-type-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#top-type-type-line-2" fill="#d81e25"/></g>
-<g id="top-type-type-line-3-layers"><use xlink:href="#top-type-type-line-3" fill="#ffffff"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_top"><rect x="767.5" y="-3.0" width="363" height="46.0"/></clipPath><g id="art-tuck_top" clip-path="url(#clip-tuck_top)"><g transform="translate(949.00 20.00) rotate(180) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#0d0b12"/></g></g>
-<clipPath id="clip-bottom"><rect x="209.0" y="434.0" width="366" height="203"/></clipPath><g id="art-bottom" clip-path="url(#clip-bottom)"><g transform="translate(392.00 535.50) rotate(0) translate(-180.00 -98.50)"><rect x="-3" y="-3" width="366" height="203" fill="#0d0b12"/><svg x="90.00" y="71.80" width="180.00" height="53.39" viewBox="291.68 382.56 959.04 284.48">
-
-
-<defs>
-<text id="bottom-type-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="171.94" font-weight="900" font-style="italic" x="768" y="520" text-anchor="middle" xml:space="preserve">PRECISION</text>
-<text id="bottom-type-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="121.05" font-weight="900" font-style="italic" x="760" y="608" text-anchor="middle" xml:space="preserve">FINISH</text>
-<text id="bottom-type-type-line-3" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="52.27" font-weight="700" letter-spacing="6.27" x="768" y="662" text-anchor="middle" xml:space="preserve">MODEL PAINTS</text>
-</defs>
-
-<g id="bottom-type-type-line-1-layers"><use xlink:href="#bottom-type-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-1" fill="#d9dce1"/></g>
-<g id="bottom-type-type-line-2-layers"><use xlink:href="#bottom-type-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round"/><use xlink:href="#bottom-type-type-line-2" fill="#d81e25"/></g>
-<g id="bottom-type-type-line-3-layers"><use xlink:href="#bottom-type-type-line-3" fill="#ffffff"/></g>
-</svg></g></g>
-<clipPath id="clip-tuck_bottom"><rect x="210.5" y="631.0" width="363" height="46.0"/></clipPath><g id="art-tuck_bottom" clip-path="url(#clip-tuck_bottom)"><g transform="translate(392.00 654.00) rotate(0) translate(-178.50 -20.00)"><rect x="-3" y="-3" width="363" height="46.0" fill="#0d0b12"/></g></g>
-</g>
+<g id="bc118-type-line-1-layers"><use xlink:href="#bc118-type-line-1" fill="#2a2d33" stroke="#2a2d33" stroke-width="12" stroke-linejoin="round" /><use xlink:href="#bc118-type-line-1" fill="#d9dce1" /></g>
+<g id="bc118-type-line-2-layers"><use xlink:href="#bc118-type-line-2" fill="#3a0a0a" stroke="#3a0a0a" stroke-width="10" stroke-linejoin="round" /><use xlink:href="#bc118-type-line-2" fill="#d81e25" /></g>
+<g id="bc118-type-line-3-layers"><use xlink:href="#bc118-type-line-3" fill="#ffffff" /></g>
+</svg><text x="0.00" y="4.29" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.46" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Six model paints for the finishing touch.</tspan><tspan x="0.00" dy="16.83">Pick a colour and give your build its</tspan><tspan x="0.00" dy="16.83">racing stripes.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="242.00" width="187.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="217.00" y="242.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="577.00" y="242.00" width="187.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="774.00" y="242.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="774.00" y="45.00" width="350.00" height="187.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="775.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="217.00" y="442.00" width="350.00" height="187.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
-  <rect x="218.50" y="639.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477"/>
+  <rect x="20.00" y="242.00" width="187.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="217.00" y="242.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="577.00" y="242.00" width="187.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="774.00" y="242.00" width="350.00" height="190.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="774.00" y="45.00" width="350.00" height="187.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="775.50" y="5.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="217.00" y="442.00" width="350.00" height="187.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
+  <rect x="218.50" y="639.00" width="347.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.6954;stroke-dasharray:3.477 3.477" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,250.50 15.00,237.00 15.00,437.00 0.00,423.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.6954" data-name="glue_flap"/>
+  <polygon points="0.00,250.50 15.00,237.00 15.00,437.00 0.00,423.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.6954" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M572.00,634.00 L212.00,634.00 M769.00,40.00 L1129.00,40.00 M212.00,437.00 L15.00,437.00 L15.00,237.00 L212.00,237.00 L212.00,437.00 L572.00,437.00 L572.00,237.00 L1129.00,237.00 M769.00,237.00 L769.00,437.00 L572.00,437.00" style="fill:none;stroke:#00a651;stroke-width:1.159;stroke-dasharray:9.272 4.636"/>
+  <path d="M572.00,634.00 L212.00,634.00 M769.00,40.00 L1129.00,40.00 M212.00,437.00 L15.00,437.00 L15.00,237.00 L212.00,237.00 L212.00,437.00 L572.00,437.00 L572.00,237.00 L1129.00,237.00 M769.00,237.00 L769.00,437.00 L572.00,437.00" style="fill:none;stroke:#00a651;stroke-width:1.159;stroke-dasharray:9.272 4.636" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M212.00,634.00 L212.00,437.00 L211.00,471.48 L136.16,574.90 L16.00,574.90 L15.00,437.00 L0.00,423.50 L0.00,250.50 L15.00,237.00 L16.00,202.53 L90.84,99.10 L211.00,99.10 L212.00,237.00 L572.00,237.00 L573.00,99.10 L693.15,99.10 L768.00,202.53 L769.00,237.00 L769.00,40.00 L770.50,40.01 L770.50,32.00 L771.11,25.76 L772.94,19.75 L775.89,14.22 L779.87,9.37 L784.72,5.39 L790.25,2.44 L796.26,0.61 L802.50,0.00 L1095.50,0.00 L1101.74,0.61 L1107.75,2.44 L1113.28,5.39 L1118.13,9.37 L1122.11,14.22 L1125.06,19.75 L1126.89,25.76 L1127.50,32.00 L1127.50,40.00 L1129.00,40.00 L1129.00,437.00 L769.00,437.00 L768.00,574.90 L647.85,574.90 L573.00,471.48 L572.00,437.00 L572.00,634.00 L570.50,634.00 L570.50,642.00 L569.89,648.24 L568.06,654.25 L565.11,659.78 L561.13,664.63 L556.28,668.61 L550.75,671.56 L544.74,673.39 L538.50,674.00 L245.50,674.00 L239.26,673.39 L233.25,671.56 L227.72,668.61 L222.87,664.63 L218.89,659.78 L215.94,654.25 L214.11,648.24 L213.50,642.00 L213.50,634.00 L212.00,634.00 M769.00,40.00 L770.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.159"/>
+  <path d="M212.00,634.00 L212.00,437.00 L211.00,471.48 L136.16,574.90 L16.00,574.90 L15.00,437.00 L0.00,423.50 L0.00,250.50 L15.00,237.00 L16.00,202.53 L90.84,99.10 L211.00,99.10 L212.00,237.00 L572.00,237.00 L573.00,99.10 L693.15,99.10 L768.00,202.53 L769.00,237.00 L769.00,40.00 L770.50,40.01 L770.50,32.00 L771.11,25.76 L772.94,19.75 L775.89,14.22 L779.87,9.37 L784.72,5.39 L790.25,2.44 L796.26,0.61 L802.50,0.00 L1095.50,0.00 L1101.74,0.61 L1107.75,2.44 L1113.28,5.39 L1118.13,9.37 L1122.11,14.22 L1125.06,19.75 L1126.89,25.76 L1127.50,32.00 L1127.50,40.00 L1129.00,40.00 L1129.00,437.00 L769.00,437.00 L768.00,574.90 L647.85,574.90 L573.00,471.48 L572.00,437.00 L572.00,634.00 L570.50,634.00 L570.50,642.00 L569.89,648.24 L568.06,654.25 L565.11,659.78 L561.13,664.63 L556.28,668.61 L550.75,671.56 L544.74,673.39 L538.50,674.00 L245.50,674.00 L239.26,673.39 L233.25,671.56 L227.72,668.61 L222.87,664.63 L218.89,659.78 L215.94,654.25 L214.11,648.24 L213.50,642.00 L213.50,634.00 L212.00,634.00 M769.00,40.00 L770.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.159" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
-  <polygon points="518.12,373.00 518.87,373.10 519.56,373.39 520.16,373.84 520.61,374.44 520.90,375.13 521.00,375.88 521.00,418.12 520.90,418.87 520.61,419.56 520.16,420.16 519.56,420.61 518.87,420.90 518.12,421.00 265.88,421.00 265.13,420.90 264.44,420.61 263.84,420.16 263.39,419.56 263.10,418.87 263.00,418.12 263.00,375.88 263.10,375.13 263.39,374.44 263.84,373.84 264.44,373.39 265.13,373.10 265.88,373.00" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.3908" data-panel="front"/>
-  <polygon points="517.92,376.00 518.08,376.02 518.05,376.01 518.02,375.98 517.99,375.95 517.98,375.92 518.00,376.08 518.00,417.92 517.98,418.08 517.99,418.05 518.02,418.02 518.05,417.99 518.08,417.98 517.92,418.00 266.08,418.00 265.92,417.98 265.95,417.99 265.98,418.02 266.01,418.05 266.02,418.08 266.00,417.92 266.00,376.08 266.02,375.92 266.01,375.95 265.98,375.98 265.95,376.01 265.92,376.02 266.08,376.00" style="fill:none;stroke:#f7941d;stroke-width:0.5795;stroke-dasharray:2.318 2.318"/>
+  <polygon points="518.12,373.00 518.87,373.10 519.56,373.39 520.16,373.84 520.61,374.44 520.90,375.13 521.00,375.88 521.00,418.12 520.90,418.87 520.61,419.56 520.16,420.16 519.56,420.61 518.87,420.90 518.12,421.00 265.88,421.00 265.13,420.90 264.44,420.61 263.84,420.16 263.39,419.56 263.10,418.87 263.00,418.12 263.00,375.88 263.10,375.13 263.39,374.44 263.84,373.84 264.44,373.39 265.13,373.10 265.88,373.00" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.3908" data-panel="front" />
+  <polygon points="517.92,376.00 518.08,376.02 518.05,376.01 518.02,375.98 517.99,375.95 517.98,375.92 518.00,376.08 518.00,417.92 517.98,418.08 517.99,418.05 518.02,418.02 518.05,417.99 518.08,417.98 517.92,418.00 266.08,418.00 265.92,417.98 265.95,417.99 265.98,418.02 266.01,418.05 266.02,418.08 266.00,417.92 266.00,376.08 266.02,375.92 266.01,375.95 265.98,375.98 265.95,376.01 265.92,376.02 266.08,376.00" style="fill:none;stroke:#f7941d;stroke-width:0.5795;stroke-dasharray:2.318 2.318" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
   

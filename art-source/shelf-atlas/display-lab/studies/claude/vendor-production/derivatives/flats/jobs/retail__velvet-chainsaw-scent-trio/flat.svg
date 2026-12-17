@@ -1,100 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="685.00mm" height="445.75mm" viewBox="-15.00 -15.00 685.00 445.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="685.00mm" height="445.75mm" viewBox="-15.00 -15.00 685.00 445.75">
 <title>retail/velvet-chainsaw-scent-trio</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="685.00" height="445.75" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="685.00" height="445.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="92.00,351.00 94.57,279.99 96.93,283.05 65.75,327.00 13.05,327.00 12.02,269.36 -3.00,255.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 332.05,105.00 333.05,49.00 385.75,49.00 416.93,92.95 414.57,96.01 412.00,24.98 413.50,24.99 413.50,22.25 413.97,17.44 415.42,12.67 417.77,8.28 420.93,4.43 424.78,1.27 429.17,-1.08 433.94,-2.53 438.75,-3.00 631.25,-3.00 636.06,-2.53 640.83,-1.08 645.22,1.27 649.07,4.43 652.23,8.28 654.58,12.67 656.03,17.44 656.50,22.25 656.50,25.00 658.00,25.00 658.00,271.00 417.95,271.00 416.95,327.00 364.25,327.00 333.07,283.05 335.43,279.99 338.00,351.00 336.50,351.00 336.50,353.75 336.03,358.56 334.58,363.33 332.23,367.72 329.07,371.57 325.22,374.73 320.83,377.08 316.06,378.53 311.25,379.00 118.75,379.00 113.94,378.53 109.17,377.08 104.78,374.73 100.93,371.57 97.77,367.72 95.42,363.33 93.97,358.56 93.50,353.75 93.50,351.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3425"/>
+  <polygon points="92.00,351.00 94.57,279.99 96.93,283.05 65.75,327.00 13.05,327.00 12.02,269.36 -3.00,255.84 -3.00,120.16 12.09,106.58 13.07,92.95 44.25,49.00 96.95,49.00 97.95,105.00 332.05,105.00 333.05,49.00 385.75,49.00 416.93,92.95 414.57,96.01 412.00,24.98 413.50,24.99 413.50,22.25 413.97,17.44 415.42,12.67 417.77,8.28 420.93,4.43 424.78,1.27 429.17,-1.08 433.94,-2.53 438.75,-3.00 631.25,-3.00 636.06,-2.53 640.83,-1.08 645.22,1.27 649.07,4.43 652.23,8.28 654.58,12.67 656.03,17.44 656.50,22.25 656.50,25.00 658.00,25.00 658.00,271.00 417.95,271.00 416.95,327.00 364.25,327.00 333.07,283.05 335.43,279.99 338.00,351.00 336.50,351.00 336.50,353.75 336.03,358.56 334.58,363.33 332.23,367.72 329.07,371.57 325.22,374.73 320.83,377.08 316.06,378.53 311.25,379.00 118.75,379.00 113.94,378.53 109.17,377.08 104.78,374.73 100.93,371.57 97.77,367.72 95.42,363.33 93.97,358.56 93.50,353.75 93.50,351.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.3425" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-left"><rect x="-43.00" y="-83.00" width="86.00" height="166.00"/></clipPath><clipPath id="clip-front"><rect x="-123.00" y="-83.00" width="246.00" height="166.00"/></clipPath><clipPath id="clip-right"><rect x="-43.00" y="-83.00" width="86.00" height="166.00"/></clipPath><clipPath id="clip-back"><rect x="-123.00" y="-83.00" width="246.00" height="166.00"/></clipPath><clipPath id="clip-top"><rect x="-123.00" y="-43.00" width="246.00" height="86.00"/></clipPath><clipPath id="clip-tuck_top"><rect x="-121.50" y="-17.00" width="243.00" height="34.00"/></clipPath><clipPath id="clip-bottom"><rect x="-123.00" y="-43.00" width="246.00" height="86.00"/></clipPath><clipPath id="clip-tuck_bottom"><rect x="-121.50" y="-17.00" width="243.00" height="34.00"/></clipPath></defs>
-<g id="art-left" transform="translate(55.00 188.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" fill="#160608"/><g transform="rotate(-90 0.00 0.00)"><svg x="-55.33" y="-28.00" width="110.66" height="56.00" viewBox="0 0 595.16 301.17" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<defs><clipPath id="clip-left"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" /></clipPath><clipPath id="clip-front"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" /></clipPath><clipPath id="clip-right"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" /></clipPath><clipPath id="clip-back"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" /></clipPath><clipPath id="clip-top"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" /></clipPath><clipPath id="clip-tuck_top"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" /></clipPath><clipPath id="clip-bottom"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" /></clipPath><clipPath id="clip-tuck_bottom"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" /></clipPath></defs>
+<g id="art-left" transform="translate(55.00 188.00) rotate(0)" clip-path="url(#clip-left)"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" fill="#160608" /></g>
+<g id="art-front" transform="translate(215.00 188.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" fill="#70142b" /><image xlink:href="../../../faces/retail__velvet-chainsaw-scent-trio/face.png" x="-113.60" y="-73.60" width="227.20" height="147.20" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-right" transform="translate(375.00 188.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" fill="#160608" /></g>
+<g id="art-back" transform="translate(535.00 188.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" fill="#160608" /><image xlink:href="../../../faces/retail__velvet-chainsaw-scent-trio/face-2.png" x="-115.00" y="-42.00" width="230.00" height="57.00" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-top" transform="translate(535.00 68.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" fill="#160608" /></g>
+<g id="art-tuck_top" transform="translate(535.00 14.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" fill="#160608" /></g>
+<g id="art-bottom" transform="translate(215.00 308.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" fill="#160608" /></g>
+<g id="art-tuck_bottom" transform="translate(215.00 362.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" fill="#160608" /></g>
+<g id="copy-right" transform="translate(375.00 188.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="-1.58 -1.58 598.31 304.21" x="-55.07" y="-28.00" width="110.14" height="56.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__velvet-chainsaw-scent-trio/type.svg">
 
 
 <defs>
-<text id="i189-velvet-chainsaw-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
-<text id="i189-velvet-chainsaw-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
+<text id="bc255-velvet-chainsaw-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="bc255-velvet-chainsaw-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
 </defs>
-<rect id="i189-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i189-velvet-chainsaw-line-1-layers"><use xlink:href="#i189-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#i189-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i189-velvet-chainsaw-line-2-layers"><use xlink:href="#i189-velvet-chainsaw-line-2" fill="#ff5c9a"/></g>
-</svg></g></g>
-<g id="art-front" transform="translate(215.00 188.00) rotate(0)" clip-path="url(#clip-front)"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" fill="#70142b"/><image xlink:href="../../../faces/retail__velvet-chainsaw-scent-trio/face.png" x="-113.60" y="-73.60" width="227.20" height="147.20" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-right" transform="translate(375.00 188.00) rotate(0)" clip-path="url(#clip-right)"><rect x="-43.00" y="-83.00" width="86.00" height="166.00" fill="#160608"/><g transform="rotate(-90 0.00 0.00)"><svg x="-55.33" y="-28.00" width="110.66" height="56.00" viewBox="0 0 595.16 301.17" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc255-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc255-velvet-chainsaw-line-1-layers"><use xlink:href="#bc255-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc255-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc255-velvet-chainsaw-line-2-layers"><use xlink:href="#bc255-velvet-chainsaw-line-2" fill="#ff5c9a" /></g>
+</svg></g></g><g id="copy-top" transform="translate(535.00 68.00) rotate(180)" data-role="back_copy top"><svg viewBox="-1.58 -1.58 598.31 304.21" x="-48.19" y="-24.50" width="96.37" height="49.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__velvet-chainsaw-scent-trio/type.svg">
 
 
 <defs>
-<text id="i190-velvet-chainsaw-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
-<text id="i190-velvet-chainsaw-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
+<text id="bc256-velvet-chainsaw-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="bc256-velvet-chainsaw-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
 </defs>
-<rect id="i190-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i190-velvet-chainsaw-line-1-layers"><use xlink:href="#i190-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#i190-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i190-velvet-chainsaw-line-2-layers"><use xlink:href="#i190-velvet-chainsaw-line-2" fill="#ff5c9a"/></g>
-</svg></g></g>
-<g id="art-back" transform="translate(535.00 188.00) rotate(0)" clip-path="url(#clip-back)"><rect x="-123.00" y="-83.00" width="246.00" height="166.00" fill="#160608"/><svg x="-26.68" y="-75.00" width="53.36" height="27.00" viewBox="0 0 595.16 301.17" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc256-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc256-velvet-chainsaw-line-1-layers"><use xlink:href="#bc256-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc256-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc256-velvet-chainsaw-line-2-layers"><use xlink:href="#bc256-velvet-chainsaw-line-2" fill="#ff5c9a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(215.00 308.00) rotate(0)" data-role="back_copy bottom"><svg viewBox="-1.58 -1.58 598.31 304.21" x="-37.86" y="-32.55" width="75.72" height="38.50" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__velvet-chainsaw-scent-trio/type.svg">
 
 
 <defs>
-<text id="i191-velvet-chainsaw-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
-<text id="i191-velvet-chainsaw-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
+<text id="bc257-velvet-chainsaw-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="bc257-velvet-chainsaw-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
 </defs>
-<rect id="i191-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i191-velvet-chainsaw-line-1-layers"><use xlink:href="#i191-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#i191-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i191-velvet-chainsaw-line-2-layers"><use xlink:href="#i191-velvet-chainsaw-line-2" fill="#ff5c9a"/></g>
-</svg><image xlink:href="../../../faces/retail__velvet-chainsaw-scent-trio/face-2.png" x="-115.00" y="-42.00" width="230.00" height="57.00" preserveAspectRatio="xMidYMid meet"/><text id="blurb-191" x="0" y="27.83" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:8.33px;fill:#f6f1e4">{{BLURB}}</text><svg x="-53.44" y="57.00" width="106.88" height="18.00" viewBox="0 0 380 64" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc257-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc257-velvet-chainsaw-line-1-layers"><use xlink:href="#bc257-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc257-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc257-velvet-chainsaw-line-2-layers"><use xlink:href="#bc257-velvet-chainsaw-line-2" fill="#ff5c9a" /></g>
+</svg><text x="0.00" y="29.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 240×160×80 game mm</tspan></text></g><g id="copy-back" transform="translate(535.00 188.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-34.65" y="61.25" width="69.30" height="12.75" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
 
 <defs>
-<text id="i192-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i192-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="bc258-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc258-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="i192-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i192-study-mark-line-1-layers"><use xlink:href="#i192-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i192-study-mark-line-2-layers"><use xlink:href="#i192-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g>
-<g id="art-top" transform="translate(535.00 68.00) rotate(180)" clip-path="url(#clip-top)"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" fill="#160608"/><svg x="-31.12" y="-15.75" width="62.25" height="31.50" viewBox="0 0 595.16 301.17" preserveAspectRatio="xMidYMid meet" overflow="visible">
+<rect id="bc258-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc258-study-mark-line-1-layers"><use xlink:href="#bc258-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc258-study-mark-line-2-layers"><use xlink:href="#bc258-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="-1.58 -1.58 598.31 304.21" x="-28.16" y="18.75" width="56.32" height="28.64" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__velvet-chainsaw-scent-trio/type.svg">
 
 
 <defs>
-<text id="i193-velvet-chainsaw-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
-<text id="i193-velvet-chainsaw-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
+<text id="bc259-velvet-chainsaw-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
+<text id="bc259-velvet-chainsaw-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
 </defs>
-<rect id="i193-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i193-velvet-chainsaw-line-1-layers"><use xlink:href="#i193-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#i193-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i193-velvet-chainsaw-line-2-layers"><use xlink:href="#i193-velvet-chainsaw-line-2" fill="#ff5c9a"/></g>
-</svg></g>
-<g id="art-tuck_top" transform="translate(535.00 14.00) rotate(180)" clip-path="url(#clip-tuck_top)"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" fill="#160608"/></g>
-<g id="art-bottom" transform="translate(215.00 308.00) rotate(0)" clip-path="url(#clip-bottom)"><rect x="-123.00" y="-43.00" width="246.00" height="86.00" fill="#160608"/><svg x="-31.12" y="-15.75" width="62.25" height="31.50" viewBox="0 0 595.16 301.17" preserveAspectRatio="xMidYMid meet" overflow="visible">
-
-
-<defs>
-<text id="i194-velvet-chainsaw-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="800" font-style="italic" x="297.58" y="126.8" text-anchor="middle" xml:space="preserve">Velvet</text>
-<text id="i194-velvet-chainsaw-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="88" font-weight="900" letter-spacing="3.52" x="297.58" y="247.27" text-anchor="middle" xml:space="preserve">CHAINSAW</text>
-</defs>
-<rect id="i194-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round"/>
-<g id="i194-velvet-chainsaw-line-1-layers"><use xlink:href="#i194-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round"/><use xlink:href="#i194-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="i194-velvet-chainsaw-line-2-layers"><use xlink:href="#i194-velvet-chainsaw-line-2" fill="#ff5c9a"/></g>
-</svg></g>
-<g id="art-tuck_bottom" transform="translate(215.00 362.00) rotate(0)" clip-path="url(#clip-tuck_bottom)"><rect x="-121.50" y="-17.00" width="243.00" height="34.00" fill="#160608"/></g>
-</g>
+<rect id="bc259-badge" x="11.5" y="11.5" width="572.16" height="278.17" rx="8" fill="#111012" stroke="#c8174a" stroke-width="3" stroke-linejoin="round" />
+<g id="bc259-velvet-chainsaw-line-1-layers"><use xlink:href="#bc259-velvet-chainsaw-line-1" fill="#f07aa2" stroke="#f07aa2" stroke-width="26" stroke-linejoin="round" /><use xlink:href="#bc259-velvet-chainsaw-line-1" fill="#c8174a" stroke="#c8174a" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="bc259-velvet-chainsaw-line-2-layers"><use xlink:href="#bc259-velvet-chainsaw-line-2" fill="#ff5c9a" /></g>
+</svg><text x="0.00" y="-61.69" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.52" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Pull the heart and the drawer slides open on three</tspan><tspan x="0.00" dy="9.40">tiny scents. Velvet Chainsaw, soft and loud.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="113.00" width="70.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="100.00" y="113.00" width="230.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="340.00" y="113.00" width="70.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="420.00" y="113.00" width="230.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="420.00" y="33.00" width="230.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="421.50" y="5.00" width="227.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="100.00" y="273.00" width="230.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
-  <rect x="101.50" y="353.00" width="227.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055"/>
+  <rect x="20.00" y="113.00" width="70.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="100.00" y="113.00" width="230.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="340.00" y="113.00" width="70.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="420.00" y="113.00" width="230.00" height="150.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="420.00" y="33.00" width="230.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="421.50" y="5.00" width="227.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="100.00" y="273.00" width="230.00" height="70.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
+  <rect x="101.50" y="353.00" width="227.00" height="18.00" style="fill:none;stroke:#2e3192;stroke-width:0.411;stroke-dasharray:2.055 2.055" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,121.50 15.00,108.00 15.00,268.00 0.00,254.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.411" data-name="glue_flap"/>
+  <polygon points="0.00,121.50 15.00,108.00 15.00,268.00 0.00,254.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.411" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M335.00,348.00 L95.00,348.00 M415.00,28.00 L655.00,28.00 M95.00,268.00 L15.00,268.00 L15.00,108.00 L95.00,108.00 L95.00,268.00 L335.00,268.00 L335.00,108.00 L655.00,108.00 M415.00,108.00 L415.00,268.00 L335.00,268.00" style="fill:none;stroke:#00a651;stroke-width:0.685;stroke-dasharray:5.48 2.74"/>
+  <path d="M335.00,348.00 L95.00,348.00 M415.00,28.00 L655.00,28.00 M95.00,268.00 L15.00,268.00 L15.00,108.00 L95.00,108.00 L95.00,268.00 L335.00,268.00 L335.00,108.00 L655.00,108.00 M415.00,108.00 L415.00,268.00 L335.00,268.00" style="fill:none;stroke:#00a651;stroke-width:0.685;stroke-dasharray:5.48 2.74" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M95.00,348.00 L95.00,268.00 L94.00,282.00 L64.20,324.00 L16.00,324.00 L15.00,268.00 L0.00,254.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L335.00,108.00 L336.00,52.00 L384.20,52.00 L414.00,94.00 L415.00,108.00 L415.00,28.00 L416.50,28.01 L416.50,22.40 L416.93,18.03 L418.21,13.83 L420.28,9.96 L423.06,6.56 L426.46,3.78 L430.33,1.71 L434.53,0.43 L438.90,0.00 L631.10,0.00 L635.47,0.43 L639.67,1.71 L643.54,3.78 L646.94,6.56 L649.72,9.96 L651.79,13.83 L653.07,18.03 L653.50,22.40 L653.50,28.00 L655.00,28.00 L655.00,268.00 L415.00,268.00 L414.00,324.00 L365.80,324.00 L336.00,282.00 L335.00,268.00 L335.00,348.00 L333.50,348.00 L333.50,353.60 L333.07,357.97 L331.79,362.17 L329.72,366.04 L326.94,369.44 L323.54,372.22 L319.67,374.29 L315.47,375.57 L311.10,376.00 L118.90,376.00 L114.53,375.57 L110.33,374.29 L106.46,372.22 L103.06,369.44 L100.28,366.04 L98.21,362.17 L96.93,357.97 L96.50,353.60 L96.50,348.00 L95.00,348.00 M415.00,28.00 L416.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:0.685"/>
+  <path d="M95.00,348.00 L95.00,268.00 L94.00,282.00 L64.20,324.00 L16.00,324.00 L15.00,268.00 L0.00,254.50 L0.00,121.50 L15.00,108.00 L16.00,94.00 L45.80,52.00 L94.00,52.00 L95.00,108.00 L335.00,108.00 L336.00,52.00 L384.20,52.00 L414.00,94.00 L415.00,108.00 L415.00,28.00 L416.50,28.01 L416.50,22.40 L416.93,18.03 L418.21,13.83 L420.28,9.96 L423.06,6.56 L426.46,3.78 L430.33,1.71 L434.53,0.43 L438.90,0.00 L631.10,0.00 L635.47,0.43 L639.67,1.71 L643.54,3.78 L646.94,6.56 L649.72,9.96 L651.79,13.83 L653.07,18.03 L653.50,22.40 L653.50,28.00 L655.00,28.00 L655.00,268.00 L415.00,268.00 L414.00,324.00 L365.80,324.00 L336.00,282.00 L335.00,268.00 L335.00,348.00 L333.50,348.00 L333.50,353.60 L333.07,357.97 L331.79,362.17 L329.72,366.04 L326.94,369.44 L323.54,372.22 L319.67,374.29 L315.47,375.57 L311.10,376.00 L118.90,376.00 L114.53,375.57 L110.33,374.29 L106.46,372.22 L103.06,369.44 L100.28,366.04 L98.21,362.17 L96.93,357.97 L96.50,353.60 L96.50,348.00 L95.00,348.00 M415.00,28.00 L416.50,28.00" style="fill:none;stroke:#e4002b;stroke-width:0.685" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   

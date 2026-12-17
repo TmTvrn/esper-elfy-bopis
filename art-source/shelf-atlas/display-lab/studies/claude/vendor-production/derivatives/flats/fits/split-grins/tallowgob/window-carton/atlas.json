@@ -195,15 +195,18 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/split-grins/tallowgob-window-carton.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/fits/tmp-tallowgob-window-carton.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/dressed.svg",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/split-grins/tallowgob/window-carton/atlas.png",
    "--status",
-   "ready"
+   "ready",
+   "--px-per-mm",
+   "3"
   ],
-  "made": "2026-12-17T20:34:44Z"
+  "made": "2026-12-17T20:34:44Z",
+  "art_note": "The original run passed a temporary raster render of dressed.svg at 3 px/mm. Regenerate with --art dressed.svg --px-per-mm 3 (flat_to_texture.py rasterises SVG art with cairosvg)."
  },
  "art_note": "Art = #65195f board + six-figure lettering placement (tallowgob-placement.json; blister front from tallowgob-blister-placement-v2.json) + Astra split-grins.svg mark (read from 3fc7db0), rendered at 3.00 px/mm."
 }

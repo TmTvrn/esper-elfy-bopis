@@ -31,12 +31,18 @@
     "BREAK / FORM",
     "DROP WALL"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-gear__break-form-block-wall.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/type.spec.json",
   "spec_sha256": "e42d2d1013c61ef4dada639c26305bf1d3b45b480d8c90177302d73c1cbc807a",
   "sources": [],
   "proposed_use": "Breakaway wall",
   "board": "construction",
   "prompt": null,
   "notes": null,
-  "job_id": "gear/break-form-block-wall"
+  "job_id": "gear/break-form-block-wall",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/gear__break-form-block-wall/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="186.00mm" height="144.00mm" viewBox="0 0 186.00 144.00">
+<title>gear/pogoform-play-furniture · base label · Provisional size 180 × 128 mm</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<clipPath id="bleed-front"><rect x="0.00" y="0.00" width="186.00" height="134.00" rx="7.0"/></clipPath><g id="art-front" clip-path="url(#bleed-front)"><rect x="0.00" y="0.00" width="186.00" height="134.00" fill="#e9dbc8"/><g transform="translate(93.00 67.00) rotate(0) translate(-90.00 -64.00)"><clipPath id="clip-1"><rect x="0.00" y="0.00" width="180.00" height="101.25"/></clipPath><g clip-path="url(#clip-1)"><image href="../../../faces/gear__pogoform-play-furniture/face.png" xlink:href="../../../faces/gear__pogoform-play-furniture/face.png" x="0.00" y="0.00" width="180.00" height="101.25" preserveAspectRatio="none"/></g><text id="copy" x="90.00" y="113.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="3.00" font-weight="500" font-style="italic" fill="#1a1418"><tspan x="90.00" dy="0">Six soft pieces go from sofa to hideout: the bolsters hold the arch and the wedge ramps inside.</tspan></text><text x="90.00" y="123.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.10" font-weight="600" fill="#1a1418"><tspan x="90.00" dy="0">Provisional size 180 × 128 mm</tspan></text></g></g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe">
+<rect x="6.00" y="6.00" width="174.00" height="122.00" style="fill:none;stroke:#2e3192;stroke-width:0.2;stroke-dasharray:1 1"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+<path id="cut-front" style="fill:none;stroke:#e4002b;stroke-width:0.35" transform="translate(3.00 3.00)" d="M4 0 H176 A4 4 0 0 1 180 4 V124 A4 4 0 0 1 176 128 H4 A4 4 0 0 1 0 124 V4 A4 4 0 0 1 4 0 Z"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info">
+<text x="2.00" y="140.00" text-anchor="start" font-family="Inter, sans-serif" font-size="2.60" font-weight="400" fill="#555555"><tspan x="2.00" dy="0">gear/pogoform-play-furniture · base label · Provisional size 180 × 128 mm</tspan></text>
+</g>
+</svg>

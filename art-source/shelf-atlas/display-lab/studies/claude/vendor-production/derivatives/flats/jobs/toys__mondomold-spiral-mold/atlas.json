@@ -4,206 +4,196 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.json",
-   "commit": null,
-   "sha256": "24875700fbe5883ccc16c13cc416e9a9c2c19e8c8eaf09e9c76b12ebe0946b3c"
+   "sha256": "44875da017eefe826b02c965558c11582579de136e1e8734569afc4894c8df7c",
+   "commit": "bf05528"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat.svg",
+   "sha256": "1fde64026981011e42205b8a576937f1f6bf59d0372186e7711051f38adcfc4d",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__mondomold-spiral-mold/face.png",
+   "sha256": "abd0427462a18a4178669209e7cedd99d953337a34ec77c442bfc2b336e0f4b9",
+   "commit": "1c38c9911d99cdcd013333272feebd7b6a47f1f4"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "f6819296c1548883d3bad87ab2abb84d18178173fbd17066c00e6761004bcbe4",
+  "sha256": "3690fffea0a818cf5ef069272cbcea1a005fc31e17a7b2dad5f0160133e4d5b2",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
- "px_per_mm": 2.6683,
+ "px_per_mm": 3.2281,
  "gutter_px": 8,
  "max": 2048,
- "texel_budget": "2048x2048 RGBA8, 2.668 px per mm on every face",
+ "texel_budget": "2048x2048 RGBA8, 3.228 px per mm on every face",
  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
  "faces": {
-  "left": {
+  "top": {
    "rect_px": [
     8,
     8,
-    400,
-    800
+    968,
+    968
    ],
    "size_mm": [
-    150.0,
-    300.0
+    300,
+    300
    ],
    "uv": [
     0.003906,
     0.003906,
-    0.199219,
-    0.394531
+    0.476562,
+    0.476562
    ],
    "uv_gl": [
     0.003906,
-    0.605469,
-    0.199219,
+    0.523438,
+    0.476562,
     0.996094
+   ],
+   "box_group": 2,
+   "has_alpha_hole": false
+  },
+  "back": {
+   "rect_px": [
+    992,
+    8,
+    761,
+    516
+   ],
+   "size_mm": [
+    235.62,
+    160.0
+   ],
+   "uv": [
+    0.484375,
+    0.003906,
+    0.855957,
+    0.255859
+   ],
+   "uv_gl": [
+    0.484375,
+    0.744141,
+    0.855957,
+    0.996094
+   ],
+   "box_group": 5,
+   "has_alpha_hole": false
+  },
+  "left": {
+   "rect_px": [
+    8,
+    992,
+    761,
+    516
+   ],
+   "size_mm": [
+    235.62,
+    160.0
+   ],
+   "uv": [
+    0.003906,
+    0.484375,
+    0.375488,
+    0.736328
+   ],
+   "uv_gl": [
+    0.003906,
+    0.263672,
+    0.375488,
+    0.515625
    ],
    "box_group": 1,
    "has_alpha_hole": false
   },
   "front": {
    "rect_px": [
-    424,
-    8,
-    800,
-    800
+    785,
+    992,
+    761,
+    516
    ],
    "size_mm": [
-    300.0,
-    300.0
+    235.62,
+    160.0
    ],
    "uv": [
-    0.207031,
-    0.003906,
-    0.597656,
-    0.394531
+    0.383301,
+    0.484375,
+    0.754883,
+    0.736328
    ],
    "uv_gl": [
-    0.207031,
-    0.605469,
-    0.597656,
-    0.996094
+    0.383301,
+    0.263672,
+    0.754883,
+    0.515625
    ],
    "box_group": 4,
    "has_alpha_hole": false
   },
   "right": {
    "rect_px": [
-    1240,
     8,
-    400,
-    800
+    1524,
+    761,
+    516
    ],
    "size_mm": [
-    150.0,
-    300.0
+    235.62,
+    160.0
    ],
    "uv": [
-    0.605469,
     0.003906,
-    0.800781,
-    0.394531
+    0.744141,
+    0.375488,
+    0.996094
    ],
    "uv_gl": [
-    0.605469,
-    0.605469,
-    0.800781,
-    0.996094
+    0.003906,
+    0.003906,
+    0.375488,
+    0.255859
    ],
    "box_group": 0,
-   "has_alpha_hole": false
-  },
-  "back": {
-   "rect_px": [
-    8,
-    824,
-    800,
-    800
-   ],
-   "size_mm": [
-    300.0,
-    300.0
-   ],
-   "uv": [
-    0.003906,
-    0.402344,
-    0.394531,
-    0.792969
-   ],
-   "uv_gl": [
-    0.003906,
-    0.207031,
-    0.394531,
-    0.597656
-   ],
-   "box_group": 5,
-   "has_alpha_hole": false
-  },
-  "top": {
-   "rect_px": [
-    824,
-    824,
-    800,
-    400
-   ],
-   "size_mm": [
-    300.0,
-    150.0
-   ],
-   "uv": [
-    0.402344,
-    0.402344,
-    0.792969,
-    0.597656
-   ],
-   "uv_gl": [
-    0.402344,
-    0.402344,
-    0.792969,
-    0.597656
-   ],
-   "box_group": 2,
-   "has_alpha_hole": false
-  },
-  "bottom": {
-   "rect_px": [
-    8,
-    1640,
-    800,
-    400
-   ],
-   "size_mm": [
-    300.0,
-    150.0
-   ],
-   "uv": [
-    0.003906,
-    0.800781,
-    0.394531,
-    0.996094
-   ],
-   "uv_gl": [
-    0.003906,
-    0.003906,
-    0.394531,
-    0.199219
-   ],
-   "box_group": 3,
    "has_alpha_hole": false
   }
  },
  "source_dieline": {
-  "template": "carton",
+  "template": "label",
   "params": {
-   "W": 300.0,
-   "H": 300.0,
-   "D": 150.0,
-   "glue": 15.0,
-   "tuck": 40.0,
-   "dust": 105.0,
-   "window": null,
-   "hang": null
+   "circumference": 942.48,
+   "H": 160.0,
+   "dia": 300.0,
+   "overlap": 8.0,
+   "shape": "rect"
   }
  },
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__mondomold-spiral-mold-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:21Z"
+  "made": "2026-12-17T20:38:52Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__mondomold-spiral-mold --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

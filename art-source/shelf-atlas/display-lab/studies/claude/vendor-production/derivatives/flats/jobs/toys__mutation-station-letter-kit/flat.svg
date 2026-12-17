@@ -1,63 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1333.00mm" height="1141.75mm" viewBox="-15.00 -15.00 1333.00 1141.75">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="1333.00mm" height="1141.75mm" viewBox="-15.00 -15.00 1333.00 1141.75">
 <title>toys/mutation-station-letter-kit · Build the A</title>
 <defs><symbol id="brand-type" viewBox="0 0 822.82 411.31" overflow="visible">
-<!-- mutation-station · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="brand-type-mutation-station-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
-<text id="brand-type-mutation-station-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
-<text id="brand-type-mutation-station-line-3" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
+<text id="brand-type-mutation-station-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
+<text id="brand-type-mutation-station-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
+<text id="brand-type-mutation-station-line-3" font-family="'Inter', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
 </defs>
 
-<g id="brand-type-mutation-station-line-1-layers"><use xlink:href="#brand-type-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round"/><use xlink:href="#brand-type-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="brand-type-mutation-station-line-2-layers"><use xlink:href="#brand-type-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round"/><use xlink:href="#brand-type-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round"/></g>
-<g id="brand-type-mutation-station-line-3-layers"><use xlink:href="#brand-type-mutation-station-line-3" fill="#9fd22a"/></g>
+<g id="brand-type-mutation-station-line-1-layers"><use xlink:href="#brand-type-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#brand-type-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="brand-type-mutation-station-line-2-layers"><use xlink:href="#brand-type-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#brand-type-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="brand-type-mutation-station-line-3-layers"><use xlink:href="#brand-type-mutation-station-line-3" fill="#9fd22a" /></g>
 </symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
-<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
-<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
-</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="423.000" height="544.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="1333.00" height="1141.75" fill="#ffffff"/>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="423.000" height="544.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="1333.00" height="1141.75" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6665"/>
+  <polygon points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.6665" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<polygon id="flood" points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" fill="#110f13"/>
-<g id="art-front-1" transform="translate(450.500,536.000) rotate(0) translate(-211.500,-272.000)" clip-path="url(#clip-front-1)"><image href="../../../faces/toys__mutation-station-letter-kit/face.png" xlink:href="../../../faces/toys__mutation-station-letter-kit/face.png" x="0.000" y="0.000" width="423.000" height="544.000" preserveAspectRatio="xMidYMid slice"/></g>
-<g id="art-right-2" transform="translate(772.500,536.000) rotate(0) translate(-116.500,-272.000)"><use href="#brand-type" xlink:href="#brand-type" x="-211.200" y="-105.574" width="422.400" height="211.149" transform="translate(116.500,272.000) rotate(-90)"/></g>
-<g id="art-left-3" transform="translate(128.500,536.000) rotate(0) translate(-116.500,-272.000)"><use href="#brand-type" xlink:href="#brand-type" x="-211.200" y="-105.574" width="422.400" height="211.149" transform="translate(116.500,272.000) rotate(-90)"/></g>
-<g id="art-top-4" transform="translate(1094.500,153.500) rotate(180) translate(-211.500,-116.500)"><use href="#brand-type" xlink:href="#brand-type" x="59.563" y="40.550" width="303.874" height="151.900"/></g>
-<g id="art-back-5" transform="translate(1094.500,536.000) rotate(0) translate(-211.500,-272.000)"><use href="#brand-type" xlink:href="#brand-type" x="53.061" y="39.680" width="316.877" height="158.400"/><text id="blurb" x="211.500" y="303.680" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.00" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="151.500" y="513.789" width="120.000" height="20.211"/></g>
-</g>
+<polygon id="flood" points="239.00,1035.00 241.85,817.00 243.98,845.73 156.14,966.90 13.02,966.90 12.01,806.34 -3.00,792.84 -3.00,279.16 12.03,265.63 13.02,226.27 100.86,105.10 243.98,105.10 244.98,264.00 656.02,264.00 657.02,105.10 800.14,105.10 887.98,226.27 885.85,255.00 883.00,36.98 884.50,36.99 884.50,31.85 885.16,25.17 887.15,18.60 890.39,12.55 894.74,7.24 900.05,2.89 906.10,-0.35 912.67,-2.34 919.35,-3.00 1269.65,-3.00 1276.33,-2.34 1282.90,-0.35 1288.95,2.89 1294.26,7.24 1298.61,12.55 1301.85,18.60 1303.84,25.17 1304.50,31.85 1304.50,37.00 1306.00,37.00 1306.00,808.00 888.98,808.00 887.98,966.90 744.86,966.90 657.02,845.73 659.15,817.00 662.00,1035.00 660.50,1035.00 660.50,1040.15 659.84,1046.83 657.85,1053.40 654.61,1059.45 650.26,1064.76 644.95,1069.11 638.90,1072.35 632.33,1074.34 625.65,1075.00 275.35,1075.00 268.67,1074.34 262.10,1072.35 256.05,1069.11 250.74,1064.76 246.39,1059.45 243.15,1053.40 241.16,1046.83 240.50,1040.15 240.50,1035.00" fill="#110f13" />
+<g id="art-front-1" transform="translate(450.500,536.000) rotate(0) translate(-211.500,-272.000)" clip-path="url(#clip-front-1)"><image href="../../../faces/toys__mutation-station-letter-kit/face.png" xlink:href="../../../faces/toys__mutation-station-letter-kit/face.png" x="0.000" y="0.000" width="423.000" height="544.000" preserveAspectRatio="xMidYMid slice" /></g>
+<g id="art-right-2" transform="translate(772.500,536.000) rotate(0) translate(-116.500,-272.000)" />
+<g id="art-left-3" transform="translate(128.500,536.000) rotate(0) translate(-116.500,-272.000)" />
+<g id="art-top-4" transform="translate(1094.500,153.500) rotate(180) translate(-211.500,-116.500)" />
+<g id="art-back-5" transform="translate(1094.500,536.000) rotate(0) translate(-211.500,-272.000)" />
+<g id="copy-right" transform="translate(772.50 536.00) rotate(0)" data-role="back_copy spine"><g transform="rotate(-90 0.00 0.00)"><svg viewBox="50.59 22.48 721.64 332.86" x="-188.18" y="-86.80" width="376.37" height="173.60" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mutation-station-letter-kit/type.svg">
+
+
+<defs>
+<text id="bc408-mutation-station-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
+<text id="bc408-mutation-station-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
+<text id="bc408-mutation-station-line-3" font-family="'Inter', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
+</defs>
+
+<g id="bc408-mutation-station-line-1-layers"><use xlink:href="#bc408-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc408-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc408-mutation-station-line-2-layers"><use xlink:href="#bc408-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc408-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc408-mutation-station-line-3-layers"><use xlink:href="#bc408-mutation-station-line-3" fill="#9fd22a" /></g>
+</svg></g></g><g id="copy-top" transform="translate(1094.50 153.50) rotate(180)" data-role="back_copy top"><svg viewBox="50.59 22.48 721.64 332.86" x="-162.80" y="-75.09" width="325.60" height="150.18" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mutation-station-letter-kit/type.svg">
+
+
+<defs>
+<text id="bc409-mutation-station-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
+<text id="bc409-mutation-station-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
+<text id="bc409-mutation-station-line-3" font-family="'Inter', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
+</defs>
+
+<g id="bc409-mutation-station-line-1-layers"><use xlink:href="#bc409-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc409-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc409-mutation-station-line-2-layers"><use xlink:href="#bc409-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc409-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc409-mutation-station-line-3-layers"><use xlink:href="#bc409-mutation-station-line-3" fill="#9fd22a" /></g>
+</svg></g><g id="copy-bottom" transform="translate(450.50 918.50) rotate(0)" data-role="back_copy bottom"><svg viewBox="50.59 22.48 721.64 332.86" x="-129.38" y="-100.91" width="258.75" height="119.35" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mutation-station-letter-kit/type.svg">
+
+
+<defs>
+<text id="bc410-mutation-station-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
+<text id="bc410-mutation-station-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
+<text id="bc410-mutation-station-line-3" font-family="'Inter', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
+</defs>
+
+<g id="bc410-mutation-station-line-1-layers"><use xlink:href="#bc410-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc410-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc410-mutation-station-line-2-layers"><use xlink:href="#bc410-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc410-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc410-mutation-station-line-3-layers"><use xlink:href="#bc410-mutation-station-line-3" fill="#9fd22a" /></g>
+</svg><text x="0.00" y="101.30" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.00" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 417×538×227 game mm</tspan></text></g><g id="copy-back" transform="translate(1094.50 536.00) rotate(0)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-111.93" y="221.82" width="223.85" height="41.18" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc411-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc411-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc411-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc411-study-mark-line-1-layers"><use xlink:href="#bc411-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc411-study-mark-line-2-layers"><use xlink:href="#bc411-study-mark-line-2" fill="#c02c46" /></g>
+</svg><svg viewBox="50.59 22.48 721.64 332.86" x="-137.37" y="-256.08" width="274.73" height="126.72" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/toys__mutation-station-letter-kit/type.svg">
+
+
+<defs>
+<text id="bc412-mutation-station-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="143.3" text-anchor="middle" xml:space="preserve">MUTATION</text>
+<text id="bc412-mutation-station-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="120" font-weight="900" letter-spacing="4.8" x="411.41" y="264.61" text-anchor="middle" xml:space="preserve">STATION</text>
+<text id="bc412-mutation-station-line-3" font-family="'Inter', system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="1.2" x="411.41" y="340.91" text-anchor="middle" xml:space="preserve">Build the A</text>
+</defs>
+
+<g id="bc412-mutation-station-line-1-layers"><use xlink:href="#bc412-mutation-station-line-1" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc412-mutation-station-line-1" fill="#f28a1a" stroke="#f28a1a" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc412-mutation-station-line-2-layers"><use xlink:href="#bc412-mutation-station-line-2" fill="#1e3fae" stroke="#1e3fae" stroke-width="36" stroke-linejoin="round" /><use xlink:href="#bc412-mutation-station-line-2" fill="#ef6f6c" stroke="#ef6f6c" stroke-width="8" stroke-linejoin="round" /></g>
+<g id="bc412-mutation-station-line-3-layers"><use xlink:href="#bc412-mutation-station-line-3" fill="#9fd22a" /></g>
+</svg><text x="0.00" y="35.32" text-anchor="middle" font-family="Inter, sans-serif" font-size="15.65" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Snap the creature pieces together and</tspan><tspan x="0.00" dy="19.57">build the letter A. Then pull it apart and</tspan><tspan x="0.00" dy="19.57">make a new one.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="20.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="247.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="664.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="891.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="891.00" y="45.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="892.50" y="5.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="247.00" y="810.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
-  <rect x="248.50" y="1037.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999"/>
+  <rect x="20.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="664.00" y="272.00" width="217.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="272.00" width="407.00" height="528.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="891.00" y="45.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="892.50" y="5.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="247.00" y="810.00" width="407.00" height="217.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
+  <rect x="248.50" y="1037.00" width="404.00" height="30.00" style="fill:none;stroke:#2e3192;stroke-width:0.7998;stroke-dasharray:3.999 3.999" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,280.50 15.00,267.00 15.00,805.00 0.00,791.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.7998" data-name="glue_flap"/>
+  <polygon points="0.00,280.50 15.00,267.00 15.00,805.00 0.00,791.50" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.7998" data-name="glue_flap" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M659.00,1032.00 L242.00,1032.00 M886.00,40.00 L1303.00,40.00 M242.00,805.00 L15.00,805.00 L15.00,267.00 L242.00,267.00 L242.00,805.00 L659.00,805.00 L659.00,267.00 L1303.00,267.00 M886.00,267.00 L886.00,805.00 L659.00,805.00" style="fill:none;stroke:#00a651;stroke-width:1.333;stroke-dasharray:10.664 5.332"/>
+  <path d="M659.00,1032.00 L242.00,1032.00 M886.00,40.00 L1303.00,40.00 M242.00,805.00 L15.00,805.00 L15.00,267.00 L242.00,267.00 L242.00,805.00 L659.00,805.00 L659.00,267.00 L1303.00,267.00 M886.00,267.00 L886.00,805.00 L659.00,805.00" style="fill:none;stroke:#00a651;stroke-width:1.333;stroke-dasharray:10.664 5.332" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M242.00,1032.00 L242.00,805.00 L241.00,844.73 L154.61,963.90 L16.00,963.90 L15.00,805.00 L0.00,791.50 L0.00,280.50 L15.00,267.00 L16.00,227.28 L102.39,108.10 L241.00,108.10 L242.00,267.00 L659.00,267.00 L660.00,108.10 L798.61,108.10 L885.00,227.28 L886.00,267.00 L886.00,40.00 L887.50,40.01 L887.50,32.00 L888.11,25.76 L889.94,19.75 L892.89,14.22 L896.87,9.37 L901.72,5.39 L907.25,2.44 L913.26,0.61 L919.50,0.00 L1269.50,0.00 L1275.74,0.61 L1281.75,2.44 L1287.28,5.39 L1292.13,9.37 L1296.11,14.22 L1299.06,19.75 L1300.89,25.76 L1301.50,32.00 L1301.50,40.00 L1303.00,40.00 L1303.00,805.00 L886.00,805.00 L885.00,963.90 L746.39,963.90 L660.00,844.73 L659.00,805.00 L659.00,1032.00 L657.50,1032.00 L657.50,1040.00 L656.89,1046.24 L655.06,1052.25 L652.11,1057.78 L648.13,1062.63 L643.28,1066.61 L637.75,1069.56 L631.74,1071.39 L625.50,1072.00 L275.50,1072.00 L269.26,1071.39 L263.25,1069.56 L257.72,1066.61 L252.87,1062.63 L248.89,1057.78 L245.94,1052.25 L244.11,1046.24 L243.50,1040.00 L243.50,1032.00 L242.00,1032.00 M886.00,40.00 L887.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.333"/>
+  <path d="M242.00,1032.00 L242.00,805.00 L241.00,844.73 L154.61,963.90 L16.00,963.90 L15.00,805.00 L0.00,791.50 L0.00,280.50 L15.00,267.00 L16.00,227.28 L102.39,108.10 L241.00,108.10 L242.00,267.00 L659.00,267.00 L660.00,108.10 L798.61,108.10 L885.00,227.28 L886.00,267.00 L886.00,40.00 L887.50,40.01 L887.50,32.00 L888.11,25.76 L889.94,19.75 L892.89,14.22 L896.87,9.37 L901.72,5.39 L907.25,2.44 L913.26,0.61 L919.50,0.00 L1269.50,0.00 L1275.74,0.61 L1281.75,2.44 L1287.28,5.39 L1292.13,9.37 L1296.11,14.22 L1299.06,19.75 L1300.89,25.76 L1301.50,32.00 L1301.50,40.00 L1303.00,40.00 L1303.00,805.00 L886.00,805.00 L885.00,963.90 L746.39,963.90 L660.00,844.73 L659.00,805.00 L659.00,1032.00 L657.50,1032.00 L657.50,1040.00 L656.89,1046.24 L655.06,1052.25 L652.11,1057.78 L648.13,1062.63 L643.28,1066.61 L637.75,1069.56 L631.74,1071.39 L625.50,1072.00 L275.50,1072.00 L269.26,1071.39 L263.25,1069.56 L257.72,1066.61 L252.87,1062.63 L248.89,1057.78 L245.94,1052.25 L244.11,1046.24 L243.50,1040.00 L243.50,1032.00 L242.00,1032.00 M886.00,40.00 L887.50,40.00" style="fill:none;stroke:#e4002b;stroke-width:1.333" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
-  <polygon points="615.50,500.70 623.26,501.72 630.50,504.72 636.71,509.49 641.48,515.70 644.48,522.94 645.50,530.70 645.50,750.50 644.48,758.26 641.48,765.50 636.71,771.71 630.50,776.48 623.26,779.48 615.50,780.50 288.10,780.50 280.34,779.48 273.10,776.48 266.89,771.71 262.12,765.50 259.12,758.26 258.10,750.50 258.10,530.70 259.12,522.94 262.12,515.70 266.89,509.49 273.10,504.72 280.34,501.72 288.10,500.70" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.5996" data-panel="front"/>
-  <polygon points="615.30,503.70 622.48,504.65 628.99,507.34 634.57,511.63 638.86,517.21 641.55,523.72 642.50,530.90 642.50,750.30 641.55,757.48 638.86,763.99 634.57,769.57 628.99,773.86 622.48,776.55 615.30,777.50 288.30,777.50 281.12,776.55 274.61,773.86 269.03,769.57 264.74,763.99 262.05,757.48 261.10,750.30 261.10,530.90 262.05,523.72 264.74,517.21 269.03,511.63 274.61,507.34 281.12,504.65 288.30,503.70" style="fill:none;stroke:#f7941d;stroke-width:0.6665;stroke-dasharray:2.666 2.666"/>
+  <polygon points="615.50,500.70 623.26,501.72 630.50,504.72 636.71,509.49 641.48,515.70 644.48,522.94 645.50,530.70 645.50,750.50 644.48,758.26 641.48,765.50 636.71,771.71 630.50,776.48 623.26,779.48 615.50,780.50 288.10,780.50 280.34,779.48 273.10,776.48 266.89,771.71 262.12,765.50 259.12,758.26 258.10,750.50 258.10,530.70 259.12,522.94 262.12,515.70 266.89,509.49 273.10,504.72 280.34,501.72 288.10,500.70" style="fill:#ffffff;fill-opacity:0.85;stroke:#f7941d;stroke-width:1.5996" data-panel="front" />
+  <polygon points="615.30,503.70 622.48,504.65 628.99,507.34 634.57,511.63 638.86,517.21 641.55,523.72 642.50,530.90 642.50,750.30 641.55,757.48 638.86,763.99 634.57,769.57 628.99,773.86 622.48,776.55 615.30,777.50 288.30,777.50 281.12,776.55 274.61,773.86 269.03,769.57 264.74,763.99 262.05,757.48 261.10,750.30 261.10,530.90 262.05,523.72 264.74,517.21 269.03,511.63 274.61,507.34 281.12,504.65 288.30,503.70" style="fill:none;stroke:#f7941d;stroke-width:0.6665;stroke-dasharray:2.666 2.666" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
   

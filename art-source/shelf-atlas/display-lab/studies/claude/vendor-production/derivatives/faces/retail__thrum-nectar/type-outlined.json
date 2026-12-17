@@ -31,12 +31,18 @@
     "THRUM",
     "Nectar"
   ],
-  "spec": "/tmp/claude-0/s/188646723268/scratchpad/w5/spec-retail__thrum-nectar.json",
+  "spec": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/type.spec.json",
   "spec_sha256": "e9bc3c92f1e22b6bcffd04dc9e31e33d7ea2e67da15f8b7eb689efff2df4eb19",
   "sources": [],
   "proposed_use": "Thrum · nectar",
   "board": "nectar",
   "prompt": null,
   "notes": null,
-  "job_id": "retail/thrum-nectar"
+  "job_id": "retail/thrum-nectar",
+  "spec_source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__thrum-nectar/type.spec.json",
+    "branch": "claude/vendor-production",
+    "commit": "5d3b198",
+    "note": "copied from the session scratchpad by the provenance audit (sha256 matches spec_sha256)"
+  }
 }

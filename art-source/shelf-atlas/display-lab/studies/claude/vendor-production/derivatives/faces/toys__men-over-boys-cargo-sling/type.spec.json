@@ -1,0 +1,38 @@
+{
+  "lines": [
+    {
+      "text": "BOLT CREW",
+      "font": "Inter Display",
+      "weight": 900,
+      "size": 120,
+      "tracking": 0.01,
+      "case": "upper",
+      "fill": "#f6c612",
+      "outline": {
+        "color": "#1f3fae",
+        "width": 14
+      }
+    },
+    {
+      "text": "Cargo Sling",
+      "font": "Inter Display",
+      "weight": 800,
+      "italic": false,
+      "size": 64,
+      "tracking": 0.04,
+      "case": "upper",
+      "fill": "#f2b21b",
+      "outline": {
+        "color": "#111111",
+        "width": 8
+      }
+    }
+  ],
+  "name": "type",
+  "source": {
+    "board": "salvage",
+    "proposed_use": "Cargo Sling",
+    "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/men-over-boys-cargo-sling/men-over-boys-cargo-sling_master.jpg",
+    "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58"
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "job_id": "gear/pogoform-play-furniture",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 5.6,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    1008,
+    717
+   ],
+   "size_mm": [
+    180,
+    128
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.99219,
+    0.70801
+   ],
+   "uv_gl": [
+    0.00781,
+    0.29199,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "alpha": "die outline, holes and slots are alpha 0",
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/hang/gear__pogoform-play-furniture/flat.svg"
+}

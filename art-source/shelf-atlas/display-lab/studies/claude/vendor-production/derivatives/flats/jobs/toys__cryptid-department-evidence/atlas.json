@@ -4,15 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat-dieline.json",
-   "commit": null,
-   "sha256": "fa7e3e9bef8c37b9376ff567d66b2d67d94423a5bf9b08f88956dd5acb5a860c"
+   "sha256": "fa7e3e9bef8c37b9376ff567d66b2d67d94423a5bf9b08f88956dd5acb5a860c",
+   "commit": "75e4b18e3bc5b510b76c0c5829e6c82c84b57d43"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat.svg",
+   "sha256": "54dddc99c56282a2fe751817c7324d9e9637e3db4d9d148ea7474dcc57c4598a",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__cryptid-department-evidence/face.png",
+   "sha256": "01d2acef6094ea2ecb1f46673525e399755a21dcfe42623329e993d4678a3baa",
+   "commit": "d71ef736ea04320000a106b278eef46e7201ea65"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/cryptid-department-evidence.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "b78dcecb9adca310b0417ff1ea87633f9646e8302133abcedd82c006777ce632",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "0947fa8e1d5213564ce34db4ab3975c4b7c33fcad8b5d0db7be87c4653d22066",
+  "sha256": "c433269f5dbb215a756c3f9f8b774270c9173a03457de804fa2c0dd9f323a838",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 3.078,
@@ -195,15 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat-dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat-dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f1/tmp-toys__cryptid-department-evidence-flat.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:19:37Z"
+  "made": "2026-12-17T20:38:06Z"
  },
- "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm; that temporary raster is not kept."
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__cryptid-department-evidence --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

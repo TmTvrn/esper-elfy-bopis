@@ -1,0 +1,1288 @@
+{
+ "version": "v2",
+ "decisions": "Astra, issue #1 20:33 and 20:37: keep the 735 card (upper shelf 959, next board underside 1714); keep the 10 mm bubble clearance; display-edition openings and centred depths for Hushlurk, Mirebelly, Madame Devoura and Gorehusk; Mab and Tallowgob kept; names on the free shoulder left of the head where the head hides the header; shelf-lip strip as the second reading position; cabinet geometry untouched.",
+ "units": "game mm; package frame origin = bottom centre of the FRONT face (carton) or the card (blister), x right, y up, z toward shoppers",
+ "fail_rule": "any clearance under 5 mm",
+ "occlusion_test": "pixel masks from the renders: each probe (logo, front name, lip name) is drawn white with the figure and plinth as black depth occluders, from eyes at 0.95 m and 1.62 m, 1.4 m out; hidden_fraction = occluded probe pixels / probe pixels; v2.1 adds the bubble walls and the 10 mm PET flange as a second, clear occluder class: behind_plastic_fraction = probe pixels seen only through clear PET (readable, but behind plastic), reported apart from opaque hidden_fraction",
+ "shelves_m": {
+  "upper": 0.959,
+  "lower": 0.179
+ },
+ "renderer": "three.js + headless Chromium (SwiftShader), 1400x1050",
+ "sources": {
+  "figures": "scenery/loop.glb @ 3fc7db0 (original editions; the neon3 display casts are absent from this checkout, so Astra's measured display-edition extremes are applied as numbers)",
+  "measure": "studies/astra-kit/measure.mjs @ 3fc7db0",
+  "lettering": "derivatives/lettering/split-grins/<fig>/*-outlined.svg",
+  "grins_mark": "studies/astra/finishing/grins/split-grins.svg @ 3fc7db0"
+ },
+ "figures": {
+  "Mab Milktooth": {
+   "model": "mab_milktooth",
+   "row": "upper",
+   "H": 735.0,
+   "D": 190,
+   "base": 123,
+   "note": "kept from v1 (recessed glazing + 190 centred carton clear both casts)",
+   "window_front_local_xywh": [
+    105.9,
+    90.0,
+    446.86,
+    550.0
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      -173.17
+     ],
+     "max": [
+      211.43,
+      633,
+      -16.83
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 121.82,
+     "wall_right": 117.91,
+     "wall_top": 102,
+     "wall_front": 16.83,
+     "wall_back": 16.83,
+     "window_left": 15.92,
+     "window_right": 12,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 22483,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 56492,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 30708,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 42946,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -207.52,
+      123,
+      10
+     ],
+     "max": [
+      211.43,
+      633,
+      166.34
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 121.82,
+     "card_right": 117.91,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 7056,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 2581,
+       "behind_plastic_fraction": 0.366,
+       "clear_fraction": 0.634
+      },
+      "name_shoulder": {
+       "probe_px": 38697,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 5099,
+       "behind_plastic_fraction": 0.132,
+       "clear_fraction": 0.868
+      },
+      "name_lip": {
+       "probe_px": 8580,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 9409,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 40726,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 3870,
+       "behind_plastic_fraction": 0.095,
+       "clear_fraction": 0.905
+      },
+      "name_lip": {
+       "probe_px": 6624,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 176.34,
+    "name_position": "shoulder left of the head, vertical (reads bottom to top)",
+    "name_box": [
+     10,
+     97,
+     81,
+     459.96
+    ],
+    "placement_v3": "derivatives/flats/split-grins/mab-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      118.0,
+      216.84
+     ],
+     "size": [
+      170.35622317596568,
+      30.0
+     ]
+    },
+    "name_rot": -90
+   }
+  },
+  "Hushlurk": {
+   "model": "seam_stalker",
+   "row": "upper",
+   "H": 735.0,
+   "D": 335,
+   "base": 158,
+   "note": "Astra display edition: 515x522, clear y 123-645, centred depth 335; Neon right edge +242.5",
+   "window_front_local_xywh": [
+    71.83,
+    90,
+    515,
+    522
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      -306.34
+     ],
+     "max": [
+      236.96,
+      633,
+      -28.66
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 130.67,
+     "wall_right": 92.38,
+     "wall_top": 102,
+     "wall_front": 28.66,
+     "wall_back": 28.66,
+     "window_left": 58.84,
+     "window_right": 20.54,
+     "window_top": 12,
+     "window_right_display_edition": 15.0
+    },
+    "min_clearance": {
+     "where": "window_top",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21862,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 54152,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29519,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 42410,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -198.66,
+      158,
+      10
+     ],
+     "max": [
+      236.96,
+      633,
+      287.68
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 130.67,
+     "card_right": 92.38,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4054,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 716,
+       "behind_plastic_fraction": 0.177,
+       "clear_fraction": 0.823
+      },
+      "name_shoulder": {
+       "probe_px": 8554,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 3108,
+       "behind_plastic_fraction": 0.363,
+       "clear_fraction": 0.637
+      },
+      "name_lip": {
+       "probe_px": 4224,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5745,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 10881,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 3304,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 297.68,
+    "name_position": "shoulder left of the head",
+    "name_box": [
+     10,
+     99,
+     244.96,
+     63
+    ],
+    "placement_v3": "derivatives/flats/split-grins/hushlurk-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      153.0,
+      338.18
+     ],
+     "size": [
+      116.6480686695279,
+      30.0
+     ]
+    },
+    "name_rot": 0
+   }
+  },
+  "Tallowgob": {
+   "model": "apron_ghoul",
+   "row": "upper",
+   "H": 735.0,
+   "D": 290,
+   "base": 158,
+   "note": "kept from v1",
+   "window_front_local_xywh": [
+    112.95,
+    90.0,
+    432.76,
+    522.0
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      -274.82
+     ],
+     "max": [
+      172.97,
+      633,
+      -15.18
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 124.95,
+     "wall_right": 156.36,
+     "wall_top": 102,
+     "wall_front": 15.18,
+     "wall_back": 15.18,
+     "window_left": 12,
+     "window_right": 43.4,
+     "window_top": 12
+    },
+    "min_clearance": {
+     "where": "window_left",
+     "mm": 12
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 21256,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 52900,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 28812,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 40778,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -204.38,
+      158,
+      10
+     ],
+     "max": [
+      172.97,
+      633,
+      269.65
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 124.95,
+     "card_right": 156.36,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4056,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 3096,
+       "behind_plastic_fraction": 0.763,
+       "clear_fraction": 0.237
+      },
+      "name_shoulder": {
+       "probe_px": 18570,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 7158,
+       "behind_plastic_fraction": 0.385,
+       "clear_fraction": 0.615
+      },
+      "name_lip": {
+       "probe_px": 4516,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 6428,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 23317,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 5571,
+       "behind_plastic_fraction": 0.239,
+       "clear_fraction": 0.761
+      },
+      "name_lip": {
+       "probe_px": 4010,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 279.65,
+    "name_position": "shoulder left of the head, vertical (reads bottom to top)",
+    "name_box": [
+     10,
+     97,
+     84,
+     364.98
+    ],
+    "placement_v3": "derivatives/flats/split-grins/tallowgob-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      153.0,
+      320.15
+     ],
+     "size": [
+      130.34907010014305,
+      30.0
+     ]
+    },
+    "name_rot": -90
+   }
+  },
+  "Mirebelly": {
+   "model": "frill_gulper",
+   "row": "lower",
+   "H": 667.0,
+   "D": 455,
+   "base": 123,
+   "note": "Astra display edition: 446x478, centred depth 455, foremost z -2.45",
+   "window_front_local_xywh": [
+    106.33,
+    94,
+    446,
+    478
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -144.85,
+      123,
+      -437.58
+     ],
+     "max": [
+      208.36,
+      500.55,
+      -17.42
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 184.49,
+     "wall_right": 120.98,
+     "wall_top": 166.45,
+     "wall_front": 17.42,
+     "wall_back": 17.42,
+     "window_left": 78.15,
+     "window_right": 14.64,
+     "window_top": 72.45
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 14.64
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 33955,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 45424,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29252,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 30972,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -144.85,
+      123,
+      10
+     ],
+     "max": [
+      208.36,
+      500.55,
+      430.16
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.98,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 184.49,
+     "card_right": 120.98,
+     "card_top": 166.45
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.98
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 6720,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 3068,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4516,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 6457,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 1530,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 440.16,
+    "name_position": "header band (clear of the figure in all three projections)",
+    "name_box": [
+     349.33,
+     36.5,
+     269.33,
+     40.5
+    ],
+    "placement_v3": "derivatives/flats/split-grins/mirebelly-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      118.0,
+      480.66
+     ],
+     "size": [
+      117.43919885550787,
+      30.0
+     ]
+    },
+    "name_rot": 0
+   }
+  },
+  "Madame Devoura": {
+   "model": "maw_maiden",
+   "row": "lower",
+   "H": 667.0,
+   "D": 425,
+   "base": 158,
+   "note": "Astra display edition: 430x450, centred depth 425, foremost z +1.39",
+   "window_front_local_xywh": [
+    114.33,
+    94,
+    430,
+    450
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -200.74,
+      158,
+      -408.8
+     ],
+     "max": [
+      193.28,
+      565,
+      -16.2
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 128.6,
+     "wall_right": 136.06,
+     "wall_top": 102,
+     "wall_front": 16.2,
+     "wall_back": 16.2,
+     "window_left": 14.26,
+     "window_right": 21.72,
+     "window_top": 8
+    },
+    "min_clearance": {
+     "where": "window_top",
+     "mm": 8
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 38007,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 50854,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 33100,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 34962,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -200.74,
+      158,
+      10
+     ],
+     "max": [
+      193.28,
+      565,
+      402.6
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.98,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 128.6,
+     "card_right": 136.06,
+     "card_top": 102
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.98
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 5382,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 7857,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 5526,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 5101,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 7353,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 3023,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 412.6,
+    "name_position": "header band (clear of the figure in all three projections)",
+    "name_box": [
+     349.33,
+     36.5,
+     269.33,
+     40.5
+    ],
+    "placement_v3": "derivatives/flats/split-grins/madame-devoura-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      153.0,
+      453.1
+     ],
+     "size": [
+      192.82546494992846,
+      30.0
+     ]
+    },
+    "name_rot": 0
+   }
+  },
+  "Gorehusk": {
+   "model": "ribcage_brute",
+   "row": "lower",
+   "H": 667.0,
+   "D": 485,
+   "base": 123,
+   "note": "Astra display edition: 514x478, centred depth 485, foremost z +20.87",
+   "window_front_local_xywh": [
+    72.33,
+    94,
+    514,
+    478
+   ],
+   "carton": {
+    "renders": [
+     "carton/renders/front_eye_1620.png",
+     "carton/renders/front_eye_1620-gray.png",
+     "carton/renders/front_cart_950.png",
+     "carton/renders/front_cart_950-gray.png",
+     "carton/renders/three_quarter.png",
+     "carton/renders/three_quarter-gray.png",
+     "carton/renders/top_cutaway.png",
+     "carton/renders/top_cutaway-gray.png",
+     "carton/renders/sheet.jpg",
+     "carton/renders/sheet-gray.jpg"
+    ],
+    "atlas": "carton-atlas.png",
+    "dressed_svg": "carton-dressed.svg",
+    "dieline": "carton-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -216.07,
+      123,
+      -468.1
+     ],
+     "max": [
+      241.03,
+      382.55,
+      -16.9
+     ]
+    },
+    "clearances_mm": {
+     "wall_left": 113.27,
+     "wall_right": 88.3,
+     "wall_top": 284.45,
+     "wall_front": 16.9,
+     "wall_back": 16.9,
+     "window_left": 40.93,
+     "window_right": 15.97,
+     "window_top": 190.45
+    },
+    "min_clearance": {
+     "where": "window_right",
+     "mm": 15.97
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 34597,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 46406,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 29778,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      },
+      "name": {
+       "probe_px": 31196,
+       "hidden_px": 0,
+       "hidden_fraction": 0
+      }
+     }
+    }
+   },
+   "blister": {
+    "renders": [
+     "blister/renders/front_eye_1620.png",
+     "blister/renders/front_eye_1620-gray.png",
+     "blister/renders/front_cart_950.png",
+     "blister/renders/front_cart_950-gray.png",
+     "blister/renders/three_quarter.png",
+     "blister/renders/three_quarter-gray.png",
+     "blister/renders/top_cutaway.png",
+     "blister/renders/top_cutaway-gray.png",
+     "blister/renders/sheet.jpg",
+     "blister/renders/sheet-gray.jpg"
+    ],
+    "atlas": "blister-atlas.png",
+    "dressed_svg": "blister-dressed.svg",
+    "dieline": "blister-dieline.svg",
+    "figure_bounds_mm": {
+     "min": [
+      -216.07,
+      123,
+      10
+     ],
+     "max": [
+      241.03,
+      382.55,
+      461.21
+     ]
+    },
+    "clearances_mm": {
+     "bubble_plan": 9.99,
+     "bubble_front": 10,
+     "bubble_back_to_card": 10,
+     "card_left": 113.27,
+     "card_right": 88.3,
+     "card_top": 284.45
+    },
+    "min_clearance": {
+     "where": "bubble_plan",
+     "mm": 9.99
+    },
+    "pass": true,
+    "tray_offset_mm": {
+     "x": 0.0,
+     "z_centring": "figure centred front to back",
+     "note": "no lateral tray offset; figure at its measured x"
+    },
+    "occlusion": {
+     "front_cart_950": {
+      "logo": {
+       "probe_px": 4781,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 6720,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 3318,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     },
+     "front_eye_1620": {
+      "logo": {
+       "probe_px": 4516,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_shoulder": {
+       "probe_px": 6457,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      },
+      "name_lip": {
+       "probe_px": 1664,
+       "hidden_px": 0,
+       "hidden_fraction": 0,
+       "behind_plastic_px": 0,
+       "behind_plastic_fraction": 0,
+       "clear_fraction": 1
+      }
+     }
+    },
+    "bubble_depth": 471.21,
+    "name_position": "header band (clear of the figure in all three projections)",
+    "name_box": [
+     349.33,
+     36.5,
+     269.33,
+     40.5
+    ],
+    "placement_v3": "derivatives/flats/split-grins/gorehusk-blister-placement-v3.json",
+    "lip_strip": {
+     "center": [
+      0,
+      118.0,
+      511.71000000000004
+     ],
+     "size": [
+      118.55937052932762,
+      30.0
+     ]
+    },
+    "name_rot": 0
+   }
+  }
+ },
+ "revision_v2_1": "Shoulder name plates for Mab, Hushlurk and Tallowgob now sit wholly on the card outside bubble + flange with >= 4 mm margin (v2 plates ran into the bubble footprint, which is a die-cut hole in the card, so only \"TALL...\" survived). Mab and Tallowgob go vertical in the left strip; Hushlurk stays horizontal above the bubble shoulder. Short side >= 48 px at the 1.62 m view."
+}

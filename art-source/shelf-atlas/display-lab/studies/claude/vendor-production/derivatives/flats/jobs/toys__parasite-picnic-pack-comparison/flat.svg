@@ -1,58 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="160.00mm" height="458.00mm" viewBox="-15.00 -15.00 160.00 458.00">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="160.00mm" height="458.00mm" viewBox="-15.00 -15.00 160.00 458.00">
 <title>toys/parasite-picnic-pack-comparison · Blind bag or blister</title>
 <defs><symbol id="brand-type" viewBox="0 0 572.42 284.07" overflow="visible">
-<!-- parasite-picnic · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="brand-type-parasite-picnic-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="110" font-weight="900" x="286.21" y="123.53" text-anchor="middle" xml:space="preserve">Parasite</text>
-<text id="brand-type-parasite-picnic-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="96" font-weight="900" letter-spacing="1.92" x="286.21" y="213.37" text-anchor="middle" xml:space="preserve">Picnic</text>
+<text id="brand-type-parasite-picnic-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="110" font-weight="900" x="286.21" y="123.53" text-anchor="middle" xml:space="preserve">Parasite</text>
+<text id="brand-type-parasite-picnic-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="96" font-weight="900" letter-spacing="1.92" x="286.21" y="213.37" text-anchor="middle" xml:space="preserve">Picnic</text>
 </defs>
-<rect id="brand-type-badge" x="15.5" y="15.5" width="541.42" height="253.07" rx="126.54" fill="#22091a" stroke="#5a1838" stroke-width="3" stroke-linejoin="round"/>
-<g id="brand-type-parasite-picnic-line-1-layers"><use xlink:href="#brand-type-parasite-picnic-line-1" fill="#6b1236" stroke="#6b1236" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#brand-type-parasite-picnic-line-1" fill="#f3e3c3" stroke="#f3e3c3" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="brand-type-parasite-picnic-line-2-layers"><use xlink:href="#brand-type-parasite-picnic-line-2" fill="#6b1236" stroke="#6b1236" stroke-width="34" stroke-linejoin="round"/><use xlink:href="#brand-type-parasite-picnic-line-2" fill="#a8d81e" stroke="#a8d81e" stroke-width="6" stroke-linejoin="round"/></g>
+<rect id="brand-type-badge" x="15.5" y="15.5" width="541.42" height="253.07" rx="126.54" fill="#22091a" stroke="#5a1838" stroke-width="3" stroke-linejoin="round" />
+<g id="brand-type-parasite-picnic-line-1-layers"><use xlink:href="#brand-type-parasite-picnic-line-1" fill="#6b1236" stroke="#6b1236" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#brand-type-parasite-picnic-line-1" fill="#f3e3c3" stroke="#f3e3c3" stroke-width="6" stroke-linejoin="round" /></g>
+<g id="brand-type-parasite-picnic-line-2-layers"><use xlink:href="#brand-type-parasite-picnic-line-2" fill="#6b1236" stroke="#6b1236" stroke-width="34" stroke-linejoin="round" /><use xlink:href="#brand-type-parasite-picnic-line-2" fill="#a8d81e" stroke="#a8d81e" stroke-width="6" stroke-linejoin="round" /></g>
 </symbol><symbol id="study-mark" viewBox="0 0 380 64" overflow="visible">
-<!-- study-mark · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+
 
 <defs>
-<text id="study-mark-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="study-mark-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+<text id="study-mark-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="study-mark-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
 </defs>
-<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46"/></g>
-<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46"/></g>
-</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="136.000" height="187.000"/></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="160.00" height="458.00" fill="#ffffff"/>
+<rect id="study-mark-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="study-mark-study-mark-line-1-layers"><use xlink:href="#study-mark-study-mark-line-1" fill="#c02c46" /></g>
+<g id="study-mark-study-mark-line-2-layers"><use xlink:href="#study-mark-study-mark-line-2" fill="#c02c46" /></g>
+</symbol><clipPath id="clip-front-1"><rect x="0" y="0" width="136.000" height="187.000" /></clipPath><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="160.00" height="458.00" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="-2.88,409.37 -3.00,408.15 -3.00,396.70 -1.83,396.00 -3.00,395.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,395.30 131.83,396.00 133.00,396.70 133.00,408.15 132.88,409.37 132.48,410.68 131.83,411.90 130.96,412.96 129.90,413.83 128.68,414.48 127.37,414.88 126.15,415.00 3.85,415.00 2.63,414.88 1.32,414.48 0.10,413.83 -0.96,412.96 -1.83,411.90 -2.48,410.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+  <polygon points="-2.88,409.37 -3.00,408.15 -3.00,396.70 -1.83,396.00 -3.00,395.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,395.30 131.83,396.00 133.00,396.70 133.00,408.15 132.88,409.37 132.48,410.68 131.83,411.90 130.96,412.96 129.90,413.83 128.68,414.48 127.37,414.88 126.15,415.00 3.85,415.00 2.63,414.88 1.32,414.48 0.10,413.83 -0.96,412.96 -1.83,411.90 -2.48,410.68" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<polygon id="flood" points="-2.88,409.37 -3.00,408.15 -3.00,396.70 -1.83,396.00 -3.00,395.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,395.30 131.83,396.00 133.00,396.70 133.00,408.15 132.88,409.37 132.48,410.68 131.83,411.90 130.96,412.96 129.90,413.83 128.68,414.48 127.37,414.88 126.15,415.00 3.85,415.00 2.63,414.88 1.32,414.48 0.10,413.83 -0.96,412.96 -1.83,411.90 -2.48,410.68" fill="#250b17"/>
-<g id="art-front-1" transform="translate(65.000,90.500) rotate(0) translate(-68.000,-93.500)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="136.000" height="187.000" fill="#250b17"/><image href="../../../faces/toys__parasite-picnic-pack-comparison/face-2.png" xlink:href="../../../faces/toys__parasite-picnic-pack-comparison/face-2.png" x="8.200" y="12.438" width="119.600" height="162.124" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-bottom-2" transform="translate(65.000,206.000) rotate(0) translate(-68.000,-28.000)"><use href="#brand-type" xlink:href="#brand-type" x="39.789" y="14.000" width="56.422" height="28.000"/></g>
-<g id="art-back-3" transform="translate(65.000,321.500) rotate(180) translate(-68.000,-93.500)"><image href="../../../faces/toys__parasite-picnic-pack-comparison/face.png" xlink:href="../../../faces/toys__parasite-picnic-pack-comparison/face.png" x="34.205" y="14.840" width="67.589" height="95.760" preserveAspectRatio="xMidYMid meet"/></g>
-<g id="art-back-4" transform="translate(65.000,321.500) rotate(180) translate(-68.000,-93.500)"><text id="blurb" x="68.000" y="125.990" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.57" font-weight="600" fill="#f4f1ea">{{BLURB}}</text><use href="#study-mark" xlink:href="#study-mark" x="30.800" y="164.469" width="74.400" height="12.531"/></g>
-</g>
+<polygon id="flood" points="-2.88,409.37 -3.00,408.15 -3.00,396.70 -1.83,396.00 -3.00,395.30 -3.00,16.70 -1.83,16.00 -3.00,15.30 -3.00,3.85 -2.88,2.63 -2.48,1.32 -1.83,0.10 -0.96,-0.96 0.10,-1.83 1.32,-2.48 2.63,-2.88 3.85,-3.00 126.15,-3.00 127.37,-2.88 128.68,-2.48 129.90,-1.83 130.96,-0.96 131.83,0.10 132.48,1.32 132.88,2.63 133.00,3.85 133.00,15.30 131.83,16.00 133.00,16.70 133.00,395.30 131.83,396.00 133.00,396.70 133.00,408.15 132.88,409.37 132.48,410.68 131.83,411.90 130.96,412.96 129.90,413.83 128.68,414.48 127.37,414.88 126.15,415.00 3.85,415.00 2.63,414.88 1.32,414.48 0.10,413.83 -0.96,412.96 -1.83,411.90 -2.48,410.68" fill="#250b17" />
+<g id="art-front-1" transform="translate(65.000,90.500) rotate(0) translate(-68.000,-93.500)" clip-path="url(#clip-front-1)"><rect x="0" y="0" width="136.000" height="187.000" fill="#250b17" /><image href="../../../faces/toys__parasite-picnic-pack-comparison/face-2.png" xlink:href="../../../faces/toys__parasite-picnic-pack-comparison/face-2.png" x="8.200" y="12.438" width="119.600" height="162.124" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-bottom-2" transform="translate(65.000,206.000) rotate(0) translate(-68.000,-28.000)" />
+<g id="art-back-3" transform="translate(65.000,321.500) rotate(180) translate(-68.000,-93.500)"><image href="../../../faces/toys__parasite-picnic-pack-comparison/face.png" xlink:href="../../../faces/toys__parasite-picnic-pack-comparison/face.png" x="34.205" y="14.840" width="67.589" height="95.760" preserveAspectRatio="xMidYMid meet" /></g>
+<g id="art-back-4" transform="translate(65.000,321.500) rotate(180) translate(-68.000,-93.500)" />
+<g id="copy-back" transform="translate(65.00 321.50) rotate(180)" data-role="back_copy back"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-30.52" y="61.77" width="61.05" height="11.23" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
+
+
+<defs>
+<text id="bc447-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc447-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc447-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc447-study-mark-line-1-layers"><use xlink:href="#bc447-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc447-study-mark-line-2-layers"><use xlink:href="#bc447-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="38.80" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.27" font-weight="500" fill="#f6f1e4" class="blurb"><tspan x="0.00" dy="0">Who is coming to the Parasite Picnic? Open</tspan><tspan x="0.00" dy="5.34">the pack and find out.</tspan></text></g><g id="copy-bottom" transform="translate(65.00 206.00) rotate(0)" data-role="back_copy gusset"><text x="0.00" y="10.73" text-anchor="middle" font-family="Inter, sans-serif" font-size="2.20" font-weight="500" fill="#f6f1e4" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 130×181×25 game mm</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="5.00" y="186.00" width="120.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
-  <rect x="5.00" y="236.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="5.00" y="5.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="5.00" y="186.00" width="120.00" height="40.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
+  <rect x="5.00" y="236.00" width="120.00" height="171.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
-  <polygon points="0.00,0.00 130.00,0.00 130.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
-  <polygon points="0.00,402.00 130.00,402.00 130.00,412.00 0.00,412.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal"/>
-  <polygon points="0.00,10.00 8.00,10.00 8.00,181.00 0.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left"/>
-  <polygon points="122.00,10.00 130.00,10.00 130.00,181.00 122.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right"/>
-  <polygon points="0.00,231.00 8.00,231.00 8.00,402.00 0.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left_back"/>
-  <polygon points="122.00,231.00 130.00,231.00 130.00,402.00 122.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right_back"/>
-  <polygon points="0.00,166.00 8.00,166.00 22.50,206.00 8.00,246.00 0.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
-  <polygon points="130.00,166.00 122.00,166.00 107.50,206.00 122.00,246.00 130.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal"/>
+  <polygon points="0.00,0.00 130.00,0.00 130.00,10.00 0.00,10.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal" />
+  <polygon points="0.00,402.00 130.00,402.00 130.00,412.00 0.00,412.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="top_seal" />
+  <polygon points="0.00,10.00 8.00,10.00 8.00,181.00 0.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left" />
+  <polygon points="122.00,10.00 130.00,10.00 130.00,181.00 122.00,181.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right" />
+  <polygon points="0.00,231.00 8.00,231.00 8.00,402.00 0.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_left_back" />
+  <polygon points="122.00,231.00 130.00,231.00 130.00,402.00 122.00,402.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="side_seal_right_back" />
+  <polygon points="0.00,166.00 8.00,166.00 22.50,206.00 8.00,246.00 0.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal" />
+  <polygon points="130.00,166.00 122.00,166.00 107.50,206.00 122.00,246.00 130.00,246.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="gusset_seal" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
-  <path d="M0.00,206.00 L130.00,206.00 M130.00,231.00 L0.00,231.00 M130.00,181.00 L0.00,181.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2"/>
+  <path d="M0.00,206.00 L130.00,206.00 M130.00,231.00 L0.00,231.00 M130.00,181.00 L0.00,181.00" style="fill:none;stroke:#00a651;stroke-width:0.5;stroke-dasharray:4 2" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M0.08,408.78 L0.00,408.00 L0.00,398.40 L4.00,396.00 L0.00,393.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L126.00,0.00 L126.78,0.08 L127.53,0.30 L128.22,0.67 L128.83,1.17 L129.33,1.78 L129.70,2.47 L129.92,3.22 L130.00,4.00 L130.00,13.60 L126.00,16.00 L130.00,18.40 L130.00,393.60 L126.00,396.00 L130.00,398.40 L130.00,408.00 L129.92,408.78 L129.70,409.53 L129.33,410.22 L128.83,410.83 L128.22,411.33 L127.53,411.70 L126.78,411.92 L126.00,412.00 L4.00,412.00 L3.22,411.92 L2.47,411.70 L1.78,411.33 L1.17,410.83 L0.67,410.22 L0.30,409.53 L0.08,408.78" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+  <path d="M0.08,408.78 L0.00,408.00 L0.00,398.40 L4.00,396.00 L0.00,393.60 L0.00,18.40 L4.00,16.00 L0.00,13.60 L0.00,4.00 L0.08,3.22 L0.30,2.47 L0.67,1.78 L1.17,1.17 L1.78,0.67 L2.47,0.30 L3.22,0.08 L4.00,0.00 L126.00,0.00 L126.78,0.08 L127.53,0.30 L128.22,0.67 L128.83,1.17 L129.33,1.78 L129.70,2.47 L129.92,3.22 L130.00,4.00 L130.00,13.60 L126.00,16.00 L130.00,18.40 L130.00,393.60 L126.00,396.00 L130.00,398.40 L130.00,408.00 L129.92,408.78 L129.70,409.53 L129.33,410.22 L128.83,410.83 L128.22,411.33 L127.53,411.70 L126.78,411.92 L126.00,412.00 L4.00,412.00 L3.22,411.92 L2.47,411.70 L1.78,411.33 L1.17,410.83 L0.67,410.22 L0.30,409.53 L0.08,408.78" style="fill:none;stroke:#e4002b;stroke-width:0.5" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
@@ -61,7 +71,7 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
-  <polyline points="4.00,16.00 126.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="4.00,16.00 126.00,16.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3" />
   <text x="52.00" y="14.50" style="font-family:sans-serif;font-size:3.25px;fill:#4b2c69">tear line</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">

@@ -4,20 +4,33 @@
  "sources": [
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/dieline.json",
-   "commit": null,
-   "sha256": "e124911ce785d27fe73988b0c15f67604cb365e625697da18d23f0a7a592fed3"
+   "sha256": "e124911ce785d27fe73988b0c15f67604cb365e625697da18d23f0a7a592fed3",
+   "commit": "d85b0d902527394fa603b41cdb7c9f3c481cc0b0"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__spartan-pod-guard/art.png",
-   "commit": null,
-   "sha256": "0166e63862cca0a5cd977dcee81a39b25caa573a0d4b2a36fc78ac4103d6c697"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/flat.svg",
+   "sha256": "156fec52f7641f14b3777461f333fffca7d259525d7918055961d9df4d81cbcc",
+   "commit": "bf05528",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__spartan-pod-guard/face.png",
+   "sha256": "1a01c29587f810f9b933fc93243a3f2e8918f3e9042101f7b8588aa6ff467079",
+   "commit": "9a626ed3fe27887e1087e38186696a79fd61a4e7"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/spartan-pod-guard/spartan-pod-guard_master.jpg",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "c164b58412f2025b56764a838b262db54ecfe2281f387833e7e3815b1ea6bba3",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "30699de1ed4399ed008afd6a9640875b110b2725224adf29a1cfb61ebdf6982c",
+  "sha256": "c59602cc4fb25c599e87835f59779f5673abf28b5f3bf8e42b22eb05f28376a9",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 2.2217,
@@ -200,14 +213,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/dieline.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/dieline.json",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f3/tmp/toys__spartan-pod-guard/art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:20:47Z"
- }
+  "made": "2026-12-17T20:40:09Z"
+ },
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__spartan-pod-guard --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

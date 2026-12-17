@@ -1,16 +1,33 @@
 """W1 face-extraction helpers."""
+# --- provenance paths (added by the provenance audit) -------------------------------------------
+# This script first ran from a session scratchpad. Paths now resolve from the environment:
+#   VP_MASTERS  checkout holding the masters (codex/vendor-production @ 3fc7db0; default: this repo)
+#   VP_QUEUE    vendor queue JSON (default: <repo>/coordination/vendor/queue/queue.json)
+#   VP_SCRATCH  working folder for intermediates (default: <vendor-production>/_scratch, untracked)
+import os as _os, sys as _sys
+from pathlib import Path as _Path
+def _repo_root():
+    p = _os.path.dirname(_os.path.abspath(__file__))
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, '.git')):
+        p = _os.path.dirname(p)
+    return p
+_VP = _os.path.join(_repo_root(), 'art-source/shelf-atlas/display-lab/studies/claude/vendor-production')
+_MASTERS = _os.environ.get('VP_MASTERS', _repo_root())
+_QUEUE = _os.environ.get('VP_QUEUE', _os.path.join(_repo_root(), 'coordination/vendor/queue/queue.json'))
+_SCR = _os.environ.get('VP_SCRATCH', _os.path.join(_VP, '_scratch'))
+# -------------------------------------------------------------------------------------------------
 import hashlib, json, os, subprocess, math
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 
-SRC = '/tmp/claude-0/s/188646723268/scratchpad/vpsrc'
+SRC = _MASTERS
 REPO = '/home/user/esper-elfy-bopis'
 VP = REPO + '/art-source/shelf-atlas/display-lab/studies/claude/vendor-production'
 FACES = VP + '/derivatives/faces'
 TOOLS = VP + '/tools'
-PY = '/tmp/claude-0/s/188646723268/scratchpad/vp/bin/python'
+PY = _sys.executable
 COMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
-Q = json.load(open('/tmp/claude-0/s/188646723268/scratchpad/queue.json'))
+Q = json.load(open(_QUEUE))
 
 
 def task(job):
@@ -117,7 +134,7 @@ def prov(job, out_path, master, master_path, method, quad=None, extra=None):
 def lettering(job, spec):
     """Build type.svg + type-outlined.svg (+ render type.png for proof)."""
     d = outdir(job)
-    sp = os.path.join('/tmp/claude-0/s/188646723268/scratchpad/w10', job.replace('/', '__') + '-type.json')
+    sp = os.path.join((_SCR + '/w10'), job.replace('/', '__') + '-type.json')
     json.dump(spec, open(sp, 'w'), indent=2)
     run(TOOLS + '/lettering.py', 'build', sp, '--out', d)
     stem = spec['name']
@@ -137,7 +154,7 @@ def lettering(job, spec):
             open(os.path.join(d, tgt), 'w').write(txt + '\n')
             os.remove(p)
     import cairosvg
-    png = '/tmp/claude-0/s/188646723268/scratchpad/w10/' + job.replace('/', '__') + '-type.png'
+    png = (_SCR + '/w10/') + job.replace('/', '__') + '-type.png'
     cairosvg.svg2png(url=os.path.join(d, 'type-outlined.svg'), write_to=png, output_height=400)
     return png
 
