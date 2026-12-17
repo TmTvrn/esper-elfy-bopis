@@ -67,3 +67,15 @@ Mirrorwight needs light through the middle of its mirror. The slit pupils under 
 ![Two rows of small and full-size views](manor-and-gesture-stamps.webp)
 
 See also [the fourth group of fitted figures](neon-04/), [the fifth group](neon-05/) and [the sixth group](neon-06/).
+
+### A game of chance and a clockwork messenger
+
+Vug wears a seam of purple mineral through its cloak. Lucky Sevenfold balances tiles across an open fan. Amber Spile's branch passes beneath the leaves of the wall above. Lowering the stand and the figure together by 8 mm made room for the crown.
+
+![Compare Vug, Lucky Sevenfold and Amber Spile with their prints and earlier toys](treasures-casts.webp)
+
+Look for the stars at the points of Comethorn's hat and the light through the key on Windup Envoy. The key now clears the back of the shelf and both feet rest on the riser.
+
+![Comethorn and Windup Envoy from the front, side and back](clockwork-casts.webp)
+
+![The five toys at full size and at the size of a shelf ticket](treasures-and-clockwork-stamps.webp)

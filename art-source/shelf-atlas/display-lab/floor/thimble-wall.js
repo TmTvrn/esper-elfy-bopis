@@ -187,7 +187,7 @@ function build({box,put,ball,logo,figure,label,art}){
   figure('petal_piper',x,y+.041,1.189,.907,-.326)
   terrace(1.401,3.824,1.181,.959)
   figure('peony',1.401,3.841,.982,1.373,-.293)
-  figure('amber_spile',-2.534,1.906,1.074,1.107,.209)
+  figure('amber_spile',-2.534,1.898,1.074,1.107,.209)
   figure('mountain_pell',1.769,1.905,.925,1.219,-.146)
   figure('resin',-.847,1.905,1.029,.613,.336)
   figure('puffclock',2.648,2.267,.994,.828,facing.puffclock)

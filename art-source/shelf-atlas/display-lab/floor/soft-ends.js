@@ -68,7 +68,7 @@ export function stitchEnd(kit){
   box(x,1.111,.247,.594,.089,.39,rose)
   box(x,1.142,.276,.613,.046,.434,apricot)
   for(let i=-2;i<=2;i++)put('bead',x+i*.112,1.102,.46,.132,.106,.079,i%2?cream:coral)
-  figure('strawhollow',x,1.165,.301,.532,.031)
+  figure('strawhollow',x,1.165,.35,.532,.031)
   // A spool and a loop of unspooling thread bridge the two cubbies.
   spool(.145,.502,.407,.163,.154,.331,[rose,berry],9)
   const loop=[[.207,.725,.44],[.245,.812,.448],[.22,.886,.45],[.139,.889,.452],

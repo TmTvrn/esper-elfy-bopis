@@ -1,3 +1,4 @@
+import {packedCube} from './packed-cube.js'
 // Drippet, Gallery 14. A private cast study based on casting/refs/wax_wailer.jpg.
 // Dimensions here are millimetres. In the lab a cast spans one unit, stands
 // on y=0 and faces +Z. The original cast stays in scenery/loop.glb.
@@ -49,6 +50,8 @@ import { sidelongCast } from './sidelong-cast.js'
 import { vugCast } from './vug-cast.js'
 import { comethornCast } from './comethorn-cast.js'
 import { windupEnvoyCast } from './windup-envoy-cast.js'
+import { luckySevenfoldCast } from './lucky-sevenfold-cast.js'
+import { amberSpileCast } from './amber-spile-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -255,6 +258,7 @@ export function drippet(){
 // identical cast while the source loader keeps its full original pack.
 export function castGeometry(toy,original=false){
   if(original)return toy.geometry
+  if(toy.geometry&&toy.userData.model==='cube_savant')return packedCube(toy.geometry)
   if(toy.userData.model==='bell_crawler')return bellCast()
   if(toy.userData.model==='peony')return peonyCast()
   if(toy.userData.model==='brack')return brackCast()
@@ -302,6 +306,8 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='vug')return vugCast()
   if(toy.userData.model==='comethorn')return comethornCast()
   if(toy.userData.model==='windup_envoy')return windupEnvoyCast()
+  if(toy.userData.model==='lucky_sevenfold')return luckySevenfoldCast()
+  if(toy.userData.model==='amber_spile')return amberSpileCast()
   if(toy.userData.model==='fangvial')return fangvialCast()
   if(toy.userData.model==='globbo_prime')return globboCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry

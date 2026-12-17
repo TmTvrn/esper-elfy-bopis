@@ -73,23 +73,13 @@ export function puzzleEnd(kit){
   }
   figure('spiral_stitcher',0,1.029,.306,.647,.1)
 
-  // The sphinx's curling tail reads in profile. Above it the savant
-  // suspends a little red wire cube around the dark bead in its pose.
+  // The red cube belongs to the figure in both installed editions so it
+  // follows Vessa into the shopper’s hand. Keep the shelf clear around it.
   figure('sphinxrechaun_3d',.6,.818,.298,.396,-1.22)
   figure('sphinxrechaun_pots_3d',.6,.818,.455,.426)
   box(.591,1.229,.209,.464,.039,.313,teal)
   box(.591,1.247,.209,.455,.012,.327,sky)
-  figure('cube_savant',.637,1.255,.279,.431,-.13)
-  for(const k of [-1,1]){
-    const x=.579+.059*k,y=1.638+.052*k
-    for(const j of [-1,1]){
-      const z=.307+.056*j
-      box(.579,y-.012*j,z,.127,.012,.012,scarlet)
-      box(x,1.638-.012*j,z,.012,.113,.012,scarlet)
-      box(x,1.638+.052*j,.307,.012,.012,.118,scarlet,.213)
-      ball(x,1.626+.052*j,.363,.022,gold)
-    }
-  }
+  figure('cube_savant',.637,1.253,.279,.431,-.13)
 }
 
 // 031. The 3–2 scoreboard over the original glass arena becomes the

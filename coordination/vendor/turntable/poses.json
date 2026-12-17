@@ -120,5 +120,17 @@
   "spore_piper":        { "yaw":  26, "pitch":  8, "color": "#daff72" },
   "huskwing":           { "yaw":  18, "pitch":  7, "color": "#f5829e" },
   "sidelong":           { "yaw":  16, "pitch":  7, "color": "#eccd7e" },
-  "mirrorwight":        { "yaw":  -4, "pitch":  8, "color": "#ccd8ff" }
+  "mirrorwight":        { "yaw":  -4, "pitch":  8, "color": "#ccd8ff" },
+  "horned_hulk":        { "yaw":  18, "pitch": 14, "color": "#73f9f2" },
+  "tar_glutton":        { "yaw": -12, "pitch": 16, "color": "#f8b2d6" },
+  "scrollforge":        { "yaw":  40, "pitch": 11, "color": "#ffb367" },
+  "star_gloom":         { "yaw":  -3, "pitch": 14, "color": "#ffdf56" },
+  "maw_maiden":         { "yaw":   8, "pitch":  9, "color": "#ff8b98" },
+  "barbel_sage":        { "yaw":  16, "pitch": 11, "color": "#c9df8b" },
+  "grin_sack":          { "yaw":  15, "pitch": 15, "color": "#ffc17a" },
+  "nightgrin":          { "yaw": -18, "pitch": 17, "color": "#d3ff83" },
+  "shalegrin":          { "yaw":   0, "pitch": 17, "color": "#ffcd8d" },
+  "vug":                { "yaw":  16, "pitch": 18, "color": "#dd9afe" },
+  "comethorn":          { "yaw": -31, "pitch": 13, "color": "#ffe953" },
+  "windup_envoy":       { "yaw":  19, "pitch": 15, "color": "#ffb755" }
 }

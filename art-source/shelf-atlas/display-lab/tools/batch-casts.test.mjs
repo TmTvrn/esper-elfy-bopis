@@ -43,7 +43,7 @@ function register(model,geometry,doubleSided=false,targets=aims){
 
 // The incoming GLBs are only read as data. The loader is used exclusively
 // for the installed reference packs and competing figures in the aisle.
-const originals=new Map(),glassParts=new Map()
+const originals=new Map(),glassParts=new Map(),fallbacks=new Map()
 for(const pack of packs){
   const b=readFileSync(new URL('../scenery/'+pack+'.glb',import.meta.url))
   const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
@@ -53,6 +53,8 @@ for(const pack of packs){
       const parts=mesh.userData.glass?glassParts:originals
       assert.ok(baked&&!parts.has(model),model)
       parts.set(model,mesh.geometry)
+      // Puzzle Palace's red cage now travels with the fallback figure.
+      if(model==='cube_savant')fallbacks.set(model,castGeometry(mesh))
     }else if(baked)register(model,castGeometry(mesh))
   }
 }
@@ -159,14 +161,20 @@ const vendorBounds={
   lantern_jackal:[.793,1,.536],spore_piper:[1,.961,.578],
   horned_hulk:[1,.934,.608],tar_glutton:[1,.932,.747],star_gloom:[.891,1,.498],
   maw_maiden:[.866,1,.801],barbel_sage:[.744,1,.650],grin_sack:[.774,1,.626],
-  nightgrin:[.910,1,.508],shalegrin:[.834,1,.855]
+  nightgrin:[.910,1,.508],shalegrin:[.834,1,.855],
+  frill_gulper:[1,.977,.942],chitinarch:[.838,1,.854],arc_welder:[1,.956,.646],
+  cube_savant:[.445,1,.243],strawhollow:[1,.933,.461],scrapjaw:[.987,1,.987],
+  shield_hulk:[1,.756,.938],flesh_cabinet:[.424,1,.400],rope_pudding:[1,.934,.809]
 }
 // Groundkeep's reef, Dahl's lightning and Isolde's snow used to reach
 // into the figures. Check the supporting discs as well as the decoration.
 const supports={
   porthole_golem:{size:1.446,gap:.025},
   jet_knuckle:{size:.912,gap:.005},
-  frost_puff:{size:1.294,gap:.035}
+  frost_puff:{size:1.294,gap:.035},
+  cube_savant:{size:.431,gap:.004,type:'box'},
+  strawhollow:{size:.532,gap:.009,type:'box'},
+  scrapjaw:{size:.504,gap:.013,type:'box'}
 }
 const sizes=g=>{
   g.computeBoundingBox()
@@ -227,7 +235,7 @@ for(const [i,[name,edition]] of editions.entries()){
       assert.deepEqual(crossings,[])
       assert.equal(groups.length,({
         orbit_raver:2,roe:8,tundra_belle:5,chrome_splat:6,
-        mercury_juggler:9,bubble_wisp:4,tide_reeler:10,spore_piper:13,tar_glutton:8
+        mercury_juggler:9,bubble_wisp:4,tide_reeler:10,spore_piper:13,tar_glutton:8,arc_welder:10
       })[id]??1)
     }
     if(target)assert.ok(size.every((n,i)=>Math.abs(n-target[i])<.001),'portrait bounds '+target+' vs '+size)
@@ -239,7 +247,9 @@ for(const [i,[name,edition]] of editions.entries()){
     for(const p of byModel.get(id)){
       // Check both sides of the comparison. Some characters hover so an
       // empty neighbourhood is legal. Small positive values are plinth gaps.
-      for(const [name,g] of [['study',geometry],['packed',source]]){
+      const variants=[['study',geometry],['packed',source]]
+      if(fallbacks.has(id))variants.push(['fallback',fallbacks.get(id)])
+      for(const [name,g] of variants){
         const nearby=clearances(g,p)
         if(edition===approved&&id==='barbel_sage'){
           assert.equal(nearby[0]?.type,'box')
@@ -250,7 +260,7 @@ for(const [i,[name,edition]] of editions.entries()){
           assert.ok(gem?.distance>.01,'Shalegrin crowds the dig tray')
         }
         if(edition===approved&&p.size===supports[id]?.size){
-          assert.equal(nearby[0]?.type,'rod',id+' missing support')
+          assert.equal(nearby[0]?.type,supports[id].type??'rod',id+' missing support')
           assert.ok(Math.abs(nearby[0].distance)<1e-6,id+' floats above support')
           assert.ok(nearby.slice(1).every(n=>n.distance>supports[id].gap),id+' blocked by decoration')
         }

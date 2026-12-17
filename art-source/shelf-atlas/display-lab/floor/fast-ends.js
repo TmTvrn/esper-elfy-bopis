@@ -177,14 +177,14 @@ export function pitEnd(kit){
   }
   for(let i=0;i<2;i++)for(let j=0;j<10;j++)
     box((j-4.5)*.054,.985+i*.028,.529,.054,.027,.009,(i+j)%2?navy:paper)
-  figure('scrapjaw',0,1.026,.285,.504,-.08)
+  figure('scrapjaw',0,1.026,.302,.504,-.08)
 
   // A two-loop winding key peeks up at an angle behind the rear axle.
-  box(-.141,1.483,.208,.051,.285,.046,gold,0,0,.465)
+  box(-.141,1.483,.167,.051,.285,.046,gold,0,0,.465)
   for(const s of [-1,1]){
     const x=-.2+s*.066,y=1.596+s*.033
-    disc(x,y,.212,.138,orange)
-    disc(x,y,.231,.122,gold)
-    disc(x,y,.25,.067,blue)
+    disc(x,y,.171,.138,orange)
+    disc(x,y,.19,.122,gold)
+    disc(x,y,.209,.067,blue)
   }
 }
