@@ -27,3 +27,16 @@ node coordination/vendor/roster/build.mjs --check
 ```
 
 The builder reads the [custom selector](../../../art-source/shelf-atlas/display-lab/floor/drippet.js), [GLB selector](../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js), the first 13 manifest entries, Batch 5 and new deliveries in `studies/neon/vendor-art/sculpts/`. It rewrites only `inventory.tsv` and `next.md`. The check compares both without writing. If the selector format changes, update the small source reader before refreshing.
+
+## Check a new Neon export
+
+Run the raw mesh check on the exported 1024 px, four-map GLB before publishing. This small tool uses the same reader and mesh tests as the store. Node 24 is sufficient. No installed game or Blender is needed.
+
+```sh
+cd art-source/shelf-atlas/display-lab
+node tools/check-vendor-mesh.mjs studies/neon/vendor-art/sculpts/lantern_jackal/lantern_jackal.glb
+```
+
+You can pass several files. Each basename must match the model ID. A nonzero exit means one or more need review. After welding UV seams by position, an edge must belong to exactly two triangles running in opposite directions. The diagnostic reports both zero-based triangle numbers and endpoint positions so the artist can locate a cap, flipped panel or open seam. It also checks indices, textures, normals, manifold vertices, shell orientation and UVs. Keep the separate checks for size, contact, image identity and placement.
+
+The historical Zippermaw and Gear Widow inputs demonstrate why this is useful. For example, the first conflicting edge on Gear Widow joins triangles 1996 and 1998. Their original GLBs stay available. Runtime repairs belong to the finishing layer.
