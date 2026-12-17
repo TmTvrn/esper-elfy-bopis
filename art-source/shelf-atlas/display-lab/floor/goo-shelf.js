@@ -39,9 +39,9 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
   // Dispenser on the left. Wavy fluid, clear grab rails, a huge button
   // and a bubbling flask-shaped laboratory as the creature's play area.
   const cx=-2.095
-  strip(cx,1.607,.082,1.581,1.872,.066,ink)
-  disc(cx,1.476,.125,1.511,teal)
-  disc(cx,1.476,.168,1.338,berry)
+  strip(cx,1.607,.056,1.581,1.872,.018,ink)
+  disc(cx,1.476,.076,1.511,teal)
+  disc(cx,1.476,.097,1.338,berry)
   for(const side of [-1,1]){
     const x=cx+side*.704
     tank(x,1.534,.347,.083,1.513,teal)
@@ -62,7 +62,7 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
     disc(cx+a-.01,b+.012,.269,d*.55,teal)
   }
   for(let j=0;j<3;j++)strip(cx,.795+j*.051,.332,1.484-.159*j,.056,.559, [rose,lime,grass][j])
-  figure('mudmaw',cx,1.068,.356,.682,.031)
+  figure('mudmaw',cx,1.079,.384,.623,.031)
   put('bead',cx,1.005,.337,1.003,.168,.592,lime)
   for(let i=0;i<4;i++)droop(cx-.485+i*.27,.954,.626,.032,.025+i*.034,lime)
   // Mini lab. Slime travels through a clear tube over the packaging line.
@@ -72,15 +72,15 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
   // Five tanks share the mini lab. Swarmhusk joins from the capsule window.
   const labTanks=[-.85,-.175,.5,1.175,1.85]
   for(const x of labTanks){
-    tank(x,1.488,.342,.128,.173,teal)
-    tank(x,1.416,.342,.206,.045,gold)
-    droop(x,1.398,.362,.028,.058,lime)
+    tank(x,1.527,.342,.128,.091,teal)
+    tank(x,1.491,.342,.206,.045,gold)
+    droop(x,1.473,.362,.028,.046,lime)
   }
   for(const [i,id] of ['spout_tortoise','bubblepox','tar_glutton','fangvial','swarmhusk'].entries()){
     const x=labTanks[i]
     tank(x,.846,.35,.521,.163,i%2?berry:teal)
     tank(x,.924,.35,.539,.037,i%2?rose:mint)
-    figure(id,x,.943,.349,[.434,.435,.53,.469,.38][i],i===2?-.31:.028)
+    figure(id,x,.943,.349,[.434,.435,.443,.469,.38][i],i===2?-.31:.028)
   }
   strip(0,.687,.328,5.925,.112,.628,ink)
   for(let i=0;i<36;i++)disc(-2.863+.164*i,.687,.651,.073,i%2?grass:lime)

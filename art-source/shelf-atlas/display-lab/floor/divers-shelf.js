@@ -52,7 +52,8 @@ export function wreckDivers({box,put,ball,art,logo,figure,label}){
   for(const s of [-1,1]){
     box(2.92*s,1.36,.25,.069,2.601,.452,brass)
     box(2.919*s,1.364,.484,.032,2.597,.025,orange)
-    box(1.518*s,1.348,.196,.061,2.533,.295,sea)
+    // Keep the deep-sea band behind the pulley’s swinging weight.
+    box(1.518*s,1.348,.097,.061,2.533,.097,sea)
     for(let i=0;i<7;i++)ball(2.918*s,.241+i*.37,.509,.048,lemon)
   }
 
@@ -187,7 +188,7 @@ export function wreckDivers({box,put,ball,art,logo,figure,label}){
     box(x,y-.043,.335,1.264,.089,.568,ink)
     box(x,y-.022,.621,1.247,.031,.021,orange)
     put('bulb',x,y,.351,1.054,.077,.49,color)
-    if(i)figure('siphon_3d',x,y+.039,.395,.789,-.482)
+    if(i)figure('siphon_3d',x,y+.039,.395,.771,-.482)
     else figure('sever_3d',x,y+.039,.356,.974,-1.206)
   }
   box(twins,.775,.331,1.282,.148,.593,orange)

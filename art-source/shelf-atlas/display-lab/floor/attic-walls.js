@@ -163,7 +163,7 @@ function rooms({box,put,ball,figure}) {
       put('gem',x,high+.657,1.131,.097,.235,.102,gold)
     }else{
       box(x,high+.896,.769,.506,1.241,.051,i<0?grape:teal)
-      figure(i<0?'huskwing':'sidelong',x,high+.342,1.056,1.132,i<0?-.161:-.723)
+      figure(i<0?'huskwing':'sidelong',x,high+.342,i<0?1.056:1.098,1.132,i<0?-.161:-.723)
     }
   }
   box(2.24,high+.164,.83,1.754,.31,.745,rose)
@@ -208,9 +208,11 @@ function wardrobe({box,put,ball,figure,logo},x,side) {
     put('spire',v,3.334,1.145,.468,1.077,.545,[grape,sky,rose][j],0,0,-.113*side)
     put('gem',v+.029,3.205,1.361,.098,.153,.09,gold)
   }
-  box(u,3.369,.859,1.386,1.341,.116,base)
-  put('rod',u,3.393,.953,1.217,.042,1.187,night?grape:blush,half)
-  put('rod',u,3.383,.981,1.143,.036,1.106,night?sky:ivory,half)
+  // The day mirror sits flush in the panel, behind the spread of thorns.
+  const face=night?.917:.788
+  box(u,3.369,night?.859:.775,1.386,1.341,night?.116:.026,base)
+  put('rod',u,3.393,face+.036,1.217,.042,1.187,night?grape:blush,half)
+  put('rod',u,3.383,face+.064,1.143,.036,1.106,night?sky:ivory,half)
   for(const k of [-1,1]){
     put('rod',u+k*.629,3.375,1.028,.055,1.292,.055,gold)
     ball(u+k*.629,3.941,1.028,.092,trim)
@@ -224,12 +226,14 @@ function wardrobe({box,put,ball,figure,logo},x,side) {
     figure('hushkeeper',u,2.875,1.279,1.028,-.481)
     logo('afterlight',u,4.032,1.403,1.113,.334)
   }else{
-    for(let i=-4;i<=4;i++){
-      const v=u+.146*i,h=2.907+.017*i*i
-      put('bead',v,h,1.172,.243,.34,.28,i%2?teal:moss)
-      if(i%2||!i)ball(v,h+.098,1.291,.109,rose)
+    // Frame both editions of Thornwail with two curved rose hedges.
+    for(const k of [-1,1])for(let i=0;i<3;i++){
+      const v=u+k*(.384+.094*i),h=2.935+.097*i
+      put('bead',v,h,1.121,.217,.246,.236,i%2?teal:moss,0,0,k*.372)
+      ball(v,h+.067,1.214,.101,rose)
+      ball(v-.021*k,h+.084,1.252,.042,blush)
     }
-    figure('thornwail',u,2.892,1.334,1.107,.53)
+    figure('thornwail',u,2.871,1.322,1.018,.478)
     logo('dollhouse',u,4.032,1.403,1.078,.319)
   }
 }

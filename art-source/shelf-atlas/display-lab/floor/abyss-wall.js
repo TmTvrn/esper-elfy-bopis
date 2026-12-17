@@ -13,13 +13,15 @@ const {sin,cos}=Math
 // of pearls runs up the lid and spills down over the lock on the front.
 function treasure({put,box,ball,figure},x) {
   const y=1.745
-  for(const [z,w,h,c] of [[.439,1.427,.989,brass],[.492,1.378,.922,gold],
-    [.55,1.233,.819,violet],[.594,1.079,.73,ink]]){
-    box(x,y+.713,z,w,h,.087,c,-.195)
+  // Tilt the lid from its actual rear edge. Its lining clears the shell
+  // behind Maru while the gold hinge meets the coral lip at the base.
+  for(const [z,w,h,c] of [[.298,1.427,.989,brass],[.351,1.378,.922,gold],
+    [.409,1.233,.819,violet],[.453,1.079,.73,ink]]){
+    box(x,y+.713,z,w,h,.087,c,-.36)
   }
   for(const k of [-1,1]){
-    put('rod',x+.466*k,y+.357,.668,.11,.249,.118,brass,0,0,half)
-    for(let i=0;i<4;i++)ball(x+.642*k,y+.467+.177*i,.632-.031*i,.069,shell)
+    put('rod',x+.466*k,y+.357,.569,.11,.249,.118,brass,0,0,half)
+    for(let i=0;i<4;i++)ball(x+.642*k,y+.467+.177*i,.502-.065*i,.069,shell)
     put('bead',x+.456*k,y+.046,.954,.251,.19,.214,brass)
   }
   for(const [h,w,H,d,c] of [[.099,1.281,.098,.82,gold],[.218,1.245,.201,.76,violet],
@@ -149,7 +151,7 @@ function reef(api){
   put('rod',5.533,3.018,.428,.758,.317,.758,red,0,0,half)
   put('bead',5.689,3.018,.428,.25,.576,.582,ice)
   for(let j=0;j<3;j++)box(1.924+j*.162,2.948,.495,.086,.521,.091,ink,0,0,-.16)
-  for(const [v,d,c] of [[.484,2.361,ink],[.544,2.222,gold],[.605,1.913,deep]])disc(cap,3.047,v,d,c)
+  for(const [v,d,c] of [[.444,2.361,ink],[.504,2.222,gold],[.565,1.913,deep]])disc(cap,3.047,v,d,c)
   for(let i=0;i<12;i++){
     const a=i*Math.PI/6
     ball(cap+1.03*Math.sin(a),3.047+1.03*Math.cos(a),.585,.085,paper)

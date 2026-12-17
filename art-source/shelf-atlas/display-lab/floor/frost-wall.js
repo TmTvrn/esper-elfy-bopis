@@ -54,19 +54,21 @@ function expedition({box,put,ball,art,figure,logo,label}){
   logo('frost',-1.291,2.886,1.28,.707,.228)
 
   // An uneven faceted arch with a broken line of icicles on its inside.
+  // Keep the relief behind the crown of Thunderbud. The four loose
+  // sparkles hang outside the silhouettes of both expedition figures.
   const cx=1.487
   for(let i=0;i<=14;i++){
     const a=Math.PI*i/14,x=cx+1.276*Math.cos(a),y=2.143+2.047*Math.sin(a)
     const rot=Math.atan2(1.276*Math.sin(a),2.047*Math.cos(a))
-    box(x,y,.433,.427,.555,.49,i%3?glass:ice,0,0,rot)
-    put('gem',x,y,.711,.461,.807,.31,i%2?ice:light,0,0,rot)
-    if(i>=4&&i<=10)put('spire',x,y-.241,.625,.167,.408+.226*(i%3),.122,ice,Math.PI)
-    if(i%2)ball(x,y,.872,.079,white)
+    box(x,y,.289,.427,.555,.268,i%3?glass:ice,0,0,rot)
+    put('gem',x,y,.464,.461,.807,.186,i%2?ice:light,0,0,rot)
+    if(i>=4&&i<=10)put('spire',x,y-.241,.392,.167,.408+.226*(i%3),.122,ice,Math.PI)
+    if(i%2)ball(x,y,.572,.079,white)
   }
   for(let i=0;i<13;i++)snow(.096+.228*i,1.939+.048*Math.sin(i*1.74),1.279,.378)
-  figure(cloud,.987,1.963,.97,1.574,.049)
-  figure(skater,2.208,1.922,1.202,1.294,-.101)
-  for(const [x,y] of [[.551,3.114],[1.816,3.446],[2.145,2.814],[2.609,2.484]]){
+  figure(cloud,.987,1.963,.974,1.574,.049)
+  figure(skater,2.208,1.928,1.202,1.294,-.101)
+  for(const [x,y] of [[.274,3.114],[1.816,3.446],[2.622,2.983],[2.698,2.484]]){
     put('gem',x,y,1.066,.054,.273,.049,white)
     put('gem',x,y,1.066,.049,.188,.047,white,0,0,half)
   }
@@ -142,7 +144,7 @@ function expedition({box,put,ball,art,figure,logo,label}){
   for(let j=0;j<3;j++)box(-1.174+j*.243,1.579,1.068,.169,.174,.059,lake)
   box(-1.398,1.496,1.063,.185,.339,.056,tangerine)
   for(let j=0;j<4;j++)box(-1.398,1.096+j*.068,1.304-j*.068,.246,.061,.115,night)
-  figure(skater,-.376,1.084,1.277,.658,.235)
+  figure(skater,-.376,1.084,1.277,.614,.235)
   box(-1.53,1.785,.787,2.95,.141,1.455,ice)
   tag('RESEARCH STATION',-1.317,1.785,1.904,.127,white,night)
   for(let j=0;j<9;j++)snow(-2.781+j*.301,1.883+.043*j,.711,.415)
