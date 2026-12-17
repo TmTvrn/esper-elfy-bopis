@@ -1,0 +1,21 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "slug": "mikes-hidden-workshop",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/mikes-hidden-workshop/mikes-hidden-workshop_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/mikes-hidden-workshop/mikes-hidden-workshop_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/studies/mikes-hidden-workshop.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mikes-garage/mikes-garage-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/dream-works/dream-works-logo.png",
+    "art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 838267,
+  "sha256": "beb69e3ec54cac5093372512ffbac655ea3fb3b602b665245207c63a7a2d8675",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Convincing life-size toy-store rock-slab arch with overhead segmented door and four slim amber lights, twin black sconce lamps, recessed left glass diorama framed in converging slate and honey wood, amber floor light rail, and lime spill onto the right floor/rib. Clear flat floor and open sightline directly to Mab Milktooth on a plum plinth with boxes below plus glowing green kits and violet lidded tubs on the right shelving. Zero entrance lettering, zero garage/remodeling ad copy, zero cars, zero shoppers, zero Earth animals, zero rejected logos.",
+  "prompt": "Photograph one convincing life-size themed interior in a toy store. Wide 16:9, level, at cart height, just before the bright cross-aisle turns into a secret workshop. Use the first reference’s leaning slabs to form a wide, irregular charcoal arch around a recessed opening. Put the segmented door fully overhead with its four slim amber lights still visible. Two small black lamps wash the jambs with warmth. The lit aisle floor runs continuously into the passage and out the other end. Keep a clear opening and a line of sight to the toys beyond.\n\nIn the left wall inset a deep glass display, with the second reference’s layered slate and honey-toned wood converging on a tiny model of the room ahead. Repeat the tilt of the entrance stone at miniature scale. One thin rail of amber light leads from this case to the reveal. At right, let the last black rib catch a lime reflection from the first goo shelf beyond it.\n\nBeyond the arch the ceiling opens up. In cool white light isolate the tooth-headed collectible on a plum plinth and show the boxes below. On the opposite wall repeat a short run of glowing green kits and violet lidded tubs, enough to recognize a shop. Keep the lighting on faces and label bands neutral. No lettering on the entrance, no garage advertising, cars, superhero symbols, recognizable Earth scenery, shoppers, fog, steps or blocked sightlines."
+}

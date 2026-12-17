@@ -1,0 +1,19 @@
+{
+  "lane": "04-gardening-plants-ecosystems",
+  "slug": "earth-love-rootlight",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/04-gardening-plants-ecosystems/earth-love-rootlight/earth-love-rootlight_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/earth-love-rootlight.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/earth-love/earth-love-logo.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 757441,
+  "sha256": "3adab4a3b49409eeece7a45ce17895e0888ba7a6dafe1b2df2f5234f1a6ca175",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Tactile growth-model mechanic is immediately legible: blunt brass trowel with wooden handle sits in a clearly notched 3-stop brass track along the left rim of the pointed green leaf case, paired with a cutaway window split by a crisp horizontal soil line. Above the line rises an unmistakable alien magenta bloom with three hollow loop petals and amber bead cluster; below, bright golden roots branch in relief through dark pebbled resin, meeting the upper stem cleanly at the soil line. Clean cream 'Rootlight' wordmark on the lower rim against charcoal; zero Earth flower species, zero Earth animals, zero service copy or extra lettering.",
+  "prompt": "A tactile tabletop growth model in a pointed green leaf case. A horizontal soil line splits a translucent cutaway panel. Above, one giant dew-beaded magenta bloom with three hollow loop petals and amber beads. Below, bright branching gold roots emerge in relief from dark pebbled resin. Let the upper and lower stems meet exactly across the line. A short blunt brass trowel with a wood handle rides in a three-stop slot on the left edge. Each step reveals another root and raises one petal. Frame the transparent window with a narrow curl of dark green and a cream “Rootlight” wordmark on the rim. Use the reference for light, layering and texture. No Earth flower species, service copy or extra lettering. Show the whole object against charcoal."
+}

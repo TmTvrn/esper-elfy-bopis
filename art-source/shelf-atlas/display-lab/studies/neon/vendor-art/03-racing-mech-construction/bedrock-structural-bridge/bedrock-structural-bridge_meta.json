@@ -1,0 +1,21 @@
+{
+  "lane": "03-racing-mech-construction",
+  "slug": "bedrock-structural-bridge",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/bedrock-structural-bridge/bedrock-structural-bridge_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/bedrock-structural-bridge.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bedrock-structural/bedrock-structural-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/bedrock-structural/bedrock-structural-scene.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/steven-casteel/steven-casteel-ivory-mechanics.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 752708,
+  "sha256": "116dc34fd4a86262a31f7d69424adc198fa4243caba5240e11a5780a1277a969",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (pass 1). Studio photograph of landscape open-window bridge carton framed by deep green backdrop and exposed stone. Monumental capital B left pier stacks five interlocking textured strata in exact top-to-bottom order (charcoal, pale sandstone, terracotta, dark olive, cream) with both B openings clear and matching stepped right landing. Raised ivory span shows recessed screws, chamfers, exposed round brass pivot and sliding linkage, molded BEDROCK / STRUCTURAL lettering, slim die-cut canyon below, and LIFT BRIDGE on the bottom rail. Zero extra text, service copy, or Earth animals.",
+  "prompt": "Create a studio photograph of one complete, landscape-format bridge toy carton. Face the wide open window toward the viewer and lift the camera just enough to see the road deck. Use the scene’s deep green backdrop, long horizontal roofline and exposed stone edges to frame the model. Let lightly raking light reveal the textures and grounded shadows of actual molded pieces.\n\nBuild the left pier as the reference’s monumental capital B. Make it from five interlocking strata in order from top to bottom, charcoal, pale sandstone, terracotta, dark olive and cream. The uneven seams match when stacked. Keep both holes in the B open and its broken-stone relief tactile. Give the right pier a matching stepped landing. Show a broad ivory span raised a few degrees above that landing, still firmly pinned to the left pier. Expose the round brass pivot and a short sliding linkage. Borrow the ivory reference’s recessed screws, soft chamfers and fine panel seams for those moving joints only.\n\nMold “BEDROCK” into the long side beam in the wide reference lettering, with small spaced “STRUCTURAL” below. Print “LIFT BRIDGE” once on the carton’s bottom rail. Cut a slim canyon into the inner card beneath the span to show the crossing. No people, houses, trees, signatures, extra text or website elements."
+}

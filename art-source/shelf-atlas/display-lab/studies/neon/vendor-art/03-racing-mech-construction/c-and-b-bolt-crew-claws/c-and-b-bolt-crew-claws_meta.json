@@ -1,0 +1,21 @@
+{
+  "lane": "03-racing-mech-construction",
+  "slug": "c-and-b-bolt-crew-claws",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/03-racing-mech-construction/c-and-b-bolt-crew-claws/c-and-b-bolt-crew-claws_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/c-and-b-bolt-crew-claws.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/c-and-b/c-and-b-logo.png",
+    "art-source/shelf-atlas/display-lab/prints/logos/bolt-crew.webp",
+    "art-source/shelf-atlas/pack-study/study-02/05/023-02.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 726464,
+  "sha256": "895279e4f977751d3f5c4a3cfd3f7c9ef9c98dbf7d7f323627d72ac13516ba2b",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Approved (regen v2). Crisp closed landscape carton against neutral charcoal with intact BOLT CREW mark, TWIN CLAWS navy strip, and arching yellow mechanical crest arms. Clear blister shows tactile yellow crossbar, articulated graphite arms with silver pins, yellow jaw pads with orange stripes gripping opposing orange tabs on the thick violet hexagonal ring with top triangular notch, cyan inner rim, and open center. Muted yellow host vehicle below; zero service ad copy, phone numbers, or Earth animals. (v1 omitted the top triangular notch on the violet ring; v2 fixed it cleanly.)",
+  "prompt": "Photograph one closed, landscape toy accessory box straight on against neutral charcoal. Keep the complete carton in view with a narrow rim of space. Use the supplied single-line “BOLT CREW” mark intact, with its tire O, yellow and ivory letters and cobalt edge. Set “TWIN CLAWS” in a short navy strip beneath. Make a pair of jointed arms arch around that lettering, their two knuckles and the gap between them defining the crest. Borrow the strong arch and shared lift from the first image. Omit the contractor name and slogans.\n\nFit a detachable crossbar to the yellow crane’s existing top pivot. Mount one articulated claw on each end. Printed low on the box, keep the host crane a muted illustration with the source toy’s yellow chassis, dark cab glazing, heavy tread and yellow wheel hubs. At the pivot the illustration meets the actual brightly colored attachment in a closely formed clear blister. The two arms rise from the common bar, bend inward and grasp opposite ends of a single load. Give the graphite joints silver pins and the yellow jaw pads one orange stripe. Leave both points of contact visible.\n\nThe load is a palm-sized scrap part, a thick violet hexagonal ring with one triangular notch at the top, two opposing orange grip tabs and a cyan inner rim. Keep the hole open to the backing. Light the blister at the edges to keep glare off the mechanism. No furniture, people, service badges, website elements or additional words."
+}
