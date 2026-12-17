@@ -64,18 +64,18 @@ export function expeditionEnd(kit){
     box(x,.786,.493,.112,.025,.012,amber)
   }
   for(const x of [-.55,.498]){
-    for(const z of [.119,.46]){
+    for(const z of [.093,.46]){
       round(x,.775,z,.055,z<.2?.47:.209,wood)
       round(x,z<.2?.965:.842,z,.068,.049,amber)
     }
   }
-  cord(-.55,.978,-.035,.868,.119,.018,paper)
-  cord(-.035,.868,.498,.978,.119,.018,paper)
+  cord(-.55,.978,-.035,.868,.093,.018,paper)
+  cord(-.035,.868,.498,.978,.093,.018,paper)
   cord(-.55,.747,-.02,.576,.465,.024,amber)
   cord(-.02,.576,.498,.747,.465,.024,amber)
   box(0,.629,.491,.768,.146,.042,pine)
   label('MOPLURK',0,.629,.525,0,.703,.111,pine,paper)
-  figure('ranger_gecko',-.155,.8,.286,.718,-.045)
+  figure('ranger_gecko',-.155,.8,.303,.699,-.045)
 
   // The enamel compass on the pack's left shoulder. A pair of small
   // binoculars pokes out of the pocket beneath it.

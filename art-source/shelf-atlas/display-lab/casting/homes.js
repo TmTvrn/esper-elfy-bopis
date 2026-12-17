@@ -1,4 +1,4 @@
-import {batch2} from '../floor/cabinet-casts.js'
+import {batch2,batch3} from '../floor/cabinet-casts.js'
 const el=id=>document.getElementById(id)
 const list=el('list'),detail=el('detail'),query=el('query')
 function make(tag,text,style){
@@ -82,7 +82,11 @@ function show(row,changes){
     }
     detail.append(links)
   }
-  if(Object.hasOwn(batch2,id)||['thumbsquish','voltkin','settee_snarl','wave_sprite','gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
+  if(Object.hasOwn(batch3,id)){
+    const third=new URLSearchParams({visit:entry.home.key,toy:id,cast:'batch3'})
+    detail.append(link('Try the third group study','../floor/?'+third))
+  }
+  if(Object.hasOwn(batch2,id)||Object.hasOwn(batch3,id)||['thumbsquish','voltkin','settee_snarl','wave_sprite','gauge_boiler','magma_ladler','wax_wailer','bell_crawler','peony','brack','mab_milktooth','seam_stalker'].includes(id)){
     const original=new URLSearchParams({visit:entry.home.key,toy:id,cast:'original'})
     detail.append(link('Compare with the original cast','../floor/?'+original))
   }

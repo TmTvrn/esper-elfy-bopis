@@ -63,19 +63,19 @@ export function paperWorks(kit){
     left+=w
   }
 
-  // The pinecone kit has a folded window and a fall leaf insert.
+  // The Lodecone kit has a folded window and a fall leaf insert.
   const nut=2.389
   box(nut,.502,.085,.878,.764,.053,gold)
   box(nut,.508,.123,.834,.709,.022,lemon)
   for(const s of [-1,1]){
     box(nut+s*.414,.519,.334,.043,.654,.447,coral)
-    leaf(nut+s*.304,.642,.159,.214,-s*.526,s<0?jade:red)
+    leaf(nut+s*.31,.642,.147,.214,-s*.526,s<0?jade:red)
   }
   box(nut,.218,.353,.878,.185,.503,teal)
   box(nut,.816,.353,.878,.139,.503,coral)
   logo('paper',nut,.818,.62,.398,.13)
-  label('PINECONE  KIT',nut,.219,.617,0,.727,.119,teal,cream)
-  figure('cone_tusker',nut+.026,.314,.356,.798,-.98)
+  label('LODECONE  KIT',nut,.219,.617,0,.727,.119,teal,cream)
+  figure('cone_tusker',nut+.026,.311,.365,.756,-.98)
 
   // Scrivener stands on a stack of sketchbooks in front of a sheet
   // torn from the top pad. The punch holes follow the margin rule.

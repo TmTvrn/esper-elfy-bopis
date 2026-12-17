@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {approved} from '../floor/cabinet-casts.js'
+import {approved,batch3} from '../floor/cabinet-casts.js'
 import {batchMesh} from './batch-mesh.mjs'
 import {castContacts} from './cast-contacts.mjs'
 
@@ -20,6 +20,9 @@ function checkStudy(id,file,{assemblies=expected[id],...format}={}){
   })
 }
 for(const [id,file] of Object.entries(approved))checkStudy(id,file)
+for(const [id,file] of Object.entries(batch3)){
+  checkStudy(id,file,{assemblies:1,emissive:!['ranger_gecko','stripe_grinner'].includes(id)})
+}
 
 test('separate shells can join in a chain while a single drop stays airborne',()=>{
   const points=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]]

@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {buildFloor} from '../floor/plan.js'
 
-import {cabinetCasts,cabinetPair,batch2,approved,polished} from '../floor/cabinet-casts.js'
+import {cabinetCasts,cabinetPair,batch2,batch3,approved,polished} from '../floor/cabinet-casts.js'
 
 test('the corrected pair shares shelf and pickup defaults only with both files installed',()=>{
   assert.equal(cabinetPair(null,true),cabinetCasts.neon3)
@@ -178,4 +178,15 @@ for(const [name,id,triangles,welded] of studies)test(name+' uses the correct two
   // Regression ceiling for the unedited handoff. A revised bake should
   // aim for zero and must never add overlaps.
   assert.ok(!revised&&id==='mab_milktooth'?pairs.length<=28&&summed<165:pairs.length===0)
+})
+
+test('third group studies stay opt-in and leave other installed editions alone',()=>{
+  const installed=Object.keys(approved)
+  const current=cabinetPair(null,true,installed)
+  assert.deepEqual(cabinetPair('batch3',true,installed),{...current,...batch3})
+  assert.deepEqual(cabinetPair('batch3',false),batch3)
+  for(const [model,path] of Object.entries(batch3)){
+    assert.equal(path,'batch-3/'+model.replaceAll('_','-')+'/'+model+'_b3.glb')
+    assert.ok(!Object.hasOwn(current,model))
+  }
 })

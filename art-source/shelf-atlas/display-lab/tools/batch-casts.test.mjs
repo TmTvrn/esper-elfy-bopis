@@ -9,7 +9,7 @@ import {casting} from './casting.mjs'
 import {batchMesh,checkMesh} from './batch-mesh.mjs'
 import {buildFloor} from '../floor/plan.js'
 import {packs} from '../floor/cast-packs.js'
-import {batch2,polished} from '../floor/cabinet-casts.js'
+import {batch2,polished,batch3} from '../floor/cabinet-casts.js'
 import {tour} from '../floor/tour.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {inspectionTarget,nearestExhibit} from '../floor/inspect.js'
@@ -21,11 +21,12 @@ const {createAim}=await import('../floor/figure-aim.js')
 const {castGeometry}=await import('../floor/drippet.js')
 hook.deregister()
 
-const ids=Object.keys(batch2)
+const editions=[['pilot',batch2],['revised',polished],['third group',batch3]]
+const ids=Object.keys({...batch2,...batch3})
 const {accents,bays,extras,decorate}=buildFloor()
 const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
 const displays=[...bays,...extras]
-const aims=[createAim(extras),createAim(extras)]
+const aims=editions.map(()=>createAim(extras))
 function placement(p){
   return new T.Matrix4().makeRotationY(p.ry).scale(new T.Vector3().setScalar(p.size)).setPosition(p.x,p.y,p.z)
 }
@@ -112,12 +113,17 @@ const sizes=g=>{
   g.computeBoundingBox()
   return g.boundingBox.getSize(new T.Vector3()).toArray()
 }
-for(const [i,edition] of [batch2,polished].entries()){
-  const aim=aims[i],label=i?'revised ':'pilot '
+for(const [i,[name,edition]] of editions.entries()){
+  const aim=aims[i],label=name+' '
   const studies=new Map()
   for(const id of ids){
+    if(!Object.hasOwn(edition,id)){
+      register(id,originals.get(id),false,[aim])
+      continue
+    }
     const path='../studies/neon/'+edition[id]
-    const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id)
+    const model=batchMesh(readFileSync(new URL(path,import.meta.url)),id,
+      {emissive:!['ranger_gecko','stripe_grinner'].includes(id)})
     const geometry=new T.BufferGeometry().setIndex(model.indices)
     geometry.setAttribute('position',new T.Float32BufferAttribute(model.pos.flat(),3))
     register(id,geometry,model.doubleSided,[aim])
@@ -151,7 +157,7 @@ for(const [i,edition] of [batch2,polished].entries()){
 
   test(label+'all study stops permit a direct pickup at walking and cart height',t=>{
     const roster=casting()
-    for(const id of ids){
+    for(const id of Object.keys(edition)){
       const {sites}=roster.find(r=>r.id===id)
       assert.ok(sites.length,id)
       for(const {key} of sites){

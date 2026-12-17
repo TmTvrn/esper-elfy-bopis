@@ -24,6 +24,14 @@ export const batch2={
   hush_behind:'batch-2/hush-behind/hush_behind_b2.glb'
 }
 
+// The next four trials each occupy one shelf. The samples stay opt-in
+// until art, pickup and surface checks pass for that exact file.
+export const batch3={
+  cone_tusker:'batch-3/cone-tusker/cone_tusker_b3.glb',
+  ranger_gecko:'batch-3/ranger-gecko/ranger_gecko_b3.glb',
+  spout_tortoise:'batch-3/spout-tortoise/spout_tortoise_b3.glb'
+}
+
 export const polished={
   moon_harlequin:'batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb',
   bin_brawler:'batch-2/polish/bin-brawler/bin_brawler_b2_refmatch.glb',
@@ -45,6 +53,7 @@ export function cabinetPair(cast,available,installed=[]){
     if(selected.length)return {...(available?cabinetCasts.neon3:{}),...Object.fromEntries(selected)}
   }
   if(cast==='polish')return available?{...cabinetCasts.neon3,...polished}:polished
+  if(cast==='batch3')return {...cabinetPair(null,available,installed),...batch3}
   if(cast==='batch2')return available?{...cabinetCasts.neon3,...batch2}:batch2
   if(Object.hasOwn(cabinetCasts,cast))return cabinetCasts[cast]
   return !cast&&available?cabinetCasts.neon3:null
