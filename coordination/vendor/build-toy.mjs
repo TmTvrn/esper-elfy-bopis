@@ -22,7 +22,10 @@ function source(path){
 function data(path){
   const type=types[extname(path).toLowerCase()]
   if(!type)throw Error('Unknown toy asset type: '+path)
-  return 'data:'+type+';base64,'+readFileSync(source(path)).toString('base64')
+  const bytes=readFileSync(source(path))
+  if(bytes.toString('ascii',0,48).startsWith('version https://git-lfs.github.com/spec/'))
+    throw Error('Missing toy art. Fetch this Git LFS file before building: '+path)
+  return 'data:'+type+';base64,'+bytes.toString('base64')
 }
 
 // `base` is the calling build script's import.meta.url. The template marks
@@ -30,7 +33,7 @@ function data(path){
 // Assets are literal new URL(...,import.meta.url).href references in JS.
 // Token values are art paths to embed where their key occurs in the HTML.
 export async function buildToy({base,entry='viewer.js',template='scene.html',assets=[],tokens={},plugins=[]}){
-  let page=readFileSync(new URL(template,base),'utf8')
+  const page=readFileSync(new URL(template,base),'utf8')
   for(const tag of ['<!--LICENSE-->','/*TOY*/',...Object.keys(tokens)]){
     if(!tag||!page.includes(tag))throw Error('Template missing '+tag)
   }
@@ -56,12 +59,13 @@ export async function buildToy({base,entry='viewer.js',template='scene.html',ass
       throw Error('Expected one offline script')
     const {code}=output[0]
     for(const [path,uri] of inline)if(!code.includes(uri))throw Error('Unused or missing toy art: '+path)
-    for(const [tag,path] of Object.entries(tokens)){
-      const uri=data(path)
-      page=page.replaceAll(tag,()=>uri)
-    }
-    return page.replace('<!--LICENSE-->',()=>'<!-- Three.js\n'+readFileSync(new URL('LICENSE',three),'utf8')+'-->')
-      .replace('/*TOY*/',()=>code.replace(/<\/script/gi,'<\\/script'))
+    // Replace only in the original template. A later token may also be a
+    // valid substring of a long data URI inserted for a different token.
+    const replacements=new Map(Object.entries(tokens).map(([tag,path])=>[tag,data(path)]))
+    replacements.set('<!--LICENSE-->','<!-- Three.js\n'+readFileSync(new URL('LICENSE',three),'utf8')+'-->')
+    replacements.set('/*TOY*/',code.replace(/<\/script/gi,'<\\/script'))
+    const tags=[...replacements.keys()].sort((a,b)=>b.length-a.length)
+    return page.replace(new RegExp(tags.map(RegExp.escape).join('|'),'g'),tag=>replacements.get(tag))
   }finally{
     await bundle.close()
   }

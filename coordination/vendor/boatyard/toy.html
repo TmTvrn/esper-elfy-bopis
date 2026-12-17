@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff9ee">
+<title>Blueberry Current • Splashworks</title>
+<!--LICENSE-->
+<style>
+:root{font-family:ui-rounded,'Avenir Next',Avenir,'Trebuchet MS',Arial,sans-serif;color:#102c6f;background:#fff8e9;--navy:#112c6b;--berry:#dd304a;--sea:#006982;--paper:#fffaf0}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+body{min-height:100svh;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 47%,#fffdf4 18%,#fff6e4 57%,#fbe9da 85%)}
+button{font:inherit;font-weight:800;letter-spacing:-.025em;color:inherit;cursor:pointer;border:0;background:none;border-radius:99px;padding:0;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,canvas:focus-visible{outline:3px solid #5a3bf2;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+main{width:min(1310px,100%);min-height:100svh;margin:auto;display:grid;grid-template-rows:auto auto minmax(270px,1fr) auto;align-items:center;padding:clamp(12px,2vh,28px) clamp(16px,4vw,56px) max(24px,env(safe-area-inset-bottom));position:relative}
+header,.row,nav,.stats,.reading,.options,.actions{display:flex;align-items:center}
+header,.row,.reading{justify-content:space-between}
+.brand{text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:900;color:var(--sea);display:inline-flex;gap:9px;align-items:center}
+.brand svg{width:35px;height:28px}
+nav{gap:9px}
+nav button,#spin{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;background:#fff8e9b8;border:1px solid #142d6d33;font-size:14px}
+nav button:hover,#spin:hover{background:#fffdf5}
+nav button[aria-pressed=true]{color:#fff;background:var(--navy)}
+nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .on{display:none}
+.row{padding-top:clamp(6px,1.2vh,17px);gap:16px}
+h1{display:flex;width:min(28vw,clamp(154px,26vh,271px));transform:rotate(-4deg);margin-left:1%}
+h1 img{width:100%;height:auto;display:block}
+.stats{align-items:flex-end;justify-content:flex-end;gap:clamp(15px,2.8vw,38px)}
+.small{text-transform:uppercase;font-size:11px;font-weight:900;color:var(--sea);letter-spacing:.15em}
+.score{min-width:3.5em}
+.score strong{font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1.15}
+ol{padding:0;list-style:none;display:flex;gap:6px;height:clamp(34px,4.6vw,57px);align-items:center}
+li{height:18px;width:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #17266a38}
+li[data-state=next]{box-shadow:0 0 0 2px var(--berry);background:var(--berry);border:3px solid #fff8eb}
+li[data-state=hit]{background:#03b7a6;box-shadow:none}
+li[data-state=perfect]{background:#ffbe22;box-shadow:inset 0 0 0 4px #e18f07}
+li[data-state=miss]{background:#8496b6;box-shadow:none}
+#stage{position:relative;min-height:100%;align-self:stretch}
+#stage:after{content:'';inset:70% 9% 2% 8%;background:#ac493e26;border-radius:49%;filter:blur(22px);position:absolute;z-index:0;pointer-events:none}
+canvas{position:absolute;inset:-16% -4% -10%;width:108%;height:126%;z-index:1}
+body[data-mode=box] canvas{cursor:grab;touch-action:none}
+body[data-mode=box] canvas:active{cursor:grabbing}
+.row,header,footer{position:relative;z-index:2}
+footer{padding:12px 0 5px}
+#playPanel,#boxPanel{display:grid;grid-template-columns:minmax(254px,1fr) minmax(225px,.86fr) minmax(188px,.75fr);gap:clamp(20px,3vw,62px);align-items:center}
+h2{font-weight:900;font-size:clamp(25px,2.65vw,39px);line-height:1.02;letter-spacing:-.06em}
+p{font-weight:550;letter-spacing:-.015em;font-size:clamp(14px,1.25vw,17px);color:#405273;line-height:1.39;margin:9px 0 0;max-width:35ch}
+.reading{margin-bottom:13px}
+#value{letter-spacing:.02em;font-weight:900;font-variant-numeric:tabular-nums}
+#track{position:relative;height:22px;background:#173773;border:3px solid #173773;border-radius:28px;box-shadow:0 0 0 3px #fff5dc,0 0 0 4px #132b6a24}
+#fill,#target,#pin,#sweet{position:absolute;inset:0 auto 0 0;border-radius:13px}
+#fill{width:0;background:#47d8e4}
+#target{background:#fff088;box-shadow:0 0 0 2px #173773}
+#sweet{background:#ff9c31;border-radius:0}
+#pin{background:white;left:0;top:-8px;bottom:-8px;width:7px;box-shadow:0 0 0 2px var(--navy);transform:translateX(-50%)}
+.action{font-size:clamp(19px,1.9vw,28px);font-weight:900;background:#ef4458;color:white;padding:0 23px;min-height:68px;box-shadow:inset 0 3px 0 #ffffff4d,0 6px 0 #ab1d47,0 12px 21px #df32332b;user-select:none;touch-action:none}
+.action:hover{background:#ec3454}
+.action:active,.action.held{transform:translateY(4px);box-shadow:inset 0 4px 4px #990a3826,0 2px 0 #a01b43}
+.action:disabled{background:#12658a;box-shadow:0 4px 0 var(--navy)}
+.actions{gap:14px;justify-content:flex-end;grid-column:2/4}
+#boxPanel{grid-template-columns:1.1fr 1fr .7fr}
+#boxToggle{min-width:180px}
+#spin{min-height:54px;padding:0 24px}
+#size{font-size:15px;line-height:1.7;text-align:right;letter-spacing:.045em;color:var(--sea)}
+#fail{font-size:18px;padding:18px;position:fixed;inset:30% 15% auto;background:#fffbf4;z-index:8;border-radius:20px;box-shadow:0 8px 54px #0002}
+</style>
+<style>
+@media(max-width:880px){
+ main{padding-inline:21px}
+ #playPanel{gap:17px;grid-template-columns:minmax(170px,1.1fr) minmax(170px,.9fr) minmax(170px,1fr)}
+ .action{font-size:19px;padding:0 15px}
+ #boxPanel{grid-template-columns:1fr auto auto}
+}
+@media(max-width:680px) and (orientation:portrait){
+ main{grid-template-rows:auto auto minmax(170px,1fr) auto;padding:8px 18px max(22px,env(safe-area-inset-bottom))}
+ .brand{font-size:10px;gap:4px}
+ .brand svg{width:25px}
+ nav{gap:6px}
+ nav button{padding:0 9px;min-width:44px;font-size:13px}
+ nav #sound span,nav #still span{display:none}
+ .row{padding-top:5vh;gap:5px}
+ h1{width:38vw}
+ .stats{gap:13px}
+ li{width:12px;height:12px}
+ ol{gap:4px;height:32px}
+ .score{min-width:36px}
+ .score strong{font-size:27px}
+ .small{font-size:9px;letter-spacing:.11em}
+ #playPanel,#boxPanel{grid-template-columns:1fr;gap:18px;justify-items:stretch}
+ .actions{grid-column:auto;justify-content:center}
+ #boxToggle{min-width:155px}
+ .action{min-height:58px;font-size:22px}
+ footer{padding-top:2px}
+ footer section{text-align:center}
+ h2{font-size:clamp(25px,7.2vw,33px)}
+ p{margin:7px auto 0;max-width:34ch;font-size:15px}
+ .reading{margin-bottom:8px}
+ #meter{width:min(93%,450px);justify-self:center}
+ #track{height:21px}
+ canvas{inset:-6% -5%;width:110%;height:112%}
+ #size{font-size:12px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ main{padding:5px 18px 13px;grid-template-rows:auto minmax(156px,1fr) auto}
+ header{height:44px}
+ .row{position:absolute;left:20px;right:21px;top:54px;padding:0;pointer-events:none;z-index:1}
+ .stats{gap:16px;align-items:flex-end}
+ .score{min-width:34px}
+ .small,.brand{font-size:10px}
+ .score strong{font-size:23px}
+ ol{height:27px;gap:4px}
+ li{width:11px;height:11px}
+ h1{width:clamp(84px,15vw,150px)}
+ h2{font-size:20px}
+ #playPanel,#boxPanel{grid-template-columns:minmax(167px,1.25fr) minmax(95px,.87fr) minmax(132px,.8fr);gap:14px}
+ .action{min-height:49px;font-size:17px;padding:0 12px}
+ #boxToggle{min-width:138px}
+ #size{font-size:12px}
+ p{font-size:12px;margin-top:3px;line-height:1.28}
+ nav button{font-size:12px}
+ .reading{margin-bottom:5px}
+ #track{height:17px}
+ #value{font-size:13px}
+ #pin{top:-6px;bottom:-6px;width:5px}
+ footer{padding:4px 0 0}
+ canvas{inset:-3% -2%;width:104%;height:106%}
+}
+@media(max-width:590px) and (orientation:landscape){
+ .brand{letter-spacing:0}
+ nav #sound span,nav #still span{display:none}
+ #playPanel,#boxPanel{grid-template-columns:1.12fr .85fr .8fr;gap:10px}
+ #spin{font-size:13px;padding:0 13px}
+ #boxToggle{min-width:116px}
+ .action{font-size:15px}
+}
+@media(max-width:357px) and (orientation:portrait){
+ main{padding-inline:12px;grid-template-rows:auto auto minmax(139px,1fr) auto}
+ .brand{letter-spacing:.06em;font-size:9px}
+ .brand svg{width:20px}
+ nav{gap:4px}nav button{font-size:12px;padding-inline:7px;white-space:nowrap}
+ .row{padding-top:2vh}
+ #playPanel,#boxPanel{gap:14px}
+ .score{min-width:30px}
+ .action{font-size:19px}
+ canvas{width:106%;left:-3%;right:-3%}
+}
+@media(max-height:560px) and (orientation:landscape){
+ body[data-mode=box] .row,h1{display:none}
+ .row{justify-content:flex-end;top:55px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ #stage:after{inset:52% 4% 20%;transform:rotate(-16deg)}
+}
+</style>
+</head>
+<body data-mode="play">
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 13q4 5 8 0t8 0t8 0t6 0M3 21q4 5 8 0t8 0t8 0t6 0"/><circle cx="16" cy="5" r="3" fill="#ff625c" stroke="none"/></svg>Splashworks</div>
+<nav aria-label="Toy controls">
+<button id="sound" aria-label="Sound" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m17 9 5 6m0-6-5 6"/></svg><span>Sound</span></button>
+<button id="still" aria-label="Reduce motion" title="Reduce motion" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h7m-9 5h7m-5 5h7M13 3a9 9 0 1 1 0 18m0-9 4-4"/></svg><span>Less motion</span></button>
+<button id="mode"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5m-10 5v10M7 4.5l10 5"/></svg><span>Box view</span></button>
+</nav>
+</header>
+<div class="row">
+<h1><img src="@@LOGO@@" alt="Blueberry Current"></h1>
+<div class="stats" id="stats">
+<div><div class="small" id="round">Sail 1 of 5</div><ol aria-label="Attempts"><li></li><li></li><li></li><li></li><li></li></ol></div>
+<div class="score"><div class="small">Score</div><strong id="score">0</strong></div>
+</div>
+<div id="size" hidden><div class="small">Split-hull sail racer</div>468 × 400 × 200 mm</div>
+</div>
+<div id="stage">
+<canvas id="scene" role="img" aria-label="A violet sailboat, a coral squeeze bulb and a yellow target in a turquoise pool."></canvas>
+</div>
+<footer>
+<div id="playPanel">
+<section aria-live="polite" aria-atomic="true"><h2 id="status">Land in the ring.</h2><p id="help">Hold to build a breeze. Release in the yellow zone to sail.</p></section>
+<div id="meter">
+<div class="reading"><strong class="small" id="condition">Wind power</strong><span id="value">0%</span></div>
+<div id="track" aria-hidden="true"><i id="fill"></i><i id="target"></i><i id="sweet"></i><i id="pin"></i></div>
+</div>
+<button class="action" id="pump" aria-keyshortcuts="Space" aria-describedby="help">Hold to squeeze</button>
+</div>
+<div id="boxPanel" hidden>
+<section><h2 id="name">Turn the box.</h2><p id="instructions">Drag to see the six printed panels, or slide out the tray.</p></section>
+<div class="actions"><button id="spin">Turn right</button><button id="boxToggle" class="action">Open the box</button></div>
+</div>
+</footer>
+</main>
+<div id="fail" role="alert" hidden></div>
+<script>window.addEventListener('error',()=>{const fail=document.querySelector('#fail');fail.hidden=false;fail.textContent='Couldn’t load this toy. Try a browser with WebGL 2 enabled.'})</script>
+<script type="application/json" id="art">/*PRINT*/</script>
+<script>/*TOY*/</script>
+</body>
+</html>
