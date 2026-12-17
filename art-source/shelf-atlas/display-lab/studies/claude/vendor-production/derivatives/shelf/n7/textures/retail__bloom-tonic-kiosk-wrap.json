@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/bloom-tonic-kiosk",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__bloom-tonic-kiosk.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.png",
+   "sha256": "b19f5ea818d4880addc375d2ce13fdc9faad1de55ad4d866a17cf316a1309bf5"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.json",
+   "sha256": "cb7dc793e3ac1b2211f67d79f15970ded82fc46a7bf70364926f83e5d606f4b8"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

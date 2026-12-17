@@ -1,0 +1,21 @@
+{
+ "job_id": "retail/zoomchews-nectar",
+ "kind": "face",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+ "faces": {
+  "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+  "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+   "sha256": "38517ee680245adc06a592f1f8f79bfe2de2dd62e930012f68168127bd99a323"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png",
+   "sha256": "0f466cc18502960d95b078177f0862da102a616816778680a5b16a218e8189d9"
+  }
+ ],
+ "note": "extracted faces on a proxy matching the face form (see size_basis)",
+ "reason": null
+}

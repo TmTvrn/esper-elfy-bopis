@@ -34,6 +34,40 @@ async function product(it) {
   const body = new THREE.MeshStandardMaterial({color: it.body, roughness: 0.45})
   const round = ['can', 'jar', 'tin', 'tub', 'bottle', 'cup'].includes(it.form)
   let frontZ = d / 2, labelY = h / 2
+  if (it.kind === 'face') {
+    const F = it.faces, dark = new THREE.MeshStandardMaterial({color: it.body, roughness: 0.5})
+    const plane = async (url, pw, ph, x, y, z, opts = {}) => { const t = (await tex(url)).clone(); t.needsUpdate = true; if (opts.rep) { t.repeat.set(opts.rep, 1); t.offset.set(opts.off, 0) }
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({map: t, transparent: true, alphaTest: 0.05, roughness: 0.45})); m.position.set(x, y, z); g.add(m); return m }
+    const aspect = url => { const i = cache[url].image; return i.height / i.width }
+    if (it.form === 'dispenser') {
+      const dw = F['face-3.png'] ? w * 0.68 : w, dx = -(w - dw) / 2
+      const box = new THREE.Mesh(new THREE.BoxGeometry(dw, h, d), dark); box.position.set(dx, h / 2, 0); g.add(box)
+      await tex(F['face-2.png']); let fh = h * 0.96, fw = fh / aspect(F['face-2.png']); if (fw > dw * 0.98) { fw = dw * 0.98; fh = fw * aspect(F['face-2.png']) }
+      await plane(F['face-2.png'], fw, fh, dx, fh / 2 + 0.002, d / 2 + 0.001)
+      await tex(F['face.png']); const pw = w * 0.9, ph = it.label_h_mm * MM
+      const base = new THREE.Mesh(new THREE.BoxGeometry(pw, ph + 0.004, 0.02), dark); base.position.set(0, (ph + 0.004) / 2, d / 2 + 0.012); g.add(base)
+      await plane(F['face.png'], pw, ph, 0, ph / 2 + 0.002, d / 2 + 0.0225)
+      if (F['face-3.png']) {   // the printed cup beside the dispenser
+        const cr = (w - dw) / 2 * 0.9, ch = cr * 2.4, cx = w / 2 - cr - 0.002
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(cr, cr * 0.8, ch, 48), new THREE.MeshStandardMaterial({color: '#cfe6ff', transparent: true, opacity: 0.85, roughness: 0.2})); cup.position.set(cx, ch / 2 + ph + 0.004, d / 2 - cr - 0.03); g.add(cup)
+        await tex(F['face-3.png']); await plane(F['face-3.png'], cr * 1.8, cr * 1.8 * aspect(F['face-3.png']), cx, ph + 0.004 + ch * 0.5, d / 2 - 0.03 + 0.001)
+      }
+    } else if (it.form === 'carrier4') {
+      const ch = 0.05, car = new THREE.Mesh(new THREE.BoxGeometry(w, ch, d), dark); car.position.y = ch / 2; g.add(car)
+      const br = w / 8 * 0.86, bh = h - 0.01
+      await tex(F['face.png'])
+      for (let i = 0; i < 4; i++) {
+        const x = -w / 2 + w / 8 + i * w / 4
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(br * 0.45, br, bh, 40), new THREE.MeshStandardMaterial({color: '#f3f6fb', transparent: true, opacity: 0.9, roughness: 0.15})); b.position.set(x, 0.01 + bh / 2, 0); g.add(b)
+        await plane(F['face.png'], br * 1.7, bh * 0.5, x, 0.01 + bh * 0.42, br + 0.001, {rep: 0.25, off: i * 0.25})
+      }
+      await tex(F['face-2.png']); await plane(F['face-2.png'], w * 0.9, it.label_h_mm * MM, 0, ch / 2, d / 2 + 0.002)
+    } else {   // tinlid: slide-top tin stood on edge, lid top to the aisle
+      const box = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, h * 0.94, d), dark); box.position.y = h / 2; g.add(box)
+      await tex(F['face.png']); await plane(F['face.png'], w, w * aspect(F['face.png']), 0, h / 2, d / 2 + 0.001)
+    }
+    return g
+  }
   if (it.kind === 'empty') {
     const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color: '#d9d4cc', transparent: true, opacity: 0.45, roughness: 0.9}))
     box.position.y = h / 2; g.add(box)

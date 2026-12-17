@@ -21,7 +21,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sweet-mycelia-kiosk/atlas.json",
-       "sha256": "1dc73199ff587c33717a2e4cf3d8033284c9b7a53b4f26ea220d5ec11988b990"
+       "sha256": "c2c2c34af13a21a90cce3abbbeabd2407a398e95fbc19079674d2aa68aeab427"
       }
      ],
      "atlas_px_per_mm": 2.042,
@@ -60,7 +60,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__licoria-kiosk/atlas.json",
-       "sha256": "7b5a3327674c5a4c0b5ec1867d58f7b96b4502e65a7e18ce49ab848ddf8e87df"
+       "sha256": "8341b759c557b23e94b1f1f02c0809369ed0bd076728a0a21c59b949b48a5738"
       }
      ],
      "atlas_px_per_mm": 3.8175,
@@ -96,7 +96,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/atlas.json",
-       "sha256": "c7518ea63dd1bf63f8e9ac1fca263d49b8eac79f77115f929558c383a61ac14a"
+       "sha256": "0fc6d4f5980899ef3240b5f60d7e87ab8e50d329301466e3f70cbccb17b27c6f"
       }
      ],
      "atlas_px_per_mm": 5.3079,
@@ -135,7 +135,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/atlas.json",
-       "sha256": "b136156531af2823b4a71f0367d6aabccf4250963c87a4b8fc4b923960c31171"
+       "sha256": "b2c1e1cc9cc19013df946d06b18fcd3af787afcea8484ac2bb9bc6fcf4d3c2a2"
       }
      ],
      "atlas_px_per_mm": 3.7347,
@@ -171,7 +171,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sporesip-nectar/atlas.json",
-       "sha256": "0b8996fd7432a1a5daacc2b5ca96a52b926a21d87f336bd8f2b71ba2aa6f63bb"
+       "sha256": "908376c63d741084d80233bb37981425bc110980f017067ebf80450134e46d74"
       }
      ],
      "atlas_px_per_mm": 2.8355,
@@ -196,8 +196,8 @@
      "body": "#d8dde6",
      "size_basis": "flat atlas 113x208 - provisional",
      "provisional": true,
-     "x_mm": -497.1,
-     "fits_run": true
+     "x_mm": -534.6,
+     "fits_run": false
     },
     {
      "job_id": "retail/flowstate-tideglass",
@@ -235,8 +235,8 @@
      "body": "#cfe9f2",
      "size_basis": "plan bottle 120x300 - provisional",
      "provisional": true,
-     "x_mm": -334.2,
-     "fits_run": true
+     "x_mm": -409.2,
+     "fits_run": false
     },
     {
      "job_id": "retail/mycobucha-kiosk",
@@ -249,7 +249,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__mycobucha-kiosk/atlas.json",
-       "sha256": "a070158d66b70b92ff6e11de96ddab5cbed7f7ac4c14de7a29009c0c021b5774"
+       "sha256": "f4ba95ef3762341436cf3c516e9925c7f06337f12a2b6b464409957a8722dc25"
       }
      ],
      "atlas_px_per_mm": 5.3079,
@@ -274,34 +274,42 @@
      "body": "#c9a86b",
      "size_basis": "flat atlas label 190 on a 163 bottle (x2.5) - provisional",
      "provisional": true,
-     "x_mm": -146.4,
-     "fits_run": true
+     "x_mm": -258.9,
+     "fits_run": false
     },
     {
      "job_id": "retail/prismmilk-nectar",
      "brand": "Prismmilk",
-     "form": "bottle",
-     "kind": "mark",
-     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/mark-small.png",
+     "form": "carrier4",
+     "kind": "face",
+     "faces": {
+      "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
+      "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png"
+     },
+     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
      "sources": [
       {
-       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/mark-small.png",
-       "sha256": "31218f393fe7762136717a3674e7255fa87e38d3c4a4f86f2e6f2035f292aa21"
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face.png",
+       "sha256": "222bd37c9d68d3a6eb50a05781f01a2d6be88904589e0633086a3db222905750"
+      },
+      {
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__prismmilk-nectar/face-2.png",
+       "sha256": "5216bbcf09ff97aed31f65e852f2ff5f81d1b881b5f808e74e86a307a30b4489"
       }
      ],
-     "note": "no committed flat: the one-facing mark as a decal",
-     "w_mm": 80.0,
-     "h_mm": 210.0,
-     "d_mm": 80.0,
-     "label_h_mm": 90.0,
+     "note": "extracted faces on a proxy matching the face form (see size_basis)",
+     "w_mm": 240.0,
+     "h_mm": 150.0,
+     "d_mm": 70.0,
+     "label_h_mm": 38.9,
      "assortment": "night-market-cold",
      "level": 2,
      "pos": 4,
-     "body": "#e9e2f5",
-     "size_basis": "mark-small decal; bottle size assumed - provisional",
+     "body": "#2b4b5c",
+     "size_basis": "face.png bottle fronts on four mini bottles + face-2.png carrier plaque; sizes assumed - provisional",
      "provisional": true,
-     "x_mm": 21.5,
-     "fits_run": true
+     "x_mm": -48.5,
+     "fits_run": false
     },
     {
      "job_id": "retail/sunpogo-cooler-cans",
@@ -314,7 +322,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__sunpogo-cooler-cans/atlas.json",
-       "sha256": "ebcd6eb163a21c379f29f27db579fc410844eab306be2bb861480090e88d3089"
+       "sha256": "c0ca19d3a51defee26489bf62b57dd505b6776d12f5392a808bf89ac4ccd5792"
       }
      ],
      "atlas_px_per_mm": 2.8485,
@@ -339,8 +347,8 @@
      "body": "#f08a24",
      "size_basis": "flat atlas 113x208 - provisional",
      "provisional": true,
-     "x_mm": 164.4,
-     "fits_run": true
+     "x_mm": 136.9,
+     "fits_run": false
     },
     {
      "job_id": "retail/moonmilk-night-shakes",
@@ -374,34 +382,47 @@
      "body": "#f5f0e4",
      "size_basis": "flat atlas sleeve 130/110 x 80 - provisional",
      "provisional": true,
-     "x_mm": 332.2,
-     "fits_run": true
+     "x_mm": 267.2,
+     "fits_run": false
     },
     {
      "job_id": "retail/icespore-nectar",
      "brand": "Icespore",
-     "form": "cup",
-     "kind": "mark",
-     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/mark-small.png",
+     "form": "dispenser",
+     "kind": "face",
+     "faces": {
+      "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+      "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
+      "face-3.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png"
+     },
+     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
      "sources": [
       {
-       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/mark-small.png",
-       "sha256": "995bd457f8ffce8d7060c8ebbfe268c631977db6e0ea1f56bd7f438e54a8362c"
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face.png",
+       "sha256": "93367a99aafa2ba0b054a2d2fe108e22016772c7197a4872d6013e8ef6d7d437"
+      },
+      {
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-2.png",
+       "sha256": "311a3baeb3f719b4e47589cd3af72ccea31284c7de66b5c6af35b4ef605f7af1"
+      },
+      {
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__icespore-nectar/face-3.png",
+       "sha256": "30e5d95002f460b1c4091f414d287163ed33d8c534072694e08c3aad2e14039d"
       }
      ],
-     "note": "no committed flat: the one-facing mark as a decal",
-     "w_mm": 110.0,
-     "h_mm": 140.0,
-     "d_mm": 110.0,
-     "label_h_mm": 90.0,
+     "note": "extracted faces on a proxy matching the face form (see size_basis)",
+     "w_mm": 250.0,
+     "h_mm": 250.0,
+     "d_mm": 160.0,
+     "label_h_mm": 30.9,
      "assortment": "night-market-cold",
      "level": 2,
      "pos": 7,
-     "body": "#e6f4fb",
-     "size_basis": "mark-small decal; cup size assumed - provisional",
+     "body": "#2a1c4a",
+     "size_basis": "face-2.png dispenser front + face.png nameplate + face-3.png cup; sizes assumed - provisional",
      "provisional": true,
-     "x_mm": 498.6,
-     "fits_run": true
+     "x_mm": 466.1,
+     "fits_run": false
     },
     {
      "job_id": "retail/lumnal-prismelt",
@@ -436,7 +457,7 @@
      "body": "#141414",
      "size_basis": "flat atlas pop 90x30x260 - provisional",
      "provisional": true,
-     "x_mm": -457.8,
+     "x_mm": -474.5,
      "fits_run": true
     },
     {
@@ -450,7 +471,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__rare-candy-nectar/atlas.json",
-       "sha256": "7959907a72799aa7fdba0f7c92b85f2079f4ffec0f4dab63d9d41635ca121289"
+       "sha256": "3e279e5adeb154390f6d1fc610e1a4d618e19ccf88294a0f4deda86fefc4db71"
       }
      ],
      "atlas_px_per_mm": 6.3216,
@@ -475,33 +496,41 @@
      "body": "#f3c6d0",
      "size_basis": "flat atlas 100x120 - provisional",
      "provisional": true,
-     "x_mm": -265.7,
+     "x_mm": -299.0,
      "fits_run": true
     },
     {
      "job_id": "retail/zoomchews-nectar",
      "brand": "Zoomchews",
-     "form": "pouch",
-     "kind": "mark",
-     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark-small.png",
+     "form": "dispenser",
+     "kind": "face",
+     "faces": {
+      "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+      "face-2.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png"
+     },
+     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
      "sources": [
       {
-       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/mark-small.png",
-       "sha256": "1de21e3e20c520712cb6125624add0fcdae0eb31fdb2243b29547a9f08daf5e6"
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face.png",
+       "sha256": "38517ee680245adc06a592f1f8f79bfe2de2dd62e930012f68168127bd99a323"
+      },
+      {
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__zoomchews-nectar/face-2.png",
+       "sha256": "0f466cc18502960d95b078177f0862da102a616816778680a5b16a218e8189d9"
       }
      ],
-     "note": "no committed flat: the one-facing mark as a decal",
-     "w_mm": 130.0,
-     "h_mm": 180.0,
-     "d_mm": 45.0,
-     "label_h_mm": 180.0,
+     "note": "extracted faces on a proxy matching the face form (see size_basis)",
+     "w_mm": 180.0,
+     "h_mm": 220.0,
+     "d_mm": 150.0,
+     "label_h_mm": 59.0,
      "assortment": "night-market-cold",
      "level": 1,
      "pos": 3,
-     "body": "#7a4ad0",
-     "size_basis": "mark-small decal; pouch size assumed - provisional",
+     "body": "#4a2a7a",
+     "size_basis": "face-2.png dispenser front + face.png base lettering; sizes assumed - provisional",
      "provisional": true,
-     "x_mm": -53.5,
+     "x_mm": -78.5,
      "fits_run": true
     },
     {
@@ -515,7 +544,7 @@
       },
       {
        "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__ghost-cream-kiosk/atlas.json",
-       "sha256": "7563aebe361a68c6f670ce626b698b2b875148a1d9b865a988e8429902a83bd7"
+       "sha256": "6b39d71c7369fccfb722c623d465096f3904bd27727c3e7b8b6cfdcfb818121d"
       }
      ],
      "atlas_px_per_mm": 4.034,
@@ -540,33 +569,36 @@
      "body": "#f2eee6",
      "size_basis": "flat atlas (x2.5) - provisional",
      "provisional": true,
-     "x_mm": 207.2,
+     "x_mm": 190.5,
      "fits_run": true
     },
     {
      "job_id": "retail/mintkind-kiosk",
      "brand": "Mintkind",
-     "form": "tin",
-     "kind": "mark",
-     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/mark.png",
+     "form": "tinlid",
+     "kind": "face",
+     "faces": {
+      "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png"
+     },
+     "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png",
      "sources": [
       {
-       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/mark.png",
-       "sha256": "af58625337f3546221ff62f96567a055bd802a55f4d424dfd61540cc33d986e8"
+       "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png",
+       "sha256": "b0465dacbec47c5700ecb17979952a3930b8b65bca2c51031dbd288a7a6cb5ab"
       }
      ],
-     "note": "no committed flat: the one-facing mark as a decal",
-     "w_mm": 100.0,
-     "h_mm": 60.0,
-     "d_mm": 100.0,
-     "label_h_mm": 40.0,
+     "note": "extracted faces on a proxy matching the face form (see size_basis)",
+     "w_mm": 150.0,
+     "h_mm": 42.0,
+     "d_mm": 25.0,
+     "label_h_mm": 42.0,
      "assortment": "night-market-cold",
      "level": 1,
      "pos": 5,
-     "body": "#bfe8d6",
-     "size_basis": "mark decal (no mark-small); tin size assumed - provisional",
+     "body": "#1f6f68",
+     "size_basis": "face.png lid top, tin stood on edge to face the aisle; size assumed - provisional",
      "provisional": true,
-     "x_mm": 452.8,
+     "x_mm": 444.5,
      "fits_run": true
     }
    ]

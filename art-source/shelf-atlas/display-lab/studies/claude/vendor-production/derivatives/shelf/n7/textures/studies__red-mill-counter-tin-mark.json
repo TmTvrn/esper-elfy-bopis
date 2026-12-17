@@ -1,0 +1,14 @@
+{
+ "job_id": "studies/red-mill-counter-tin",
+ "kind": "mark",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/mark.png",
+   "sha256": "0246bb3e16a9d86bc30bb39b9cdb7da308012a495c1025f8883bbf141f63a3df"
+  }
+ ],
+ "note": "art override in assortments.tsv (face on hold): the brand mark as a decal",
+ "reason": null
+}

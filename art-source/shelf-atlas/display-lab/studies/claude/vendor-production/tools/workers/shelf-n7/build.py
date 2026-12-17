@@ -46,6 +46,13 @@ def prepare(row):
     aj, ap = os.path.join(fd, 'atlas.json'), os.path.join(fd, 'atlas.png')
     rec = {'job_id': row['job_id'], 'brand': row['brand'], 'form': row['form']}
     ROUND = ('can', 'jar', 'tin', 'tub', 'bottle', 'cup')
+    if row.get('art') == 'face':   # counter displays and printed glass: the extracted faces on a matching proxy
+        ft = {n: rel(os.path.join(FA, jd, n)) for n in ('face.png', 'face-2.png', 'face-3.png') if tracked(os.path.join(FA, jd, n))}
+        if ft:
+            main_face = ft.get('face-2.png') if row['form'] == 'carrier4' else ft.get('face.png')
+            rec.update(kind='face', faces=ft, texture=main_face, sources=[{'path': v, 'sha256': sha(os.path.join(REPO, v))} for v in ft.values()],
+                       note='extracted faces on a proxy matching the face form (see size_basis)')
+            return rec
     if row.get('art', 'auto') != 'mark' and tracked(aj) and tracked(ap):
         a = json.load(open(aj)); im = Image.open(ap).convert('RGBA'); faces = a['faces']
         rec['sources'] = [{'path': rel(ap), 'sha256': sha(ap)}, {'path': rel(aj), 'sha256': sha(aj)}]
@@ -119,8 +126,9 @@ def main():
         rec = prepare(r)
         for k in ('w_mm', 'h_mm', 'd_mm', 'label_h_mm'): rec[k] = float(r[k])
         rec.update(assortment=r['assortment'], level=int(r['level']), pos=int(r['pos']), body=r['body'], size_basis=r['size_basis'], provisional='provisional' in r['size_basis'])
-        if rec.get('texture'):
-            json.dump({k: rec.get(k) for k in ('job_id', 'kind', 'texture', 'sources', 'note', 'reason')}, open(os.path.join(REPO, rec['texture'])[:-4] + '.json', 'w'), indent=1)
+        if rec.get('texture'):   # records live only under derivatives/shelf/n7/textures/, never next to a face or flat file
+            jd = r['job_id'].replace('/', '__')
+            json.dump({k: rec.get(k) for k in ('job_id', 'kind', 'texture', 'faces', 'sources', 'note', 'reason')}, open(os.path.join(TEX, f'{jd}-{rec["kind"]}.json'), 'w'), indent=1)
         items.append(rec)
     SHELF = {'night-market-cold': {'title': 'Night Market cold · drinks, freezer and sweets', 'levels_m': [0.30, 0.62, 0.94], 'depth_mm': 420},
              'tasting-counter': {'title': 'Tasting counter · jars, dips, tins and mixers', 'levels_m': [0.55, 0.90, 1.25], 'depth_mm': 380}}
@@ -170,6 +178,16 @@ def mark_mm(it):
         pw = 0.72 * it['w_mm']; ph = pw * m.height / m.width
         if ph > 0.6 * it['h_mm']: ph = 0.6 * it['h_mm']
         return round(ph, 1), mp, 'decal as placed'
+    if it['kind'] == 'face' and it['form'] in ('dispenser', 'carrier4'):
+        # the nameplate face is the brand lettering: height of the light-ink text band on the plate
+        g = np.array(ImageOps.grayscale(Image.open(os.path.join(REPO, it['texture'])).convert('RGB'))).astype(float)
+        rows = (g > max(170, np.percentile(g, 85))).mean(1) > 0.02
+        runs, start = [], None
+        for y, on in enumerate(list(rows) + [False]):
+            if on and start is None: start = y
+            if not on and start is not None: runs.append((y - start, start)); start = None
+        if runs:
+            hpx = max(runs)[0]; return round(hpx / g.shape[0] * it['label_h_mm'], 1), mp, f'light-ink text band {hpx} of {g.shape[0]} px on the {os.path.basename(it["texture"])} nameplate x {it["label_h_mm"]:g} mm'
     tex = Image.open(os.path.join(REPO, it['texture'])).convert('RGBA')
     if it['kind'] == 'wrap' and 'front_fraction' in it:
         f0, f1 = it['front_fraction']; tex = tex.crop((round(f0 * tex.width), 0, round(f1 * tex.width), tex.height))
@@ -189,12 +207,50 @@ def mark_mm(it):
     if best[0] < 0.4: return None, mp, f'mark not found on the front print (best match {best[0]:.2f})'
     return round(best[1] / ppm, 1), mp, f'matched on the front print (r = {best[0]:.2f})'
 
+RECORD_FIRST = {'retail/licoria-kiosk', 'retail/bloom-tonic-kiosk', 'retail/wildcell-brightseed', 'retail/solghee-sunspill', 'retail/rootkind-kiosk',
+                'retail/solbird-grove', 'retail/solthread-sunbraid', 'retail/rare-candy-nectar', 'retail/sunpogo-cooler-cans', 'retail/prismmilk-nectar'}
+
+def record_mark_mm(it):
+    """Mark height from the committed records instead of pixels on the print:
+    a) mark.json 'derived from face.png (crop ...)' or a face-px crop  -> mark px over face.png px x printed face height;
+    b) mark.json crop_rect / grabCut in master px + face.json crop_quad or unwrap y-range (master px) -> ratio of master spans;
+    c) otherwise the brand lettering placed on the flat: <image id="type"> in flat.svg (mm, meet-fitted to type-outlined.svg's viewBox)."""
+    import re
+    jd = it['job_id'].replace('/', '__'); fd = os.path.join(FA, jd)
+    print_h = it['decal_mm'][1] if it['kind'] == 'decal' else (it['front_mm'][1] if it['kind'] == 'box' and it.get('front_mm') else it['label_h_mm'])
+    mj, fj, mp = os.path.join(fd, 'mark.json'), os.path.join(fd, 'face.json'), os.path.join(fd, 'mark.png')
+    if tracked(mj) and tracked(fj) and tracked(mp):
+        m, f = json.load(open(mj)), json.load(open(fj)); meth = m.get('method') or ''
+        mb = Image.open(mp).getbbox(); mh = mb[3] - mb[1]; fw, fh = f['output_size']
+        c = re.search(r'crop \[(\d+), (\d+), (\d+), (\d+)\]', meth)
+        if 'derived from face.png' in meth or (c and int(c.group(1)) + int(c.group(3)) <= fw and int(c.group(2)) + int(c.group(4)) <= fh and not m.get('crop_rect')):
+            return round(mh / fh * print_h, 1), f'mark.json crop in face.png px: {mh} of {fh} px x {print_h:g} mm printed'
+        fq = f.get('crop_quad'); u = re.search(r'\[\[(\d+), (\d+), (\d+), (\d+), \d+\]', f.get('method') or '')
+        span = (max(p[1] for p in fq) - min(p[1] for p in fq)) if fq else (int(u.group(4)) - int(u.group(3)) if u else None)
+        if span is None and 'grabCut' in (f.get('method') or ''): span = fh   # grabCut faces are 1:1 crops of the master
+        if span and (m.get('crop_rect') or 'grabCut' in meth or c):
+            return round(mh / span * print_h, 1), f'mark.json master-px height {mh} over the face span {span:g} px (face.json) x {print_h:g} mm printed'
+    fl = os.path.join(FL, jd, 'flat.svg')
+    if tracked(fl):
+        svg = open(fl).read(); t = re.search(r'<image id="type" x="[^"]+" y="[^"]+" width="([^"]+)" height="([^"]+)" href="([^"]+)"', svg)
+        if t:
+            w, h = float(t.group(1)), float(t.group(2)); ts = os.path.normpath(os.path.join(os.path.dirname(fl), t.group(3)))
+            vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(ts).read()).group(1).split()]
+            k = min(w / vb[2], h / vb[3]); return round(vb[3] * k, 1), f'type-outlined.svg placed on flat.svg at {w:g} x {h:g} mm (meet) = {vb[3] * k:.1f} mm lettering'
+    return None, 'no record'
+
 def scale_guide(items):
     by = {i['job_id']: i for i in items}
     thresholds = {}
     for i in items:
         mm, mp, how = mark_mm(i)
+        rmm, rhow = record_mark_mm(i) if i['kind'] not in ('empty', 'mark') else (None, None)
+        i['mark_mm_match'] = mm; i['mark_mm_record'] = rmm
+        if i['job_id'] in RECORD_FIRST and rmm: mm, how = rmm, rhow
+        elif i['job_id'] in RECORD_FIRST: how = (how or '') + f'; record: {rhow}'
         i['mark_mm'] = mm; i['mark_how'] = how
+        if not mp:
+            mp = next((p for p in (os.path.join(FA, i['job_id'].replace('/', '__'), n) for n in ('mark-small.png', 'mark.png')) if tracked(p)), None)
         if mp: thresholds[i['job_id']] = mark_threshold(mp)
     hs = sorted(h for h, _ in thresholds.values() if h)
     T = hs[len(hs) // 2] if hs else 12
@@ -202,7 +258,7 @@ def scale_guide(items):
     rows = []
     for i in items:
         mm = i['mark_mm']
-        rec = {'job_id': i['job_id'], 'brand': i['brand'], 'form': i['form'], 'pack_mm': [i['w_mm'], i['h_mm'], i['d_mm']], 'provisional': i['provisional'], 'art': i['kind'], 'mark_mm': mm, 'mark_measure': i.get('mark_how')}
+        rec = {'job_id': i['job_id'], 'brand': i['brand'], 'form': i['form'], 'pack_mm': [i['w_mm'], i['h_mm'], i['d_mm']], 'provisional': i['provisional'], 'art': i['kind'], 'mark_mm': mm, 'mark_measure': i.get('mark_how'), 'mark_mm_template_match': i.get('mark_mm_match'), 'mark_mm_from_records': i.get('mark_mm_record')}
         if mm:
             rec['px_at_2m'] = round(mm * p2m, 1); rec['px_at_1_65m'] = round(mm * p165, 1)
             if i.get('atlas_px_per_mm'):
@@ -265,7 +321,7 @@ def scale_guide(items):
          '- **Texture decode.** px at 512 / 1024 is the mark height in mm × the pack atlas px/mm × (512 or 1024) / atlas side. That is the mark\'s height in texels when the game loads that atlas downscaled to 512 or 1024.', '',
          '| form | product | pack mm (W × H × D) | mark mm | px at 2 m | px at 1.65 m | px at 512 | px at 1024 | flags · notes |', '|---|---|---|---|---|---|---|---|---|']
     for r in rows:
-        L.append(f"| {r['form']} | {r['brand']} (`{r['job_id']}`) | {' × '.join(f'{v:g}' for v in r['pack_mm'])}{' (prov.)' if r['provisional'] else ''} | {r['mark_mm'] or '–'} | {r.get('px_at_2m', '–')} | {r.get('px_at_1_65m', '–')} | {r.get('px_at_512_decode', '–')} | {r.get('px_at_1024_decode', '–')} | {', '.join(r.get('flag', [])) or ''}{(' · ' + r['detail_note']) if r.get('detail_note') else ''}{(' · ' + r['mark_measure']) if r.get('mark_measure') and not r['mark_mm'] else ''} |")
+        L.append(f"| {r['form']} | {r['brand']} (`{r['job_id']}`) | {' × '.join(f'{v:g}' for v in r['pack_mm'])}{' (prov.)' if r['provisional'] else ''} | {r['mark_mm'] or '–'} | {r.get('px_at_2m', '–')} | {r.get('px_at_1_65m', '–')} | {r.get('px_at_512_decode', '–')} | {r.get('px_at_1024_decode', '–')} | {', '.join(r.get('flag', [])) or ''}{(' · ' + r['detail_note']) if r.get('detail_note') else ''}{(' · ' + r['mark_measure']) if r.get('mark_measure') and (not r['mark_mm'] or r['job_id'] in RECORD_FIRST) else ''} |")
     L += ['', f'**Under the {T} px threshold:** ' + ('; '.join(f"{r['brand']} ({', '.join(r['flag'])})" for r in flagged) if flagged else 'none') + '.', '',
           'The ruler sheet `scale-guide.png` shows one row per form: can, cup, tub, pouch, jar band, tin, sticker and plaque. Each row has the front print at 2 px/mm with a 10 mm ruler and, where a mark is committed, that mark as it lands at 2 m (4× nearest).']
     open(os.path.join(OUT, 'scale-guide.md'), 'w').write('\n'.join(L) + '\n')

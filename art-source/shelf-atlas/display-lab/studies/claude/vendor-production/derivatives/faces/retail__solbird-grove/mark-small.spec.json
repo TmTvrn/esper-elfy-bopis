@@ -1,0 +1,25 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "fill": "#fbefd9",
+ "badge": {
+  "shape": "rect",
+  "fill": "#a43d1e",
+  "stroke": "#e68122",
+  "stroke_width": 8,
+  "rx": 10
+ },
+ "padding": 24,
+ "lines": [
+  {
+   "text": "Solweft",
+   "case": "upper",
+   "size": 140,
+   "tracking": 0.08
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/solbird-grove small-label lockup (one facing at 2 m)"
+ }
+}

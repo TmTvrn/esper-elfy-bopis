@@ -1,0 +1,18 @@
+{
+ "job_id": "retail/nutricoven-embercup",
+ "kind": "wrap",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/textures/retail__nutricoven-embercup.png",
+ "faces": null,
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/atlas.png",
+   "sha256": "ae34c1037ffa7e6516ff615368872d4b51577123c7a916b1b9f8b26c5d9a724d"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/atlas.json",
+   "sha256": "0c34273a2de48705f8a7e53b86c2d7891e5d194e5c5f968f448fcdecb7fda370"
+  }
+ ],
+ "note": null,
+ "reason": null
+}

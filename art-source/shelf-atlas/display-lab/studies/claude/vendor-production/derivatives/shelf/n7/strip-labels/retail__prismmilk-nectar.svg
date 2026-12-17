@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="412.44mm" height="40mm" viewBox="0 0 412.44 40">
+<title>Prismmilk shelf-strip label (provisional 40 mm strip)</title>
+<rect id="strip" x="0" y="0" width="412.44" height="40" fill="#1d2430"/>
+<image id="logo" href="../../../faces/retail__prismmilk-nectar/mark.png" xlink:href="../../../faces/retail__prismmilk-nectar/mark.png" x="2.50" y="2.50" width="26.59" height="35.00" preserveAspectRatio="xMidYMid meet"/>
+<text id="name" x="33.09" y="37.50" font-family="Inter Display" font-weight="800" font-size="48.107" fill="#fbf5e8">PRISMMILK</text>
+<text id="descriptor" x="306.10" y="37.50" font-family="Inter Display" font-weight="600" font-size="12.370" letter-spacing="0.742" fill="#cfd6dd">COOLER FLIGHT</text>
+</svg>

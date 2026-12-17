@@ -1,0 +1,16 @@
+{
+ "job_id": "retail/mintkind-kiosk",
+ "kind": "face",
+ "texture": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png",
+ "faces": {
+  "face.png": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png"
+ },
+ "sources": [
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__mintkind-kiosk/face.png",
+   "sha256": "b0465dacbec47c5700ecb17979952a3930b8b65bca2c51031dbd288a7a6cb5ab"
+  }
+ ],
+ "note": "extracted faces on a proxy matching the face form (see size_basis)",
+ "reason": null
+}

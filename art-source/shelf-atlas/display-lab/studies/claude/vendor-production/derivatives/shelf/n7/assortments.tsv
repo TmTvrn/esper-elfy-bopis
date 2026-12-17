@@ -6,15 +6,15 @@ night-market-cold	3	4	retail/solarchew-kiosk	Solarchew	pouch	270	360	90	360	#f2b
 night-market-cold	2	1	retail/sporesip-nectar	Sporesip	can	113	208	113	175.1	#d8dde6	auto	flat atlas 113x208 - provisional
 night-market-cold	2	2	retail/flowstate-tideglass	Tideglass	bottle	120	300	120	119	#cfe9f2	auto	plan bottle 120x300 - provisional
 night-market-cold	2	3	retail/mycobucha-kiosk	Cap Fizz	bottle	163	300	163	190	#c9a86b	auto	flat atlas label 190 on a 163 bottle (x2.5) - provisional
-night-market-cold	2	4	retail/prismmilk-nectar	Prismmilk	bottle	80	210	80	90	#e9e2f5	auto	mark-small decal; bottle size assumed - provisional
+night-market-cold	2	4	retail/prismmilk-nectar	Prismmilk	carrier4	240	150	70	38.9	#2b4b5c	face	face.png bottle fronts on four mini bottles + face-2.png carrier plaque; sizes assumed - provisional
 night-market-cold	2	5	retail/sunpogo-cooler-cans	Sunpogo	can	113	208	113	174.3	#f08a24	auto	flat atlas 113x208 - provisional
 night-market-cold	2	6	retail/moonmilk-night-shakes	Moonmilk	cup	130	160	130	80	#f5f0e4	auto	flat atlas sleeve 130/110 x 80 - provisional
-night-market-cold	2	7	retail/icespore-nectar	Icespore	cup	110	140	110	90	#e6f4fb	auto	mark-small decal; cup size assumed - provisional
+night-market-cold	2	7	retail/icespore-nectar	Icespore	dispenser	250	250	160	30.9	#2a1c4a	face	face-2.png dispenser front + face.png nameplate + face-3.png cup; sizes assumed - provisional
 night-market-cold	1	1	retail/lumnal-prismelt	Prismelt	flowwrap	90	260	30	260	#141414	auto	flat atlas pop 90x30x260 - provisional
 night-market-cold	1	2	retail/rare-candy-nectar	Spark Twist	jar	100	120	100	73.2	#f3c6d0	auto	flat atlas 100x120 - provisional
-night-market-cold	1	3	retail/zoomchews-nectar	Zoomchews	pouch	130	180	45	180	#7a4ad0	auto	mark-small decal; pouch size assumed - provisional
+night-market-cold	1	3	retail/zoomchews-nectar	Zoomchews	dispenser	180	220	150	59	#4a2a7a	face	face-2.png dispenser front + face.png base lettering; sizes assumed - provisional
 night-market-cold	1	4	retail/ghost-cream-kiosk	Ghost Cream	cup	197	250	197	250	#f2eee6	auto	flat atlas (x2.5) - provisional
-night-market-cold	1	5	retail/mintkind-kiosk	Mintkind	tin	100	60	100	40	#bfe8d6	auto	mark decal (no mark-small); tin size assumed - provisional
+night-market-cold	1	5	retail/mintkind-kiosk	Mintkind	tinlid	150	42	25	42	#1f6f68	face	face.png lid top, tin stood on edge to face the aisle; size assumed - provisional
 tasting-counter	3	1	retail/solthread-sunbraid	Sunbraid	pouch	240	330	110	330	#e7b24c	auto	flat atlas pouch 240x330x110 - provisional
 tasting-counter	3	2	retail/solbird-grove	Solweft	throw	260	80	200	30	#8a6a4a	auto	hang tag 60x30 on a folded throw (throw size assumed) - provisional
 tasting-counter	2	1	retail/bloom-tonic-kiosk	Bloom Tonic	bottle	64	190	64	83	#0f3b40	auto	flat atlas 64 dia, label 83 - provisional

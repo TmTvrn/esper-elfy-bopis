@@ -1,0 +1,32 @@
+{
+ "font": "Caladea",
+ "weight": 700,
+ "fill": "#3a1f12",
+ "badge": {
+  "shape": "rect",
+  "fill": "#f6bd2c",
+  "stroke": "#3a1f12",
+  "stroke_width": 8,
+  "rx": 16
+ },
+ "padding": 18,
+ "lines": [
+  {
+   "text": "Sun",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02
+  },
+  {
+   "text": "spill",
+   "case": "upper",
+   "size": 150,
+   "tracking": 0.02,
+   "gap": 22
+  }
+ ],
+ "name": "mark-small",
+ "source": {
+  "proposed_use": "retail/solghee-sunspill small-label lockup (one facing at 2 m)"
+ }
+}
