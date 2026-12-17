@@ -1,4 +1,4 @@
-// node tools/gauntlet.mjs NEW_PRIVATE_DIR [--smoke | --pickup | --views | --bays | --tour key ...]
+// node tools/gauntlet.mjs NEW_PRIVATE_DIR [--smoke | --pickup | --figures | --views | --bays | --tour key ...]
 // Uses an installed Playwright and a temporary headless Chrome profile.
 // The packet includes private art. Keep it outside the repo.
 import { spawn } from 'node:child_process'
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { once } from 'node:events'
 
 const [dest,mode='all']=process.argv.slice(2)
-if(!dest||!['all','--smoke','--pickup','--views','--bays','--tour'].includes(mode))throw Error('Specify a new output directory and optionally --smoke, --pickup, --views, --bays or --tour key ...')
+if(!dest||!['all','--smoke','--pickup','--figures','--views','--bays','--tour'].includes(mode))throw Error('Specify a new output directory and optionally --smoke, --pickup, --figures, --views, --bays or --tour key ...')
 const out=resolve(dest), require=createRequire(import.meta.url)
 async function installed(){
   try{return require('playwright')}catch{}
@@ -33,7 +33,7 @@ const report={mode,viewport:{width:1280,height:800},deviceScaleFactor:1,frames,a
 await mkdir(out)
 const server=spawn(process.execPath,[fileURLToPath(new URL('./serve.mjs',import.meta.url)),'5198'],{stdio:['ignore','pipe','inherit']})
 let browser
-async function open(fixed){
+async function open(fixed,params=''){
   const page=await browser.newPage({viewport:report.viewport,deviceScaleFactor:1})
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{
@@ -42,7 +42,7 @@ async function open(fixed){
   })
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
   page.on('requestfailed',r=>errors.push(r.failure()?.errorText+' '+r.url()))
-  await page.goto(base+(fixed?'&shot=gate':''),{waitUntil:'load',timeout:60000})
+  await page.goto(base+(fixed?'&shot=gate':params),{waitUntil:'load',timeout:60000})
   await page.waitForFunction(()=>window.floorQA!==undefined,null,{timeout:30000})
   return page
 }
@@ -65,6 +65,35 @@ async function review(){
   }
   if(frames.length>1&&mode!=='--bays'&&mode!=='--tour')report.repeatGateIdentical=frames.at(-1).sha256===frames[0].sha256
   await page.close()
+}
+// Enter from the menu, then use the real reticle and the same keys as
+// a visitor. Cover a wall, a rear face and the original separate crystal.
+async function figures(){
+  for(const [stop,id,name] of [
+    ['cabinet','mab_milktooth','Mab Milktooth'],
+    ['prize-acts','festival_herald','Festival Herald'],
+    ['geode','amethyst_crawler','Shardling']
+  ]){
+    const page=await open(false,'&visit='+stop+'&toy='+id)
+    await page.locator('#browse').click()
+    await capture(page,'find-'+id)
+    const prompt=page.locator('#study .prompt span')
+    if(!await prompt.isVisible()||await prompt.textContent()!==name)throw Error('Missed '+name)
+    await page.keyboard.press('e')
+    const card=page.locator('#study.open.figure')
+    await card.waitFor({timeout:5000})
+    if(await card.locator('h3').textContent()!==name)throw Error('Wrong figure for '+name)
+    await capture(page,'inspect-'+id)
+    const image=()=>card.locator('canvas').evaluate(c=>c.toDataURL())
+    const front=await image()
+    await page.keyboard.press('.')
+    if(await image()===front)throw Error('Could not turn '+name)
+    await page.keyboard.press(',')
+    if(await image()!==front)throw Error('Could not restore '+name)
+    await page.keyboard.press('e')
+    await card.waitFor({state:'hidden',timeout:5000})
+    await page.close()
+  }
 }
 async function pickup(){
   const page=await open(false)
@@ -156,7 +185,8 @@ try{
   await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Private lab did not start on port 5198')})])
   browser=await chromium.launch({channel:'chrome',headless:true})
   report.browser=browser.version()
-  if(mode!=='--pickup')await review()
+  if(mode!=='--pickup'&&mode!=='--figures')await review()
+  if(mode==='all'||mode==='--figures')await figures()
   if(mode==='all'||mode==='--pickup')await pickup()
 }catch(e){
   errors.push(e.message)

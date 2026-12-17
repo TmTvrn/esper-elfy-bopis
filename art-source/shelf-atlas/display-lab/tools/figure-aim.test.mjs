@@ -1,4 +1,5 @@
-import { nearestExhibit } from '../floor/inspect.js'
+import { casting } from './casting.mjs'
+import { inspectionTarget, nearestExhibit } from '../floor/inspect.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
@@ -118,7 +119,7 @@ test('turning across a grid boundary still finds a precisely aimed miniature',()
 })
 
 test('packed geometry, registered against the live store layout',async t=>{
-  const {accents,extras}=buildFloor(),aim=createAim(extras),loader=new GLTFLoader()
+  const {accents,extras,bays}=buildFloor(),aim=createAim(extras),loader=new GLTFLoader()
   const byModel=Map.groupBy(accents.filter(p=>p.model&&!p.motion),p=>p.model)
   const models=new Set(),samples=[]
   const add=(id,geometry,name=id)=>{
@@ -129,12 +130,12 @@ test('packed geometry, registered against the live store layout',async t=>{
     models.add(id)
     for(const p of items){
       const fixture=extras.findLast(b=>b.level+'/'+b.x+'/'+b.z===p.display)
-      const stop=tour.find(v=>v.name===fixture?.title&&v.level===fixture.level)
+      const stop=tour.find(v=>p.reverse?v.key===p.reverse:v.name===fixture?.title&&v.level===fixture.level)
       if(!stop)continue
       const center=geometry.boundingBox.getCenter(new T.Vector3())
       center.multiplyScalar(p.size).applyAxisAngle(new T.Vector3(0,1,0),p.ry)
       const x=stop.x-p.x-center.x,z=stop.z-p.z-center.z,y=p.y+center.y-stop.y-1.62
-      if(Math.hypot(x,y,z)>(p.size>=.8?8.25:6.35))continue
+      if(Math.hypot(x,y,z)>(p.size>=.8||fixture?.radius>4.5?8.25:6.35))continue
       samples.push({p,pose:{...stop,yaw:Math.atan2(x,z),pitch:Math.atan2(y,Math.hypot(x,z))}})
     }
   }
@@ -145,6 +146,15 @@ test('packed geometry, registered against the live store layout',async t=>{
     for(const mesh of scene.children)if(mesh.userData.baked)add(mesh.userData.model,mesh.geometry,mesh.name)
   }
   assert.ok(models.size>390)
+  // For every deployed design, at least one walk-in link must give
+  // the visitor an inspectable copy, including behind the two islands.
+  const displays=[...bays,...extras],eye=1.65
+  const stops=new Map(tour.map(t=>[t.key,t]))
+  const visible=(pose,h)=>nearestExhibit(inspectionTarget(displays,pose,eye,true),h)===h
+  const unreachable=casting().filter(r=>r.sites.length&&!r.sites.some(s=>
+    aim.focus(stops.get(s.key),r.id,eye,visible)
+  ))
+  assert.deepEqual(unreachable.map(r=>r.name),[])
   const misses=[]
   const matches=samples.filter(({p,pose})=>{
     const result=aim.hit(pose,1.62)

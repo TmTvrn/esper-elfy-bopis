@@ -2,14 +2,16 @@
 // fronts, stock, scenery and the footprint.
 import { STEP } from './levels.js'
 
-export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,dept,name,width=3.8,baseY=0}){
+export function featureKit({fixture,source,solid,details,accents},{x,z,level,ry,dept,name,width=3.8,baseY=0,reverse}){
   const parts=[],y=level*STEP+baseY
   const c=Math.cos(ry),s=Math.sin(ry)
   const stock=fixture(dept,x,z,level,ry,name)
   const point=(u,h,v,a=0)=>({x:x+u*c+v*s,y:y+h,z:z-u*s+v*c,ry:ry+a})
   const display=level+'/'+x+'/'+z
   const logo=(key,u,h,v,w,H,a=0)=>accents.push({logo:key,display,...point(u,h,v,a),w,h:H})
-  const figure=(model,u,h,v,size,a=0,motion)=>accents.push({model,motion,display,...point(u,h,v,a),size})
+  const figure=(model,u,h,v,size,a=0,motion)=>accents.push({
+    model,motion,display,...point(u,h,v,a),size,reverse:reverse&&Math.cos(a)<0?reverse:undefined
+  })
   const marbles=(path,diameter,colors)=>accents.push({marbles:path.map(p=>point(...p)),diameter,colors,ry})
   const rotor=(type,u,h,v,radius,speed)=>accents.push({rotor:type,display,...point(u,h,v),radius,speed})
   const put=(type,u,h,v,w,H,d,tint,rx=0,a=0,rz=0)=>{

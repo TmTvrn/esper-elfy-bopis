@@ -1,5 +1,6 @@
 import { createAim } from './figure-aim.js'
 import { createPreview } from './figure-preview.js'
+import { inspectionTarget, nearestExhibit } from './inspect.js'
 import { nameplate } from './nameplate.js'
 
 // Static casts can be picked up in Explore. Animated display props keep
@@ -28,6 +29,12 @@ export function figureStudy(renderer,extras){
       version++
     },
     hit:aim.hit,
+    focus(stop,id,eye,displays,turning){
+      return aim.focus(stop,id,eye,(view,hit)=>{
+        const pack=inspectionTarget(displays,view,eye,turning)
+        return nearestExhibit(pack,hit)===hit
+      })
+    },
     draw:preview.draw,
     describe({model,placement}){
       const id=model==='shardling'?'amethyst_crawler':model

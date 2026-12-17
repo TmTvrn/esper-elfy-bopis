@@ -30,6 +30,7 @@ const query = new URLSearchParams(location.search)
 const byId = id => document.getElementById(id)
 const visitIndex=showcases.findIndex(s=>s.key===query.get('visit'))
 const destination=showcases[visitIndex]
+const requestedToy=destination&&query.get('toy')
 const otherArt = new Image()
 otherArt.src = assetUrl('pack-study/2k/039-01.png')
 document.title = 'BOPIS · The Wonder Wheel'
@@ -113,6 +114,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const study=cameras.fixed?null:figureStudy(renderer,plan.extras)
   const figures=addCollectibles(scene,plan.accents,track,paint,moving,study)
   figures.catch(e=>console.error('Wall artwork',e))
+  if(requestedToy && study){
+    const button=byId('browse')
+    button.disabled=true
+    figures.then(()=>{button.disabled=false},()=>{button.disabled=false})
+  }
   const cast=mascots(scene,(name,obj,motion)=>{
     music.register(name,obj,motion)
     if(name!=='ollo')track(obj)
@@ -228,8 +234,13 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     byId('hud').hidden=!query.has('debug')||!exploring
     if(exploring) {
       display=tour=-1
-      if(destination)lookAtDisplay(visitIndex)
-      else landing(0)
+      if(destination){
+        lookAtDisplay(visitIndex)
+        if(requestedToy){
+          const aim=study.focus(destination,requestedToy,eyeHeight,displays,lab.sprites.visible)
+          if(aim)Object.assign(player,aim)
+        }
+      }else landing(0)
     }
     else player.pitch=.15
   })

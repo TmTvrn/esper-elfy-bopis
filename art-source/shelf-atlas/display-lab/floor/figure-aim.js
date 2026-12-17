@@ -25,7 +25,7 @@ function clusters(g){
 
 export function createAim(extras=[]){
   const fixtures=new Map(extras.map(b=>[key(b.level,b.x,b.z),b]))
-  const screens=shelfScreens(extras),cells=new Map(),parts=new WeakMap()
+  const screens=shelfScreens(extras),cells=new Map(),parts=new WeakMap(),models=new Map()
   const ray=new Ray(),local=new Ray(),box=new Box3()
   const a=new Vector3(),b=new Vector3(),c=new Vector3(),point=new Vector3()
   const target={min:point,max:point},nearby=[]
@@ -48,11 +48,14 @@ export function createAim(extras=[]){
       const level=display?.level??Math.max(0,Math.floor((matrix.elements[13]+.001)/STEP))
       // Characters can face one another. Use the aisle side of the
       // whole installation when available, even for side-on figures.
-      const yaw=display?.ry??placement.ry??Math.atan2(matrix.elements[8],matrix.elements[10])
+      const front=display?.ry??placement.ry??Math.atan2(matrix.elements[8],matrix.elements[10])
+      const yaw=placement.reverse?front+Math.PI:front
       const entry={mesh,model:id,placement,center,matrix,bounds,
-        limit:placement.size>=.8?reach:shelfReach,
+        limit:placement.size>=.8||display?.radius>4.5?reach:shelfReach,
         inverse:matrix.clone().invert(),scale:matrix.getMaxScaleOnAxis(),
         nx:Math.sin(yaw),nz:Math.cos(yaw),seen:0}
+      if(!models.has(id))models.set(id,[])
+      models.get(id).push(entry)
       bounds.expandByScalar(tolerance*reach)
       for(let x=cell(bounds.min.x);x<=cell(bounds.max.x);x++)
         for(let z=cell(bounds.min.z);z<=cell(bounds.max.z);z++){
@@ -63,7 +66,38 @@ export function createAim(extras=[]){
     })
   }
 
-  function hit(player,eye){
+  // Focus a visitor's first view on an actual copy at this display. A
+  // narrow silhouette or an open ring can have an empty center. Check a
+  // few nearby rays before falling back to the ordinary overview.
+  function focus(stop,id,eye,canSee=()=>true){
+    const model=id==='amethyst_crawler'?'shardling':id
+    const copies=[]
+    for(const {placement,center,scale} of models.get(model)??[]){
+      const mount=fixtures.get(placement.display)
+      if(placement.reverse ? placement.reverse!==stop.key :
+        mount&&(mount.title!==stop.name||mount.level!==stop.level))continue
+      const x=stop.x-center.x,z=stop.z-center.z,y=center.y-stop.y-eye
+      const d=Math.hypot(x,z)
+      if(d>10 || Math.abs(y)>5)continue
+      const yaw=Math.atan2(x,z),pitch=Math.atan2(y,d)
+      if(Math.cos(yaw-stop.yaw)<.5)continue
+      copies.push({yaw,pitch,span:scale/Math.hypot(d,y)})
+    }
+    copies.sort((a,b)=>b.span-a.span)
+    for(const {yaw,pitch,span} of copies){
+      const view={...stop,yaw,pitch}
+      for(const r of [0,.16,.32]){
+        for(let i=0;i<(r?8:1);i++){
+          view.yaw=yaw+r*span*Math.cos(i*Math.PI/4)
+          view.pitch=pitch+r*span*Math.sin(i*Math.PI/4)
+          const h=hit(view,eye,true)
+          if(h?.model===model && !h.miss && canSee(view,h))return {yaw:view.yaw,pitch:view.pitch}
+        }
+      }
+    }
+  }
+
+  function hit(player,eye,beforeRender=false){
     const {x,y,z,pitch,yaw}=player,level=Math.round(y/STEP)
     if(Math.abs(y-level*STEP)>.5)return
     const tilt=Math.cos(pitch)
@@ -119,7 +153,7 @@ export function createAim(extras=[]){
           if(entry.seen===generation)continue
           entry.seen=generation
           const {mesh,bounds,center,nx,nz}=entry
-          if(!mesh.visible||(x-center.x)*nx+(z-center.z)*nz<=0||
+          if((!mesh.visible&&!beforeRender)||(x-center.x)*nx+(z-center.z)*nz<=0||
             !ray.intersectsBox(bounds)||bounds.distanceToPoint(ray.origin)>Math.min(best,entry.limit))continue
           if(!prepared){screens.prepare(ray.origin);prepared=true}
           if(screens.hides(ray.origin,bounds))continue
@@ -131,5 +165,5 @@ export function createAim(extras=[]){
     if(!found)for(const entry of nearby)inspect(entry,true)
     return found
   }
-  return {register,hit}
+  return {register,hit,focus}
 }

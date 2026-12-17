@@ -5,7 +5,7 @@ import { endTour } from './endcaps.js'
 import { rearDisplays } from './rear-shelves.js'
 import { STEP } from './levels.js'
 import { walls } from './walls.js'
-import { exhibits } from './islands.js'
+import { exhibits, returns } from './islands.js'
 
 const wallTour=walls.map(w=>{
   if(!w.side){
@@ -45,6 +45,10 @@ export const tour=[
   ['studio','Soft Studio',25,2,17.42,21.54,22.68,21.98,3.05],
   ['splashAisle','Splashworks · Canal races',27,0,25.55,13.73,27.71,19.816,1.52],
   ['orbitAisle','Orbit League · Flick court',31,0,13.14,42.61,7.41,43.14,1.31],
+  ...returns.map(([id,key,name,x,z,h])=>{
+    const e=exhibits.find(o=>o.name===id)
+    return [key,name,e.ref,e.level,x,z,e.x,e.z,h]
+  }),
   ...rearDisplays.map(([,key,name,ref,l,x,z,X,Z])=>[key,name,ref,l,x,z,X,Z,1.43]),
   ...endTour, ...windowTour, ...wallTour, ...islandTour,
 ].map(([key,name,ref,level,x,z,X,Z,h])=>({

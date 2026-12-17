@@ -33,12 +33,19 @@ export const exhibits=designs.map(([name,level,x,z,department,ref,title,build])=
   name,level,x,z,y:level*STEP,department,ref,title,build,
 }))
 
+// Each of these cabinets has a different cast on the far side.
+export const returns=[
+  ['clawbox','prize-acts','Catch Me • The second act',14.45,15.79,2.62],
+  ['bookhouse','story-end','Afterlight • The last page',14.45,15.75,2.25]
+]
+
 export function buildIslands(ctx,exhibits){
   const poses=[]
   for(const e of exhibits){
     const {x,y,z,level,name,title,department:dept}=e
     const angle=({claw:-.23,drums:.31,skycity:-.19,windup:-.32,harp:.31,compact:-.16,hatch:.27})[name]||0
-    const kit=featureKit(ctx,{x,z,level,dept,name:title,ry:pi+angle})
+    const reverse=returns.find(([key])=>key===name)?.[1]
+    const kit=featureKit(ctx,{x,z,level,dept,name:title,ry:pi+angle,reverse})
     const {box,put,foot,label,art}=kit
     const bead=(...a)=>put('bead',...a)
     const disk=(...a)=>put('rod',...a)

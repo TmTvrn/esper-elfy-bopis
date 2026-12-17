@@ -8,7 +8,7 @@ Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root
 
 **[Three-stop pickup](PICKUP.md)** runs a practice shift through Tumble Yard, Discovery Lab and Try Me. Scan the packages and tote, pack one bag, stage it, then bring it to the gold car outside. **F** guides you to the next stop. **Tab** opens the route map.
 
-**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 38 walls. **9** tours 14 islands. **G** includes the reverse sides of the gondolas. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a printed package. Move or repeat to put it back.
+**Explore store** starts between the Bolt Crew crane and wheel bar. **8** tours 38 walls. **9** tours 14 islands. **G** tours 160 displays, including the backs of the gondolas, the claw machine and the storybook. Hold **Shift** with any tour key to go back. **H** pins or hides the source picture while you walk. **E**, **Space** or click inspects a package or a Save Sparky figure. Turn a figure with **,** and **.**. Move or repeat the inspection key to put it back.
 
 Walk between the [Splashworks canal table and waterwheel](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=splashAisle) or the [Orbit League flick court and ball corral](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=orbitAisle). These are display models. The tables are scenery.
 
@@ -18,7 +18,7 @@ Walk around the racks to find the [Icebox family](http://127.0.0.1:5199/art-sour
 
 The [crystal quarry](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=quarry), [bubble tricks](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=bubble-tricks), [embroidery hoop](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=stitches) and [night nursery](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=nursery) use the same [endcap mounts](floor/endcaps.js). Each mount reserves the aisle clearance before placing the shelf.
 
-The [Save Sparky roster](casting/README.md) links the character review and the placement report. Run `node tools/casting.mjs --unused` to see what remains in reserve.
+Jump directly to [Mab Milktooth](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cabinet&toy=mab_milktooth) and choose **Explore store**. The [Save Sparky roster](casting/README.md) links the character review and the placement report. Run `node tools/casting.mjs --unused` to see what remains in reserve.
 
 The [logo gallery](prints/logos/README.md) pairs each sign with its prompt, its toys and a camera link. Keep a same-name `.txt` beside every new logo and sheet.
 

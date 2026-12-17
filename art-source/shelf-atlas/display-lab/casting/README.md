@@ -4,6 +4,14 @@
 
 To see **current placements**, run `node tools/casting.mjs` from the display lab. Use `--all`, `--placed` or `--unused` for a tab-separated list, or `--json` for individual stops, counts and sizes. The script reads the actual floor, counts a repeated character once and excludes the eight Blockhead Bullies. Shardling is the original amethyst crawler. An engine and a separate rail count as two model files but one character.
 
+The current floor uses **432 of 454** source models in **759** placements. That covers 345 gallery figures and 87 boss and companion models, including nine separate parts or poses. The 22 reserves include six redundant parts and 16 designs held for scale, readability or theme. All source files remain in Save Sparky.
+
+## Find a toy
+
+Open [Shardling at Deep Glow](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=geode&toy=amethyst_crawler) or [the Festival Herald behind Catch Me](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=festival_herald) and choose **Explore store**. Press **E** to pick up the toy, **,** or **.** to turn it and **E** to return it. The moving crane still carries Snorkmaw. Inspect his standing copy at [Rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rampart&toy=hazard_ogre).
+
+Use `?visit=<stop>&toy=<model ID>` for a walkable start. A missing or obstructed model falls back to the stop’s wide view. Use `?shot=<stop>` for a still. Run `node tools/gauntlet.mjs NEW_PRIVATE_DIR --figures` to verify three arrivals and turn the toys in Chrome.
+
 ## A short collector walk
 
 * Find [Cabinet 13](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?shot=cabinet) on The Loop. The seam down Hushlurk’s face links entry 17 to Mab Milktooth, entry 698. Look for Murmur in the little boxes. The central doorway showcases Mab at a second scale.

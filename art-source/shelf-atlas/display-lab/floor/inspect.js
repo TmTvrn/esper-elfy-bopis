@@ -137,7 +137,7 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
     '<div class="close"><span class="rotate"><kbd> , </kbd> <kbd> . </kbd> Turn</span><kbd>E</kbd> Put back</div></article>'
   document.body.append(ui)
   const menu = document.getElementById('start'), canvas = ui.querySelector('canvas')
-  let browsing = false, opened, request, target, last
+  let browsing = false, opened, request, target, last, settled
   const eligible = () => browsing && controls.active && menu.hidden && cameras.active === cameras.eyes
   const ray = () => {
     const eye=cameras.eyes.position.y
@@ -230,7 +230,10 @@ export function addInspection({ player, controls, cameras, bays, bus, loop, lab,
       return
     }
     const key = [x,y,z,yaw,pitch,height,lab.sprites.visible,study.version].join()
-    if (key === last) return
+    // Visibility is updated at render time, after this system. Recheck
+    // once at rest so a jump from the lobby cannot cache the lobby's cull.
+    if (key === last && settled) return
+    settled = key === last
     last = key
     target = ray()
     ui.hidden = !target
