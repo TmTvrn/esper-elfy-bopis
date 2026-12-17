@@ -1,0 +1,19 @@
+{
+  "lane": "07-food-drink",
+  "slug": "solthread-sunbraid",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solthread-sunbraid.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solthread/solthread-logo.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 625497,
+  "sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Distinct apricot kraft food bag against neutral canvas with textured cream gussets, short braided rust cord carry handle anchored in two reinforced metal eyelets, raised rust half-sun stitching with radiating threads above a braided horizon, and a clear crescent window showing real golden toasted twisted snacks. Crisp, legible rust lettering reading only 'SUNBRAID' and 'Toasted twists' with generous empty paper and warm side light fiber shadows. Zero extra text, health claims, or Earth animals.",
+  "prompt": "One apricot food bag against canvas with cream gussets. Fine raised rust stitching suggests a half sun with radiating threads. Its braided horizon passes through two reinforced eyelets to become a short carrying handle. A clear crescent window low on the bag shows a golden twisted snack. Warm side light reveals fiber shadows. Only “SUNBRAID” and “Toasted twists”. Preserve generous empty paper."
+}

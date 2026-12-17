@@ -1,0 +1,19 @@
+{
+  "lane": "07-food-drink",
+  "slug": "solghee-sunspill",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solghee-sunspill/solghee-sunspill_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/solghee-sunspill.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/solghee/solghee-drop.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 452058,
+  "sha256": "f8213c3d8d9690a2becd8fb127df4dc9fca47b731fedb1a364f95ab9e1737e85",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Unmistakable glossy golden-yellow vertical liquid drop silhouette on a short level foot with flush concealed bottom cap and broad soft side reflection. Matte ivory egg-shaped paper sticker fully surrounded by visible yellow with fine undulating-ray orange sun and crisp dark cocoa lettering reading only 'SUNSPILL' and 'Popcorn drizzle', curved paper edge, and soft contact shadow on warm sand seamless ground. Zero jars, necks, screw lids, props, extra text, health claims, or Earth animals.",
+  "prompt": "Create a premium studio photograph of ONE freestanding squeeze pack. Match the left object in the reference. Its entire glossy golden-yellow body is one vertical liquid drop, almost twice as tall as wide. A gently rounded apex flows uninterrupted into sloping shoulders, a plump lower belly and a short level foot with a flush concealed bottom cap. Broad soft reflection down one side. One matte ivory egg-shaped paper sticker on the lower front, fully surrounded by visible yellow. A fine orange sun with undulating rays, then only “SUNSPILL” and “Popcorn drizzle” in dark cocoa. Keep the curved paper edge and a slight contact shadow visible. Warm sand seamless ground and generous space around the entire silhouette. No jar, neck, screw lid, pump, wraparound band, backing card, extra text or decorative props."
+}

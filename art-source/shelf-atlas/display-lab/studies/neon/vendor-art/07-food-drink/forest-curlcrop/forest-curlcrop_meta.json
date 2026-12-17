@@ -1,0 +1,19 @@
+{
+  "lane": "07-food-drink",
+  "slug": "forest-curlcrop",
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/forest-curlcrop/forest-curlcrop_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/forest-curlcrop.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/forest-gut/forest-gut-logo.png"
+  ],
+  "width": 864,
+  "height": 1152,
+  "format": "JPEG",
+  "bytes": 683825,
+  "sha256": "9028de654e5d2ea026d751547365245fae1393a9d2b4c7243f632678d483ec01",
+  "aspect_ratio": "3:4",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Single clear low glass jar with brushed brass screw lid, slight overhead raking-light angle, textured deep moss-green paper wrap band with clear hand-width window showcasing authentic golden curled spiral crisps inside, and matching narrow moss-green lid seal strip crossing the cap seam with a crisp gold spiral directly across the seam. Clean gold lettering reading only 'CURLCROP' and 'Spiral crisps'. Zero copied microtext, medicine copy, floating logos, health claims, or Earth animals.",
+  "prompt": "Single clear low jar with a brass lid, a deep moss-green paper band, and a clear hand-width window of golden spiral crisps. One narrow matching strip crosses the cap seam and merges with the label. Print a gold spiral on the strip directly across that seam. Same curl in the food itself. Warm raking light, slight view from above. Label only “CURLCROP” and “Spiral crisps”. No copied microtext, medicine copy or secondary floating logos."
+}

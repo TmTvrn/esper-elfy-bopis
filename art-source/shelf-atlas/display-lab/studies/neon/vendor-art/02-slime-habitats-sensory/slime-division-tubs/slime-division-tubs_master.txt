@@ -1,0 +1,24 @@
+Slug: slime-division-tubs
+Lane: 02-slime-habitats-sensory
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/slime-division-tubs.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/slime-division-tubs/slime-division-tubs_master.jpg
+Aspect Ratio: 4:3
+Dimensions: 1152x864
+Format: JPEG
+Bytes: 631568
+SHA-256: e09bfdf466a5ea9a190db15b629bc071662bb1f226df5cd2517110762be64ecc
+
+Input References (3 of 5 listed; prioritized brand logo + both collectible character refs within 3-image cap, omitting slime-division-scene.png web mockup and goo-crew.webp):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/slime-division/slime-division-logo.png
+- art-source/shelf-atlas/display-lab/casting/refs/jellykeep.jpg
+- art-source/shelf-atlas/display-lab/casting/refs/jelly_gardener.jpg
+
+QA Status: approved
+QA Note: Passed first-pass visual QA. Zero Earth animals, people, hazard icons, slogans, web elements, or external puddles. Two matched squat clear tubs with knurled black screw caps, suspended gel bubbles, and visible lime/violet slime strips above and below near-black front wraps. Crisp two-tier "SLIME DIVISION" logo with porthole O on both tubs; exact orange tabs read "JELLYKEEP" (left) and "QUIVER GLOP" (right) alongside accurate portraits. Distinct grayscale-readable cap symbols (golden key vs pink curl) paired with clean legible "GOO CREW" lid marks.
+
+Verbatim Prompt:
+Make one wide 3:2 product photograph of two squat, clear, sealed toy slime tubs, equally sized and equally lit against charcoal. Show the fronts and enough of the lid tops to read their symbols. Keep a finger’s width of daylight between the tubs. Both stand on the same plane. Use soft white edge reflections to describe clear plastic, fine knurling around each screw cap and a few bubbles suspended in the gel.
+
+The left tub holds lime gel. Show Jellykeep’s fluted translucent body, uneven eyes, boot and floating key on the wrap. Enlarge one golden key across its cap. The right holds deep violet gel. Show Quiver Glop in green overalls lifting the forked stick above the wooden bucket and pink curl. Repeat the curl across the second cap. Give both lids the same small, legible supplied “GOO CREW” mark. The cap symbols must remain distinct in grayscale.
+
+Give each front wrap a near-black field about four units wide by three high. Print “SLIME DIVISION” in the supplied two-tier lime drip and brushed metal style, with the porthole O and a narrow orange tab beneath. Print only “JELLYKEEP” on the left tab and “QUIVER GLOP” on the right. Let the portraits emerge alongside the lettering. Show a clean strip of actual slime above and below each label. Tuck the wrap seam behind. No slogans, safety claims, hazard icons, web elements, people or external puddles.
