@@ -15,9 +15,9 @@ Round three builds on [round two](../round-2/README.md), which used base `69fef8
 | [window-homes.patch](window-homes.patch), then [window-roles.patch](window-roles.patch) | 9 shop homes, then 5 declared window roles | Both apply to 31d1d92. See [window-homes.md](window-homes.md) |
 | [crest-masquerade.patch](crest-masquerade.patch) | Otherself Manor crest as folded jewel lancets (geometry only) | Applies to 31d1d92. See [static-shapes.md](static-shapes.md) |
 | [crest-lantern-tilt.patch](crest-lantern-tilt.patch) (preferred) or [crest-lantern.patch](crest-lantern.patch) | Lantern Lift crest as open harp hoops (geometry only) | Applies to 31d1d92. See [crest-lantern.md](crest-lantern.md) |
-| [bays.patch](bays.patch) | Weak-bay re-keys, bay 21 paddles, bay 07 windows, Foamback landmark on bay 01 | Applies to fc123b5. See [bays-patch.md](bays-patch.md) |
+| [bays.patch](bays.patch) | Weak-bay re-keys, bay 21 paddles, bay 07 windows, Foamback landmark on bay 01 | Applies to 31d1d92. See [bays-patch.md](bays-patch.md) |
 | [jawbox.patch](jawbox.patch) | Moves the stage to z 28.75 | Codex adopted the position. See [jawbox-site.md](jawbox-site.md) |
-| [passcorner.patch](passcorner.patch) | Steering tolerance for the entrance corner slide | Applies to dd5a7ae (Codex hasn't adopted it). See [patches.md](patches.md) |
+| [passcorner.patch](passcorner.patch) | Steering tolerance for the entrance corner slide | Applies to 31d1d92 (Codex hasn't adopted it). See [patches.md](patches.md) |
 | [picnic.patch](picnic.patch) | Shortens the 02 queue inlays so a cart can pass a stopped family | Codex applied it in fe21897 |
 | [guide.patch](guide.patch) | Planner hint for westbound walks | Optional, superseded by 992eaf2. See [guide-patch.md](guide-patch.md) |
 | [exit.patch](exit.patch) | EXIT marquee, ticket backs, floor arrows | Withdrawn, covered by c8f3e32. See [exit-wayfinding.md](exit-wayfinding.md) |
