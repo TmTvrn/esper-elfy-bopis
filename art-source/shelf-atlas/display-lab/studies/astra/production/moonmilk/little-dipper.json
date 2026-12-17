@@ -1,0 +1,17 @@
+{
+  "model": "ChatGPT Images",
+  "application": "Illuminated night-shake sign and sculpt reference",
+  "parent": "retail/moonmilk-night-shakes",
+  "sourceRevision": "ed3575b30f83afe5bb6b4d99cac8e6bf4715a494",
+  "references": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/moonmilk-night-shakes/moonmilk-night-shakes_master.jpg",
+      "sha256": "67fd1f1b90bfd891090c2ed68970722c4f9e2fed820736b44613e0768e99474e"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sipzip-in-use.png",
+      "sha256": "26fcd4ac73635381f7897e25ff1c2f77c5b65375ffc36e10043dcd244b1f3d8c"
+    }
+  ],
+  "sha256": "05696016b9fe401af1889933fc02cd9996ca4b2cfa5cecfe26fe9e3ca9a3273b"
+}

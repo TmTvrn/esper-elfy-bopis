@@ -1,5 +1,7 @@
 // Little Wild, scene 005. A brass-edged greenhouse with a hollow tree
 // village, a working Stem & Soil miniature and its own magnifying lens.
+import {sproutShelf} from './sproutlab-feature.js'
+
 const pine='#123d36',fern='#238054',lime='#97ca42',mint='#86dfbe',sky='#bee5bf'
 const cream='#fff2c9',sun='#ffd34e',orange='#ff802d',brass='#d8903e'
 const bark='#67362e',cedar='#ad6036'
@@ -25,9 +27,12 @@ function habitat({put,box,ball,art,figure,logo,label}){
     slab(0,y-.052,1.471,5.475,.104,pine)
     box(0,y-.018,1.484,5.489,.03,.024,sun)
   }
-  kits(-.89,.193,1.388,3.558,.614,[6,6,8,9])
-  kits(1.779,.193,1.388,1.78,.614,[3])
-  kits(-1.674,.941,1.388,2.013,.664,[1,4,5])
+  // Keep both two-seed trays at the toe of the working shelf. The five
+  // single packets and the long four-packet box stay together to the right.
+  kits(-1.696,.193,1.435,2.046,.163,[6,6])
+  kits(.418,.193,1.388,2.181,.614,[8,9,1,4,5])
+  kits(2.091,.193,1.388,1.164,.614,[3])
+  sproutShelf({box,label})
   // Window cartons. A layer of printed scenery sits behind each cast.
   for(let i=0;i<4;i++){
     const x=-.226+i*.824

@@ -21,6 +21,38 @@ The Family queue runs beside an old column. We borrowed two shelves on it. Twent
 
 The [shelf geometry](../../art-source/shelf-atlas/display-lab/floor/post-packs.js), [catalog](../../art-source/shelf-atlas/display-lab/floor/post-stock.js) and [print builder](../../art-source/shelf-atlas/display-lab/tools/post-print.mjs) use the same product IDs. The [checkout tests](../../art-source/shelf-atlas/display-lab/tools/post-shop.test.mjs) cover both eye heights, register placement, quantity limits, returns, payment, receipts and exact restoration of the mesh.
 
+## Build lunch on the balcony
+
+[Visit Sprout Riot](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=foodline). The floating layers drop in order when you press **E**. Try the Red Mill tin and the Jelly Milk shake beside them. Aim down at a price to take one of the 24 packed orders. The little green **Pay** pad works for the whole basket.
+
+Past the pink queue board, [Melt House and The Daily Pour](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/pour.webp) share one rail. Take a $6 House Stack, $4 Jelly Milk, $4 Vanilla Melt Cup and $5 Pearl Ring Cup and pay at Sprout Riot. [Check the $19 ticket](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/balcony-paid.webp). The two cart lanes between lunch and the balcony rail stay open.
+
+![Stack a plant burger under the clipped menu, twist the Red Mill tin and shake the Jelly Milk cup.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/foodline.webp)
+
+## Launch number 14 under Pit Lane
+
+[Visit Trail deck](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=traildeck). Each toy shares the bottom shelf with its own working sample. Aim for **Load**, **Launch** or **Pedal** to try it. Take one of each from the three prices. Use **Q** to check out at Star Post. [All three cost $66](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/traildeck-paid.webp).
+
+![Load the transporter, launch a pull-back racer and pedal the bike under the yellow stripe.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/traildeck.webp)
+
+## Wake a seed in the Attic
+
+[Visit Little Wild](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sproutlab). A white line separates the working toys from their take-home cartons. Press **E** on the pink flower three times, then try the shield and the sliding spout. All three sets come four to a shelf in two rows.
+
+![Bury the little trowel, lift the Pod Guard shield and move the blue spout.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/sproutlab.webp)
+
+## Try the toys before their first outing
+
+[Visit The First Crack](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=firstcrack). The top rail holds ten controls. Try both ends of the Fuzzy Theory ribbon, feel the rattle wobble and watch the blue ball inside Nibbin’s **b**. Four movable parts on the Oddbean board each wake a different little resident. A pair of real boxes fits beneath each toy.
+
+![Tuck the plush, shake the rattle, slide a ring along the big N and coax tiny residents out of the letter board.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/firstcrack.webp)
+
+## Open the gift sets at Dress Circle
+
+[Visit Fragrance bar](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=scentbar). Walk behind the compact mirror on the vanity. A gold ticket offers a sample. The smaller dark ticket beside it sells a gift set. There are two of each on the counter.
+
+![Join two caps into a wave, turn a mist valve and pull the velvet heart to open three miniatures.](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/scentbar.webp)
+
 ## Find a drink on Snack Express
 
 [Visit the cooler](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=cooler). Look for one wave across three bottles of Tideglass, a face on every little Sporesip and four returnable Prismmilk bottles. The number of drops inside the outline tells you which flavor is which. Cap Fizz sits under three small mushroom lamps next to the petals of Bloom Tonic.

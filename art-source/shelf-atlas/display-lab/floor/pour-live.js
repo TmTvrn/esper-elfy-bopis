@@ -4,7 +4,7 @@ import {
 } from 'three'
 import {bake,part,strut} from './wonder.js'
 import {STEP} from './curve.js'
-import {center} from './pour-feature.js'
+import cafe,{bellControl,cafeBank,cafeItems,center} from './pour-feature.js'
 
 const {PI,cos,sin}=Math
 const navy=0x091934,coffee=0x1036b8,lake=0x1b76d6,powder=0x9fd3fa
@@ -79,12 +79,16 @@ function swirl(){
   return form
 }
 
-function orders(g){
+export function orders(root,paint){
+  const piles=cafeItems.map(()=>[])
+  const g=new Group()
   const coil=swirl()
   for(const tier of [0,1])for(const i of [-1,0,1]){
-    const x=.42*i-1.507,y=tier?1.236:1.063,z=tier?.576:1.058
-    const j=(i+1+tier)%3
+    const x=.42*i+1.507,y=tier?1.236:1.063,z=tier?.576:1.058
+    const j=i+1
     mug(group(g,x,y,z,tier?.346:.314),[mint,powder,cream][j],[pine,coffee,lake][j])
+    piles[j+3].push(bake(g,paint))
+    g.clear()
     const dish=group(g,-x,y,z,tier?.82:.94)
     part(dish,smallCup,tier?brass:rose,0,.081,0)
     for(let n=-3;n<=3;n++){
@@ -93,9 +97,22 @@ function orders(g){
     }
     lip(dish,yolk,.155,.12)
     part(dish,coil,[lilac,cream,0xffacc2][j],0,0,0)
+    // A little ivory drip carries the scalloped canopy onto each order.
+    ball(dish,cream,.034,.133,.108,.019,.048,.014)
     // A loop of crunchy ruby jelly tucked into the cream.
     part(dish,edge,rose,-.07,.329,.032,.051,.072,.274).rotation.z=.53
+    piles[j].push(bake(g,paint))
+    g.clear()
   }
+  const stock=new Map()
+  for(const [i,p] of cafeItems.entries()){
+    stock.set(p.id,piles[i])
+    for(const [j,pack] of piles[i].entries()){
+      pack.name=p.name+(j?' • reserve':' • front')
+      root.add(pack)
+    }
+  }
+  return (id,count)=>stock.get(id).forEach((o,i)=>{o.visible=i>=2-count})
 }
 
 // A little measuring bell with a single movable lens and a fan of three
@@ -126,7 +143,7 @@ function bell(g){
     ball(g,cream,s*(.304-.009*Math.abs(i)),2.628+.047*i,.955,.014)
 }
 
-export default function pour({scene,track,player,reduced,bus,controls,cameras}){
+export default function pour({scene,track,player,reduced,bus,controls,cameras,shop}){
   const paint=new MeshPhongMaterial({vertexColors:true,shininess:35,specular:0x564d49})
   const root=new Group()
   root.name='The Daily Pour • Measuring bell'
@@ -139,8 +156,8 @@ export default function pour({scene,track,player,reduced,bus,controls,cameras}){
     root.add(mesh)
     return mesh
   }
+  const show=orders(root,paint)
   mount(g=>{
-    orders(g)
     bell(g)
     disc(g,brass,0,1.026,axis,.389,.047)
     disc(g,yolk,0,1.056,axis,.37,.023)
@@ -168,11 +185,16 @@ export default function pour({scene,track,player,reduced,bus,controls,cameras}){
       Math.abs(player.y-STEP)<.18&&z>.52&&d<3.48&&x*sin(player.yaw)+z*cos(player.yaw)>.72*d
   }
   bus.on('start',({mode})=>{browsing=mode==='browse';start=-10})
-  bus.on('action',action=>{
-    if(action!=='scan'||!facing()||clock-start<1.52)return
+  function demo(){
+    if(!reduced&&clock-start<1.52)return
     start=clock
     bus.emit('sound',[[4,0,.23,.26,1350],[11,.236,.35,.25,1750],[16,.537,.48,.25,2550]])
-  })
+  }
+  const slots=[...cafeBank.slots,{...bellControl,demo}]
+  // Shop handles E for this specific button. Taking an adjacent cup must
+  // not also start the valve. The legacy view has no shopping session.
+  if(shop)shop.register({...cafeBank,slots},cafeItems,show,cafe.stop)
+  else bus.on('action',action=>{if(action==='scan'&&facing())demo()})
   function pose(t){
     clock=t
     if(!root.visible)return

@@ -23,6 +23,7 @@ vendorFiles.add(vendorPrint('gunkworks-kit'))
 vendorFiles.add(vendorPrint('monster-maker'))
 vendorFiles.add(vendorPrint('gearbench'))
 vendorFiles.add(vendorPrint('traildeck'))
+vendorFiles.add(vendorPrint('powerbay'))
 vendorFiles.add(vendorPrint('foodline'))
 const jobFace=(key,plate='face')=>vendorFiles.add(lab+
   'studies/claude/vendor-production/derivatives/game/faces/'+key+'/'+plate+'-512.webp')
@@ -36,7 +37,21 @@ for(const id of ['studies__junk-ops-cloud-stack','studies__junk-ops-rock-drop'])
   jobFace(id)
   jobFace(id,'mark')
 }
+for(const id of ['daytide-scent-pair','sewer-mermaid-valve-mist','velvet-chainsaw-scent-trio'])
+  jobFace('retail__'+id)
+jobFace('retail__velvet-chainsaw-scent-trio','face-2')
 const toyFace=(toy,plate)=>jobFace('toys__'+toy,plate)
+for(const id of ['toys__juanitos-furrow','toys__noahs-ark-terrace']){
+  jobFace(id)
+  jobFace(id,'mark')
+}
+for(const id of ['mudberry-garden-club-clay-letters','neat-and-green-flock-roller',
+  'vibrance-balance-tree','garden-eden','yard-solutions-turning-tree',
+  'plant-room-trail-display','tom-neff-tile-mist-alcove'])jobFace('gear__'+id)
+jobFace('gear__garden-eden','face-2')
+jobFace('retail__tulip-turbo-seed-race')
+for(const id of ['earth-love-rootlight','spartan-pod-guard','relax-ripple'])toyFace(id)
+toyFace('spartan-pod-guard','mark')
 toyFace('nibbin-letter-board','face-2')
 toyFace('fuzzy-theory-plush-and-clip','face-2')
 for(const toy of ['fuzzy-theory-plush-and-clip','baby-muscles-grip-rattle','nibbin-letter-board','oddbean-learning-goods-slider-panel',

@@ -67,6 +67,7 @@ if (!process.argv.includes('--no-neon') && existsSync(resolve(root,neon))) {
 // count as another finished job or displace the first studio's source art.
 const production='art-source/shelf-atlas/display-lab/studies/astra/production/'
 const variants={
+  'retail/moonmilk-night-shakes':['moonmilk/little-dipper','Moonmilk · Little Dipper'],
   'retail/chromabyte-kiosk':['chromabyte/chromabyte-pouch','Pouch and sliced tuber'],
   'retail/quantum-cookies-pack':['quantum-cookies/quantum-cookies-portal','Cookie portal puzzle'],
   'retail/thrum-nectar':['thrum/thrum-pantry','Stillgrove gift flight'],

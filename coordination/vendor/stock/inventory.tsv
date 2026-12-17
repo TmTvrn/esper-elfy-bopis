@@ -53,6 +53,9 @@ gearbench	Little Inventors • Gear bench	The Station	drop-wall	Drop Wall	19	4	1
 gearbench	Little Inventors • Gear bench	The Station	clickle-grabber	Clickle Grabber	14	6	1	84				floor/gearbench-feature.js	floor/gearbench-live.js
 gearbench	Little Inventors • Gear bench	The Station	lk-link-kit	Link Kit	11	8	1	88				floor/gearbench-feature.js	floor/gearbench-live.js
 gearbench	Little Inventors • Gear bench	The Station	mobile-mechanic	Mobile Mechanic	23	3	1	69				floor/gearbench-feature.js	floor/gearbench-live.js
+traildeck	Motor Pool • Trail deck	The Station	loop-hauler	Loop Hauler	26	3	1	78				floor/traildeck-feature.js	floor/traildeck-live.js
+traildeck	Motor Pool • Trail deck	The Station	dirt-angel-14	Dirt Angel #14	16	6	1	96				floor/traildeck-feature.js	floor/traildeck-live.js
+traildeck	Motor Pool • Trail deck	The Station	loopwood-cycle	Loopwood Cycle	24	3	1	72				floor/traildeck-feature.js	floor/traildeck-live.js
 cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-dawn	Dawn Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
 cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-tide	Tide Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
 cradle	Calyx Orbit • Crystal Cradle	The Station	calyx-dusk	Dusk Prism	18	3	1	54				floor/cradle-feature.js	floor/cradle-live.js
@@ -79,6 +82,16 @@ updraft	Moon Buddies • Flight toys	The Attic	jireh-updraft	Updraft Sky Seeds	2
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-rock-drop	Pop Ops Rock Drop	26	2	1	52	studies/junk-ops-rock-drop	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	junk-ops-cloud-stack	Pop Ops Cloud Stack	24	2	1	48	studies/junk-ops-cloud-stack	id		floor/updraft-feature.js	floor/updraft-live.js
 updraft	Moon Buddies • Flight toys	The Attic	wingman-pilot-duo	Wingman Pilot Duo	18	4	1	72	toys/wingman-pilot-duo	id		floor/updraft-feature.js	floor/updraft-live.js
+firstcrack	Oddle • The First Crack	The Attic	fuzzy-theory-plush-and-clip	Fuzzy Theory Plush & Clip	28	2	1	56	toys/fuzzy-theory-plush-and-clip	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
+firstcrack	Oddle • The First Crack	The Attic	baby-muscles-grip-rattle	Baby Muscles Grip Rattle	14	2	1	28	toys/baby-muscles-grip-rattle	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
+firstcrack	Oddle • The First Crack	The Attic	nibbin-letter-board	Nibbin Letter Board	30	2	1	60	toys/nibbin-letter-board	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
+firstcrack	Oddle • The First Crack	The Attic	oddbean-learning-goods-slider-panel	Oddbean Learning Goods	36	2	1	72	toys/oddbean-learning-goods-slider-panel	id		floor/firstcrack-feature.js	floor/firstcrack-live.js
+sproutlab	Little Wild • Sprout lab	The Attic	earth-love-rootlight	Rootlight	16	4	1	64	toys/earth-love-rootlight	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
+sproutlab	Little Wild • Sprout lab	The Attic	spartan-pod-guard	Pod Guard	18	4	1	72	toys/spartan-pod-guard	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
+sproutlab	Little Wild • Sprout lab	The Attic	relax-ripple	Stillgrove Ripple	21	4	1	84	toys/relax-ripple	id		floor/sproutlab-feature.js	floor/sproutlab-live.js
+scentbar	Dress Circle • Fragrance bar	The Attic	daytide-scent-pair	Daytide • Twin scents	18	2	1	36	retail/daytide-scent-pair	job		floor/scentbar-feature.js	floor/scentbar-live.js
+scentbar	Dress Circle • Fragrance bar	The Attic	sewer-mermaid-valve-mist	Drainlight	15	2	1	30	retail/sewer-mermaid-valve-mist	job		floor/scentbar-feature.js	floor/scentbar-live.js
+scentbar	Dress Circle • Fragrance bar	The Attic	velvet-chainsaw-scent-trio	Velvet Chainsaw • Miniatures	24	2	1	48	retail/velvet-chainsaw-scent-trio	job		floor/scentbar-feature.js	floor/scentbar-live.js
 goowells	Gloop Lab • Sludge Wink	The Station	sludge-wink	Sludge Wink Kit	9	12	1	108				floor/goowells-feature.js	floor/goowells-live.js
 gunkworks	Goo Crew • Gunkworks	The Station	gunkworks-kit	Gunkworks Kit	19	4	1	76				floor/gunkworks-feature.js	floor/gunkworks-live.js
 monstermaker	Gloop Lab • Monster Maker	The Station	mutation-station	Mutation Station	17	2	1	34				floor/monster-feature.js	floor/monster-live.js
@@ -86,3 +99,17 @@ monstermaker	Gloop Lab • Monster Maker	The Station	mondomold	Mondomold	8	4	1	3
 monstermaker	Gloop Lab • Monster Maker	The Station	swamp-club	Swamp Club	5	6	1	30				floor/monster-feature.js	floor/monster-live.js
 pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	crush-protocol-heart-lock	Crush Protocol	22	4	1	88	toys/crush-protocol-heart-lock	id		floor/pocket-feature.js	floor/pocket-live.js
 pocketduo	Pocket Arcade • Heart lock & Night Sweep	The Loop	ghoul-patrol-searchlight	Ghoul Patrol	26	3	1	78	toys/ghoul-patrol-searchlight	id		floor/pocket-feature.js	floor/pocket-live.js
+pour	The Daily Pour • Blue coffee	The Loop	melt-cloud	Melt Cup Cloud	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
+pour	The Daily Pour • Blue coffee	The Loop	melt-vanilla	Melt Cup Vanilla	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
+pour	The Daily Pour • Blue coffee	The Loop	melt-berry	Melt Cup Berry	4	2	1	8	retail/melt-house-counter	job		floor/pour-feature.js	floor/pour-live.js
+pour	The Daily Pour • Blue coffee	The Loop	ring-mint	Ring Cup Mint	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
+pour	The Daily Pour • Blue coffee	The Loop	ring-cobalt	Ring Cup Cobalt	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
+pour	The Daily Pour • Blue coffee	The Loop	ring-pearl	Ring Cup Pearl	5	2	1	10	retail/daily-pour-blue-coffee	job		floor/pour-feature.js	floor/pour-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-house	House Stack	6	3	1	18	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-double	Crunch Double	7	3	1	21	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-fries	Twist Fries	3	3	1	9	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-loaded	Loaded Twists	4	3	1	12	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-cloud	Cloud Fizz	2	3	1	6	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-pop	Blue Pop	2	3	1	6	retail/sprout-riot-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-jelly	Jelly Milk	4	3	1	12	retail/jelly-milk-side-menu	job		floor/foodline-feature.js	floor/foodline-live.js
+foodline	Sprout Riot • Plant burgers	The Loop	riot-heart	Jelly Pudding	3	3	1	9	retail/jelly-milk-side-menu	job		floor/foodline-feature.js	floor/foodline-live.js

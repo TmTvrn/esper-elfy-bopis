@@ -1,3 +1,8 @@
+import firstcrack from './firstcrack-live.js'
+import scentbar from './scentbar-live.js'
+import sproutlab from './sproutlab-live.js'
+import foodline from './foodline-live.js'
+import traildeck from './traildeck-live.js'
 import updraft from './updraft-live.js'
 import treats from './treats-live.js'
 import gearbench from './gearbench-live.js'
@@ -25,4 +30,4 @@ import pour from './pour-live.js'
 import orbitloom from './orbitloom-live.js'
 import terrain from './terrain-live.js'
 
-export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,orbitloom,terrain]
+export const performances=[chill,cooler,treats,frostbox,sipzip,rainfilm,canal,boatyard,pondpals,gearbench,traildeck,cradle,deepglow,milktooth,grins,curiopacks,lockworks,updraft,firstcrack,sproutlab,scentbar,goowells,gunkworks,monstermaker,zipper,pitlane,pocketduo,pour,foodline,orbitloom,terrain]

@@ -759,6 +759,7 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure,label}){
   }
   // A tasselled squeeze bulb like the one in Gallery 504. The little
   // fitted case opposite repeats the three samplers on the window tray.
+  // Leave the back ledge open for the working fragrance bar.
   const bulb=-.201
   disk(bulb,h+.03,.621,.347,.06,.301,gold)
   put('gem',bulb,h+.196,.621,.383,.362,.308,'#d4afff')
@@ -768,9 +769,6 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure,label}){
   ball(bulb+.194,h+.409,.67,.053,pink)
   for(let i=-1;i<=1;i++){
     bead(bulb+.222+.019*i,h+.278,.644,.028,.161,.028,i?berry:pink,0,0,.181*i)
-    const u=.587+.924*i
-    disk(u,h+.087,-.974,.217,.173,.197,[pink,mint,cherry][i+1])
-    disk(u,h+.199,-.974,.195,.058,.18,gold)
   }
   box(1.401,h+.044,.741,.557,.088,.283,plum)
   box(1.401,h+.078,.741,.565,.028,.295,gold)
