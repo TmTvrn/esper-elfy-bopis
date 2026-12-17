@@ -1,0 +1,460 @@
+{
+  "asset": "jellykeep",
+  "display_name": "Jellykeep",
+  "gallery_source": "#88",
+  "department": "Gloop Lab Island",
+  "model": "jellykeep",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "jellykeep",
+  "expected_assemblies": 1,
+  "replaces_transparent_shell": true,
+  "replaces_shell_id": "jellykeep_shell",
+  "triangles": 3084,
+  "raw_gltf_vertices": 2155,
+  "welded_1e5_vertices": 1586,
+  "welded_1e5_connected_shells": 26,
+  "materials": 1,
+  "material_names": [
+    "M_Jellykeep"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "jellykeep",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.476774,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.476774,
+    0.921587
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.953548,
+    0.921587
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1586,
+    "welded_shells": 26,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.799745,
+    "min_dot_corner": 0.471467,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1679724,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jellykeep/jellykeep.glb",
+      "  3084 triangles, 2155 positions, 2155 normals, 2155 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.476774] to [0.5, 0.921587, 0.476774], size [1, 0.921587, 0.953548]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_collectibles_glb": {
+    "original_combined_triangles": 3814,
+    "original_inner_triangles": 2361,
+    "original_shell_triangles": 1453,
+    "new_triangles": 3084,
+    "triangle_reduction_pct": 19.14,
+    "original_dims_blender_xyz": [
+      1.0,
+      1.0,
+      0.968
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.953548,
+      0.921587
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "jelly_body",
+      "role": "jelly_body",
+      "verts": 482,
+      "tris": 960,
+      "vol": 0.4786957,
+      "rect": [
+        0.01,
+        0.435,
+        0.575,
+        0.99
+      ]
+    },
+    {
+      "name": "mouth_lip_up",
+      "role": "jelly_lip",
+      "verts": 68,
+      "tris": 132,
+      "vol": 0.0004839,
+      "rect": [
+        0.01,
+        0.358,
+        0.575,
+        0.424
+      ]
+    },
+    {
+      "name": "mouth_lip_lo",
+      "role": "jelly_lip",
+      "verts": 68,
+      "tris": 132,
+      "vol": 0.0006318,
+      "rect": [
+        0.01,
+        0.282,
+        0.575,
+        0.348
+      ]
+    },
+    {
+      "name": "eye_left",
+      "role": "eye_bloodshot",
+      "verts": 146,
+      "tris": 288,
+      "vol": 0.0055945,
+      "rect": [
+        0.59,
+        0.72,
+        0.99,
+        0.99
+      ]
+    },
+    {
+      "name": "eye_right",
+      "role": "eye_bloodshot",
+      "verts": 100,
+      "tris": 196,
+      "vol": 0.0012249,
+      "rect": [
+        0.59,
+        0.435,
+        0.99,
+        0.705
+      ]
+    },
+    {
+      "name": "boot_shaft",
+      "role": "leather_boot",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0025239,
+      "rect": [
+        0.014,
+        0.019,
+        0.1527,
+        0.266
+      ]
+    },
+    {
+      "name": "boot_foot",
+      "role": "leather_boot",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0011539,
+      "rect": [
+        0.1607,
+        0.019,
+        0.2993,
+        0.266
+      ]
+    },
+    {
+      "name": "boot_sole",
+      "role": "leather_boot",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0009464,
+      "rect": [
+        0.3073,
+        0.019,
+        0.446,
+        0.266
+      ]
+    },
+    {
+      "name": "boot_buckle",
+      "role": "gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.31e-05,
+      "rect": [
+        0.46,
+        0.145,
+        0.575,
+        0.27
+      ]
+    },
+    {
+      "name": "key_bow_0",
+      "role": "gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.09e-05,
+      "rect": [
+        0.594,
+        0.3225,
+        0.7193,
+        0.418
+      ]
+    },
+    {
+      "name": "key_bow_1",
+      "role": "gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.09e-05,
+      "rect": [
+        0.7273,
+        0.3225,
+        0.8527,
+        0.418
+      ]
+    },
+    {
+      "name": "key_bow_2",
+      "role": "gold",
+      "verts": 32,
+      "tris": 64,
+      "vol": 5.09e-05,
+      "rect": [
+        0.8607,
+        0.3225,
+        0.986,
+        0.418
+      ]
+    },
+    {
+      "name": "key_shaft",
+      "role": "gold",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001183,
+      "rect": [
+        0.594,
+        0.219,
+        0.7193,
+        0.3145
+      ]
+    },
+    {
+      "name": "key_tooth_0",
+      "role": "gold",
+      "verts": 8,
+      "tris": 12,
+      "vol": 1.76e-05,
+      "rect": [
+        0.7273,
+        0.219,
+        0.8527,
+        0.3145
+      ]
+    },
+    {
+      "name": "key_tooth_1",
+      "role": "gold",
+      "verts": 8,
+      "tris": 12,
+      "vol": 2.29e-05,
+      "rect": [
+        0.8607,
+        0.219,
+        0.986,
+        0.3145
+      ]
+    },
+    {
+      "name": "gold_coin_0",
+      "role": "gold_coin",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0004863,
+      "rect": [
+        0.595,
+        0.02,
+        0.7183,
+        0.2
+      ]
+    },
+    {
+      "name": "gold_coin_1",
+      "role": "gold_coin",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0004863,
+      "rect": [
+        0.7283,
+        0.02,
+        0.8517,
+        0.2
+      ]
+    },
+    {
+      "name": "gold_coin_2",
+      "role": "gold_coin",
+      "verts": 86,
+      "tris": 168,
+      "vol": 0.0004863,
+      "rect": [
+        0.8617,
+        0.02,
+        0.985,
+        0.2
+      ]
+    },
+    {
+      "name": "jelly_bubble_0",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 5.2e-05,
+      "rect": [
+        0.4625,
+        0.0775,
+        0.4863,
+        0.1325
+      ]
+    },
+    {
+      "name": "jelly_bubble_1",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.03e-05,
+      "rect": [
+        0.4913,
+        0.0775,
+        0.515,
+        0.1325
+      ]
+    },
+    {
+      "name": "jelly_bubble_2",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 2.74e-05,
+      "rect": [
+        0.52,
+        0.0775,
+        0.5438,
+        0.1325
+      ]
+    },
+    {
+      "name": "jelly_bubble_3",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.72e-05,
+      "rect": [
+        0.5487,
+        0.0775,
+        0.5725,
+        0.1325
+      ]
+    },
+    {
+      "name": "jelly_bubble_4",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1e-05,
+      "rect": [
+        0.4625,
+        0.0175,
+        0.4863,
+        0.0725
+      ]
+    },
+    {
+      "name": "jelly_bubble_5",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.15e-05,
+      "rect": [
+        0.4913,
+        0.0175,
+        0.515,
+        0.0725
+      ]
+    },
+    {
+      "name": "jelly_bubble_6",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 4.09e-05,
+      "rect": [
+        0.52,
+        0.0175,
+        0.5438,
+        0.0725
+      ]
+    },
+    {
+      "name": "jelly_bubble_7",
+      "role": "jelly_bubble",
+      "verts": 20,
+      "tris": 36,
+      "vol": 3.6e-05,
+      "rect": [
+        0.5487,
+        0.0175,
+        0.5725,
+        0.0725
+      ]
+    }
+  ]
+}
