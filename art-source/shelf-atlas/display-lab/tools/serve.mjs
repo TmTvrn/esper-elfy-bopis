@@ -1,6 +1,7 @@
 // Local static server for the Display Lab (no dependencies). node tools/serve.mjs [port]
 // Serve only the viewer, its photo references and the installed Three modules on loopback.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+import {printIds} from '../floor/vendor-prints.js'
 import {stageFile} from '../floor/jawbox-site.js'
 import {cabinetCasts,batch2,batch3,gallery,polished,approved} from '../floor/cabinet-casts.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
@@ -10,6 +11,8 @@ const study=file=>lab+'studies/neon/'+file
 const cabinetFiles=new Set(Object.values(cabinetCasts).flatMap(pair=>Object.values(pair).map(study)))
 for(const series of [batch2,batch3,gallery,polished])for(const file of Object.values(series))cabinetFiles.add(study(file))
 cabinetFiles.add(study(stageFile))
+const vendorPrint=id=>lab+'prints/vendors/'+id+'.webp'
+const vendorFiles=new Set(printIds.map(vendorPrint))
 const allow = [
   /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
@@ -34,18 +37,19 @@ function floorPage(html) {
     .filter(entry=>entry.isFile() && /^\d{3}\.jpg$/.test(entry.name))
     .map(entry=>entry.name.slice(0,3)) : []
   function installed(file){
-    const name=path.join(root,study(file))
+    const name=path.join(root,file)
     // A Git LFS pointer is a short text file, even when it ends in .glb.
     try {return fs.realpathSync(name)===name && fs.statSync(name).size>1024}
     catch {return false}
   }
-  const toys=Object.keys(approved).filter(id=>installed(approved[id]))
-  const pair=Object.values(cabinetCasts.neon3).every(installed)
+  const toys=Object.keys(approved).filter(id=>installed(study(approved[id])))
+  const pair=Object.values(cabinetCasts.neon3).every(file=>installed(study(file)))
   return html.replace('<head>', `<head>
     <base href="/game/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
-    ${installed(stageFile)?'<meta name="lab-jawbox" content="installed">':''}
+    ${installed(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
     <meta name="lab-toys" content="${toys.join(',')}">
+    <meta name="lab-vendors" content="${printIds.filter(id=>installed(vendorPrint(id))).join(',')}">
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
@@ -96,7 +100,7 @@ http.createServer(async (req, res) => {
   const floor = rel === lab + 'floor/'
   const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'
-  else if (!cabinetFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
+  else if (!cabinetFiles.has(rel) && !vendorFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
   const file = path.join(root, rel)
   try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')

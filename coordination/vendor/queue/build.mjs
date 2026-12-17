@@ -1,6 +1,6 @@
 // Run with Node from any working directory. Inputs are the checked-in tables and draft texts.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
-import { resolve, dirname, relative } from 'node:path'
+import { resolve, dirname, relative, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
@@ -30,6 +30,39 @@ const updates = new Map()
 for (const {job,stage,evidence,note} of table(resolve(here, 'progress.tsv'))) {
   assert(stages.includes(stage) && evidence && !updates.has(job), 'Check progress row ' + job)
   updates.set(job,{stage,evidence,note})
+}
+
+// A Neon delivery only proves a master exists. Subsequent stages come from
+// progress.tsv. Match the exact draft path so a reassigned lane still lands
+// on the right job. Keep multiple deliveries available for comparison.
+const neon = 'art-source/shelf-atlas/display-lab/studies/neon/vendor-art/'
+const delivered = new Map()
+if (!process.argv.includes('--no-neon') && existsSync(resolve(root,neon))) {
+  for (const file of readdirSync(resolve(root,neon), {recursive:true}).sort()) {
+    if (!file.endsWith('_meta.json')) continue
+    const meta = neon+file
+    const {source_prompt_relpath:draft,master_relpath:image,prompt_txt_relpath:prompt,
+      lane,width,height,qa_status:qa} = JSON.parse(read(meta))
+    const sibling = path => typeof path==='string' && dirname(path)===dirname(meta) && existsSync(resolve(root,path))
+    if (!sibling(image) || !sibling(prompt) || !/\.(png|jpe?g|webp)$/i.test(image) || !prompt.endsWith('.txt')) {
+      console.warn('Incomplete delivery, skipped',meta)
+      continue
+    }
+    if (!delivered.has(draft)) delivered.set(draft,[])
+    delivered.get(draft).push({studio:'Neon',lane,image,prompt,meta,width,height,qa})
+  }
+}
+
+// Astra's hero files have a matching prompt sibling. Their stage stays manual.
+function astraPair(id) {
+  const names = {'chromabyte-kiosk':'chromabyte-face', 'quantum-cookies-pack':'quantum-cookies-face',
+    'thrum-nectar':'thrum-face', 'solbird-grove':'solweft-grove', 'solbird-sun':'solweft-sun'}
+  const stem = names[basename(id)] || basename(id)
+  const dir = stem.slice(0,stem.lastIndexOf('-'))
+  const path = 'art-source/shelf-atlas/display-lab/studies/astra/production/'+dir+'/'+stem
+  if (['.png','.txt'].every(ext=>existsSync(resolve(root,path+ext)))) {
+    return {studio:'Astra',image:path+'.png',prompt:path+'.txt'}
+  }
 }
 
 // One first assignment per image studio. Later jobs follow their board unless reassigned below.
@@ -86,10 +119,18 @@ const tasks = promptFiles.map(file => {
   const inputs=lines.split('\n').filter(s=>s.startsWith('../'))
     .map(s=>relative(root,resolve(root,dirname(prompt),s))).filter(s=>!reject.has(s))
   assert(inputs.length && inputs.every(p=>p.startsWith('art-source/') && existsSync(resolve(root,p))), 'Check inputs for '+id)
+  const neonFiles=delivered.get(prompt) || []
+  const hero=owner==='Astra' && astraPair(id)
+  const masters=hero?[hero,...neonFiles]:neonFiles
+  const approved=neonFiles.some(m=>m.qa?.toLowerCase()==='approved')
+  const stage=neonFiles.length ? (approved?'master':'hold') : 'queued'
   return {id,owner,processor:'Claude',board,title:linked[0]?.name || extra[id][1],
     cards:linked.map(c=>c.id), prompt, inputs, ...(conditions[id] ? {condition:conditions[id]} : {}),
-    ...(updates.get(id) || {stage:'queued'})}
+    ...(masters.length ? {masters} : {}), ...(updates.get(id) || {stage})}
 })
+for(const draft of delivered.keys()) {
+  if (!tasks.some(t=>t.prompt===draft)) console.warn('No queue job for Neon draft',draft)
+}
 const jobIds=new Set(tasks.map(t=>t.id))
 for(const id of [...priorities.keys(),...owners.keys(),...updates.keys(),...cards.map(c=>c.job)]) assert(jobIds.has(id),'Unknown job '+id)
 const ordered=studios.flatMap(studio=>{

@@ -3,6 +3,11 @@ import { jawbox } from './jawbox-site.js'
 import { counterDispatch } from './counter-porters.js'
 import { archiveMode } from './pickup-route.js'
 import { presentStock, addStampPreviews } from './presentation.js'
+import { addVendors } from './vendor-live.js'
+import { solweftView, returnView } from './solweft.js'
+import { solweftGame } from './solweft-game.js'
+import { listeningView } from './listening-table.js'
+import { listeningSong } from './listening-table-song.js'
 import { picnicSong } from './picnic-song.js'
 import { addJawbox } from './jawbox.js'
 import { visitorHelp } from './visitor-help.js'
@@ -111,6 +116,12 @@ if(visitRoom) {
     ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
     : visitRoom==='checkout'
     ? 'Choose Explore store. Watch the shoppers at Star Post, then follow them to Luna Line. Press 0 to show or hide shoppers.'
+    : visitRoom==='tasting'
+    ? 'Choose Explore store. Find the three wings above Thrum, then look for three colors of crisps and a cookie in a portal.'
+    : visitRoom==='solweft'
+    ? 'Choose Explore store. Find the sunrise across both cushions, then sidestep until the three garden rings form a single spiral.'
+    : visitRoom==='listening'
+    ? 'Choose Explore store. Listen as the violet tip adds notes and the pearl tip lifts them away.'
     : visitRoom==='cargo'
     ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
     : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
@@ -185,6 +196,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   crowd.enable(cameras.fixed && withTraffic)
   const music=musicBox({scene,player,bus,cameras,controls,reduced,stage})
   const moving=[]
+  moving.push(listeningSong({scene,track,bus,player,controls,cameras,reduced}))
+  moving.push(solweftGame({scene,track,player,reduced}))
+  const vendors=addVendors(scene,track,moving,reduced).then(paint)
+  vendors.catch(e=>console.error('Vendor displays',e))
   const theater=addJawbox(scene,track,moving,reduced).then(paint)
   theater.catch(e=>console.error('Jawbox Theater',e))
   const glide=skyRay(scene)
@@ -311,7 +326,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const qa=query.get('qa')==='1'
   let pilot
   if(qa) import('./qa.js').then(({attachQA})=>attachQA({renderer,scene,lab,cameras,player,bus,loop,views,
-    assets:[distant,figures,cast,operations,theater],pilot}))
+    assets:[distant,figures,cast,operations,theater,vendors],pilot}))
   if (cameras.fixed) return
   addInspection({player,controls,cameras,bays:displays,bus,loop,lab,study})
   const status=document.createElement('div')
@@ -557,6 +572,9 @@ for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
 // Back the still camera up to the edge of the Alpine Express plinth so
 // the lintel fits. The walk-in stop stays in the middle of the cart aisle.
 views.lanternLift={from:[shaft.x,1.62,10.84],to:[shaft.x,2.183,8.54]}
+views.listening=listeningView
+views.solweft=solweftView
+views.solweftReturn=returnView
 const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {
   const sign=plan.extras.find(e=>e.level===b.level&&e.x===b.x&&e.z===b.z&&e.title===b.title)
@@ -580,6 +598,8 @@ if(atCart){
     from[1]-=drop
     to[1]-=drop
   }
+  views.listening.to[1]=1.12
+  views.tasting.to[1]=cartEye+.20
 }
 if(views.jawbox)views.thirdVoice={from:[jawbox.x,8,jawbox.z+2.15],to:[jawbox.x,8.04,jawbox.z+.57]}
 

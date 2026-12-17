@@ -1,0 +1,22 @@
+# BOPIS vendor production
+
+[Studio assignments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Production queue](queue/README.md) · [Nano Banana briefs](nano/README.md) · [Source boards](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/boards.html)
+
+Use the private branch `codex/vendor-production` for integrated work. Keep the [original references](../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/) intact. Save Sparky model replacement has its own [follow-up](../../docs/bopis-idea-checklist.md#store-ideas-to-carry-into-review).
+
+## First three stops
+
+From the repository root run `node art-source/shelf-atlas/display-lab/tools/serve.mjs 5199` with the game dependencies and the art-source Git LFS files installed. These are the private display lab's test aisles. The boxes show the new art. They have no checkout or inventory behavior yet.
+
+| Visit | What to try | Still |
+| --- | --- | --- |
+| [Tasting counter](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=tasting) | Follow the three loops above the Thrum jars between Luna Line and Snack Express. Count the different chips on the plate. | [Counter](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/tasting.webp) |
+| [Listening table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=listening) | In Explore, face the instrument. The violet end adds notes and the pearl end lifts them. Compare the boxed kits to the jewelry on the cloak and stand. | [Table](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/listening.webp) |
+| [Solweft](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=solweft) | Find the sunrise across the cushions. Sidestep until the three tracks form one spiral and the center opens. The other side shows the room and weave. | [Nook](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/solweft.webp) · [Return](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/solweftReturn.webp) |
+
+## Production records
+
+* [Astra](../../art-source/shelf-atlas/display-lab/studies/astra/production/) keeps each native ChatGPT Images PNG beside the exact prompt, ordered inputs and dimensions. The first 16 use native pixels. [Floor prints](../../art-source/shelf-atlas/display-lab/prints/vendors/) are separate sRGB WebPs. Snack signs use 768 px and the smaller labels and frames use 480 px on the long edge. The camera views in `production/store/` show real placements.
+* [Neon](NEON.md) works in `neon/vendor-art`. The [masters](../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/) carry dimensions and hashes. The generation interface currently chooses resolution. Flag large signs for a future native high-resolution pass. Preserve the first generation.
+* [Claude Opus](CLAUDE-OPUS.md) works in `claude/vendor-production`. [Intake and derivative conventions](../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/README.md) keep source identity, working files and optimized stock separate.
+* Each lead has one session timer. Check issue 1 every 10–15 minutes during production or about every two minutes during a handoff. Timers stop with the host session. Resume the existing branch and read the latest posts before assigning more work. Keep private store photography on the local machine.
