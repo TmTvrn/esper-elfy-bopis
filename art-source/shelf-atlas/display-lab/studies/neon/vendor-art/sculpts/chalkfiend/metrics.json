@@ -1,0 +1,417 @@
+{
+  "asset": "chalkfiend",
+  "model": "chalkfiend",
+  "gallery_id": 70,
+  "collection": "Vinyl Vault",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "chalkfiend",
+  "expected_assemblies": 1,
+  "triangles": 2584,
+  "raw_gltf_vertices": 6293,
+  "welded_1e5_vertices": 1336,
+  "welded_1e5_connected_shells": 22,
+  "materials": 1,
+  "material_names": [
+    "M_Chalkfiend"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "chalkfiend",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.142919,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.142919,
+    0.825989
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.285838,
+    0.825989
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1336,
+    "welded_shells": 22,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 3876832,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chalkfiend/chalkfiend.glb",
+      "  2584 triangles, 6293 positions, 6293 normals, 6293 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.142919] to [0.5, 0.825989, 0.142919], size [1, 0.825989, 0.285838]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 5344,
+    "new_triangles": 2584,
+    "triangle_reduction_pct": 51.65,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.280245,
+      0.800328
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.285838,
+      0.825989
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body_slate",
+      "role": "body_slate",
+      "verts": 310,
+      "tris": 616,
+      "vol": 0.055439,
+      "rect": {
+        "front": [
+          0.012,
+          0.392,
+          0.548,
+          0.988
+        ],
+        "back": [
+          0.562,
+          0.472,
+          0.988,
+          0.988
+        ],
+        "side": [
+          0.012,
+          0.296,
+          0.548,
+          0.378
+        ]
+      }
+    },
+    {
+      "name": "chalk_horn",
+      "role": "chalk_horn",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0014848,
+      "rect": [
+        0.562,
+        0.296,
+        0.774,
+        0.456
+      ]
+    },
+    {
+      "name": "arm_l_upper",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.001877,
+      "rect": [
+        0.016,
+        0.196,
+        0.1707,
+        0.278
+      ]
+    },
+    {
+      "name": "arm_l_fore",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0018796,
+      "rect": [
+        0.1787,
+        0.196,
+        0.3333,
+        0.278
+      ]
+    },
+    {
+      "name": "palm_l",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0013035,
+      "rect": [
+        0.3413,
+        0.196,
+        0.496,
+        0.278
+      ]
+    },
+    {
+      "name": "claw_l_thumb",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0004764,
+      "rect": [
+        0.504,
+        0.196,
+        0.6587,
+        0.278
+      ]
+    },
+    {
+      "name": "claw_l_top_p",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0005327,
+      "rect": [
+        0.6667,
+        0.196,
+        0.8213,
+        0.278
+      ]
+    },
+    {
+      "name": "claw_l_top_d",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0003427,
+      "rect": [
+        0.8293,
+        0.196,
+        0.984,
+        0.278
+      ]
+    },
+    {
+      "name": "claw_l_out_p",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0003956,
+      "rect": [
+        0.016,
+        0.106,
+        0.1707,
+        0.188
+      ]
+    },
+    {
+      "name": "claw_l_out_d",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0002395,
+      "rect": [
+        0.1787,
+        0.106,
+        0.3333,
+        0.188
+      ]
+    },
+    {
+      "name": "arm_r_upper",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0018359,
+      "rect": [
+        0.3413,
+        0.106,
+        0.496,
+        0.188
+      ]
+    },
+    {
+      "name": "arm_r_fore",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0018615,
+      "rect": [
+        0.504,
+        0.106,
+        0.6587,
+        0.188
+      ]
+    },
+    {
+      "name": "palm_r",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0012688,
+      "rect": [
+        0.6667,
+        0.106,
+        0.8213,
+        0.188
+      ]
+    },
+    {
+      "name": "claw_r_thumb",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0004518,
+      "rect": [
+        0.8293,
+        0.106,
+        0.984,
+        0.188
+      ]
+    },
+    {
+      "name": "claw_r_top_p",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0005194,
+      "rect": [
+        0.016,
+        0.016,
+        0.1707,
+        0.098
+      ]
+    },
+    {
+      "name": "claw_r_top_d",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0003381,
+      "rect": [
+        0.1787,
+        0.016,
+        0.3333,
+        0.098
+      ]
+    },
+    {
+      "name": "claw_r_out_p",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0003894,
+      "rect": [
+        0.3413,
+        0.016,
+        0.496,
+        0.098
+      ]
+    },
+    {
+      "name": "claw_r_out_d",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0002288,
+      "rect": [
+        0.504,
+        0.016,
+        0.6587,
+        0.098
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0019772,
+      "rect": [
+        0.6667,
+        0.016,
+        0.8213,
+        0.098
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "slate_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0020761,
+      "rect": [
+        0.788,
+        0.38,
+        0.988,
+        0.458
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "slate_limb",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0019772,
+      "rect": [
+        0.8293,
+        0.016,
+        0.984,
+        0.098
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "slate_foot",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0020761,
+      "rect": [
+        0.788,
+        0.294,
+        0.988,
+        0.372
+      ]
+    }
+  ]
+}

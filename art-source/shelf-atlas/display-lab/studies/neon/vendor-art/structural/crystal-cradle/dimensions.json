@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Calyx Orbit — Crystal Cradle Structural Packaging",
+  "study_owner": "neon/vendor-art",
+  "units": "mm",
+  "finished_carton": {
+    "width": 116.0,
+    "depth": 116.0,
+    "height": 156.0,
+    "footprint_mm2": 13456.0,
+    "shelf_lip_clearance_reference": 35.0,
+    "front_window_sill_height": 38.0,
+    "shelf_lip_margin_above_lip": 3.0,
+    "crystal_display_zone_z_min": 42.0,
+    "crystal_display_zone_z_max": 124.0,
+    "crystal_center_z": 83.0
+  },
+  "flat_master": {
+    "sheet_width": 486.0,
+    "sheet_height": 428.0,
+    "external_bleed": 3.0,
+    "glue_tab_width": 16.0,
+    "glue_tab_chamfer": 5.0,
+    "top_tuck_tongue_height": 16.0,
+    "top_tuck_clearance_above_front_window": 8.0,
+    "bottom_tuck_tongue_height": 18.0,
+    "bottom_tuck_clearance_below_rear_window": 20.0,
+    "top_dust_flap_height": 18.0,
+    "top_dust_flap_clearance_outside_skylight": 2.0,
+    "front_thumb_notch_radius": 6.0
+  },
+  "board_and_finishing": {
+    "stock": "300 gsm warm ivory uncoated folding board",
+    "assumed_caliper_mm": 0.45,
+    "palette": {
+      "board_ivory": "#FFF0D6",
+      "spot_copper": "#994525",
+      "accent_mulberry": "#3B1828",
+      "charcoal_technical": "#231B20"
+    },
+    "tooling_layer_nonprinting": {
+      "cut_color": "#FF00FF",
+      "score_fold_color": "#00AEEF",
+      "score_dasharray_mm": [2.6, 1.5]
+    }
+  },
+  "light_through_apertures": {
+    "front_portal": {
+      "width": 80.0,
+      "height": 94.0,
+      "corner_chamfer": 10.0,
+      "left_right_pillar_width": 18.0,
+      "top_lintel_height": 24.0,
+      "bottom_plinth_height": 38.0,
+      "z_range": [38.0, 132.0]
+    },
+    "rear_portal": {
+      "width": 80.0,
+      "height": 94.0,
+      "corner_chamfer": 10.0,
+      "aligned_with_front": true,
+      "z_range": [38.0, 132.0]
+    },
+    "top_skylight": {
+      "width": 76.0,
+      "depth": 76.0,
+      "corner_chamfer": 10.0,
+      "perimeter_frame_margin": 20.0
+    }
+  },
+  "internal_v_cradle": {
+    "construction": "Integrated twin bottom-hinged self-locking V-truss flaps (zero glue required for seat)",
+    "flap_width_along_depth": 76.0,
+    "front_rear_setback": 20.0,
+    "total_flat_flap_length": 119.5,
+    "segments": {
+      "floor_anchor_length": 14.0,
+      "floor_anchor_fold_deg": 90.0,
+      "vertical_riser_height": 58.0,
+      "vertical_riser_fold_deg": 90.0,
+      "vertical_riser_hidden_behind_pillar_mm": 4.0,
+      "v_ramp_length": 47.5,
+      "v_ramp_interior_fold_deg": 112.25,
+      "v_ramp_slope_below_horizontal_deg": 22.25
+    },
+    "seat_geometry": {
+      "center_valley_z": 40.0,
+      "outer_shoulder_z": 58.0,
+      "assembled_crystal_aperture_width": 44.0,
+      "assembled_crystal_aperture_depth": 44.0,
+      "half_notch_depth_per_flap": 22.0,
+      "center_interlock_tab_width": 8.0,
+      "center_interlock_tab_depth": 3.2
+    }
+  },
+  "duet_tag_compatibility": {
+    "reference_die": "art-source/shelf-atlas/display-lab/studies/astra/finishing/duet/die.svg",
+    "tag_trimmed_size": [60.0, 100.0],
+    "rear_register_hole_diameter": 3.6,
+    "rear_register_hole_drop_from_top": 6.5,
+    "rear_register_hole_z": 149.5,
+    "rear_cord_slot_width": 16.0,
+    "rear_cord_slot_height": 3.0,
+    "rear_cord_slot_drop_from_top": 14.5,
+    "rear_cord_slot_z": 141.5,
+    "clearance_above_rear_portal": 8.0
+  },
+  "deliverables": {
+    "dieline_svg": "crystal-cradle-dieline.svg",
+    "elevations_svg": "crystal-cradle-elevations.svg",
+    "front_webp": "crystal-cradle-front.webp",
+    "proof_webp": "crystal-cradle-proof.webp",
+    "elevations_webp": "crystal-cradle-elevations.webp",
+    "blender_script": "build_crystal_cradle.py",
+    "mockup_glb": "crystal-cradle.glb",
+    "mockup_preview_png": "crystal-cradle-3d-preview.png",
+    "dimensions_json": "dimensions.json",
+    "readme": "README.md"
+  }
+}

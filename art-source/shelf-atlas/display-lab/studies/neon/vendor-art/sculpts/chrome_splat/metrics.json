@@ -1,0 +1,172 @@
+{
+  "asset": "chrome_splat",
+  "display_name": "Mercurial",
+  "gallery_source": 5,
+  "scale_tier": "mini",
+  "collection": "Ink Parade",
+  "model": "chrome_splat",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "chrome_splat",
+  "expected_assemblies": 1,
+  "triangles": 1924,
+  "raw_gltf_vertices": 4269,
+  "welded_1e5_vertices": 970,
+  "welded_1e5_connected_shells": 4,
+  "materials": 1,
+  "material_names": [
+    "M_ChromeSplat"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "chrome_splat",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.188299,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.188299,
+    0.979777
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.376599,
+    0.979777
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 970,
+    "welded_shells": 4,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.759109,
+    "min_dot_corner": 0.435636,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1045124,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chrome_splat/chrome_splat.glb",
+      "  1924 triangles, 4269 positions, 4269 normals, 4269 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.188299] to [0.5, 0.979777, 0.188299], size [1, 0.979777, 0.376599]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_loop_glb": {
+    "original_loop_triangles": 2770,
+    "new_triangles": 1924,
+    "triangle_reduction_pct": 30.54,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.354259,
+      0.979888
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.376599,
+      0.979777
+    ],
+    "footprint_abs_delta_xyz": [
+      0.0,
+      0.0223,
+      0.0001
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "chrome_splash_body",
+      "role_id": 0,
+      "verts": 642,
+      "tris": 1280,
+      "rect": [
+        0.02,
+        0.27,
+        0.98,
+        0.98
+      ]
+    },
+    {
+      "name": "eye_left",
+      "role_id": 1,
+      "verts": 100,
+      "tris": 196,
+      "rect": [
+        0.02,
+        0.02,
+        0.3,
+        0.24
+      ]
+    },
+    {
+      "name": "eye_right",
+      "role_id": 2,
+      "verts": 100,
+      "tris": 196,
+      "rect": [
+        0.33,
+        0.02,
+        0.61,
+        0.24
+      ]
+    },
+    {
+      "name": "mouth_grin",
+      "role_id": 3,
+      "verts": 128,
+      "tris": 252,
+      "rect": [
+        0.64,
+        0.02,
+        0.98,
+        0.24
+      ]
+    }
+  ]
+}
