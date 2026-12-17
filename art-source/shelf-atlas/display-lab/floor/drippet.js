@@ -7,6 +7,8 @@ import { peonyCast } from './peony-cast.js'
 import { brackCast } from './brack-cast.js'
 import { scoriaCast } from './scoria-cast.js'
 import { gaugeCast } from './gauge-cast.js'
+import { setteeCast } from './settee-cast.js'
+import { waveCast } from './wave-cast.js'
 
 const {sin,cos,PI}=Math
 const butter=0xffcf87,cream=0xffe8b3,apricot=0xff9a5e,ruby=0xc32635
@@ -216,5 +218,7 @@ export function castGeometry(toy,original=false){
   if(toy.userData.model==='brack')return brackCast()
   if(toy.userData.model==='magma_ladler')return scoriaCast()
   if(toy.userData.model==='gauge_boiler')return gaugeCast()
+  if(toy.userData.model==='settee_snarl')return setteeCast()
+  if(toy.userData.model==='wave_sprite')return waveCast()
   return toy.userData.model==='wax_wailer'?drippet():toy.geometry
 }

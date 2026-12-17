@@ -38,6 +38,7 @@ export function castStudy(id,pack){
     t.diagnostic(triangles+' → '+g.index.count/3+' triangles, '+source.count+' → '+position.count+' vertices')
   }
   function shells(t){
+    assert.equal(new Set(points.map(p=>p.toArray().join())).size,points.length,'duplicate pole across shells')
     const edges=new Set(),links=points.map(()=>[]),volumes=points.map(()=>0)
     for(let j=0;j<g.index.count;j+=3){
       const [a,b,c]=g.index.array.subarray(j,j+3)
@@ -104,5 +105,5 @@ export function castStudy(id,pack){
       }
     }
   }
-  return {dimensions,shells,surface,supports}
+  return {dimensions,shells,surface,supports,points}
 }
