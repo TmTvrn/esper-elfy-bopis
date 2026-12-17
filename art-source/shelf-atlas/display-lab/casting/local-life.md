@@ -43,3 +43,9 @@ Stand close to [Jawbox Theater](../floor/?visit=jawbox). A pair of shutters clos
 Follow a gift through [Star Post](../floor/?visit=checkout), then look at the [Folds at rest](../floor/?shot=folds). Pause the shoppers with **0**. Reduced motion holds their resting shapes.
 
 These are local residents of the store study. Their names are separate from the original numbered collectibles. Keep the Gallery, original mesh packs, source names and historical research intact. When adapting the references, draw on their ideas about bodies and movement instead of placing the same collectible in another department.
+
+## The pickup counter and the washstands
+
+At [Pickup 03](../floor/?shot=pickup), watch the two Quires compress their paper folds to send a tag. Their pneumatic bodies and rolled collars relate them to the Folds at Star Post. Cross the checkout stream at [the marked crossing](../floor/?shot=counterWalk).
+
+Each [family washstand](../floor/?visit=guest) has a Dew Harp. Approach the basin to start a 20-second cycle. Follow the glass drops around the mirror and watch the flow stop when the ring is full. Sun and Moon have their own fittings. [Drip Harpist](refs/drip_harpist.jpg) inspired the strings. The mirrors are decorative and the sequence is silent.

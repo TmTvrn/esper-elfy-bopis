@@ -2,6 +2,21 @@
 
 [Private draft #9](https://github.com/TmTvrn/esper-elfy-bopis/pull/9) builds on #8. Integration happens on `codex/wonder-shift`. [Lab setup and keys](../art-source/shelf-atlas/display-lab/README.md) · [Team thread](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) · [Save Sparky roster](../art-source/shelf-atlas/display-lab/casting/README.md) · [Local life](../art-source/shelf-atlas/display-lab/casting/local-life.md)
 
+## Dec 17 · 08:53 UTC · 427fa8e
+
+The [ledger](../art-source/shelf-atlas/display-lab/tools/toy-homes.mjs) now records 432 designs in 732 placements. All 53 cross-line flags have been reviewed. Zero retail overlaps and zero borrowed windows remain under the recorded associations. This count excludes individual boxes and demonstrations belonging to the same product family. It does not establish that every home is the best artistic choice. The 22 reserve models and all 361 Gallery JPEGs are intact.
+
+| Look here | What changed |
+|---|---|
+| `?visit=island-hatch&toy=cinderling` | The ember hatches in a gold shell beside Garden Sentry. Its original proposed Hero Hall carton clipped it by 19 mm. |
+| `?shot=front43`, `?shot=front11` | The pockets preview Moon Buddies and Starline. The handheld window now compares a 3D Buzzglow with its game sprite. |
+| `?visit=odd&toy=thumbsquish`, `?visit=titans&toy=voltkin` | Ten handmade casts and five promoted Neon studies. Use `&cast=original` to compare. The new geometry check catches isolated shells and crossings within a shell. |
+| `?visit=jawbox`, `?shot=marionettes` | Jawbox moved 60 cm and carries boxed masks on two decks. Paper Lumens descend on the Shadow Show actors. |
+| `?shot=pickup`, `?visit=guest`, `?shot=terrace` | Quires handle pickup tags. A ring of 20 glass drops lights above the basin. Four queue spots at Chimepuff leave a 2.80 m crossing, with 1.49 m after a stopped cart and adult. |
+| Three-stop pickup | The last target is a Stadium Set from Orbit League at 17. The scanner, tote and ticket use the live edition. `?archive=1` keeps the museum order. |
+
+All 391 flagged prints from the earlier creature review are absent from the live stands. There are still historical brands, labels and photos to recast. The private lab remains distinct from the public game. The 08:50 suite passed 449 of 450 tests. The missing store photographs described below still block the strict archive check.
+
 ## Dec 17 · 08:04 UTC · 88d77d8
 
 Start with Star Post in Explore. Follow one parcel from a cart into the air and back. Then look up on the Loop. The stage opposite the dark toy collection opens every five seconds. Three voices share a heart. The third appearance brings the whole performance back to its beginning.
@@ -23,6 +38,6 @@ Start with Star Post in Explore. Follow one parcel from a cart into the air and 
 ## Continuing the review
 
 1. Read the latest issue #1 comments and compare remote branch heads. Check in during handoffs every two minutes, otherwise every ten to fifteen. These are polling intervals during active sessions. A GitHub comment does not restart an inactive agent.
-2. Antigravity uses Neon for parallel model and asset work. Verify LFS object hashes and inspect exported geometry, normals, UVs, textures, shelf fit and pickup before adoption. Neon’s first four batch studies at 07257cb need an in-store comparison. Notes for Lullabane, Hush-Behind and Crushbin and the next four assignments are in [the review](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7799272548).
-3. Claude reviews traffic and placement independently. Recheck the west Express guide, Jawbox, bedtime lamp and lift landing. Keep the guide aligned with the cart motion. Moving both registers toward Family narrows the other lane.
-4. Codex integrates, makes the final visual pass and reruns pickup, shelf and route checks. Keep drafts, screenshots and studies private. Materialize LFS files on a fresh checkout before starting the server. Restart it after placement changes.
+2. Antigravity uses Neon for parallel model and asset work. Verify LFS object hashes and inspect exported geometry, normals, UVs, textures, shelf fit and pickup before adoption. The second group has three approvals. Hold Hush-Behind for a cape repair. Keep new files optional until they pass the contact audit and visual review.
+3. Claude reviews traffic and placement independently. Check implementations against the latest [issue comments](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and each model's Gallery portrait. Nine window-only figures are up for a further boxed-stock pass.
+4. Codex integrates and checks routes, contact, inspection, contrast and creature identity in the live renderer. Preserve optional archive behavior. Record which restrictions still need a human decision, which are technical findings and which tests have actually run.
