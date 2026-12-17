@@ -5,6 +5,7 @@ import { half, rampPoint, run, stations as curveStations } from './curve.js'
 import { staffStops as crewStops } from './staff.js'
 import { holdingStop } from './holding.js'
 import { shaft } from './lift-shaft.js'
+import { freightShaft } from './freight.js'
 import { guestStop } from './guest.js'
 import { till } from './checkout.js'
 import { snackStop } from './snacks.js'
@@ -13,22 +14,39 @@ import { stage, shuttleStop } from './site.js'
 import { items, stops as pickupStops } from './pickup-route.js'
 
 const grounds = [...arrivalStops,shuttleStop]
-const staffStops = [...crewStops,holdingStop]
+const staffStops = [...crewStops,holdingStop,freightShaft]
+const galleries = ['Crew & shipping','Abyss Club','Palace Charms']
+const groundsView = p => p.z < 0 || (p.x < -30 && levelOf(p) === 0)
+
+export function directoryAddress(player) {
+  const i = levelOf(player)
+  if (player.z < 0) return 'Forecourt'
+  const lift = Math.abs(player.x-freightShaft.x) <= 1.75 && Math.abs(player.z-freightShaft.z) <= 1.6
+  if (!lift && groundsView(player)) return galleries[0]
+  const name = lift ? freightShaft.name : player.x < -30 ? galleries[i] : levels[i].name
+  return '0'+(i+1)+'   '+levels[i].mark+'   '+name
+}
+
 const ink = '#1d173a', paper = '#fff1d4', gold = '#ffd265', red = '#df3552'
-const width = 1344, height = 756, card = 416, unit = 6.14
-const X = x => card / 2 - unit * x
-const Y = z => 471 - unit * z
+const width = 1344, height = 756, card = 416
+const siteUnit = 6.14, galleryEdge = -42.6
+const cardUnit = (card - 28) / (30 - galleryEdge)
 const stops = { shelf: 'Pick  ·  23 Hatchwood', reserve: 'Reserve  ·  R1', stage: 'Stage  ·  03', bay: 'Pickup  ·  Bay 03' }
 
 export function addDirectory({ player, bays, job, loop, cameras, bus, world, stations = [] }) {
   // The opaque directory fills the viewport. Keep the shift clock running
   // without drawing a second copy of the store underneath the map.
   cameras.overview.layers.disableAll()
+  // Fit both galleries on the tickets without reducing label or pointer size.
+  // The crew map and magnified pickup route retain their original projection.
+  let unit = siteUnit, origin = card/2
+  const X = x => origin - unit*x
+  const Y = z => 471 - unit*z
   const canvas = document.createElement('canvas')
   canvas.hidden = true
   canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;z-index:12;pointer-events:none'
   canvas.setAttribute('role', 'img')
-  const description = 'BOPIS store directory. Each level has a circuit around the wheel. From The Station, climb the left ramp. Turn behind the wheel on The Loop and follow the right ramp toward the front to reach The Attic. Explore visitors can take the Lantern Lift at the front of the atrium. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing.'
+  const description = 'BOPIS store directory. Each level has a circuit around the wheel. From The Station, climb the left ramp. Turn behind the wheel on The Loop and follow the right ramp toward the front to reach The Attic. Explore visitors can take the Lantern Lift at the front of the atrium. Find checkout under the upper ramp, snacks and a family restroom beside the entrance, dining on the front balcony of The Loop and the pickup room in the crew wing. F marks the Freight Lift at the rear of the crew wing on 01, beside Abyss Club on 02 and Palace Charms on 03. Enter from the front side of the lift.'
   canvas.setAttribute('aria-label',description)
   document.body.append(canvas)
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -196,6 +214,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
   function clipPlan() {
     ctx.beginPath()
     ctx.rect(X(30)-3,Y(46)-3,60*unit+6,46*unit+6)
+    if (unit===cardUnit) ctx.rect(X(-30),Y(46),(-30-galleryEdge)*unit,9*unit)
     ctx.clip()
   }
 
@@ -213,29 +232,49 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     dot(x,y,r-2,gold)
     text('✦',x,y,13,ink)
   }
+  function freightBadge(x,y) {
+    dot(x,y,10,ink)
+    dot(x,y,8.5,'#542783')
+    text('F',x,y,12,paper)
+  }
   function store(i) {
     const { dark } = levels[i]
     box(X(30)-3,Y(46)-3,60*unit+6,46*unit+6,10,dark)
     box(X(30),Y(46),60*unit,46*unit,7,'#fff9e8')
+    if(unit===cardUnit){
+      const span=(-30-galleryEdge)*unit
+      box(X(-30),Y(46)-3,span+3,9*unit+6,6,dark)
+      box(X(-30),Y(46),span,9*unit,4,i?'#fff9e8':'#f4dbb6')
+    }
     ctx.save()
     clipPlan()
     trace(i)
     ctx.restore()
+    for (const z of i ? [40.7] : [4.7,40.7]) {
+      box(X(-30)-5,Y(z)-9,12,18,2,gold)
+      text('›',X(-30),Y(z)-2,20,ink)
+    }
+    if (unit===cardUnit) {
+      // Draw the open sill on the lower (-Z) side of the shaft.
+      freightBadge(X(freightShaft.x),Y(freightShaft.z))
+      box(X(-30.7),Y(42.6),2.4*unit,.45*unit,1,gold)
+      const x=X(-38.15)
+      box(x-21,Y(40.7)-8,42,16,4,ink)
+      text(['DOCK','ABYSS','CHARMS'][i],x,Y(40.7),11,gold,'center',800,39)
+    }
     if (!i) {
-      for (const z of [4.7,40.7]) {
-        box(X(-30)-5,Y(z)-9,12,18,2,gold)
-        text('›',X(-30),Y(z)-2,20,ink)
-      }
       box(X(2.15),Y(0)-4,4.3*unit,9,2,gold)
       text('ENTRY',X(0),Y(0)+14,11,ink)
       box(X(snackStop.x)-29,Y(0)+5,58,18,5,ink)
       text('SNACKS',X(snackStop.x),Y(0)+14,11,gold)
       box(X(guestStop.x)-14,Y(2.4)-8,28,16,5,ink)
       text('WC',X(guestStop.x),Y(2.4),11,gold)
-      box(X(till.x)-19,Y(till.z)-9,38,18,5,ink)
-      text('PAY',X(till.x),Y(till.z),11,gold)
-      box(X(stage.x)-23,Y(stage.z)-9,46,18,5,ink)
-      text('SHOW',X(stage.x),Y(stage.z),11,gold)
+      // Keep the labels off the adjacent toy demo and the back row of bays.
+      const pay=X(till.x)-4, show=Y(stage.z)+5
+      box(pay-19,Y(till.z)-9,38,18,5,ink)
+      text('PAY',pay,Y(till.z),11,gold)
+      box(X(stage.x)-21,show-9,42,18,5,ink)
+      text('SHOW',X(stage.x),show,11,gold)
     }
     if (i===1) {
       box(X(0)-29,Y(1.8)-9,58,18,5,ink)
@@ -269,6 +308,11 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     else text(mark,card-24,116,21,paper)
     text(['GROUND   /   Entrance & pickup', 'MEZZANINE   /   Turn behind the wheel', 'TOP FLOOR   /   Hatchwood & reserve R1'][i],
       card/2,165,13,dark)
+    unit=cardUnit
+    origin=14+30*unit
+    freightBadge(41,194)
+    text(freightShaft.name,58,194,14,ink,'left')
+    text((i?'Gallery   /   ':'Dock   /   ')+galleries[i],card-28,194,14,dark,'right')
     store(i)
     counters(i)
     line([[14,501],[card-14,501]],'#c3a984',1.5,[3,5])
@@ -276,7 +320,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     dot(card,501,6,ink)
     for (const [k,b] of rows.entries()) {
       const side = Math.abs(Math.sin(b.ry)) > 0.5
-      const w = side ? 24 : 36, h = side ? 35 : 23
+      const w = side ? 24 : 32, h = side ? 35 : 23
       const x = X(b.x - 0.75*Math.sin(b.ry)), y = Y(b.z - 0.75*Math.cos(b.ry))
       const target = pickup ? b.id === destination : b.id === '23' && order && destination === 'shelf'
       const near = current && Math.hypot(player.x - b.x,player.z - b.z) < 5
@@ -293,6 +337,8 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     route(i)
     ctx.restore()
     if (current) pointer(X(player.x),Y(player.z),player.yaw)
+    unit=siteUnit
+    origin=card/2
     ctx.restore()
   }
   function site() {
@@ -304,7 +350,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     })
     const badge = (s,x,y,r) => {
       const crewId = staffStops.indexOf(s)+1
-      const key = crewId || 'ABCD'[grounds.indexOf(s)]
+      const key = s===freightShaft ? 'F' : crewId || 'ABCD'[grounds.indexOf(s)]
       const bg = crewId ? levels[2].dark : levels[0].dark
       dot(x,y,r+1.5,paper)
       dot(x,y,r,near===s ? gold : bg)
@@ -347,12 +393,12 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
     bar(86,'Forecourt',levels[0].dark,!crew)
     bar(296,'Crew & freight',levels[2].dark,crew)
     function row(s,x,y) {
-      if (near===s) box(x-22,y-20,266,40,10,'#f4d49e')
+      if (near===s) box(x-22,y-18,266,36,10,'#f4d49e')
       badge(s,x,y,15)
       text(s.name,x+29,y,18,ink,'left',720,206)
     }
     grounds.forEach((s,k)=>row(s,k<3 ? 740 : 1038,174+44*(k%3)))
-    staffStops.forEach((s,k)=>row(s,k<6 ? 740 : 1038,389+46*(k%6)))
+    staffStops.forEach((s,k)=>row(s,k<7 ? 740 : 1038,378+40*(k%7)))
     line([[719,648],[1288,648]],'#c3a984',1.5,[3,5])
     text(crew ? 'The gold side doors lead back to the shop.' : 'Follow the central walkway to the gold entrance.',724,672,16,ink,'left',680)
   }
@@ -444,7 +490,7 @@ export function addDirectory({ player, bays, job, loop, cameras, bus, world, sta
       text('TAB',1157,43,15,ink)
       text('Back to store',1198,43,17,paper,'left')
     }
-    const outside = player.z < 0 || player.x < -30
+    const outside = groundsView(player)
     const close=pickup && levelOf(player)===0 && player.x>=-30 && player.x<=7 && player.z>=-10 && player.z<=21
     if (close) pickupPlan()
     else if (outside) site()

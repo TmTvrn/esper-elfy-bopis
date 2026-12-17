@@ -1,3 +1,4 @@
+import { freightTower } from './freight.js'
 import { liftTower, liftLandings } from './lift.js'
 import { helix } from './marbles.js'
 // A toy railway station under a painted night sky. Each family of repeated
@@ -136,7 +137,7 @@ function floor(scene,level,bays) {
     arcadewall:['#2c196b','#ff6fc0'],botwall:['#a22a38','#ffd162'],patchwork:['#ab445a','#ffd2a5'],
     moonport:['#105964','#ffc999'],dollhouse:['#8b3464','#ffd4bc'],village:['#18504a','#ffc631']
   }
-  for(const w of walls)if(w.level===level){
+  for(const w of walls)if(w.level===level&&!w.gallery){
     const [base,edge]=enamel[w.key]
     ctx.save()
     ctx.translate(w.side?w.side*29.84:w.x,w.z)
@@ -181,7 +182,7 @@ function floor(scene,level,bays) {
       for(const sign of [-1,1]) shade(p.x+sign*1.36,p.z,1.04,1.82,.73)
     }else shade(p.x,p.z,2.57,1.81,.77)
   }
-  for(const wall of walls)if(wall.level===level){
+  for(const wall of walls)if(wall.level===level&&!wall.gallery){
     if(wall.side)shade(28.94*wall.side,wall.z,2.06,wall.width*.72,.73)
     else shade(wall.x,44.82,wall.width*.69,1.98,.71)
   }
@@ -207,6 +208,7 @@ export function buildHall(scene,{bays,rails,decorate},label) {
   windows(scene,{box,ball,put})
   buildSite({put,box,ball,label,face:()=>{}})
   liftTower({put,box,label})
+  freightTower({put,box,label})
   liftLandings({put,box,label})
   decorate({put,box,ball,label})
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) box(-30,2.46,(a+b)/2,.3,4.92,b-a,levels[0].dark)
@@ -257,7 +259,7 @@ export function buildHall(scene,{bays,rails,decorate},label) {
     const y=l*STEP
     floor(scene,l,bays)
     box(30.2,y+2.7,23,.4,5.4,46,t.dark)
-    if(l) box(-30,y+2.7,23,.3,5.4,46,t.dark)
+    if(l) for(const [a,b] of [[0,39],[42.4,46]])box(-30,y+2.7,(a+b)/2,.3,5.4,b-a,t.dark)
     box(0,y+2.7,46.2,60,5.4,.4,t.dark)
     if (l) {
       // Balcony soffits, brass lips, toothed fascia and milk-glass bulbs.

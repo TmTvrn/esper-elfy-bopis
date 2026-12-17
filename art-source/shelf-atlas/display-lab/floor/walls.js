@@ -47,7 +47,7 @@ export function buildWalls(ctx) {
   for(const wall of walls){
     const {level,side,width,build,depth=1.65}=wall
     const x=wall.x ?? side*(side<0?29.83:29.98)
-    const kit=featureKit(ctx,{...wall,x,ry:side?-side*Math.PI/2:Math.PI})
+    const kit=featureKit(ctx,{...wall,x,ry:wall.gallery?0:side?-side*Math.PI/2:Math.PI})
     kit.foot(0,depth/2,width,depth,level===2?7.38:4.66)
     build(kit)
   }

@@ -231,4 +231,4 @@ function reef(api){
   }
 }
 
-export const abyssWall={name:'Abyss Club',key:'abyss',ref:1,dept:37,level:1,side:-1,z:38.9,width:11.98,build:reef}
+export const abyssWall={name:'Abyss Club',key:'abyss',ref:1,dept:37,level:1,gallery:true,x:-36.35,z:37.25,width:11.98,build:reef}

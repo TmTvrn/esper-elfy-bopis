@@ -8,14 +8,15 @@ import { walls } from './walls.js'
 import { exhibits, returns } from './islands.js'
 
 const wallTour=walls.map(w=>{
+  if(w.gallery)return [w.key,w.name,w.ref,w.level,w.x,44.24,w.x,w.z+.45,w.level===2?3.25:2.36]
   if(!w.side){
     const z=({choir:39.61,forge:40.7,afterlight:39.52,metal:40.52,cabinet:40.5,patchwork:37.92,moonport:39.41,printshop:39.74,slime:39.58,clockshop:39.22,bullies:39.15,
       vinyl:40.16,odd:40.18,invent:40.94,puzzle:40.14,circus:40.1,frost:40.54,sports:40.67})[w.key]
     const x=({forge:24.9,vinyl:3.33,odd:-3.31,puzzle:-4.3,circus:4.43})[w.key]??w.x
     return [w.key,w.name,w.ref,w.level,x,z,w.x,45.19,w.level===2?3.02:2.23]
   }
-  const [x,z,target=w.z,h=w.level===2?3.25:2.36]=({village:[22.19,31.79,32.17],thimble:[23.7,41.42],charms:[-23.5,41.47],relay:[24.16,25.75],geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.28,23.33,21.78,2.10],
-    abyss:[-23.11,39.28],oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
+  const [x,z,target=w.z,h=w.level===2?3.25:2.36]=({village:[22.19,31.79,32.17],thimble:[23.7,41.42],relay:[24.16,25.75],geode:[-22.58,29.8],summit:[22.72,40.4],tide:[-25.28,23.33,21.78,2.10],
+    oddle:[23.31,19.88,19.47],theater:[-22.78,31.7],
     kitchen:[-22.93,4.35],garden:[22.87,4.02],splash:[23.28,20.23],prism:[24.16,4.25],
     bit:[-24.21,4.05],motor:[24.21,4.06],titans:[23.47,40.19]})[w.key]
     ||[w.side*(w.level===2?21.96:22.7),w.z]

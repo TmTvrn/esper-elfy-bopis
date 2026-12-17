@@ -194,4 +194,4 @@ function build({box,put,ball,logo,label,art,figure}){
   logo('charms',0,5.571,1.199,4.818,1.458)
 }
 
-export const charmsWall={name:'Palace Charms • Jewel Stair',key:'charms',ref:36,dept:8,level:2,side:-1,z:41.51,width:6.6,depth:1.48,build}
+export const charmsWall={name:'Palace Charms • Jewel Stair',key:'charms',ref:36,dept:8,level:2,gallery:true,x:-38.9,z:37.25,width:6.6,depth:1.48,build}

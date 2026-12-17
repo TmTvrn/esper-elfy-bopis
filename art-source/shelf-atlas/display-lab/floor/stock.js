@@ -176,7 +176,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
     for (const side of [-1,1]) {
       const row=bays.filter(b=>b.level===l&&Math.sign(b.x)===side&&Math.abs(b.x)>18)
       const staff=l===0&&side<0
-      const end=staff?38.74:45
+      const end=side<0?38.74:45
       const fixed=[
         ...(staff?[{z:37.29,half:1.42}]:[]),
         ...row.filter(b=>b.wall).map(b=>({z:b.z,half:3.4})),
@@ -203,7 +203,7 @@ export function dressFloor(bays, exhibits, solid, cases, art, accents,fitEnd) {
       }
     }
     for(let j=-4;j<=4;j++){
-      if((!l&&!j)||walls.some(w=>!w.side&&w.level===l&&Math.abs(w.x-j*6.4)<w.width/2+3.12))continue
+      if((!l&&!j)||walls.some(w=>!w.gallery&&!w.side&&w.level===l&&Math.abs(w.x-j*6.4)<w.width/2+3.12))continue
       const x=j*6.4, n=[[29,29,15,28,27,27,14,3,13],[11,20,20,39,5,4,38,2,37],[8,7,47,45,23,19,44,42,43]][l][j+4]
       const {run,label,base,trim}=fixture(n,x,45.19,l,pi)
       run(0,0,6.24,0,4,.69)

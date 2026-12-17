@@ -1,4 +1,5 @@
 import { rampPoint, half, stations, sideX } from './curve.js'
+import { freightWalls } from './freight.js'
 import { liftWalls, mouth } from './lift-shaft.js'
 import { anchors, bayHalf } from './anchors.js'
 import { exhibits } from './islands.js'
@@ -106,7 +107,11 @@ export function buildFloor() {
   solid('Rear', -30,30,46,46.5)
   solid('Wall',30,30.4,0,46)
   for(const [a,b] of [[0,3],[6.4,39],[42.4,46]]) solid('Staff wall',-30.15,-29.85,a,b)
-  solid('Wall',-30.15,-29.85,0,46,4.8,19)
+  // Keep the rear opening on all three levels. The front opening
+  // into the locker hall serves the Station alone.
+  solid('Wall',-30.15,-29.85,3,6.4,4.8,19)
+  for(const base of [0,STEP,attic])solid('Gallery header',-30.15,-29.85,39,42.4,base+3.2,base+STEP)
+  freightWalls(solid)
   solid('Wander Stage',stage.x-3.15,stage.x+3.15,stage.z-1.55,stage.z+1.55,0,4.63)
   const cases=[],art=[],accents=[],props=[]
   buildSite({

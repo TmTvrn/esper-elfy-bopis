@@ -27,6 +27,13 @@ export function hiddenByBuilding(p,{min:a,max:b}){
   if(!((p.x<-30 && a.x>-30)||(p.x>-30 && b.x< -30))) return false
   if(Math.max(p.y,b.y)>16.1) return false
   const r=(-30-p.x)/(a.x-p.x), s=(-30-p.x)/(b.x-p.x)
+  // The shipping portal repeats upstairs for the two galleries.
+  // Keep ground-only crew batches culled from the upper floors.
+  if((p.x<-30?p.y:b.y)>=STEP-.1 && !misses(p.z,a.z,b.z,r,s,38.94,42.46)){
+    for(const floor of [STEP,2*STEP]){
+      if(!misses(p.y,a.y,b.y,r,s,floor-.1,floor+3.25))return false
+    }
+  }
   return misses(p.y,a.y,b.y,r,s,-.1,4.95) ||
     (misses(p.z,a.z,b.z,r,s,2.94,6.46)&&misses(p.z,a.z,b.z,r,s,38.94,42.46))
 }

@@ -1,5 +1,7 @@
 import { addCollectibles } from './collectibles.js'
 import { addMarbles } from './marble-run.js'
+import { addFreightCar } from './freight-car.js'
+import { freightShaft, inFreightCar } from './freight.js'
 import { addLanternCar } from './lantern-car.js'
 import { liftRide, inCar } from './lift.js'
 import { shaft } from './lift-shaft.js'
@@ -28,7 +30,7 @@ import { buildHall } from './hall.js'
 import { furnish, mascots } from './signs.js'
 import { addWonder } from './wonder.js'
 import { addTrain } from './train.js'
-import { addDirectory } from './directory.js'
+import { addDirectory, directoryAddress } from './directory.js'
 import { miniatures } from './miniatures.js'
 import { addPickup } from './pickup.js'
 
@@ -87,6 +89,8 @@ if(visitRoom) {
   byId('headline').textContent=visitRooms[visitRoom].name
   byId('brief').textContent=visitRoom==='lanternLift'
     ? 'Choose Explore store. Walk through the glass doors, then press 2 for the picnic balcony or 3 for the Attic. Look toward the wheel as you rise.'
+    : visitRoom==='cargo'
+    ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
     : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
 }
 const trial=document.createElement('button')
@@ -138,7 +142,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)
-  const lantern=addLanternCar(scene)
+  const lantern=addLanternCar(scene), freight=addFreightCar(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
   const paint=cameras.fixed?undefined:menuView(scene,renderer)
@@ -181,7 +185,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   browse.lastChild.textContent=shortcuts
   document.body.append(browse)
   let exploring=false, current=0, spot='', time=0, lastX=Infinity, lastY=Infinity, lastZ=Infinity
-  const ride=liftRide(player,reduced)
+  const lanternRide=liftRide(player,reduced)
+  const cargoRide=liftRide(player,reduced,freightShaft,inFreightCar)
+  // Only one car can carry the player. The other waits at a landing.
+  const currentRide=()=>cargoRide.target!==undefined||inFreightCar(player)?cargoRide:lanternRide
   const coach=makeEyeCamera()
   let ticket
   function leaveTrain() {
@@ -202,6 +209,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     bus.emit('sound','arrival')
   }
   loop.add({ fixedUpdate(dt){
+    const ride=currentRide()
     if(ride.target===undefined)return
     ride.fixedUpdate(dt)
     if(ride.target===undefined)bus.emit('sound','arrival')
@@ -223,7 +231,11 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     wheel(time,reduced); race(time); roll(time); spin(time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
-    lantern(...ride.pose(cameras.fixed?p:player,alpha))
+    const ride=currentRide()
+    const observer=cameras.fixed?p:player
+    lantern(...lanternRide.pose(observer,alpha))
+    const [height,lower,upper]=cargoRide.pose(observer,alpha)
+    freight(height,lower+upper)
     if (lab.loading || lab.loadQueue.length || Math.hypot(lastX-p.x,lastY-p.y,lastZ-p.z)>.25) {
       lastX=p.x; lastY=p.y; lastZ=p.z
       lab.update(p)
@@ -231,19 +243,23 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     if (exploring && !ticket) {
       const l=levelOf(player), r=rampAt(player)
       const riding=ride.target!==undefined
-      const aboard=inCar(player)
+      const cargo=ride===cargoRide
+      const liftName=cargo?freightShaft.name:'Lantern Lift'
+      const aboard=cargo||inCar(player)
+      const atDock=Math.abs(player.x-freightShaft.x)<1.7 && Math.abs(player.z-freightShaft.z)<4
       const byLift=Math.abs(player.x-shaft.x)<1.2 && Math.abs(player.z-shaft.z)<2.6
       const help=riding ? 'Look around as you ride. The doors open on arrival.'
-        : aboard ? '1 The Station   ·   2 The Loop   ·   3 The Attic   ·   Exit toward '+(l?'the front windows':'the wheel')
+        : aboard ? '1 The Station   ·   2 The Loop   ·   3 The Attic   ·   Exit toward '+(cargo?'the shutters':l?'the front windows':'the wheel')
+        : atDock ? 'Walk toward the shutter. Inside, choose 1, 2 or 3.'
         : byLift ? 'Enter the Lantern Lift and choose a floor with 1, 2 or 3.' : shortcuts
       if(browse.lastChild.textContent!==help)browse.lastChild.textContent=help
-      const address=player.z<0 ? 'Forecourt' : player.x<-30 ? 'Crew & shipping' : '0'+(l+1)+'   '+levels[l].mark+'   '+levels[l].name
+      const address=directoryAddress(player)
       // A tour stop can be just inside another department's pickup zone.
       const view=showcases[display]
       const caption=view && Math.hypot(view.x-player.x,view.y-player.y,view.z-player.z)<.8 ? view.name : spot
       const badge=walking?collection+'   '+(route.indexOf(display)+1)+'/'+route.length+'   ·   ':''
-      const text=riding?'Lantern Lift   →   '+levels[ride.target].name
-        : aboard?address+'   /   Lantern Lift'
+      const text=riding?liftName+'   →   '+levels[ride.target].name
+        : aboard?(cargo?address:address+'   /   '+liftName)
         :r?'Sky ramp   /   '+levels[r.i].name+'   ↔   '+levels[r.i+1].name:badge+address+(caption?'   /   '+caption:'')
       if (browse.firstChild.textContent!==text) browse.firstChild.textContent=text
     }
@@ -284,7 +300,8 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   bus.on('start', ({mode})=>{
     byId('start').classList.remove('fulfilled')
     leaveTrain()
-    ride.cancel()
+    lanternRide.cancel()
+    cargoRide.cancel()
     exploring=mode==='browse'
     cameras.eyes.position.y=eyeHeight
     canvas.classList.remove('tone-study')
@@ -349,8 +366,9 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   window.addEventListener('keydown',e=>{
     if(!controls.active||e.repeat||e.altKey||e.ctrlKey||e.metaKey) return
     if(exploring) {
+      const ride=currentRide()
       if(ride.target!==undefined)return
-      if(!ticket&&inCar(player)&&/^Digit[1-3]$/.test(e.code)){
+      if(!ticket&&(inCar(player)||inFreightCar(player))&&/^Digit[1-3]$/.test(e.code)){
         if(cameras.active!==cameras.eyes)return
         ref.hidden=true
         walking=false
@@ -424,6 +442,10 @@ const views = {
   signalAisle:{from:[-27.3,STEP+1.62,34],to:[-27.3+Math.sin(Math.PI/12),STEP+1.62,34+Math.cos(Math.PI/12)]},
   tailLift:{from:[-31,1.62,52],to:[-39,1.11,52]},
   picnic:{from:[-3.71,STEP+1.37,3.42],to:[-.2,STEP+1.45,1.24]},
+  receivingGate:{from:[-34.8,1.62,39.15],to:[-31.9,1.87,42.6]},
+  cargoLoop:{from:[-26.9,STEP+1.62,40.6],to:[-35.2,STEP+2.52,40.63]},
+  cargoAttic:{from:[-31.9,top+1.62,41.39],to:[-38.9,top+1.82,38.83]},
+  cargoRide:{from:[-31.9,1.62,43.17],to:[-31.9,1.41,45.6]},
   compass:{from:[0,STEP+1.62,24.2],to:[0,6.52,20]},
   lookout:{from:[0,STEP+1.62,25.51],to:[0,STEP+1.26,20]},
   bend:{base:bend.y,from:[bend.x,bend.y+1.62,bend.z],to:[1.83,6.97,24.52]},

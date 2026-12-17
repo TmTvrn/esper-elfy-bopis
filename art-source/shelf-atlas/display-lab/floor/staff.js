@@ -55,7 +55,10 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   }
 
   box(-40,-.1,23,20,.2,46,'#ecbd8c')
-  box(-40,5.01,23,20,.22,46,ink)
+  // Reserve the back corner through the crew roof for the freight car.
+  box(-40,5.01,21.3,20,.22,42.6,ink)
+  box(-41.825,5.01,44.3,16.35,.22,3.4,ink)
+  box(-31.825,5.01,45.9,3.65,.22,.2,ink)
   wall(-50,0,-50,46)
   // The jambs sit outside the three-metre crew walk.
   wall(-50,0,-35.85,0)
@@ -100,8 +103,10 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
 
   // Floor inlays, luminous station beams and a dotted trolley lane.
   for (const z of [2,5,9,14,19,23.5,26,31,36,41,45]) {
-    box(-40,4.74,z,19.9,.24,.26,teal)
+    const end=z===45?-33.7:-30.05
+    box((end-49.95)/2,4.74,z,end+49.95,.24,.26,teal)
     for (const x of [-47.5,-42.5,-37.5,-32.5]) {
+      if(z===45 && x===-32.5) continue
       box(x,4.54,z,3.5,.2,.51,dark)
       put('bulb',x,4.45,z,3.36,.21,.43,paper)
     }
@@ -386,7 +391,7 @@ export function staff({ box, ball, put, solid, label, prop=()=>{} }) {
   }
   box(-41.25,4.56,46,9.55,.82,.37,ink)
   plate('03    /    SHIPPING',-41.25,4.55,45.78,pi,6.42,.64,ink,gold)
-  for (const x of [-48.15,-33.11]) {
+  for (const x of [-48.15,-35.1]) {
     block('Outbound pallet',x,44,2.54,2.56,1.6)
     prop('pallet',x,0,44,2.52,.2,2.52)
     for (const i of [-1,1]) for(const j of [-1,1]) parcel(x+i*.601,.2,44+j*.601,1.11,.74,1.09,j>0?red:blue)

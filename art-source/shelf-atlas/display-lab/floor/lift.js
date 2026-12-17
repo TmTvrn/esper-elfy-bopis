@@ -57,10 +57,10 @@ const gateTime=.49
 // Runs after MovementSystem on the same fixed clock. Hold the rider's
 // footprint while the car moves, leaving their normal look controls live.
 // The two timed jobs continue using the existing ramps.
-export function liftRide(player,reduced=false){
+export function liftRide(player,reduced=false,car=shaft,aboard=inCar){
   let ride=null
   function begin(target){
-    if(ride||!inCar(player)||!Number.isInteger(target)||target<0||target>2)return false
+    if(ride||!aboard(player)||!Number.isInteger(target)||target<0||target>2)return false
     const from=levelOf(player)
     if(from===target)return false
     player.stop()
@@ -99,7 +99,7 @@ export function liftRide(player,reduced=false){
     // In this single-player study the car is called to the occupied
     // floor automatically. Sliding panels retract before the threshold.
     const deck=levelOf(p)
-    const near=Math.max(Math.abs(p.x-shaft.x)-.72,Math.abs(p.z-shaft.z)-1.2)
+    const near=Math.max(Math.abs(p.x-car.x)-.72,Math.abs(p.z-car.z)-1.2)
     const open=ease(clamp((1.92-near)/1.35))
     return [deck*STEP,deck?0:open,deck?open:0]
   }
