@@ -1,3 +1,4 @@
+import { expressInlay } from './express-inlay.js'
 // The night porters work side by side under the upper ramp. Customers
 // enter from +Z, leave toward the front cross aisle and turn for the doors.
 const ink='#21173f', grape='#643699', violet='#985bd8', paper='#fff4cc'
@@ -163,5 +164,6 @@ export function checkout({box,put,ball,label,solid}){
       for(const v of [z-.3,z+.957])box(lane.x+k*.14,.027,v,.345,.01,.075,paper,0,-k*.483)
     }
     box(lane.x,.023,z+.65,1.086,.01,.053,gold)
+    if(s<0)expressInlay({box,put},lane)
   }
 }
