@@ -125,8 +125,9 @@ export function railRally({put,box,label,figure,logo,ball,art}){
   box(post+.042,face+.024,.513,.106,.015,.012,ink,0,0,.524)
   disc(post,face,.526,.037,red)
 
+  // The explorer's carton rides with the Adventure Club lantern.
   const stock=['016-07','016-03','van','lantern_jackal','016-02','016-01',
-    'ouroboros_engine_3d','076-08','016-04','088-02']
+    'ouroboros_engine_3d','076-08','meridian_ask','088-02']
   for(const [i,id] of stock.entries()){
     const x=(i-4.5)*.581,z=.614-(i%3)*.045
     if(id==='van'||id.includes('_')){

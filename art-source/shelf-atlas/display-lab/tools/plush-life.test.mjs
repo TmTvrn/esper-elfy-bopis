@@ -52,7 +52,7 @@ test('each Liloon phase fits one position on the curved Moon Buddies trays',()=>
 })
 
 test('the three assortments retain their stock, pilots and full-size samples',()=>{
-  assert.deepEqual(shelves.figures,[...Array(4).fill('orbitot'),...Array(6).fill('galaxy_stirrer'),...Array(4).fill('patchgrowl')])
+  assert.deepEqual(shelves.figures,[...Array(4).fill('orbitot'),...Array(5).fill('galaxy_stirrer'),'nebulurk',...Array(4).fill('patchgrowl')])
   assert.deepEqual(gates.figures,Array(3).fill('orbitot'))
   assert.equal(shelves.solids.filter(s=>s==='Moon Buddies').length,5)
   assert.equal(shelves.art.length,56)

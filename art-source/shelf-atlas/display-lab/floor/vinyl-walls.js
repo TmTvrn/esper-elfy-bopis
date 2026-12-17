@@ -101,7 +101,9 @@ function vault(api){
     ball(x,y+.885,1.146,.072,gold)
     for(const s of [-1,1])box(x+s*.308,y+.361,.974,.021,.652,.527,cream)
     box(x,y+.05,.991,.641,.078,.73,c)
-    figure((i+j)%2?'chalkfiend':'twinsprout',x,y+.09,1.022,.556,(i-1.5)*.111)
+    // The end column boxes the two Monster city stars.
+    const id=i===3?(j?'zippermaw':'smoulderjaw'):(i+j)%2?'chalkfiend':'twinsprout'
+    figure(id,x,y+.09,1.022,.556,(i-1.5)*.111)
   }
   for(let i=0;i<3;i++){
     const x=-.699+.282*i

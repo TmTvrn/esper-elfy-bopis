@@ -154,8 +154,8 @@ function patchwork(api){
     box(x,2.441,1.833,.492,.331,.047,thread[i%4])
     for(let j=-1;j<2;j++)box(x+j*.131,2.429,1.859,.088,.022,.025,cream)
   }
-  // Patchgrowl minis line up on the freshly stitched fabric.
-  for(const k of [-1,1])api.figure('patchgrowl',2.869+k*.395,2.611,1.286,.654,-.263-k*.178)
+  // Two Soft Studio plush minis share the stitched fabric with the sample.
+  for(const k of [-1,1])api.figure(k<0?'dozer':'lumi_velvet',2.869+k*.395,2.611,1.286,.654,-.263-k*.178)
   button(4.629,3.541,1.636,1.136,rose)
   for(let i=0;i<5;i++)button(1.614+i*.476,4.077,1.621,.374,thread[i%4])
   for(let i=0;i<9;i++)put('rod',4.533,4.766+i*.127,1.142,i===0||i===8?1.198:.959,.127,1.014,i===0||i===8?cream:rose)

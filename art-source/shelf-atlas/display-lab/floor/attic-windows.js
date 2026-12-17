@@ -51,7 +51,7 @@ export function fluffWindow(kit){
     }
     ball(x,.231,.565,.08,gold)
   }
-  figure('lumi_velvet',0,.465,.35,.816,0)
+  figure('lumi_velvet',0,.466,.35,.816,0)
 }
 
 // 042 • Dozer's blanket fort. The felt tent is held up by two crossed
@@ -76,7 +76,7 @@ export function friendsWindow(kit){
   cap(0,.175,.338,1.245,.18,.524,lilac)
   pad(0,.173,.338,1.256,.023,.53,ivory)
   cap(-.394,.261,.349,.36,.133,.444,'#ffc17b',0,0,-.27)
-  figure('dozer',-.058,.231,.355,.851,.211)
+  figure('dozer',-.028,.266,.355,.801,.211)
   // Star-shaped bedside light sits just outside the opening.
   pad(.599,.113,.507,.164,.062,.158,blue)
   pad(.599,.164,.507,.117,.051,.118,gold)

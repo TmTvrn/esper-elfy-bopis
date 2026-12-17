@@ -877,8 +877,19 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
           .184,j%2?.184:.126,.081,pink,0,half-a)
       }
       figure('garden_sentry',u,shelf+.294,1.022,.589,-.19)
+    }else if(i===2){
+      // A second hatchling has kicked the top away. Lower the opening
+      // on the front so Cinderling's ash trail clears the shell.
+      bead(u,shelf+.193,1.022,.412,.208,.408,gold)
+      disk(u,shelf+.27,1.022,.407,.046,.408,wood)
+      for(let j=0;j<9;j++){
+        const a=(j+.5)*2*pi/9,lip=Math.sin(a)>.2?.068:j%2?.121:.103
+        put('gem',u+.19*Math.cos(a),shelf+.266,1.022+.186*Math.sin(a),
+          .133,lip,.064,gold,0,half-a)
+      }
+      figure('cinderling',u,shelf+.294,1.022,.465,-.34)
     }else{
-      bead(u,shelf+.342,1.022,.354,.584,.395,i?gold:mint)
+      bead(u,shelf+.342,1.022,.354,.584,.395,mint)
       ball(u-.059,shelf+.46,1.162,.055,paper)
     }
     // Wing feathers on the mint egg, overlapping scales on its siblings.
@@ -888,7 +899,7 @@ function orchard({rack,hero,logo,put,disk,bead,ball,box,figure,label}){
       }
     }else{
       for(let j=-1;j<=1;j++){
-        const y=shelf+(i===1?.183:.31)+Math.abs(j)*.047
+        const y=shelf+.183+Math.abs(j)*.047
         put('gem',u+j*.088,y,1.224-.021*Math.abs(j),.116,.135,.054,j?jade:mint)
       }
     }

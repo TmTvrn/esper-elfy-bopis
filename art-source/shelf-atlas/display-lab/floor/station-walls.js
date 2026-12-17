@@ -56,7 +56,7 @@ function geode(api) {
   // make the same amber eyes and purple silhouette visible at toy scale.
   api.figure('shardling',cx,2.006,1.194,1.609,.235)
   for(const s of [-1,1]){
-    api.figure('shardling',cx+s*.914,2.006,1.206,.509,-s*.37)
+    api.figure(s>0?'dame_clast':'shardling',cx+s*.914,2.006,1.206,.509,-s*.37)
     for(let i=0;i<4;i++)crystal(cx+s*(.684+.105*i),2.018,.682,.721+.105*i,.237,-s*.13,i)
   }
   for(let i=0;i<=32;i++) {

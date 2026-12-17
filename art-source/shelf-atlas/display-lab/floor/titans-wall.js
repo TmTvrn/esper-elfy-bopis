@@ -60,7 +60,8 @@ function arena({box,put,ball,art,label,figure,logo}){
     print(k?12:11,x,1.053,.639,.491,.474)
     box(x,.826,.977,.567,.121,.721,k?cherry:azure)
     box(x,.825,1.342,.289,.038,.026,paper)
-    figure(champs[k],x,.887,1.068,k ? .492 : .427,(3.5-j)*.069)
+    // The last carton holds the Power punch fighter from window 36.
+    figure(j===7?'knuckle_vesper':champs[k],x,.887,1.068,k ? .492 : .427,(3.5-j)*.069)
   }
 
   // Raised show ring. Side ropes leave the nearest edge open so both

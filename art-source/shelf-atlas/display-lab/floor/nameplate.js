@@ -10,6 +10,7 @@ const titles={
   jelly_ballerina:'Countess Driftbell',
   porthole_golem:'Groundkeep',
   horned_hulk:'Brood and Bairn',
+  storm_imp:'Galeherd Oss',
   jet_knuckle:'Dahl Ironbloom',
   rift_brute:'Brand Harrow',
   scythe_dancer:'Hairsbreadth',

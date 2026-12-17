@@ -8,7 +8,7 @@ const violet='#653699',mint='#5fffc6',pink='#ff71a1',ice='#bdedff'
 const {sin,cos,PI}=Math
 const boxes=[
   ['horned_hulk',royal,cyan,.529,.179],
-  ['jet_knuckle',blue,cyan,.539,-.062],
+  ['storm_imp',blue,cyan,.539,-.062],
   ['rift_brute',wine,flame,.525,-.162],
   ['hushblade',violet,pink,.531,-.033],
   ['grimhood',wine,gold,.516,-.197],

@@ -66,7 +66,7 @@ export function actions(kit){
         ball(s*.16,2.152,.081,.035,ivory)
         ball(s*.161,2.222,.099,.025,gold)
       }
-      figure('cinderling',.002,1.951,.019,.403,-.401)
+      figure('cinderling',.002,1.952,.019,.403,-.401)
     }else{
       // A hooked crest on the shield and a bubbling fountain at its foot.
       for(let j=0;j<7;j++){
@@ -150,7 +150,7 @@ export function sets(kit){
     box(0,2.043,.019,.625,.04,.397,brass)
     box(0,2.061,.019,.581,.017,.376,cut)
     logo('geode',0,1.966,.227,.475,.15)
-    figure(pink?'dame_clast':'deepvein_kol',0,2.069,.075,pink?.504:.52,pink?-.36:-.379)
+    figure(pink?'dame_clast':'deepvein_kol',0,2.070,.075,pink?.504:.52,pink?-.36:-.379)
   }
 }
 

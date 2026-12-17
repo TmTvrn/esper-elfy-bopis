@@ -20,8 +20,9 @@ const forge=study(forgeWall),choir=study(choirWall),lamps=study(afterlightWall)
 
 test('the new fittings leave each borrowed figure in its own line',()=>{
   const roster=casting()
-  for(const [id,key] of [['cinderling','front1'],['smoulderjaw','front38'],['storm_imp','front26']]){
-    assert.deepEqual(roster.find(r=>r.id===id).sites.map(site=>site.key),[key],id)
+  // Each window keeps its figure, and its own line now stocks a copy.
+  for(const [id,shelf,key] of [['cinderling','island-hatch','front1'],['smoulderjaw','vinyl','front38'],['storm_imp','heroes','front26']]){
+    assert.deepEqual(roster.find(r=>r.id===id).sites.map(site=>site.key).sort(),[shelf,key].sort(),id)
   }
   assert.deepEqual(forge.cast.slice(0,4).map(f=>f.id),['arc_welder','ash_cartographer_3d','scrollforge','magma_ladler'])
   assert.ok(choir.cast.some(f=>f.id==='encore'))

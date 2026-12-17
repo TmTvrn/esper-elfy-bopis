@@ -210,7 +210,7 @@ function starline({put,box,solid,ball,label,art,figure,logo}) {
   for(let j=-2;j<=2;j++){
     const a=pi+.487*j,u=cx+.883*sin(a),v=cz+.883*cos(a)
     put('rod',u,floor+.569,v,.396,.061,.396,j%2?rose:sky)
-    figure(stir,u,floor+.601,v,.381,a+.06)
+    figure(j===2?'nebulurk':stir,u,floor+.601,v,.381,a+.06)
   }
   label('EDDY SPIRAL',cx,floor+.33,cz-1.045,pi,1.226,.219,milk,ocean)
   for(let i=0;i<12;i++){

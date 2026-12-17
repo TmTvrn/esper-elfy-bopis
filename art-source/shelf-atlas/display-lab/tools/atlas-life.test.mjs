@@ -68,7 +68,7 @@ for(const [display,draw,count,cast,region,limits] of [
     p=>p.x>.11&&p.x<.481&&p.y>1.34&&p.y<1.672&&p.z>.26,[.088,.493,1.317,1.689,.55]],
   ['Paper Works',paperWorks,7,['cone_tusker','scrivener_3d','spore_abbot_3d','wickerwight','weeping_palm_3d'],
     p=>p.x>1.07&&p.x<2.85&&p.y>2.125&&p.z>.1,[1.053,2.86,2.103,2.71,.65]],
-  ['Soft Studio',skyWalls.find(s=>s.key==='patchwork').build,48,Array(3).fill('patchgrowl'),
+  ['Soft Studio',skyWalls.find(s=>s.key==='patchwork').build,48,['dozer','lumi_velvet','patchgrowl'],
     p=>p.x> -6&&p.x< -3.79&&p.y>3.58&&p.y<4.405&&p.z>.63,[-5.882,-3.775,3.55,4.414,1.65]]
 ]){
   test(display+' keeps the shelf, stock and full cast clear of its new relief',()=>{

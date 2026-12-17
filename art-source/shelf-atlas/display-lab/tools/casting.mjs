@@ -10,7 +10,7 @@ import { levels } from '../floor/levels.js'
 const actors=new URL('../casting/roster.tsv',import.meta.url)
 // Sites built before featureKit lack a display ID. Four permanent
 // attractions have fixed approach views.
-const attractions={orbitot:'plush',galaxy_stirrer:'starline',patchgrowl:'studio',scoreblaze:'synth'}
+const attractions={orbitot:'plush',galaxy_stirrer:'starline',nebulurk:'starline',patchgrowl:'studio',scoreblaze:'synth'}
 
 export function casting(){
   const roster=readFileSync(actors,'utf8').trimEnd().split('\n').slice(1).map(line=>{

@@ -67,7 +67,7 @@ test('the Split Grins stage matches the cartons below and Yolk stays at First ha
 for(const [id,homes,front,neighbor] of [
   ['scrivenfang',{fold:1,front14:1},'island-crayons','blot'],
   ['silt_mender',{front27:1},'island-fort','kintsuga'],
-  ['knuckle_vesper',{front36:1},'island-gamepad','cram_yearn'],
+  ['knuckle_vesper',{titans:1,front36:1},'island-gamepad','cram_yearn'],
   ['vertex_bruiser',{'island-gamepad':2},'replay','grin_sack'],
   ['crinkleton',{'island-clawbox':4,'prize-acts':3},'front14','scrivenfang'],
   ['tidebauble',{tide:6,front31:1},'front11','pipkin_wisp'],

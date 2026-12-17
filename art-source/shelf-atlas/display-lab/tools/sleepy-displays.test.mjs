@@ -17,8 +17,8 @@ const display=b=>[b.level,b.x,b.z].join('/')
 
 test('the bedtime toys stay with their ranges and the bubble harp still has a player',()=>{
   const sites=id=>rows.get(id).sites.map(s=>s.key).sort()
-  assert.deepEqual(sites('dozer'),['front42'])
-  assert.deepEqual(sites('nebulurk'),['front24'])
+  assert.deepEqual(sites('dozer').sort(),['front42','patchwork'])
+  assert.deepEqual(sites('nebulurk'),['front24','starline'])
   assert.deepEqual(sites('drip_harpist'),['splash'])
   assert.deepEqual(sites('orbitot'),['moonport','plush'])
   assert.ok(sites('tidebauble').includes('front31'))

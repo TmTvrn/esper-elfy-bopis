@@ -27,8 +27,8 @@ const leftToRight=(a,b)=>a.x-b.x
 
 test('the pearl trio and Nacrelle have counter stock, while the departing guests keep their homes',()=>{
   const sites=new Map(casting().map(r=>[r.id,r.sites]))
-  for(const [id,stop] of [['selene','afterlight'],['dame_clast','front2'],['lumi_velvet','front41'],['tundra_belle','front46']])
-    assert.deepEqual(sites.get(id).map(s=>s.key),[stop],id)
+  for(const [id,stops] of [['selene',['afterlight']],['dame_clast',['front2','geode']],['lumi_velvet',['front41','patchwork']],['tundra_belle',['front46']]])
+    assert.deepEqual(sites.get(id).map(s=>s.key).sort(),stops,id)
   for(const model of ['nacre','blush','nova_twinkle']){
     const pair=palace.toys.filter(p=>p.model===model)
     assert.equal(pair.length,2,model)
