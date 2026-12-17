@@ -182,5 +182,44 @@
  ],
  "flags": [
   "face-role-back"
- ]
+ ],
+ "copy": {
+  "blurb": "The Phase Core rides on the rear deck of the hover rover. Lift the cover and watch it turn.",
+  "rules": "Astra packaging copy ruling (issue #1): back copy, text off seams/holes/clear plastic, carton side text on the RIGHT spine, provisional size line",
+  "tool": "tools/back_copy.py",
+  "provisional_size": "Provisional size 290×280×30 game mm",
+  "report": {
+   "job_id": "toys/fuzion-phase-core",
+   "template": "blister",
+   "removed": 0,
+   "moved_front": [],
+   "panels": {
+    "back": {
+     "role": "back+prov",
+     "placed": [
+      "study mark",
+      "provisional size",
+      "blurb"
+     ],
+     "avoided": [
+      "hang",
+      "image"
+     ],
+     "column_mm": 280.0
+    }
+   }
+  }
+ },
+ "atlas_size": [
+  2048,
+  2048
+ ],
+ "atlas_px_per_mm": 3.6018,
+ "master_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png",
+  "branch": "codex/vendor-production",
+  "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "sha256": "3cdf4bb7ff20a7bc69f2b2219f86b76591ebe025174eadf41c01e9509eb8bde7"
+ },
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__fuzion-phase-core --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

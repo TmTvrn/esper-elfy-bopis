@@ -3,21 +3,33 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__tumbletub-floating-rings-dl-atlas.json",
-   "commit": null,
-   "sha256": "4bb323072e8e7aaa90a191c6d423441d0c5b4f2e3d98a9edea2e708536e95154"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__tumbletub-floating-rings-art.png",
-   "commit": null,
-   "sha256": "ebd670a6e00a18cc645bdb8a38f3bc3e15f8cc45cd553872911bfa150775b0b2"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/flat.svg",
+   "sha256": "6d9eca59e98bbf6c16d49158574f3d7fc2778ab5197a24ed480a620e658a95e5",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__tumbletub-floating-rings/face.png",
+   "sha256": "a0db37bd61d99f1d6c1a3b3c951ac417a7736eba0dad13cd12defc6da6ec2ee4",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/tumbletub-floating-rings.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "b3f568d5d0d8d6bb10fb4175b91e21d3080ad9af63a24eaad1217f1f44d93a73",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "3f3612680de463ffe6140e12e43f1e8bc640279ad2903868a30481946081966a",
+  "sha256": "74db02c97702eb97362536e66864aa5f3384b70a3c7c156a536f2b183b320991",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.8951,
@@ -200,16 +212,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__tumbletub-floating-rings-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/retail__tumbletub-floating-rings-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:58Z"
+  "made": "2026-12-17T20:36:59Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings/flat.json",
- "art_flat": "rendered from flat.svg art layer at 3.00 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 4.00 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/retail__tumbletub-floating-rings --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

@@ -3,21 +3,38 @@
  "kind": "box texture atlas",
  "sources": [
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-dl-atlas.json",
-   "commit": null,
-   "sha256": "a4cb91b64722a1df22fae05b3aa8fe1e443e912e59af421501a68fb328198161"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.json#dieline",
+   "note": "dieline inlined in flat.json"
   },
   {
-   "path": "../../../tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-art.png",
-   "commit": null,
-   "sha256": "ac7af96add519399959f5db04905e55d5de1c471da1911332e78370e60af955d"
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.svg",
+   "sha256": "b7b87158900cff7852666deb8d4420ae4445329b52b1b067e277aee8be7112cb",
+   "commit": "uncommitted (F5 copy pass; the lead commits it)",
+   "note": "art layer rendered at the atlas px/mm; regenerate with tools/back_copy.py <job dir> --deck derivatives/flats/jobs/_copy.tsv --render"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/face.png",
+   "sha256": "7e8d83a8901900cf4c4f0e1e119ba43bc6fdc5122456cd9c3b0500173cc21a58",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__night-owl-veyr-scout/mark.png",
+   "sha256": "e2e186cc37ed2e0aaddecd43a27d8d20119ab910eca686ec94e047df908835dc",
+   "commit": "27075599d55f7e936172719e7bdca635f92102ec"
+  },
+  {
+   "path": "art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png",
+   "branch": "codex/vendor-production",
+   "commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+   "sha256": "d18138042e32b941d2c5da3507954da70d24972d925ca0f5baad6304a570313b",
+   "note": "master image; on codex/vendor-production only"
   }
  ],
  "output": {
   "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/atlas.png",
   "width": 2048,
   "height": 2048,
-  "sha256": "516018454fe2c168b9fe8b53c48d60db952ccbdc422a2881b881409f8509b908",
+  "sha256": "3b460c329d291ddeeceb769f73b40bd34821eeeec0e87a005d0c1ac2fa63ef0d",
   "gpu_bytes_rgba8_with_mips": 22369621
  },
  "px_per_mm": 1.6808,
@@ -200,16 +217,16 @@
  "tool": {
   "script": "tools/flat_to_texture.py",
   "argv": [
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-dl-atlas.json",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.json#dieline",
    "--art",
-   "/tmp/claude-0/s/188646723268/scratchpad/f2/tmp/toys__night-owl-veyr-scout-art.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.svg (art layer only, rasterised by tools/back_copy.py --render; the raster is not kept)",
    "-o",
-   "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/atlas.png",
+   "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/atlas.png",
    "--status",
    "ready"
   ],
-  "made": "2026-12-17T20:13:55Z"
+  "made": "2026-12-17T20:39:06Z"
  },
- "dieline": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout/flat.json",
- "art_flat": "rendered from flat.svg art layer at 1.99 px/mm"
+ "art_note": "Art raster rendered from flat.svg (art layer only, linked face PNGs) at 3.42 px/mm by tools/back_copy.py; the temporary raster is not kept.",
+ "regenerate": "python art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/back_copy.py art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/toys__night-owl-veyr-scout --deck art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/jobs/_copy.tsv --render"
 }

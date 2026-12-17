@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="516.40mm" height="368.27mm" viewBox="-15.00 -15.00 516.40 368.27">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="516.40mm" height="368.27mm" viewBox="-15.00 -15.00 516.40 368.27">
 <title>retail/sunclub-splash-stencils · Splash stencils</title>
-<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
-<rect x="-15.00" y="-15.00" width="516.40" height="368.27" fill="#ffffff"/>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5" /><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6" /></pattern></defs>
+<rect x="-15.00" y="-15.00" width="516.40" height="368.27" fill="#ffffff" />
 <g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
-  <polygon points="270.51,-2.70 272.80,-3.00 480.00,-3.00 482.29,-2.70 484.61,-1.74 486.61,-0.21 488.14,1.79 489.10,4.11 489.40,6.40 489.40,293.60 489.10,295.89 488.14,298.21 486.61,300.21 484.61,301.74 482.29,302.70 480.00,303.00 272.80,303.00 270.51,302.70 268.19,301.74 266.19,300.21 264.66,298.21 263.70,295.89 263.40,293.60 263.40,6.40 263.70,4.11 264.66,1.79 266.19,-0.21 268.19,-1.74" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582"/>
-  <polygon points="4.11,-2.70 6.40,-3.00 213.60,-3.00 215.89,-2.70 218.21,-1.74 220.21,-0.21 221.74,1.79 222.70,4.11 223.00,6.40 223.00,293.60 222.70,295.89 221.74,298.21 220.21,300.21 218.21,301.74 215.89,302.70 213.60,303.00 6.40,303.00 4.11,302.70 1.79,301.74 -0.21,300.21 -1.74,298.21 -2.70,295.89 -3.00,293.60 -3.00,6.40 -2.70,4.11 -1.74,1.79 -0.21,-0.21 1.79,-1.74" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582"/>
+  <polygon points="270.51,-2.70 272.80,-3.00 480.00,-3.00 482.29,-2.70 484.61,-1.74 486.61,-0.21 488.14,1.79 489.10,4.11 489.40,6.40 489.40,293.60 489.10,295.89 488.14,298.21 486.61,300.21 484.61,301.74 482.29,302.70 480.00,303.00 272.80,303.00 270.51,302.70 268.19,301.74 266.19,300.21 264.66,298.21 263.70,295.89 263.40,293.60 263.40,6.40 263.70,4.11 264.66,1.79 266.19,-0.21 268.19,-1.74" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582" />
+  <polygon points="4.11,-2.70 6.40,-3.00 213.60,-3.00 215.89,-2.70 218.21,-1.74 220.21,-0.21 221.74,1.79 222.70,4.11 223.00,6.40 223.00,293.60 222.70,295.89 221.74,298.21 220.21,300.21 218.21,301.74 215.89,302.70 213.60,303.00 6.40,303.00 4.11,302.70 1.79,301.74 -0.21,300.21 -1.74,298.21 -2.70,295.89 -3.00,293.60 -3.00,6.40 -2.70,4.11 -1.74,1.79 -0.21,-0.21 1.79,-1.74" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.2582" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
-<defs><clipPath id="clip-front"><rect x="0" y="0" width="220.00" height="300.00"/></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="220.00" height="300.00"/></clipPath></defs>
-<polygon points="270.51,-2.70 272.80,-3.00 480.00,-3.00 482.29,-2.70 484.61,-1.74 486.61,-0.21 488.14,1.79 489.10,4.11 489.40,6.40 489.40,293.60 489.10,295.89 488.14,298.21 486.61,300.21 484.61,301.74 482.29,302.70 480.00,303.00 272.80,303.00 270.51,302.70 268.19,301.74 266.19,300.21 264.66,298.21 263.70,295.89 263.40,293.60 263.40,6.40 263.70,4.11 264.66,1.79 266.19,-0.21 268.19,-1.74" fill="#f4be89" data-role="bleed-flood"/>
-<polygon points="4.11,-2.70 6.40,-3.00 213.60,-3.00 215.89,-2.70 218.21,-1.74 220.21,-0.21 221.74,1.79 222.70,4.11 223.00,6.40 223.00,293.60 222.70,295.89 221.74,298.21 220.21,300.21 218.21,301.74 215.89,302.70 213.60,303.00 6.40,303.00 4.11,302.70 1.79,301.74 -0.21,300.21 -1.74,298.21 -2.70,295.89 -3.00,293.60 -3.00,6.40 -2.70,4.11 -1.74,1.79 -0.21,-0.21 1.79,-1.74" fill="#f4be89" data-role="bleed-flood"/>
-<g id="art-front" data-face="front" data-rot="0" transform="translate(110.000 150.000) rotate(0) translate(-110.000 -150.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="220.00" height="300.00" fill="#f4be89" data-role="flood"/><g data-role="face" data-fit="cover"><image href="../../../faces/retail__sunclub-splash-stencils/face.png" xlink:href="../../../faces/retail__sunclub-splash-stencils/face.png" x="-2.50" y="0.00" width="225.00" height="300.00" preserveAspectRatio="none"/></g></g></g>
-<g id="art-back" data-face="back" data-rot="0" transform="translate(376.400 150.000) rotate(0) translate(-110.000 -150.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="220.00" height="300.00" fill="#f4be89" data-role="flood"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 803.04 266.2" x="26.00" y="19.15" width="168.00" height="55.69" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sunclub-splash-stencils/type.svg">
+<defs><clipPath id="clip-front"><rect x="0" y="0" width="220.00" height="300.00" /></clipPath><clipPath id="clip-back"><rect x="0" y="0" width="220.00" height="300.00" /></clipPath></defs>
+<polygon points="270.51,-2.70 272.80,-3.00 480.00,-3.00 482.29,-2.70 484.61,-1.74 486.61,-0.21 488.14,1.79 489.10,4.11 489.40,6.40 489.40,293.60 489.10,295.89 488.14,298.21 486.61,300.21 484.61,301.74 482.29,302.70 480.00,303.00 272.80,303.00 270.51,302.70 268.19,301.74 266.19,300.21 264.66,298.21 263.70,295.89 263.40,293.60 263.40,6.40 263.70,4.11 264.66,1.79 266.19,-0.21 268.19,-1.74" fill="#f4be89" data-role="bleed-flood" />
+<polygon points="4.11,-2.70 6.40,-3.00 213.60,-3.00 215.89,-2.70 218.21,-1.74 220.21,-0.21 221.74,1.79 222.70,4.11 223.00,6.40 223.00,293.60 222.70,295.89 221.74,298.21 220.21,300.21 218.21,301.74 215.89,302.70 213.60,303.00 6.40,303.00 4.11,302.70 1.79,301.74 -0.21,300.21 -1.74,298.21 -2.70,295.89 -3.00,293.60 -3.00,6.40 -2.70,4.11 -1.74,1.79 -0.21,-0.21 1.79,-1.74" fill="#f4be89" data-role="bleed-flood" />
+<g id="art-front" data-face="front" data-rot="0" transform="translate(110.000 150.000) rotate(0) translate(-110.000 -150.000)"><g clip-path="url(#clip-front)"><rect x="0" y="0" width="220.00" height="300.00" fill="#f4be89" data-role="flood" /><g data-role="face" data-fit="cover"><image href="../../../faces/retail__sunclub-splash-stencils/face.png" xlink:href="../../../faces/retail__sunclub-splash-stencils/face.png" x="-2.50" y="0.00" width="225.00" height="300.00" preserveAspectRatio="none" /></g></g></g>
+<g id="art-back" data-face="back" data-rot="0" transform="translate(376.400 150.000) rotate(0) translate(-110.000 -150.000)"><g clip-path="url(#clip-back)"><rect x="0" y="0" width="220.00" height="300.00" fill="#f4be89" data-role="flood" /></g></g>
+<g id="copy-back" transform="translate(376.40 150.00) rotate(0)" data-role="back_copy back+prov"><svg viewBox="-3.64 -3.64 387.28 71.25" x="-57.75" y="115.28" width="115.50" height="21.25" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
 
-<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter Display", "weight": 900, "italic": false, "file": "InterDisplay-Black.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter Display", "weight": 900, "italic": true, "file": "InterDisplay-BlackItalic.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
+
 <defs>
-<text id="i7-type-line-1" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="130" font-weight="900" font-style="italic" x="401.52" y="128.58" text-anchor="middle" xml:space="preserve">Sunclub</text>
-<text id="i7-type-line-2" font-family="&#x27;Inter Display&#x27;, system-ui, sans-serif" font-size="66" font-weight="900" letter-spacing="0.66" x="401.52" y="208.6" text-anchor="middle" xml:space="preserve">30 SPLASH STENCILS</text>
+<text id="bc223-study-mark-line-1" font-family="'Inter', system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
+<text id="bc223-study-mark-line-2" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
+</defs>
+<rect id="bc223-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round" />
+<g id="bc223-study-mark-line-1-layers"><use xlink:href="#bc223-study-mark-line-1" fill="#c02c46" /></g>
+<g id="bc223-study-mark-line-2-layers"><use xlink:href="#bc223-study-mark-line-2" fill="#c02c46" /></g>
+</svg><text x="0.00" y="142.37" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.67" font-weight="500" fill="#1b1b1b" class="provisional-size"><tspan x="0.00" dy="0">Provisional size 220×300×40 game mm</tspan></text><svg viewBox="31.28 3.17 740.48 228.55" x="-73.50" y="-125.65" width="147.00" height="45.37" preserveAspectRatio="xMidYMid meet" data-source="derivatives/faces/retail__sunclub-splash-stencils/type.svg">
+
+
+<defs>
+<text id="bc224-type-line-1" font-family="'Inter Display', system-ui, sans-serif" font-size="130" font-weight="900" font-style="italic" x="401.52" y="128.58" text-anchor="middle" xml:space="preserve">Sunclub</text>
+<text id="bc224-type-line-2" font-family="'Inter Display', system-ui, sans-serif" font-size="66" font-weight="900" letter-spacing="0.66" x="401.52" y="208.6" text-anchor="middle" xml:space="preserve">30 SPLASH STENCILS</text>
 </defs>
 
-<g id="i7-type-line-1-layers"><use xlink:href="#i7-type-line-1" fill="#16306b" stroke="#16306b" stroke-width="30" stroke-linejoin="round"/><use xlink:href="#i7-type-line-1" fill="#fbf4e2" stroke="#fbf4e2" stroke-width="2" stroke-linejoin="round"/></g>
-<g id="i7-type-line-2-layers"><use xlink:href="#i7-type-line-2" fill="#16306b" stroke="#16306b" stroke-width="16" stroke-linejoin="round"/><use xlink:href="#i7-type-line-2" fill="#f2559a"/></g>
-</svg><text x="110.00" y="165.00" text-anchor="middle" style="font-family:Inter;font-size:13.20px;fill:#1b1b1b" data-role="blurb">{{BLURB}}</text><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 64" x="44.00" y="274.00" width="132.00" height="21.00" preserveAspectRatio="xMidYMid meet" data-source="derivatives/lettering/kit/study-mark-example-live.svg">
-
-<metadata>{"spec": "study-mark", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Inter", "weight": 500, "italic": false, "file": "Inter-Medium.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}, {"family": "Inter", "weight": 700, "italic": false, "file": "Inter-Bold.otf", "licence": "SIL Open Font License 1.1 (Inter, Rasmus Andersson)"}]}</metadata>
-<defs>
-<text id="i8-study-mark-line-1" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="20.12" font-weight="700" letter-spacing="2.01" x="190" y="31" text-anchor="middle" xml:space="preserve">PROTOTYPE · NOT FOR SALE</text>
-<text id="i8-study-mark-line-2" font-family="&#x27;Inter&#x27;, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.08" x="190" y="50" text-anchor="middle" xml:space="preserve">BOPIS STUDY VENDOR-PRODUCTION</text>
-</defs>
-<rect id="i8-badge" x="5.5" y="5.5" width="369" height="53" rx="26.5" fill="#fff2b9" stroke="#c02c46" stroke-width="3" stroke-linejoin="round"/>
-<g id="i8-study-mark-line-1-layers"><use xlink:href="#i8-study-mark-line-1" fill="#c02c46"/></g>
-<g id="i8-study-mark-line-2-layers"><use xlink:href="#i8-study-mark-line-2" fill="#c02c46"/></g>
-</svg></g></g>
-</g>
+<g id="bc224-type-line-1-layers"><use xlink:href="#bc224-type-line-1" fill="#16306b" stroke="#16306b" stroke-width="30" stroke-linejoin="round" /><use xlink:href="#bc224-type-line-1" fill="#fbf4e2" stroke="#fbf4e2" stroke-width="2" stroke-linejoin="round" /></g>
+<g id="bc224-type-line-2-layers"><use xlink:href="#bc224-type-line-2" fill="#16306b" stroke="#16306b" stroke-width="16" stroke-linejoin="round" /><use xlink:href="#bc224-type-line-2" fill="#f2559a" /></g>
+</svg><text x="0.00" y="12.00" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.08" font-weight="500" fill="#1b1b1b" class="blurb"><tspan x="0.00" dy="0">Dip the sponge, press the stencil and</tspan><tspan x="0.00" dy="10.10">splash shapes across the path. Thirty</tspan><tspan x="0.00" dy="10.10">designs to try outside.</tspan></text></g></g>
 <g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
-  <rect x="5.00" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492"/>
-  <rect x="271.40" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492"/>
+  <rect x="5.00" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492" />
+  <rect x="271.40" y="5.00" width="210.00" height="290.00" style="fill:none;stroke:#2e3192;stroke-width:0.30984;stroke-dasharray:1.5492 1.5492" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
   
@@ -45,14 +45,14 @@
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
-  <path d="M271.29,0.22 L273.00,0.00 L479.80,0.00 L481.51,0.22 L483.10,0.88 L484.47,1.93 L485.52,3.30 L486.18,4.89 L486.40,6.60 L486.40,293.40 L486.18,295.11 L485.52,296.70 L484.47,298.07 L483.10,299.12 L481.51,299.78 L479.80,300.00 L273.00,300.00 L271.29,299.78 L269.70,299.12 L268.33,298.07 L267.28,296.70 L266.62,295.11 L266.40,293.40 L266.40,6.60 L266.62,4.89 L267.28,3.30 L268.33,1.93 L269.70,0.88 L271.29,0.22 M4.89,0.22 L6.60,-0.00 L213.40,0.00 L215.11,0.22 L216.70,0.88 L218.07,1.93 L219.12,3.30 L219.78,4.89 L220.00,6.60 L220.00,293.40 L219.78,295.11 L219.12,296.70 L218.07,298.07 L216.70,299.12 L215.11,299.78 L213.40,300.00 L6.60,300.00 L4.89,299.78 L3.30,299.12 L1.93,298.07 L0.88,296.70 L0.22,295.11 L0.00,293.40 L0.00,6.60 L0.22,4.89 L0.88,3.30 L1.93,1.93 L3.30,0.88 L4.89,0.22" style="fill:none;stroke:#e4002b;stroke-width:0.5164"/>
+  <path d="M271.29,0.22 L273.00,0.00 L479.80,0.00 L481.51,0.22 L483.10,0.88 L484.47,1.93 L485.52,3.30 L486.18,4.89 L486.40,6.60 L486.40,293.40 L486.18,295.11 L485.52,296.70 L484.47,298.07 L483.10,299.12 L481.51,299.78 L479.80,300.00 L273.00,300.00 L271.29,299.78 L269.70,299.12 L268.33,298.07 L267.28,296.70 L266.62,295.11 L266.40,293.40 L266.40,6.60 L266.62,4.89 L267.28,3.30 L268.33,1.93 L269.70,0.88 L271.29,0.22 M4.89,0.22 L6.60,-0.00 L213.40,0.00 L215.11,0.22 L216.70,0.88 L218.07,1.93 L219.12,3.30 L219.78,4.89 L220.00,6.60 L220.00,293.40 L219.78,295.11 L219.12,296.70 L218.07,298.07 L216.70,299.12 L215.11,299.78 L213.40,300.00 L6.60,300.00 L4.89,299.78 L3.30,299.12 L1.93,298.07 L0.88,296.70 L0.22,295.11 L0.00,293.40 L0.00,6.60 L0.22,4.89 L0.88,3.30 L1.93,1.93 L3.30,0.88 L4.89,0.22" style="fill:none;stroke:#e4002b;stroke-width:0.5164" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
   
 </g>
 <g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
-  <polygon points="121.50,9.50 123.22,9.84 124.68,10.82 125.66,12.28 126.00,14.00 125.66,15.72 124.68,17.18 123.22,18.16 121.50,18.50 98.50,18.50 96.78,18.16 95.32,17.18 94.34,15.72 94.00,14.00 94.34,12.28 95.32,10.82 96.78,9.84 98.50,9.50 104.38,9.50 105.27,8.57 106.31,7.81 107.48,7.26 108.72,6.92 110.00,6.80 111.28,6.92 112.52,7.26 113.69,7.81 114.73,8.57 115.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot"/>
-  <polygon points="387.90,9.50 389.62,9.84 391.08,10.82 392.06,12.28 392.40,14.00 392.06,15.72 391.08,17.18 389.62,18.16 387.90,18.50 364.90,18.50 363.18,18.16 361.72,17.18 360.74,15.72 360.40,14.00 360.74,12.28 361.72,10.82 363.18,9.84 364.90,9.50 370.78,9.50 371.67,8.57 372.71,7.81 373.88,7.26 375.12,6.92 376.40,6.80 377.68,6.92 378.92,7.26 380.09,7.81 381.13,8.57 382.02,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot_back"/>
+  <polygon points="121.50,9.50 123.22,9.84 124.68,10.82 125.66,12.28 126.00,14.00 125.66,15.72 124.68,17.18 123.22,18.16 121.50,18.50 98.50,18.50 96.78,18.16 95.32,17.18 94.34,15.72 94.00,14.00 94.34,12.28 95.32,10.82 96.78,9.84 98.50,9.50 104.38,9.50 105.27,8.57 106.31,7.81 107.48,7.26 108.72,6.92 110.00,6.80 111.28,6.92 112.52,7.26 113.69,7.81 114.73,8.57 115.62,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot" />
+  <polygon points="387.90,9.50 389.62,9.84 391.08,10.82 392.06,12.28 392.40,14.00 392.06,15.72 391.08,17.18 389.62,18.16 387.90,18.50 364.90,18.50 363.18,18.16 361.72,17.18 360.74,15.72 360.40,14.00 360.74,12.28 361.72,10.82 363.18,9.84 364.90,9.50 370.78,9.50 371.67,8.57 372.71,7.81 373.88,7.26 375.12,6.92 376.40,6.80 377.68,6.92 378.92,7.26 380.09,7.81 381.13,8.57 382.02,9.50" style="fill:#ffffff;stroke:#92278f;stroke-width:0.61968" data-name="euro_slot_back" />
 </g>
 <g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
   
