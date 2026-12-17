@@ -6,10 +6,11 @@ The [queue](../queue/index.html) can show the print proof, markup notes, individ
 
 ## Intake
 
-At Claude’s [first large delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) we matched 496 exported assets to 93 different original masters. 88 products have a ready extraction and five have partial material. Of the two additional skips, Packier already has a [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/) and Dead Battery Society needs separate work on the sleeve joint.
+The first twelve print batches cover **166 products** with **872 files** matched to **168 source images**. There are **156 ready** and **10 partial**. See the [first delivery](https://github.com/TmTvrn/esper-elfy-bopis/commit/9426595) for the earlier 93 products. A later pass corrected Snugbug and Oddsock. The Dead Battery Society sleeve now has an extraction and Packier has its own [redrawn wordmark](../../../art-source/shelf-atlas/display-lab/studies/astra/finishing/packier/).
 
-- **Partial material.** Keep the Loop Hauler emblem and Veyr Scout cutout as details. Neither gives us a whole box. Use Stem & Soil’s lantern and plinth as separate pieces. The Snugbug cushion is clipped and the Oddsock mark needs a tighter cutout.
-- **Text and form.** Check the corrected Gunkworks and Mondomold lettering before reducing the package. The Wingman and Blueberry script redraws are approximations. Retain the original script where legible. Replace the old mechanic plate with “Bolt Crew / Fold-out Service Bay.” Skip invented product subtitles for Arc Forge, Zoomkin and Radbug logo jobs.
+- Keep the Loop Hauler emblem and Veyr Scout cutout as details. Neither gives us a whole box. Use Stem & Soil’s lantern and plinth as separate pieces. The other partials are surface samples, signs and architectural details.
+- Preserve the approved blue SipZip character’s colors and alien anatomy. For Odd Orchid, isolate the clothing and leave the human model off the floor. Use the lid and wall art separately on round Hazard Berry and Mondomold tubs.
+- Check the corrected Gunkworks and Mondomold lettering before reducing the package. The Wingman and Blueberry script redraws are approximations. Retain the original script where legible. Replace the old mechanic plate with “Bolt Crew / Fold-out Service Bay.” Skip invented product subtitles for Arc Forge, Zoomkin and Radbug logo jobs.
 - **First physical checks.** Inspect the Gloss Garage guards, Reset latch, Foamline rim and Dirt Angel fins in profile. Test a small print, a full facing and the view from a loaded cart. Crop out Earth flora and background shoppers before using any scenery on an Esper Elfy product.
 
 ## Refresh

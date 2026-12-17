@@ -28,10 +28,11 @@ const reject = new Set([refs + 'sunpogo/sunpogo-logo.png'])
 const stages = ['queued', 'claimed', 'master', 'processed', 'placed', 'hold']
 // The print desk verifies reported layers against their original masters.
 // A partial cutout can help a designer without advancing the whole job.
-const faces = new Map(table(resolve(here,'../faces/index.tsv')).map(({job,status,size,files,note})=>{
+const faces = new Map(table(resolve(here,'../faces/index.tsv')).map(({job,folder,status,size,files,note})=>{
+  assert(/^[a-z0-9-]+__[a-z0-9-]+$/.test(folder),job)
   const outputs=files.split(',')
   assert(outputs.every(name=>/^[a-z0-9-]+\.(png|jpg|svg)$/.test(name)),job)
-  const path='art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/'+job.replace('/','__')+'/'
+  const path='art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/'+folder+'/'
   assert(outputs.every(file=>existsSync(resolve(root,path+file))),'Refresh print desk for '+job)
   return [job,{path,status,size,outputs,note}]
 }))
