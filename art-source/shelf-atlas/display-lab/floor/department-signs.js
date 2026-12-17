@@ -167,13 +167,6 @@ function emblem({box,base,pop,trim},form,x,y,z){
     dot(0,.113,.269,pop)
     dot(0,.143,.124,paper)
     for(const k of [-1,1])piece(k*.248,-.249,.155,.041,base)
-  }else if(form==='stick'){
-    piece(0,-.259,.967,.278,trim)
-    piece(0,-.324,.808,.069,base)
-    piece(.095,.074,.122,.581,paper,-.261)
-    piece(-.282,-.063,.202,.125,pop)
-    for(const a of [0,Math.PI/4])piece(.179,.374,.404,.404,pop,a)
-    dot(.088,.456,.086,paper)
   }else if(form==='dpad'){
     for(const angle of [0,Math.PI/2]){
       piece(0,0,.887,.339,trim,angle)
@@ -227,11 +220,11 @@ export function mast(b,kit,accents){
   const [,form]=designs[+b.id-1],side=+b.id%2?1:-1
   const top=Math.max(2.85,...b.prims.map(p=>p.y+(p.h||0)))
   // Let the boat's pennant and the sun read below the Discovery Lab plate.
-  const y=top+[.432,.49,.561][b.level]+(b.id==='21'?.39:0),z=.42
+  const y=top+[.432,.49,.561][b.level]+({21:.39,24:.427}[+b.id]??0),z=.42
   const w=Math.min(3.46,1.677+b.title.length*.125)
   const custom=crown(+b.id,kit,y,z)
-  const title=custom?({7:.025,11:.125,21:-.19})[+b.id]:-side*.224
-  const num=custom?({7:-2.375,11:-2.362,21:-2.528})[+b.id]:-side*(w/2+.786)
+  const title=custom?({7:.025,11:.125,21:-.19,24:-.19})[+b.id]:-side*.224
+  const num=custom?({7:-2.375,11:-2.362,21:-2.528,24:2.403})[+b.id]:-side*(w/2+.786)
   // An enamel station plate, a stepped arcade cabinet or a pitched roof.
   for(const u of [num,side*1.57]){
     box(u,2.664,-b.rear-.04,.108,y-2.563,.107,trim)

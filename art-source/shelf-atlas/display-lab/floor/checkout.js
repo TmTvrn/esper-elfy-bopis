@@ -17,13 +17,44 @@ export function checkout({box,put,ball,label,solid}){
   const oval=(u,y,v,w,h,d,color)=>put('bead',u,y,v,w,h,d,color)
   const disk=(u,y,v,d,h,color)=>put('rod',u,y,v,d,h,d,color,pi/2)
 
-  // The punched ticket reads from the queues and again from the entrance.
-  box(x,3.04,z,2.17,.62,.19,ink)
+  // Receipt-paper curls and a wax impression echo the Folds below.
+  // Based on the double-sided postal crest in Neon's study 6d50293.
+  const brass='#9b4826',wax='#a11447'
+  box(x,3.041,z,2.044,.669,.174,brass)
+  box(x,3.041,z,2.117,.571,.188,gold)
+  box(x,3.041,z,2.053,.516,.202,ink)
+  box(x,3.347,z,1.431,.279,.197,gold)
+  box(x,3.363,z,1.345,.194,.214,grape)
   for(const side of [-1,1]){
-    label('CHECKOUT',x,3.04,z+side*.104,side===1?0:pi,1.88,.42,ink,paper)
-    box(x,3.04+side*.262,z,2.16,.042,.226,gold)
-    for(const k of [-1,1])for(let i=-2;i<=2;i++)ball(x+k*1.023,3.04+i*.101,z+side*.099,.066,gold)
+    const face=side===1?0:pi
+    label('CHECKOUT',x,3.04,z+side*.108,face,1.832,.415,ink,paper)
+    label('STAR POST',x,3.366,z+side*.113,face,1.283,.184,grape,paper)
+    for(const k of [-1,1]){
+      // Each paper curl rolls out from just behind its side of the frame.
+      const roll=(u,y,d,w,h,r,a,c)=>box(x+k*u,y,z+side*d,w,h,r,c,0,0,k*a)
+      roll(.731,3.494,.087,.413,.104,.082,.453,brass)
+      roll(.736,3.527,.105,.418,.101,.069,.453,paper)
+      roll(.949,3.478,.107,.363,.115,.074,-.874,brass)
+      roll(.967,3.501,.126,.337,.118,.082,-.874,paper)
+      roll(1.014,3.324,.126,.145,.208,.091,.099,brass)
+      roll(1.015,3.341,.151,.148,.203,.091,.099,paper)
+      for(let i=-2;i<=2;i++){
+        roll(.736+i*.071,3.527+i*.034,.144,.027,.026,.014,.453,brass)
+        roll(.969+i*.039,3.506-i*.049,.173,.025,.025,.015,-.874,brass)
+      }
+      for(let j=-1;j<=1;j++)ball(x+k*.972,3.04+j*.107,z+side*.114,.063,gold)
+    }
+    const seal=x+.925*side
+    for(const k of [-1,1])box(seal+k*.044,2.679,z+side*.133,.062,.2,.035,wax,0,0,k*.268)
+    for(const [w,d,c] of [[.31,.15,wax],[.253,.179,gold],[.223,.193,'#d72055']])
+      disk(seal,2.835,z+side*d,w,.038,c)
+    for(const [w,h] of [[.195,.067],[.072,.211]])put('gem',seal,2.835,z+side*.226,w,h,.046,paper)
   }
+  // The pin repeats the wayfinding diamond. A twin row of parcel dots
+  // also reads from the incoming side, past the belts.
+  for(const [w,d,c] of [[.184,.181,gold],[.129,.197,violet],[.062,.211,paper]])
+    box(x,3.54,z,w,w,d,c,0,0,pi/4)
+  for(let i=-6;i<=6;i++)box(x+i*.114,2.759,z,.06,.041,.178,i%2?gold:paper,0,0,pi/4)
   // Brass-edged parcel counter below the two perches. The rear panel
   // separates the lane numbers from the drive-up wayfinding behind them.
   box(x,1.691,z-.516,1.626,2.067,.079,ink)
@@ -86,13 +117,9 @@ export function checkout({box,put,ball,label,solid}){
     }
   }
   disk(x,2.326,z-.355,.1,.031,coral)
-  // A crescent and two four-point stars top the ticket.
-  disk(x,3.47,z,.392,.104,gold)
-  disk(x+.065,3.535,z,.31,.118,ink)
   for(const lane of lanes){
     const {side:s,paint,light,number,name}=lane
     const u=x+s*.783
-    for(const [w,h] of [[.256,.093],[.095,.302]])put('gem',x+s*.396,3.5,z,w,h,.104,paper)
     pole(u,1.75,z-.453,.083,2.22,ink)
     for(const y of [1.14,2.13,2.69])pole(u,y,z-.453,.14,.097,gold)
     box(u,2.76,z-.235,.087,.086,.55,gold)

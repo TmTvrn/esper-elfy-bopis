@@ -1,4 +1,4 @@
-// Three dimensional interpretations of the plates in Neon's 298bfed.
+// Three dimensional interpretations of the plates in Neon's 298bfed and 6d50293.
 // Each relief is built into the mast in metres. Keep the front title and
 // the address under the violet pin editable in the department directory.
 const midnight='#141738',lagoon='#07445c',gold='#ffbc47',brass='#ae562d'
@@ -6,7 +6,7 @@ const light='#fff2bd',jade='#35d6be',ice='#a4fff7',coral='#ff5a8b',berry='#7c285
 const {sin,cos,PI}=Math
 
 export function crown(id,kit,y,z){
-  const design={7:houses,11:pocket,21:lock}[id]
+  const design={7:houses,11:pocket,21:lock,24:arcade}[id]
   if(!design)return false
   // Lift the relief off the surface one layer at a time so even a
   // glancing view down the aisle sees the bevels without depth flicker.
@@ -163,4 +163,55 @@ function lock(slab,diamond,disc){
     slab(u,-.077-j*.043,.083,.355+.038*j,.186,j%2?ice:jade)
     slab(u,-.286-j*.046,.136,.078,.204,light)
   }
+}
+
+// The curved marquee steps up by one pixel at a time. A crown of
+// violet glass, colonnades of bulbs and a tilted control ledge
+// frame the pinball window without hiding Quib's flight path.
+function arcade(slab,diamond,disc){
+  const side='#382068',frame='#53508e',rim='#c0d7ff',ruby='#d52856'
+  const x=-.19
+  for(const [w,h,d,c] of [[4.061,.816,.152,side],[3.983,.762,.164,rim],
+      [3.906,.729,.177,frame],[3.882,.678,.19,midnight]])slab(x,0,w,h,d,c)
+  for(const s of [-1,1]){
+    const u=x+s*2.001
+    slab(u,0,.232,.574,.179,rim)
+    slab(u,0,.167,.514,.192,side)
+    for(let k=-2;k<=2;k++)diamond(u,k*.096,.054,.207,k%2?ice:coral)
+    slab(x,.37*s,3.666,.136,.205,side)
+    for(let i=-9;i<=9;i++)diamond(x+i*.185,.351*s,.068,.218,i%2?ice:coral)
+    for(let k=0;k<4;k++){
+      const h=.449+k*.074,t=x+s*(1.336-.36*k)
+      slab(t,h,.502,.147,.164+k*.006,rim)
+      slab(t,h-.052,.513,.151,.195+k*.006,frame)
+      for(const j of [-1,1])diamond(t+.091*j,h-.017,.065,.229,j===s?coral:ice)
+    }
+  }
+  diamond(x,.63,.434,.238,rim)
+  diamond(x,.63,.359,.246,side)
+  diamond(x,.63,.281,.255,'#7551d8')
+  diamond(x,.676,.146,.261,'#dcb1ff')
+  diamond(x-.046,.727,.047,.28,light)
+  // Recessed coin slots and four projecting push-buttons.
+  slab(x,-.516,3.304,.251,.218,frame)
+  slab(x,-.536,3.138,.182,.224,side)
+  slab(x,-.51,.764,.254,.232,rim)
+  slab(x,-.51,.687,.195,.241,midnight)
+  for(const s of [-1,1]){
+    slab(x+s*.138,-.512,.129,.119,.255,gold)
+    slab(x+s*.138,-.512,.042,.097,.263,brass)
+  }
+  for(const [i,tint] of [gold,coral,jade,ice].entries()){
+    const u=x+.618+i*.266,v=-.545+.066*(i%2)
+    disc(u,v,.118,.249,midnight)
+    disc(u,v+.017,.096,.27,tint)
+    slab(u-.009,v+.062,.084,.027,.29,light)
+  }
+  const u=x-1.323
+  slab(u,-.54,.453,.115,.26,midnight)
+  slab(u-.047,-.465,.102,.184,.272,rim,-.314)
+  disc(u-.093,-.344,.16,.287,side)
+  disc(u-.093,-.342,.131,.307,ruby)
+  disc(u-.117,-.311,.085,.324,coral)
+  diamond(u-.155,-.286,.052,.347,light)
 }
