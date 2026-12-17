@@ -1,0 +1,23 @@
+{
+  "lane": "06-plush-nursery-fashion",
+  "slug": "phantom-picnic-pouch",
+  "job_id": "toys/phantom-picnic-pouch",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/06-plush-nursery-fashion/phantom-picnic-pouch/phantom-picnic-pouch_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/phantom-picnic-pouch.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/phantom-picnic/phantom-picnic-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/phantom-picnic/phantom-picnic-scene.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 666287,
+  "sha256": "c14c456115b9b1477272c58b3d2c95c5ef6685ed0f939b0b95b1891baec91691",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Wide open-front midnight carton from slightly above on warm gray sweep. Top rail recreates exact 'PHANTOM PICNIC' lettering (cream over red gingham) with red checked bow, pearly wisps, four-point glints, and orbiting stars (no fruit/flowers); bottom rail reads crisp cream 'GUESTS FOR TWO'. Fold-open plum-checked zippered mat features black woven edging, chunky violet loop handles, padded metallic silver star zipper pull, and two sewn silver stars. Left stacked translucent lilac saucers align their pearl curves around the star to form the smiling ribbon-shaped single-star-eyed visitor; right saucers stagger cleanly to show the star and split arcs. Zero humans, Earth species, food photography, loose figures, or stray UI.",
+  "prompt": "Photograph one premium pretend picnic set in a wide, open-front midnight carton. Show the complete package from slightly above against a warm gray sweep. Recreate the reference’s “PHANTOM PICNIC” lettering on the top rail, cream above red gingham, with the red checked bow, pearly wisps and tiny four-point glints. Replace the fruit and flowers with faceted orbiting stars. Print “GUESTS FOR TWO” in a small cream line on the bottom rail.\n\nThe toy is a zippered bag that opens flat into a checked picnic mat. Display it opened on the fitted tray, with black woven edging, a chunky violet loop handle and a padded metallic star on the zipper pull. Use deep plum checks across the interior. Two silver four-point stars sewn into the mat mark the places to set the dishes.\n\nShow how one hidden guest appears. On the left, stack two translucent lilac saucers so their printed pearl curves meet around the star to form a smiling ribbon-shaped visitor with a star for its single eye. On the right, stagger the same two saucers to expose the star and the two incomplete arcs. Keep the difference easy to read. Use restrained iridescence and crisp seams. Exclude food photography, Earth species, people, loose figures, duplicate products, extra text and web graphics."
+}

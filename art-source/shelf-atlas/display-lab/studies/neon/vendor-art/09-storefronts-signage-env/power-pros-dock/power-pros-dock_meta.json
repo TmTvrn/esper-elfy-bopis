@@ -1,0 +1,24 @@
+{
+  "lane": "09-storefronts-signage-env",
+  "job_id": "retail/power-pros-dock",
+  "slug": "power-pros-dock",
+  "tool": "generate_image",
+  "would_benefit_from_2k": true,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/09-storefronts-signage-env/power-pros-dock/power-pros-dock_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/power-pros-dock.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/power-pros/power-pros-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-logo.png",
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/zoomkin/zoomkin-scene.png"
+  ],
+  "width": 1344,
+  "height": 756,
+  "format": "JPEG",
+  "bytes": 779459,
+  "sha256": "b85d65ec41b2502842fa521a766fba0de563794f60bf266b752d2300831e02cf",
+  "aspect_ratio": "16:9",
+  "qa_status": "approved_with_notes",
+  "qa_note": "Strong hero docking architecture on first generation: crisp Power Pro's medallion (cobalt/yellow arcs, twin Ps, lightning bolt, 12-o'clock two-pin plug) on charcoal panel, lit vs dark split-ring charge indicators, dual bays with rubber bumpers, flush oval floor charging plates, padded stem forks, lit hover gap under docked blue-grip/orange-pinstripe scooter, painted floor curve, and open through aisle past guardrail. Minor caveats noted for optional post-quota/2K polish (1 regen attempt blocked by gemini-nano-banana-3 quota exhaustion): small 'Zoomkin' stem decal is slightly garbled, scooter tail has a rounded rear-fender contour, and distant upper-right aisle header contains tiny garbled signage/figure. Zero foreground riders, zero loose cables, zero Earth animals, zero rejected logos.",
+  "prompt": "Create a single wide 16:9 environment concept for a toy store’s hover scooter test circuit. Look across the return lane from a child's standing height. A broad painted curve on the floor sweeps into two side-by-side charging bays set back from the riding loop. Show one scooter parked nose first and leave its neighbor empty so the docking mechanism is easy to understand. A low rubber bumper, two shallow oval charging plates flush with the floor and a padded fork that cradles the upright stem define each bay. Match the plates to two horizontal oval lift pads recessed beneath the nose and tail of the deck. Show a narrow lit gap under the parked scooter.\n\nOn the shared charcoal back panel mount one round Power Pro’s medallion. Match the first reference’s cobalt left arc, yellow right arc, twin P shapes, lightning cutout and little two-pin plug closing the ring at twelve o’clock. Give it a dark ribbed backing and a fine enamel bevel. Use the disc alone. Repeat its split ring as a small illuminated charge indicator below the occupied cradle. Keep the empty ring dark.\n\nKeep Zoomkin’s blue grips, rectangular headlamp, graphite steering column, orange pinstripe and small italic “Zoomkin” stem decal. Leave room to turn and dismount beside the bays. Preserve the open through aisle beyond the guardrail. No wheels, loose cables, riders, order queue, food counter, ad slogans or interface graphics."
+}

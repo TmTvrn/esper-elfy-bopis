@@ -1,0 +1,22 @@
+{
+  "lane": "07-food-drink",
+  "slug": "fireroot-kiosk",
+  "job_id": "retail/fireroot-kiosk",
+  "tool": "generate_image",
+  "would_benefit_from_2k": false,
+  "master_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+  "prompt_txt_relpath": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.txt",
+  "source_prompt_relpath": "art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/retail/fireroot-kiosk.txt",
+  "reference_relpaths": [
+    "art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fireroot/fireroot-pack.png"
+  ],
+  "width": 1152,
+  "height": 864,
+  "format": "JPEG",
+  "bytes": 667336,
+  "sha256": "4a4d9887ad939763d88aee745f63ad4def0d430576288f9824f945852d925e55",
+  "aspect_ratio": "4:3",
+  "qa_status": "approved",
+  "qa_note": "Pass on first generation. Clear snap-lid savory deli tub at counter height showing fiery hot-orange pickled ribbons above and below a textured kraft paper wrap band. Crisp black branching root curling upward into a flame silhouette dotted with countable red heat buds, paired with bold legible lettering reading solely 'FIREROOT'. Softly lit off-world toy store interior behind with hanging planets, off-world script signage, and antenna alien figures. Zero Earth animals, zero humans, zero microtext, and zero health claims.",
+  "prompt": "Photograph one finished retail product concept at a specialty snack stall in an off-world toy store. Use this aspect of the reference. A small snap tub leaves a band of hot orange visible above and below kraft paper. Design the following product. Crunchy pickled ribbons at the savory counter. Make the black branching root curl into a flame and count little red buds for heat. Show the entire product at counter height with tactile details, a clear focal point and a falloff into a softly lit store interior. Label only “Fireroot”. Remove all source microtext, health claims and unrelated props."
+}
