@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Brightseed · tart mixer",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__wildcell-brightseed/mark.png",
+    "commit": null,
+    "sha256": "5333e78f04c6096ca0302449017bb63ca6512823abbb031ea252d61865f4ebd3",
+    "bytes": 56880,
+    "width": 410,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:19Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 83668,
+      "sha256": "bc3014fff257f53d372b1f9b6287548b61322ff87ba13fe3f508f2444d46d177",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        38,
+        1024,
+        180
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.175781
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 256,
+      "bytes": 216559,
+      "sha256": "f4e0321ac2dc27ab8c406783527db78e48f56c6115a348b75e08bf4649f741a8",
+      "gpu_bytes_rgba8_mips": 1398108,
+      "content_px": [
+        0,
+        38,
+        1024,
+        180
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.175781
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 32948,
+      "sha256": "dac8d285e846e53a2382e1e600fa393847d59fc3a9813f932f993c69bec63746",
+      "gpu_bytes_rgba8_mips": 349532,
+      "content_px": [
+        0,
+        19,
+        512,
+        90
+      ],
+      "uv": [
+        0.0,
+        0.148438,
+        1.0,
+        0.851562
+      ],
+      "aspect_h_over_w": 0.175781
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    410,
+    72
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

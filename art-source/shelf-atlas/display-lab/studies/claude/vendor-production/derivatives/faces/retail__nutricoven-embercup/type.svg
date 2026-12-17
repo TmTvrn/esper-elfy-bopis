@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600.4 187.58" width="600.4" height="187.58">
+<!-- embercup · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "embercup", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}, {"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="embercup-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="100" font-weight="700" letter-spacing="4" x="300.2" y="100.2" text-anchor="middle" xml:space="preserve">EMBERCUP</text>
+<text id="embercup-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="40" font-weight="400" letter-spacing="8" x="300.2" y="142.08" text-anchor="middle" xml:space="preserve">Spiced cocoa</text>
+</defs>
+<rect id="badge" x="5.5" y="5.5" width="589.4" height="176.58" rx="8" fill="#4a1c16" stroke="#c99a52" stroke-width="3" stroke-linejoin="round"/>
+<g id="embercup-line-1-layers"><use xlink:href="#embercup-line-1" fill="#f2dcb6"/></g>
+<g id="embercup-line-2-layers"><use xlink:href="#embercup-line-2" fill="#e9b07a"/></g>
+</svg>

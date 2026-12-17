@@ -3,6 +3,7 @@
 
 Usage (from anywhere; re-runnable, read-only except for the two outputs):
   python tools/deliverables.py [--queue coordination/vendor/queue/queue.json] [--masters-root DIR]
+  (or set VP_QUEUE and VP_MASTERS; it also runs tools/check_provenance.py and writes derivatives/SOURCE-MANIFEST.tsv)
 
 Inputs
   --queue          the vendor queue JSON (tasks[] with id, title, board, owner, processor, stage,
@@ -15,10 +16,16 @@ Inputs
   derivatives/flats/jobs/<job>/     flat.svg, atlas.png; _status/F*.tsv for template, flags, skips
   derivatives/game/faces/<job>/     face.webp; _sheets/<family>.json for the sheet cell
   derivatives/lettering/<brand>/    brand lettering, matched to a job through its spec's source.prompt
+  derivatives/flats/n7/<job>/, flats/hang/<job>/   N7 and hang-carrier flats (flat_kind column)
+  derivatives/flats/fits/<product>/[v2/]            product fits, one extra row each (queue_stage fit)
+  derivatives/review/*/review.tsv   review grades; mark-small.png in face folders; runtime holds from face JSON
+  every texture JSON's tool field    the `regenerate` column (exact repo command, `file: command`, joined by ||)
 
 Outputs (vendor-production root)
   DELIVERABLES.tsv  one row per queue job, including skipped ones
-  DELIVERABLES.md   counts per stage and family, ready-to-fit, partial with reasons, decisions for Astra
+  DELIVERABLES.md   counts per stage and family, ready-to-fit, partial with reasons, decisions for Astra,
+                    N7, hang carriers, fits, review grades, runtime holds, source manifest, provenance totals
+  derivatives/SOURCE-MANIFEST.tsv  one row per master: path, commit, sha256 (checked), jobs, derivative folders
 """
 import argparse, csv, glob, hashlib, json, os, re, subprocess
 from collections import Counter, defaultdict
@@ -28,6 +35,7 @@ REPO = os.path.abspath(os.path.join(VP, *['..'] * 6))
 REL = os.path.relpath(VP, REPO) + '/'
 DER = os.path.join(VP, 'derivatives')
 RANK = {'ready': 3, 'partial': 2, 'skipped': 1}
+FITS, HANGST = [], {}
 # designs Astra processes itself (derivatives/faces/README.md skip list)
 ASTRA_DESIGNS = re.compile(r'sipzip|packier|\baster\b|calyx|daily.?pour|sludge.?wink|split.?grins|print.?set', re.I)
 
@@ -74,6 +82,217 @@ def split_flags(f):
     return [x.strip() for x in (f.split(';') if ';' in f else f.split(',')) if x.strip()]
 
 
+# ---------------------------------------------------------------- regenerate commands
+WORKERS = os.path.join(VP, 'tools/workers')
+
+
+def jload(p):
+    try:
+        d = json.load(open(p))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def repo_path(s):
+    """Make a path-like string repo-relative: drop the absolute repo prefix, prefix vendor-production
+    tool and derivative paths that were written relative to vendor-production."""
+    s = str(s).replace(REPO + '/', '')
+    s = re.sub(r'^(\.\./)+', '', s)
+    if re.match(r'^(tools|derivatives)/', s):
+        s = REL + s
+    return s
+
+
+def clean_arg(a):
+    a = re.sub(r'\s+\(.*\)\s*$', '', str(a))        # drop "(art layer only, ...)" style notes
+    return repo_path(a) if ('/' in a and not a.startswith('-')) else a
+
+
+def _q(s):
+    import shlex
+    return shlex.quote(str(s))
+
+
+def _script_for_job(script, job):
+    """Worker builders that take job ids on the command line."""
+    s = repo_path(script)
+    base = os.path.basename(s)
+    d = os.path.dirname(s)
+    if '/n7-d/' in s:
+        return f'python {d}/jobs.py {job}'
+    if '/n7-B/' in s:
+        short = job.split('/')[-1]
+        for c in sorted(glob.glob(os.path.join(WORKERS, 'n7-B', 'c_*.py'))):
+            if short in open(c).read() or job in open(c).read():
+                return f'(cd {d} && python {os.path.basename(c)})'
+        return f'(cd {d} && python finish.py {job})'
+    if base in ('kit.py', 'small.py', 'hang.py', 'fix_marks.py', 'flatbuild.py'):
+        return f'python {s} {job}'
+    return ''
+
+
+def regen_game(jp):
+    d = jload(jp); t = d.get('tool') or {}
+    if not isinstance(t, dict) or 'game_derivative' not in str(t.get('script', '')):
+        return ''
+    p = t.get('params', {}); src = (d.get('source') or {}).get('path', '')
+    cmd = [f'python {REL}tools/game_derivative.py', _q(repo_path(src)), f'--kind {p.get("kind", d.get("kind", "face"))}',
+           f'--out {_q(rel(os.path.dirname(jp)))}', f'--name {d.get("name", os.path.splitext(os.path.basename(jp))[0])}']
+    if p.get('sizes'): cmd.append('--sizes ' + ','.join(map(str, p['sizes'])))
+    if p.get('webp_quality'): cmd.append(f'--quality {p["webp_quality"]}')
+    if p.get('key'): cmd.append(f'--key {p["key"]}')
+    if 'alpha_floor' in p: cmd.append(f'--alpha-floor {p["alpha_floor"]}')
+    if p.get('premultiply') is False: cmd.append('--no-premultiply')
+    if d.get('status') in ('practice', 'ready'): cmd.append(f'--status {d["status"]}')
+    if d.get('title'): cmd.append(f'--title {_q(d["title"])}')
+    return ' '.join(cmd)
+
+
+def regen(jp, job=''):
+    """Exact repo command that rebuilds the texture described by JSON `jp`, from its own tool field."""
+    d = jload(jp)
+    if not d:
+        return ''
+    if isinstance(d.get('regenerate'), str) and d['regenerate'].strip():
+        return repo_path(d['regenerate'].replace(REPO + '/', ''))
+    g = regen_game(jp)
+    if g:
+        return g
+    if isinstance(d.get('script'), str) and job:          # a worker script that records itself (e.g. review-soft/fix_marks.py)
+        c = _script_for_job(d['script'], job)
+        if c:
+            return c
+    note = str(d.get('art_note', ''))
+    m = re.search(r'Reproducible:\s*(tools/\S+\.py\s+[^"]+?)\s*$', note)
+    if m:
+        return 'python ' + ' '.join(clean_arg(x) for x in m.group(1).split())
+    t = d.get('tool')
+    sib = jload(os.path.join(os.path.dirname(jp), 'flat.json')).get('tool') if not isinstance(t, dict) or 'run' not in t else None
+    for tool in (t, sib):
+        if isinstance(tool, dict) and tool.get('run'):
+            run = re.sub(r'\[job[^\]]*\].*$', job, tool['run']).strip()
+            return repo_path(run.replace('python ', 'python ', 1))
+    if isinstance(t, dict) and t.get('script'):
+        sc = t['script']
+        if job:
+            c = _script_for_job(sc, job)
+            if c and 'flat_to_texture' not in sc:
+                return c
+        if t.get('argv'):
+            return f'python {repo_path(sc)} ' + ' '.join(_q(clean_arg(a)) for a in t['argv'])
+        c = _script_for_job(sc, job) if job else ''
+        return c or f'python {repo_path(sc)}'
+    if isinstance(t, str) and t:
+        sc = re.split(r'[\s,(]', t.strip())[0]
+        if sc.endswith('.py'):
+            c = _script_for_job(sc, job) if job else ''
+            if c:
+                return c
+            if 'lettering.py' in sc and d.get('spec'):
+                return f'python {REL}tools/lettering.py build {_q(repo_path(d["spec"]))} --out {_q(rel(os.path.dirname(jp)))}'
+            return f'python {repo_path(sc)}'
+    sc = d.get('script')
+    if isinstance(sc, str) and sc.endswith('.py'):
+        return _script_for_job(sc, job) or f'python {repo_path(sc)}'
+    return ''
+
+
+def runtime_holds(fd, j):
+    """RUNTIME_HOLD plus any `runtime: hold` recorded in a face folder JSON."""
+    h = dict(RUNTIME_HOLD.get(j, {}))
+    for jp in glob.glob(os.path.join(fd, '*.json')):
+        d = jload(jp)
+        if str(d.get('runtime', '')).startswith('hold'):
+            png = os.path.splitext(os.path.basename(jp))[0] + '.png'
+            h.setdefault(png, 'hold (' + str(d.get('runtime_note', '') or 'see json')[:120] + ')')
+    return h
+
+
+def fits_rows():
+    """One row per fit product and version under derivatives/flats/fits/<product>/ (v1) and <product>/v2."""
+    out = []
+    for pd in sorted(glob.glob(os.path.join(DER, 'flats/fits/*/'))):
+        prod = os.path.basename(os.path.dirname(pd))
+        for ver, vd in (('v1', pd), ('v2', os.path.join(pd, 'v2'))):
+            fj = os.path.join(vd, 'fit.json')
+            if not os.path.exists(fj):
+                continue
+            f = jload(fj)
+            sub = [p for p in glob.glob(os.path.join(vd, '**/*'), recursive=True) if ver == 'v2' or '/v2/' not in p]
+            atl = sorted(p for p in sub if re.search(r'atlas\.png$', p))
+            ren = [p for p in sub if '/renders/' in p and p.endswith(('.png', '.jpg'))]
+            cmds = [f'{os.path.relpath(p, vd)}: ' + regen(p[:-4] + '.json') for p in atl if regen(p[:-4] + '.json')]
+            out.append({'product': prod, 'version': ver, 'fit_json': rel(fj), 'fit_md': rel(os.path.join(vd, 'fit.md')) if os.path.exists(os.path.join(vd, 'fit.md')) else '',
+                        'pass': f.get('pass', ''), 'decision': str(f.get('decision', ''))[:160], 'package': str(f.get('package', ''))[:120],
+                        'atlases': [rel(p) for p in atl], 'renders': len(ren), 'regenerate': [c for c in cmds if c],
+                        'superseded': ver == 'v1' and os.path.exists(os.path.join(pd, 'v2/fit.json'))})
+    return out
+
+
+def source_manifest(rows_q, tasks, masters_root):
+    """One row per master: path, commit, sha256, the jobs that use it and every derivative folder built from it."""
+    MCOMMIT = '3fc7db071575e55bfbefeb4265289b87067fab58'
+    recorded = defaultdict(set)     # master path -> {(commit, sha)}
+    for jp in glob.glob(os.path.join(DER, '**/*.json'), recursive=True):
+        d = jload(jp)
+        if not d:
+            continue
+        m = d.get('master')
+        if isinstance(m, dict) and m.get('path'):
+            recorded[m['path']].add((m.get('commit') or '', m.get('sha256') or ''))
+        elif isinstance(m, str) and m.endswith(('.png', '.jpg', '.webp')):
+            recorded[m].add((d.get('master_commit') or '', d.get('master_sha256') or ''))
+    by = {}
+    for t in tasks:
+        for m in t.get('masters') or []:
+            p = m.get('image')
+            if p:
+                by.setdefault(p, {'jobs': set()})['jobs'].add(t['id'])
+    for p in recorded:
+        by.setdefault(p, {'jobs': set()})
+    out = []
+    for p, v in sorted(by.items()):
+        recs = {r for r in recorded.get(p, set()) if r[1]}
+        commits = sorted({c for c, _ in recs if c}) or []
+        shas = sorted({s for _, s in recs})
+        sha_m, check = '', ''
+        for root in (masters_root, REPO):
+            f = os.path.join(root, p)
+            if os.path.exists(f):
+                sha_m = sha(f); check = 'hashed'
+                break
+        if shas and sha_m:
+            check = 'matches' if sha_m in shas else 'DIFFERS from recorded'
+        elif shas:
+            check = 'recorded only'
+        jobs = sorted(v['jobs'])
+        dirs = []
+        for j in jobs:
+            jd = j.replace('/', '__')
+            for sub in ('faces', 'game/faces', 'flats/jobs', 'flats/n7', 'flats/hang'):
+                if os.path.isdir(os.path.join(DER, sub, jd)):
+                    dirs.append(rel(os.path.join(DER, sub, jd)))
+        for x in FITS:
+            if any(x['product'] in j for j in jobs):
+                dirs.append(rel(os.path.dirname(os.path.join(REPO, x['fit_json']))))
+        out.append({'master': p, 'branch': 'codex/vendor-production', 'commit': ' '.join(commits) or MCOMMIT,
+                    'commit_source': 'recorded' if commits else 'queue (codex/vendor-production @ 3fc7db0)',
+                    'sha256': ' '.join(shas) or sha_m, 'sha256_check': check or 'not found',
+                    'jobs': ' '.join(jobs), 'derivatives': ' '.join(dict.fromkeys(dirs))})
+    with open(os.path.join(DER, 'SOURCE-MANIFEST.tsv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, list(out[0].keys()), delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(out)
+    return out
+
+
+def provenance_totals():
+    try:
+        r = subprocess.run(['python3', os.path.join(VP, 'tools/check_provenance.py')], capture_output=True, text=True, timeout=900)
+        return (r.stdout.strip().splitlines() or [''])[-1], r.returncode
+    except Exception as e:
+        return f'not run ({e})', 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--queue', default=os.environ.get('VP_QUEUE', os.path.join(REPO, 'coordination/vendor/queue/queue.json')))
@@ -116,10 +335,23 @@ def main():
         if pr and os.path.exists(live):
             letter[pr[:-4] if pr.endswith('.txt') else pr] = live
 
+    review = {}
+    for rp in sorted(glob.glob(os.path.join(DER, 'review/*/review.tsv'))):
+        for r in read_tsv(rp):
+            if r.get('job_id'):
+                review[r['job_id']] = (r.get('grade', ''), r.get('fix', ''), rel(rp))
+    global FITS, HANGST
+    FITS = fits_rows()
+    HANGST = {r['job_id']: r for r in read_tsv(os.path.join(DER, 'flats/hang/_status.tsv'))} if os.path.exists(os.path.join(DER, 'flats/hang/_status.tsv')) else {}
     rows, decisions = [], defaultdict(list)
     for t in tasks:
         j = t['id']; jd = j.replace('/', '__')
         fd = os.path.join(DER, 'faces', jd); gd = os.path.join(DER, 'game/faces', jd); ld = os.path.join(DER, 'flats/jobs', jd)
+        flat_kind = 'jobs' if os.path.exists(os.path.join(ld, 'flat.svg')) else ''
+        for kind in ('n7', 'hang'):
+            alt = os.path.join(DER, 'flats', kind, jd)
+            if not flat_kind and os.path.exists(os.path.join(alt, 'flat.svg')):
+                ld, flat_kind = alt, kind
         m = (t.get('masters') or [{}])[0]; mpath = m.get('image', '')
         msha = ''
         fj = os.path.join(fd, 'face.json')
@@ -159,20 +391,42 @@ def main():
         skip = []
         if t.get('owner') == 'Astra':
             skip.append('Astra-owned')
-        if t.get('owner') == 'N7':
-            skip.append('N7 checkout snacks: Astra-processed (faces README skip list)')
+        if t.get('owner') == 'N7' and not faces:
+            skip.append('N7: no face extracted yet')
         text = '\n'.join(fnotes.get(j, [])) + '\n' + notes_md
         if ASTRA_DESIGNS.search(t.get('title', '') + ' ' + j) or re.search(r'Astra-processed', text):
             skip.append('Astra-processed design')
         if status == 'skipped':
             skip.append('face skipped')
-        if fl.get('status', '').startswith('skip'):
+        if fl.get('status', '').startswith('skip') and not flat_kind:
             skip.append(fl['status'] + (f' ({s0.get("package_format")})' if s0.get('package_format') else ''))
         elif s0 and not fl and s0.get('package_format') in ('sign', 'poster', 'loose', 'display'):
             skip.append(f'not boxed ({s0["package_format"]})')
         if status == 'none':
             skip.append('no face extracted')
         ptype = os.path.join(fd, 'type.svg') if os.path.exists(os.path.join(fd, 'type.svg')) else letter.get(j, '')
+        holds = runtime_holds(fd, j)
+        msmall = os.path.join(fd, 'mark-small.png')
+        hang_status = HANGST.get(j, {})
+        if flat_kind == 'hang' and hang_status:
+            flags.append(f'hang:{hang_status.get("carrier", "")} {hang_status.get("carrier_mm", "")}'.strip())
+        regen_cmds = []
+        for wp in sorted(glob.glob(os.path.join(gd, '*.json'))):
+            c = regen(wp, j)
+            if c: regen_cmds.append(f'{os.path.basename(wp)[:-5]}.webp: {c}')
+        if flat_kind:
+            aj = os.path.join(ld, 'atlas.json')
+            c = ''
+            if flat_kind == 'n7' and not jload(aj).get('regenerate'):   # N7 builders rebuild flat.svg and atlas.png together
+                c = regen(os.path.join(ld, 'flat.json'), j)
+                c = c if c and 'flat_to_texture' not in c else ''
+            c = c or (regen(aj, j) if os.path.exists(aj) else '')
+            if c: regen_cmds.append(f'{flat_kind} atlas.png: {c}')
+        if os.path.exists(msmall):
+            c = regen(msmall[:-4] + '.json', j)
+            if c: regen_cmds.append(f'mark-small.png: {c}')
+        fits_for = [r['fit_json'] for r in FITS if r['product'] in j or (r['product'] == 'split-grins' and 'split-grins' in j)]
+        rv = review.get(j, ('', '', ''))
         row = {
             'job_id': j, 'title': t.get('title', ''), 'board': t.get('board', ''), 'owner': t.get('owner', ''),
             'queue_stage': t.get('stage', ''), 'master': mpath, 'master_sha256': msha,
@@ -189,8 +443,13 @@ def main():
             'px_per_mm': s0.get('px_per_mm', ''), 'flat_template': fl.get('template', ''),
             'flags': '; '.join(flags), 'skip_reasons': '; '.join(dict.fromkeys(skip)),
             'proof': rel(os.path.join(fd, 'proof.jpg')) if os.path.exists(os.path.join(fd, 'proof.jpg')) else '',
-            'runtime': '; '.join(f'{os.path.basename(p)}:{RUNTIME_HOLD.get(j, {}).get(os.path.basename(p), "ok")}'
+            'runtime': '; '.join(f'{os.path.basename(p)}:{holds.get(os.path.basename(p), "ok")}'
                                  for p in faces + [os.path.join(fd, 'mark.png')] if os.path.exists(p)) or 'n/a',
+            'flat_kind': flat_kind,
+            'mark_small': rel(msmall) if os.path.exists(msmall) else '',
+            'review_grade': (rv[0] + (f' (fix: {rv[1]})' if rv[1] else '')) if rv[0] else '',
+            'fits': ' '.join(fits_for),
+            'regenerate': ' || '.join(regen_cmds),
             'notes': ((EXTRA_NOTES[j] + ' | ') if j in EXTRA_NOTES else '') + ' | '.join(fnotes.get(j, []))[:600],
         }
         rows.append(row)
@@ -234,8 +493,16 @@ def main():
                   'package_mm': 'x'.join(f'{v:g}' for v in ns.get('finished_mm', [])), 'flat_template': fl.get('template', '') or 'Neon structural dieline',
                   'flags': '; '.join(f'flat:{x}' for x in split_flags(fl.get('flags'))), 'notes': ns.get('note', '')})
         rows.append(r)
+    for fr in FITS:
+        r = {k: '' for k in rows[0]}
+        r.update({'job_id': f'fit/{fr["product"]}/{fr["version"]}', 'title': f'{fr["product"]} product fit {fr["version"]}', 'board': 'fit', 'owner': 'F1',
+                  'queue_stage': 'fit', 'face_status': 'n/a', 'atlas_png': ' '.join(fr['atlases']), 'flat_kind': 'fits',
+                  'proof': fr['fit_md'], 'flags': ('superseded by v2' if fr['superseded'] else '') , 'regenerate': ' || '.join(fr['regenerate']),
+                  'notes': f'pass={fr["pass"]}; renders={fr["renders"]}; {fr["decision"]}'.strip('; ')})
+        rows.append(r)
     extras = [r for r in rows if r['queue_stage'] == 'extra']
-    rows_q = [r for r in rows if r['queue_stage'] != 'extra']
+    rows_q = [r for r in rows if r['queue_stage'] not in ('extra', 'fit')]
+    manifest = source_manifest(rows_q, tasks, a.masters_root)
 
     cols = list(rows[0].keys())
     with open(os.path.join(VP, 'DELIVERABLES.tsv'), 'w', newline='') as f:
@@ -294,7 +561,10 @@ def main():
          f'| Flats built (flat.svg or dressed.svg) | {len(flats_built)} | Includes {len(extras)} extra flat that is not a queue job. |',
          f'| WebP exports | {len(webp_all)} | {len(webp_drop)} drop-ins at 1024 px plus {len(webp_all) - len(webp_drop)} at -512, across faces and marks, plus {len(sheets)} family sheets. These are files, not products. |',
          f'| Mixed shelf-row appearances | {sum(shelf.values())} | Each proof.jpg shelf row shows its own face plus 2–4 neighbours from other jobs, so a face can appear in several rows. {len(shelf)} distinct faces appear. These are appearances, not products. |',
-         f'| Faces held out of runtime | {held} job | Odd Orchid portrait (see Resolved). |', '',
+         f'| Jobs with a file held out of runtime | {held} | ' + '; '.join(f'`{r["job_id"]}` ({", ".join(x.split(":")[0] for x in r["runtime"].split("; ") if ":hold" in x)})' for r in rows if 'hold' in r['runtime']) + ' |',
+         f'| mark-small.png files | {sum(1 for r in rows_q if r["mark_small"])} | Simplified high-contrast lockups for marks shown under about 120 px. |',
+         f'| Product fits | {len(FITS)} | {", ".join(f"{x['product']} {x['version']}" for x in FITS)} |',
+         f'| Masters in the source manifest | {len(manifest)} | One row per master file, in `derivatives/SOURCE-MANIFEST.tsv`. |', '',
          f'**Overlap.** The second pass, W13–16, revisited {len(w_hi & w_lo)} of the {len(w_lo)} job ids that W1–12 had extracted (game WebP exports, mark fixes and rechecks), and added {len(w_hi - w_lo)} new ids. Status rows therefore outnumber products. The manifest keeps one row per job id and the best status (ready > partial > skipped), and every job keeps its own folder and proof.', '',
          '## Counts per stage', '', '| Stage | Jobs |', '|---|---|']
     order = ['face ready', 'face partial', 'face skipped', 'face none', 'mark', 'type.svg', 'flat.svg + atlas', 'game webp', 'sheet cell']
@@ -342,6 +612,33 @@ def main():
             L.append('')
         L += [f'- `{j}`: {x}' for j, x in items] or ['- none found']
         L.append('')
+    # new sections: carriers, fits, reviews, holds, regenerate, source manifest, provenance
+    n7 = [r for r in rows_q if r['owner'] == 'N7']
+    L += ['## N7 jobs', '', f'{len(n7)} N7 jobs. {sum(1 for r in n7 if r["faces"])} have faces and {sum(1 for r in n7 if r["flat_kind"] == "n7")} have a flat in `derivatives/flats/n7/`.', '',
+          '| Job | Face | Flat | Mark-small | Skip |', '|---|---|---|---|---|']
+    L += [f'| `{r["job_id"]}` | {r["face_status"]} | {"yes" if r["flat_kind"] else ""} | {"yes" if r["mark_small"] else ""} | {r["skip_reasons"]} |' for r in n7]
+    hang = [r for r in rows_q if r['flat_kind'] == 'hang']
+    L += ['', f'## Hang carriers ({len(hang)})', '', 'Tags, header cards, swing tags, base labels and wrap bands built in `derivatives/flats/hang/<job>/`. Sizes are provisional.', '']
+    L += [f'- `{r["job_id"]}`: ' + next((f for f in r['flags'].split('; ') if f.startswith('hang:')), '').replace('hang:', '') + f', `{r["atlas_png"]}`' for r in hang]
+    L += ['', f'## Product fits ({len(FITS)})', '', '| Fit | Pass | Atlases | Renders | Record | Note |', '|---|---|---|---|---|---|']
+    L += [f'| {x["product"]} {x["version"]}{" (superseded)" if x["superseded"] else ""} | {x["pass"]} | {len(x["atlases"])} | {x["renders"]} | [{os.path.basename(x["fit_json"])}]({x["fit_json"][len(REL):]}) | {x["decision"][:100]} |' for x in FITS]
+    rv = [r for r in rows_q if r['review_grade']]
+    L += ['', f'## Review grades ({len(rv)})', '', 'From `derivatives/review/*/review.tsv`.', '',
+          '| Job | Grade | mark-small |', '|---|---|---|']
+    L += [f'| `{r["job_id"]}` | {r["review_grade"]} | {"yes" if r["mark_small"] else ""} |' for r in rv if not r['review_grade'].startswith('ok')]
+    L += [f'', f'{sum(1 for r in rv if r["review_grade"].startswith("ok"))} more are graded ok.', '',
+          '## Runtime holds', '']
+    L += [f'- `{r["job_id"]}`: ' + '; '.join(x for x in r['runtime'].split('; ') if ':hold' in x) for r in rows if 'hold' in r['runtime']] or ['- none']
+    nreg = sum(1 for r in rows if r['regenerate'])
+    L += ['', '## Regenerating textures', '',
+          f'The `regenerate` column holds {nreg} rows of commands, one per texture (game WebP, flat or hang atlas, fit atlas, mark-small). Each is labelled `file: command`, separated by ` || `, and taken from the JSON `tool` (or `regenerate` / `art_note`) beside the texture. '
+          'Run them from the repo root with `VP_MASTERS` pointing at a checkout of `codex/vendor-production` at `3fc7db0` (LFS pulled) and `VP_QUEUE` at the queue JSON. Builders whose own JSON names only a script are given as `python <script> <job>`, which is how the worker scripts select jobs. Faces themselves are worker extractions; their method is recorded in each face JSON.', '',
+          '## Source manifest', '',
+          f'`derivatives/SOURCE-MANIFEST.tsv` lists {len(manifest)} masters, one row per master file. Each row gives the path, the `codex/vendor-production` commit, the sha256 (recorded by a face, flat or game JSON, or hashed from `--masters-root`), whether that hash was checked, and the jobs and derivative folders that use it.', '',
+          '| Master | Commit | sha256 | Jobs | Derivative folders |', '|---|---|---|---|---|']
+    L += [f'| `{m["master"].split("display-lab/studies/")[-1]}` | `{m["commit"][:7]}` | `{m["sha256"][:12]}` | {len(m["jobs"].split())} | {len(m["derivatives"].split())} |' for m in manifest[:400]]
+    pt, rc = provenance_totals()
+    L += ['', '## Provenance check', '', f'`tools/check_provenance.py` (full report in [PROVENANCE-CHECK.md](derivatives/PROVENANCE-CHECK.md)): {pt}', '']
     open(os.path.join(VP, 'DELIVERABLES.md'), 'w').write('\n'.join(L) + '\n')
     print(f'{n} jobs · ready to fit {len(ready)} · ' + ' · '.join(f'{k} {stage[k]}' for k in order))
 

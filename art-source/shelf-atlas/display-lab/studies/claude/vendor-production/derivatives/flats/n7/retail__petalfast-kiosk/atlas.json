@@ -10,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__petalfast-kiosk/flat.svg",
-   "sha256": "b2120c79adb1913664f77e36b2bf1229312c3d07472a46d69b19dac326b4135f",
+   "sha256": "268b0fa8b9c3280519ee8eb2a54388027f8a09e039cfa51024116132ea432c27",
    "branch": "claude/vendor-production",
    "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
   }

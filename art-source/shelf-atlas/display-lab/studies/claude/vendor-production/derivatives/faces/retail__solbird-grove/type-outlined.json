@@ -1,0 +1,81 @@
+{
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/type-outlined.svg",
+  "output_size": [
+    620.98,
+    175.06
+  ],
+  "output_units": "SVG px",
+  "status": "ready",
+  "tool": "tools/lettering.py",
+  "params": {
+    "command": "build",
+    "set": {}
+  },
+  "fonts": [
+    {
+      "family": "Caladea",
+      "weight": 400,
+      "italic": false,
+      "file": "Caladea-Regular.ttf",
+      "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"
+    }
+  ],
+  "text": [
+    "SOLWEFT",
+    "THROW"
+  ],
+  "spec": {
+    "name": "solweft",
+    "lines": [
+      {
+        "text": "Solweft",
+        "size": 96,
+        "weight": 400,
+        "tracking": 0.3,
+        "case": "upper",
+        "fill": "#f0e2c8",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      },
+      {
+        "text": "Throw",
+        "size": 32,
+        "weight": 400,
+        "tracking": 0.4,
+        "case": "upper",
+        "fill": "#e4b98c",
+        "font": "Caladea",
+        "fallback": [
+          "Liberation Serif"
+        ]
+      }
+    ],
+    "padding": 28,
+    "source": {
+      "notes": "Wide-spaced serif capitals as on the tag.",
+      "job": "retail/solbird-grove",
+      "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+      "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+      "board": "grove"
+    },
+    "badge": {
+      "shape": "rect",
+      "fill": "#8a3a22",
+      "stroke": "#f0e2c8",
+      "stroke_width": 2,
+      "rx": 4
+    }
+  },
+  "spec_sha256": "183206cee975a2eda7cf2c6d64a16a2948d6f17e9d78f3055180332b59d1750e",
+  "sources": [],
+  "proposed_use": null,
+  "board": "grove",
+  "prompt": null,
+  "notes": "Wide-spaced serif capitals as on the tag.",
+  "job_id": "retail/solbird-grove",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/solweft/solweft-grove.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "ba49972121bb3ba5d55bec61057d73052b4948ba0d2cdcd8ca3c557c9a522048"
+}

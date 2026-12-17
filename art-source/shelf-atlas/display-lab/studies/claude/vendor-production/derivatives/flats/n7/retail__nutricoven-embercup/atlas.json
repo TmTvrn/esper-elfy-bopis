@@ -1,0 +1,162 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/dieline.json",
+      "commit": null,
+      "sha256": "13e5a35253b7adc43498291644b0e43ec3bcb91b4edb58f907cea860020912aa"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/flat.svg",
+      "commit": null,
+      "sha256": "e2c49f6d224bc98aa8f09304b58ced76127e29b6aa2bb277acd7b792c3bd58be",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "ae34c1037ffa7e6516ff615368872d4b51577123c7a916b1b9f8b26c5d9a724d",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 11.592,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 11.592 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "back": {
+      "rect_px": [
+        8,
+        8,
+        864,
+        1008
+      ],
+      "size_mm": [
+        74.5,
+        87.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.425781,
+        0.496094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.503906,
+        0.425781,
+        0.996094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    },
+    "left": {
+      "rect_px": [
+        888,
+        8,
+        864,
+        1008
+      ],
+      "size_mm": [
+        74.5,
+        87.0
+      ],
+      "uv": [
+        0.433594,
+        0.003906,
+        0.855469,
+        0.496094
+      ],
+      "uv_gl": [
+        0.433594,
+        0.503906,
+        0.855469,
+        0.996094
+      ],
+      "box_group": 1,
+      "has_alpha_hole": false
+    },
+    "front": {
+      "rect_px": [
+        8,
+        1032,
+        864,
+        1008
+      ],
+      "size_mm": [
+        74.5,
+        87.0
+      ],
+      "uv": [
+        0.003906,
+        0.503906,
+        0.425781,
+        0.996094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.003906,
+        0.425781,
+        0.496094
+      ],
+      "box_group": 4,
+      "has_alpha_hole": false
+    },
+    "right": {
+      "rect_px": [
+        888,
+        1032,
+        864,
+        1008
+      ],
+      "size_mm": [
+        74.5,
+        87.0
+      ],
+      "uv": [
+        0.433594,
+        0.503906,
+        0.855469,
+        0.996094
+      ],
+      "uv_gl": [
+        0.433594,
+        0.003906,
+        0.855469,
+        0.496094
+      ],
+      "box_group": 0,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "label",
+    "params": {
+      "circumference": 298.0,
+      "H": 87.0,
+      "dia": 95.0,
+      "overlap": 8.0,
+      "shape": "rect"
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/flat.svg",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__nutricoven-embercup/atlas.png",
+      "--max",
+      "2048",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T22:55:14Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
+  }
+}

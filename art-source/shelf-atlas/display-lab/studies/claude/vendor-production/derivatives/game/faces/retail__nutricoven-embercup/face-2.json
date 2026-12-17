@@ -1,0 +1,108 @@
+{
+  "name": "face-2",
+  "title": "Embercup · everyday tin",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__nutricoven-embercup/face-2.png",
+    "commit": null,
+    "sha256": "2184003e395822168b7162a5873dc22a2fd2077c40d4a97892b934d25dfffc92",
+    "bytes": 524106,
+    "width": 478,
+    "height": 640,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "made": "2026-12-17T22:55:17Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 142986,
+      "sha256": "5318aebb01852f3c8693a9ada10938b1007919330ab4b718c60a279ba2917c41",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        129,
+        0,
+        765,
+        1024
+      ],
+      "uv": [
+        0.125977,
+        0.0,
+        0.873047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.338562
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1014982,
+      "sha256": "7e638f9d8c95d9c969e0a63ea6f209b8f59f7303085ebff24c162163e2a67910",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        129,
+        0,
+        765,
+        1024
+      ],
+      "uv": [
+        0.125977,
+        0.0,
+        0.873047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.338562
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56044,
+      "sha256": "09a05f0c7b47232f3ac80a5b90f1b85181f115967a689f46b92fd3b25204302f",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        65,
+        0,
+        382,
+        512
+      ],
+      "uv": [
+        0.126953,
+        0.0,
+        0.873047,
+        1.0
+      ],
+      "aspect_h_over_w": 1.340314
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

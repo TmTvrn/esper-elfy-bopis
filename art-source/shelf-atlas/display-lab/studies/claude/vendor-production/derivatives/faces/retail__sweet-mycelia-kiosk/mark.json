@@ -1,0 +1,40 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/mark.png",
+ "output_size": [
+  375,
+  215
+ ],
+ "output_sha256": "75e7cc5d8cabe7cd744407a83da394e3cff839e649df9df9a67fbef758564af1",
+ "kind": "mark",
+ "face": "gold branching-serif Veinlight wordmark with the start of the veins",
+ "crop_rect_xyxy_on_face": [
+  146,
+  215,
+  521,
+  430
+ ],
+ "method": "ink alpha from the green channel (gold high, aubergine low), ramp 70..112"
+}

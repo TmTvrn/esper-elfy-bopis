@@ -139,15 +139,11 @@ def build(job, template, args, face='face.png', span_deg=None, copy='', size_lin
     artpng = os.path.join(TMP, slug + '-art.png')
     render(os.path.join(out, 'flat.svg'), artpng, 6, with_dl=False)
     run(PY, TOOLS + '/flat_to_texture.py', os.path.join(out, 'dieline.json'), '--art', artpng, '-o', os.path.join(out, 'atlas.png'), '--max', '2048', '--status', 'ready')
-    # scrub the scratch path out of atlas.json
-    aj = json.load(open(os.path.join(out, 'atlas.json')))
-    txt = json.dumps(aj, indent=2, ensure_ascii=False).replace(artpng, rel(os.path.join(out, 'flat.svg')) + ' (art layer only, 6 px/mm)')
-    txt = txt.replace(TMP + '/', '').replace(TMP, '')
-    open(os.path.join(out, 'atlas.json'), 'w').write(txt)
+    import fixatlas; fixatlas.fix(out)
     t = task(job); m = t['masters'][0]['image']
-    dims = {'label': f'wrap label, circumference {args[1]} x height {args[3]} game mm (container diameter {args[5]} mm)',
-            'pouch': f'pouch {args[1]} x {args[3]} game mm, gusset {args[5]} mm',
-            'tag': f'hang tag {args[1]} x {args[3]} game mm, two faces'}[template]
+    dims = (f'wrap label, circumference {args[1]} x height {args[3]} game mm (container diameter {args[5]} mm)' if template == 'label' else
+            f'pouch {args[1]} x {args[3]} game mm, gusset {args[5]} mm' if template == 'pouch' else
+            f'hang tag {args[1]} x {args[3]} game mm, two faces')
     rec = {'job_id': job, 'kind': 'flat packaging (carrier)', 'status': 'ready', 'worker': 'N7-D', 'form': template,
            'template': f'{template} ' + ' '.join(map(str, args)), 'provisional_size': size_line,
            'master': m, 'master_commit': COMMIT, 'master_ref': 'codex/vendor-production@3fc7db0:' + m,

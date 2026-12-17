@@ -5,7 +5,7 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__ghost-cream-kiosk/mark.png",
-    "commit": null,
+    "commit": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
     "sha256": "d916361aee4c375f115bbb914e65abbfb648a9bd01eaeea0b3dc5d41e762d275",
     "bytes": 14955,
     "width": 349,
@@ -14,8 +14,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "92fa972919df30c6a18c31e95ef9fbd56ace2853",
-    "made": "2026-12-17T22:52:20Z",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:55:58Z",
     "params": {
       "kind": "logo",
       "sizes": [

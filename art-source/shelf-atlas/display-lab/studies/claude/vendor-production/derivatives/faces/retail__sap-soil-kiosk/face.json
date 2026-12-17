@@ -1,0 +1,39 @@
+{
+  "job_id": "retail/sap-soil-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sap-soil-kiosk/face.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "30bfbe8a17b50ec2dfa2ebba4c1b72ebf9f89d48525d536568ba6edfdba2f7b6",
+  "master_size": [
+    1448,
+    1086
+  ],
+  "output_size": [
+    479,
+    343
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "cylinder unwrap with cv2.remap: x = cx + R sin(t), y = v -/+ b (1 - cos t)",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Sapstone broth"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sap-soil-kiosk.png",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "wavy cream jar label, unwrapped (ring emblem, Sapstone)",
+  "unwrap": {
+    "cx": 862,
+    "R": 245,
+    "b": 15,
+    "deg": 56,
+    "band": [
+      312,
+      655
+    ]
+  }
+}

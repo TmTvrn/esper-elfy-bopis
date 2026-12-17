@@ -1,0 +1,106 @@
+{
+  "name": "face",
+  "title": "Veinlight",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/face.png",
+    "commit": null,
+    "sha256": "01a366b887d40fe10e0a521f31be43bf2913c1437caebdf88b092fd7189ef82d",
+    "bytes": 967729,
+    "width": 668,
+    "height": 718,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:28Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 251480,
+      "sha256": "606f54713b5e4dd5a8e3a193a49af3fe7244afc2748480df106485768fc7d6d3",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1559500,
+      "sha256": "8c3b02842b0ef999946524cc23f58dd6e74f8f85b2489af3974ea0b32bde3593",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        35,
+        0,
+        953,
+        1024
+      ],
+      "uv": [
+        0.03418,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.074502
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 87904,
+      "sha256": "75964a8c93bc46b2c4ebe9a4ea087b04b3b829e770194edf7e224c4f1988eb3b",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        18,
+        0,
+        476,
+        512
+      ],
+      "uv": [
+        0.035156,
+        0.0,
+        0.964844,
+        1.0
+      ],
+      "aspect_h_over_w": 1.07563
+    }
+  ]
+}

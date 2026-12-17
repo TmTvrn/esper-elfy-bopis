@@ -1,0 +1,55 @@
+{
+ "job_id": "retail/sweet-mycelia-kiosk",
+ "title": "Veinlight",
+ "brand": "Veinlight",
+ "master": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.png",
+ "master_branch": "codex/vendor-production",
+ "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+ "master_sha256": "4b7429ad7eb9acc766b93e5b88aa9581dafecc4c7575297ce3cfb211a3c4b19f",
+ "master_size": [
+  1536,
+  1024
+ ],
+ "master_prompt": "art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/sweet-mycelia-kiosk.txt",
+ "placement": {
+  "board": "treats",
+  "note": null
+ },
+ "status": "ready",
+ "worker": "N7-C",
+ "tool": "tools/workers/n7-c/kit.py",
+ "tool_source": {
+  "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-c/kit.py",
+  "branch": "claude/vendor-production"
+ },
+ "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/face.png",
+ "output_size": [
+  668,
+  718
+ ],
+ "output_sha256": "01a366b887d40fe10e0a521f31be43bf2913c1437caebdf88b092fd7189ef82d",
+ "kind": "face",
+ "face": "inside left cover: aubergine board, blind-pressed contours, gold Veinlight with four raised veins",
+ "method": "perspective warp of the four cover corners",
+ "crop_quad_tl_tr_br_bl": [
+  [
+   38,
+   209
+  ],
+  [
+   703,
+   147
+  ],
+  [
+   775,
+   848
+  ],
+  [
+   112,
+   937
+  ]
+ ],
+ "alpha": {
+  "present": false
+ }
+}

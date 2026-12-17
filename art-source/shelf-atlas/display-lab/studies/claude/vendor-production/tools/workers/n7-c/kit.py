@@ -53,7 +53,7 @@ class Job:
 
     def base(self):
         return {'job_id': self.id, 'title': self.q['title'], 'brand': self.cfg.get('brand', self.q['title']),
-                'master': f'codex/vendor-production@{COMMIT[:7]}:{self.mrel}', 'master_path': self.mrel,
+                'master': self.mrel, 'master_branch': 'codex/vendor-production',
                 'master_commit': COMMIT, 'master_sha256': self.msha, 'master_size': [self.W, self.H],
                 'master_prompt': self.prel, 'placement': {'board': self.q.get('board'), 'note': self.q.get('note')},
                 'status': 'ready', 'worker': 'N7-C',

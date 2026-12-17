@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620.98 175.06" width="620.98" height="175.06">
+<!-- solweft · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "solweft", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 400, "italic": false, "file": "Caladea-Regular.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="solweft-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="96" font-weight="400" letter-spacing="28.8" x="310.49" y="97.03" text-anchor="middle" xml:space="preserve">SOLWEFT</text>
+<text id="solweft-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Liberation Serif&#x27;, &#x27;Georgia&#x27;, serif" font-size="32" font-weight="400" letter-spacing="12.8" x="310.49" y="130.54" text-anchor="middle" xml:space="preserve">THROW</text>
+</defs>
+<rect id="badge" x="5" y="5" width="610.98" height="165.06" rx="4" fill="#8a3a22" stroke="#f0e2c8" stroke-width="2" stroke-linejoin="round"/>
+<g id="solweft-line-1-layers"><use xlink:href="#solweft-line-1" fill="#f0e2c8"/></g>
+<g id="solweft-line-2-layers"><use xlink:href="#solweft-line-2" fill="#e4b98c"/></g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 325.2 292.02" width="325.2" height="292.02">
+<!-- type · Live text: edit the words inside <defs>; every layer <use>s them. Needs the listed fonts installed. -->
+<metadata>{"spec": "type", "flavour": "live", "tool": "tools/lettering.py", "fonts": [{"family": "Caladea", "weight": 700, "italic": false, "file": "Caladea-Bold.ttf", "licence": "SIL Open Font License 1.1 (Caladea / Carlito, Huerta Tipografica)"}]}</metadata>
+<defs>
+<text id="type-line-1" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" letter-spacing="-1.3" x="162.6" y="136.21" text-anchor="middle" xml:space="preserve">Cap</text>
+<text id="type-line-2" font-family="&#x27;Caladea&#x27;, &#x27;Georgia&#x27;, serif" font-size="130" font-weight="700" letter-spacing="-1.3" x="162.6" y="226.92" text-anchor="middle" xml:space="preserve">Fizz</text>
+</defs>
+<rect id="artboard" width="325.2" height="292.02" fill="#efe3c8"/>
+
+<g id="type-line-1-layers"><use xlink:href="#type-line-1" fill="#3e2416"/></g>
+<g id="type-line-2-layers"><use xlink:href="#type-line-2" fill="#3e2416"/></g>
+</svg>

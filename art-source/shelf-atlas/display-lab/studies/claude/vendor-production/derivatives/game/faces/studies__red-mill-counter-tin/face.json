@@ -1,0 +1,108 @@
+{
+  "name": "face",
+  "title": "House seasoning tin",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/studies__red-mill-counter-tin/face.png",
+    "commit": null,
+    "sha256": "3ef07ea929aa91ca06184937842fe201a0d6ab00713a5aca3f470b51619bfa85",
+    "bytes": 768141,
+    "width": 628,
+    "height": 540,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:57:05Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 291394,
+      "sha256": "3601cf99f11b4058a8431193b01b69c8d06859894ade2b3639a9dc71ff6b77a9",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        881
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.860352
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1519667,
+      "sha256": "babc33bb0755c89e478570c73b05f1fb381a0a3708a9b819ada69a35c5eff8c0",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        71,
+        1024,
+        881
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.930664
+      ],
+      "aspect_h_over_w": 0.860352
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 111160,
+      "sha256": "7a66a9ca39acc9cb3408ea5620844f9df849f6740fba5562ea81a88d26a85957",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        36,
+        512,
+        440
+      ],
+      "uv": [
+        0.0,
+        0.070312,
+        1.0,
+        0.929688
+      ],
+      "aspect_h_over_w": 0.859375
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

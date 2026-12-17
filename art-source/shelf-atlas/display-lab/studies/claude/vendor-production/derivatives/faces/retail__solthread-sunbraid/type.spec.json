@@ -1,0 +1,34 @@
+{
+ "canvas": [
+  480,
+  660
+ ],
+ "font": "Caladea",
+ "weight": 400,
+ "lines": [
+  {
+   "text": "SUNBRAID",
+   "x": 240,
+   "y": 420,
+   "size": 90.9090909090909,
+   "fill": "#9a4a2c",
+   "tracking": 0.03,
+   "fit": 360
+  },
+  {
+   "text": "Toasted twists",
+   "x": 240,
+   "y": 468,
+   "size": 45.45454545454545,
+   "fill": "#7d3d24",
+   "fit": 220
+  }
+ ],
+ "name": "type",
+ "source": {
+  "job": "retail/solthread-sunbraid",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/solthread-sunbraid/solthread-sunbraid_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_sha256": "f5d4bc6e48883eebdb7ab9e3ee2f24cab012442de455340e8d75fc838fe167b9"
+ }
+}

@@ -8,9 +8,10 @@
       "sha256": "cc12522a367e148d24985b069db1d484193571036ee56784980c5a888ce35421"
     },
     {
-      "path": "../../..art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg",
       "commit": null,
-      "sha256": "dd79d79c804e2751d0059fe9a69fb2b785c4e444dae63ebdc8c66de903fe31b6"
+      "sha256": "4257cd0e45318e1908fbc261331db5dc85089cac9e1e0aac5fe85ff8f3e81c0a",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
     }
   ],
   "output": {
@@ -145,16 +146,17 @@
   "tool": {
     "script": "tools/flat_to_texture.py",
     "argv": [
-      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/dieline.json",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/dieline.json",
       "--art",
-      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/flat.svg",
       "-o",
-      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bloom-tonic-kiosk/atlas.png",
       "--max",
       "2048",
       "--status",
       "ready"
     ],
-    "made": "2026-12-17T22:51:44Z"
+    "made": "2026-12-17T22:51:44Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
   }
 }

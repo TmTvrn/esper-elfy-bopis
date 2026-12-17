@@ -1,0 +1,108 @@
+{
+  "name": "face-2",
+  "title": "Solweft · throw",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solbird-grove/face-2.png",
+    "commit": null,
+    "sha256": "0d59958c156433bd134571d0a0bc088431ce0090a454ec72c3311b451a350713",
+    "bytes": 14118,
+    "width": 153,
+    "height": 53,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:00Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face-2.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 18020,
+      "sha256": "2417ce1e660b823abf655eae82d43d03aa0be8d84840e933f3d9a8bb31eb5b5e",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        78,
+        1024,
+        355
+      ],
+      "uv": [
+        0.0,
+        0.154297,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.34668
+    },
+    {
+      "file": "face-2.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 176729,
+      "sha256": "56930d3f879f22b98023772958d6a3ea9198e2ecb4ddaac5bf51afe75cf53fcf",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        78,
+        1024,
+        355
+      ],
+      "uv": [
+        0.0,
+        0.154297,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.34668
+    },
+    {
+      "file": "face-2-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 8214,
+      "sha256": "0bc1c1f06e6cd002e82a8e5719b8d977d740ba2cac66be5ae149eebc91ec9b46",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        39,
+        512,
+        177
+      ],
+      "uv": [
+        0.0,
+        0.15625,
+        1.0,
+        0.847656
+      ],
+      "aspect_h_over_w": 0.345703
+    }
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

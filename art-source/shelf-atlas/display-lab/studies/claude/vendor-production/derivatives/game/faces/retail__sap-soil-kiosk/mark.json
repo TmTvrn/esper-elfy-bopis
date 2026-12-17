@@ -1,0 +1,116 @@
+{
+  "name": "mark",
+  "title": "Sapstone broth",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sap-soil-kiosk/mark.png",
+    "commit": null,
+    "sha256": "7fed8c62b3067deb2c9ba4ec8ef930b46a05c7b90ea640a3ddc006511b93af70",
+    "bytes": 55970,
+    "width": 151,
+    "height": 146,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
+    "made": "2026-12-17T22:55:09Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 160500,
+      "sha256": "0f94fa626c4289371735684c0ecc04f19146e37d05fa665eb9aaa9a797325f9c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        17,
+        1024,
+        990
+      ],
+      "uv": [
+        0.0,
+        0.016602,
+        1.0,
+        0.983398
+      ],
+      "aspect_h_over_w": 0.966797
+    },
+    {
+      "file": "mark.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1015866,
+      "sha256": "b24471e7a124af1cf61080383df3e9fba452bbd911cf2aad7333e85282ed3c74",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        0,
+        17,
+        1024,
+        990
+      ],
+      "uv": [
+        0.0,
+        0.016602,
+        1.0,
+        0.983398
+      ],
+      "aspect_h_over_w": 0.966797
+    },
+    {
+      "file": "mark-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 70022,
+      "sha256": "10cec387159df7e642866cc2d0f910072b39468a665249d3d8cc8e6fefa28140",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        0,
+        8,
+        512,
+        495
+      ],
+      "uv": [
+        0.0,
+        0.017578,
+        1.0,
+        0.984375
+      ],
+      "aspect_h_over_w": 0.966797
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    151,
+    146
+  ],
+  "wired": false,
+  "worker": "N7-D"
+}

@@ -1,0 +1,162 @@
+{
+  "status": "ready",
+  "kind": "box texture atlas",
+  "sources": [
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/dieline.json",
+      "commit": null,
+      "sha256": "5e16aee500afd7615cefa09c54d8d641693b50da8ade27951eb666428c8e58f4"
+    },
+    {
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/flat.svg",
+      "commit": null,
+      "sha256": "c51a81162587c6bd17a1b8b658e46e35d8df56d6d45728c1fc6adebe4ccdb9da",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
+    }
+  ],
+  "output": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "sha256": "07ad6bb1a4b7157e41c761bc95a52e6b2b2490c387cc2a571b62f530ceede7ba",
+    "gpu_bytes_rgba8_with_mips": 22369621
+  },
+  "px_per_mm": 14.4071,
+  "gutter_px": 8,
+  "max": 2048,
+  "texel_budget": "2048x2048 RGBA8, 14.407 px per mm on every face",
+  "uv_convention": "uv: origin top-left, v down (glTF, three.js flipY=false); uv_gl: origin bottom-left, v up",
+  "box_groups": "three.js BoxGeometry material index: 0 +x right, 1 -x left, 2 +y top, 3 -y bottom, 4 +z front, 5 -z back",
+  "faces": {
+    "back": {
+      "rect_px": [
+        8,
+        8,
+        904,
+        1008
+      ],
+      "size_mm": [
+        62.76,
+        70.0
+      ],
+      "uv": [
+        0.003906,
+        0.003906,
+        0.445312,
+        0.496094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.503906,
+        0.445312,
+        0.996094
+      ],
+      "box_group": 5,
+      "has_alpha_hole": false
+    },
+    "left": {
+      "rect_px": [
+        928,
+        8,
+        904,
+        1008
+      ],
+      "size_mm": [
+        62.75,
+        70.0
+      ],
+      "uv": [
+        0.453125,
+        0.003906,
+        0.894531,
+        0.496094
+      ],
+      "uv_gl": [
+        0.453125,
+        0.503906,
+        0.894531,
+        0.996094
+      ],
+      "box_group": 1,
+      "has_alpha_hole": false
+    },
+    "front": {
+      "rect_px": [
+        8,
+        1032,
+        904,
+        1008
+      ],
+      "size_mm": [
+        62.75,
+        70.0
+      ],
+      "uv": [
+        0.003906,
+        0.503906,
+        0.445312,
+        0.996094
+      ],
+      "uv_gl": [
+        0.003906,
+        0.003906,
+        0.445312,
+        0.496094
+      ],
+      "box_group": 4,
+      "has_alpha_hole": false
+    },
+    "right": {
+      "rect_px": [
+        928,
+        1032,
+        904,
+        1008
+      ],
+      "size_mm": [
+        62.75,
+        70.0
+      ],
+      "uv": [
+        0.453125,
+        0.503906,
+        0.894531,
+        0.996094
+      ],
+      "uv_gl": [
+        0.453125,
+        0.003906,
+        0.894531,
+        0.496094
+      ],
+      "box_group": 0,
+      "has_alpha_hole": false
+    }
+  },
+  "source_dieline": {
+    "template": "label",
+    "params": {
+      "circumference": 251.0,
+      "H": 70.0,
+      "dia": 80.0,
+      "overlap": 8.0,
+      "shape": "rect"
+    }
+  },
+  "tool": {
+    "script": "tools/flat_to_texture.py",
+    "argv": [
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/dieline.json",
+      "--art",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/flat.svg",
+      "-o",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/studies__red-mill-counter-tin/atlas.png",
+      "--max",
+      "2048",
+      "--status",
+      "ready"
+    ],
+    "made": "2026-12-17T22:57:04Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
+  }
+}

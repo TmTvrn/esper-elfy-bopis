@@ -1,0 +1,107 @@
+{
+  "name": "face",
+  "title": "Sunbraid · toasted twists",
+  "kind": "face",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solthread-sunbraid/face.png",
+    "commit": null,
+    "sha256": "4486cfd0379be938b82581a4361e8f765700351fba8e66b3ba24a23047d5027c",
+    "bytes": 591769,
+    "width": 480,
+    "height": 660,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
+    "made": "2026-12-17T22:55:04Z",
+    "params": {
+      "kind": "face",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "lanczos-fit",
+        "pot-canvas",
+        "edge-extend"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "none",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "face.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 149840,
+      "sha256": "faf0d4a6083713b91cfdc20a08ccacd6a5beefba12e35350912738ddec14dc0a",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        139,
+        0,
+        745,
+        1024
+      ],
+      "uv": [
+        0.135742,
+        0.0,
+        0.863281,
+        1.0
+      ],
+      "aspect_h_over_w": 1.374497
+    },
+    {
+      "file": "face.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1108838,
+      "sha256": "ba5487039962b12e25feba7739167c2fa4483183af3f33fffc9ba682d3874f1c",
+      "gpu_bytes_rgba8_mips": 5592404,
+      "content_px": [
+        139,
+        0,
+        745,
+        1024
+      ],
+      "uv": [
+        0.135742,
+        0.0,
+        0.863281,
+        1.0
+      ],
+      "aspect_h_over_w": 1.374497
+    },
+    {
+      "file": "face-512.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 60694,
+      "sha256": "84659d06a962f7bf3b5f5abeac4b6ff869d3fb20d3a9f94a3995893f444121f3",
+      "gpu_bytes_rgba8_mips": 1398100,
+      "content_px": [
+        70,
+        0,
+        372,
+        512
+      ],
+      "uv": [
+        0.136719,
+        0.0,
+        0.863281,
+        1.0
+      ],
+      "aspect_h_over_w": 1.376344
+    }
+  ],
+  "wired": false
+}

@@ -1,0 +1,114 @@
+{
+  "name": "mark-small",
+  "title": "Veinlight",
+  "kind": "logo",
+  "status": "ready",
+  "source": {
+    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__sweet-mycelia-kiosk/mark-small.png",
+    "commit": null,
+    "sha256": "c3947a4634b5a6181a603165333e58394bb7bab49038ff1995dd8b375fb40887",
+    "bytes": 13512,
+    "width": 616,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  "tool": {
+    "script": "tools/game_derivative.py",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:58:31Z",
+    "params": {
+      "kind": "logo",
+      "sizes": [
+        1024,
+        512
+      ],
+      "webp_quality": 92,
+      "webp_method": 4,
+      "key": "none",
+      "alpha_floor": 4,
+      "premultiply": true,
+      "steps": [
+        "srgb",
+        "alpha-floor-4",
+        "trim-alpha>32+2%",
+        "lanczos-fit",
+        "pot-canvas",
+        "colour-bleed-16"
+      ]
+    }
+  },
+  "colour_space": "sRGB",
+  "alpha": "straight",
+  "mips": "none stored; runtime generateMipmaps (lab/render.js:289-290)",
+  "outputs": [
+    {
+      "file": "mark-small.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 14172,
+      "sha256": "6b7e9cd39f3dbac85e275e393b8fe289135400b49910f8a4a57daa5afc3dc7f2",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        90,
+        1024,
+        332
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    },
+    {
+      "file": "mark-small.png",
+      "width": 1024,
+      "height": 512,
+      "bytes": 61961,
+      "sha256": "39cde4f41e48cea7444f65140e98d293017bcb886b79eff9161086bc94ad84ab",
+      "gpu_bytes_rgba8_mips": 2796204,
+      "content_px": [
+        0,
+        90,
+        1024,
+        332
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    },
+    {
+      "file": "mark-small-512.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 7370,
+      "sha256": "07cee9d3ad234ea064897042505c0698f274f1f5d30e25105a19ca2cba4457a3",
+      "gpu_bytes_rgba8_mips": 699052,
+      "content_px": [
+        0,
+        45,
+        512,
+        166
+      ],
+      "uv": [
+        0.0,
+        0.175781,
+        1.0,
+        0.824219
+      ],
+      "aspect_h_over_w": 0.324219
+    }
+  ],
+  "trim_box_px": [
+    0,
+    0,
+    616,
+    200
+  ]
+}

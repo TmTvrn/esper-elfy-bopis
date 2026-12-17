@@ -10,7 +10,7 @@
   },
   {
    "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__solarchew-kiosk/flat.svg",
-   "sha256": "36d224f443df0cda60eef6a1c682e1669b9ed124efc1846d5e22a17299f238ca",
+   "sha256": "c3b114716c320c2404693092916fac8b71c6fc3b844272a4654731338905daad",
    "branch": "claude/vendor-production",
    "note": "art layer rendered at 3 px/mm by tools/workers/n7-c/kit.py"
   }

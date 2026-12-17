@@ -5,7 +5,7 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__solarchew-kiosk/mark.png",
-    "commit": null,
+    "commit": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
     "sha256": "c6e35e32c41463fb458aac0a3d1a0f7fe622fa59b10462676feb23f6da0a2159",
     "bytes": 12659,
     "width": 450,
@@ -14,8 +14,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "f64d2c746feb11a7cbd007d248dd8b5508e245ad",
-    "made": "2026-12-17T22:54:32Z",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:22Z",
     "params": {
       "kind": "logo",
       "sizes": [

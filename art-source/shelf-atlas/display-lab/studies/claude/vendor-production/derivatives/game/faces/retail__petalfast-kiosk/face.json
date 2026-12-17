@@ -5,7 +5,7 @@
   "status": "ready",
   "source": {
     "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__petalfast-kiosk/face.png",
-    "commit": null,
+    "commit": "55ce1fa685a9d076d65b680d84219207a0b4a5d8",
     "sha256": "df020eea8b69942ac3bf30f9b4657ee15e98e15ab7cbc38995b42b621d2a2708",
     "bytes": 1055326,
     "width": 756,
@@ -14,8 +14,8 @@
   },
   "tool": {
     "script": "tools/game_derivative.py",
-    "repo_head": "1982ddf3baad7dace0283d5c93df461988392abf",
-    "made": "2026-12-17T22:54:16Z",
+    "repo_head": "c93cdeabeafc1ab49553d7e3e8eed21dc796ed88",
+    "made": "2026-12-17T22:56:06Z",
     "params": {
       "kind": "face",
       "sizes": [

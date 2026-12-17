@@ -1,0 +1,60 @@
+{
+ "job_id": "retail/forest-curlcrop",
+ "size": [
+  1024,
+  1024
+ ],
+ "px_per_mm": 2.1221,
+ "faces": {
+  "front": {
+   "rect_px": [
+    8,
+    8,
+    400,
+    191
+   ],
+   "size_mm": [
+    188.49555921538757,
+    90.0
+   ],
+   "uv": [
+    0.00781,
+    0.00781,
+    0.39844,
+    0.19434
+   ],
+   "uv_gl": [
+    0.00781,
+    0.80566,
+    0.39844,
+    0.99219
+   ]
+  },
+  "back": {
+   "rect_px": [
+    416,
+    8,
+    600,
+    191
+   ],
+   "size_mm": [
+    282.7433388230814,
+    90.0
+   ],
+   "uv": [
+    0.40625,
+    0.00781,
+    0.99219,
+    0.19434
+   ],
+   "uv_gl": [
+    0.40625,
+    0.80566,
+    0.99219,
+    0.99219
+   ]
+  }
+ },
+ "uv_note": "uv: v down (glTF / three.js flipY=false); uv_gl: v up; faces upright as seen on the shelf",
+ "source": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__forest-curlcrop/flat.svg"
+}

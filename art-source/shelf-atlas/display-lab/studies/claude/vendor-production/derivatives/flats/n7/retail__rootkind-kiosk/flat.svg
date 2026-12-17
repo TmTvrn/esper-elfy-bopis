@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="352.0mm" height="116.0mm" viewBox="-15.0 -15.0 352.0 116.0">
+<title>Rootkind dip · flat · provisional size · game mm</title>
+<defs><pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#d9d9d9" fill-opacity="0.5"/><line x1="0" y1="0" x2="0" y2="3" stroke="#8c8c8c" stroke-width="0.6"/></pattern></defs>
+<rect x="-15.0" y="-15.0" width="352.0" height="116.0" fill="#ffffff"/>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+  <rect x="-3.00" y="-3.00" width="45.25" height="64.00" fill="#efe4cc"/>
+  <rect x="36.25" y="-3.00" width="84.50" height="64.00" fill="#efe4cc"/>
+  <rect x="114.75" y="-3.00" width="84.50" height="64.00" fill="#efe4cc"/>
+  <rect x="193.25" y="-3.00" width="84.50" height="64.00" fill="#efe4cc"/>
+  <rect x="271.75" y="-3.00" width="45.25" height="64.00" fill="#efe4cc"/>
+  <image id="face" x="108.16" y="0.02" width="97.69" height="57.96" preserveAspectRatio="none" href="../../../faces/retail__rootkind-kiosk/face.png"/>
+  <image id="type" x="42.25" y="17.42" width="63.91" height="23.15" href="../../../faces/retail__rootkind-kiosk/type-outlined.svg"/>
+  <text id="copy" x="239.80" y="13.00" font-family="Inter, sans-serif" font-size="5.00" fill="#6b1238" text-anchor="middle"><tspan x="239.80" dy="0.00">Savory dip for curled</tspan><tspan x="239.80" dy="6.25">crisps. Dip halfway,</tspan><tspan x="239.80" dy="6.25">turn the crisp, then</tspan><tspan x="239.80" dy="6.25">dip again.</tspan></text>
+  <text id="size" x="239.80" y="49.00" font-family="Inter, sans-serif" font-size="3.00" fill="#6b1238" text-anchor="middle">Provisional size: jar 100 mm across, label 58 mm tall (game mm)</text>
+</g>
+<g id="dieline-layers">
+
+
+
+<g inkscape:groupmode="layer" inkscape:label="bleed" id="layer-bleed" sodipodi:insensitive="true">
+  <polygon points="325.00,61.00 -3.00,61.00 -3.00,-3.00 325.00,-3.00" style="fill:#00aeef;fill-opacity:0.10;stroke:#00aeef;stroke-width:0.25"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="safe" id="layer-safe" sodipodi:insensitive="true">
+  <rect x="5.00" y="5.00" width="29.25" height="48.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="44.25" y="5.00" width="68.50" height="48.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="122.75" y="5.00" width="68.50" height="48.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="201.25" y="5.00" width="68.50" height="48.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+  <rect x="279.75" y="5.00" width="29.25" height="48.00" style="fill:none;stroke:#2e3192;stroke-width:0.3;stroke-dasharray:1.5 1.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="glue" id="layer-glue">
+  <polygon points="314.00,0.00 322.00,0.00 322.00,58.00 314.00,58.00" style="fill:url(#hatch);stroke:#8c8c8c;stroke-width:0.3" data-name="overlap"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="crease" id="layer-crease">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="cut" id="layer-cut">
+  <path d="M322.00,58.00 L0.00,58.00 L0.00,0.00 L322.00,0.00 L322.00,58.00" style="fill:none;stroke:#e4002b;stroke-width:0.5"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="window" id="layer-window">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="hang" id="layer-hang">
+  
+</g>
+<g inkscape:groupmode="layer" inkscape:label="guide" id="layer-guide" sodipodi:insensitive="true">
+  <polyline points="39.25,0.00 39.25,58.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="117.75,0.00 117.75,58.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="196.25,0.00 196.25,58.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+  <polyline points="274.75,0.00 274.75,58.00" style="fill:none;stroke:#4b2c69;stroke-width:0.5;stroke-dasharray:6 3"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="info" id="layer-info" sodipodi:insensitive="true">
+  <text x="-11.00" y="85.00" style="font-family:sans-serif;font-size:4.80px;fill:#333">Rootkind dip · provisional</text>
+  <text x="-11.00" y="91.00" style="font-family:sans-serif;font-size:4.80px;fill:#333">circumference=314.0 H=58.0 dia=100.0 overlap=8.0 shape=rect · mm</text>
+  <text x="-11.00" y="97.00" style="font-family:sans-serif;font-size:4.80px;fill:#333">cut solid red · crease dashed green · bleed 3.0 cyan · safe 5.0 blue · glue hatched · window orange · hang purple · guide violet</text>
+</g>
+</g>
+</svg>

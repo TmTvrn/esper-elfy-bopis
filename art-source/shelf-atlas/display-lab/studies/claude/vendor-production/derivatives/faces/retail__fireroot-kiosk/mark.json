@@ -1,0 +1,36 @@
+{
+  "job_id": "retail/fireroot-kiosk",
+  "output": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/retail__fireroot-kiosk/mark.png",
+  "master": "art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+  "master_commit": "3fc7db071575e55bfbefeb4265289b87067fab58",
+  "master_branch": "codex/vendor-production",
+  "master_sha256": "4a4d9887ad939763d88aee745f63ad4def0d430576288f9824f945852d925e55",
+  "master_size": [
+    1152,
+    864
+  ],
+  "output_size": [
+    256,
+    273
+  ],
+  "alpha": true,
+  "crop_quad": null,
+  "method": "derived from face.png (crop [110, 22, 400, 306]); alpha keyed (lum, {'t0': 65, 't1': 95, 'dark': True, 'min_area': 20, 'hull': 300})",
+  "placement": {
+    "board": "tasting",
+    "note": null,
+    "title": "Fireroot pickles"
+  },
+  "status": "ready",
+  "worker": "N7-D",
+  "master_ref": "codex/vendor-production@3fc7db0:art-source/shelf-atlas/display-lab/studies/neon/vendor-art/07-food-drink/fireroot-kiosk/fireroot-kiosk_master.jpg",
+  "tool": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/tools/workers/n7-d/engine.py",
+  "face": "black root curling into a flame with red buds, FIREROOT",
+  "derived_from": "face.png",
+  "crop_in_source_output": [
+    110,
+    22,
+    400,
+    306
+  ]
+}

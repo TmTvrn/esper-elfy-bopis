@@ -8,9 +8,10 @@
       "sha256": "2179d65cd92f8e0b9d3437c62e4abae2f905bbc6b25acb72ff9842951c0fed76"
     },
     {
-      "path": "../../..art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "path": "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg",
       "commit": null,
-      "sha256": "2f8ed04576d0294bd541a8e2d206c90016a2596acd7634446e814d31d39e6d95"
+      "sha256": "7f62f360de6676069ffdbfc0eebf23cd5b202abdbd1acb4d9faf3831495eef2d",
+      "note": "art layer of flat.svg (dieline layers removed), rendered at 6 px/mm with cairosvg"
     }
   ],
   "output": {
@@ -145,16 +146,17 @@
   "tool": {
     "script": "tools/flat_to_texture.py",
     "argv": [
-      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/dieline.json",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/dieline.json",
       "--art",
-      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg (art layer only, 6 px/mm)",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/flat.svg",
       "-o",
-      "/home/user/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.png",
+      "art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/n7/retail__bluebellion-kiosk/atlas.png",
       "--max",
       "2048",
       "--status",
       "ready"
     ],
-    "made": "2026-12-17T22:51:51Z"
+    "made": "2026-12-17T22:51:51Z",
+    "note": "run by tools/workers/n7-d/flatbuild.py; --art was a temporary 6 px/mm render of the flat.svg art layer"
   }
 }
