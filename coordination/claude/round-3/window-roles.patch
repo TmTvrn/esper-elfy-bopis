@@ -1,0 +1,34 @@
+diff --git a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+index 28bd3a0..474e614 100644
+--- a/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/toy-homes.mjs
+@@ -108,7 +108,19 @@ const choices={
+   quillbreach:['odd','Odd Squad shelves the spined sample. The capsule machine shows it in a sample pod.'],
+   sommelier_3d:['bake','Tiny Batch boxes The Decanter beside Dinner Server. Tea for two previews it.'],
+   swarmhusk:['goo','The fifth Gloop Lab tank holds Swarmhusk. The capsule machine shows it in a sample pod.'],
+-  yolk:['nursery','Hatchwood sells the Enchanted Egg and shows Yolk above it. First hatch previews the reveal.']
++  yolk:['nursery','Hatchwood sells the Enchanted Egg and shows Yolk above it. First hatch previews the reveal.'],
++  // Declared window guests (see windowGuests): intentional, not sold separately.
++  drain_wyrm_3d:['front30','The giant pipe shows the Drain Wyrm hiding in its drain. The head is one part of the Splashworks drain playset.'],
++  grinning_pyrocumulus_3d:['front16','The ash cloud is the weather inside the Sky & Water storm column. The Sky Science kits are the product.'],
++  rimebellow:['front39','The frosted trumpet mouth is the bell of the Bubble trouble trumpet.'],
++  lurkgrin:['front20','The sun fool of the Cabinet 13 stage pair.'],
++  stitchmirth:['front20','The moon fool of the Cabinet 13 stage pair, opposite Lurkgrin.']
++}
++
++// Window-only on purpose. recheck can report these as guests, not gaps.
++export const windowGuests={
++  drain_wyrm_3d:'set part',grinning_pyrocumulus_3d:'demonstration',rimebellow:'demonstration',
++  lurkgrin:'stage act',stitchmirth:'stage act'
+ }
+ 
+ // These associations are deliberate. Department IDs alone conflate
+@@ -225,7 +237,7 @@ export function toyHomes(rows=casting()){
+     crossLine:count(review),
+     retailOverlap:count(r=>r.secondary.some(s=>s.role==='retail overlap')),
+     borrowedWindow:count(r=>r.secondary.some(s=>s.role==='borrowed window'))},
+-    differences,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
++    differences,windowGuests,substitutions,proposals,stopsWithoutPickable,stopsLosingAllModels:[...new Set(proposals.map(p=>p.stop).filter(k=>!occupied.has(k)))],ledger}
+ }
+ 
+ function print(report,arg){

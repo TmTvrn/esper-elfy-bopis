@@ -160,9 +160,11 @@ export async function recheck(ROOT,{only}={}){
     const { toyHomes }=await import(T+'toy-homes.mjs')
     const report=toyHomes()
     row('stock.stopsWithoutPickable',report.stopsWithoutPickable.length,!report.stopsWithoutPickable.length,report.stopsWithoutPickable.join(' '))
-    const windowOnly=report.ledger.filter(l=>[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
+    const guests=report.windowGuests||{}
+    const windowOnly=report.ledger.filter(l=>!guests[l.id]&&[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
     row('stock.windowOnlyCount',windowOnly.length,true,'figures shown only in windows (review list)')
     for(const l of windowOnly)row('stock.windowOnly.'+l.id,1,false,'only at '+l.home.key+'; no retail display')
+    for(const [id,role] of Object.entries(guests))row('stock.windowGuest.'+id,1,true,role)
     // Earth-animal package faces (flagged-cells.json review). The count is
     // tracked against the baseline; any picture not yet reviewed fails.
     const { animalFaces }=await import('./animal-faces.mjs')

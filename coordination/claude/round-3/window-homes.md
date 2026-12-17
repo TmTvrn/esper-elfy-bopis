@@ -1,4 +1,4 @@
-# Window-only figures: saleable homes or declared window roles · fc123b5
+# Window-only figures: saleable homes or declared window roles · fc123b5, tested at 427fa8e
 
 Claude reviewer, read-only. **[V]** checked by command, **[J]** proposal. Paths are relative to `art-source/shelf-atlas/display-lab/`. The package cells are clean in `tools/flagged-cells.json`.
 
@@ -41,3 +41,58 @@ I re-read recheck.mjs lines 163–165 just now and did not edit it.
 - **5 declared window roles:** drain_wyrm_3d (set part), grinning_pyrocumulus_3d and rimebellow (demonstrations), lurkgrin and stitchmirth (Cabinet 13 stage act).
 - Applying everything, plus the `windowGuests` check change, would take windowOnlyCount from 18 (after the casting patch) to 4. Those 4 are the §3 figures the casting patch tried and left. Each window keeps its figure, so no stop loses its last pickable.
 - Fit and scale are unrendered. Check the new slots at cart height before applying, especially the upper-shelf Longsight and the fifth goo tank.
+
+## Tested patches at 427fa8e (winwt3)
+I applied the two patches below to a fresh 427fa8e worktree. `casting-remaining.patch` was **not** applied and no longer applies to 427fa8e (attic-windows.js:113 conflicts). Note that at 427fa8e chrome_splat, silt_mender and spume are still window-only, so 427fa8e does not carry those three restocks.
+- **`window-homes.patch`**: the nine shop homes only, 13 files, +42/−17. It edits 9 floor files and `toy-homes.mjs`: 9 `choices`, the `related` links nursery/puzzle/bake → front23/45/47, and 6 `special` preview roles for the borrowed windows. It also updates 3 tests that pinned the old cast: atlas-life (Expedition cast), casting (Yolk's stops) and plush-life (tray order). `git apply --check` is clean on a fresh 427fa8e.
+- **`window-roles.patch`** (optional; check is clean on top of window-homes): it adds the 5 window-guest `choices` and `export const windowGuests`, and passes `windowGuests` through in the report. It is still needed: all five remain window-only at 427fa8e.
+- **Placement changes since the fc123b5 plan [V]**:
+  - Longsight moved from the rolled mat at 2.09 m to the end of the rope bridge, beside Moplurk (0.8 m). Up on the mat it was **16 % visible**, mostly hidden behind the LITTLE WILD logo. One leaf cluster moved from (.376,.855) to (.56,1.06) to make room.
+  - Yolk now sits on the moss strip between the cradles. The first spot, over the carton, cut through the cradle and moss beads.
+  - The El Dorado hat sits on the floor of the musician's kit box. At y 0.62 it cut through the shelf band.
+  - Swarmhusk dropped from size 0.45 to 0.38. At 0.45 its head touched the upper tank's drip bead.
+  - The Four Phases took the centre tray place (j=0). At j=1 it was 51 % visible; at j=0 it is 79 %, the same as its Orbitot neighbours (78 %).
+
+### Packed fit and cart-eye rays [V; tool `scratchpad/r3/wh/tool/fit.mjs`]
+Method:
+- **Parts:** every `decorate` and `buildSite` part, plus the box, pack, card and label prims, in world space. Clearance is the minimum distance from the figure's mesh vertices to each part's bounding box, so round parts are treated conservatively.
+- **Directions:** sorted in the fixture frame: support, above, behind, side, front, plus the nearest other figure.
+- **Rays:** from the tour stop at 0.95 m to about 400 mesh vertices. "Facing visible" excludes vertices the figure hides itself.
+- **Intersections:** none for all nine.
+
+| Model | Stop | Size | Front-edge margin mm | Above mm | Behind mm | Side mm | Front mm | Nearest figure mm | Eye dist m | Facing visible | Main occluder |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| drowned_bather_3d | splash | .416 | 216 | 161 | 233 | 83 | 210 | 378 Dewdrop Minnow | 5.65 | 88 % | tray front strip 12 % |
+| el_dorado_hat_3d | orchestraKits | .15 | 81 | 299 | 197 | 21 kit side wall | 84 | **18** El Dorado musician | 3.40 | 100 % | none |
+| four_phases_3d | plush | .526 | on curved tray | 457 | open | **7** tray rim | 203 | 209 Orbitot | 4.50 | 79 % | tray rims 21 % (Orbitot ref. 22 %) |
+| longsight | expedition | .30 | **1** board edge | 120 | 36 handrail cord | 52 | **6** board strip | 36 Moplurk | 2.01 | 100 % | none |
+| palmseer | puzzle | .546 | on vault ledge | 106 | 120 | 50 | 210 | 87 Maw Chest | 6.32 | 80 % | case front strip 20 % |
+| quillbreach | odd | .483 | 183 | 371 | 281 | **4** carton side wall | 427 | 185 Thumbsquish | 4.99 | 78 % | carton side wall 20 % |
+| sommelier_3d | bake | .50 | 98 | 45 | 121 | 114 | 117 | 432 Dinner Server | 4.48 | 100 % | none |
+| swarmhusk | goo | .38 | 80 | 31 drip bead | 114 | 16 tank lid | 272 | 358 Fangvial | 4.50 | 100 % | none |
+| yolk | nursery | .22 | 86 | 44 | 64 | 36 moss | 25 | **18** Chrysalis | 2.07 | 100 % | none |
+
+**Tightest three:** Quillbreach (4 mm to the carton wall), Longsight (1 mm edge and 6 mm front strip, both inside the bridge footprint) and The Four Phases (7 mm to the tray rim). Cart-height pictures, verified by eye:
+- `scratchpad/r3/wh/tight-odd.png`: reads small in the centre carton row.
+- `scratchpad/r3/wh/tight-expedition.png`: sits clear on the bridge.
+- `scratchpad/r3/wh/tight-plush.png`: the pale figure on the top tray.
+Also rendered: `tight-nursery.png`, where Yolk reads between the cradles, and `tight-orchestraKits.png`, where the hat is small but inside its box. None of them clips; I judge none needs another change. If 4 mm is too tight, drop Quillbreach to size 0.45.
+
+### Checks [V]
+- `node --test tools/*.test.mjs`: **450 pass / 1 fail**, the usual `originals.test.mjs` local photo (`media/scenes/023.jpg`). Codex's new `window-stock.test.mjs` passes.
+- toy-homes: **cross-line 0**, retail overlap 0, borrowed windows 0, `stopsWithoutPickable` `[]`.
+- Runner `--only stock` (with window-homes.patch): 0 failing; **windowOnlyCount 9**:
+  - the 5 window-guest candidates (drain_wyrm_3d, grinning_pyrocumulus_3d, rimebellow, lurkgrin, stitchmirth);
+  - loungelev;
+  - chrome_splat, silt_mender and spume, which casting-remaining restocked and 427fa8e does not carry.
+  With window-roles.patch and the runner change below, the count would be **4**.
+
+### Proposed runner change (for the coordinator to apply; recheck.mjs untouched)
+```diff
+-    const windowOnly=report.ledger.filter(l=>[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
++    const guests=report.windowGuests||{}
++    const windowOnly=report.ledger.filter(l=>!guests[l.id]&&[l.home,...l.secondary].every(s=>/^front\d+$/.test(s.key)))
+     row('stock.windowOnlyCount',windowOnly.length,true,'figures shown only in windows (review list)')
+     for(const l of windowOnly)row('stock.windowOnly.'+l.id,1,false,'only at '+l.home.key+'; no retail display')
++    for(const [id,role] of Object.entries(guests))row('stock.windowGuest.'+id,1,true,role)
+```
