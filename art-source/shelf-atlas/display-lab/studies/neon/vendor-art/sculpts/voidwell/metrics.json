@@ -1,0 +1,720 @@
+{
+  "asset": "voidwell",
+  "display_name": "Voidwell",
+  "gallery_source": "#240",
+  "department": "Vaultgame",
+  "model": "voidwell",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "voidwell",
+  "expected_assemblies": 1,
+  "triangles": 1656,
+  "raw_gltf_vertices": 4936,
+  "welded_1e5_vertices": 914,
+  "welded_1e5_connected_shells": 42,
+  "materials": 1,
+  "material_names": [
+    "M_Voidwell"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "voidwell",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.12573,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.12573,
+    0.987189
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.251459,
+    0.987189
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 914,
+    "welded_shells": 42,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 1.0,
+    "min_dot_corner": 1.0,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2514472,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/voidwell/voidwell.glb",
+      "  1656 triangles, 4936 positions, 4936 normals, 4936 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.12573] to [0.5, 0.987189, 0.12573], size [1, 0.987189, 0.251459]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS voidwell 1656 triangles 46 outward shells"
+  },
+  "comparison_vs_attic_glb": {
+    "original_triangles": 2232,
+    "new_triangles": 1656,
+    "triangle_reduction_pct": 25.81,
+    "original_dims_blender_xyz": [
+      0.9191,
+      0.3583,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.251459,
+      0.987189
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "portal_ring",
+      "role": "veined_portal",
+      "verts": 216,
+      "tris": 432,
+      "vol": 0.047976,
+      "rect": [
+        0.012,
+        0.54,
+        0.68,
+        0.988
+      ]
+    },
+    {
+      "name": "void_core_lens",
+      "role": "void_abyss",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0030586,
+      "rect": [
+        0.695,
+        0.54,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "arm_fore_top_l",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0004133,
+      "rect": [
+        0.015,
+        0.4383,
+        0.1683,
+        0.52
+      ]
+    },
+    {
+      "name": "elbow_top_l",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.1783,
+        0.4383,
+        0.3317,
+        0.52
+      ]
+    },
+    {
+      "name": "arm_spike_top_l",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002496,
+      "rect": [
+        0.3417,
+        0.4383,
+        0.495,
+        0.52
+      ]
+    },
+    {
+      "name": "palm_top_l",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002023,
+      "rect": [
+        0.0145,
+        0.1855,
+        0.128,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_top_l_0",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.137,
+        0.1855,
+        0.2505,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_top_l_1",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.2595,
+        0.1855,
+        0.373,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_top_l_2",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.382,
+        0.1855,
+        0.4955,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_top_l_3",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.5045,
+        0.1855,
+        0.618,
+        0.2335
+      ]
+    },
+    {
+      "name": "arm_fore_top_r",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0004022,
+      "rect": [
+        0.505,
+        0.4383,
+        0.6583,
+        0.52
+      ]
+    },
+    {
+      "name": "elbow_top_r",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.6683,
+        0.4383,
+        0.8217,
+        0.52
+      ]
+    },
+    {
+      "name": "arm_spike_top_r",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003507,
+      "rect": [
+        0.8317,
+        0.4383,
+        0.985,
+        0.52
+      ]
+    },
+    {
+      "name": "palm_top_r",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002029,
+      "rect": [
+        0.627,
+        0.1855,
+        0.7405,
+        0.2335
+      ]
+    },
+    {
+      "name": "arm_fore_mid_l",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0003965,
+      "rect": [
+        0.015,
+        0.3467,
+        0.1683,
+        0.4283
+      ]
+    },
+    {
+      "name": "elbow_mid_l",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.1783,
+        0.3467,
+        0.3317,
+        0.4283
+      ]
+    },
+    {
+      "name": "arm_spike_mid_l",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002988,
+      "rect": [
+        0.3417,
+        0.3467,
+        0.495,
+        0.4283
+      ]
+    },
+    {
+      "name": "palm_mid_l",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002023,
+      "rect": [
+        0.7495,
+        0.1855,
+        0.863,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_mid_l_0",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.872,
+        0.1855,
+        0.9855,
+        0.2335
+      ]
+    },
+    {
+      "name": "fin_mid_l_1",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.0145,
+        0.1285,
+        0.128,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_l_2",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.137,
+        0.1285,
+        0.2505,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_l_3",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.2595,
+        0.1285,
+        0.373,
+        0.1765
+      ]
+    },
+    {
+      "name": "arm_fore_mid_r",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0003682,
+      "rect": [
+        0.505,
+        0.3467,
+        0.6583,
+        0.4283
+      ]
+    },
+    {
+      "name": "elbow_mid_r",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.6683,
+        0.3467,
+        0.8217,
+        0.4283
+      ]
+    },
+    {
+      "name": "arm_spike_mid_r",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003506,
+      "rect": [
+        0.8317,
+        0.3467,
+        0.985,
+        0.4283
+      ]
+    },
+    {
+      "name": "palm_mid_r",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002023,
+      "rect": [
+        0.382,
+        0.1285,
+        0.4955,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_r_0",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.5045,
+        0.1285,
+        0.618,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_r_1",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.627,
+        0.1285,
+        0.7405,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_r_2",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.7495,
+        0.1285,
+        0.863,
+        0.1765
+      ]
+    },
+    {
+      "name": "fin_mid_r_3",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.872,
+        0.1285,
+        0.9855,
+        0.1765
+      ]
+    },
+    {
+      "name": "arm_fore_bot_l",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0003641,
+      "rect": [
+        0.015,
+        0.255,
+        0.1683,
+        0.3367
+      ]
+    },
+    {
+      "name": "elbow_bot_l",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.1783,
+        0.255,
+        0.3317,
+        0.3367
+      ]
+    },
+    {
+      "name": "arm_spike_bot_l",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0003678,
+      "rect": [
+        0.3417,
+        0.255,
+        0.495,
+        0.3367
+      ]
+    },
+    {
+      "name": "palm_bot_l",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002023,
+      "rect": [
+        0.0145,
+        0.0715,
+        0.128,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_l_0",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.137,
+        0.0715,
+        0.2505,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_l_1",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.2595,
+        0.0715,
+        0.373,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_l_2",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.382,
+        0.0715,
+        0.4955,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_l_3",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.5045,
+        0.0715,
+        0.618,
+        0.1195
+      ]
+    },
+    {
+      "name": "arm_fore_bot_r",
+      "role": "veined_limb",
+      "verts": 17,
+      "tris": 30,
+      "vol": 0.0004206,
+      "rect": [
+        0.505,
+        0.255,
+        0.6583,
+        0.3367
+      ]
+    },
+    {
+      "name": "elbow_bot_r",
+      "role": "veined_limb",
+      "verts": 8,
+      "tris": 12,
+      "vol": 8.38e-05,
+      "rect": [
+        0.6683,
+        0.255,
+        0.8217,
+        0.3367
+      ]
+    },
+    {
+      "name": "arm_spike_bot_r",
+      "role": "veined_limb",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0002832,
+      "rect": [
+        0.8317,
+        0.255,
+        0.985,
+        0.3367
+      ]
+    },
+    {
+      "name": "palm_bot_r",
+      "role": "pale_hand",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002023,
+      "rect": [
+        0.627,
+        0.0715,
+        0.7405,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_r_0",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.7495,
+        0.0715,
+        0.863,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_r_1",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.872,
+        0.0715,
+        0.9855,
+        0.1195
+      ]
+    },
+    {
+      "name": "fin_bot_r_2",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.19e-05,
+      "rect": [
+        0.0145,
+        0.0145,
+        0.128,
+        0.0625
+      ]
+    },
+    {
+      "name": "fin_bot_r_3",
+      "role": "pale_hand",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.137,
+        0.0145,
+        0.2505,
+        0.0625
+      ]
+    }
+  ]
+}
