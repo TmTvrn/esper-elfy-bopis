@@ -16,6 +16,7 @@ import { addLanternCar } from './lantern-car.js'
 import { liftRide, inCar } from './lift.js'
 import { shaft } from './lift-shaft.js'
 import { addPrivacy } from './privacy.js'
+import { washChimes } from './wash-chimes.js'
 import { addRotors } from './rotors.js'
 import { addOperations } from './operations.js'
 import { watchStore } from './renderer.js'
@@ -161,6 +162,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   furnish(lab, displays, signs, tiles)
   const track=watchStore(scene,lab,query,plan.extras)
   const privacy=addPrivacy(scene)
+  const dew=washChimes(scene)
   const lantern=addLanternCar(scene), freight=addFreightCar(scene)
   const operations=addOperations(scene,plan.props,track)
   const spin=addRotors(scene,plan.accents,track)
@@ -262,6 +264,7 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
     wheel(time,reduced); race(time); roll(time); spin(reduced?0:time); train.update(time); music.frame(time,dt)
     const p=ticket?coach.position:cameras.fixed?.isPerspectiveCamera?cameras.fixed.position:player
     privacy(p)
+    dew(p,time,reduced)
     const ride=currentRide()
     const observer=cameras.fixed?p:player
     lantern(...lanternRide.pose(observer,alpha))
