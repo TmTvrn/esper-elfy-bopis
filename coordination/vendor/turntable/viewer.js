@@ -1,34 +1,36 @@
 import {BufferAttribute,BufferGeometry,CanvasTexture,Color,CylinderGeometry,
   Group,Mesh,MeshBasicMaterial,OrthographicCamera,Scene,SRGBColorSpace,WebGLRenderer} from 'three'
+import {decode,readStudy,release,shopLights} from './studies.js'
 
 const byId=id=>document.getElementById(id)
-const {figures,logos}=JSON.parse(byId('data').textContent)
+const {figures,logos,environment}=JSON.parse(byId('data').textContent)
 const canvas=document.querySelector('canvas')
 const radians=Math.PI/180
 const types={Float32Array,Int16Array,Uint8Array,Uint16Array,Uint32Array}
-const material=new MeshBasicMaterial({vertexColors:true})
 const scene=new Scene(),camera=new OrthographicCamera(-1,1,1,-1,.01,10)
+if(environment)scene.add(shopLights(environment))
 const controls=['original','both','recast']
 let renderer,index=0,mode='recast',yaw,pitch,spinning=false,lastFrame=0,frame,pointer
 let editions,height,radius,envelope
+let revision=0,loading=false
 
 function attribute([type,n,normalized,base64]){
-  const raw=Uint8Array.from(atob(base64),c=>c.charCodeAt(0))
+  const raw=decode(base64)
   return new BufferAttribute(new types[type](raw.buffer),n,normalized)
 }
 
-function geometry(data){
+function painted(data,glass=false){
   const g=new BufferGeometry()
   g.setAttribute('position',attribute(data.position))
   g.setAttribute('color',attribute(data.color))
   g.setIndex(attribute(data.index))
   g.computeBoundingBox()
-  return g
+  return new Mesh(g,new MeshBasicMaterial({vertexColors:true,transparent:glass,depthWrite:!glass}))
 }
 
 // Project the model onto the lacquered turntable. The narrowest, darkest
 // shadow comes from surfaces almost touching the platter. It turns with them.
-function lacquer(geometry,tint){
+function lacquer(parts,tint){
   const image=document.createElement('canvas')
   image.width=image.height=384
   const ctx=image.getContext('2d',{willReadFrequently:true}),n=image.width/2
@@ -43,18 +45,20 @@ function lacquer(geometry,tint){
   const pen=mask.getContext('2d',{willReadFrequently:true})
   pen.fillStyle='#140735'
   // The top of CylinderGeometry maps U to +Z and V to +X.
-  const p=geometry.attributes.position,ix=geometry.index.array
-  const x=i=>n+n*p.getZ(i)/radius,z=i=>n-n*p.getX(i)/radius
   for(const [h,blur,opacity] of [[2,23,.36],[.13,9,.46],[.016,3,.65]]){
     pen.clearRect(0,0,n*2,n*2)
-    for(let j=0;j<ix.length;j+=3){
-      const a=ix[j],b=ix[j+1],c=ix[j+2]
-      if(Math.min(p.getY(a),p.getY(b),p.getY(c))>h)continue
-      pen.beginPath()
-      pen.moveTo(x(a),z(a))
-      pen.lineTo(x(b),z(b))
-      pen.lineTo(x(c),z(c))
-      pen.fill()
+    for(const {geometry} of parts){
+      const p=geometry.attributes.position,ix=geometry.index.array
+      const x=i=>n+n*p.getZ(i)/radius,z=i=>n-n*p.getX(i)/radius
+      for(let j=0;j<ix.length;j+=3){
+        const a=ix[j],b=ix[j+1],c=ix[j+2]
+        if(Math.min(p.getY(a),p.getY(b),p.getY(c))>h)continue
+        pen.beginPath()
+        pen.moveTo(x(a),z(a))
+        pen.lineTo(x(b),z(b))
+        pen.lineTo(x(c),z(c))
+        pen.fill()
+      }
     }
     ctx.filter='blur('+blur+'px)'
     ctx.globalAlpha=opacity
@@ -65,9 +69,9 @@ function lacquer(geometry,tint){
   return map
 }
 
-function mount(geometry,tint){
+function mount(parts,tint){
   const assembly=new Group()
-  assembly.add(new Mesh(geometry,material))
+  assembly.add(...parts)
   const light=new Color(tint)
   const plum=new Color('#321d65')
   function band(top,bottom,y,h,color,map=null){
@@ -76,7 +80,7 @@ function mount(geometry,tint){
     mesh.position.y=y-h/2
     assembly.add(mesh)
   }
-  band(1,1,0,.008,0xffffff,lacquer(geometry,tint))
+  band(1,1,0,.008,0xffffff,lacquer(parts,tint))
   band(1,1.014,-.008,.012,light)
   band(1.014,1,-.020,.032,plum)
   band(1,.977,-.052,.008,plum.clone().lerp(light,.35))
@@ -84,18 +88,15 @@ function mount(geometry,tint){
   return assembly
 }
 
-function loadModels(){
-  if(editions)for(const item of Object.values(editions)){
-    for(const m of item.children){
-      m.geometry.dispose()
-      if(m.material!==material){
-        m.material.map?.dispose()
-        m.material.dispose()
-      }
-    }
+function loadModels(row,study){
+  const original=[painted(row.original)],recast=[study??painted(row.recast)]
+  if(row.original.shell)original.push(painted(row.original.shell,true))
+  const parts=[...original,...recast]
+  const bound=original[0].geometry.boundingBox.clone()
+  for(const {geometry} of parts){
+    if(!geometry.boundingBox)geometry.computeBoundingBox()
+    bound.union(geometry.boundingBox)
   }
-  const row=figures[index],original=geometry(row.original),recast=geometry(row.recast)
-  const bound=original.boundingBox.clone().union(recast.boundingBox)
   height=bound.max.y
   radius=Math.max(.46*height,bound.max.x*1.22,bound.max.z*1.22)
   // Cache the highest point of a complete revolution at each tilt.
@@ -103,20 +104,66 @@ function loadModels(){
     const tilt=i*radians,s=Math.sin(tilt),c=Math.cos(tilt)
     return {s,c,top:radius*s}
   })
-  for(const g of [original,recast]){
+  for(const {geometry:g} of parts){
     const p=g.attributes.position
     for(let j=0;j<p.count;j++){
       const y=p.getY(j),r=Math.hypot(p.getX(j),p.getZ(j))
+      radius=Math.max(radius,r*1.04)
       for(const band of envelope)band.top=Math.max(band.top,band.c*y+band.s*r)
     }
   }
+  for(const band of envelope)band.top=Math.max(band.top,band.s*radius)
   editions={original:mount(original,row.color),recast:mount(recast,row.color)}
+}
+
+function clearModels(){
+  if(editions)for(const group of Object.values(editions))release(group)
+  editions=null
+}
+
+// One decode at a time. Rapid navigation replaces the pending request with
+// the latest choice. A finished but outdated study never reaches the stage.
+async function showSelection(){
+  revision++
+  clearModels()
+  canvas.style.visibility='hidden'
+  canvas.setAttribute('aria-busy','true')
+  byId('loading').hidden=!environment
+  byId('error').hidden=true
+  home()
+  if(loading)return
+  loading=true
+  while(loading){
+    const ticket=revision,row=figures[index]
+    let study
+    try{
+      if(environment)study=await readStudy(row)
+      if(ticket!==revision){
+        if(study)release(study)
+        continue
+      }
+      loadModels(row,study)
+      canvas.style.visibility=''
+      draw()
+    }catch(error){
+      if(ticket!==revision)continue
+      if(editions)clearModels()
+      else if(study)release(study)
+      canvas.style.visibility='hidden'
+      console.error(error)
+      byId('error').textContent='Could not load '+row.name+'. Choose another figure.'
+      byId('error').hidden=false
+    }
+    loading=false
+  }
+  canvas.setAttribute('aria-busy','false')
+  byId('loading').hidden=true
 }
 
 // One camera and one pointer transform for both drawings. Fit the widest
 // turn of either edition so the camera never zooms while orbiting a figure.
 function draw(){
-  if(!renderer)return
+  if(!renderer||!editions)return
   const split=mode==='both'
   const width=canvas.clientWidth/(split?2:1),h=canvas.clientHeight
   if(!width||!h)return
@@ -129,14 +176,14 @@ function draw(){
   camera.right=-camera.left
   camera.top=half+dy
   camera.bottom=-half+dy
-  camera.position.set(0,s*4,c*4)
+  camera.position.set(0,0,4)
   camera.lookAt(0,0,0)
   camera.updateProjectionMatrix()
   const views=split?['original','recast']:[mode]
   renderer.setScissorTest(true)
   views.forEach((version,i)=>{
     const model=editions[version]
-    model.rotation.y=yaw
+    model.rotation.set(pitch,yaw,0)
     scene.add(model)
     renderer.setViewport(i*width,0,width,h)
     renderer.setScissor(i*width,0,width,h)
@@ -146,6 +193,7 @@ function draw(){
 }
 
 function resize(){
+  centerSelection()
   if(!renderer)return
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
@@ -192,6 +240,19 @@ function home(){
   chooseMode(mode)
 }
 
+function inHand(){
+  spin(false)
+  // Match the first face in the lab's figure-preview.js.
+  yaw=-.31
+  pitch=.105
+  draw()
+}
+
+function centerSelection(){
+  const strip=byId('shelf'),button=strip.children[index]
+  strip.scrollLeft=button.offsetLeft-strip.offsetLeft+(button.offsetWidth-strip.clientWidth)/2
+}
+
 function select(i){
   index=(i+figures.length)%figures.length
   const row=figures[index]
@@ -215,12 +276,8 @@ function select(i){
   byId('counter').textContent=count(index+1)+' / '+count(figures.length)
   const strip=byId('shelf')
   Array.from(strip.children).forEach((button,j)=>button.setAttribute('aria-pressed',j===index))
-  const button=strip.children[index]
-  strip.scrollLeft=button.offsetLeft-strip.offsetLeft+(button.offsetWidth-strip.clientWidth)/2
-  if(renderer){
-    loadModels()
-    home()
-  }
+  centerSelection()
+  if(renderer)showSelection()
 }
 
 figures.forEach(({name,image},i)=>{
@@ -247,6 +304,7 @@ byId('next').onclick=()=>select(index+1)
 for(const id of controls)byId(id).onclick=()=>chooseMode(id)
 byId('spin').onclick=()=>spin(!spinning)
 byId('resetView').onclick=home
+byId('inHand').onclick=inHand
 canvas.onpointerdown=event=>{
   if(!event.isPrimary||event.button!==0)return
   spin(false)
@@ -266,6 +324,7 @@ document.addEventListener('keydown',event=>{
   else if(event.key==='PageUp')select(index-1)
   else if(!renderer)return
   else if(event.key==='Home')home()
+  else if(event.key.toLowerCase()==='h')inHand()
   else if(event.key.toLowerCase()==='c')chooseMode(mode==='both'?'recast':'both')
   else if(event.key===' '&&event.target.tagName!=='BUTTON')spin(!spinning)
   else if(event.key.startsWith('Arrow')){
@@ -282,6 +341,14 @@ document.addEventListener('keydown',event=>{
 if(canvas.getContext('webgl2',{antialias:true,alpha:true})){
   renderer=new WebGLRenderer({canvas,alpha:true,antialias:true})
   new ResizeObserver(resize).observe(canvas)
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted)return
+    revision++
+    loading=false
+    spin(false)
+    clearModels()
+    renderer.dispose()
+  })
 }else{
   byId('error').hidden=false
   document.querySelectorAll('.tools button,.modes button').forEach(button=>button.disabled=true)

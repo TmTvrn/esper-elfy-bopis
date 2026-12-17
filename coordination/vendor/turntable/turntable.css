@@ -102,7 +102,8 @@ article{
 .viewer{position:relative;min-height:0}
 canvas{position:absolute;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center}
+#error,#loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center}
+#loading{color:var(--accent);font-weight:650}
 #columns{position:absolute;display:none;width:100%;grid-template-columns:1fr 1fr;top:4%;z-index:2;pointer-events:none}
 #columns span{justify-self:center;font-size:.86rem;color:#e7dffa;font-weight:640;letter-spacing:.04em;padding:.18em .82em;background:#180e31a6;border-radius:12px}
 #columns span+span{color:var(--accent)}
@@ -167,7 +168,7 @@ dialog button:hover{background:var(--ink)}
   article{gap:18px;padding-right:0;grid-template-columns:minmax(0,1fr) 227px}
   h1{font-size:clamp(1.8rem,4vw,2.25rem)}
   .tools{padding-inline:2%}
-  .hint{font-size:.75rem}
+  .hint{display:none}
 }
 @media(max-width:725px){
   main{min-height:0}
