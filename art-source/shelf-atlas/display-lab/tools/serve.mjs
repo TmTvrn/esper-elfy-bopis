@@ -5,7 +5,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const lab = 'art-source/shelf-atlas/display-lab/'
 const photos = 'art-source/shelf-atlas/research/photos/'
 const allow = [
-  /^art-source\/shelf-atlas\/display-lab\/casting\/roster\.tsv$/,
+  /^art-source\/shelf-atlas\/display-lab\/casting\/(?:roster\.tsv|index\.html|homes\.(?:js|css)|refs\/[a-z0-9_-]+\.jpg)$/,
   /^art-source\/shelf-atlas\/media\/scenes\/\d{3}\.jpg$/,
   /^art-source\/shelf-atlas\/(?:atlas\.css|collectors\.md|packaging\.md)$/,
   /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
@@ -37,15 +37,45 @@ function floorPage(html) {
     .replaceAll('./src/assets/flashfold.webp', '/art-source/shelf-atlas/pack-study/2k/039-02.png')
 }
 const types = { '.tsv': 'text/tab-separated-values; charset=utf-8', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.md': 'text/plain', '.csv': 'text/csv' }
+// Build only on the first guide request. Other pages still work when
+// the optional casting study is absent or the placements need review.
+let homes
+async function castingGuide(){
+  const rosterFile=path.join(root,lab,'casting/roster.tsv')
+  if(fs.realpathSync(rosterFile)!==rosterFile)throw Error('Invalid roster path')
+  const {casting}=await import('./casting.mjs')
+  const {toyHomes}=await import('./toy-homes.mjs')
+  const roster=casting()
+  const {summary,ledger,substitutions}=toyHomes(roster)
+  return Buffer.from(JSON.stringify({summary,ledger,substitutions,roster}))
+}
+
 const port = +process.argv[2] || 5199
-http.createServer((req, res) => {
+http.createServer(async (req, res) => {
   function miss() { res.writeHead(404); res.end('not found') }
   if (!['GET', 'HEAD'].includes(req.method) || !['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host)) return miss()
   let rel
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) }
   catch { return miss() }
   if (!rel) { res.writeHead(302, { location: '/' + lab + '?lowmem' }); return res.end() }
-  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/') rel += 'index.html'
+  if (rel === lab || rel === lab + 'catalog/' || rel === lab + 'staging/' || rel === lab + 'casting/') rel += 'index.html'
+  if (rel === lab + 'casting/homes.json') {
+    if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return miss()
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('Content-Type', types['.json'])
+    try {
+      const body=await (homes ??= castingGuide())
+      res.setHeader('Content-Length', body.length)
+      return res.end(req.method==='HEAD' ? undefined : body)
+    } catch (error) {
+      homes=undefined
+      console.error('Casting guide unavailable',error)
+      res.writeHead(500)
+      return res.end('{"error":"Casting guide unavailable"}')
+    }
+  }
   const floor = rel === lab + 'floor/'
   const archive=rel==='art-source/shelf-atlas/research/index.html'
   if (floor) rel = 'game/index.html'

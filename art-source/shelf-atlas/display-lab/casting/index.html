@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Toy homes · Wonder Wheel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="homes.css">
+</head>
+<body>
+<header><div>
+  <a class="word" href="../"><span aria-hidden="true">✦</span> Wonder Wheel</a>
+  <span>Private Display Lab</span>
+  <a href="../floor/">Explore store →</a>
+</div></header>
+<main>
+  <h1>Where the toys live</h1>
+  <p id="summary">Reading the store floor…</p>
+  <section class="tools" aria-label="Find a toy">
+    <label><span aria-hidden="true">⌕</span><input type="search" aria-label="Search toys" placeholder="Name, Gallery number or display" id="query"></label>
+    <nav id="filters" aria-label="Filter toys"></nav>
+  </section>
+  <div class="desk">
+    <section id="index" aria-label="Results">
+      <div id="count" role="status"></div>
+      <div id="list"></div>
+    </section>
+    <article id="detail" aria-label="Selected toy"></article>
+  </div>
+  <footer>Proposed homes for design review. The original Gallery names and numbers stay intact. <a href="homes.json" download>Download placement data</a></footer>
+</main>
+<script type="module" src="homes.js"></script>
+</body>
+</html>

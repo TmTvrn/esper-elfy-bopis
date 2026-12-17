@@ -18,6 +18,9 @@ For a cloud checkout that shows text pointers, run `git lfs pull --include="art-
 
 ## Find a toy
 
+Start the [Display Lab server](../README.md) and open [Where the toys live](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/casting/). Search by name, Gallery number, model ID or stop. **Review** shows the proposed cross-line checks. **Several stops** also includes legitimate demos and awards. **In reserve** shows source designs without a shelf. Inspect opens a walking visit. Cart view shows the approach from 95 cm. Copy the current URL to share a selection with someone running the lab. Restart the server after a layout change to refresh the report.
+
+
 Open [Shardling at Deep Glow](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=geode&toy=amethyst_crawler) or [the Festival Herald behind Catch Me](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=prize-acts&toy=festival_herald) and choose **Explore store**. Press **E** to pick up the toy, **,** or **.** to turn it and **E** to return it. The moving crane still carries Snorkmaw. Inspect his standing copy at [Rampart](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=rampart&toy=hazard_ogre).
 
 Use `?visit=<stop>&toy=<model ID>` for a walkable start. A missing or obstructed model falls back to the stop’s wide view. Use `?shot=<stop>` for a still. Run `node tools/gauntlet.mjs NEW_PRIVATE_DIR --figures` to verify three arrivals and turn the toys in Chrome.
