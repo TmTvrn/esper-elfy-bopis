@@ -2,140 +2,43 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Ink Parade • Stamp Bar fitting room</title>
+<title>Ink Parade · Stamp Bar</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#211934;color:#fff2d3;font:16px/1.45 system-ui,sans-serif}
-main{max-width:1120px;margin:auto;padding:24px 18px}
-header,.keys,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header{border-bottom:1px solid #665271;padding-bottom:12px}b{font-size:13px;letter-spacing:.12em;color:#ffce57;text-transform:uppercase}
-small{color:#e3d6f1}
-h1{margin:0;font-size:clamp(26px,4vw,45px);letter-spacing:-.04em}p{margin:8px 0 14px}
-button,label{background:#423153;color:inherit;border-radius:8px;border:1px solid #78618c;font:inherit;font-weight:600;padding:8px 14px;cursor:pointer}
-button:hover,label:hover{background:#5d4670}button:focus-visible,label:focus-within{outline:3px solid white}
-button[aria-pressed=true]{background:#9debe5;color:#211934;border-color:#9debe5}
-label{display:block;width:100%;border-left:6px solid #19cde4}label:nth-child(2){border-left-color:#ffcb1b}
-input{display:block;max-width:100%;margin:6px 0;font:inherit;font-size:14px}label small{display:block;font-size:13px;font-weight:400;overflow-wrap:anywhere}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.keys{justify-content:flex-start;gap:6px;font-size:14px}
-canvas{margin:16px 0 0;background:#11132c;border-radius:12px;width:100%;height:auto}
-#info{color:#d9cee8;font-size:14px}#hint{color:#ffcd65}#ink{display:flex;gap:4px}#ink i{height:20px;width:20px;border-radius:50%;border:1px solid #897c95}
-@media(max-width:680px){.slots{grid-template-columns:1fr}main{padding:12px}button{font-size:13px;padding:8px}p{font-size:14px}}
+*{box-sizing:border-box}
+body{max-width:1400px;margin:auto;background:#15112b;color:#fff3de;font:16px/1.5 system-ui,sans-serif;padding:4vw}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1,h2{margin:0}h2{font:bold 13px monospace;letter-spacing:.13em;color:#64dddc;text-transform:uppercase}
+h1{letter-spacing:-.04em;font-size:clamp(32px,4.4vw,60px)}
+button{font:inherit;padding:9px 14px;cursor:pointer;color:inherit;border:1px solid #635585;border-radius:7px;background:#241e3e}
+button[aria-pressed=true]{background:#ffd152;color:#221433;border-color:#ffd152}
+button:hover{border-color:white}button:focus-visible{outline:3px solid #64dddc}
+figure{margin:16px 0}img{display:block;width:100%;max-height:69vh;object-fit:contain}
+figcaption{margin-top:14px;font-size:18px}
+footer{border-top:1px solid #473660;color:#d5cae5;padding-top:16px}
+.gray{filter:grayscale(1)}
 </style>
-<main>
-<header><b>Wonder Wheel　/　Ink Parade</b><small>Private Display Lab　•　5099adc</small></header>
-<div class="row"><h1>Stamp Bar fitting room</h1><div id="ink" aria-label="Ink Parade palette"></div></div>
-<p>Pick two flat prints. The real clips, sign and center figure stay in front. The crop fills the paper from the center. Files stay on this device.</p>
-<div class="slots">
-<label>01　Thumbsquish　·　Gallery 44<input type="file" accept="image/png,image/jpeg,image/webp"><small>Left sheet · 2848 × 4096 target</small></label>
-<label>02　Vitreel　·　Gallery 47<input type="file" accept="image/png,image/jpeg,image/webp"><small>Right sheet · 2848 × 4096 target</small></label>
-</div>
-<div class="keys">
-<button id="near" aria-pressed="true">Close view</button><button id="far" aria-pressed="false">Cart view</button>
-<button id="gray" aria-pressed="false">Grayscale</button><button id="prior" aria-pressed="false">Original</button>
-<button id="sample">Try Gallery portraits</button><button id="reset">Clear</button>
-</div>
-<p id="hint" role="status"></p>
-<canvas width="1520" height="800" aria-label="Stamp Bar with the selected art in its two side frames"></canvas>
-<p id="info">These are placement mockups on two fixed renders. Check the final art in the lab for lighting, texture filtering and walking views. Keep the upper corners quiet and the main shape inside the middle 70% of each sheet.</p>
-</main>
+<header><div><h2>Ink Parade · The Station</h2><h1>Stamp Bar</h1></div>
+<nav aria-label="Compare the two prints">
+<button id="archive" aria-pressed="false">Archive</button>
+<button id="cart" aria-pressed="false">Cart height</button>
+<button id="gray" aria-pressed="false">Grayscale</button>
+</nav></header>
+<figure><img src="square.png" alt="Thumbsquish and Vitreel flanking the ink splat"><figcaption aria-live="polite"></figcaption></figure>
+<footer><span>Save Sparky · 44 Thumbsquish &nbsp; / &nbsp; 47 Vitreel</span><span>640 × 640 originals · 1:1</span></footer>
 <script>
-const el=id=>document.getElementById(id)
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
-const inputs=[...document.querySelectorAll('input')], notes=[...document.querySelectorAll('label small')]
-const initial=notes.map(n=>n.textContent)
-const photos=[],art=[null,null],versions=[0,0]
-let cart=false,gray=false,prior=false
-for(const hex of ['#19cde4','#f71c64','#ffcb1b','#172348','#fff0cd']){
- const chip=document.createElement('i')
- chip.style.background=hex;chip.title=hex;el('ink').append(chip)
+const image=document.querySelector('img'),caption=document.querySelector('figcaption')
+const active=id=>document.getElementById(id).getAttribute('aria-pressed')==='true'
+function update(){
+  const archive=active('archive'),cart=active('cart')
+  image.src=archive?(cart?'cart.png':'detail.png'):(cart?'square-cart.png':'square.png')
+  image.classList.toggle('gray',active('gray'))
+  image.alt=archive?'The repeated Earth and sun print':'Thumbsquish and Vitreel flanking the ink splat'
+  caption.textContent=(cart?'Cart height':'Close view')+' · '+(archive?'Archive, two copies of the same sky':'Live floor, full square Gallery portraits')
 }
-// Screen coordinates of the actual 0.796 by 1.145 m paper faces.
-// Left and right edges are given at the top and bottom. The clip
-// polygons retain the 3D foreground of the two captured cameras.
-const views=[
- [
-  [91,435,91,435,153,647,'M162 153H340L336 181L357 193L399 198L405 153H435V647H91V400L131 361L172 204Z'],
-  [989,1333,989,1333,153,647,'M989 153H1019L1026 198L1065 193L1083 181L1079 153H1262L1256 193L1298 198L1327 188L1333 153V647H989Z']
- ],
- [
-  [789.6,852.7,794.8,859.4,173.7,261.9,'M789 215L849 162L842 174L843 181H852L851 173L854 174L860 263H794Z'],
-  [955.2,1018.3,964.1,1028.6,173.7,261.9,'M955 173H960L963 182L974 180L972 173H1004L1006 181L1017 180L1018 173L1029 263H963Z']
- ]
-]
-function paint(){
- const img=photos[+cart]
- if(!img)return
- canvas.width=img.naturalWidth;canvas.height=img.naturalHeight
- ctx.drawImage(img,0,0)
- canvas.style.filter=gray?'grayscale(1)':'none'
- if(!prior)art.forEach((print,i)=>{
-  if(!print)return
-  const [x0,x1,x2,x3,y,b,path]=views[+cart][i]
-  const k=Math.min(print.width/2848,print.height/4096)
-  const sw=2848*k,sh=4096*k,sx=(print.width-sw)/2,sy=(print.height-sh)/2
-  ctx.save();ctx.clip(new Path2D(path))
-  ctx.fillStyle='#fff0cd';ctx.fillRect(0,0,canvas.width,canvas.height)
-  // Resize once before mapping rows, so fine lettering filters as a whole.
-  const flat=document.createElement('canvas')
-  flat.width=Math.ceil(x3-x2);flat.height=Math.ceil(b)-Math.floor(y)
-  const g=flat.getContext('2d');g.imageSmoothingQuality='high'
-  if(print.sample){
-   g.fillStyle='#fff0cd';g.fillRect(0,0,flat.width,flat.height)
-   const side=flat.width*.86
-   g.drawImage(print,flat.width*.07,(flat.height-side)/2,side,side)
-  }else g.drawImage(print,sx,sy,sw,sh,0,0,flat.width,flat.height)
-  for(let j=0;j<flat.height;j++){
-   const t=j/flat.height,left=x0+(x2-x0)*t,right=x1+(x3-x1)*t
-   ctx.drawImage(flat,0,j,flat.width,1,Math.floor(left),Math.floor(y)+j,Math.ceil(right)-Math.floor(left),1)
-  }
-  ctx.restore()
- })
- for(const [id,on] of Object.entries({near:!cart,far:cart,gray,prior}))el(id).setAttribute('aria-pressed',String(on))
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+  button.setAttribute('aria-pressed',String(!active(button.id)))
+  update()
 }
-async function load(url){
- const img=new Image()
- img.src=url
- await img.decode()
- return img
-}
-async function setPrint(i,url,title){
- const version=++versions[i]
- try{
-  const img=await load(url)
-  if(versions[i]!==version)return
-  img.sample=title==='Reference only'
-  art[i]=img;prior=false
-  const mismatch=Math.abs(img.width/img.height/(2848/4096)-1)>.01
-  notes[i].textContent=title+' · '+img.width+' × '+img.height+(img.sample?' · fitted':mismatch?' · center cropped':' · fits')
-  if(!art.some(a=>a?.sample))el('hint').textContent=''
-  paint()
- }catch{
-  if(versions[i]===version)notes[i].textContent='Image unavailable. Check the file or Git LFS checkout.'
- }
-}
-inputs.forEach((input,i)=>input.onchange=async()=>{
- const f=input.files[0]
- if(!f)return
- const url=URL.createObjectURL(f)
- try{await setPrint(i,url,f.name)}finally{URL.revokeObjectURL(url)}
-})
-el('near').onclick=()=>{cart=false;paint()}
-el('far').onclick=()=>{cart=true;paint()}
-el('gray').onclick=()=>{gray=!gray;paint()}
-el('prior').onclick=()=>{prior=!prior;paint()}
-el('reset').onclick=()=>{
- inputs.forEach((input,i)=>{input.value='';versions[i]++;art[i]=null;notes[i].textContent=initial[i]})
- cart=gray=prior=false;el('hint').textContent='';paint()
-}
-el('sample').onclick=()=>{
- el('hint').textContent='Gallery portraits are scale tests only. New artwork belongs in the two slots above.'
- for(const [i,name] of ['thumbsquish','vitreel'].entries()){
-  inputs[i].value=''
-  setPrint(i,'../../casting/refs/'+name+'.jpg','Reference only')
- }
-}
-Promise.all(['detail.png','cart.png'].map(load)).then(images=>{photos.push(...images);paint()})
- .catch(()=>el('hint').textContent='Open the unpacked kit with both PNG camera frames beside this HTML file. In a Git checkout, hydrate them with Git LFS.')
+update()
 </script>
 </html>
