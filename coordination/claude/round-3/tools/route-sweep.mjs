@@ -48,11 +48,11 @@ export const ROUTES=[
     {level:0,pts:[[10.86,3.0],[10.86,2.2],[0,2.2],[0,9.38],[6.35,9.38],lantern],ride:'lantern'},
     {level:1,pts:[lantern,[6.35,4.6],[-0.2,4.6]]}]},
   {id:'B1',name:'Entrance -> checkout lane 01 (straight lane line) -> doors',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11],[-11.3,11],[-11.3,3.2],[-1,3.2],[0,-1.6]]}]},
+    {level:0,pts:[[0,-1.6],[0,11.5],[-11.3,11.5],[-11.3,3.2],[-1,3.2],[0,-1.6]]}]},
   {id:'B1b',name:'Entrance -> lane 01 with jog west of the column -> pickup bypass',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11],[-11.3,11],[-11.3,7.6],[-11.75,7.0],[-11.75,3.2],[-8.85,2.0]]}]},
+    {level:0,pts:[[0,-1.6],[0,11.5],[-11.3,11.5],[-11.3,7.6],[-11.75,7.0],[-11.75,3.2],[-8.85,2.0]]}]},
   {id:'B2',name:'Entrance -> checkout lane 02 -> pickup counter',vehicles:['shopper','cart'],legs:[
-    {level:0,pts:[[0,-1.6],[0,11],[-7.9,11],[-7.9,3.2],[-8.85,2.0]]}]},
+    {level:0,pts:[[0,-1.6],[0,11.5],[-7.9,11.5],[-7.9,3.2],[-8.85,2.0]]}]},
   {id:'B3',name:'Entrance -> pickup counter (bypass lanes)',vehicles:['shopper','cart'],legs:[
     {level:0,pts:[[0,-1.6],[0,2.2],[-8.85,2.0]]}]},
   {id:'C',name:'Entrance -> Lantern Lift -> 02 and 03 balconies',vehicles:['shopper','cart'],legs:[
@@ -105,6 +105,23 @@ function clearance(sh,P,sol){
     if(d<best.d)best={d,area:s.area}
   }
   return best
+}
+// Waypoint snap: if a waypoint itself leaves the shopper square closer
+// than SNAP_MIN to a solid, move it to the nearest point within 0.5 m
+// that clears SNAP_MIN, and report the nudge. Segments are not altered,
+// so a pinch between two free waypoints (lane 01 vs the column) still shows.
+const SNAP_MIN=.05, nudges=[]
+function snap(route,leg){
+  const sol=band(leg.level), sq={sq:PLAYER.halfWidth}
+  return leg.pts.map(p=>{
+    if(clearance(sq,p,sol).d>=SNAP_MIN)return p
+    let best=null
+    for(let r=.02;r<=.5+1e-9&&!best;r+=.02)for(let k=0;k<32;k++){
+      const q=[p[0]+r*Math.cos(k*Math.PI/16),p[1]+r*Math.sin(k*Math.PI/16)]
+      if(clearance(sq,q,sol).d>=SNAP_MIN){best=q;break}}
+    nudges.push({route:route.id,level:leg.level,from:p,to:best,ok:!!best})
+    return best||p
+  })
 }
 const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
 function sweepLeg(v,leg,prevTh){
@@ -162,8 +179,9 @@ function drive(route){
 // ---- Run ----
 const only=opt('--only'), r2=v=>Math.round(v*100)/100
 const results=[]
-for(const route of ROUTES){
+for(let route of ROUTES){
   if(only&&route.id!==only)continue
+  route={...route,legs:route.legs.map(leg=>({...leg,pts:snap(route,leg)}))}
   const res={id:route.id,name:route.name,vehicles:{}}
   for(const vn of route.vehicles){
     const v=VEHICLES[vn],segs=[];let th
@@ -178,8 +196,9 @@ for(const route of ROUTES){
   res.drive=drive(route)
   results.push(res)
 }
-if(args.includes('--json')){console.log(JSON.stringify({root:ROOT,results},null,1));process.exit(0)}
+if(args.includes('--json')){console.log(JSON.stringify({root:ROOT,nudges,results},null,1));process.exit(0)}
 console.log('root',ROOT)
+for(const n of nudges)console.log('  SNAP',n.route,'L'+(n.level+1),n.from.join(','),'->',n.ok?n.to.map(v=>v.toFixed(2)).join(','):'no free point within 0.5 m')
 for(const [k,v] of Object.entries(VEHICLES))console.log(' ',k.padEnd(8),v.note)
 for(const r of results){
   console.log('\n'+r.id+'  '+r.name)
