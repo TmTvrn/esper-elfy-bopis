@@ -203,9 +203,9 @@ function tread({rack,box,disk,hero,banner,figure,ball}){
   for(const v of [.17,1.049])box(.58,1.234,v,2.481,.124,.123,blue,0,0,-.55)
   // A level carriage rides the ladder. Its two axles follow the incline,
   // with a taller bracket at the downhill end to keep the bus upright.
-  const lift=.269,top=1.976
-  box(lift,top-.054,.609,.896,.108,.862,ink)
-  box(lift,top-.012,.609,.934,.026,.89,cherry)
+  const lift=.068,top=2.104
+  box(lift,top-.054,.58,.896,.108,.926,ink)
+  box(lift,top-.012,.58,.934,.026,.941,cherry)
   for(const sign of [-1,1]){
     const x=lift+sign*.316,y=1.919-(x+.42)*.132/.216+.138
     box(x,(top-.047+y)/2,.609,.109,top-.047-y,.746,blue)
@@ -216,24 +216,39 @@ function tread({rack,box,disk,hero,banner,figure,ball}){
     box(lift+sign*.426,top+.048,.609,.054,.104,.863,gold)
   }
   for(let j=-2;j<=2;j++)box(lift+j*.109,top-.063,1.049,.063,.077,.018,gold,0,0,-.41)
-  figure('busling',lift,top+.001,.609,.789,-1.62)
+  // A blue headboard picks the pale little bus out from the truck
+  // convoy. Marker lamps and a pair of reflectors flank the lift.
+  const board=lift-.008
+  for(const [z,w,h,c] of [[.133,.677,.677,blue],[.152,.617,.616,sky]]){
+    box(board,top+.316,z,w,h,.029,c)
+    disk(board,top+.545,z,.574,.033,h*.571,c,half)
+  }
+  for(const k of [-1,1]){
+    ball(board+k*.31,top+.585,.171,.056,paper)
+    box(lift+k*.375,top-.064,1.048,.118,.066,.018,cherry)
+    box(lift+k*.375,top-.064,1.064,.076,.032,.017,paper)
+  }
+  figure('busling',lift+.049,top+.001,.609,.89,-.918)
   // The next driver waits in the clear triangle below the upper rungs.
   disk(-.051,deck+.03,.785,.733,.059,.679,cherry)
   disk(-.051,deck+.067,.785,.668,.017,.642,paper)
   figure('rollergeist',-.051,deck+.076,.785,.682,.33)
   for(let j=0;j<3;j++){
-    const u=.406+j*.538
-    box(u,2.188,-.52,.478,.37,.44,gold)
+    const u=.564+j*.48
+    box(u,2.188,-.52,.425,.37,.44,gold)
     box(u+.107,2.457,-.52,.24,.2,.38,ink)
     box(u+.107,2.464,-.324,.171,.109,.015,sky)
     for(const k of [-1,1]){
-      disk(u+k*.15,2.038,-.271,.23,.059,.23,ink,half)
-      disk(u+k*.15,2.038,-.233,.104,.032,.104,paper,half)
+      disk(u+k*.132,2.011,-.271,.21,.059,.21,ink,half)
+      disk(u+k*.132,2.011,-.233,.104,.032,.104,paper,half)
     }
     ball(u-.146,2.244,-.291,.063,[cherry,gold,mint][j])
   }
-  banner('CLIMB  THE  RUNGS',.694,2.976,-.65,1.94,.42,ink,gold)
-  for(const u of [-.13,1.51])box(u,2.4,-.838,.061,1.02,.061,gold)
+  banner('CLIMB  THE  RUNGS',.79,3.35,-.65,1.94,.42,ink,gold)
+  for(const u of [.06,1.52]){
+    box(u,2.625,-.838,.061,1.447,.061,gold)
+    box(u,3.313,-.762,.061,.069,.175,gold)
+  }
 }
 
 // A cut-out crest can be read from either approach. A broad stand can
@@ -243,7 +258,7 @@ function crest(logo,key,x,y,z,r,w,h){
   logo(key,x,y,z-r,w,h,pi)
 }
 
-function pillow({rack,hero,box,bead,disk,ball,logo}){
+function pillow({rack,hero,box,bead,disk,ball,logo,figure}){
   const ids=inventory(40,4,5,6,7)
   const h=rack(.665,-.196,2.18,2.35,1,.575,ids,plum,pink,3)
   hero(.625,h,-.26,2.18,-.27)
@@ -275,6 +290,16 @@ function pillow({rack,hero,box,bead,disk,ball,logo}){
     box(x,3.537,-.834,.069,.072,1.025,gold)
   }
   crest(logo,'cozy',.78,3.692,-.335,.046,2.421,.817)
+  // A pair from the Oddle nursery play lookout and gatekeeper. The
+  // piped cushions sit on the battlement and just inside the arch.
+  for(const [x,b,z,c] of [[.526,2.454,.147,pink],[.427,h,.387,mint]]){
+    box(x,b+.022,z,.496,.054,.421,berry,0,-.27)
+    bead(x,b+.064,z,.658,.131,.544,c,0,-.27)
+    bead(x,b+.063,z,.669,.026,.555,paper,0,-.27)
+    for(const k of [-1,1])ball(x+k*.266-.047,b+.064,z+k*.074+.172,.072,gold)
+  }
+  figure('mendmoss',.526,2.574,.147,.558,-.077)
+  figure('lustre_wane',.419,h+.119,.403,.578,.416)
   for(let k=0;k<4;k++){
     const x=-.204+k*.48
     bead(x,h+.115,.867,.534,.216,.341,[sky,pink,gold,mint][k])
@@ -612,11 +637,24 @@ function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
   for(const k of [-1,1])disk(1.443+k*.257,2.221,.59,.041,.203,.041,gold)
 }
 
-function vanity({rack,hero,box,disk,bead,ball,put,logo}){
+function vanity({rack,hero,box,disk,bead,ball,put,logo,figure}){
   const packs=inventory(44,5,6,9,10,11,12)
   const boutique=rack(-1.127,-.112,1.198,1.86,5,.583,packs,berry,pink,2)
   const h=rack(.612,-.084,2.175,1.934,2,.469,packs,plum,pink,4)
   hero(.598,h,-.129,1.935,-.091)
+  // The compact's open powder well becomes a little music-box stage.
+  // Inset stones follow the gilt rim below the sweep of the skirt.
+  const stage=.553,well=.318
+  disk(stage,1.504,well,.494,.089,.445,gold)
+  disk(stage,1.596,well,.616,.115,.514,berry)
+  disk(stage,1.662,well,.637,.035,.533,gold)
+  disk(stage,1.685,well,.568,.023,.488,pink)
+  for(let j=-4;j<=4;j++){
+    const a=j*.351,x=stage+.308*Math.sin(a),z=well+.257*Math.cos(a)
+    if(j%2)ball(x,1.598,z,.044,paper)
+    else put('gem',x,1.598,z,.078,.091,.047,mint,0,a)
+  }
+  figure('lady_gloss_3d',stage,1.696,well,.862,.061)
   // Dressing-room bulbs wrap the open compact. On the reverse a second
   // row frames the gilt silhouette and the drop of a pendant.
   for(let i=0;i<21;i++){

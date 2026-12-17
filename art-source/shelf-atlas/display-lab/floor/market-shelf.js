@@ -80,9 +80,8 @@ export function midnightMarket({box,put,ball,figure,logo,art,label}){
   put('rod',host,.798,.35,1.622,.041,.558,night)
   figure('hush_behind',host,.819,.354,1.671,-.026)
 
-  // Two shop turrets flank the landing. Each little pink charm
-  // hangs from a short golden chain in its own velvet-lined window.
-  function turret(x,d,h,c,edge,yaw){
+  // One hanging charm and one lantern keeper in the twin watchtowers.
+  function turret(x,d,h,c,edge,yaw,keeper=false){
     const w=d-.055
     box(x,.65+h/2,.143,w,h,.195,c)
     const top=.65+h
@@ -96,15 +95,19 @@ export function midnightMarket({box,put,ball,figure,logo,art,label}){
     arch(x,bay-.026,.269,w*.791,.581,.023,.025,gold)
     box(x,bay-.015,.366,d-.037,.066,.375,edge)
     box(x,bay+.004,.556,d-.036,.019,.019,gold)
-    put('rod',x,bay+.471,.445,.014,.154,.014,gold)
-    box(x,bay+.542,.344,.027,.026,.214,gold)
-    figure('plague_cherubs_3d',x,bay+.044,.444,.387,yaw)
+    if(keeper){
+      figure('hatchlantern',x,bay+.019,.432,.417,yaw)
+    }else{
+      put('rod',x,bay+.471,.445,.014,.154,.014,gold)
+      box(x,bay+.542,.344,.027,.026,.214,gold)
+      figure('plague_cherubs_3d',x,bay+.044,.444,.387,yaw)
+    }
     windows(x,top-.053,.251,3,w*.267,.139)
     box(x,top+.062,.208,d,.067,.347,gold)
     put('spire',x,top+.307,.209,d*1.031,.468,.354,edge)
     ball(x,top+.559,.209,.078,amber)
   }
-  turret(-2.662,.548,1.406,plum,mulberry,.163)
+  turret(-2.662,.548,1.406,plum,mulberry,.163,true)
   turret(-.416,.462,1.235,pine,teal,-.192)
 
   // A shallow flight of paving stones comes down toward the visitor.

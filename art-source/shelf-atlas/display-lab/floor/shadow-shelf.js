@@ -161,8 +161,12 @@ export function shadowShow({put,box,ball,figure,art,rotor,logo}){
       scallop(x+s*.271,y+.021,.612,.529,.064,.018,gold)
       sparkle(x+s*.411,y+.788,.223,.106)
     }
-    if(upper){
-      figure(side>0?'grin_wraith':'triplicant',x,y+.141,.406,side>0?.832:.722,-.047*side)
+    if(upper&&side<0){
+      // Catch Antecedent's second silhouette against the backlit disc.
+      figure('triplicant',x-.158,y+.141,.409,.668,.047)
+      figure('shadow_twin',x+.238,y+.141,.425,.575,-.208)
+    }else if(upper){
+      figure('grin_wraith',x,y+.141,.406,.832,-.047)
     }else if(side<0){
       figure('gutterwick',x-.215,y+.141,.389,.653,.222)
       figure('slyburrow',x+.224,y+.141,.386,.617,-.091)

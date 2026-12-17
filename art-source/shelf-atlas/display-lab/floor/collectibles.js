@@ -41,7 +41,7 @@ export async function addCollectibles(scene,accents,track,paint,moving){
 
   const byModel=Map.groupBy(accents.filter(p=>p.model),p=>p.model)
   async function figures(pack){
-    const file=new URL('../scenery/'+pack+'.glb?v=9',import.meta.url)
+    const file=new URL('../scenery/'+pack+'.glb?v=10',import.meta.url)
     const {scene:toys}=await new GLTFLoader().loadAsync(file.href)
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
