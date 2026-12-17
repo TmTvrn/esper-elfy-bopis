@@ -168,3 +168,29 @@ Results in the scratch worktree `passwt` (dd5a7ae plus the patch), compared with
 The overlap check excludes overlaps that exist at spawn: the test can place the player inside a parked cart at t = 0 (gap −0.07 m in both versions) until they first separate.
 
 Against `baseline-d9d0ba8.json`, the other changes come from the build, not the patch. Two more figures are window-only at dd5a7ae: `chrome_splat` (front34) and `spume` (front1).
+
+## Chimepuff Picnic (02): shorter queue inlays (tested on dd5a7ae)
+
+`coordination/claude/round-3/picnic.patch` makes three edits:
+- `picnicLane()` (`floor/picnic-lane.js`) gets an optional `length`, default 2.25, so the Snack Express lane on 01 is unchanged.
+- The two 02 lanes (`floor/terrace.js`) are drawn 1.90 m long and centred at z 2.18, instead of 2.25 m at z 2.35.
+- The lane detector in `tools/picnic-details.test.mjs` (`d > 2` → `d > 1.5`) no longer assumes the old length. Its own requirement, `d ≥ 1.2`, is unchanged.
+
+Moving the 2.25 m inlays 0.35 m toward the counter, as first proposed, would have run them under the counter (z ≤ 1.18). Shortening them keeps the lane clear of the counter and removes 0.35 m from the back of the queue.
+
+Results (V; `tools/picnic-strip.mjs`; the stopped family is the Luna family cart, 0.809 m wide, plus one adult, 0.50 m):
+
+| Check | dd5a7ae | Patch |
+|---|---|---|
+| Queue spots (2 lanes) | 4, at z 1.81 / 2.89 | **4**, at z 1.64 / 2.72 (same 1.07 m pitch; the front spot is 0.21 m from the counter) |
+| Queue end | z 3.475 | z 3.13 |
+| Strip to the 02 rail (z 5.93) at the queue | 2.455 m | **2.80 m** |
+| Strip at the parked carts | 2.67 m | 2.67 m (unchanged; now the narrowest point) |
+| Codex's 2.39 m passage (`terrace.test`: z 3.51–5.9 clear) | Pass | **Pass**; the minimum is 2.67 m |
+| Room beside a family stopped at the tables | 1.15 m: a cart passes (0.34 m spare) but can't turn (1.44 m needed) | **1.49 m**: a cart can turn; family cart + luggage pass side by side (0.18 m spare) |
+| `recheck.mjs` against unmodified dd5a7ae | — | Only `picnic.stripAtQueue` (2.455 → 2.80) and `picnic.stoppedFamily.left` (FAIL 1.15 → pass 1.49) change; **no regressions** |
+| `node --test tools/*.test.mjs` | — | 362 pass / 1 fail (the usual `originals` test) |
+
+A new `picnic` group in `recheck.mjs` adds three rows: `picnic.queueSpots`, `picnic.stripAtQueue` and `picnic.stoppedFamily.left`.
+
+Cart-height pair (`?shot=terrace&eye=cart`): `scratchpad/r3/picnic/before-terrace.png` (port 5211) and `after-terrace.png` (picnicwt served on 5213, then stopped).

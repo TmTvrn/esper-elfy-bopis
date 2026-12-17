@@ -1,0 +1,57 @@
+diff --git a/art-source/shelf-atlas/display-lab/floor/picnic-lane.js b/art-source/shelf-atlas/display-lab/floor/picnic-lane.js
+index 67b55d8..4f3292b 100644
+--- a/art-source/shelf-atlas/display-lab/floor/picnic-lane.js
++++ b/art-source/shelf-atlas/display-lab/floor/picnic-lane.js
+@@ -1,16 +1,17 @@
+ // Flush enamel inlays. Two .70 m carts can stand alongside one another
+ // upstairs. The tray lane shows stacked plates instead of the pay arrow.
+-export function picnicLane({box,put},x,y,z,returns=false) {
++const {abs}=Math
++export function picnicLane({box,put},x,y,z,returns=false,length=2.25) {
+   const ink='#261941', milk='#fff4cf'
+   const band=returns?'#086378':'#a31f49'
+   const trim=returns?'#aaf5dd':'#ffb839'
+   const tile=(u,v,w,h,d,c,angle=0)=>box(x+u,y+h,z+v,w,.005,d,c,0,angle)
+   const disc=(v,h,r,c)=>put('rod',x,y+h,z+v,r,.005,r,c)
+-  tile(0,0,.86,.004,2.25,ink)
+-  tile(0,0,.81,.009,2.21,band)
++  tile(0,0,.86,.004,length,ink)
++  tile(0,0,.81,.009,length-.04,band)
+   for(const s of [-1,1]){
+-    tile(s*.375,0,.021,.014,2.21,trim)
+-    for(let j=-3;j<=3;j++)tile(s*.375,j*.312,.064,.014,.064,trim,Math.PI/4)
++    tile(s*.375,0,.021,.014,length-.04,trim)
++    for(let j=-3;j<=3;j++)if(abs(j*.312)+.046<=length/2)tile(s*.375,j*.312,.064,.014,.064,trim,Math.PI/4)
+   }
+   for(const v of [-.536,.536]){
+     disc(v,.014,.638,trim)
+diff --git a/art-source/shelf-atlas/display-lab/floor/terrace.js b/art-source/shelf-atlas/display-lab/floor/terrace.js
+index 4c9beba..4587567 100644
+--- a/art-source/shelf-atlas/display-lab/floor/terrace.js
++++ b/art-source/shelf-atlas/display-lab/floor/terrace.js
+@@ -101,8 +101,10 @@ export function terrace(api){
+   }
+ 
+   // Two 86 cm lanes end at the counter. Keep them between the cart
+-  // parking spaces, outside the clear 2.39 m promenade behind the queue.
+-  for(const s of sides)picnicLane({box,put},s*.51,0,2.35,s>0)
++  // parking spaces, outside the clear promenade behind the queue. The
++  // 1.90 m inlays keep both waiting spots at the same pitch and leave
++  // 2.80 m to the rail, so a family can stop at a table and still be passed.
++  for(const s of sides)picnicLane({box,put},s*.51,0,2.18,s>0,1.9)
+ 
+   // Snack Express satellite car. Recessed tray return and waste slot at right.
+   solid(0,.71,2.32,.94,2.47)
+diff --git a/art-source/shelf-atlas/display-lab/tools/picnic-details.test.mjs b/art-source/shelf-atlas/display-lab/tools/picnic-details.test.mjs
+index 3953e3e..d4570d4 100644
+--- a/art-source/shelf-atlas/display-lab/tools/picnic-details.test.mjs
++++ b/art-source/shelf-atlas/display-lab/tools/picnic-details.test.mjs
+@@ -24,7 +24,7 @@ function fixtures(build){
+     mesh.scale.set(w,h,d)
+     mesh.updateMatrixWorld()
+     parts.push(mesh)
+-    if(type==='box'&&h<.01&&d>2&&w>.84)lanes.push({x,y,z,w,d})
++    if(type==='box'&&h<.01&&d>1.5&&w>.84)lanes.push({x,y,z,w,d})
+   }
+   build({put,solid:()=>{},
+     box:(...args)=>put('box',...args),
