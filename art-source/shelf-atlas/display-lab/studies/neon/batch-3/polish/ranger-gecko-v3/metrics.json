@@ -1,0 +1,86 @@
+{
+  "asset": "ranger_gecko_b3_v3 (Moplurk v3)",
+  "model": "ranger_gecko",
+  "gltf_root_node_name": "ranger_gecko",
+  "study": "neon-batch-3-v3",
+  "material": "M_RangerGecko_B3_V3",
+  "materials": 1,
+  "uv_layers": 1,
+  "embedded_images": 3,
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "source_measured_from": "reimported_ranger_gecko_b3_v3.glb",
+  "triangles": 3456,
+  "raw_gltf_vertices": 5179,
+  "position_welded_vertices": 1968,
+  "raw_components": 923,
+  "position_welded_shells": 120,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "wire_edges": 0,
+  "degenerate_faces": 0,
+  "loose_verts": 0,
+  "inverted_shells": 0,
+  "shell_contact_components": 1,
+  "max_shell_gap_m": 0.0,
+  "same_shell_non_adj": 0,
+  "same_shell_shared1v": 0,
+  "same_shell_coplanar": 0,
+  "exact_uv_intersections": 0,
+  "zero_area_uv_tris": 0,
+  "oob_uvs": 0,
+  "uv_bounds_min": [
+    0.0222,
+    0.0222
+  ],
+  "uv_bounds_max": [
+    0.9778,
+    0.97588
+  ],
+  "opposing_mean_vn": 0,
+  "opposing_any_corner": 0,
+  "min_unit_mean_vn_dot_gn": 0.91386,
+  "min_corner_vn_dot_gn": 0.69525,
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.36297,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.36297,
+    0.94871
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.72594,
+    0.94871
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "comparison_vs_original": {
+    "original_raw_glb_triangles": 16276,
+    "original_unique_triangles": 8138,
+    "original_duplicate_pct": 50.0,
+    "original_shells": 82,
+    "original_dimensions_xyz": [
+      1.0,
+      0.62258,
+      0.9635
+    ],
+    "triangle_reduction_vs_raw_pct": 78.77,
+    "triangle_reduction_vs_unique_pct": 57.53
+  },
+  "check_sculpt_exit_code": 0,
+  "check_sculpt_output": [
+    "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/ranger-gecko-v3/ranger_gecko_b3_v3.glb",
+    "  3456 triangles, 5179 positions, 5179 normals, 5179 UV0",
+    "  Mesh-local XYZ [-0.5, 0, -0.362971] to [0.5, 0.948713, 0.362971], size [1, 0.948713, 0.725943]",
+    "  3 embedded images baseColor \u2192 #2 image/png 1024\u00d71024, metallicRoughness \u2192 #1 image/png 1024\u00d71024, normal \u2192 #0 image/png 1024\u00d71024, occlusion \u2192 #1 image/png 1024\u00d71024"
+  ]
+}
