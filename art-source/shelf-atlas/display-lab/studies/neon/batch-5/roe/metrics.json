@@ -1,0 +1,298 @@
+{
+  "asset": "roe_b5",
+  "model": "roe",
+  "gallery_id": 769,
+  "study": "neon-batch-5",
+  "source_of_metrics": "reimported_glb_and_preflight",
+  "gltf_root_node_name": "roe",
+  "extras": {
+    "model": "roe",
+    "study": "neon-batch-5",
+    "expected_assemblies": 8
+  },
+  "expected_assemblies": 8,
+  "contact_components": 8,
+  "triangles": 4210,
+  "raw_gltf_vertices": 3064,
+  "welded_1e5_vertices": 2265,
+  "welded_1e5_shells": 84,
+  "materials": 1,
+  "material_names": [
+    "M_Roe_B5"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "texture_resolution": "1024x1024",
+  "file_size_bytes": 2068784,
+  "bbox_min_blender_xyz": [
+    -0.443824,
+    -0.195907,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.443824,
+    0.195907,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.887648,
+    0.391815,
+    1.0
+  ],
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.723747,
+    "min_dot_corner": 0.384947,
+    "degenerate_faces": 0
+  },
+  "welded_topology": {
+    "welded_verts": 2265,
+    "welded_shells": 84,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "main_assembly_max_internal_gap_m": 0.0,
+  "min_inter_assembly_float_gap_m": 0.01999,
+  "assembly_breakdown": [
+    {
+      "assembly_index": 0,
+      "role": "main_roe_figure",
+      "shell_count": 77,
+      "triangles": 3790,
+      "centroid_xyz": [
+        -0.20207,
+        -0.0453,
+        0.47134
+      ],
+      "bbox_min_xyz": [
+        -0.44382,
+        -0.19329,
+        0.0
+      ],
+      "bbox_max_xyz": [
+        0.15759,
+        0.19591,
+        0.94166
+      ],
+      "float_gap_to_main_m": 0.0,
+      "float_gap_to_nearest_assembly_m": 0.02779
+    },
+    {
+      "assembly_index": 1,
+      "role": "floating_orange_marble_1",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.10959,
+        -0.10656,
+        0.64459
+      ],
+      "bbox_min_xyz": [
+        0.0786,
+        -0.13733,
+        0.61511
+      ],
+      "bbox_max_xyz": [
+        0.14058,
+        -0.0758,
+        0.67407
+      ],
+      "float_gap_to_main_m": 0.02779,
+      "float_gap_to_nearest_assembly_m": 0.022
+    },
+    {
+      "assembly_index": 2,
+      "role": "floating_orange_marble_2",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.17204,
+        -0.12067,
+        0.70099
+      ],
+      "bbox_min_xyz": [
+        0.13405,
+        -0.15838,
+        0.66486
+      ],
+      "bbox_max_xyz": [
+        0.21003,
+        -0.08295,
+        0.73712
+      ],
+      "float_gap_to_main_m": 0.08204,
+      "float_gap_to_nearest_assembly_m": 0.022
+    },
+    {
+      "assembly_index": 3,
+      "role": "floating_orange_marble_3",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.2365,
+        -0.13477,
+        0.76343
+      ],
+      "bbox_min_xyz": [
+        0.19951,
+        -0.17148,
+        0.72825
+      ],
+      "bbox_max_xyz": [
+        0.27349,
+        -0.09805,
+        0.79862
+      ],
+      "float_gap_to_main_m": 0.16616,
+      "float_gap_to_nearest_assembly_m": 0.02177
+    },
+    {
+      "assembly_index": 4,
+      "role": "floating_orange_marble_4",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.29491,
+        -0.14786,
+        0.82386
+      ],
+      "bbox_min_xyz": [
+        0.26192,
+        -0.18061,
+        0.79249
+      ],
+      "bbox_max_xyz": [
+        0.3279,
+        -0.11511,
+        0.85524
+      ],
+      "float_gap_to_main_m": 0.25281,
+      "float_gap_to_nearest_assembly_m": 0.02177
+    },
+    {
+      "assembly_index": 5,
+      "role": "floating_orange_marble_5",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.34527,
+        -0.15894,
+        0.88228
+      ],
+      "bbox_min_xyz": [
+        0.31628,
+        -0.18772,
+        0.8547
+      ],
+      "bbox_max_xyz": [
+        0.37426,
+        -0.13016,
+        0.90986
+      ],
+      "float_gap_to_main_m": 0.33383,
+      "float_gap_to_nearest_assembly_m": 0.02044
+    },
+    {
+      "assembly_index": 6,
+      "role": "floating_orange_marble_6",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.38757,
+        -0.168,
+        0.93465
+      ],
+      "bbox_min_xyz": [
+        0.36358,
+        -0.19182,
+        0.91183
+      ],
+      "bbox_max_xyz": [
+        0.41156,
+        -0.14418,
+        0.95747
+      ],
+      "float_gap_to_main_m": 0.4027,
+      "float_gap_to_nearest_assembly_m": 0.01999
+    },
+    {
+      "assembly_index": 7,
+      "role": "floating_orange_marble_7",
+      "shell_count": 1,
+      "triangles": 60,
+      "centroid_xyz": [
+        0.42383,
+        -0.17606,
+        0.98098
+      ],
+      "bbox_min_xyz": [
+        0.40384,
+        -0.19591,
+        0.96196
+      ],
+      "bbox_max_xyz": [
+        0.44382,
+        -0.15621,
+        1.0
+      ],
+      "float_gap_to_main_m": 0.45886,
+      "float_gap_to_nearest_assembly_m": 0.01999
+    }
+  ],
+  "zero_earth_animal_audit": {
+    "shoe_pins_replaced_with": "abstract pale driftwood-pebble oval toggles with kelp cord tie",
+    "fishbone_present": false,
+    "animal_silhouettes_present": false
+  },
+  "comparison_vs_original": {
+    "original_triangles": 42009,
+    "new_triangles": 4210,
+    "reduction_pct": 89.98,
+    "original_dims_blender": [
+      0.92917,
+      0.47401,
+      1.0
+    ],
+    "new_dims_blender": [
+      0.887648,
+      0.391815,
+      1.0
+    ]
+  },
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/batch-5/roe/roe_b5.glb",
+      "  4210 triangles, 3064 positions, 3064 normals, 3064 UV0",
+      "  Mesh-local XYZ [-0.443824, 0, -0.195907] to [0.443824, 1, 0.195907], size [0.887648, 1, 0.391815]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  }
+}
