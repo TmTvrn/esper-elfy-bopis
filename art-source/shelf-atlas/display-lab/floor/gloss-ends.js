@@ -32,7 +32,7 @@ function ornaments({put,box,ball}){
 // Palace Charms. The bow, three atomizers and heart-shaped glass echo
 // the open vanity in study 142. The two doll stands swivel on the lid.
 export function mirrorEnd(kit){
-  const {box,put,ball,figure,logo}=kit
+  const {box,put,ball,figure,logo,label}=kit
   const {oval,disk,line,sparkle}=ornaments(kit)
   const ruby='#b9104a',red='#ef1c56',rose='#f95580',shell='#ffbecf',petal='#ff80aa'
   const plum='#492345',berry='#8e2d64',orchid='#c582ec',lilac='#dfc0ff',mint='#6fe5c7'
@@ -97,11 +97,13 @@ export function mirrorEnd(kit){
   box(0,.659,.269,1.767,.051,.482,rose)
   box(0,.672,.515,1.758,.018,.019,peach)
   for(const s of [-1,1]){
-    put('rod',s*.578,.712,.287,.551,.055,.454,honey)
-    put('rod',s*.578,.743,.287,.525,.029,.431,s<0?orchid:mint)
+    put('rod',s*.578,.712,.287,.551,.055,.48,honey)
+    put('rod',s*.578,.743,.287,.525,.029,.456,s<0?orchid:mint)
+    box(s*.578,.717,.5,.48,.076,.062,honey)
+    label(s<0?'LADY GLOSS':'TIDE COUNTESS',s*.578,.717,.535,0,.465,.066,plum,ivory)
   }
   figure('lady_gloss_3d',-.578,.758,.303,.816,-.035)
-  figure('tide_contessa_3d',.578,.758,.291,.727,-.275)
+  figure('tide_contessa_3d',.578,.758,.308,.691,-.275)
   // The perfume bulbs all point away from the center of the compact.
   for(const [i,c] of [mint,orchid,peach].entries()){
     const x=(i-1)*.194,z=i===1?.323:.212,h=i===1?.134:.168

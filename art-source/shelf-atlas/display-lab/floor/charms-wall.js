@@ -137,10 +137,35 @@ function build({box,put,ball,logo,label,art,figure}){
   label('NACRE',0,2.21,1.454,0,.836,.197,midnight,pearl)
   figure('nacre',.096,2.435,.889,2.049,.02)
 
-  // Two rising flights offer six smaller dolls. Each intervening tread
-  // projects towards the viewer, clear of the long skirts either side.
+  // Follow Opaline's spectral shards up the stairs to Prism Heddle's
+  // loom. The last step shows the finished six-strand pendant.
+  function pendant(x,y,z){
+    const edge=.134,h=y+.409
+    post(x,y+.019,z,.468,.038,.311,gold)
+    post(x,y+.049,z,.403,.024,.267,pool)
+    post(x,y+.328,z,.036,.567,.036,brass)
+    oval(x,h+.289,z+.011,.115,.132,.032,gold)
+    oval(x,h+.289,z+.031,.061,.076,.023,ink)
+    for(const [w,v,c] of [[.431,.028,gold],[.391,.052,midnight]])
+      box(x,h,z+v,w,w,.038,c,0,0,PI/4)
+    // Coordinates along and across the bias of the fabric. The gold
+    // ferrules bind the two ends. Every other crossing comes forward.
+    const colors=[rose,peach,gold,aqua,lilac,opal]
+    function silk(u,v,side,length,depth,tint){
+      box(x+side*(u-v),h+u+v,z+depth,.064,length,.02,tint,0,0,side*PI/4)
+    }
+    for(let i=-1;i<=1;i++)for(const side of [-1,1]){
+      const u=i*.087,tint=colors[i+1+(side>0?3:0)]
+      silk(u,0,side,.379,side>0?.106:.082,tint)
+      for(const t of [-edge,edge])ball(x+side*(u-t),h+u+t,z+.104,.048,pearl)
+      if(side<0)for(let j=-1;j<=1;j++)if((i+j)%2===0)
+        silk(u,.087*j,side,.095,.13,tint)
+    }
+    jewel(x,h-.322,z+.084,.101,.144,lilac)
+    for(const s of [-1,1])star(x+s*.29,h+.155,z+.083,.128)
+  }
   const flights=[
-    [['opaline',.623,-.14,rose],['prism_heddle',.774,.15,aqua],['sillage',.704,-.42,lilac]],
+    [['opaline',.623,-.14,rose],['prism_heddle',.774,.15,aqua],[null,0,0,lilac]],
     [['blush',.866,-.26,rose],['rime',.845,-.1,aqua],['veil',.778,-.06,lilac]]
   ]
   for(const [side,row] of flights.entries()){
@@ -163,7 +188,8 @@ function build({box,put,ball,logo,label,art,figure}){
       post(x,y-.012,v,w-.044,.024,d-.047,pearl)
       if(i%2)continue
       const [id,size,a,c]=row[i/2]
-      figure(id,x,y+.001,v,size,a)
+      if(id)figure(id,x,y+.001,v,size,a)
+      else pendant(x,y,v)
       if(i)jewel(x,1.992+h/2,v+.126,.212,.256,c)
     }
 

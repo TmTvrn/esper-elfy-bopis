@@ -68,7 +68,7 @@ const choices={
   dozer:['front42','The blanket fort names the sleepy bear. Preserve its window role.'],
   meridian_ask:['front37','The compass and dividers suit the explorer. Check both rail copies before a change.'],
   deepvein_kol:['minerals','The miner belongs with the specimens. Crystal couriers is the Deep Glow window.'],
-  sillage:['front6','The perfume bottle fits the bow display.'],
+  sillage:['island-compact','The diamond stopper echoes the perfume atomizers on the Dress Circle compact. The bow display shows the same scent.'],
   plumb_deepwell:['front28','The orbiting ball explains the marble lift.'],
   lustre_wane:['oddle','Oddle stocks the moon pair. The new crescent pennant echoes the gatekeeper’s fleece mitt.'],
   knuckle_vesper:['front36','The blazing fists illustrate Power punch. Keep two opponents at Two Player until a substitute exists.'],
@@ -91,13 +91,14 @@ const choices={
   thunderbell_3d:['orchestraKits','The bell belongs with the instrument sets.'],
   tolling_hollow_small_3d:['organ','The small bell is a component shared by two instrument assemblies.'],
   copycat_marcel_3d:['tricks','The mirror act is built around the mimic.'],
-  lady_gloss_3d:['island-compact','The compact gives Lady Gloss a full stage. Check the second mirror and its glass component together.'],
+  lady_gloss_3d:['vanity','The Heart mirror keeps Lady Gloss beside her matching reflection.'],
   midas_jinn_3d:['front44','The wish-granting jinn explains Roll for a wish.']
 }
 
 // These associations are deliberate. Department IDs alone conflate
 // Two Player with Replay Royale and omit attractions like the Soft Studio rack.
 const related={
+  'island-compact':['front6'],
   oddle:['front40'],signal:['front9'],optics:['front21'],forge:['front13'],fold:['front14'],quarry:['front22'],
   invent:['front29'],bubbles:['bubble-tricks'],sports:['orbitAisle'],heroes:['front35'],
   motor:['front25','front3'],patchwork:['studio'],'island-bookhouse':['story-end'],

@@ -132,6 +132,29 @@ function runway({box}){
   for(let i=-2;i<=2;i++)box(i*.16,.035,1.115,.082,.007,.082,i?peach:mint,0,pi/4)
 }
 
+// The same three perfume minis sit in the Dress Circle window and in
+// Sillage's take-home case. Scale the bottles and their gold fittings
+// together so the fluted middle bottle always clears the top shelf.
+export function scentTrio(emit,side,X,Y,Z,scale=1){
+  const put=(type,x,y,z,w,h,d,c,rx,ry,rz)=>
+    emit(type,X+x*scale,Y+y*scale,Z+z*scale,w*scale,h*scale,d*scale,c,rx,ry,rz)
+  const box=(...args)=>put('box',...args)
+  const oval=(x,y,z,w,h,d,c,a=0)=>put('bead',x,y,z,w,h,d,c,0,0,a)
+  const colors=side<0?[mint,lilac,peach]:[pink,mint,rose]
+  for(let i=0;i<3;i++){
+    const x=(i-1)*.235*side,b=i*.041,c=colors[i]
+    if(i)box(x,b/2,0,.218,b,.263,side<0?rose:lilac)
+    put('rod',x,b+.016,0,.194,.032,.172,gold)
+    if(i===1){
+      for(let j=-2;j<=2;j++)oval(x+.03*j,b+.089,.006,.062,.134,.156,c,-j*.142)
+    }else put('gem',x,b+.091,0,.202,.174,.163,c)
+    put('rod',x,b+.171,0,.058,.069,.06,gold)
+    box(x+side*.044,b+.199,0,.102,.016,.019,gold)
+    oval(x+side*.084,b+.198,0,.067,.048,.055,c)
+    put('bulb',x-.021,b+.122,.074,.02,.02,.02,cream)
+  }
+}
+
 // 06 · Dress Circle, perfume bows. Two champagne-gold stepped trays,
 // with the different squeeze bulbs and faceted glass from vanity 142.
 export function fashion(kit){
@@ -159,7 +182,8 @@ export function fashion(kit){
       kit.put('bead',u,2.661,-1.931,.385,.166,.035,base)
       kit.ball(u,2.551,-1.925,.043,cream)
     }
-    const {box,put,oval,disk,strip,ball,figure,star}=wing(kit,2.527*side,.021,-side*.365)
+    const yaw=-side*.365
+    const {box,put,oval,disk,strip,ball,figure,star}=wing(kit,2.527*side,.021,yaw)
     // Fix the cantilever to the side return well above the two posters.
     kit.box(side*2.865,1.513,.142,.307,.074,.234,wine)
     // Two velvet streamers with a split end under each scent tray.
@@ -189,20 +213,10 @@ export function fashion(kit){
     box(0,1.907,-.034,.673,.064,.315,base)
     box(0,1.921,.126,.694,.027,.023,gold)
     figure(left?'perfumoan':'sillage',0,1.939,.094,.469,left?-.557:-.213)
-    // Three miniature scent bottles cascade up toward the alcove wall.
-    for(let i=0;i<3;i++){
-      const x=(i-1)*.235*side,b=1.543+i*.041
-      const c=(left?[mint,lilac,peach]:[pink,mint,rose])[i]
-      if(i)box(x,(1.54+b)/2,.099,.218,b-1.54,.263,glaze)
-      put('rod',x,b+.016,.109,.194,.032,.172,gold)
-      if(i===1){
-        for(let j=-2;j<=2;j++)oval(x+.03*j,b+.089,.115,.062,.134,.156,c,-j*.142)
-      }else put('gem',x,b+.091,.108,.202,.174,.163,c)
-      put('rod',x,b+.171,.108,.058,.069,.06,gold)
-      box(x+side*.044,b+.199,.11,.102,.016,.019,gold)
-      oval(x+side*.084,b+.198,.11,.067,.048,.055,c)
-      ball(x-.021,b+.122,.183,.02,cream)
-    }
+    box(0,1.905,.143,.598,.096,.029,gold)
+    kit.label(left?'PERFUMOAN':'SILLAGE',2.527*side+.161*Math.sin(yaw),1.905,.021+.161*Math.cos(yaw),
+      yaw,.572,.075,plum,cream)
+    scentTrio(put,side,0,1.541,.109)
   }
   skirt.ball(0,.254,.111,.098,gold)
 }

@@ -2,6 +2,7 @@
 // the approaching aisle so that the relationship to the stock is visible.
 import { featureKit } from './feature-kit.js'
 import { islandCasts } from './island-casts.js'
+import { scentTrio } from './jewel-fronts.js'
 import { airMail, twoPlayer, paperCastle } from './story-island.js'
 import { STEP } from './levels.js'
 
@@ -698,15 +699,15 @@ function jewels({rack,hero,put,box,disk,banner,ball,figure,logo}){
   for(const k of [-1,1])disk(1.443+k*.257,2.221,.59,.041,.203,.041,gold)
 }
 
-function vanity({rack,hero,box,disk,bead,ball,put,logo,figure}){
+function vanity({rack,hero,box,disk,bead,ball,put,logo,figure,label}){
   const packs=inventory(44,5,6,9,10,11,12)
   const boutique=rack(-1.127,-.112,1.198,1.86,5,.583,packs,berry,pink,2)
   const h=rack(.612,-.084,2.175,1.934,2,.469,packs,plum,pink,4)
   hero(.598,h,-.129,1.935,-.091)
-  // The compact's open powder well becomes a little music-box stage.
-  // Inset stones follow the gilt rim below the sweep of the skirt.
+  // The perfume bow window leads to Sillage's fitted atomizer set.
+  // Inset stones follow the gilt rim of the open powder well.
   const stage=.553,well=.318
-  disk(stage,1.504,well,.494,.089,.445,gold)
+  disk(stage,1.523,well,.494,.031,.445,gold)
   disk(stage,1.596,well,.616,.115,.514,berry)
   disk(stage,1.662,well,.637,.035,.533,gold)
   disk(stage,1.685,well,.568,.023,.488,pink)
@@ -715,7 +716,10 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure}){
     if(j%2)ball(x,1.598,z,.044,paper)
     else put('gem',x,1.598,z,.078,.091,.047,mint,0,a)
   }
-  figure('lady_gloss_3d',stage,1.696,well,.862,.061)
+  figure('sillage',stage,1.697,well,.862,-.417)
+  box(stage,1.646,.601,.202,.067,.124,gold)
+  box(stage,1.646,.683,.673,.16,.055,gold)
+  label('SILLAGE',stage,1.646,.714,0,.628,.129,ink,paper)
   // Dressing-room bulbs wrap the open compact. On the reverse a second
   // row frames the gilt silhouette and the drop of a pendant.
   for(let i=0;i<21;i++){
@@ -730,19 +734,25 @@ function vanity({rack,hero,box,disk,bead,ball,put,logo,figure}){
     put('gem',x,y,-.761,.262,.386,.248,k?mint:gold)
     ball(x,y-.193,-.76,.108,paper)
   }
-  for(let i=0;i<5;i++){
-    const u=-.337+i*.462
-    disk(u,h+.056,.84,.335,.114,.335,gold)
-    const c=[pink,berry,mint,plum,cherry][i]
-    disk(u,h+.115,.84,.265,.031,.265,c)
-    if(i%2===0){
-      bead(u,h+.234,.84,.235,.252,.16,c)
-      disk(u,h+.362,.84,.087,.093,.087,gold)
-      put('gem',u,h+.427,.84,.154,.122,.121,paper)
-      disk(u,h+.087,-.974,.217,.173,.197,c)
-      disk(u,h+.199,-.974,.195,.058,.18,gold)
-    }
+  // A tasselled squeeze bulb like the one in Gallery 504. The little
+  // fitted case opposite repeats the three samplers on the window tray.
+  const bulb=-.201
+  disk(bulb,h+.03,.621,.347,.06,.301,gold)
+  put('gem',bulb,h+.196,.621,.383,.362,.308,'#d4afff')
+  disk(bulb,h+.331,.621,.124,.086,.123,gold)
+  box(bulb-.037,h+.384,.621,.247,.028,.031,gold)
+  bead(bulb+.157,h+.384,.621,.172,.128,.16,berry)
+  ball(bulb+.194,h+.409,.67,.053,pink)
+  for(let i=-1;i<=1;i++){
+    bead(bulb+.222+.019*i,h+.278,.644,.028,.161,.028,i?berry:pink,0,0,.181*i)
+    const u=.587+.924*i
+    disk(u,h+.087,-.974,.217,.173,.197,[pink,mint,cherry][i+1])
+    disk(u,h+.199,-.974,.195,.058,.18,gold)
   }
+  box(1.401,h+.044,.741,.557,.088,.283,plum)
+  box(1.401,h+.078,.741,.565,.028,.295,gold)
+  box(1.401,h+.203,.605,.558,.319,.032,plum)
+  scentTrio(put,1,1.401,h+.092,.741,.755)
   // Three tiers of fashion in 044 become a lit bay window on the tall
   // rack. Each side displays a different miniature dress on a brass form.
   for(const k of [-1,1]){
