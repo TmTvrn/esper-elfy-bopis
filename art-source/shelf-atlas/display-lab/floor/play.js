@@ -6,6 +6,13 @@ import { presentStock, addStampPreviews } from './presentation.js'
 import { addVendors } from './vendor-live.js'
 import { solweftView, returnView } from './solweft.js'
 import { solweftGame } from './solweft-game.js'
+import { gardenCanopy, canopyView } from './garden-canopy.js'
+import { gooMix } from './goo-mix.js'
+import { mixView } from './goo-shelf.js'
+import { patchbayView } from './patchbay.js'
+import { patchbaySynth } from './patchbay-synth.js'
+import { salvageLine } from './salvage-line.js'
+import { salvageView } from './salvage.js'
 import { listeningView } from './listening-table.js'
 import { listeningSong } from './listening-table-song.js'
 import { picnicSong } from './picnic-song.js'
@@ -122,6 +129,10 @@ if(visitRoom) {
     ? 'Choose Explore store. Find the sunrise across both cushions, then sidestep until the three garden rings form a single spiral.'
     : visitRoom==='listening'
     ? 'Choose Explore store. Listen as the violet tip adds notes and the pearl tip lifts them away.'
+    : visitRoom==='patchbay'
+    ? 'Choose Explore store. Face the synth, press E to play a chord, then step sideways and play again to hear it bend.'
+    : visitRoom==='salvage'
+    ? 'Choose Explore store. Follow one piece of scrap from the digging tray to the forklift.'
     : visitRoom==='cargo'
     ? 'Choose Explore store. Walk toward the shutter and press 2 or 3 inside. Leave through the same shutters and follow the aisle into the store.'
     : 'Choose Explore store to start here. Press O for the lift, Q for checkout, X for snacks or U for the pickup room.'
@@ -198,6 +209,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   const moving=[]
   moving.push(listeningSong({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(solweftGame({scene,track,player,reduced}))
+  moving.push(gardenCanopy({scene,track,reduced}))
+  moving.push(gooMix({scene,track,player,reduced}))
+  moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
+  moving.push(salvageLine({scene,track,reduced}))
   const vendors=addVendors(scene,track,moving,reduced).then(paint)
   vendors.catch(e=>console.error('Vendor displays',e))
   const theater=addJawbox(scene,track,moving,reduced).then(paint)
@@ -574,6 +589,10 @@ for(const [key,{x,z,y=0,yaw,pitch}] of Object.entries(places)){
 views.lanternLift={from:[shaft.x,1.62,10.84],to:[shaft.x,2.183,8.54]}
 views.listening=listeningView
 views.solweft=solweftView
+views.canopy=canopyView
+views.mix=mixView
+views.patchbay=patchbayView
+views.salvage=salvageView
 views.solweftReturn=returnView
 const atCart=query.has('shot') && query.get('eye')==='cart'
 for(const b of bays) {

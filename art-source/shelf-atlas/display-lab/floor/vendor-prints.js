@@ -1,7 +1,13 @@
 import {vendorPrints} from './vendor-counter.js'
 import {listeningPrints} from './listening-table.js'
 import {solweftPrints} from './solweft.js'
+import {gooPrints} from './goo-shelf.js'
+import {patchbayPrints} from './patchbay.js'
+import {salvagePrints} from './salvage.js'
 
 // The lab server and renderer share a closed list of installed print files.
-export const prints=[...vendorPrints,...listeningPrints,...solweftPrints]
+export const prints=[
+  ...vendorPrints,...listeningPrints,...solweftPrints,
+  ...gooPrints,...patchbayPrints,...salvagePrints
+]
 export const printIds=[...new Set(prints.map(p=>p.vendor))]

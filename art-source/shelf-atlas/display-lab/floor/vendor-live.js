@@ -109,7 +109,8 @@ export async function addVendors(scene,track,moving,reduced){
     map.colorSpace=SRGBColorSpace
     map.anisotropy=4
     const copies=prints.filter(print=>print.vendor===vendor)
-    const faces=new InstancedMesh(plane,new MeshBasicMaterial({map}),copies.length)
+    // Cutout logos reveal the frame behind them without sorting the shelf as glass.
+    const faces=new InstancedMesh(plane,new MeshBasicMaterial({map,alphaTest:.45}),copies.length)
     faces.name=vendor+' • signs and pack faces'
     copies.forEach(({x,y,z,size,w=size,h=size,yaw=0},i)=>{
       stamp.position.set(x,y,z)

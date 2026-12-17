@@ -13,6 +13,8 @@ import { checkout, checkoutStop } from './checkout.js'
 import { listeningTable, listeningStop } from './listening-table.js'
 import { solweft, solweftStop } from './solweft.js'
 import { tastingCounter, tastingStop } from './vendor-counter.js'
+import { patchbay, patchbayStop } from './patchbay.js'
+import { salvageBench, salvageStop } from './salvage.js'
 import { snacks, snackStop } from './snacks.js'
 import { staff, staffStops } from './staff.js'
 import { arrival, arrivalStops } from './arrival.js'
@@ -24,7 +26,8 @@ export const shuttleStop={name:'Luna Line', x:0,z:-25,yaw:0,pitch:.245}
 const [crew,sun,moon,lounge,office,picking,packing,stockroom,receiving,dock,truck]=staffStops
 export const visitRooms={
   holding:holdingStop, snacks:snackStop, checkout:checkoutStop, guest:guestStop,
-  tasting:tastingStop, listening:listeningStop, solweft:solweftStop,
+  tasting:tastingStop, listening:listeningStop, solweft:solweftStop, patchbay:patchbayStop,
+  salvage:salvageStop,
   shuttle:shuttleStop, terrace:terraceStop, lanternLift:liftStop, lounge, receiving,
   cargo:{name:'Freight Lift',x:-31.90,z:40.42,yaw:Math.PI,pitch:.14}
 }
@@ -45,6 +48,8 @@ export function buildSite(overrides) {
   tastingCounter(api)
   listeningTable(api)
   solweft(api)
+  patchbay(api)
+  salvageBench(api)
   checkout(api)
   markCounterWalk(api)
   guest(api)

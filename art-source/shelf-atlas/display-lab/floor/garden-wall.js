@@ -1,30 +1,15 @@
 // Little Wild, scene 005. A brass-edged greenhouse with a hollow tree
-// village, a pocket-sized mushroom garden and its own magnifying lens.
+// village, a working Stem & Soil miniature and its own magnifying lens.
 const pine='#123d36',fern='#238054',lime='#97ca42',mint='#86dfbe',sky='#bee5bf'
-const cream='#fff2c9',sun='#ffd34e',orange='#ff802d',scarlet='#f65131',brass='#d8903e'
-const bark='#67362e',cedar='#ad6036',half=Math.PI/2
+const cream='#fff2c9',sun='#ffd34e',orange='#ff802d',brass='#d8903e'
+const bark='#67362e',cedar='#ad6036'
 const flower='potbloom',stone='garden_sentry'
 
 function habitat({put,box,ball,art,figure,logo,label}){
   const slab=(x,y,v,w,h,c)=>box(x,y,v/2+.019,w,h,v-.038,c)
   const oval=(x,y,v,w,h,d,c,a=0)=>put('bead',x,y,v,w,h,d,c,0,0,a)
-  const disk=(x,y,v,d,t,c)=>put('rod',x,y,v,d,t,d,c,half)
   const rail=(x,y,u,h,v,t,c)=>box((x+u)/2,(y+h)/2,v,Math.hypot(x-u,y-h)+.012,t,t,c,0,0,Math.atan2(h-y,u-x))
   const print=(id,x,y,v,w,h)=>art('005-0'+id,x,y,v,0,w,h)
-  function caps(x,y,v,k){
-    put('rod',x,y+k*.281,v,.188*k,.559*k,.188*k,cream)
-    oval(x,y+k*.609,v,.757*k,.414*k,.707*k,scarlet)
-    ball(x-.116*k,y+.701*k,v+.273*k,.12*k,cream)
-    ball(x+.172*k,y+.648*k,v+.271*k,.083*k,sun)
-  }
-  function bloom(x,y,v,d,c){
-    for(let i=0;i<10;i++){
-      const a=Math.PI*i/5
-      oval(x+Math.sin(a)*.297*d,y+Math.cos(a)*.297*d,v,d*.183,d*.403,.108,c,-a)
-    }
-    disk(x,y,v+.062,d*.349,.092,bark)
-    disk(x,y,v+.115,d*.21,.029,brass)
-  }
   function kits(x,y,v,w,h,ids){
     const dx=w/ids.length
     for(const [i,id] of ids.entries()){
@@ -87,9 +72,24 @@ function habitat({put,box,ball,art,figure,logo,label}){
   }
   put('gem',peak,6.025,1.047,.389,.539,.234,orange)
   logo('garden',-.227,5.048,1.524,4.282,1.376)
-  bloom(-2.139,4.218,1.169,1.016,sun)
-  bloom(-2.38,3.683,1.286,.489,orange)
-  bloom(2.164,4.768,1.201,.917,scarlet)
+  // The cabinet cross-section continues the gold stem into the root box.
+  // Keep it set back from the frame of the magnifier on its left.
+  box(2.293,3.345,1.407,.748,1.891,.129,pine)
+  box(2.293,3.345,1.471,.689,1.826,.087,brass)
+  box(2.293,3.573,1.516,.621,1.304,.039,cream)
+  label('STEM',2.293,3.739,1.54,0,.624,.232,cream,pine)
+  label('&',2.293,3.499,1.54,0,.262,.211,cream,cedar)
+  label('SOIL',2.293,3.261,1.54,0,.624,.232,cream,pine)
+  box(2.293,2.702,1.516,.621,.411,.039,bark)
+  for(const s of [-1,1]){
+    const y=2.795+.034*s,x=2.297+s*.139
+    rail(2.297,y,x,y-.062,1.549,.021,cream)
+    rail(x,y-.062,x+s*.083,y-.171,1.549,.016,cream)
+    rail(x,y-.062,x-s*.053,y-.119,1.549,.015,cream)
+  }
+  rail(2.297,3.097,2.297,2.668,1.554,.029,sun)
+  rail(2.297,2.668,2.331,2.567,1.554,.019,cream)
+  rail(2.293,3.928,2.187,4.301,1.556,.034,fern)
 
   // A winding flight of planks climbs the tree. The lantern windows
   // look through a roof of overlapping leaves to the habitat below.
@@ -114,16 +114,13 @@ function habitat({put,box,ball,art,figure,logo,label}){
   }
   ball(tree,4.488,.768,.163,sun)
 
-  // The big pair stand in the open on moss. A brass magnifier frames
-  // the smallest fungi, repeating the tool sold in the box just below.
+  // Keep the miniature's tray visible underneath its larger sibling.
   for(const [x,w,h,c,model,size,a] of [[-1.632,1.674,.199,fern,flower,1.724,.131],[-.054,1.418,.296,lime,stone,1.344,-.183]]){
     put('rod',x,1.838+h/2,.815,w,h,1.341,c)
     figure(model,x,1.838+h,.883,size,a)
   }
-  for(let i=0;i<15;i++)oval(-2.379+.339*i,1.894,1.407,.388,.162+.107*Math.sin(i*1.585),.297,i%2?lime:fern)
-  caps(.727,1.887,1.251,.529)
-  caps(1.323,1.901,1.186,.692)
-  caps(1.674,1.926,1.245,.412)
+  for(let i=0;i<15;i++)if(i<10||i>12)
+    oval(-2.379+.339*i,1.894,1.407,.388,.162+.107*Math.sin(i*1.585),.297,i%2?lime:fern)
   const lens=(i)=>[1.426+.464*Math.sin(i*Math.PI/8),2.247+.464*Math.cos(i*Math.PI/8)]
   for(let i=0;i<16;i++)rail(...lens(i),...lens(i+1),1.462,.076,brass)
   rail(...lens(5),2.471,1.892,1.457,.164,pine)
