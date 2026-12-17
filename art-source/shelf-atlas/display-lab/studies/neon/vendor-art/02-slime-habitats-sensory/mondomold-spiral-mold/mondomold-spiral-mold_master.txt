@@ -1,0 +1,23 @@
+Slug: mondomold-spiral-mold
+Job ID: toys/mondomold-spiral-mold
+Lane: 02-slime-habitats-sensory
+Tool: generate_image
+Source Prompt: art-source/shelf-atlas/display-lab/studies/astra/packaging/prompts/toys/mondomold-spiral-mold.txt
+Master File: art-source/shelf-atlas/display-lab/studies/neon/vendor-art/02-slime-habitats-sensory/mondomold-spiral-mold/mondomold-spiral-mold_master.jpg
+Aspect Ratio: 4:3
+Dimensions: 1152x864
+Format: JPEG
+Bytes: 600522
+SHA-256: 8283852d7c5974cec9811874f0c100c5895ccec1dab8c6d164b4b2c83dd32a76
+Would Benefit From 2K: false
+
+Input References (1):
+- art-source/shelf-atlas/display-lab/studies/astra/packaging/references/mondomold/mondomold-scene.png
+
+QA Status: approved_with_ref_note
+QA Note: Selected regeneration v2 (improved from concentric rings in v1 to a true continuous recessed teal spiral mold in the propped-up lid with pink dough strand laid halfway in the groove and curling toward camera). Zero people, Earth species, web graphics, or extra text. Tactile matte modeling-dough grain, torn-edge ivory label framed by yellow/purple/pink/teal dough fields, and beside the tub an indigo dough mound with pressed ring shapes and three upright teal spirals. Provenance note: pinched-dough tub lettering reads "Moindomold" because the sole supplied reference (mondomold-scene.png) itself spells the logo "Moindomold" twice; both passes inherited that exact reference wordmark.
+
+Verbatim Prompt:
+Photograph one squat modeling dough tub with its lid propped upright behind it, inner face visible. Wrap the tub in a torn-edge ivory label with “Mondomold” in softly pinched ropes of colored dough. Use big yellow, purple and pink fields from the scene to frame the lettering.
+
+Build the oversized teal coil into the lid as one recessed spiral mold. Lay a short pink strand halfway into the groove and curl its free end toward the camera. Beside the tub, show a tiny alien garden made with that same spiral, three upright coils set into an indigo dough mound with floating-ring shapes pressed into it. Keep the grain soft and matte. No people, Earth species, web graphics or extra text.
