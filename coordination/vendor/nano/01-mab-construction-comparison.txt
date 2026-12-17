@@ -1,0 +1,15 @@
+N1 · Cabinet 13 · 16:9 · construction study
+
+1  art-source/shelf-atlas/display-lab/casting/refs/mab_milktooth.jpg
+2  art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp
+3  One image containing matched front and side projections of the same Mab edition from the fit study.
+
+For input 3, run node studies/astra-kit/measure.mjs --html > /tmp/split-grins.html from art-source/shelf-atlas/display-lab with the game dependencies installed. Open the result locally. Select Mab Milktooth, record the edition and capture both views at the same scale without browser controls. Retain the guide with the study. If unavailable, defer the comparison. Only the fit study and a physical scene check can establish clearance.
+
+Prompt
+
+Show two ways to protect the outstretched fingers of one collectible. Give me a quiet industrial design sheet on pale grey in landscape 16:9. Left half, one blister front and its narrow right profile. Right half, one folding carton front and its narrow right profile. All four views orthographic on a common baseline, same diffuse top light. Follow image 3 for every pose, depth and proportion. The front board is 658.67 units wide and 735 high, with the plinth top at 123 and a 102-high header. Keep the hanger slot within the board.
+
+Image 1 governs identity. Mold the split pearly head with staring eyes, zipper mouth and gold bows. Preserve the raised finger and delicate tooth ring on the viewer’s left, the long reaching hand, worn dress and red shoes. Keep the original alien anatomy. Put the small “SPLIT GRINS” mark from image 2 in the center of each plum header beneath the slot and only “MAB MILKTOOTH” in ivory on each front plinth.
+
+On the left, a single clear formed shell has a wide flat optical face, rounded shoulders clearing both hands and a thin flange sealed against flat plum board. On the right, fold plum board into rails and roof around a tall clear window. Give its low removable stage a side pull tab. Let a pencil-thin reflection turn around each return so the difference shows in profile. Keep glare clear of eyes, teeth and fingers. No printed character art, new mascots, scenery, measurements, captions, props or floating parts.
