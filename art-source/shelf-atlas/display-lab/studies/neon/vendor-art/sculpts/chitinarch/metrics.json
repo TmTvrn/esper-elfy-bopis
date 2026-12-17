@@ -1,0 +1,613 @@
+{
+  "asset": "chitinarch",
+  "display_name": "Chitinarch",
+  "gallery_source": 84,
+  "shelf_zone": "Abyss / scenery/loop.glb",
+  "model": "chitinarch",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "chitinarch",
+  "expected_assemblies": 1,
+  "uv_gutter_dilation_px": 6,
+  "triangles": 2772,
+  "raw_gltf_vertices": 2324,
+  "welded_1e5_vertices": 1462,
+  "welded_1e5_connected_shells": 38,
+  "materials": 1,
+  "material_names": [
+    "M_Chitinarch"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "gltf_node_extras": {
+    "model": "chitinarch",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.418843,
+    -0.427246,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.418843,
+    0.427246,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.837686,
+    0.854492,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1462,
+    "welded_shells": 38,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.746763,
+    "min_dot_corner": 0.449289,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 1364252,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/chitinarch/chitinarch.glb",
+      "  2772 triangles, 2324 positions, 2324 normals, 2324 UV0",
+      "  Mesh-local XYZ [-0.418843, 0, -0.427246] to [0.418843, 1, 0.427246], size [0.837686, 1, 0.854492]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_triangles": 5744,
+    "new_triangles": 2772,
+    "triangle_reduction_pct": 51.74,
+    "original_dims_blender_xyz": [
+      0.8122,
+      0.791,
+      1.0
+    ],
+    "new_dims_blender_xyz": [
+      0.837686,
+      0.854492,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "fluted_bell",
+      "role": "iridescent_bell",
+      "verts": 272,
+      "tris": 540,
+      "vol": 0.1127519,
+      "rect": [
+        0.014,
+        0.652,
+        0.578,
+        0.986
+      ]
+    },
+    {
+      "name": "spine_plate_0",
+      "role": "iridescent_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002038,
+      "rect": [
+        0.018,
+        0.549,
+        0.1228,
+        0.634
+      ]
+    },
+    {
+      "name": "spine_plate_1",
+      "role": "iridescent_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0002737,
+      "rect": [
+        0.1308,
+        0.549,
+        0.2356,
+        0.634
+      ]
+    },
+    {
+      "name": "spine_plate_2",
+      "role": "iridescent_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003287,
+      "rect": [
+        0.2436,
+        0.549,
+        0.3484,
+        0.634
+      ]
+    },
+    {
+      "name": "spine_plate_3",
+      "role": "iridescent_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0003876,
+      "rect": [
+        0.3564,
+        0.549,
+        0.4612,
+        0.634
+      ]
+    },
+    {
+      "name": "spine_plate_4",
+      "role": "iridescent_armor",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.000388,
+      "rect": [
+        0.4692,
+        0.549,
+        0.574,
+        0.634
+      ]
+    },
+    {
+      "name": "obsidian_eye_0",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.602,
+        0.4244,
+        0.788,
+        0.518
+      ]
+    },
+    {
+      "name": "obsidian_eye_1",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.796,
+        0.4244,
+        0.982,
+        0.518
+      ]
+    },
+    {
+      "name": "obsidian_eye_2",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.602,
+        0.3228,
+        0.788,
+        0.4164
+      ]
+    },
+    {
+      "name": "obsidian_eye_3",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.796,
+        0.3228,
+        0.982,
+        0.4164
+      ]
+    },
+    {
+      "name": "obsidian_eye_4",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.602,
+        0.2212,
+        0.788,
+        0.3148
+      ]
+    },
+    {
+      "name": "obsidian_eye_5",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.796,
+        0.2212,
+        0.982,
+        0.3148
+      ]
+    },
+    {
+      "name": "obsidian_eye_6",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.602,
+        0.1196,
+        0.788,
+        0.2132
+      ]
+    },
+    {
+      "name": "obsidian_eye_7",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.796,
+        0.1196,
+        0.982,
+        0.2132
+      ]
+    },
+    {
+      "name": "obsidian_eye_8",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.602,
+        0.018,
+        0.788,
+        0.1116
+      ]
+    },
+    {
+      "name": "obsidian_eye_9",
+      "role": "obsidian_eye",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002087,
+      "rect": [
+        0.796,
+        0.018,
+        0.982,
+        0.1116
+      ]
+    },
+    {
+      "name": "under_core",
+      "role": "gunmetal_dark",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0208082,
+      "rect": [
+        0.304,
+        0.362,
+        0.578,
+        0.522
+      ]
+    },
+    {
+      "name": "cable_loop_0",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.018,
+        0.2393,
+        0.151,
+        0.342
+      ]
+    },
+    {
+      "name": "cable_loop_1",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.159,
+        0.2393,
+        0.292,
+        0.342
+      ]
+    },
+    {
+      "name": "cable_loop_2",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.3,
+        0.2393,
+        0.433,
+        0.342
+      ]
+    },
+    {
+      "name": "cable_loop_3",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.441,
+        0.2393,
+        0.574,
+        0.342
+      ]
+    },
+    {
+      "name": "cable_loop_4",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.018,
+        0.1287,
+        0.151,
+        0.2313
+      ]
+    },
+    {
+      "name": "cable_loop_5",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.159,
+        0.1287,
+        0.292,
+        0.2313
+      ]
+    },
+    {
+      "name": "cable_loop_6",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.3,
+        0.1287,
+        0.433,
+        0.2313
+      ]
+    },
+    {
+      "name": "cable_loop_7",
+      "role": "gunmetal_ribbed",
+      "verts": 44,
+      "tris": 84,
+      "vol": 0.0001866,
+      "rect": [
+        0.441,
+        0.1287,
+        0.574,
+        0.2313
+      ]
+    },
+    {
+      "name": "proboscis",
+      "role": "gunmetal_ribbed",
+      "verts": 82,
+      "tris": 160,
+      "vol": 0.0019957,
+      "rect": [
+        0.014,
+        0.362,
+        0.29,
+        0.522
+      ]
+    },
+    {
+      "name": "leg_hose_0",
+      "role": "gunmetal_ribbed",
+      "verts": 51,
+      "tris": 98,
+      "vol": 0.0009951,
+      "rect": [
+        0.018,
+        0.018,
+        0.151,
+        0.1207
+      ]
+    },
+    {
+      "name": "leg_pauldron_0",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005516,
+      "rect": [
+        0.602,
+        0.843,
+        0.7233,
+        0.982
+      ]
+    },
+    {
+      "name": "leg_knee_0",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0004724,
+      "rect": [
+        0.7313,
+        0.843,
+        0.8527,
+        0.982
+      ]
+    },
+    {
+      "name": "leg_blade_0",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005442,
+      "rect": [
+        0.8607,
+        0.843,
+        0.982,
+        0.982
+      ]
+    },
+    {
+      "name": "leg_hose_1",
+      "role": "gunmetal_ribbed",
+      "verts": 51,
+      "tris": 98,
+      "vol": 0.0009951,
+      "rect": [
+        0.159,
+        0.018,
+        0.292,
+        0.1207
+      ]
+    },
+    {
+      "name": "leg_pauldron_1",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005516,
+      "rect": [
+        0.602,
+        0.696,
+        0.7233,
+        0.835
+      ]
+    },
+    {
+      "name": "leg_knee_1",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0004724,
+      "rect": [
+        0.7313,
+        0.696,
+        0.8527,
+        0.835
+      ]
+    },
+    {
+      "name": "leg_blade_1",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005442,
+      "rect": [
+        0.8607,
+        0.696,
+        0.982,
+        0.835
+      ]
+    },
+    {
+      "name": "leg_hose_2",
+      "role": "gunmetal_ribbed",
+      "verts": 51,
+      "tris": 98,
+      "vol": 0.0009951,
+      "rect": [
+        0.3,
+        0.018,
+        0.433,
+        0.1207
+      ]
+    },
+    {
+      "name": "leg_pauldron_2",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005516,
+      "rect": [
+        0.602,
+        0.549,
+        0.7233,
+        0.688
+      ]
+    },
+    {
+      "name": "leg_knee_2",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0004724,
+      "rect": [
+        0.7313,
+        0.549,
+        0.8527,
+        0.688
+      ]
+    },
+    {
+      "name": "leg_blade_2",
+      "role": "iridescent_armor",
+      "verts": 9,
+      "tris": 14,
+      "vol": 0.0005442,
+      "rect": [
+        0.8607,
+        0.549,
+        0.982,
+        0.688
+      ]
+    }
+  ]
+}

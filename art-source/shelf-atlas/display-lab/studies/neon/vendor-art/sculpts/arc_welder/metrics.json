@@ -1,0 +1,744 @@
+{
+  "asset": "arc_welder",
+  "display_name": "Arc Welter",
+  "gallery_source": 54,
+  "category": "figure",
+  "department": "Forge",
+  "model": "arc_welder",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "arc_welder",
+  "expected_assemblies": 1,
+  "triangles": 3016,
+  "raw_gltf_vertices": 2972,
+  "welded_1e5_vertices": 1592,
+  "welded_1e5_connected_shells": 48,
+  "materials": 1,
+  "material_names": [
+    "M_ArcWelder"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "arc_welder",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.322759,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.322759,
+    0.956365
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.645518,
+    0.956365
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1592,
+    "welded_shells": 48,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.688474,
+    "min_dot_corner": 0.347856,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2923048,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/arc_welder/arc_welder.glb",
+      "  3016 triangles, 2972 positions, 2972 normals, 2972 UV0",
+      "  Mesh-local XYZ [-0.5, 0, -0.322759] to [0.5, 0.956365, 0.322759], size [1, 0.956365, 0.645518]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 5602,
+    "new_triangles": 3016,
+    "triangle_reduction_pct": 46.16,
+    "original_dims_blender_xyz": [
+      1.0,
+      0.77706,
+      0.93692
+    ],
+    "new_dims_blender_xyz": [
+      1.0,
+      0.645518,
+      0.956365
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "steel_torso",
+      "role": "steel_golem",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0311337,
+      "rect": [
+        0.773,
+        0.645,
+        0.99,
+        0.988
+      ]
+    },
+    {
+      "name": "leg_r",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0057998,
+      "rect": [
+        0.576,
+        0.512,
+        0.692,
+        0.622
+      ]
+    },
+    {
+      "name": "boot_r",
+      "role": "steel_golem",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0022324,
+      "rect": [
+        0.446,
+        0.396,
+        0.625,
+        0.498
+      ]
+    },
+    {
+      "name": "toe_r_0",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.82e-05,
+      "rect": [
+        0.014,
+        0.014,
+        0.1164,
+        0.088
+      ]
+    },
+    {
+      "name": "toe_r_1",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001163,
+      "rect": [
+        0.1284,
+        0.014,
+        0.2308,
+        0.088
+      ]
+    },
+    {
+      "name": "toe_r_2",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.82e-05,
+      "rect": [
+        0.2428,
+        0.014,
+        0.3452,
+        0.088
+      ]
+    },
+    {
+      "name": "leg_l",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0056629,
+      "rect": [
+        0.706,
+        0.512,
+        0.822,
+        0.622
+      ]
+    },
+    {
+      "name": "boot_l",
+      "role": "steel_golem",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0022324,
+      "rect": [
+        0.64,
+        0.396,
+        0.822,
+        0.498
+      ]
+    },
+    {
+      "name": "toe_l_3",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.82e-05,
+      "rect": [
+        0.3572,
+        0.014,
+        0.4596,
+        0.088
+      ]
+    },
+    {
+      "name": "toe_l_4",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001163,
+      "rect": [
+        0.4716,
+        0.014,
+        0.574,
+        0.088
+      ]
+    },
+    {
+      "name": "toe_l_5",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.82e-05,
+      "rect": [
+        0.014,
+        0.1,
+        0.1164,
+        0.174
+      ]
+    },
+    {
+      "name": "head_dome",
+      "role": "steel_golem",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0068131,
+      "rect": [
+        0.446,
+        0.512,
+        0.562,
+        0.622
+      ]
+    },
+    {
+      "name": "mask_shield",
+      "role": "welding_mask",
+      "verts": 8,
+      "tris": 12,
+      "vol": 0.0046591,
+      "rect": [
+        0.01,
+        0.645,
+        0.255,
+        0.988
+      ]
+    },
+    {
+      "name": "visor_eye",
+      "role": "electric_arc",
+      "verts": 20,
+      "tris": 36,
+      "vol": 1.04e-05,
+      "rect": [
+        0.84,
+        0.512,
+        0.99,
+        0.622
+      ]
+    },
+    {
+      "name": "coat_back",
+      "role": "orange_leather",
+      "verts": 62,
+      "tris": 120,
+      "vol": 0.0279169,
+      "rect": [
+        0.273,
+        0.645,
+        0.515,
+        0.988
+      ]
+    },
+    {
+      "name": "coat_collar",
+      "role": "orange_leather",
+      "verts": 58,
+      "tris": 112,
+      "vol": 0.0044359,
+      "rect": [
+        0.01,
+        0.512,
+        0.165,
+        0.622
+      ]
+    },
+    {
+      "name": "coat_lapel_r",
+      "role": "orange_leather",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0026435,
+      "rect": [
+        0.01,
+        0.396,
+        0.082,
+        0.498
+      ]
+    },
+    {
+      "name": "coat_lapel_l",
+      "role": "orange_leather",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0025597,
+      "rect": [
+        0.094,
+        0.396,
+        0.165,
+        0.498
+      ]
+    },
+    {
+      "name": "coat_tail_r",
+      "role": "orange_leather",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0039431,
+      "rect": [
+        0.53,
+        0.82,
+        0.755,
+        0.988
+      ]
+    },
+    {
+      "name": "coat_tail_l",
+      "role": "orange_leather",
+      "verts": 37,
+      "tris": 70,
+      "vol": 0.0037373,
+      "rect": [
+        0.53,
+        0.645,
+        0.755,
+        0.806
+      ]
+    },
+    {
+      "name": "strap_front",
+      "role": "brown_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0007077,
+      "rect": [
+        0.312,
+        0.512,
+        0.428,
+        0.622
+      ]
+    },
+    {
+      "name": "strap_back",
+      "role": "brown_strap",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0008322,
+      "rect": [
+        0.312,
+        0.396,
+        0.428,
+        0.498
+      ]
+    },
+    {
+      "name": "cable_0",
+      "role": "dark_cable",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0006373,
+      "rect": [
+        0.414,
+        0.204,
+        0.543,
+        0.28
+      ]
+    },
+    {
+      "name": "cable_1",
+      "role": "dark_cable",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0006373,
+      "rect": [
+        0.555,
+        0.204,
+        0.684,
+        0.28
+      ]
+    },
+    {
+      "name": "cable_2",
+      "role": "dark_cable",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0006373,
+      "rect": [
+        0.414,
+        0.292,
+        0.543,
+        0.368
+      ]
+    },
+    {
+      "name": "cable_3",
+      "role": "dark_cable",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0006373,
+      "rect": [
+        0.555,
+        0.292,
+        0.684,
+        0.368
+      ]
+    },
+    {
+      "name": "arm_u_r",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0059672,
+      "rect": [
+        0.014,
+        0.204,
+        0.1293,
+        0.28
+      ]
+    },
+    {
+      "name": "arm_f_r",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0037489,
+      "rect": [
+        0.1413,
+        0.204,
+        0.2567,
+        0.28
+      ]
+    },
+    {
+      "name": "cuff_r",
+      "role": "orange_leather",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0014181,
+      "rect": [
+        0.178,
+        0.512,
+        0.295,
+        0.622
+      ]
+    },
+    {
+      "name": "fist_r",
+      "role": "steel_golem",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.001386,
+      "rect": [
+        0.2687,
+        0.204,
+        0.384,
+        0.28
+      ]
+    },
+    {
+      "name": "knuckle_r_0",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.02e-05,
+      "rect": [
+        0.1284,
+        0.1,
+        0.2308,
+        0.174
+      ]
+    },
+    {
+      "name": "knuckle_r_1",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 8.02e-05,
+      "rect": [
+        0.2428,
+        0.1,
+        0.3452,
+        0.174
+      ]
+    },
+    {
+      "name": "arm_u_l",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0047429,
+      "rect": [
+        0.014,
+        0.292,
+        0.1293,
+        0.368
+      ]
+    },
+    {
+      "name": "arm_f_l",
+      "role": "steel_golem",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0037748,
+      "rect": [
+        0.1413,
+        0.292,
+        0.2567,
+        0.368
+      ]
+    },
+    {
+      "name": "cuff_l",
+      "role": "orange_leather",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0013807,
+      "rect": [
+        0.178,
+        0.396,
+        0.295,
+        0.498
+      ]
+    },
+    {
+      "name": "fist_l",
+      "role": "steel_golem",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0012737,
+      "rect": [
+        0.2687,
+        0.292,
+        0.384,
+        0.368
+      ]
+    },
+    {
+      "name": "knuckle_l_0",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.25e-05,
+      "rect": [
+        0.3572,
+        0.1,
+        0.4596,
+        0.174
+      ]
+    },
+    {
+      "name": "knuckle_l_1",
+      "role": "steel_golem",
+      "verts": 20,
+      "tris": 36,
+      "vol": 7.25e-05,
+      "rect": [
+        0.4716,
+        0.1,
+        0.574,
+        0.174
+      ]
+    },
+    {
+      "name": "rod_top",
+      "role": "dark_iron",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0003554,
+      "rect": [
+        0.604,
+        0.018,
+        0.6708,
+        0.17
+      ]
+    },
+    {
+      "name": "rod_bot",
+      "role": "dark_iron",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0003591,
+      "rect": [
+        0.6828,
+        0.018,
+        0.7496,
+        0.17
+      ]
+    },
+    {
+      "name": "disk_top",
+      "role": "dark_iron",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002812,
+      "rect": [
+        0.7616,
+        0.018,
+        0.8284,
+        0.17
+      ]
+    },
+    {
+      "name": "disk_bot",
+      "role": "dark_iron",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002812,
+      "rect": [
+        0.8404,
+        0.018,
+        0.9072,
+        0.17
+      ]
+    },
+    {
+      "name": "disk_tip",
+      "role": "dark_iron",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0002812,
+      "rect": [
+        0.9192,
+        0.018,
+        0.986,
+        0.17
+      ]
+    },
+    {
+      "name": "arc_core",
+      "role": "electric_arc",
+      "verts": 34,
+      "tris": 64,
+      "vol": 0.0002,
+      "rect": [
+        0.84,
+        0.396,
+        0.99,
+        0.498
+      ]
+    },
+    {
+      "name": "arc_bolt_0",
+      "role": "electric_arc",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.34e-05,
+      "rect": [
+        0.714,
+        0.204,
+        0.844,
+        0.28
+      ]
+    },
+    {
+      "name": "arc_bolt_1",
+      "role": "electric_arc",
+      "verts": 18,
+      "tris": 32,
+      "vol": 1.44e-05,
+      "rect": [
+        0.856,
+        0.204,
+        0.986,
+        0.28
+      ]
+    },
+    {
+      "name": "arc_bolt_2",
+      "role": "electric_arc",
+      "verts": 18,
+      "tris": 32,
+      "vol": 3.51e-05,
+      "rect": [
+        0.714,
+        0.292,
+        0.844,
+        0.368
+      ]
+    },
+    {
+      "name": "arc_bolt_3",
+      "role": "electric_arc",
+      "verts": 18,
+      "tris": 32,
+      "vol": 2.98e-05,
+      "rect": [
+        0.856,
+        0.292,
+        0.986,
+        0.368
+      ]
+    }
+  ]
+}
