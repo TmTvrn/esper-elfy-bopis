@@ -110,18 +110,18 @@ Check the [first 13 studies](../../../art-source/shelf-atlas/display-lab/studies
 
 Largest placements first, except for Neon’s second group, ordered by packed triangle count. The [current assignments](claims.tsv) take priority when a team crosses a Gallery range. Current claims, existing studies, window-only props and parts are set aside. The inventory keeps them all.
 
-### Neon · Gallery 251–700, Astra · Gallery 701 and up (47)
+### Neon · Gallery 251–700, Astra · Gallery 701 and up (38)
 
 | Model | Source | Proposed home | Max scale (m) | Inspectable | Packed tris |
 |---|---|---|---:|---:|---:|
 | hushkeeper | [G303](../../../art-source/shelf-atlas/display-lab/casting/refs/hushkeeper.jpg) | [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=hushkeeper) | 1.028 | 3 | 1492 |
-| proof | [G505](../../../art-source/shelf-atlas/display-lab/casting/refs/proof.jpg) | [bake](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bake&toy=proof) | 0.918 | 2 | 3823 |
 | dinner_server | [G323](../../../art-source/shelf-atlas/display-lab/casting/refs/dinner_server.jpg) | [bake](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=bake&toy=dinner_server) | 0.881 | 2 | 2490 |
 | abbess_sere | [G590](../../../art-source/shelf-atlas/display-lab/casting/refs/abbess_sere.jpg) | [market](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=market&toy=abbess_sere) | 0.877 | 1 | 2628 |
 | chandelurk | [G268](../../../art-source/shelf-atlas/display-lab/casting/refs/chandelurk.jpg) | [dollhouse](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=dollhouse&toy=chandelurk) | 0.854 | 2 | 1888 |
 | longsight | [G457](../../../art-source/shelf-atlas/display-lab/casting/refs/longsight.jpg) | [expedition](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=expedition&toy=longsight) | 0.796 | 2 | 2737 |
-| old_fathom | [G496](../../../art-source/shelf-atlas/display-lab/casting/refs/old_fathom.jpg) | [abyss](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=abyss&toy=old_fathom) | 0.779 | 2 | 3843 |
 | loomwife | [G315](../../../art-source/shelf-atlas/display-lab/casting/refs/loomwife.jpg) | [stitches](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=stitches&toy=loomwife) | 0.774 | 1 | 1684 |
+| gourdmaestro | [G308](../../../art-source/shelf-atlas/display-lab/casting/refs/gourdmaestro.jpg) | [orchestraKits](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=orchestraKits&toy=gourdmaestro) | 0.773 | 2 | 1899 |
+| prisma_donna | [G478](../../../art-source/shelf-atlas/display-lab/casting/refs/prisma_donna.jpg) | [runway](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=runway&toy=prisma_donna) | 0.761 | 2 | 2092 |
 
 ### Neon · Gallery 1–120 (0)
 
