@@ -14,6 +14,8 @@ Browse the [visual catalog](gallery/README.md) to compare original images, promp
 
 [Build the offline collection](showroom/README.md) for a phone or computer. Watch SipZip, Blueberry Current and Moonmilk, then open the interactive exhibits to try the same toys that run on the floor. The collection embeds its own models, textures and all three films.
 
+Ride [Zoomkin](zoomkin/README.md) through eight light gates or punch a round-trip ticket in [the Luna Line album](postcards/README.md). The album pairs all nine postcards with a sliding comparison of the shop before and after each installation.
+
 Try [Six Spoons](spoons/README.md) to play Sipfruit’s six jeweled spoons and repeat a tasting order from memory.
 
 Play [Little Dipper](moonmilk/README.md) on its own. Pour a night shake and play three tunes on the chart hidden in the sleeve.

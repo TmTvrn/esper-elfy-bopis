@@ -2,7 +2,7 @@
 
 Open [the contact sheets](index.html) in a private checkout with Git LFS files present. No server or network is needed. Choose a section or studio, or search by product name or queue ID. Open any image to see its native size, generation prompt and project files. Use the arrow keys to step through the selection. Escape returns to the sheet. **Print sheets** prints the current selection by section.
 
-The four **Second prints** sections show artwork made to fit an existing item. Search a product, an application such as “Folding sleeve,” or the parent job ID. Each record identifies the product art that guided it and the exact submitted prompt. Dimensions describe the delivered master.
+The nine **Second prints** sections show artwork made to fit an existing item. Search a product, an application such as “Folding sleeve,” or the parent job ID. Each record identifies the product art that guided it and the exact submitted prompt. Dimensions describe the delivered master.
 
 The **Print workshop** section presents five supervised finishing passes. Open a print set for its editable SVG and workshop notes. The other views link to the original generation or to a specific camera.
 
