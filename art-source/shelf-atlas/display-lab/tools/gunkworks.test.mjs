@@ -2,9 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
 import {gooCrew,gooPrints,mixSite} from '../floor/goo-shelf.js'
-import feature,{gunkBank,columns,deck,rows,kit,pump,tiles} from '../floor/gunkworks-feature.js'
+import feature,{gunkBank,columns,deck,rows,kit,pump,tiles,opening,edges} from '../floor/gunkworks-feature.js'
 import {cartEye} from '../floor/shot-framing.js'
 import {basket,shelfPitch,shopTarget} from '../floor/shop.js'
 
@@ -56,7 +57,10 @@ test('all six panels have their own fitted artwork around a physical window',()=
   assert.equal(webp.toString('ascii',8,12),'WEBP')
   const front=(target,u,h)=>new Raycaster(new Vector3(u,h,12),new Vector3(0,0,-1))
     .intersectObject(target)[0]?.point.z
-  const [l,b,r,t]=fit.package.window_package_frame
+  const [l,b,r,t]=edges
+  assert.ok(t>fit.package.window_package_frame[3]+100)
+  near(r-l,opening.w)
+  near(t-b,opening.h)
   for(const [x,y] of [[l-.1,89],[r+.1,89],[0,b-.1],[0,t+.1],[l+1,t-1],[r-1,b+1]]){
     near(front(ink,x,y),0)
     near(front(paper,x,y),-.3)
@@ -66,6 +70,39 @@ test('all six panels have their own fitted artwork around a physical window',()=
     assert.equal(front(ink,x,y),undefined)
     assert(front(paper,x,y)<-5)
     near(front(film,x,y),-1.73)
+  }
+})
+
+test('the upright window, dieline, inset film and live ink agree',()=>{
+  const v3='../studies/astra/production/gunkworks/v3/'
+  const spec=JSON.parse(read(v3+'dieline.json'))
+  const {x,y,w,h,r}=opening
+  const [left,top]=spec.panels.find(p=>p.name==='front').rect
+  assert.equal(spec.params.window,[x,y,w,h].join(','))
+  assert.deepEqual(spec.windows[0].bbox,[left+x,top+y,w,h])
+  assert.equal(spec.windows[0].radius_mm,r)
+  assert.equal(spec.atlas.sha256,createHash('sha256').update(read('../'+spec.atlas.file)).digest('hex'))
+  assert.deepEqual(spec.atlas.tiles,tiles)
+  assert.ok(y>spec.params.tuck+spec.safe)
+  for(const path of ['carton.svg','dieline.svg']){
+    const svg=read(v3+path).toString()
+    const window=svg.split('id="layer-window">')[1].split('</g>')[0]
+    assert.ok(window.includes(`x="${left+x}" y="${top+y}" width="${w}" height="${h}" rx="${r}"`))
+  }
+  const {get}=display()
+  const film=new Mesh(get('Gunkworks film').geometry,get('Gunkworks film').material)
+  const ink=new Mesh(get('Gunkworks print').geometry,get('Gunkworks print').material)
+  // A line from the highest point of the projected crown passes right
+  // through the old 144.3 mm header. It now meets clear film only.
+  const rays=JSON.parse(read(v3+'sightlines.json'))
+  for(const view of [...rays.frontal,...rays.between_both_front_boxes,...rays.nearest_box_from_pump]){
+    assert.equal(view.new_outside,0)
+    assert.ok(view.minimum_clearance_mm>6)
+    const high=view.parts.body.highest_mm
+    assert.ok(high>fit.package.window_package_frame[3])
+    const ray=new Raycaster(new Vector3(-36,high,12),new Vector3(0,0,-1))
+    assert.equal(ray.intersectObject(ink).length,0)
+    near(ray.intersectObject(film)[0].point.z,-1.73)
   }
 })
 

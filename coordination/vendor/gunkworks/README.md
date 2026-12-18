@@ -4,10 +4,10 @@ A private turntable for the Goo Crew shelf in bay 31. The opening model uses the
 
 ## Build and check
 
-Use Node 24 and the game dependencies installed with `npm ci --prefix game`. Fetch the Git LFS source mark before the first build. From the repository root, run
+Use Node 24 and the game dependencies installed with `npm ci --prefix game`. Fetch the Git LFS source mark and live atlas before the first build. From the repository root, run
 
 ```sh
-git lfs pull --include="art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/mark.png"
+git lfs pull --include="art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/faces/toys__gunkworks-mixing-kit/mark.png,art-source/shelf-atlas/display-lab/prints/vendors/gunkworks-kit.webp"
 node coordination/vendor/gunkworks/build.mjs /tmp/Gunkworks.html
 node --test coordination/vendor/gunkworks/gunkworks.test.mjs art-source/shelf-atlas/display-lab/tools/gunkworks.test.mjs
 ```
@@ -22,7 +22,9 @@ Press **1** or tap Bubblepox to pump the next color. Press **2** or tap the padd
 
 ## Fit and art
 
-The [fit report](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/gunkworks/fit.md) fixes the 420 × 320 × 200 mm reverse tuck carton, 357.4 × 122.5 mm window and positions of the two toys. The [shelf print recipe](../../../art-source/shelf-atlas/display-lab/tools/gunkworks-print.mjs) uses the later six-panel atlas with back copy and checks its own manifest. The pump is a squeeze version of the [Bubblepox cast](../../../art-source/shelf-atlas/display-lab/floor/bubblepox-cast.js). The production hose curls toward the front of the tray and unfolds to move the cup 41 mm away. It measures 102.22 mm in both positions. The dial and tray lift are display hardware.
+The [high window carton](../../../art-source/shelf-atlas/display-lab/studies/astra/production/gunkworks/v3/README.md) uses a 366 × 230.2 mm opening. Its top edge sits 252 mm above the base, leaving the crown visible to standing and cart-height shoppers. Both the shelf and this turntable share the [new print](../../../art-source/shelf-atlas/display-lab/tools/gunkworks-print.mjs), original 420 × 320 × 200 mm reverse tuck and the [packed fit](../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/flats/fits/gunkworks/v2/fit.md).
+
+The pump is a squeeze version of the [Bubblepox cast](../../../art-source/shelf-atlas/display-lab/floor/bubblepox-cast.js). The production hose curls toward the front of the tray and unfolds to move the cup 41 mm away. It measures 102.22 mm in both positions. The dial and tray lift are display hardware.
 
 ## Measure the packed toy
 
@@ -35,4 +37,5 @@ To regenerate and compare the GLB with the working toys, run these commands from
 ```sh
 node coordination/vendor/gunkworks/export-fit.mjs
 node coordination/vendor/gunkworks/export-fit.mjs --check
+node coordination/vendor/gunkworks/window-fit.mjs --check
 ```

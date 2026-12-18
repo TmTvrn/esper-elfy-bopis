@@ -1,11 +1,16 @@
 // Left of Slime Division, in the GUNKWORKS slot under the Squish Press.
-// The packaging print is Claude's F1 carton. Numbers here are pixels from
-// the top left of its 2048² RGBA atlas, including the clear die-cut.
+// The revised face and lid reuse Claude's six 2048² atlas locations.
+// Pixel rectangles start at the upper left, including the clear die-cut.
 export const tiles={
   front:[500,8,1001,762],back:[8,786,1001,762],
   left:[8,8,476,762],right:[1517,8,476,762],
   top:[1025,786,1001,476],bottom:[8,1564,1001,476]
 }
+
+// Window dimensions in mm from the upper left of the front panel.
+// The floor, turntable, plate artwork and dieline share this one cut.
+export const opening={x:27,y:68,w:366,h:230.2,r:20}
+export const edges=[opening.x-210,320-opening.y-opening.h,opening.x+opening.w-210,320-opening.y]
 
 export const gunkSite={x:-20.5,y:0,z:26.197,yaw:0}
 export const sample=-1.743,pump=sample-.095,scale=.00126,cup=pump+scale*196

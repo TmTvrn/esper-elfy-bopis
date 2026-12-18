@@ -1,17 +1,17 @@
-// The six faces of Claude's F1 reverse tuck. The front opening cuts all the
-// way through the board; the cheek and stirrer visible inside are real parts.
+// Six printed faces of the reverse tuck. The opening cuts through the
+// board so the crown and stirrer sit behind the same clear film.
 import {
   BoxGeometry,BufferGeometry,CylinderGeometry,ExtrudeGeometry,Float32BufferAttribute,Group,
   InstancedMesh,Matrix4,MeshBasicMaterial,Path,Shape,ShapeGeometry,SRGBColorSpace,TextureLoader
 } from 'three'
 import {bake,part} from './wonder.js'
 import {mixingSet,enamel,plastic} from './gunkworks-pump.js'
-import {columns,deck,kit,rows,stock,tiles} from './gunkworks-feature.js'
+import {columns,deck,edges,kit,opening,rows,stock,tiles} from './gunkworks-feature.js'
 
 const {PI}=Math,board=0x341f39,plum=0x1f1429,crease=0x80627b
 const box=new BoxGeometry()
 function windowPath(p){
-  const x=-177.8,l=21.8,r=179.6,t=144.3,d=27
+  const [x,l,r,t]=edges,d=opening.r
   p.moveTo(x+d,l)
   p.lineTo(r-d,l)
   p.absarc(r-d,l+d,d,-PI/2,0)
@@ -113,7 +113,7 @@ export function print(){
 export function film(){
   const g=new Group()
   part(g,new ShapeGeometry(windowPath(new Shape()),5),0x99b2dc,0,0,-1.73)
-  for(const [x,y,w,h] of [[-156,107,4,43],[-149,116,1.3,31],[154,54,2.6,45],[148,49,1.3,24]]){
+  for(const [x,y,w,h] of [[-165,200,3.6,39],[-158,207,1.3,24],[165,63,2.5,40],[158,60,1.3,22]]){
     part(g,box,0xf4fffc,x,y,-1.64,w,h,.085).rotation.z=-.472
   }
   const coat=plastic()

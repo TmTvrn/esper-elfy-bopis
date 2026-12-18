@@ -7,7 +7,7 @@ import {strict as assert} from 'node:assert'
 import {GLTFExporter} from '../../../game/node_modules/three/examples/jsm/exporters/GLTFExporter.js'
 import {GLTFLoader} from '../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {Box3,Group,MeshStandardMaterial,Vector3} from '../../../game/node_modules/three/build/three.module.js'
-import {deck,columns,rows} from '../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js'
+import {deck,columns,rows,edges} from '../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js'
 
 const lab=new URL('../../../art-source/shelf-atlas/display-lab/',import.meta.url)
 const hook=registerHooks({resolve(id,ctx,next){
@@ -78,8 +78,8 @@ const file='gunkworks-packed.glb'
 const inventory={
   file,sha256:sha(Buffer.from(data)),pose:'packed',units:'GLB metres. Bounds below in mm.',
   datum:'Bottom center of the carton front. +X right, +Y up, +Z toward shopper.',
-  carton_mm:fit.package.carton_mm,window_minx_miny_maxx_maxy_mm:fit.package.window_package_frame,
-  display_m:{shelf:deck,columns,rows},hose_centerline_mm:round(set.line.getLength()),
+  carton_mm:fit.package.carton_mm,window_minx_miny_maxx_maxy_mm:edges.map(round),
+  display_m:{shelf:deck,columns,rows,edges},hose_centerline_mm:round(set.line.getLength()),
   assembly:measure(group),items
 }
 const [x,y,z]=inventory.carton_mm
