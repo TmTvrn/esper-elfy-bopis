@@ -1,0 +1,374 @@
+{
+  "asset": "kilnmouth",
+  "display_name": "Kilnmouth",
+  "gallery_source": 211,
+  "category": "Forge",
+  "home": "forge",
+  "source_pack": "scenery/station.glb",
+  "max_m": 0.449,
+  "glass_nodes": 0,
+  "model": "kilnmouth",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "kilnmouth",
+  "expected_assemblies": 1,
+  "triangles": 1504,
+  "raw_gltf_vertices": 3554,
+  "welded_1e5_vertices": 788,
+  "welded_1e5_connected_shells": 19,
+  "materials": 1,
+  "material_names": [
+    "M_Kilnmouth"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "kilnmouth",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.409271,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.409271,
+    0.5,
+    0.928215
+  ],
+  "dimensions_blender_xyz": [
+    0.818543,
+    1.0,
+    0.928215
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 788,
+    "welded_shells": 19,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.852017,
+    "min_dot_corner": 0.645743,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2787436,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/kilnmouth/kilnmouth.glb",
+      "  1504 triangles, 3554 positions, 3554 normals, 3554 UV0",
+      "  Mesh-local XYZ [-0.409271, 0, -0.5] to [0.409271, 0.928215, 0.5], size [0.818543, 0.928215, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS kilnmouth 1504 triangles 19 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 1578,
+    "new_triangles": 1504,
+    "triangle_reduction_pct": 4.69,
+    "original_dims_blender_xyz": [
+      0.8267,
+      1.0,
+      0.9309
+    ],
+    "new_dims_blender_xyz": [
+      0.818543,
+      1.0,
+      0.928215
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "body",
+      "role": "kiln_body",
+      "verts": 110,
+      "tris": 216,
+      "vol": 0.1974995,
+      "rect": [
+        0.012,
+        0.62,
+        0.61,
+        0.988
+      ]
+    },
+    {
+      "name": "maw_collar",
+      "role": "stone_collar",
+      "verts": 64,
+      "tris": 128,
+      "vol": 0.0246549,
+      "rect": [
+        0.628,
+        0.62,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "furnace_core",
+      "role": "furnace_fire",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0090965,
+      "rect": [
+        0.012,
+        0.35,
+        0.24,
+        0.602
+      ]
+    },
+    {
+      "name": "bar_0",
+      "role": "iron_bar",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002582,
+      "rect": [
+        0.012,
+        0.012,
+        0.136,
+        0.127
+      ]
+    },
+    {
+      "name": "bar_1",
+      "role": "iron_bar",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003062,
+      "rect": [
+        0.154,
+        0.012,
+        0.278,
+        0.127
+      ]
+    },
+    {
+      "name": "bar_2",
+      "role": "iron_bar",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003158,
+      "rect": [
+        0.296,
+        0.012,
+        0.42,
+        0.127
+      ]
+    },
+    {
+      "name": "bar_3",
+      "role": "iron_bar",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003062,
+      "rect": [
+        0.438,
+        0.012,
+        0.562,
+        0.127
+      ]
+    },
+    {
+      "name": "bar_4",
+      "role": "iron_bar",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0002582,
+      "rect": [
+        0.58,
+        0.012,
+        0.704,
+        0.127
+      ]
+    },
+    {
+      "name": "chimney_0",
+      "role": "chimney_stack",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0072612,
+      "rect": [
+        0.012,
+        0.145,
+        0.1928,
+        0.332
+      ]
+    },
+    {
+      "name": "chimney_1",
+      "role": "chimney_stack",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0084795,
+      "rect": [
+        0.2108,
+        0.145,
+        0.3916,
+        0.332
+      ]
+    },
+    {
+      "name": "chimney_2",
+      "role": "chimney_stack",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0098505,
+      "rect": [
+        0.4096,
+        0.145,
+        0.5904,
+        0.332
+      ]
+    },
+    {
+      "name": "chimney_3",
+      "role": "chimney_stack",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0079982,
+      "rect": [
+        0.6084,
+        0.145,
+        0.7892,
+        0.332
+      ]
+    },
+    {
+      "name": "chimney_4",
+      "role": "chimney_stack",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.00541,
+      "rect": [
+        0.8072,
+        0.145,
+        0.988,
+        0.332
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "role": "kiln_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0072292,
+      "rect": [
+        0.258,
+        0.35,
+        0.427,
+        0.602
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "role": "kiln_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0072292,
+      "rect": [
+        0.445,
+        0.35,
+        0.614,
+        0.602
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "role": "kiln_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0072292,
+      "rect": [
+        0.632,
+        0.35,
+        0.801,
+        0.602
+      ]
+    },
+    {
+      "name": "leg_br",
+      "role": "kiln_leg",
+      "verts": 50,
+      "tris": 96,
+      "vol": 0.0072292,
+      "rect": [
+        0.819,
+        0.35,
+        0.988,
+        0.602
+      ]
+    },
+    {
+      "name": "rear_hatch_frame",
+      "role": "stone_collar",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0041303,
+      "rect": [
+        0.722,
+        0.012,
+        0.846,
+        0.127
+      ]
+    },
+    {
+      "name": "rear_hatch_door",
+      "role": "iron_hatch",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0014262,
+      "rect": [
+        0.864,
+        0.012,
+        0.988,
+        0.127
+      ]
+    }
+  ]
+}
