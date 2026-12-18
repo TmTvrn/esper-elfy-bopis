@@ -253,10 +253,10 @@ function setup({ scene, renderer, loop, cameras, controls, player, bus }) {
   moving.push(gardenCanopy({scene,track,reduced}))
   moving.push(crewPost({scene,track,player,reduced}))
   moving.push(forecourtPost({scene,track,reduced}))
-  moving.push(gooMix({scene,track,player,reduced}))
   moving.push(patchbaySynth({scene,track,bus,player,controls,cameras,reduced}))
   moving.push(salvageLine({scene,track,reduced}))
   const shop=cameras.fixed?null:shopView({player,cameras,bus,controls})
+  moving.push(gooMix({scene,track,player,reduced,shop,bus}))
   const album=makeAlbum({bus,player,controls,reduced,shop},visitProduct)
   for(const perform of performances){
     const animate=perform({scene,track,bus,player,controls,cameras,reduced,shop,album})
