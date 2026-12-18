@@ -1,0 +1,738 @@
+{
+  "asset": "swarmhusk",
+  "display_name": "Swarmhusk",
+  "gallery_source": 254,
+  "category": "Goo",
+  "home": "goo",
+  "source_pack": "scenery/loop.glb",
+  "max_m": 0.466,
+  "glass_nodes": 0,
+  "model": "swarmhusk",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "swarmhusk",
+  "expected_assemblies": 1,
+  "triangles": 1848,
+  "raw_gltf_vertices": 4190,
+  "welded_1e5_vertices": 1018,
+  "welded_1e5_connected_shells": 47,
+  "materials": 1,
+  "material_names": [
+    "M_Swarmhusk"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "swarmhusk",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.392175,
+    -0.430764,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.392175,
+    0.430764,
+    1.0
+  ],
+  "dimensions_blender_xyz": [
+    0.784349,
+    0.861529,
+    1.0
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "welded_topology": {
+    "welded_verts": 1018,
+    "welded_shells": 47,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.96691,
+    "min_dot_corner": 0.725223,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2598656,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/swarmhusk/swarmhusk.glb",
+      "  1848 triangles, 4190 positions, 4190 normals, 4190 UV0",
+      "  Mesh-local XYZ [-0.392175, 0, -0.430764] to [0.392175, 1, 0.430764], size [0.784349, 1, 0.861529]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": "PASS swarmhusk 1848 triangles 47 outward shells"
+  },
+  "comparison_vs_original": {
+    "original_raw_triangles": 5312,
+    "new_triangles": 1848,
+    "triangle_reduction_pct": 65.21,
+    "original_dims_blender_xyz": [
+      0.6986,
+      1.0,
+      0.896
+    ],
+    "new_dims_blender_xyz": [
+      0.784349,
+      0.861529,
+      1.0
+    ]
+  },
+  "shells_summary": [
+    {
+      "name": "hive_carapace",
+      "role": "honeycomb_hive",
+      "verts": 114,
+      "tris": 224,
+      "vol": 0.0651286,
+      "rect": [
+        0.012,
+        0.738,
+        0.3637,
+        0.988
+      ]
+    },
+    {
+      "name": "pod_0",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.2323,
+        0.1522,
+        0.327,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_1",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002818,
+      "rect": [
+        0.3425,
+        0.1522,
+        0.4372,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_2",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.4527,
+        0.1522,
+        0.5473,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_3",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002194,
+      "rect": [
+        0.5628,
+        0.1522,
+        0.6575,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_4",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.673,
+        0.1522,
+        0.7677,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_5",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.7832,
+        0.1522,
+        0.8778,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_6",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002054,
+      "rect": [
+        0.8933,
+        0.1522,
+        0.988,
+        0.2772
+      ]
+    },
+    {
+      "name": "pod_7",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000192,
+      "rect": [
+        0.012,
+        0.012,
+        0.1613,
+        0.137
+      ]
+    },
+    {
+      "name": "pod_8",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002194,
+      "rect": [
+        0.1773,
+        0.012,
+        0.3267,
+        0.137
+      ]
+    },
+    {
+      "name": "pod_9",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.3427,
+        0.012,
+        0.492,
+        0.137
+      ]
+    },
+    {
+      "name": "pod_10",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002493,
+      "rect": [
+        0.508,
+        0.012,
+        0.6573,
+        0.137
+      ]
+    },
+    {
+      "name": "pod_11",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002054,
+      "rect": [
+        0.6733,
+        0.012,
+        0.8227,
+        0.137
+      ]
+    },
+    {
+      "name": "pod_12",
+      "role": "brood_pod",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000192,
+      "rect": [
+        0.8387,
+        0.012,
+        0.988,
+        0.137
+      ]
+    },
+    {
+      "name": "thorax_core",
+      "role": "violet_sinew",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0230518,
+      "rect": [
+        0.6594,
+        0.738,
+        0.845,
+        0.988
+      ]
+    },
+    {
+      "name": "rump_spire",
+      "role": "bone_chitin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.001436,
+      "rect": [
+        0.861,
+        0.738,
+        0.988,
+        0.988
+      ]
+    },
+    {
+      "name": "head",
+      "role": "predator_head",
+      "verts": 74,
+      "tris": 144,
+      "vol": 0.0075797,
+      "rect": [
+        0.3797,
+        0.738,
+        0.6434,
+        0.988
+      ]
+    },
+    {
+      "name": "crest_r",
+      "role": "bone_chitin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003797,
+      "rect": [
+        0.6069,
+        0.4326,
+        0.6905,
+        0.5626
+      ]
+    },
+    {
+      "name": "crest_l",
+      "role": "bone_chitin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 0.0003793,
+      "rect": [
+        0.706,
+        0.4326,
+        0.7897,
+        0.5626
+      ]
+    },
+    {
+      "name": "uarm_r",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010938,
+      "rect": [
+        0.012,
+        0.5778,
+        0.1204,
+        0.7228
+      ]
+    },
+    {
+      "name": "farm_r",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0011532,
+      "rect": [
+        0.1359,
+        0.5778,
+        0.2444,
+        0.7228
+      ]
+    },
+    {
+      "name": "elbow_spur_r",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.96e-05,
+      "rect": [
+        0.8052,
+        0.4326,
+        0.8888,
+        0.5626
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "violet_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0002966,
+      "rect": [
+        0.4086,
+        0.4326,
+        0.4923,
+        0.5626
+      ]
+    },
+    {
+      "name": "rclaw_0",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.78e-05,
+      "rect": [
+        0.2103,
+        0.2924,
+        0.2939,
+        0.4174
+      ]
+    },
+    {
+      "name": "rclaw_1",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 5.3e-05,
+      "rect": [
+        0.3095,
+        0.2924,
+        0.3931,
+        0.4174
+      ]
+    },
+    {
+      "name": "rclaw_2",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.12e-05,
+      "rect": [
+        0.4086,
+        0.2924,
+        0.4923,
+        0.4174
+      ]
+    },
+    {
+      "name": "uarm_l",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0011939,
+      "rect": [
+        0.2599,
+        0.5778,
+        0.3683,
+        0.7228
+      ]
+    },
+    {
+      "name": "farm_l",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0007031,
+      "rect": [
+        0.3838,
+        0.5778,
+        0.4922,
+        0.7228
+      ]
+    },
+    {
+      "name": "elbow_spur_l",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.79e-05,
+      "rect": [
+        0.9043,
+        0.4326,
+        0.988,
+        0.5626
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "violet_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.000238,
+      "rect": [
+        0.5078,
+        0.4326,
+        0.5914,
+        0.5626
+      ]
+    },
+    {
+      "name": "lclaw_0",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3e-05,
+      "rect": [
+        0.5078,
+        0.2924,
+        0.5914,
+        0.4174
+      ]
+    },
+    {
+      "name": "lclaw_1",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.17e-05,
+      "rect": [
+        0.6069,
+        0.2924,
+        0.6905,
+        0.4174
+      ]
+    },
+    {
+      "name": "lclaw_2",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 2.56e-05,
+      "rect": [
+        0.706,
+        0.2924,
+        0.7897,
+        0.4174
+      ]
+    },
+    {
+      "name": "thigh_r",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0016152,
+      "rect": [
+        0.5077,
+        0.5778,
+        0.6162,
+        0.7228
+      ]
+    },
+    {
+      "name": "shin_r",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0006721,
+      "rect": [
+        0.6317,
+        0.5778,
+        0.7401,
+        0.7228
+      ]
+    },
+    {
+      "name": "ankle_r",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005048,
+      "rect": [
+        0.012,
+        0.4326,
+        0.0956,
+        0.5626
+      ]
+    },
+    {
+      "name": "knee_spur_r",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 7.38e-05,
+      "rect": [
+        0.012,
+        0.2924,
+        0.0956,
+        0.4174
+      ]
+    },
+    {
+      "name": "foot_r",
+      "role": "violet_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0007789,
+      "rect": [
+        0.2103,
+        0.4326,
+        0.2939,
+        0.5626
+      ]
+    },
+    {
+      "name": "rtoe_0",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.4e-05,
+      "rect": [
+        0.8052,
+        0.2924,
+        0.8888,
+        0.4174
+      ]
+    },
+    {
+      "name": "rtoe_1",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 4.4e-05,
+      "rect": [
+        0.9043,
+        0.2924,
+        0.988,
+        0.4174
+      ]
+    },
+    {
+      "name": "thigh_l",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0011194,
+      "rect": [
+        0.7556,
+        0.5778,
+        0.8641,
+        0.7228
+      ]
+    },
+    {
+      "name": "shin_l",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0005356,
+      "rect": [
+        0.8796,
+        0.5778,
+        0.988,
+        0.7228
+      ]
+    },
+    {
+      "name": "ankle_l",
+      "role": "violet_sinew",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0004583,
+      "rect": [
+        0.1111,
+        0.4326,
+        0.1948,
+        0.5626
+      ]
+    },
+    {
+      "name": "knee_spur_l",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 6.46e-05,
+      "rect": [
+        0.1111,
+        0.2924,
+        0.1948,
+        0.4174
+      ]
+    },
+    {
+      "name": "foot_l",
+      "role": "violet_sinew",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006598,
+      "rect": [
+        0.3095,
+        0.4326,
+        0.3931,
+        0.5626
+      ]
+    },
+    {
+      "name": "ltoe_0",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-05,
+      "rect": [
+        0.012,
+        0.1522,
+        0.1067,
+        0.2772
+      ]
+    },
+    {
+      "name": "ltoe_1",
+      "role": "bone_chitin",
+      "verts": 10,
+      "tris": 16,
+      "vol": 3.5e-05,
+      "rect": [
+        0.1222,
+        0.1522,
+        0.2168,
+        0.2772
+      ]
+    }
+  ]
+}
