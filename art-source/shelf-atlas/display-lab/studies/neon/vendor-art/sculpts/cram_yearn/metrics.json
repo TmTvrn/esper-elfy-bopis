@@ -1,0 +1,800 @@
+{
+  "asset": "cram_yearn",
+  "model": "cram_yearn",
+  "gallery_id": 553,
+  "home": "island-gamepad",
+  "collection": "Tiny Titans",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "cram_yearn",
+  "expected_assemblies": 1,
+  "triangles": 2426,
+  "raw_gltf_vertices": 3052,
+  "welded_1e5_vertices": 1321,
+  "welded_1e5_connected_shells": 56,
+  "materials": 1,
+  "material_names": [
+    "M_CramYearn"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "cram_yearn",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.5,
+    -0.297915,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.5,
+    0.297915,
+    0.801092
+  ],
+  "dimensions_blender_xyz": [
+    1.0,
+    0.595831,
+    0.801092
+  ],
+  "shelf_max_m": 0.537,
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "glb_bytes": 2107192,
+  "reduction_vs_original_raw_tris": {
+    "original_raw_tris": 6804,
+    "new_tris": 2426,
+    "reduction_pct": 64.34,
+    "original_dims_blender": [
+      1.0,
+      0.65706,
+      0.82931
+    ]
+  },
+  "validators": {
+    "check_sculpt_exit": 0,
+    "check_vendor_mesh_exit": 0,
+    "check_vendor_mesh_stdout": "PASS cram_yearn 2426 triangles 56 outward shells",
+    "neon_preflight_passed": 12,
+    "neon_preflight_total": 12,
+    "neon_preflight_all_passed": true
+  },
+  "shells": [
+    {
+      "name": "torso",
+      "role": "crimson_skin",
+      "verts": 47,
+      "tris": 90,
+      "vol": 0.0782255,
+      "rect": [
+        0.007,
+        0.487,
+        0.173,
+        0.653
+      ]
+    },
+    {
+      "name": "trap_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0093658,
+      "rect": [
+        0.187,
+        0.577,
+        0.268,
+        0.653
+      ]
+    },
+    {
+      "name": "trap_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0093658,
+      "rect": [
+        0.282,
+        0.577,
+        0.363,
+        0.653
+      ]
+    },
+    {
+      "name": "delt_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0104016,
+      "rect": [
+        0.377,
+        0.577,
+        0.458,
+        0.653
+      ]
+    },
+    {
+      "name": "delt_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0104016,
+      "rect": [
+        0.472,
+        0.577,
+        0.553,
+        0.653
+      ]
+    },
+    {
+      "name": "lat_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0075867,
+      "rect": [
+        0.187,
+        0.487,
+        0.268,
+        0.563
+      ]
+    },
+    {
+      "name": "lat_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0075867,
+      "rect": [
+        0.282,
+        0.487,
+        0.363,
+        0.563
+      ]
+    },
+    {
+      "name": "elbow_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0056366,
+      "rect": [
+        0.377,
+        0.487,
+        0.458,
+        0.563
+      ]
+    },
+    {
+      "name": "elbow_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0056366,
+      "rect": [
+        0.472,
+        0.487,
+        0.553,
+        0.563
+      ]
+    },
+    {
+      "name": "head",
+      "role": "helm_head",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0034799,
+      "rect": [
+        0.007,
+        0.667,
+        0.233,
+        0.993
+      ]
+    },
+    {
+      "name": "uarm_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0064961,
+      "rect": [
+        0.007,
+        0.417,
+        0.133,
+        0.473
+      ]
+    },
+    {
+      "name": "wrap_L",
+      "role": "linen_bandage",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0102075,
+      "rect": [
+        0.567,
+        0.507,
+        0.773,
+        0.653
+      ]
+    },
+    {
+      "name": "fist_L",
+      "role": "anvil_fist",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0049963,
+      "rect": [
+        0.247,
+        0.667,
+        0.373,
+        0.993
+      ]
+    },
+    {
+      "name": "uarm_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0064961,
+      "rect": [
+        0.147,
+        0.417,
+        0.273,
+        0.473
+      ]
+    },
+    {
+      "name": "wrap_R",
+      "role": "linen_bandage",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0102074,
+      "rect": [
+        0.787,
+        0.507,
+        0.993,
+        0.653
+      ]
+    },
+    {
+      "name": "fist_R",
+      "role": "anvil_fist",
+      "verts": 38,
+      "tris": 72,
+      "vol": 0.0050357,
+      "rect": [
+        0.387,
+        0.667,
+        0.513,
+        0.993
+      ]
+    },
+    {
+      "name": "orb_hero",
+      "role": "cyan_plasma_orb",
+      "verts": 42,
+      "tris": 80,
+      "vol": 0.0022544,
+      "rect": [
+        0.527,
+        0.667,
+        0.733,
+        0.993
+      ]
+    },
+    {
+      "name": "bolt_0",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.8e-06,
+      "rect": [
+        0.747,
+        0.917,
+        0.8197,
+        0.993
+      ]
+    },
+    {
+      "name": "bolt_1",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.2e-06,
+      "rect": [
+        0.8337,
+        0.917,
+        0.9063,
+        0.993
+      ]
+    },
+    {
+      "name": "bolt_2",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.3e-06,
+      "rect": [
+        0.9203,
+        0.917,
+        0.993,
+        0.993
+      ]
+    },
+    {
+      "name": "bolt_3",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.5e-06,
+      "rect": [
+        0.747,
+        0.827,
+        0.8197,
+        0.903
+      ]
+    },
+    {
+      "name": "bolt_4",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.2e-06,
+      "rect": [
+        0.8337,
+        0.827,
+        0.9063,
+        0.903
+      ]
+    },
+    {
+      "name": "bolt_5",
+      "role": "cyan_lightning",
+      "verts": 18,
+      "tris": 32,
+      "vol": 6.6e-06,
+      "rect": [
+        0.9203,
+        0.827,
+        0.993,
+        0.903
+      ]
+    },
+    {
+      "name": "locket_rim",
+      "role": "iron_locket",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0008302,
+      "rect": [
+        0.507,
+        0.177,
+        0.753,
+        0.333
+      ]
+    },
+    {
+      "name": "locket_bowl",
+      "role": "iron_locket_glow",
+      "verts": 18,
+      "tris": 32,
+      "vol": 0.0002942,
+      "rect": [
+        0.767,
+        0.177,
+        0.993,
+        0.333
+      ]
+    },
+    {
+      "name": "locket_hinge",
+      "role": "iron_locket",
+      "verts": 14,
+      "tris": 24,
+      "vol": 4.3e-05,
+      "rect": [
+        0.787,
+        0.007,
+        0.993,
+        0.163
+      ]
+    },
+    {
+      "name": "locket_lid",
+      "role": "iron_locket_lid",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.000565,
+      "rect": [
+        0.507,
+        0.007,
+        0.773,
+        0.163
+      ]
+    },
+    {
+      "name": "larm_L",
+      "role": "crimson_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006167,
+      "rect": [
+        0.007,
+        0.257,
+        0.093,
+        0.333
+      ]
+    },
+    {
+      "name": "lpalm_L",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.65e-05,
+      "rect": [
+        0.107,
+        0.257,
+        0.193,
+        0.333
+      ]
+    },
+    {
+      "name": "lfinger_L_0",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.207,
+        0.257,
+        0.293,
+        0.333
+      ]
+    },
+    {
+      "name": "lfinger_L_1",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.27e-05,
+      "rect": [
+        0.307,
+        0.257,
+        0.393,
+        0.333
+      ]
+    },
+    {
+      "name": "lfinger_L_2",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.22e-05,
+      "rect": [
+        0.407,
+        0.257,
+        0.493,
+        0.333
+      ]
+    },
+    {
+      "name": "larm_R",
+      "role": "crimson_skin",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0006167,
+      "rect": [
+        0.007,
+        0.167,
+        0.093,
+        0.243
+      ]
+    },
+    {
+      "name": "lpalm_R",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 5.65e-05,
+      "rect": [
+        0.107,
+        0.167,
+        0.193,
+        0.243
+      ]
+    },
+    {
+      "name": "lfinger_R_0",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.06e-05,
+      "rect": [
+        0.207,
+        0.167,
+        0.293,
+        0.243
+      ]
+    },
+    {
+      "name": "lfinger_R_1",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.27e-05,
+      "rect": [
+        0.307,
+        0.167,
+        0.393,
+        0.243
+      ]
+    },
+    {
+      "name": "lfinger_R_2",
+      "role": "crimson_skin",
+      "verts": 14,
+      "tris": 24,
+      "vol": 1.22e-05,
+      "rect": [
+        0.407,
+        0.167,
+        0.493,
+        0.243
+      ]
+    },
+    {
+      "name": "waist_sash",
+      "role": "linen_bandage",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0028873,
+      "rect": [
+        0.567,
+        0.347,
+        0.753,
+        0.493
+      ]
+    },
+    {
+      "name": "loin_flap",
+      "role": "linen_cloth",
+      "verts": 24,
+      "tris": 44,
+      "vol": 0.0003585,
+      "rect": [
+        0.767,
+        0.347,
+        0.873,
+        0.493
+      ]
+    },
+    {
+      "name": "back_cape",
+      "role": "linen_cloth",
+      "verts": 32,
+      "tris": 60,
+      "vol": 0.0006625,
+      "rect": [
+        0.887,
+        0.347,
+        0.993,
+        0.493
+      ]
+    },
+    {
+      "name": "orb_belt_0",
+      "role": "cyan_spare_orb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.01e-05,
+      "rect": [
+        0.7468,
+        0.6668,
+        0.7852,
+        0.8132
+      ]
+    },
+    {
+      "name": "strap_0",
+      "role": "linen_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.93e-05,
+      "rect": [
+        0.007,
+        0.007,
+        0.093,
+        0.153
+      ]
+    },
+    {
+      "name": "orb_belt_1",
+      "role": "cyan_spare_orb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.01e-05,
+      "rect": [
+        0.7988,
+        0.6668,
+        0.8372,
+        0.8132
+      ]
+    },
+    {
+      "name": "strap_1",
+      "role": "linen_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.93e-05,
+      "rect": [
+        0.107,
+        0.007,
+        0.193,
+        0.153
+      ]
+    },
+    {
+      "name": "orb_belt_2",
+      "role": "cyan_spare_orb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.01e-05,
+      "rect": [
+        0.8508,
+        0.6668,
+        0.8892,
+        0.8132
+      ]
+    },
+    {
+      "name": "strap_2",
+      "role": "linen_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.93e-05,
+      "rect": [
+        0.207,
+        0.007,
+        0.293,
+        0.153
+      ]
+    },
+    {
+      "name": "orb_belt_3",
+      "role": "cyan_spare_orb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.01e-05,
+      "rect": [
+        0.9028,
+        0.6668,
+        0.9412,
+        0.8132
+      ]
+    },
+    {
+      "name": "strap_3",
+      "role": "linen_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.93e-05,
+      "rect": [
+        0.307,
+        0.007,
+        0.393,
+        0.153
+      ]
+    },
+    {
+      "name": "orb_belt_4",
+      "role": "cyan_spare_orb",
+      "verts": 14,
+      "tris": 24,
+      "vol": 7.01e-05,
+      "rect": [
+        0.9548,
+        0.6668,
+        0.9932,
+        0.8132
+      ]
+    },
+    {
+      "name": "strap_4",
+      "role": "linen_strap",
+      "verts": 22,
+      "tris": 40,
+      "vol": 1.93e-05,
+      "rect": [
+        0.407,
+        0.007,
+        0.493,
+        0.153
+      ]
+    },
+    {
+      "name": "thigh_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0032767,
+      "rect": [
+        0.287,
+        0.417,
+        0.413,
+        0.473
+      ]
+    },
+    {
+      "name": "calf_L",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0017172,
+      "rect": [
+        0.007,
+        0.347,
+        0.133,
+        0.403
+      ]
+    },
+    {
+      "name": "foot_L",
+      "role": "crimson_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010568,
+      "rect": [
+        0.287,
+        0.347,
+        0.413,
+        0.403
+      ]
+    },
+    {
+      "name": "thigh_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0032767,
+      "rect": [
+        0.427,
+        0.417,
+        0.553,
+        0.473
+      ]
+    },
+    {
+      "name": "calf_R",
+      "role": "crimson_skin",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0017172,
+      "rect": [
+        0.147,
+        0.347,
+        0.273,
+        0.403
+      ]
+    },
+    {
+      "name": "foot_R",
+      "role": "crimson_skin",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0010568,
+      "rect": [
+        0.427,
+        0.347,
+        0.553,
+        0.403
+      ]
+    }
+  ]
+}
