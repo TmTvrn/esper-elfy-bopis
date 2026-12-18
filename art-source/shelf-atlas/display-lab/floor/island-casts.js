@@ -124,7 +124,9 @@ function swatches(kit){
     for(let i=0;i<stack;i++)
       box(x,h+.069+i*.033,z,w-.014,.031,depth-.019,i%2?gold:paper,0,i%2 ? .082 : 0)
     const top=h+.052+stack*.033
-    box(x,top+.011,z,w-.043,.022,depth-.041,c)
+    // The long foot in Blot’s packed edition reaches 180 mm from
+    // the pivot. The mint swatch still leaves a narrow paper border.
+    box(x,top+.011,z,w-(id==='blot'?.024:.043),.022,depth-.041,c)
     if(id){
       // Swatch cards separate each silhouette from the giant pencil
       // pot. Five register marks pick up the lights in Level Dawn's ruler.

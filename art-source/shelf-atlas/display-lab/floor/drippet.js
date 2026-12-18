@@ -92,6 +92,9 @@ import { glimCast } from './glim-cast.js'
 import { foxfireCast } from './foxfire-cast.js'
 import { fumeCast } from './fume-cast.js'
 import { nebulaCast } from './nebula-cast.js'
+import { cinderlingCast } from './cinderling-cast.js'
+import { stamenCast } from './stamen-cast.js'
+import { blotCast } from './blot-cast.js'
 import { fangvialCast } from './fangvial-cast.js'
 import { globboCast } from './globbo-cast.js'
 
@@ -386,6 +389,9 @@ const molds=Object.freeze({
   foxfire:foxfireCast,
   fume:fumeCast,
   nebula:nebulaCast,
+  cinderling:cinderlingCast,
+  stamen:stamenCast,
+  blot:blotCast,
   fangvial:fangvialCast,
   globbo_prime:globboCast,
   wax_wailer:drippet,

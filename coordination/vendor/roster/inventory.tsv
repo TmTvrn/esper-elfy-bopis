@@ -221,7 +221,7 @@ stringfellow	Stringfellow	460	Gallery	custom	in use	marionettes	1	1	2	1.328	mari
 frostine	Frostine	461	Gallery	packed	Gallery 251+	choir	1	0	1	0.563	choir=1	casting/refs/frostine.jpg	scenery/attic.glb					scenery/attic.glb	1698	0
 kindlejaw	Kindlejaw	462	Gallery	GLB	in use	forge	1	0	1	0.449	forge=1	casting/refs/kindlejaw.jpg	studies/neon/vendor-art/sculpts/kindlejaw/kindlejaw.glb	2576				scenery/station.glb	7410	0
 brother_null	Brother Null	463	Gallery	packed	Gallery 251+	guild	1	0	1	0.414	guild=1	casting/refs/brother_null.jpg	scenery/station.glb					scenery/station.glb	4776	0
-encore	Encore	464	Gallery	packed	Gallery 251+	choir	1	0	1	0.771	choir=1	casting/refs/encore.jpg	scenery/station.glb					scenery/station.glb	5197	0
+encore	Encore	464	Gallery	packed	review study	choir	1	0	1	0.771	choir=1	casting/refs/encore.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/encore/encore.glb	2252		scenery/station.glb	5197	0
 doctor_suture	Doctor Suture	466	Gallery	reserve	reserve		0	0	0	0		casting/refs/doctor_suture.jpg							0	0
 hushblade	Hushblade	467	Gallery	packed	Gallery 251+	heroes	1	0	1	0.531	heroes=1	casting/refs/hushblade.jpg	scenery/loop.glb					scenery/loop.glb	4974	0
 aegis_maru	Aegis Maru	468	Gallery	custom	in use	abyss	2	0	2	1.035	abyss=2	casting/refs/aegis_maru.jpg	floor/aegis-maru-cast.js					scenery/loop.glb	10636	0
@@ -272,7 +272,7 @@ mitt_bolide	Mitt Bolide	550	Gallery	custom	in use	sports	3	0	3	2.442	sports=2,or
 silt_mender	Silt Mender	551	Gallery	packed	window only	front27	0	2	2	0.824	front27=2	casting/refs/silt_mender.jpg	scenery/station.glb					scenery/station.glb	4238	0
 fleece_cumula	Fleece Cumula	552	Gallery	custom	in use	choir	1	0	1	1.053	choir=1	casting/refs/fleece_cumula.jpg	floor/fleece-cumula-cast.js					scenery/attic.glb	7054	0
 cram_yearn	Cram Yearn	553	Gallery	GLB	in use	island-gamepad	1	0	1	0.537	island-gamepad=1	casting/refs/cram_yearn.jpg	studies/neon/vendor-art/sculpts/cram_yearn/cram_yearn.glb	2426				scenery/loop.glb	6804	0
-lintel_ajar	Lintel Ajar	554	Gallery	packed	Gallery 251+	starclock	2	0	2	0.595	starclock=2	casting/refs/lintel_ajar.jpg	scenery/attic.glb					scenery/attic.glb	5242	0
+lintel_ajar	Lintel Ajar	554	Gallery	packed	review study	starclock	2	0	2	0.595	starclock=2	casting/refs/lintel_ajar.jpg	scenery/attic.glb		studies/neon/vendor-art/sculpts/lintel_ajar/lintel_ajar.glb	2004		scenery/attic.glb	5242	0
 pledge_link	Pledge Link	555	Gallery	GLB	in use	rampart	2	0	2	0.763	rampart=2	casting/refs/pledge_link.jpg	studies/neon/vendor-art/sculpts/pledge_link/pledge_link.glb	2484				scenery/loop.glb	7570	0
 gloaming_daub	Gloaming Daub	559	Gallery	custom	in use	island-crayons	2	1	3	1.281	island-crayons=2,front15=1	casting/refs/gloaming_daub.jpg	floor/gloaming-daub-cast.js					scenery/collectibles.glb	4695	0
 trice_fulgur	Trice Fulgur	560	Gallery	GLB	in use	island-clawbox	1	0	1	0.724	island-clawbox=1	casting/refs/trice_fulgur.jpg	studies/neon/vendor-art/sculpts/trice_fulgur/trice_fulgur.glb	3508				scenery/loop.glb	11046	1
@@ -281,7 +281,7 @@ boss_glower	Boss Glower	576	Gallery	packed	Gallery 251+	pit	1	0	1	0.506	pit=1	ca
 senna_prick	Senna Prick	581	Gallery	GLB	in use	charms	1	0	1	0.631	charms=1	casting/refs/senna_prick.jpg	studies/neon/vendor-art/sculpts/senna_prick/senna_prick.glb	2608				scenery/attic.glb	6994	0
 proctor_ashlar	Proctor Ashlar	582	Gallery	packed	Gallery 251+	heroes	1	0	1	0.409	heroes=1	casting/refs/proctor_ashlar.jpg	scenery/loop.glb					scenery/loop.glb	4094	1
 quillon_hush	Quillon Hush	587	Gallery	packed	Gallery 251+	curios	1	0	1	0.589	curios=1	casting/refs/quillon_hush.jpg	scenery/loop.glb					scenery/loop.glb	4461	0
-tithe_magnate	Tithe Magnate	588	Gallery	packed	Gallery 251+	guild	1	0	1	0.997	guild=1	casting/refs/tithe_magnate.jpg	scenery/station.glb					scenery/station.glb	5332	0
+tithe_magnate	Tithe Magnate	588	Gallery	packed	review study	guild	1	0	1	0.997	guild=1	casting/refs/tithe_magnate.jpg	scenery/station.glb		studies/neon/vendor-art/sculpts/tithe_magnate/tithe_magnate.glb	2156		scenery/station.glb	5332	0
 abbess_sere	Abbess Sere	590	Gallery	packed	Gallery 251+	market	1	0	1	0.877	market=1	casting/refs/abbess_sere.jpg	scenery/attic.glb					scenery/attic.glb	2628	0
 lord_gullet	Lord Gullet	592	Gallery	GLB	in use	ring	2	0	2	0.883	ring=2	casting/refs/lord_gullet.jpg	studies/neon/vendor-art/sculpts/lord_gullet/lord_gullet.glb	2008				scenery/loop.glb	7254	0
 hush_behind	Hush-Behind	597	Gallery	GLB	in use	market	1	0	1	1.671	market=1	casting/refs/hush_behind.jpg	studies/neon/batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb	5108				scenery/attic.glb	15679	0
@@ -321,12 +321,12 @@ lumen	Lumen	728	Gallery	custom	in use	marionettes	1	0	1	0.697	marionettes=1	cast
 chew	Chew	729	Gallery	custom	in use	island-gloop	1	0	1	0.473	island-gloop=1	casting/refs/chew.jpg	floor/chew-cast.js					scenery/station.glb	6676	0
 mistral	Mistral	730	Gallery	custom	in use	choir	1	0	1	0.578	choir=1	casting/refs/mistral.jpg	floor/mistral-cast.js					scenery/attic.glb	2969	0
 polyp	Polyp	731	Gallery	custom	in use	abyss	2	0	2	0.761	abyss=2	casting/refs/polyp.jpg	floor/polyp-cast.js					scenery/loop.glb	9954	0
-blot	Blot	732	Gallery	packed	Gallery 251+	island-crayons	1	1	2	0.402	island-crayons=1,front15=1	casting/refs/blot.jpg	scenery/station.glb					scenery/station.glb	2686	0
+blot	Blot	732	Gallery	custom	in use	island-crayons	1	1	2	0.402	island-crayons=1,front15=1	casting/refs/blot.jpg	floor/blot-cast.js					scenery/station.glb	2686	0
 globule	Globule	733	Gallery	custom	in use	island-gloop	1	0	1	0.503	island-gloop=1	casting/refs/globule.jpg	floor/globule-cast.js					scenery/station.glb	5127	0
 nacre	Nacre	734	Gallery	custom	in use	charms	2	0	2	2.049	charms=2	casting/refs/nacre.jpg	floor/nacre-cast.js					scenery/attic.glb	11914	0
 resin	Resin	735	Gallery	custom	in use	thimble	2	0	2	0.613	thimble=2	casting/refs/resin.jpg	floor/resin-cast.js					scenery/attic.glb	4588	0
 peony	Peony	736	Gallery	custom	in use	thimble	2	0	2	1.373	thimble=2	casting/refs/peony.jpg	floor/peony-cast.js					scenery/attic.glb	10836	0
-cinderling	Cinderling	737	Gallery	packed	Gallery 251+	island-hatch	1	1	2	0.465	island-hatch=1,front1=1	casting/refs/cinderling.jpg	scenery/station.glb					scenery/station.glb	5724	0
+cinderling	Cinderling	737	Gallery	custom	in use	island-hatch	1	1	2	0.465	island-hatch=1,front1=1	casting/refs/cinderling.jpg	floor/cinderling-cast.js					scenery/station.glb	5724	0
 rime	Rime	738	Gallery	custom	in use	charms	1	0	1	0.845	charms=1	casting/refs/rime.jpg	floor/rime-cast.js					scenery/attic.glb	4036	0
 selene	Selene	739	Gallery	custom	in use	afterlight	1	0	1	0.466	afterlight=1	casting/refs/selene.jpg	floor/selene-cast.js					scenery/attic.glb	3770	0
 thunderbud	Thunderbud	741	Gallery	custom	in use	frost	3	0	3	1.574	frost=3	casting/refs/thunderbud.jpg	floor/thunderbud-cast.js					scenery/collectibles.glb	5837	0
@@ -352,7 +352,7 @@ lagoon	Lagoon	763	Gallery	custom	in use	choir	1	0	1	0.548	choir=1	casting/refs/l
 verdigris	Verdigris	764	Gallery	custom	in use	robotShop	1	1	2	0.804	robotShop=1,front5=1	casting/refs/verdigris.jpg	floor/verdigris-cast.js					scenery/loop.glb	21574	0
 spume	Spume	766	Gallery	custom	in use	tide	1	1	2	0.492	tide=1,front1=1	casting/refs/spume.jpg	floor/spume-cast.js					scenery/station.glb	28252	0
 lac	Lac	767	Gallery	custom	in use	island-crayons	1	0	1	0.541	island-crayons=1	casting/refs/lac.jpg	floor/lac-cast.js					scenery/station.glb	10203	0
-stamen	Stamen	768	Gallery	packed	Gallery 251+	thimble	1	0	1	0.446	thimble=1	casting/refs/stamen.jpg	scenery/attic.glb					scenery/attic.glb	6842	0
+stamen	Stamen	768	Gallery	custom	in use	thimble	1	0	1	0.446	thimble=1	casting/refs/stamen.jpg	floor/stamen-cast.js					scenery/attic.glb	6842	0
 roe	Roe	769	Gallery	GLB	in use	guild	1	0	1	0.414	guild=1	casting/refs/roe.jpg	studies/neon/batch-5/roe/roe_b5.glb	4210				scenery/station.glb	42009	0
 coma	Coma	770	Gallery	custom	in use	dreams	1	0	1	0.679	dreams=1	casting/refs/coma.jpg	floor/coma-cast.js					scenery/attic.glb	4668	0
 chrysalis	Chrysalis	771	Gallery	custom	in use	nursery	1	0	1	0.793	nursery=1	casting/refs/chrysalis.jpg	floor/chrysalis-cast.js					scenery/attic.glb	3758	0
