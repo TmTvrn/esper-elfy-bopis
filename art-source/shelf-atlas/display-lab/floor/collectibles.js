@@ -74,6 +74,17 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       batch(name,geometry,material,group,aspect,maxDistance)
     }
   }
+  function animate(model,p,geometry,material,glass){
+    const mesh=new Mesh(geometry,material)
+    mesh.scale.setScalar(p.size)
+    mesh.name=model
+    if(p.motion.lift&&!glass)liftDeck(mesh)
+    const pose=time=>loopPose(mesh,p,time)
+    pose(0)
+    moving.push(pose)
+    scene.add(mesh)
+    track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
+  }
   const crystal=shardling()
   batch('shardling',crystal.geometry,crystal.material,accents.filter(p=>p.model==='shardling'))
 
@@ -84,7 +95,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
     const vinyl=new MeshLambertMaterial({vertexColors:true,emissive:0x110e21})
     const painted=new MeshBasicMaterial({vertexColors:true})
     const clear=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})
-    const mounted=await mountCompanions({toys,byModel,installed:companions,scene,batch,track,inspection,painted,clear})
+    const mounted=await mountCompanions({toys,byModel,installed:companions,scene,batch,animate,track,inspection,painted,clear})
     for(const toy of toys.children){
       const {model,baked,glass}=toy.userData
       if(mounted.has(model))continue
@@ -102,17 +113,7 @@ export async function addCollectibles(scene,accents,track,paint,moving,inspectio
       const placements=byModel.get(model)??[]
       const items=placements.filter(p=>!p.motion)
       if(!glass)packGrins(scene,track,model,geometry,items)
-      for(const p of placements)if(p.motion){
-        const mesh=new Mesh(geometry,material)
-        mesh.scale.setScalar(p.size)
-        mesh.name=model
-        if(p.motion.lift&&!glass)liftDeck(mesh)
-        const pose=time=>loopPose(mesh,p,time)
-        pose(0)
-        moving.push(pose)
-        scene.add(mesh)
-        track(mesh,undefined,p.motion.lift??(2*p.motion.radius+p.size))
-      }
+      for(const p of placements)if(p.motion)animate(model,p,geometry,material,glass)
       if(!baked){
         const g=geometry.toNonIndexed()
         g.computeVertexNormals()

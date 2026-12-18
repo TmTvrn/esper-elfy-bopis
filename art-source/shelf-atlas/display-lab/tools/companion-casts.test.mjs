@@ -58,7 +58,16 @@ for(const model of models){
   test(model+' matches the recorded repair and keeps the pack’s roles and pivot',()=>{
     assert.equal(metrics.id,model)
     assert.equal(packs.get(pack).sha256,originalRecord.packSHA256)
-    assert.equal(triangles(original),originalRecord.original.triangles)
+    const {packedSource,archiveCleanup}=originalRecord
+    assert.equal(triangles(original),(packedSource??originalRecord.original).triangles)
+    if(packedSource){
+      // A packed node may contain collapsed faces. Audit the difference
+      // rather than equating the archived mesh to the original index buffer.
+      assert.equal(packedSource.indices,triangles(original)*3)
+      assert.equal(packedSource.vertices,original.reduce((sum,o)=>sum+o.geometry.attributes.position.count,0))
+      const {collapsedRemoved,duplicateFacesRemoved}=archiveCleanup
+      assert.equal(packedSource.triangles-collapsedRemoved-duplicateFacesRemoved,originalRecord.original.triangles)
+    }
     for(const tier of ['shelf','full']){
       if(model===soak){
         assert.equal(metrics.variant,'Trill')
@@ -145,8 +154,9 @@ async function store(cast){
     },
     detail:(model,load)=>details.set(model,load)
   }
-  await addCollectibles(scene,accents,node=>tracked.push(node),null,[],inspection,cast)
-  return {scene,aim,details,pickup,tracked}
+  const moving=[]
+  await addCollectibles(scene,accents,node=>tracked.push(node),null,moving,inspection,cast)
+  return {scene,aim,details,pickup,tracked,moving}
 }
 
 function checkMaterial(m,glass){
@@ -167,7 +177,7 @@ test('all shelf casts retain shared placement transforms, exact aim and lazy han
     const {shelf,full}=casts.get(model)
     const roots=scene.children.filter(o=>o.name===model+' display')
     assert.ok(roots.length)
-    assert.equal(roots.reduce((n,root)=>n+root.children[0].count,0),accents.filter(p=>p.model===model).length)
+    assert.equal(roots.reduce((n,root)=>n+root.children[0].count,0),accents.filter(p=>p.model===model&&!p.motion).length)
     for(const root of roots){
       assert.ok(tracked.includes(root))
       assert.equal(root.children.length,shelf.length)
@@ -200,6 +210,27 @@ test('all shelf casts retain shared placement transforms, exact aim and lazy han
   }
   assert.equal(total,models.reduce((n,id)=>n+casts.get(id).metrics.shelf.triangles,0))
   assert.equal(server.requests.length,2*models.length)
+})
+
+test('the running engine keeps its path and shares the two souvenirs’ shelf cast',async t=>{
+  const id='ouroboros_engine_3d'
+  mockServer(t)
+  const [active,archive]=await Promise.all([store(),store('original')])
+  const running=active.scene.getObjectByName(id),reference=archive.scene.getObjectByName(id)
+  assert.equal(running.geometry,casts.get(id).shelf[0].geometry)
+  assert.equal(reference.geometry,casts.get(id).original[0].geometry)
+  assert.ok(active.tracked.includes(running))
+  assert.ok(!active.pickup.includes(running))
+  const souvenirs=active.scene.getObjectByName(id+' display').children[0]
+  assert.equal(souvenirs.count,2)
+  assert.equal(running.geometry,souvenirs.geometry)
+  const start=running.position.clone()
+  for(const time of [0,1,4,9]){
+    for(const view of [active,archive])for(const update of view.moving)update(time)
+    assert.ok(running.position.equals(reference.position))
+    assert.ok(running.quaternion.equals(reference.quaternion))
+  }
+  assert.ok(running.position.distanceTo(start)>.1)
 })
 
 test('packed and sparse installs stay offline, a broken hand or shelf falls back as a unit',async t=>{

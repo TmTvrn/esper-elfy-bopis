@@ -32,11 +32,11 @@ async function optionalTier(path,original){
   }
 }
 
-export async function mountCompanions({toys,byModel,installed,scene,batch,track,inspection,painted,clear}){
+export async function mountCompanions({toys,byModel,installed,scene,batch,animate,track,inspection,painted,clear}){
   const mounted=new Set()
   async function mount([model,files]){
     const items=byModel.get(model)
-    if(!items?.length || items.some(p=>p.motion))return
+    if(!items?.length)return
     // Retain only the matching geometry and roles for the lazy fallback,
     // without retaining the entire scenery pack through a mesh's parent.
     const original=toys.children.filter(o=>o.userData.model===model)
@@ -49,9 +49,14 @@ export async function mountCompanions({toys,byModel,installed,scene,batch,track,
       const close=await optionalTier(files.full,original)
       return close.map(node=>[node.geometry,material(node)])
     })
+    // The working train and its two souvenirs use the same edition.
+    // Only stationary copies participate in picking and instancing.
+    for(const p of items)if(p.motion){
+      for(const node of parts)animate(model,p,node.geometry,material(node),node.userData.glass)
+    }
     // One shared matrix buffer per display. The occlusion test sees the
     // outside of the complete toy even at a grazing angle behind a shelf.
-    for(const display of Map.groupBy(items,p=>p.display??p.stop).values()){
+    for(const display of Map.groupBy(items.filter(p=>!p.motion),p=>p.display??p.stop).values()){
       for(const [small,copies] of Map.groupBy(display,p=>p.size<.8)){
         const root=new Group()
         root.name=model+' display'
