@@ -8,6 +8,7 @@ import {part,bake,strut} from './wonder.js'
 import {labTanks,mixSite} from './goo-shelf.js'
 import {sealedLids} from './finish-slime.js'
 import {lagoonPulls} from './finish-chrome.js'
+import {lagoonChart} from './lagoon-chart.js'
 import {estuary} from './enamel-estuary.js'
 
 const {PI,sin,cos,abs}=Math
@@ -100,15 +101,17 @@ function canopy(frame,gel){
   }
 }
 
-export function gooMix({scene,track,player,reduced}){
+export function gooMix({scene,track,player,reduced,shop,bus}){
   const root=new Group()
   root.name='Goo Crew • mixing canopy'
   root.position.set(mixSite.x,0,mixSite.z)
   const caps=sealedLids(root)
   const tabs=lagoonPulls(root)
+  const tin=lagoonChart(root,shop,bus,reduced)
   root.updateMatrixWorld(true)
   track(caps,6,.03)
   track(tabs,6,.01)
+  track(tin.root,6,.11)
   const frame=new Group(),gel=new Group()
   canopy(frame,gel)
   estuary(root,frame,fold)
@@ -137,6 +140,7 @@ export function gooMix({scene,track,player,reduced}){
   choose(2,0)
   track(root,22)
   return t=>{
+    tin.tick(t)
     if(reduced||!root.visible)return
     const dx=player.x-mixSite.x,dz=player.z-mixSite.z
     const near=abs(dx-.5)<1.9&&dz>.6&&dz<3.8&&player.y<.6

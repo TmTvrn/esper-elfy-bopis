@@ -1,11 +1,12 @@
 // Small physical samples for the puzzle shelf. All moving clearances in mm.
 import {
-  BoxGeometry,Color,CylinderGeometry,ExtrudeGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,
+  BoxGeometry,CircleGeometry,Color,CylinderGeometry,ExtrudeGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,
   MeshPhongMaterial,OctahedronGeometry,Path,RingGeometry,Shape,SphereGeometry,TorusGeometry
 } from 'three'
 import {bake,part} from './wonder.js'
 import {rooms} from './lockworks-feature.js'
 import {badge,codeWheel,horizon} from './lockworks-art.js'
+import {foldPrint} from './insert-prints.js'
 
 const {PI,sin,cos}=Math
 const box=new BoxGeometry(),gem=new OctahedronGeometry()
@@ -150,6 +151,7 @@ function porthole(room,g){
   hole.absarc(0,43,24,0,2*PI)
   plate.holes.push(hole)
   part(g,new ExtrudeGeometry(plate,{depth:9,bevelEnabled:false}),dark,0,0,1548)
+  part(g,box,dark,0,86.5,1552,216,5,14)
   for(const s of [-1,1]){
     part(g,box,dark,s*81,42,1496,58,84,104)
     part(g,box,steel,s*81,81,1496,58,5,110)
@@ -192,10 +194,24 @@ export function puzzleVault({root,mat,art,bus,reduced,posed}){
   const posts=press(room,rams,mat,'Sector • pistons')
   part(lift,box,dark,0,100,1508,85,10,20)
   part(lift,box,gold,0,107,1508,88,4,21)
-  part(lift,gem,teal,0,142,1505,44,35,7)
-  part(lift,gem,0x6ffff0,0,144,1512,28,26,5)
-  part(lift,gem,silver,-10,150,1517,4,9,2)
+  // The ruby sits on the axis of the amber lens. Its brass carriage
+  // clears the bottom of the door by 4 mm before the lift starts.
+  part(lift,box,steel,0,123,1508,19,28,15)
+  part(lift,disc,ink,0,138,1518,42,42,9)
+  part(lift,new TorusGeometry(40,2.4,7,52),gold,0,138,1522)
+  for(let i=0;i<13;i++){
+    const a=2*PI*i/13
+    part(lift,disc,crimson,40*sin(a),138+40*cos(a),1524,1.44,1.44,1.6)
+  }
+  // Leave the ruby itself clear. Four claws and a glint stand proud
+  // of the square facets printed at the center of the iris.
+  for(const s of [-1,1])for(const t of [-1,1])
+    part(lift,gem,gold,s*4,138+t*4,1524,1.1,1.1,1.6)
+  part(lift,box,silver,-2,140,1524,.62,3,.8).rotation.z=-.72
   const prize=press(room,lift,mat,'Sector • prize')
+  const iris=foldPrint('vault-iris',new CircleGeometry(38.5,52))
+  iris.position.set(0,138,1523)
+  prize.add(iris)
   const door=new Group(),frame=new Group()
   door.name='Sector • door'
   door.position.set(0,334,1451)
