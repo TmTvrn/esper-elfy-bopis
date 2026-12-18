@@ -1,0 +1,198 @@
+{
+  "id": "harvester_3d",
+  "name": "The Harvester",
+  "family": "gale",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "sourcePose": {
+    "yaw": 33,
+    "sq": 1,
+    "spin": 0,
+    "spinC": [
+      0,
+      30
+    ],
+    "zoom": 1,
+    "hip": [
+      0,
+      27.3,
+      0
+    ],
+    "lean": 12,
+    "twist": 0,
+    "bend": 0,
+    "hunch": 0,
+    "look": 11.365883939231587,
+    "nod": 1.1292849467900707,
+    "tilt": 1.557673369234602,
+    "feet": [
+      [
+        -5,
+        3
+      ],
+      [
+        5.2,
+        -2
+      ]
+    ],
+    "lift": [
+      0,
+      0
+    ],
+    "toe": [
+      0,
+      0
+    ],
+    "out": [
+      10,
+      10
+    ],
+    "knee": [
+      0,
+      0
+    ],
+    "arms": {
+      "r": {
+        "u": [
+          -0.12,
+          0.07876553231625219,
+          1
+        ],
+        "b": [
+          0.15,
+          -0.8,
+          -0.4826823212153683
+        ],
+        "c": [
+          0,
+          -0.35,
+          1
+        ],
+        "bend": 1.2,
+        "open": 0
+      },
+      "l": {
+        "u": [
+          0.12,
+          0.1091269837993076,
+          1
+        ],
+        "b": [
+          -0.15,
+          -0.8,
+          -0.4772562058539455
+        ],
+        "c": [
+          0,
+          -0.35,
+          1
+        ],
+        "bend": 1.2,
+        "open": 0
+      }
+    },
+    "coat": {
+      "flare": 0,
+      "wind": [
+        0,
+        0,
+        -0.6
+      ],
+      "flut": 0,
+      "amp": 0.9,
+      "hang": 0.65,
+      "hug": 0
+    },
+    "holo": {
+      "mood": 0,
+      "static": 0,
+      "flick": 0,
+      "dx": 0,
+      "size": 1.12,
+      "beam": 0.8,
+      "turn": 34
+    },
+    "smear": null,
+    "ring": 0
+  },
+  "pivot": {
+    "lo": [
+      -13.685977624407546,
+      -0.02083179569102911,
+      -25.15185108812169
+    ],
+    "hi": [
+      22.144339109174403,
+      75.08402041456218,
+      11.150702844880838
+    ],
+    "origin": [
+      4.229180742383429,
+      -0.02083179569102911,
+      -7.000574121620425
+    ],
+    "scale": 75.1048522102532
+  },
+  "nodes": [
+    {
+      "name": "harvester_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "harvester_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.23853267006439405,
+      0,
+      -0.24167607654042175
+    ],
+    "max": [
+      0.23853267006439405,
+      1,
+      0.24167607654042175
+    ],
+    "dimensions": [
+      0.4770653401287881,
+      1,
+      0.4833521530808435
+    ]
+  },
+  "sites": [
+    {
+      "key": "trial",
+      "name": "Time Trial",
+      "level": 1,
+      "department": "10",
+      "count": 3,
+      "pickable": 3,
+      "max": 1.123
+    }
+  ],
+  "preserveShell": false,
+  "original": {
+    "sha256": "c6e40368270aea25b0ea7f0030b1c6d4b149eb0de9f81a898c7cf1a3d9963493",
+    "bytes": 169640,
+    "vertices": 9053,
+    "triangles": 9975,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "6421e04dfb0370e0572bf203aa70c12394afdc600553f85c07426f744ed5ec8e",
+    "bytes": 194192,
+    "vertices": 9993,
+    "triangles": 12183,
+    "shellTriangles": 0
+  },
+  "shared": false,
+  "shelf": {
+    "sha256": "55fec71342ed48a5f64937cb659e6bbe2818584ec48531039a41e5033f8c8786",
+    "bytes": 188552,
+    "vertices": 9799,
+    "triangles": 11631,
+    "shellTriangles": 0
+  }
+}

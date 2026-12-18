@@ -1,0 +1,68 @@
+{
+  "id": "kiln_cantor_3d",
+  "name": "The Kiln Warbler",
+  "family": "lantern",
+  "pack": "station",
+  "packSHA256": "e8ec32536028fcc809dd5ac4141a18cc0dcbde3bc2b86a65f4dd1020f338e31a",
+  "nodes": [
+    {
+      "name": "kiln_cantor_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "kiln_cantor_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.29416791283913696,
+      0.0,
+      -0.2898648030030213
+    ],
+    "max": [
+      0.29416791283913696,
+      1.0,
+      0.2898648030030213
+    ],
+    "dimensions": [
+      0.5883358256782739,
+      1.0,
+      0.5797296060060426
+    ]
+  },
+  "sites": [
+    {
+      "key": "forge",
+      "name": "Sky Forge",
+      "level": 0,
+      "department": "13",
+      "count": 1,
+      "pickable": 1,
+      "max": 1.058
+    }
+  ],
+  "original": {
+    "sha256": "6ca1a4ffef586607b0c78e1942a8fad18a40fcc67813b2c6711c64c3aae54434",
+    "bytes": 108796,
+    "triangles": 5006,
+    "vertices": 6467,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "4f8f90d69518e7574789677505e1ece64f4ade66a2611a6cbd283dac80f07689",
+    "bytes": 124084,
+    "triangles": 5862,
+    "vertices": 7314,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "a7f5196def608e3c849e97012b45fe2c31e4fc7b2327b979c7f3cee77f01f64a",
+    "bytes": 120064,
+    "triangles": 5620,
+    "vertices": 7100,
+    "shellTriangles": 0
+  },
+  "shared": false
+}

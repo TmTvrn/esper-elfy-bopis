@@ -1,0 +1,68 @@
+{
+  "id": "ronin_rewind_3d",
+  "name": "Rogue Rewind",
+  "family": "workshop",
+  "pack": "loop",
+  "packSHA256": "fafb61fc1be64ac5daa557b33c89962692731e831cfe1fc66cb5a9e45b87369c",
+  "nodes": [
+    {
+      "name": "ronin_rewind_3d",
+      "mesh": 0,
+      "extras": {
+        "model": "ronin_rewind_3d",
+        "baked": true,
+        "glass": false
+      }
+    }
+  ],
+  "bounds": {
+    "min": [
+      -0.18628498184148687,
+      0.0,
+      -0.30365916928617204
+    ],
+    "max": [
+      0.18628498184148687,
+      1.0,
+      0.30365916928617204
+    ],
+    "dimensions": [
+      0.37256996368297374,
+      1.0,
+      0.6073183385723441
+    ]
+  },
+  "sites": [
+    {
+      "key": "trial",
+      "name": "Time Trial",
+      "level": 1,
+      "department": "10",
+      "count": 3,
+      "pickable": 3,
+      "max": 1.003
+    }
+  ],
+  "original": {
+    "sha256": "611823880ab1d1711516b1ac570aeb4f107db36d2ce459a35a693649005b9574",
+    "bytes": 112500,
+    "triangles": 6739,
+    "vertices": 5909,
+    "shellTriangles": 0
+  },
+  "full": {
+    "sha256": "977759651abbfbe7825eb00c749f5f00f5da6a68ec88aebd8f9ef28866d3aa30",
+    "bytes": 133372,
+    "triangles": 8575,
+    "vertices": 6731,
+    "shellTriangles": 0
+  },
+  "shelf": {
+    "sha256": "927efd560c12abc2bab5052b44632d06c902968b3de50796a2826fe102f041f7",
+    "bytes": 122156,
+    "triangles": 7594,
+    "vertices": 6287,
+    "shellTriangles": 0
+  },
+  "shared": false
+}
