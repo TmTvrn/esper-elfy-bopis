@@ -1,0 +1,661 @@
+{
+  "asset": "tendril_plait",
+  "display_name": "Tendril Plait",
+  "model": "tendril_plait",
+  "gallery_id": 548,
+  "collection": "Thimble",
+  "study": "neon-vendor-sculpts",
+  "source_of_metrics": "reimported_glb",
+  "gltf_root_node_name": "tendril_plait",
+  "expected_assemblies": 1,
+  "triangles": 2528,
+  "raw_gltf_vertices": 2833,
+  "welded_1e5_vertices": 1342,
+  "welded_1e5_connected_shells": 41,
+  "materials": 1,
+  "material_names": [
+    "M_TendrilPlait"
+  ],
+  "alpha_modes": [
+    "OPAQUE"
+  ],
+  "embedded_images": 4,
+  "texture_resolution": "1024x1024",
+  "uv_gutter_dilation_px": 6,
+  "gltf_node_extras": {
+    "model": "tendril_plait",
+    "study": "neon-vendor-sculpts",
+    "expected_assemblies": 1
+  },
+  "bbox_min_blender_xyz": [
+    -0.153597,
+    -0.5,
+    0.0
+  ],
+  "bbox_max_blender_xyz": [
+    0.153597,
+    0.5,
+    0.830259
+  ],
+  "dimensions_blender_xyz": [
+    0.307194,
+    1.0,
+    0.830259
+  ],
+  "origin_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_m_shelf": 0.399,
+  "welded_topology": {
+    "welded_verts": 1342,
+    "welded_shells": 41,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "inverted_shells": 0
+  },
+  "normals": {
+    "opposing_mean_vn": 0,
+    "opposing_any_corner": 0,
+    "min_dot_mean": 0.645015,
+    "min_dot_corner": 0.302805,
+    "degenerate_faces": 0
+  },
+  "self_intersections": {
+    "same_shell_non_adj": 0,
+    "same_shell_shared1v": 0
+  },
+  "assemblies": {
+    "contact_components": 1,
+    "expected_assemblies": 1
+  },
+  "uvs": {
+    "exact_2d_overlaps": 0,
+    "oob_uvs": 0,
+    "zero_area_uv_tris": 0
+  },
+  "preflight_all_passed": true,
+  "preflight_checks": {
+    "check_sculpt": true,
+    "exact_root_node_name": true,
+    "exact_extras_model": true,
+    "opaque_only": true,
+    "clean_scene_graph": true,
+    "z_min_zero": true,
+    "max_extent_one": true,
+    "normals_zero_opposing": true,
+    "watertight_manifold": true,
+    "zero_same_shell_crossings": true,
+    "expected_assembly_count": true,
+    "uv_clean": true
+  },
+  "file_size_bytes": 2622336,
+  "check_sculpt_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "/home/antigravity/TmTvrn/esper-elfy-bopis/art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/tendril_plait/tendril_plait.glb",
+      "  2528 triangles, 2833 positions, 2833 normals, 2833 UV0",
+      "  Mesh-local XYZ [-0.153597, 0, -0.5] to [0.153597, 0.830259, 0.5], size [0.307194, 0.830259, 1]",
+      "  4 embedded images baseColor \u2192 #3 image/png 1024\u00d71024, metallicRoughness \u2192 #2 image/png 1024\u00d71024, normal \u2192 #1 image/png 1024\u00d71024, occlusion \u2192 #2 image/png 1024\u00d71024, emissive \u2192 #0 image/png 1024\u00d71024"
+    ]
+  },
+  "check_vendor_mesh_mjs": {
+    "exit_code": 0,
+    "stdout": [
+      "PASS tendril_plait 2528 triangles 41 outward shells"
+    ]
+  },
+  "comparison_vs_original": {
+    "original_pack": "scenery/attic.glb",
+    "original_raw_triangles": 7001,
+    "new_triangles": 2528,
+    "triangle_delta": -4473,
+    "reduction_vs_raw_pct": 63.89,
+    "original_dims_blender_xyz": [
+      0.3933,
+      1.0,
+      0.8313
+    ],
+    "new_dims_blender_xyz": [
+      0.307194,
+      1.0,
+      0.830259
+    ]
+  },
+  "shells": [
+    {
+      "name": "leg_back",
+      "role": "wood_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0003762,
+      "rect": [
+        0.1322,
+        0.1472,
+        0.2428,
+        0.2728
+      ]
+    },
+    {
+      "name": "foot_back",
+      "role": "wood_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 7.29e-05,
+      "rect": [
+        0.2572,
+        0.1472,
+        0.3678,
+        0.2728
+      ]
+    },
+    {
+      "name": "leg_front",
+      "role": "wood_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 0.0002911,
+      "rect": [
+        0.3822,
+        0.1472,
+        0.4928,
+        0.2728
+      ]
+    },
+    {
+      "name": "foot_front",
+      "role": "wood_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 7.12e-05,
+      "rect": [
+        0.0072,
+        0.0072,
+        0.1178,
+        0.1328
+      ]
+    },
+    {
+      "name": "dress_body",
+      "role": "blue_dress",
+      "verts": 122,
+      "tris": 240,
+      "vol": 0.0081693,
+      "rect": [
+        0.2572,
+        0.7872,
+        0.4928,
+        0.9928
+      ]
+    },
+    {
+      "name": "torso_neck",
+      "role": "wood_limb",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0002987,
+      "rect": [
+        0.6739,
+        0.0072,
+        0.8261,
+        0.1795
+      ]
+    },
+    {
+      "name": "head_teardrop",
+      "role": "wood_head",
+      "verts": 98,
+      "tris": 192,
+      "vol": 0.0060429,
+      "rect": [
+        0.0072,
+        0.7872,
+        0.2428,
+        0.9928
+      ]
+    },
+    {
+      "name": "eye_r",
+      "role": "chestnut_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.65e-05,
+      "rect": [
+        0.6739,
+        0.3805,
+        0.8261,
+        0.5528
+      ]
+    },
+    {
+      "name": "eye_l",
+      "role": "chestnut_eye",
+      "verts": 26,
+      "tris": 48,
+      "vol": 4.65e-05,
+      "rect": [
+        0.5072,
+        0.3805,
+        0.6595,
+        0.5528
+      ]
+    },
+    {
+      "name": "clay_pot",
+      "role": "terracotta_pot",
+      "verts": 52,
+      "tris": 100,
+      "vol": 0.0048668,
+      "rect": [
+        0.0072,
+        0.5672,
+        0.2428,
+        0.7728
+      ]
+    },
+    {
+      "name": "pot_rim",
+      "role": "terracotta_pot",
+      "verts": 40,
+      "tris": 80,
+      "vol": 0.0001481,
+      "rect": [
+        0.2572,
+        0.5672,
+        0.4928,
+        0.7728
+      ]
+    },
+    {
+      "name": "strap_shoulder_r",
+      "role": "leather_strap",
+      "verts": 27,
+      "tris": 50,
+      "vol": 9.46e-05,
+      "rect": [
+        0.6739,
+        0.1939,
+        0.8261,
+        0.3661
+      ]
+    },
+    {
+      "name": "strap_shoulder_l",
+      "role": "leather_strap",
+      "verts": 27,
+      "tris": 50,
+      "vol": 9.46e-05,
+      "rect": [
+        0.8405,
+        0.1939,
+        0.9928,
+        0.3661
+      ]
+    },
+    {
+      "name": "strap_waist",
+      "role": "leather_strap",
+      "verts": 48,
+      "tris": 96,
+      "vol": 0.0002531,
+      "rect": [
+        0.5072,
+        0.0072,
+        0.6595,
+        0.1795
+      ]
+    },
+    {
+      "name": "arm_braid_upper",
+      "role": "wood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001815,
+      "rect": [
+        0.0072,
+        0.4272,
+        0.1178,
+        0.5528
+      ]
+    },
+    {
+      "name": "arm_braid_fore",
+      "role": "wood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001786,
+      "rect": [
+        0.1322,
+        0.4272,
+        0.2428,
+        0.5528
+      ]
+    },
+    {
+      "name": "bangles_l",
+      "role": "blue_bangle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001549,
+      "rect": [
+        0.8405,
+        0.3805,
+        0.9928,
+        0.5528
+      ]
+    },
+    {
+      "name": "hand_l",
+      "role": "wood_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 2.3e-05,
+      "rect": [
+        0.2572,
+        0.4272,
+        0.3678,
+        0.5528
+      ]
+    },
+    {
+      "name": "finger_l_0",
+      "role": "wood_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.1e-06,
+      "rect": [
+        0.3822,
+        0.4272,
+        0.4928,
+        0.5528
+      ]
+    },
+    {
+      "name": "finger_l_1",
+      "role": "wood_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 7.3e-06,
+      "rect": [
+        0.0072,
+        0.2872,
+        0.1178,
+        0.4128
+      ]
+    },
+    {
+      "name": "finger_l_2",
+      "role": "wood_limb",
+      "verts": 12,
+      "tris": 20,
+      "vol": 6.8e-06,
+      "rect": [
+        0.1322,
+        0.2872,
+        0.2428,
+        0.4128
+      ]
+    },
+    {
+      "name": "arm_hook_upper",
+      "role": "wood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001313,
+      "rect": [
+        0.2572,
+        0.2872,
+        0.3678,
+        0.4128
+      ]
+    },
+    {
+      "name": "arm_hook_fore",
+      "role": "wood_limb",
+      "verts": 20,
+      "tris": 36,
+      "vol": 0.0001435,
+      "rect": [
+        0.3822,
+        0.2872,
+        0.4928,
+        0.4128
+      ]
+    },
+    {
+      "name": "bangles_r",
+      "role": "blue_bangle",
+      "verts": 26,
+      "tris": 48,
+      "vol": 0.0001696,
+      "rect": [
+        0.5072,
+        0.1939,
+        0.6595,
+        0.3661
+      ]
+    },
+    {
+      "name": "hand_r",
+      "role": "wood_limb",
+      "verts": 23,
+      "tris": 42,
+      "vol": 3.8e-05,
+      "rect": [
+        0.0072,
+        0.1472,
+        0.1178,
+        0.2728
+      ]
+    },
+    {
+      "name": "hook_stem",
+      "role": "green_vine",
+      "verts": 12,
+      "tris": 20,
+      "vol": 1.11e-05,
+      "rect": [
+        0.1322,
+        0.0072,
+        0.2428,
+        0.1328
+      ]
+    },
+    {
+      "name": "hook_crescent",
+      "role": "ivory_hook",
+      "verts": 26,
+      "tris": 48,
+      "vol": 2.36e-05,
+      "rect": [
+        0.2572,
+        0.0072,
+        0.3678,
+        0.1328
+      ]
+    },
+    {
+      "name": "bud_stem_1",
+      "role": "green_vine",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001217,
+      "rect": [
+        0.8822,
+        0.8605,
+        0.9928,
+        0.9928
+      ]
+    },
+    {
+      "name": "bud_back_1",
+      "role": "green_bud",
+      "verts": 30,
+      "tris": 56,
+      "vol": 6.34e-05,
+      "rect": [
+        0.6322,
+        0.7139,
+        0.7428,
+        0.8461
+      ]
+    },
+    {
+      "name": "bud_stem_2",
+      "role": "green_vine",
+      "verts": 22,
+      "tris": 40,
+      "vol": 0.0001245,
+      "rect": [
+        0.5072,
+        0.7139,
+        0.6178,
+        0.8461
+      ]
+    },
+    {
+      "name": "bud_back_2",
+      "role": "green_bud",
+      "verts": 30,
+      "tris": 56,
+      "vol": 5.67e-05,
+      "rect": [
+        0.7572,
+        0.7139,
+        0.8678,
+        0.8461
+      ]
+    },
+    {
+      "name": "braid_strand_0",
+      "role": "green_vine",
+      "verts": 97,
+      "tris": 190,
+      "vol": 0.00078,
+      "rect": [
+        0.5072,
+        0.8605,
+        0.6178,
+        0.9928
+      ]
+    },
+    {
+      "name": "thorn_0",
+      "role": "green_thorn",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.6e-06,
+      "rect": [
+        0.6322,
+        0.5672,
+        0.7428,
+        0.6995
+      ]
+    },
+    {
+      "name": "thorn_1",
+      "role": "green_thorn",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.6e-06,
+      "rect": [
+        0.7572,
+        0.5672,
+        0.8678,
+        0.6995
+      ]
+    },
+    {
+      "name": "braid_strand_1",
+      "role": "green_vine",
+      "verts": 92,
+      "tris": 180,
+      "vol": 0.0007287,
+      "rect": [
+        0.6322,
+        0.8605,
+        0.7428,
+        0.9928
+      ]
+    },
+    {
+      "name": "thorn_2",
+      "role": "green_thorn",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.6e-06,
+      "rect": [
+        0.8822,
+        0.5672,
+        0.9928,
+        0.6995
+      ]
+    },
+    {
+      "name": "thorn_3",
+      "role": "green_thorn",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.6e-06,
+      "rect": [
+        0.3822,
+        0.0072,
+        0.4928,
+        0.1328
+      ]
+    },
+    {
+      "name": "braid_strand_2",
+      "role": "green_vine",
+      "verts": 97,
+      "tris": 190,
+      "vol": 0.0007213,
+      "rect": [
+        0.7572,
+        0.8605,
+        0.8678,
+        0.9928
+      ]
+    },
+    {
+      "name": "thorn_4",
+      "role": "green_thorn",
+      "verts": 10,
+      "tris": 16,
+      "vol": 1.6e-06,
+      "rect": [
+        0.8405,
+        0.0072,
+        0.9928,
+        0.1795
+      ]
+    },
+    {
+      "name": "bud_tip_1",
+      "role": "green_bud",
+      "verts": 30,
+      "tris": 56,
+      "vol": 5.04e-05,
+      "rect": [
+        0.8822,
+        0.7139,
+        0.9928,
+        0.8461
+      ]
+    },
+    {
+      "name": "bud_tip_2",
+      "role": "green_bud",
+      "verts": 30,
+      "tris": 56,
+      "vol": 5.04e-05,
+      "rect": [
+        0.5072,
+        0.5672,
+        0.6178,
+        0.6995
+      ]
+    }
+  ]
+}
