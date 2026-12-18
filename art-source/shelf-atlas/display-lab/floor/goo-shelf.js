@@ -16,6 +16,7 @@ const pairs=[-.245,.344,.933]
 // Both neighbors keep their upright jars and full-size sleeve fronts.
 export const lidPair={x:pairs[1],y:.489,z:.583}
 const tins=[1.552,2.125]
+export const lagoonTins=Array.from({length:3},(_,i)=>({x:2.683,y:.194+i*.154,z:.354}))
 const face=(vendor,u,y,v,w,h)=>({vendor,x:mixSite.x+u,y,z:mixSite.z+v,w,h})
 export const gooPrints=[
   face('gunkworks-mixing-kit',columns[1],.38,.105,.339,.452),
@@ -149,12 +150,11 @@ export function gooCrew({box,put,ball,label,logo,figure,art}){
     tank(x,.569,.353,.465,.056,ink)
     tank(x,.599,.353,.421,.012,gold)
   }
-  for(let i=0;i<3;i++){
-    const y=.194+i*.154
-    tank(2.683,y,.354,.476,.138,ink)
-    tank(2.683,y+.048,.354,.503,.052,teal)
-    tank(2.683,y+.073,.354,.464,.008,mint)
-    disc(2.683,y,.601,.095,gold)
-    for(let k=0;k<3;k++)strip(2.683,y-.012-.012*k,.618,.182+.018*k,.009,.013,k?rose:mint)
+  for(const {x,y,z} of lagoonTins){
+    tank(x,y,z,.476,.138,ink)
+    tank(x,y+.048,z,.503,.052,teal)
+    tank(x,y+.073,z,.464,.008,mint)
+    disc(x,y,.601,.095,gold)
+    for(let k=0;k<3;k++)strip(x,y-.012-.012*k,.618,.182+.018*k,.009,.013,k?rose:mint)
   }
 }

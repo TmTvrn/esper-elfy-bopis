@@ -4,6 +4,7 @@ import {
   BufferGeometry, CatmullRomCurve3, Color, Float32BufferAttribute, Mesh,
   ShaderMaterial, Vector3
 } from 'three'
+import {bubbleGel,bubbles} from './finish-bubble-gel.js'
 
 const tau=2*Math.PI, {sin,cos}=Math
 const v=(...p)=>new Vector3(...p)
@@ -28,6 +29,7 @@ function glass(){
         gl_Position=projectionMatrix*p;
       }`,
     fragmentShader:`
+      ${bubbleGel}
       varying vec4 enamel, cylinder;
       varying vec3 ray, axis, face;
       void main(){
@@ -59,6 +61,10 @@ function glass(){
           c+=vec3(.92,.81,.65)*top*smoothstep(.77,.93,radius);
           c*=.90+.19*sin(r.x*6.2+.4*p.y)+.10*cos(10.*edge);
           c+=vec3(.025,.0,.03)*(1.-smoothstep(-3.4,-1.7,p.y));
+        } else if(abs(cylinder.w)>.1){
+          bool pocket=cylinder.w<0.;
+          c=bubbleGel(cylinder.xyz,n,eye,edge,pocket);
+          finish=pocket?.63:.84;
         } else if(enamel.w<0.){
           // Frosted diagonal sleeves. Fade their fine ribs at aisle distance.
           float ribs=.5+.5*sin(phase);
@@ -118,20 +124,27 @@ function mold(){
   }
   // All strokes lie in the XY plane. For the hollow ends, carry the last
   // outward frame around the mouth and down the bore before closing it.
-  function pipe(path,r,tint,n=10,{nozzle,dot=false}={}){
+  function pipe(path,r,tint,n=10,{nozzle,dot=false,gel}={}){
     const rows=[]
+    const point=(x,y,z,c,g)=>gel?
+      add(x,y,z,c,g,x/gel.r,(y-gel.mid)/gel.r,z/gel.r,-.25):add(x,y,z,c,g)
     function arc(p,d,size,ink=tint,gloss=.82){
-      if(!size){rows.push([add(p.x,p.y,p.z,ink,gloss)]);return}
+      if(!size){rows.push([point(p.x,p.y,p.z,ink,gloss)]);return}
       rows.push(Array.from({length:n},(_,i)=>{
         const a=tau*i/n,k=size*sin(a)
-        return add(p.x+k*d.y,p.y-k*d.x,p.z+size*cos(a),ink,gloss)
+        return point(p.x+k*d.y,p.y-k*d.x,p.z+size*cos(a),ink,gloss)
       }))
     }
     function cap(p,d,side){
       const tip=p.clone().addScaledVector(d,side*r)
       const near=p.clone().addScaledVector(d,side*r*.8)
       if(side<0)arc(tip,d,0)
-      arc(near,d,r*.6)
+      if(gel){
+        for(let i=1;i<=3;i++){
+          const a=(side<0?4-i:i)*tau/16
+          arc(p.clone().addScaledVector(d,side*r*sin(a)),d,r*cos(a))
+        }
+      }else arc(near,d,r*.6)
       if(side>0)arc(tip,d,0)
     }
     for(let i=0;i<path.length;i++){
@@ -184,10 +197,16 @@ function bottle(material,name,color,r,h,line,grip){
   }
   if(grip){
     const [mid,width]=grip
+    const gel=color===pink
     lathe([[-.55,.985,base],[-.5,1.018,frost],[-.46,1.057,ivory],[-.42,1.071,lit],
       [-.28,1.071,frost],[.34,1.071,lit],[.43,1.07,frost],[.47,1.06,ivory],
       [.5,1.026,frost],[.54,.985,base]].map(([offset,scale,ink])=>
-      [mid+offset*width,r*scale,ink,-.4,0,.47,offset*10*tau]),24)
+      [mid+offset*width,r*scale,ink,-.4,0,.47,offset*10*tau]),24,
+      gel?{radius:r,line:mid,water:.25}:undefined)
+    if(gel)for(const [u,dy,size] of bubbles){
+      const x=u*r,y=mid+.47*x+dy,z=Math.sqrt((1.066*r)**2-x*x)
+      pipe([v(x,y,z)],size,frost,13,{dot:true,gel:{r,mid}})
+    }
   }
   if(color===azure){
     lathe([[h+4,0,deep],[h+4,44,deep],[h+6,45,lit],[h+8,44,base],

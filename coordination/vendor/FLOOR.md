@@ -389,3 +389,11 @@ See [Tallowgob at three stages](sculpt-review/neon-05/package.webp) and the [Pil
 2. Compare the remaining peg cards to the boxed samples and flag any overlap at both eye heights. Keep room for fingers, hanging holes and the full reach of each figurine. Compare the original pose, a front view of the closed pack and a shelf view.
 3. Continue through the largest remaining toy casts and the busiest islands. Keep the original 361 square pictures, treat multipart models as assemblies and leave the private store photos local.
 4. Walk the busiest path from arrival through the toy biomes, snack counter and checkout. Recheck cart turns and passing space alongside moving customers. Follow a separate shipment from receiving to the shelf.
+
+## Look closely at the handles
+
+[At SipZip](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=sipzip), find the [pink bottle](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-sip.webp). The bubbles in the grip sit outside the drink chamber. [At the mixing table](http://127.0.0.1:5199/art-source/shelf-atlas/display-lab/floor/?visit=mix), check the right edge of the [Black Lagoon stack](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-lagoon.webp). A second droplet hangs from each pull.
+
+| SipZip • bubble gel | Black Lagoon • liquid chrome |
+|---|---|
+| ![Pink flask with four pockets in a clear spiral](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-gel.webp) | ![A tiny droplet hangs from the end of the ring pull](../../art-source/shelf-atlas/display-lab/studies/astra/production/store/wet-tab.webp) |

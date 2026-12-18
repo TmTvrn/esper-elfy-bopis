@@ -7,6 +7,7 @@ import {
 import {part,bake,strut} from './wonder.js'
 import {labTanks,mixSite} from './goo-shelf.js'
 import {sealedLids} from './finish-slime.js'
+import {lagoonPulls} from './finish-chrome.js'
 import {estuary} from './enamel-estuary.js'
 
 const {PI,sin,cos,abs}=Math
@@ -104,8 +105,10 @@ export function gooMix({scene,track,player,reduced}){
   root.name='Goo Crew • mixing canopy'
   root.position.set(mixSite.x,0,mixSite.z)
   const caps=sealedLids(root)
+  const tabs=lagoonPulls(root)
   root.updateMatrixWorld(true)
   track(caps,6,.03)
+  track(tabs,6,.01)
   const frame=new Group(),gel=new Group()
   canopy(frame,gel)
   estuary(root,frame,fold)
